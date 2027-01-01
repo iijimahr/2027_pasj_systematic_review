@@ -1,0 +1,399 @@
+schema_version: '0.2'
+card_id: 2019A&A...625A.144R
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: kink_wave@chromosphere
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: multi-loop system, photosphere to lower corona (~5 Mm)
+    parameters: field inclination 15 and 30 deg; driver period 100 s; B 5-300 G
+  quantitative: true
+  hedge: assert
+  statement: With inclined flux tubes, a vertical photospheric gravity-acoustic driver excites upward-propagating fast kink surface waves, together with slow sausage body waves and a fast sausage surface or plane-like wave.
+  loc:
+    sec: 5.2; 6
+    fig: 11, 12, 13
+    eq: ''
+    page: 10, 13
+  quote_sha256: 564aa787715cab404bdcbd5239192d5ea72e3a433d1fd4475343239128dbeee0
+- id: C2
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: sausage_wave@chromosphere
+  - from: sausage_wave@chromosphere
+    arrow: upward_propagation
+    to: sausage_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: vertical flux tubes, at 2 Mm
+    parameters: theta = 0 deg
+  quantitative: true
+  hedge: assert
+  statement: With vertical flux tubes, the driver excites deformed fast sausage surface waves and slow sausage body waves, without significant magnetic wave properties and with no kink wave.
+  loc:
+    sec: 5.1; 6
+    fig: 7, 8, 10
+    eq: ''
+    page: 6, 9, 13
+  quote_sha256: 40616af544f6175dde4380245355064c04a100b8479d7f0abdcfd891b1ddfb2b
+- id: C3
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: loop exterior, around beta = 1 / cA = cs layer below transition region
+    parameters: theta = 0-30 deg
+  quantitative: true
+  hedge: assert
+  statement: Conversion from acoustic to magnetic behaviour increases with field inclination, with curvature changing near 15 deg, and occurs mostly in low-beta regions between tubes where waves cross the equipartition layer.
+  loc:
+    sec: '5.3'
+    fig: '14'
+    eq: 22, 25
+    page: 11-12
+  quote_sha256: 3a5662554aea542bcad0efd147f5b5e8a5d4b32cd48eac72b4861b5e21beca5d
+- id: C4
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: equipartition layer in loop exterior
+    parameters: theta = 0-30 deg
+  quantitative: true
+  hedge: assert
+  statement: A commonly used analytic conversion coefficient agrees with the simulated magnetic-to-total energy flux ratio within absolute error 0.1 for 0-10 deg and relative error 40% for 10-30 deg, validating its use despite tube structuring.
+  loc:
+    sec: 5.3; 6
+    fig: '14'
+    eq: 22, 25
+    page: 12-13
+  quote_sha256: 208a530bcba09b3271c7f1745ad7e8720f5811d0b05cb580bbf16617b8e4ae3f
+- id: C5
+  process:
+  - from: acoustic_wave@transition_region
+    arrow: wave_reflection
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: transition region, loop interior and exterior
+    parameters: 100 s period; broadened transition region
+  quantitative: true
+  hedge: suggest
+  statement: Only a few percent of the parallel energy flux is reflected at the transition region (about 3% inside and 4-6% outside the loops); a steeper transition region would reflect more.
+  loc:
+    sec: 5.1; 5.2
+    fig: 10, 13
+    eq: ''
+    page: 8, 10
+  quote_sha256: a98152b3932496c45e3e554d9bf4cfb6472c6d531352ef570dcd30c1198c5149
+- id: C6
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: photosphere to lower corona
+    parameters: realistic ~5 min driver period
+  quantitative: false
+  hedge: speculate
+  statement: A realistic ~5 min driver period is expected to transmit fewer waves into the corona because of the acoustic cutoff region, where many waves would be reflected.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 335b1aeba82c5c406950700ab6e8f6921263cb080ae04975b687f5c37a854724
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D magnetohydrostatic four-loop atmosphere (2x2x5 Mm, ~14x14x6 km resolution, B 5-300 G) driven at the bottom by a vertical gravity-acoustic wave of 100 s period and 1e-2 m/s amplitude, run with a nonlinear MHD code.
+  uncertainty: Imperfect open upper boundary causes reflections; only ~170 s usable before reflections at 2 Mm.
+  loc:
+    sec: 2; 3
+    fig: 1, 2, 3
+    eq: 15-19
+    page: 2-3
+  quote_sha256: 20e02275dd8cc40c2db651ccf709a7a3da77d9af7f97b7ba44987c58243e49ff
+- id: E2
+  kind: simulation
+  statement: 'Horizontal cut at 2 Mm (vertical case): normal velocity over an order of magnitude smaller than longitudinal, alternately expanding and contracting the loop cross section with an m = 4-like deformation; identified as deformed m = 0 sausage mode.'
+  uncertainty: Not stated.
+  loc:
+    sec: '5.1'
+    fig: 7, 8
+    eq: ''
+    page: '6'
+  quote_sha256: 87e676860f12a99b5c3339e81a70b60413ff9c69762f07cbd0da8c1527deb6a9
+- id: E3
+  kind: simulation
+  statement: 'Time-distance plots: inside loops waves travel at sound or kink speed; in the exterior, after crossing beta = 1, features travel at Alfven or tube speed, interpreted as acoustic-to-magnetic conversion; a possible leaky sausage wave faster than the fastest local speed.'
+  uncertainty: Upper-boundary reflections distort waveforms; vertical stripes possibly interference or grid artefacts.
+  loc:
+    sec: '5.1'
+    fig: '10'
+    eq: ''
+    page: 7-8
+  quote_sha256: 842187933fe1baee310844f398a4ef22d496dab0431457f02f962dba68b33766
+- id: E4
+  kind: simulation
+  statement: Perpendicular velocity at loop center vs height shows upward-propagating kink waves for 15 and 30 deg inclination and none for vertical field.
+  uncertainty: Not stated.
+  loc:
+    sec: '5.2'
+    fig: '12'
+    eq: ''
+    page: 10-11
+  quote_sha256: 78efc9806a5947c6fa8dfecd7426a9277dcaae94a5f76b5249a944ff01b4cd64
+- id: E5
+  kind: simulation
+  statement: 'Reflected energy flux at transition region estimated from first wave front: ~3% (interior) and ~4% (exterior) vertical case; ~3% and ~6% inclined case.'
+  uncertainty: Crude approximation; error of several percent.
+  loc:
+    sec: 5.1; 5.2
+    fig: 10, 13
+    eq: ''
+    page: 8, 10
+  quote_sha256: 65f9c1ffee7b9cd6dcdf5df4b227581da2953ab331b3ec596e13491153a9ad80
+- id: E6
+  kind: simulation
+  statement: 'Conversion coefficient vs inclination (0-30 deg): analytic formula at three points of the equipartition layer compared with the simulated magnetic/(magnetic + acoustic) flux ratio at 2 Mm (whole plane and beta < 1 only); both rise with angle.'
+  uncertainty: Relative error within +-40% for 10-30 deg; absolute error within [-0.1, 0] below 10 deg.
+  loc:
+    sec: '5.3'
+    fig: '14'
+    eq: 22-25
+    page: 11-12
+  quote_sha256: 02490ea85acb05b2faf22753894f2a818700cc5ab913f531c5f93d837a654469
+- id: E7
+  kind: theory
+  statement: 'Phase-speed and displacement-ratio diagrams for a uniform cylinder with 2 Mm average parameters: only fast surface and slow body modes are non-leaky; fast kink surface has large perpendicular displacement at small kR, unlike sausage and slow body modes.'
+  uncertainty: Simplified model has no fast sausage surface solution for small kR.
+  loc:
+    sec: '4.2'
+    fig: 5, 6
+    eq: 20, 21
+    page: 4-5
+  quote_sha256: b89f1e1b33f02b35f812063859bec44f587af2655b22dc121a9702695d39d91a
+premises:
+- id: P1
+  statement: Waves are ubiquitous in the corona and their velocity spectrum peaks near 3 mHz like p-modes, globally, suggesting partial p-mode driving.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 290a0f7cb21eb241a4fa8ee5de75c423ce9043028b5fc8b78380acdbc8e0a32e
+- id: P2
+  statement: p-modes with periods above the cutoff can propagate upward along inclined fields because the effective cutoff period increases.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: aea0fb08c6ca757df4d3315ebcd40a27bc91e2f0c3e067c49e34016415deab77
+- id: P3
+  statement: p-modes lose energy to magnetic tube waves such as sausage and kink waves; sausage waves propagating from photosphere to transition region have been observed with strong damping.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 519b38db448c7eaa8102833f18ed9c427f6eb7715c3fb62c6cf7d1fff3f12117
+- id: P4
+  statement: Decayless transverse waves could be connected to coronal heating, and coronal transverse-wave models use horizontal footpoint drivers of unspecified origin.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 53d08fcc820188abed8b53a8c8697cd9f988a7ceebe799d97a89d5fe5dde23d7
+- id: P5
+  statement: An analytic coefficient gives the fraction of acoustic energy flux converted to magnetic at the cA = cs layer, depending on wavenumber and attack angle.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.3'
+    fig: ''
+    eq: '22'
+    page: '11'
+  quote_sha256: 7c2847cb22a2e8780158b2a0427af96d31e9c8b6f4cfa38e7c1ca29b099e945a
+- id: P6
+  statement: A previous cold-plasma study found injected fast waves in inclined tubes scatter into kink modes and significantly into decaying Alfven waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.2'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: b521899eb9b3c5b7d983bbcee82e728ad04634b526d5293e3dfd495c48198736
+assumptions:
+- id: A1
+  statement: Straight (non-expanding) flux tubes with height-independent field, giving 300 G and regions of beta > 1 in the corona.
+  loc:
+    sec: 2; 6
+    fig: ''
+    eq: 2-8
+    page: 2, 13
+  quote_sha256: 5ce52b24c04e2707b664433ea6b1032d0594f2fcd337ec2eb7b5917ba48899e6
+- id: A2
+  statement: Pressure stratification from a standard semi-empirical model plus an added exponential term to raise upper density, which broadens the transition region.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: '14'
+    page: 2-3
+  quote_sha256: f128664744421aba1ca28845eb1063368dae477c7cfc76e54641524704d828fd
+- id: A3
+  statement: Adiabatic system; mean molecular weight changes due to ionization neglected; horizontally periodic domain representing an ensemble of thin strands.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 943eaa4cc8ee3a4cee095fb329abdcec79c04f9453a78c7c9fac294bf6c63afc
+- id: A4
+  statement: Driver period 100 s, above cutoff frequency everywhere so no cutoff region; small amplitude for linear regime.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 18-19
+    page: '3'
+  quote_sha256: b803eec4ba54b3814022fe6c885d11c513eb1f3fb53e2705a733632385a534cf
+- id: A5
+  statement: Wave identification uses a uniform cylinder model with averaged interior/exterior values at 2 Mm, with loop boundary at beta = 1.
+  loc:
+    sec: '4.2'
+    fig: 5, 6
+    eq: 20-21
+    page: '4'
+  quote_sha256: 19a7a34033409161fead60d62de369c7d64e259312e62b144f1052d34c452a53
+- id: A6
+  statement: For the analytic coefficient, waves below the transition region propagate vertically (kz = k, kperp = k sin theta) with k = omega / c at equipartition.
+  loc:
+    sec: '5.3'
+    fig: ''
+    eq: '22'
+    page: '11'
+  quote_sha256: c21133f3349070b6e79f3a13c09f96b72d3f56e5686eb25476394b1a9d05a23b
+reasoning:
+- from:
+  - P1
+  - P3
+  - E1
+  - E4
+  - E7
+  - A5
+  to: C1
+  note: Vertical driver gives inclined tubes a perpendicular push; kink motion and fast propagation identify fast kink surface wave; displacement ratios require another fast wave.
+- from:
+  - E2
+  - E3
+  - E7
+  - A5
+  to: C2
+  note: Expansion/contraction pattern and parallel > perpendicular displacement exclude kink modes, identifying sausage modes.
+- from:
+  - P5
+  - E3
+  - E6
+  to: C3
+  note: Simulated flux ratio rises with inclination, larger where waves cross beta = 1.
+- from:
+  - P5
+  - E6
+  - A6
+  to: C4
+  note: Comparison of analytic coefficient with simulated flux ratio gives small deviation.
+- from:
+  - E5
+  - A2
+  to: C5
+  note: First wave front flux ratio; broadened transition region implies low reflection.
+- from:
+  - P2
+  - A4
+  to: C6
+  note: Cutoff absent at 100 s period; longer periods would face acoustic cutoff.
+predictions:
+- id: F1
+  statement: A driver with ~5 min period should transmit fewer waves into the corona owing to reflection at the acoustic cutoff region.
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+  observable: coronal wave power vs driver period
+- id: F2
+  statement: Expanding flux tubes should refract and broaden wavefronts, increasing wave damping toward observed levels.
+  discriminates:
+  - upward_propagation
+  observable: sausage wave damping between photosphere and transition region
+- id: F3
+  statement: Kink waves driven by p-modes should appear only where flux tubes are inclined from vertical; conversion fraction should grow with inclination.
+  discriminates:
+  - mode_conversion
+  observable: kink wave occurrence and energy vs field inclination
+diagnostics: []
+limitations:
+- by: author
+  statement: Straight flux tubes give an unrealistically high 300 G coronal field and beta > 1 regions in the corona; no tube expansion.
+- by: author
+  statement: Simulated damping is far smaller than observed sausage-wave damping, likely due to simple geometry.
+- by: author
+  statement: High driver frequency (100 s) and low amplitude; cutoff region effects not tested.
+- by: author
+  statement: Imperfect upper boundary reflects waves, limiting usable time and distorting signals, especially for inclined case.
+- by: author
+  statement: Broadened transition region due to modified stratification; reflection estimates are crude.
+- by: extractor
+  statement: No heating or dissipation computed; relevance to coronal heating is only via the source of waves.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

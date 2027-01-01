@@ -1,0 +1,192 @@
+blind_id: K4d68af5320
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, low-lying coronal flux rope (below ~8 Mm)
+    parameters: 12 Mm x 12 Mm box, -2.5 to 8 Mm, convection-driven
+  quantitative: false
+  hedge: assert
+  statement: A low-lying quiet-Sun flux rope forms by coalescence of many current-carrying flux tubes via small-scale component reconnections continuously driven by convection, producing an inverse cascade of helicity from small to large scales.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: flux rope center, quiet Sun
+    parameters: alpha ~ -1.3 Mm^-1
+  quantitative: true
+  hedge: assert
+  statement: The flux rope tends toward a linear force-free field (alpha about -1.3 per Mm) but Taylor relaxation is incomplete because of continuous convective driving and the subsequent major reconnection.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun low-altitude nanoflare
+    parameters: energy ~5.4e17 J, T up to 1.47 MK (from companion study)
+  quantitative: true
+  hedge: suggest
+  statement: Self-ordering and incomplete relaxation build enough magnetic energy for the rope to later reconnect with overlying field and power a nanoflare-scale event, which may contribute to quiet-Sun coronal heating.
+- id: C4
+  process:
+  - from: magnetic_energy@corona
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: This rope forms without flux emergence, flux cancellation or tether-cutting reconnection, constituting an additional, previously overlooked formation mechanism for low-lying ropes.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: turbulent_cascade
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun flux rope
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Thin current sheets indicate a forward cascade of energy to small scales that operates in tandem with the inverse cascade of helicity.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Time series of Lagrangian-marker-traced field lines shows the rope evolving from tangled coronal lines to a coherent left-handed rope, with change of negative footpoints from one strong patch to roots across the boundary.
+  uncertainty: qualitative 3D renderings; depends on field line seeding
+- id: E2
+  kind: simulation
+  statement: Vertical slices of alpha show pairs and then four small same-handed twisting bundles separated by current sheets that merge into one helical state over ~200 s.
+  uncertainty: visual identification of contours
+- id: E3
+  kind: simulation
+  statement: Two field-line pairs traced by consistent Lagrangian markers switch chromospheric footpoints within 10 s, identified as component reconnection.
+  uncertainty: only two examples isolated; more are inferred
+- id: E4
+  kind: analysis
+  statement: Histograms of alpha in the rope center go from broad (before formation) to sharply peaked near -1.3 per Mm (during formation), then slightly broader before major reconnection.
+  uncertainty: area-limited statistics within rope center
+- id: E5
+  kind: analysis
+  statement: The peak alpha is consistent with a ~10 Mm, one-turn left-handed rope via the twist relation.
+  uncertainty: approximation valid for nearly force-free field
+- id: E6
+  kind: analysis
+  statement: Comparison of three seeding methods shows fixed-volume random seeding gives a misleading flux-system history; marker seeding backward from formation time traces the rope consistently.
+  uncertainty: requires a priori knowledge of rope location and time
+premises:
+- id: P1
+  statement: Quiet-Sun magnetism is a reliable source of atmospheric energy; nanoflares are candidates for heating.
+  source: external
+- id: P2
+  statement: Inverse helicity cascade redistributes helicity from small bundles to a larger twisted rope via small-scale reconnections, as shown in idealized line-tied models with co-rotating drivers.
+  source: external
+- id: P3
+  statement: Taylor theory predicts relaxation to a linear force-free field, but line-tying and localized reconnection prevent full relaxation in the corona.
+  source: external
+- id: P4
+  statement: The same simulated rope later reconnects with overlying field, giving a nanoflare with T up to 1.47 MK and integrated Joule heating of 5.4e17 J.
+  source: external
+- id: P5
+  statement: The force-free parameter alpha is proportional to twist per unit length.
+  source: general
+assumptions:
+- id: A1
+  statement: Field lines follow the fluid except in diffusive regions, so Lagrangian markers trace consistent field lines over time.
+- id: A2
+  statement: Footpoint switching in the upper chromosphere between consecutive snapshots indicates component reconnection.
+- id: A3
+  statement: Radiative MHD with hyper-diffusion, LTE hydrogen, periodic horizontal and open top/bottom boundaries, initially balanced vertical field.
+- id: A4
+  statement: Divergence of bundles toward different photospheric roots indicates a QSL and past reconnection.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - A1
+  - A2
+  - A4
+  - P2
+  to: C1
+  note: Footpoint changes, merging bundles and line-pair footpoint switching show reconnection-driven coalescence, interpreted as inverse helicity cascade.
+- from:
+  - E4
+  - E5
+  - P3
+  - P5
+  to: C2
+  note: Alpha distribution sharpens toward value expected from rope twist but does not become uniform; incompleteness attributed to driving and major reconnection.
+- from:
+  - P4
+  - C1
+  - C2
+  to: C3
+  note: Rope formation precedes the nanoflare analyzed in companion study; link to heating stated as contribution.
+- from:
+  - E1
+  to: C4
+  note: No signatures of emergence, cancellation or tether-cutting seen during formation.
+- from:
+  - E2
+  to: C5
+  note: Presence of thin current sheets taken as evidence of forward energy cascade.
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: Only two component-reconnection line pairs isolated; identification depends on availability of markers near current sheets.
+- by: author
+  statement: Tracing depends strongly on seeding method and requires a priori knowledge of the flux system.
+- by: author
+  statement: Field integration in the dynamic chromosphere is imprecise due to many QSLs.
+- by: extractor
+  statement: Single event in one simulation; no energy budget of heating from the formation phase itself is given in this paper.
+- by: extractor
+  statement: Bundles are too weakly twisted to test kink/tilt instabilities.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

@@ -1,0 +1,329 @@
+schema_version: '0.2'
+card_id: 2012A&A...537A..84S
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: kink_wave@chromosphere
+    arrow: resonant_absorption
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromospheric waveguides (spicules), photospheric driver
+    parameters: VAL C stratification; period ~45 s and range of periods; H = 3000 km
+  quantitative: true
+  hedge: assert
+  statement: Most of the energy of chromospheric kink waves is converted by resonant absorption into localized azimuthal Alfvén waves that propagate up and can deposit energy in the corona.
+  loc:
+    sec: Abstract; 5
+    fig: '4'
+    eq: '64'
+    page: 1, 8
+  quote_sha256: 1c549365af611bb95d02b60c33be6adc5a85b74b21ff4498aa932378e2bf6fdc
+- id: C2
+  process:
+  - from: kink_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: chromospheric spicules
+    parameters: observed periods; nu_in >> omega
+  quantitative: true
+  hedge: assert
+  statement: Ion-neutral collisional dissipation of kink wave energy in the chromosphere is only effective for high-frequency waves; for observed frequencies its damping length is orders of magnitude longer than that of resonant absorption.
+  loc:
+    sec: Abstract; 5
+    fig: '4'
+    eq: '65'
+    page: 1, 8-9
+  quote_sha256: 3e7cc7cff50c00ca965674a9ab1c0ad914a63d5ef1b41b7d3547a28049ea9152
+- id: C3
+  process:
+  - from: kink_wave@chromosphere
+    arrow: resonant_absorption
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: period threshold ~10 s
+  quantitative: true
+  hedge: assert
+  statement: 'The chromosphere filters kink waves: waves with periods shorter than about 10 s reach the corona as small-scale azimuthal waves; only […].'
+  loc:
+    sec: 5; 6
+    fig: 4b
+    eq: '66'
+    page: '9'
+  quote_sha256: 5f589f93325e0ba6e7f9ec62ae892a9fb71a080d7fac08ad2c35cd839113f124
+- id: C4
+  process:
+  - from: kink_wave@chromosphere
+    arrow: resonant_absorption
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: partially ionized flux tube, resonant layer
+    parameters: arbitrary nu_in/omega, multifluid cold plasma
+  quantitative: true
+  hedge: assert
+  statement: Ion-neutral collisions remove the Alfvén resonance singularity but leave the conserved quantity and the jumps of perturbations across the resonant layer the same as in fully ionized plasmas.
+  loc:
+    sec: 3.3; 6
+    fig: '1'
+    eq: 50-52
+    page: '5'
+  quote_sha256: e8d8e4ff55965995917a4e0305d93f42b7f0d4e07f449b238b2e1a48677066b7
+- id: C5
+  process:
+  - from: kink_wave@chromosphere
+    arrow: resonant_absorption
+    to: alfven_wave@chromosphere
+  - from: kink_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: thin straight flux tube
+    parameters: single-fluid limit nu_in >> omega
+  quantitative: true
+  hedge: assert
+  statement: Damping length by resonant absorption scales as 1/frequency (and depends on ionization degree), whereas that by ion-neutral collisions scales as 1/frequency squared; for observed frequencies resonant absorption dominates kink amplitude damping.
+  loc:
+    sec: 4.1; 6
+    fig: 2, 3
+    eq: 62-65
+    page: '7'
+  quote_sha256: 24ceff50191a6700b328cab1e88443efe6b263cd1cb06a7e9f7a84b4c8658d1c
+evidence:
+- id: E1
+  kind: theory
+  statement: Analytic jump conditions across the collisional resonant layer, derived in thin-boundary limit, coincide with ideal and dissipative MHD results; collisional layer thickness vanishes for nu_in >> omega and nu_in << omega, peaking at nu_in = omega.
+  uncertainty: Linear, cold plasma, first-order expansion around resonance.
+  loc:
+    sec: 3.2-3.3
+    fig: '1'
+    eq: 45, 50, 51
+    page: '5'
+  quote_sha256: 3a07b226084e2db6cff53645ad44b1a7e947ef4514bd3b4c678ce3afa94900dc
+- id: E2
+  kind: theory
+  statement: 'Thin-tube / thin-boundary expressions for damping lengths: L_RA proportional to (1+alpha)^-1/2 / omega and L_IN proportional to nu_in / omega^2 in the single-fluid limit.'
+  uncertainty: Valid for omega R / v_k << 1 and l/R << 1.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: 62-65
+    page: '7'
+  quote_sha256: 0c10510489140e97e5eeefd2d52c8589ffeda631036b9453a37c7f2fed6fde6d
+- id: E3
+  kind: analysis
+  statement: Total damping length vs nu_in/omega has a minimum near nu_in ~ omega where collisional damping matters; in both limits it is well approximated by resonant absorption alone (l/R=0.2, alpha=0.5, density contrast 10).
+  uncertainty: Single parameter set.
+  loc:
+    sec: '4.1'
+    fig: '2'
+    eq: '61'
+    page: '7'
+  quote_sha256: f4b7c23996d3b8a6a10ed8331afee165bf8d8d9655ac995ee7cab22ef2272cff
+- id: E4
+  kind: simulation
+  statement: Numerical eigenvalue computations agree very well with the analytic approximation for realistic frequencies (omega R/v_k ~ 1e-2 - 1e-1); transition to collision-dominated damping occurs at omega R/v_k ~ 1 numerically vs ~10 analytically.
+  uncertainty: Discrepancy at high frequency attributed to thin-tube approximation.
+  loc:
+    sec: '4.2'
+    fig: 2, 3
+    eq: ''
+    page: '8'
+  quote_sha256: 6f14b5f648095cd3a323b2de7785738331c2c1d14710aa91d530d45e821508d1
+- id: E5
+  kind: analysis
+  statement: 'Applied to a spicule model with semi-empirical chromosphere (45 s period): resonant damping length is comparable to chromospheric thickness at low heights and grows with height; collisional damping length is several orders longer, decreasing with height.'
+  uncertainty: Model atmosphere and field model; averaged over H = 3000 km.
+  loc:
+    sec: '5'
+    fig: 4a
+    eq: 64, 65
+    page: '8'
+  quote_sha256: ca4678ce1c21ae41bfb4b853210650dce855ff06c97e9c3233f79f8946ec6b45
+- id: E6
+  kind: analysis
+  statement: Height-averaged resonant damping length is smaller than or comparable to chromospheric height for periods below 10 s; averaged collisional damping length is orders of magnitude longer across the period range.
+  uncertainty: Not stated beyond model choices.
+  loc:
+    sec: '5'
+    fig: 4b
+    eq: '66'
+    page: 8-9
+  quote_sha256: 2c6229627439bc63c96079af4d996040403995d9fba74c1b5120ac37e014bc83
+premises:
+- id: P1
+  statement: Propagating Alfvénic transverse waves are observed ubiquitously in coronal waveguides, spicules, prominence threads and bright points, interpreted as kink waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: e10e6ea3c5788dd87fa75fd2e5a771ecfa068f7f2cd485218fb909d3db5e3ea2
+- id: P2
+  statement: Resonant absorption due to transverse inhomogeneity is a natural, efficient damping mechanism for kink waves, transferring energy to localized azimuthal motions; in fully ionized plasma its damping length is inversely proportional to frequency, consistent with coronal observations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 2a702eba977a2b1a8a9dabb4a7e821f3ef5e3f5c922c36be06f01606c832fa77
+- id: P3
+  statement: Resonant absorption itself is ideal and does not dissipate energy; the energy in the inhomogeneous layer is dissipated later by another mechanism.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: f3f489f27ea5715c638939cc40641ee645f31cde8cca5f5455cd7776cdc8ef94
+- id: P4
+  statement: Realistic solar ion-neutral collision frequencies greatly exceed observed wave frequencies.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: dac26df0e0160dabd12e864087f686a7f031c9eaddc5ef0daa0ac3368f27615b
+- id: P5
+  statement: Observed spicule kink waves have radius ~200 km, phase speed ~270 km/s, periods 45 s to 3 min.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 3e03a7eb9eca860eaa1ebf9fe6ef7721ed90586d4ffdfdd525b8dcfda58d5d97
+assumptions:
+- id: A1
+  statement: Linear multifluid (ion and neutral) equations in the cold plasma limit; electron collisions and gas pressure neglected, removing slow continuum; no resistivity or viscosity.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 2-4
+    page: '2'
+  quote_sha256: e0509686de09a86fef18223886d5cec467a1d83e02d2b369a2a6c7d03de9c635
+- id: A2
+  statement: Straight cylindrical flux tube with constant vertical field, uniform along the axis; thin tube and thin boundary approximations.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: 54, 55
+    page: '6'
+  quote_sha256: 3cd9d8ebf3826ebfd15f0094d2de408885ab96faf8f1288d1ce50081c84d48d1
+- id: A3
+  statement: Ionization ratio and collision frequency constant across the tube.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: ec461b1530c1d25d2d913fb54481c1d96cc7372c693cd868662d7eb543b9ce64
+- id: A4
+  statement: Waves are driven at the photosphere and propagate through the chromosphere to the corona; local damping lengths applied along height using a semi-empirical atmosphere and a chromospheric field model.
+  loc:
+    sec: '5'
+    fig: '4'
+    eq: ''
+    page: '8'
+  quote_sha256: 2cdb2c350f6dfbbfef5d2d71be7957a0905b3cb3caadfe559ca58624dcf2719d
+reasoning:
+- from:
+  - P2
+  - E2
+  - E5
+  - E6
+  - A4
+  - P3
+  to: C1
+  note: Short resonant damping length within the chromosphere implies kink energy converted to azimuthal motions before reaching the corona; dissipation happens later.
+- from:
+  - E2
+  - E5
+  - E6
+  - P4
+  to: C2
+  note: Collisional damping length several orders longer than chromosphere for observed periods.
+- from:
+  - E6
+  - P1
+  to: C3
+  note: Period threshold where averaged resonant damping length equals chromospheric height; consistent with observed coronal wave periods.
+- from:
+  - A1
+  - E1
+  to: C4
+  note: Analytic resonant-layer analysis.
+- from:
+  - E2
+  - E3
+  - E4
+  - P5
+  to: C5
+  note: Analytic scalings checked against numerical eigenvalues.
+predictions:
+- id: F1
+  statement: Kink waves observable in the corona should have periods longer than about 10 s; shorter-period energy arrives as unobservable small-scale azimuthal motions.
+  discriminates:
+  - resonant_absorption
+  observable: lower period limit of coronal transverse (kink) waves
+diagnostics:
+- id: D1
+  quantity: period of coronal kink waves
+  result: Predicted lower limit ~10 s consistent with observed coronal wave periods.
+  discriminates:
+  - resonant_absorption
+  loc:
+    sec: '5'
+    fig: 4b
+    eq: ''
+    page: '9'
+  quote_sha256: 7a5c959635234031728ec164fe5640a644c0d162ae0da5e2c95a8b06af64204e
+limitations:
+- by: author
+  statement: Gas pressure (slow/cusp continuum) neglected; its inclusion left for future work.
+- by: author
+  statement: Thin-tube approximation inaccurate at high frequency (transition at omega R/v_k ~1 numerically vs ~10 analytically).
+- by: author
+  statement: Resonant absorption does not itself dissipate energy; the subsequent dissipation mechanism is not modelled.
+- by: extractor
+  statement: Linear normal-mode analysis; no nonlinear effects (e.g. instabilities) of the resonant layer and no actual coronal heating rate computed.
+missing:
+- field: limitations_by_author_on_atmosphere_model
+  reason: not_stated
+overflow: []

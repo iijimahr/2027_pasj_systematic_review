@@ -1,0 +1,210 @@
+blind_id: Kd074058cbd
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: quiet Sun magnetic carpet, 50 x 50 Mm2 box up to 25 Mm
+    parameters: overlying field 0, 1, 3, 10 G; 48 hr synthetic magnetograms
+  quantitative: true
+  hedge: assert
+  statement: Photospheric evolution of small-scale magnetic elements drives the coronal field away from potential and builds up free magnetic energy that levels off at about 1.1-2.1e27 erg, larger for stronger overlying field.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun magnetic carpet
+    parameters: 'transient events: nanoflares, X-ray bright points'
+  quantitative: true
+  hedge: assert
+  statement: The free magnetic energy stored is sufficient to power small-scale transient phenomena such as nanoflares (~1e24 erg) and X-ray bright points.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: quiet Sun corona
+    parameters: dissipation rate 3.1-4.2e4 erg cm-2 s-1 vs required 1e5 or 4.9e5
+  quantitative: true
+  hedge: assert
+  statement: The dissipation rate from relaxation of the driven force-free field is too low to explain quiet-Sun coronal radiative losses, supplying 31-42% or 6.3-8.6% of required values depending on the estimate used.
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: quiet Sun magnetic carpet
+    parameters: vh = 0.24 km/s, Bz = 4.8 G, Bh 6.5-12.1 G
+  quantitative: true
+  hedge: suggest
+  statement: Injected Poynting flux from horizontal boundary flows is within a factor 2-3 of the dissipation, so the low dissipation is partly due to insufficient energy injection; larger vh, Bh or Bz may raise it.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: magnetic network, sites of changing connectivity
+    parameters: 3 G case; similar for others
+  quantitative: false
+  hedge: suggest
+  statement: Dissipation is localized at the magnetic network and at sites of changing magnetic connectivity, short-lived and bursty, with form and location in qualitative agreement with small-scale solar observations.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Mean free magnetic energy 1.13e27, 1.20e27, 1.46e27, 2.10e27 erg for 0, 1, 3, 10 G overlying field; mean per area 4.5-8.4e7 erg cm-2.
+  uncertainty: standard deviations 1.5e26 to 4.1e26 erg; 3 G and 10 G cases less steady
+- id: E2
+  kind: simulation
+  statement: Free energy peaks between 0.5 and 0.8 Mm and drops rapidly above 1 Mm; bulk below 3 Mm, stored along closed connections in the network and along long twisted connections across supergranules.
+  uncertainty: shown for 3 G case only; stated similar for others
+- id: E3
+  kind: simulation
+  statement: Mean total dissipation rate 3.10-4.20e4 erg cm-2 s-1 (magnetofriction term dominates, hyperdiffusion 3.4-6.0 times smaller); cumulative 1.35-1.83e29 erg over 48 hr.
+  uncertainty: temporal variation within each run (3.1-3.8e4) exceeds variation between runs (1.1e4)
+- id: E4
+  kind: analysis
+  statement: Order-of-magnitude Poynting flux from horizontal flows is 5.96-11.09e4 erg cm-2 s-1, within a factor 2-3 of the dissipation rate.
+  uncertainty: order-of-magnitude estimate; vertical-flow contribution not computable in the model
+- id: E5
+  kind: simulation
+  statement: Dissipation is largest near the photosphere and falls by more than an order of magnitude by 2 Mm; it is more localized and more rapidly evolving than free energy, appearing as short-lived bursts in the network and fine strands at 3 Mm.
+  uncertainty: 3 G case shown; qualitative comparison
+- id: E6
+  kind: simulation
+  statement: Regions of high current density squared are co-located with positive free energy density, strongest in the network, and evolve faster than the free energy.
+  uncertainty: visual comparison
+premises:
+- id: P1
+  statement: Quiet-Sun photospheric flux is replaced on a recycle time of 1-2 hr.
+  source: external
+- id: P2
+  statement: Interactions of photospheric magnetic features may heat the corona via braiding and reconnection of field lines.
+  source: external
+- id: P3
+  statement: Quiet-Sun coronal energy requirements are 1e5 or 4.9e5 erg cm-2 s-1, depending on the estimate.
+  source: external
+- id: P4
+  statement: Poynting flux from flux emergence is significantly smaller than from horizontal motions of existing flux.
+  source: external
+- id: P5
+  statement: The hyperdiffusion dissipation term has been interpreted as the rate of conversion of magnetic energy into heat during relaxation.
+  source: external
+- id: P6
+  statement: Quiet-Sun coronal field strength is estimated at 0.7 +/- 0.7 G; loop seismology gives 3-90 G but may be unreliable.
+  source: external
+assumptions:
+- id: A1
+  statement: The coronal field evolves through quasi-static nonlinear force-free states via magnetofrictional relaxation; no plasma, no energy equation, no waves.
+- id: A2
+  statement: Hyperdiffusion stands in for reconnection and dissipation; the dissipation term is not a true physical dissipation.
+- id: A3
+  statement: Synthetic magnetograms with a non-time-evolving supergranular flow profile represent quiet-Sun photospheric evolution; magnetic features are rigid bodies.
+- id: A4
+  statement: Flux emergence and cancellation inject no net energy because their rates are roughly equal in steady state.
+- id: A5
+  statement: Uniform overlying fields of 0-1 G represent solar-minimum quiet Sun, 3-10 G represent quiet Sun near active regions.
+- id: A6
+  statement: No chromosphere is included in the model.
+reasoning:
+- from:
+  - A1
+  - A3
+  - E1
+  - E2
+  to: C1
+  note: Driven boundary evolution builds free energy; its time shape follows photospheric evolution regardless of overlying field.
+- from:
+  - E1
+  - P2
+  to: C2
+  note: Stored free energy (1e27 erg) compared with nanoflare and bright-point energies.
+- from:
+  - E3
+  - P3
+  - A2
+  to: C3
+  note: Dissipation rate compared with radiative loss requirements; falls short.
+- from:
+  - E3
+  - E4
+  - A4
+  - P4
+  to: C4
+  note: Near-steady free energy implies dissipation balances injection; estimated horizontal Poynting flux matches within factor 2-3.
+- from:
+  - E5
+  - E6
+  - P5
+  to: C5
+  note: Spatial maps of dissipation compared qualitatively with small-scale solar structure.
+predictions:
+- id: F1
+  statement: Increasing horizontal velocities or horizontal/vertical field at the photosphere (higher Poynting flux) should raise dissipation.
+  discriminates:
+  - footpoint_stressing
+  observable: dissipation rate vs boundary driving parameters in future simulations
+- id: F2
+  statement: Including a chromosphere with Alfven waves and turbulence, braiding, and plasma would likely give much higher dissipation.
+  discriminates:
+  - turbulent_dissipation
+  - braiding_thinning
+  observable: dissipation rate in MHD models with plasma and chromosphere
+diagnostics: []
+limitations:
+- by: author
+  statement: No plasma, no energy equation, no waves; dissipation is not a true physical dissipation.
+- by: author
+  statement: Synthetic magnetograms are simpler than observed ones; supergranular flow is not time-evolving; features are rigid, lowering Poynting flux.
+- by: author
+  statement: Vertical-flow Poynting flux (emergence/cancellation) cannot be computed with the boundary treatment.
+- by: author
+  statement: No chromosphere included.
+- by: author
+  statement: Connectivity analysis and comparison to observations are preliminary and deferred to future work.
+- by: extractor
+  statement: Comparison to observation is qualitative only; no observational data are used.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

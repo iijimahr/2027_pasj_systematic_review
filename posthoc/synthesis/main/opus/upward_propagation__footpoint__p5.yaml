@@ -1,0 +1,114 @@
+arrow: upward_propagation
+band: footpoint
+part: "5/8"
+split_line: {line: "L1", chunk: "4/6"}
+sub_questions:
+  - id: Q1
+    question: "existence: do waves (Alfvenic/torsional, kink, sausage, acoustic/slow, gravity) launched at the photosphere propagate upward through the chromosphere and transition region, with some energy reaching the coronal base, in at least some structures?"
+  - id: Q2
+    question: "sufficiency: is the wave energy flux transmitted from the photosphere through the chromosphere/transition region large enough to matter for coronal heating or wind acceleration?"
+  - id: Q3
+    question: "regime dependence: how does transmission depend on wave period relative to the (acoustic or kink) cut-off and on field strength and inclination (magnetoacoustic portals, magnetic shadows)?"
+  - id: Q4
+    question: "non-wave variant: do magnetic distortions formed in the lower atmosphere (switchback-like folds, magnetic free energy) themselves propagate into the corona and wind?"
+disagreements:
+  - claims: ["Kc32dd38889:C1", "Kc32dd38889:C2"]
+    relation: different_context
+    note: "Long-period (700-2000 s) kink waves are evanescent while periods below ~500 s tunnel through a thin cut-off layer; same model, different frequency regime, so both hold."
+  - claims: ["Kcbc915ae2c:C4", "Kcbc915ae2c:C1"]
+    relation: different_context
+    note: "The 5-min driven kink motion is attenuated by the cut-off while a higher-frequency driver grows with height; the claim compares regimes rather than contradicting transmission."
+  - claims: ["Kc32dd38889:C4"]
+    relation: other
+    note: "Methodological comparison of analytic cut-off formulas against the simulated cut-off altitude; does not oppose the arrow, only refines how the cut-off is predicted."
+  - claims: ["Kda7ea77c83:C8", "Kda7ea77c83:C1"]
+    relation: different_context
+    note: "A flat low-frequency driver spectrum halves transmitted flux relative to the reference spectrum; a parameter-regime dependence, not a conflict."
+  - claims: ["Kbb54f8aa40:C6", "Kbb54f8aa40:C4"]
+    relation: other
+    note: "C6 disputes a boundary prescription (constant Poynting-flux-to-field ratio at the chromosphere top) used by other M-dwarf global models, not whether waves propagate upward; it is about how much and how parametrised."
+  - claims: ["Kc2639d2875:C2", "Kda7ea77c83:C1"]
+    relation: different_variant
+    note: "C2 concerns whether footpoint 3/5-min Alfven waves produce FIP fractionation via ponderomotive force in closed loops, a downstream consequence, not whether wave energy is transmitted."
+  - claims: ["Ke2f85a848e:C3", "Kd9d57253c3:C2"]
+    relation: different_context
+    note: "One bright-point event rules out kink/sausage modes for its line-width oscillations, while a different pore event shows upward fast sausage fronts; different structures and observables."
+  - claims: ["Ke1e573a417:C4", "Kd365d771d7:C6"]
+    relation: different_context
+    note: "Low-frequency leakage above inclined network fields (portals) versus expected reflection of 5-min waves at the acoustic cut-off; inclination lowers the cut-off, so both can be right."
+  - claims: ["Kd7cd07707c:C3", "Kd7cd07707c:C4", "Kd7cd07707c:C2"]
+    relation: different_variant
+    note: "Switchback folds (magnetic free energy) do not escape into the corona in the model even though torsional waves do enter it; non-wave variant versus wave variant."
+  - claims: ["Kd44c31e687:C2"]
+    relation: other
+    note: "Concerns downward transport of nonthermal beams from corona to chromosphere, tagged with this arrow; it does not bear on upward wave transmission and is set aside."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up because direct observations with different diagnostics (multi-dataset phase differences for gravity waves, H-alpha line-width oscillations, co-spatial chromospheric/EUV fronts, EUV propagating intensity fronts) and many forward simulations with explicit flux budgets agree that waves propagate upward. Rated down because all of this is a single dependent line, observations of transmission into the corona are indirect (mode identification and propagation direction are inferred), and the simulations prescribe drivers."
+    decisive_claims:
+      - {claim: "Kcec40ff371:C1", why: "Coherent negative velocity phase differences in the gravity-wave regime across four datasets and line pairs directly measure upward energy-carrying waves in the photosphere-chromosphere; repeated across data sets."}
+      - {claim: "Kda7ea77c83:C1", why: "Height-resolved upward, downward and net Poynting flux in a driven network flux tube directly shows a nonzero (~1e5 erg cm^-2 s^-1) net flux reaching coronal heights after reflection and absorption."}
+      - {claim: "Kdca46bca99:C1", why: "3D loop simulation integrates acoustic energy over the cross-section and finds ~2% reaching the corona, an explicit budget showing transmission is real though small."}
+      - {claim: "Kc32dd38889:C2", why: "Phase-speed and amplitude diagnostics show short-period kink waves crossing the transition region and recovering the coronal kink speed."}
+      - {claim: "Ke2f85a848e:C1", why: "Observed antiphase line-width oscillations without intensity or displacement signal give a direct, multi-signature detection of torsional Alfvenic motion in a chromospheric flux tube."}
+      - {claim: "Kd9d57253c3:C2", why: "Co-spatial, co-temporal fronts in H-alpha and EUV passbands with a lower limit on vertical speed indicate a disturbance reaching the transition region and low corona, though mode identity is uncertain."}
+    outweighed_claims:
+      - {claim: "Kc32dd38889:C1", why: "Refutes transmission only for long-period kink waves; it is a regime limit, not a denial of existence."}
+      - {claim: "Ke2f85a848e:C3", why: "Excludes kink/sausage modes for one event's line-width oscillations only; it is about mode identity, not upward propagation."}
+    would_change_if: "Observations resolving propagation direction (e.g. multi-height phase lags of Alfvenic or kink waves from chromosphere into transition region) found predominantly standing or downward waves, or independent self-consistent simulations found no net upward flux at the coronal base for realistic drivers."
+    self_confidence: high
+    self_confidence_reason: "Many claims of different methods bear directly on existence and none contests it; the only doubt is the single-line dependence."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Alfvenic/torsional waves: transmitted flux of order 1e5 erg cm^-2 s^-1 in models of quiet-Sun network tubes and coronal holes, comparable to or a fraction of coronal losses, and in self-consistent runs enough to form a corona and fast wind; closed loops reach >1 MK only in a narrow parameter regime and active-region loops only for specific unobserved footpoint driving. Acoustic waves: only ~2% reaches the corona, small."
+    evidence_certainty: low
+    certainty_reasons: "Rated down for indirectness (all flux estimates are model outputs with prescribed driver amplitudes and spectra, no measured coronal-base wave flux), for reliance on one dependent line, and for imprecision (transmission fractions span ~1% to ~16% depending on geometry and spectrum). Partly offset because several independent-method simulations within the line (1D, 2.5D, 3D, reduced MHD) give flux of the same order and some outputs are checked against observed wind speed and line widths."
+    decisive_claims:
+      - {claim: "Kda7ea77c83:C1", why: "Explicit height-dependent flux budget: ~1% (~1.5e5 erg cm^-2 s^-1) of a 1e7 photospheric torsional flux reaches coronal heights."}
+      - {claim: "Kda7ea77c83:C2", why: "Compares that transmitted flux to quiet-Sun coronal losses (~3e5), showing it is of the right order but likely not fully sufficient; deposition not computed."}
+      - {claim: "Kc80a202e9b:C1", why: "Photosphere-to-7 AU 2.5D run without assumed corona produces a hot corona and ~600 km/s wind compared against several observational profiles, showing transmitted Alfvenic flux can suffice in a coronal hole."}
+      - {claim: "Kda73f57b6b:C3", why: "Closed-loop energy budget gives 7.7-16% of injected energy dissipated in the corona, quantifying geometry dependence."}
+      - {claim: "Kda73f57b6b:C1", why: "Reduced-MHD loop reproduces required active-region heating rate and observed nonthermal widths, but only for an assumed 1-2 km/s, 60-200 s small-scale driver."}
+      - {claim: "Kd692c91140:C1", why: "Parameter survey of 1.5D loops shows >1 MK maintained only for long, strongly expanding loops and sufficiently strong driving, constraining sufficiency to a narrow regime."}
+      - {claim: "Kdca46bca99:C1", why: "3D budget shows only ~2% of acoustic energy reaches the corona, indicating acoustic transmission is small."}
+    outweighed_claims:
+      - {claim: "Kbfcd90e6af:C3", why: "Conditional statement with no energy budget; adds nothing beyond plausibility."}
+      - {claim: "Kd2d1f85a52:C2", why: "Required boundary Poynting flux (~47 W m^-2) is a fitted input of an assumed wave-turbulence model, not an independent test of transmission."}
+      - {claim: "Kbb54f8aa40:C6", why: "Shows that a prescribed chromosphere-top injection overestimates M-dwarf mass loss; relevant to parametrisation, but the comparison does not isolate the boundary as the cause and concerns other stars."}
+    would_change_if: "Measurement of wave energy flux (Alfvenic/kink) at the coronal base or upper transition region compared with radiative and conductive losses, or self-consistent simulations with observationally constrained drivers giving systematically lower or higher transmission."
+    self_confidence: medium
+    self_confidence_reason: "The claims are clear but differ in structure and wave type, and I hesitated between depends_on_context and insufficient_evidence because no claim measures the transmitted flux."
+  - sub_question: Q3
+    verdict: depends_on_context
+    context_split: "Long-period waves (below the kink or acoustic cut-off frequency, e.g. 5-min or longer in vertical fields) are largely reflected or evanescent, though some energy tunnels through thin cut-off layers; shorter-period waves transmit more. Inclined or magnetic-concentration fields lower the acoustic cut-off and let low-frequency waves leak upward, while strong vertical fields block gravity waves and high-frequency power is suppressed above network."
+    evidence_certainty: low
+    certainty_reasons: "Rated up somewhat because simulations of kink, torsional and acoustic waves and observations of phase spectra and power maps give a coherent picture. Rated down because the observational parts are indirect (cut-off inferred from fitted dispersion relations, power maps, phase signs) and stop below or near the chromosphere, the simulated cut-off values depend on idealised stratification, and all comes from one line."
+    decisive_claims:
+      - {claim: "Kc32dd38889:C2", why: "Simulated phase speeds and amplitudes show short-period kink waves tunnel through a ~1 Mm cut-off layer, while long periods are evanescent over ~10 Mm (Kc32dd38889:C1)."}
+      - {claim: "Kc32dd38889:C5", why: "Shows that the local cut-off frequency alone does not predict transmission; layer thickness and attenuation matter."}
+      - {claim: "Kda7ea77c83:C7", why: "Frequency-resolved transmissivity peaks at ~5 mHz (~0.03) and rises with photospheric field strength, with reflection dominant at low frequencies."}
+      - {claim: "Kdca46bca99:C2", why: "Standing waves inside the acoustic cut-off region with energy tunnelling above it, directly visible in height-time diagnostics."}
+      - {claim: "Kcec40ff371:C3", why: "Observed phase differences show gravity waves propagate freely in quiet Sun and transverse fields and are suppressed in strong vertical fields, supported by a matching simulation."}
+      - {claim: "Ke498bf909d:C1", why: "Observed phase spectra fitted with a dispersion relation show a reduced acoustic cut-off in magnetic concentrations, consistent with inclined-field portals."}
+    outweighed_claims:
+      - {claim: "Kd365d771d7:C6", why: "Speculative expectation without a run at the 5-min period; consistent with but adds no weight to the cut-off picture."}
+      - {claim: "Kd9d57253c3:C5", why: "Visibility of 5-min versus 3-min patterns in EUV channels can differ without a transmission difference."}
+    would_change_if: "Multi-height observations showing long-period Alfvenic or acoustic waves in vertical fields reaching the corona with little loss, or showing no dependence of transmission on field inclination."
+    self_confidence: medium
+    self_confidence_reason: "The regime dependence is consistently stated, but several claims are hedged and the observational side is indirect."
+  - sub_question: Q4
+    verdict: refuted
+    context_split: ""
+    evidence_certainty: very_low
+    certainty_reasons: "Rated down heavily: a single ideal-MHD simulation in a ~10 Mm domain with selected drivers, no observational test, and the extension to in-situ solar-wind switchbacks (Kd7cd07707c:C4) is an extrapolation beyond the domain."
+    decisive_claims:
+      - {claim: "Kd7cd07707c:C3", why: "Across upflow and torsional drivers, folds stay frozen in dense chromospheric plasma or unwind at the Alfven-speed jump over a run longer than transit times, so the magnetic distortion itself does not enter the corona."}
+    outweighed_claims:
+      - {claim: "Kd7cd07707c:C4", why: "Same line and same model; the solar-wind origin conclusion is not traced through the corona, so it adds no independent weight."}
+    would_change_if: "Non-ideal or larger-domain simulations, or observations, showing field reversals created in the chromosphere surviving into the corona."
+    self_confidence: low
+    self_confidence_reason: "Only one paper bears on this variant and its applicability under this arrow is narrow, so the verdict rests on a thin base."
+overall_note: "In this part (one author line), upward propagation of photospherically driven waves through the chromosphere and transition region is well established, but only a small fraction (about 1-16% depending on wave type, spectrum and geometry) reaches the corona, with strong period and field-inclination dependence. Whether that transmitted flux is enough rests on simulations with prescribed drivers and no measured coronal-base flux."

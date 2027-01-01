@@ -1,0 +1,309 @@
+blind_id: K39dd1a2a3c
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: fast_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: footpoint of large-curvature coronal loop or polar plume with transverse density gradient
+    parameters: ideal 2.5D MHD, beta=1e-4, A=0.05, nu=0.7 and 7 Hz
+  quantitative: true
+  hedge: assert
+  statement: Weakly nonlinear Alfven waves interacting with a transverse density inhomogeneity generate fast magnetosonic waves, which carry an electric field component parallel to the unperturbed magnetic field even in ideal MHD.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: fast_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: coronal loop footpoint / plume density ramp
+    parameters: k=1 (0.7 Hz, 6.3 Mm) vs k=10 (7 Hz, 0.63 Mm)
+  quantitative: true
+  hedge: assert
+  statement: Shorter-wavelength (higher-frequency) Alfven waves raise the saturation amplitudes of the fast wave and the parallel electric field beyond the simple A^2 scaling.
+- id: C3
+  process:
+  - from: fast_wave@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loop footpoint / plume
+    parameters: ne=2e9 cm^-3, T=1 MK, Ez ~0.0014 statvolt/cm
+  quantitative: true
+  hedge: assert
+  statement: The generated parallel electric field exceeds the Dreicer field by about four orders of magnitude, so the electron run-away regime and electron acceleration are expected.
+- id: C4
+  process:
+  - from: nonthermal_particles@corona
+    arrow: kinetic_instability
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loop footpoint / plume
+    parameters: second (kinetic) stage, not simulated here
+  quantitative: false
+  hedge: suggest
+  statement: In the second, kinetic stage the energy stored in the parallel electric field is dissipated rapidly by wave-particle interactions and converted into heat, on time scales much shorter than the MHD time scale.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: fast_wave@corona
+  - from: fast_wave@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  - from: nonthermal_particles@corona
+    arrow: kinetic_instability
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active-region loop base parameters
+    parameters: single harmonic 7 Hz, cA=4328 km/s, B=100 G
+  quantitative: true
+  hedge: suggest
+  statement: A single 7 Hz Alfven wave harmonic yields a parallel-electric-field energy flux of about 1.6e5 erg cm^-2 s^-1, about 10% of the coronal heating requirement.
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: fast_wave@corona
+  - from: fast_wave@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  - from: nonthermal_particles@corona
+    arrow: kinetic_instability
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal base
+    parameters: Alfven spectrum 1e-4 to 1e3 Hz
+  quantitative: false
+  hedge: speculate
+  statement: A wide-spectrum (1e-4 to 1e3 Hz) Alfven wave population at the coronal base could supply the full heating requirement through this two-stage mechanism; the amount requires a parametric frequency study.
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: corona
+    parameters: classical shear (Braginskii) viscosity ~1 m^2/s
+  quantitative: true
+  hedge: suggest
+  statement: With classical shear viscosity, Alfven wave dissipation lengths are about 1000 Mm, too long compared with the ~50 Mm scale height unless anomalous resistivity is invoked; this motivates focusing on parallel electric field generation.
+- id: C8
+  process:
+  - from: alfven_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: coronal base / solar wind
+    parameters: frequencies 10-10000 Hz vs ion resonance ~1e4 Hz
+  quantitative: false
+  hedge: suggest
+  statement: High-frequency Alfven waves are not expected to contain much power, which is problematic for ion cyclotron resonance damping models; the proposed mechanism is non-resonant and works below 1e3 Hz.
+- id: C9
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: off-limb corona near 1.04 Rsun
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Observed mostly undamped Alfven waves may be low-frequency waves, while high-frequency waves have already dissipated and do not contribute to line broadening; alternatively stratification growth may balance damping.
+evidence:
+- id: E1
+  kind: simulation
+  statement: For k=1 (0.7 Hz), the fast-wave amplitude grows rapidly then saturates near A^2=0.0025; the parallel field reaches ~3e-5 (dimensionless); a linear driven-wave code and a nonlinear MHD code agree closely but not identically.
+  uncertainty: 2000x2000 grid; deviations between codes attributed to non-linearity at A=0.05
+- id: E2
+  kind: simulation
+  statement: Fast waves and parallel electric field are generated near the density gradients (x ~ +-10) and fill the whole density ramp after about 20 Alfven times.
+  uncertainty: not stated
+- id: E3
+  kind: simulation
+  statement: For k=10 (7 Hz), the fast-wave amplitude reaches 0.01 and the parallel electric field 0.001 (dimensionless); the field is spiky.
+  uncertainty: convergence checked with 4000x4000 vs 2000x2000 resolution, match described as satisfactory
+- id: E4
+  kind: theory
+  statement: Dimensional parallel field ~0.0014 statvolt/cm gives energy density 3.7e-4 erg cm^-3 and, times Alfven speed, a flux of 1.62e5 erg cm^-2 s^-1, versus an estimated requirement of ~2e6 for an active region.
+  uncertainty: single harmonic; permittivity neglects displacement current
+- id: E5
+  kind: analysis
+  statement: The Dreicer field for ne=2e9 cm^-3, T=1 MK is 1.8e-7 statvolt/cm, about four orders below the generated parallel field.
+  uncertainty: Dreicer analysis assumes constant E while simulated Ez oscillates; modification expected
+- id: E6
+  kind: simulation
+  statement: At a fixed point, Ez oscillates as a mixture of two harmonics at the Alfven frequency and twice that frequency.
+  uncertainty: not stated
+- id: E7
+  kind: analysis
+  statement: Using an empirically constrained 1/f Alfven spectrum projected to the coronal base, the wave energy flux from 1e-4 Hz to a few 1e3 Hz is nearly equal to the 1 MK heating requirement; the semi-observational energy density at 7 Hz (2.8e-4 erg cm^-3) is close to the simulated value (3.7e-4).
+  uncertainty: spectrum observed at 0.3 AU and projected back; only two simulated frequencies; D(7 Hz)=1.56, D(0.7 Hz)~1.4e-3
+premises:
+- id: P1
+  statement: Coronal energy losses requiring compensation are about 3e5 (quiet Sun), 8e5 (coronal hole) and 1e7 (active region) erg cm^-2 s^-1.
+  source: external
+- id: P2
+  statement: Off-limb heavy-ion line broadening beyond thermal indicates mostly undamped, outward-propagating Alfven waves of ~50 km/s near 1.04 Rsun, growing with height due to stratification.
+  source: external
+- id: P3
+  statement: Observed density inhomogeneity scales in loops are 0.15-0.5 of the loop radius.
+  source: external
+- id: P4
+  statement: Kinetic particle-in-cell studies found that Alfven waves in transversely inhomogeneous plasma generate parallel electric fields (via ion polarisation drift and charge separation) that accelerate electrons, with Buneman and beam-plasma instabilities converting wave energy to particles within ~4 Alfven periods.
+  source: external
+- id: P5
+  statement: Earlier MHD studies showed the nonlinearly driven fast-wave amplitude saturates due to destructive wave interference; stronger density gradients lower and shorter wavelengths raise the saturation level.
+  source: external
+- id: P6
+  statement: An empirically constrained Alfven wave spectrum (approximately 1/f), observed at 0.3 AU, can be projected back to the coronal base.
+  source: external
+- id: P7
+  statement: Electrons enter the run-away regime when the parallel electric field exceeds the Dreicer field, since electron-ion friction falls with drift speed.
+  source: general
+- id: P8
+  statement: In the ideal linear MHD limit an Alfven wave has no parallel electric field; perpendicular to the field particles are constrained by the large classical conductivity.
+  source: general
+assumptions:
+- id: A1
+  statement: Ideal 2.5D Cartesian MHD with beta=1e-4, uniform 100 G field, density rising from 2e9 to 5 times that across a 3 Mm half-width ramp, periodic along the field, no stratification.
+- id: A2
+  statement: A purely Alfvenic, linearly polarised plane wave of amplitude A=0.05 (weakly nonlinear) is launched as the initial condition.
+- id: A3
+  statement: A putative Alfven speed of 4328 km/s is used, and the parallel-field energy is taken to be carried at the Alfven speed to form a heating flux.
+- id: A4
+  statement: Displacement current is neglected, giving a plasma permittivity dominated by the E x B drift kinetic energy term.
+- id: A5
+  statement: Dissipation of the parallel electric field (second stage) is assumed to proceed through kinetic effects as in prior kinetic simulations; it is not modelled here.
+reasoning:
+- from:
+  - P8
+  - A1
+  - A2
+  - E1
+  - E2
+  - P5
+  to: C1
+  note: Ideal Ohm's law gives Ez only if a fast wave (Vx, Bx) is generated; simulations show fast waves and Ez grow at the density gradients.
+- from:
+  - E1
+  - E3
+  - P5
+  to: C2
+  note: Comparing k=1 and k=10 runs, the driver term with spatial derivatives yields higher saturation at short wavelength.
+- from:
+  - E3
+  - E5
+  - P7
+  to: C3
+  note: Dimensional Ez compared with Dreicer field implies run-away electrons.
+- from:
+  - P4
+  - A5
+  - E6
+  to: C4
+  note: Time-varying Ez analogous to kinetic simulations where wave-particle interactions and instabilities rapidly convert wave energy to particles and heat.
+- from:
+  - E4
+  - P1
+  - A3
+  - A4
+  to: C5
+  note: Energy density of Ez times Alfven speed compared with active-region heating flux estimate.
+- from:
+  - E7
+  - P6
+  - C5
+  to: C6
+  note: Empirical spectrum flux nearly matches requirement; extrapolating the mechanism over frequencies, pending D(nu) mapping.
+- from:
+  - P2
+  to: C7
+  note: Classical viscosity dissipation length vs scale height; anomalous resistivity considered ad hoc.
+- from:
+  - P6
+  to: C8
+  note: High-frequency waves carry little power while ion resonance requires ~1e4 Hz.
+- from:
+  - P2
+  to: C9
+  note: Interpretation of undamped wave observations.
+predictions:
+- id: F1
+  statement: Mapping the energy stored in parallel electric fields versus frequency, D(nu), over 1e-4 to 1e3 Hz will determine whether the full heating requirement is met.
+  discriminates:
+  - mode_conversion
+  - particle_acceleration
+  observable: numerical theoretical spectrum D(nu)
+- id: F2
+  statement: Alfven waves seen through Doppler line broadening are low-frequency ones; high-frequency waves that heat would not contribute to observed broadening.
+  discriminates:
+  - mode_conversion
+  - ion_cyclotron_resonance
+  observable: nonthermal line broadening vs frequency content
+diagnostics:
+- id: D1
+  quantity: nonthermal line width (off-limb heavy-ion lines, e.g. Si VIII)
+  result: broadening beyond thermal, ~50 km/s near 1.04 Rsun, interpreted as mostly undamped outward Alfven waves; used to set amplitude A=0.05
+  discriminates: []
+limitations:
+- by: author
+  statement: Only two frequencies (0.7 and 7 Hz) were simulated; the amount of dissipated energy across the spectrum is unknown until a full parametric study is done.
+- by: author
+  statement: Ideal MHD cannot accelerate particles or produce Ohmic heating; the dissipation stage requires kinetic treatment not performed here.
+- by: author
+  statement: The Dreicer analysis assumes a constant field whereas the simulated field is time-varying, so modification is expected.
+- by: author
+  statement: Parameter space is large; no full parameter investigation, density gradient fixed from observations and Alfven speed putative.
+- by: author
+  statement: The source spectrum of Alfven waves in the solar atmosphere is unknown since magnetic fields above the transition region cannot be observed remotely.
+- by: extractor
+  statement: No gravitational stratification, periodic domain, 2.5D geometry; heating requirement compared with active-region values while the setup mimics a plume or loop footpoint.
+missing:
+- field: observations (new)
+  reason: not_stated
+overflow: []

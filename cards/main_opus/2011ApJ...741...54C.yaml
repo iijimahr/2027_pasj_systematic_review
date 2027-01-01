@@ -1,0 +1,446 @@
+schema_version: '0.2'
+card_id: 2011ApJ...741...54C
+variant: heavy
+paper_type:
+- theory
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@subsurface
+    arrow: wave_excitation
+    to: kink_wave@photosphere
+  - from: kink_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: open flux tubes of cool main-sequence stars and giants (Sun as calibrator)
+    parameters: Q = alpha rho v_perp^3 / lambda_perp, alpha0 = 0.5, h = 0.5, theta = 1/3
+  quantitative: true
+  hedge: assert
+  statement: Convection-driven transverse (kink/Alfven) waves propagate up open flux tubes, partially reflect, develop into MHD turbulence and dissipate, providing the heating that can produce a hot corona in open flux tubes of cool stars.
+  loc:
+    sec: 2.2, 6
+    fig: '3'
+    eq: 14-15
+    page: 4, 19
+  quote_sha256: 438277a5da613f3699879c028426cee262d320185e4c3bcf4fcef08b23714501
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: G and K dwarfs including the Sun
+    parameters: mass flux set by TR energy balance; u_inf = V_esc
+  quantitative: true
+  hedge: assert
+  statement: Winds of G and K dwarf stars (including the Sun) are driven mainly by gas pressure from turbulence-heated hot coronae; the mass loss rate is set by the heat flux deposited at the transition region minus conductive losses.
+  loc:
+    sec: 3.1, 5.2, 6
+    fig: '11'
+    eq: '26'
+    page: 5-6, 17, 19
+  quote_sha256: 04a6bd07f0cfa9e1277a366e6c610451a1258fa323a45d06f7b4923379d1a57d
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: luminous red giants (L > ~50 Lsun) with cool extended chromospheres
+    parameters: negligible damping below critical point; wave amplitudes exceed sound speed
+  quantitative: true
+  hedge: assert
+  statement: In high-density atmospheres of luminous giants, turbulent heating is balanced by radiative cooling so no hot corona forms, and the cool outflow is supported mainly by Alfven wave pressure.
+  loc:
+    sec: 3.2, 5.2, 6
+    fig: 4, 11
+    eq: 31-33
+    page: 7, 17, 19
+  quote_sha256: 3a3bb92001b97b3bb8c18f7ff5ffa8d678b1a9ef3ad8f30d54d92afe8ace2789
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: radiative_cooling
+    to: radiation@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: cool-star atmospheres
+    parameters: Q vs max radiative cooling rate; density where M_A ~ 1
+  quantitative: true
+  hedge: assert
+  statement: Whether a hot corona forms is determined by whether the turbulent heating rate, as a function of density, crosses the maximum radiative cooling boundary; the Sun crosses it, a representative giant does not.
+  loc:
+    sec: '3.2'
+    fig: '4'
+    eq: '20'
+    page: '7'
+  quote_sha256: 701f5958f941f219ea46d08954bff44be03c9c1abed52f7a3329af6ca9f69e21
+- id: C5
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: cool main-sequence stars and giants (47 stars)
+    parameters: chi2 = 0.650 vs 1.131-3.768 for empirical scaling laws
+  quantitative: true
+  hedge: assert
+  statement: The combined hot (gas pressure) plus cold (wave pressure) Alfven-wave/turbulence model, without arbitrary normalization, reproduces measured mass loss rates of 40 comparisons better than published empirical scaling laws.
+  loc:
+    sec: 5.2, 6
+    fig: '10'
+    eq: 35, 43
+    page: 15-16, 19
+  quote_sha256: c94b2f05caa3604dd36b64ab3153488ea7603071686dc8558fb3e7c54a0069cd
+- id: C6
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: main-sequence stars, hot coronal regime
+    parameters: alpha and h fixed, F_H,TR >> F_cond
+  quantitative: true
+  hedge: suggest
+  statement: Under simplifying assumptions the coronal mass loss rate scales as the photospheric Alfven wave flux to the 12/7 power and the filling factor to the (4+3 theta)/7 power, steeper than linear.
+  loc:
+    sec: 3.1, 5.3
+    fig: '13'
+    eq: '45'
+    page: 6, 18
+  quote_sha256: 960010284e13556544d14671f1d624ded432d729ae2045b0576ddda3f121b303
+evidence:
+- id: E1
+  kind: analysis
+  statement: Model mass loss rates compared with measured rates for 47 stars (40 comparisons); mean squared log deviation chi2 = 0.650 for the standard model versus 1.131 to 3.768 for five empirical scaling laws.
+  uncertainty: chi2 < 1 means on average within an order of magnitude; three test-case stars excluded
+  loc:
+    sec: '5.2'
+    fig: '10'
+    eq: '43'
+    page: 15-16
+  quote_sha256: c434c68ac4547073a01fad9053616ee5c42c04eae4d93ae4be8970160bd8235f
+- id: E2
+  kind: analysis
+  statement: For the Sun the model gives TR density ~5e-16 g/cm3, TR heating ~4e-5 erg/cm3/s and mass loss ~3.5e-14 Msun/yr, consistent with the observed 2-3e-14 Msun/yr; hot/cold ratio ~20.
+  uncertainty: depends on f* = 0.001, alpha0 = 0.5, theta = 1/3, h = 0.5
+  loc:
+    sec: 3.1, 3.3
+    fig: ''
+    eq: 22-26
+    page: 6, 8
+  quote_sha256: eecb004b093f73162fe9222bd7c8b3010bab3ade65c74872d3bb91f3e5dc2600
+- id: E3
+  kind: analysis
+  statement: Hot-to-cold mass loss ratio is large for dwarfs (dominated by hot coronae) and falls to ~0.1-3 for giants above ~10 Lsun; above ~50 Lsun the hot coronal contribution disappears and wave pressure dominates.
+  uncertainty: based on approximate combination formula with exp(-4 M_A,TR^2) suppression
+  loc:
+    sec: 3.3, 5.2
+    fig: '11'
+    eq: '35'
+    page: 8, 17
+  quote_sha256: adc831de3e23df1a9d5b839b1f81e6210cb25f004b6d7339fa413f03dbfdc956
+- id: E4
+  kind: analysis
+  statement: 'Parameter tests: varying theta changes chi2 little; h = 3 gives better fit (0.504) but is outside solar range; ZAMS convective turnover time doubles chi2 (1.575); simple sum of hot and cold gives 0.703.'
+  uncertainty: single least-squares metric
+  loc:
+    sec: '5.2'
+    fig: ''
+    eq: ''
+    page: '16'
+  quote_sha256: b621c4ad79bf763449f72956579a909ef38a4e059b8fa8426eccb845897c4578
+- id: E5
+  kind: observation
+  statement: 'Compilation of 29 stars with Zeeman-broadening magnetic data: B*/Beq has q-weighted mean 1.13 (sd 0.25) for slow rotators; filling factor declines with Rossby number with envelope fits fmax ~ Ro^-2.5 and fmin ~ Ro^-3.4.'
+  uncertainty: quality factors q = 1-4; correlations with Prot and Bode's law not strong
+  loc:
+    sec: '4'
+    fig: 5, 7
+    eq: 6, 38-39
+    page: 9-11
+  quote_sha256: 2614d047fe2448993fe0b383cdd67a4a63803986d23ff5a01a3c63091f4a1082
+- id: E6
+  kind: analysis
+  statement: Filling factors needed to match observed mass loss (femp) follow fmin as a function of gravity-modified Rossby number, taken as circumstantial evidence that fmin approximates the open-flux filling factor.
+  uncertainty: no femp found for EV Lac and 89 Her within 1e-5 to 1
+  loc:
+    sec: '5.2'
+    fig: '9'
+    eq: ''
+    page: '13'
+  quote_sha256: 1851c11d280790f317149cbb469d7647becb20ad53c646a87f4636598f2fec49
+- id: E7
+  kind: analysis
+  statement: Model underpredicts mass loss of the flare M dwarf by at least four orders of magnitude and fails for the F supergiant; moderately rotating K dwarfs are underpredicted by factor 10-20 with fmin.
+  uncertainty: using measured f* (3-20 times larger) would improve agreement
+  loc:
+    sec: '5.2'
+    fig: '10'
+    eq: ''
+    page: 14-15
+  quote_sha256: 57a6d3920759da7bf33ddeadf6d2c8073d406cf88ba04b33b74ee6c3810c1018
+- id: E8
+  kind: analysis
+  statement: For an evolving solar-mass star, predicted mass loss declines roughly as t^-1.1 between 0.2 and 7 Gyr, shallower than t^-2 inferred from astrospheric measurements.
+  uncertainty: depends on adopted rotational evolution (Prot ~ t^0.54)
+  loc:
+    sec: '5.3'
+    fig: '14'
+    eq: ''
+    page: '18'
+  quote_sha256: 67a06a6ab394dcfd952442679a15d528b203fa6f1ee10989258ae551bb6c09b1
+premises:
+- id: P1
+  statement: When a stellar atmosphere is filled with magnetic flux tubes, convectively driven transverse kink-mode oscillations are the dominant carrier of wave energy; numerical models give photospheric kink-wave fluxes vs Teff and log g.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.1'
+    fig: '2'
+    eq: 7-10
+    page: '3'
+  quote_sha256: f59e3b82a63f2990094f708e52a99d6bd590d8f4e13d599fdd9a8e656c4fbf77
+- id: P2
+  statement: MHD turbulence requires counter-propagating Alfven wave packets; the turbulent heating rate scales as rho v_perp^3 / lambda_perp with efficiency depending on reflection.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: 14-16
+    page: '4'
+  quote_sha256: 840067caf5e15aeb623cf60977414fb4077fe67424acd60da6d932b90510c169
+- id: P3
+  statement: The solar wind mass flux is set by the energy balance at the transition region (heating, conduction, gravitational and kinetic energy).
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: 24-26
+    page: '5'
+  quote_sha256: 2737570f0047e99db32bb92dc7a49cdd3960b1e440f56e659b5894fee1fde011
+- id: P4
+  statement: Alfven wave pressure is a nondissipative ponderomotive force that can impart strong bulk acceleration when wave flux is large; analytic critical-point solutions exist for cold wave-driven winds.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: '31'
+    page: '7'
+  quote_sha256: 31afba47cfbb6cd15091c0490804824bc324f09e80073ecdfe85e282c67117f9
+- id: P5
+  statement: Self-consistent turbulence-driven solar wind models reproduce many observations; they provide TR heating 1.5-4e-5 erg/cm3/s and TR heat flux 8e5-3e6 erg/cm2/s used to calibrate h.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 3.1
+    fig: ''
+    eq: '28'
+    page: 1, 5-6
+  quote_sha256: e234e6c9aa1e64204012c4c2a7c932870b536c5fca1c984506469a3042132f54
+- id: P6
+  statement: Solar photospheric field is concentrated in near-equipartition flux tubes (~1400 G) with filling factor 0.1-1%; photospheric Alfven wave flux ~1.5e8 erg/cm2/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.1, 3.1
+    fig: ''
+    eq: ''
+    page: 3, 6
+  quote_sha256: 10bb834126ca96774814a63614f3ea56c5d6052046125f44d760726533538fc7
+assumptions:
+- id: A1
+  statement: Only Alfven waves and turbulence are considered as energy and momentum sources; other mechanisms are deliberately excluded.
+  loc:
+    sec: '2'
+    page: '2'
+  quote_sha256: 788f17e3ac56098dd101cce04b98e60c92e5c58df54afe58dd99c480cab756e9
+- id: A2
+  statement: Wave action is conserved without damping close to the star; linear reflection produces downward waves with a low-frequency reflection coefficient.
+  loc:
+    sec: '2.2'
+    eq: 13, 16
+    page: '4'
+  quote_sha256: 49fdd7a0d06bd5b5f45b2b3827e97beb4bbaf65984a26e37b7b927db26ff3646
+- id: A3
+  statement: Just below the TR, heating equals the maximum optically thin radiative loss; TR filling factor f_TR = f*^theta with theta = 1/3.
+  loc:
+    sec: '3.1'
+    eq: 19-20
+    page: '5'
+  quote_sha256: 552dd49ee0222bfd2d1ed75d39e85f175d82e6786b4f29a9ade02299733e8049
+- id: A4
+  statement: Terminal wind speed equals escape speed; TR radius equals stellar radius; dimensionless factor h is a single constant (0.5) calibrated on the Sun.
+  loc:
+    sec: 3.1, 6
+    eq: 26, 28
+    page: 5-6, 19
+  quote_sha256: 4c5e7c7c2d76c724884645f00ad5a02c9977decb23055dca27b62633b373b3e5
+- id: A5
+  statement: Hot and cold mass loss are combined approximately by summing with suppression factor exp(-4 M_A,TR^2) on the hot term.
+  loc:
+    sec: '3.3'
+    eq: '35'
+    page: '8'
+  quote_sha256: 4108d51e633a74fbea37bc2d008c4534013d2fc6ea86305b0410ae75ea152ecf
+- id: A6
+  statement: Lower envelope of measured filling factors vs Rossby number is a proxy for open-flux filling factor; basal floor 1e-4.
+  loc:
+    sec: '4'
+    eq: '38'
+    page: '12'
+  quote_sha256: 8525d5aff4e7cf2fef512e16fe5775e59a6f9d9bdaa1143ee274b5faa2385dbb
+reasoning:
+- from:
+  - P1
+  - P2
+  - A2
+  - P6
+  to: C1
+  note: Photospheric kink-wave flux is propagated by wave action conservation; reflection-dependent turbulent heating formula gives coronal heating.
+- from:
+  - P3
+  - P5
+  - A3
+  - A4
+  - E2
+  to: C2
+  note: TR energy balance with turbulent heat flux yields mass loss; solar calibration and dwarf hot/cold ratios support gas-pressure driving.
+- from:
+  - P4
+  - A2
+  - E3
+  to: C3
+  note: Where heating stays below radiative cooling boundary, critical-point wave-pressure solution gives mass loss; giants show cold-dominated ratios.
+- from:
+  - A3
+  - E3
+  to: C4
+  note: Density scaling of Q (rho^1/2 to rho^9/4) compared with cooling boundary; transition location determined by density where M_A ~ 1.
+- from:
+  - E1
+  - E4
+  - E6
+  - A5
+  - A6
+  to: C5
+  note: Forward model with fmin(Ro) and no free normalization compared with 47 stars; chi2 lower than scaling laws.
+- from:
+  - A4
+  - P5
+  to: C6
+  note: Analytic combination of Eqs. 22-28 with fixed alpha and h.
+predictions:
+- id: F1
+  statement: Main-sequence mass loss rates as a function of Teff and rotation period, with strong mass loss continuing up to Teff ~9000 K due to basal filling factor.
+  discriminates:
+  - turbulent_dissipation
+  - thermal_pressure_acceleration
+  observable: mass loss rates of main-sequence stars vs Teff and Prot
+- id: F2
+  statement: Mass loss of a solar-mass star declines approximately as t^-1.1 for ages 0.2-7 Gyr.
+  discriminates:
+  - thermal_pressure_acceleration
+  observable: astrospheric mass loss rates of solar analogs vs age
+- id: F3
+  statement: Transition from gas-pressure-driven to wave-pressure-driven winds occurs for giants above ~50 Lsun where TR Mach number approaches unity.
+  discriminates:
+  - thermal_pressure_acceleration
+  - wave_pressure
+  observable: presence of hot corona/X-rays and mass loss rates of luminous giants
+diagnostics:
+- id: D1
+  quantity: stellar mass loss rate (astrospheric Lya absorption and other methods)
+  result: model chi2 = 0.650 vs >= 1.131 for empirical scaling laws
+  discriminates:
+  - thermal_pressure_acceleration
+  - wave_pressure
+  loc:
+    sec: '5.2'
+    fig: '10'
+    page: '16'
+  quote_sha256: beaa7b57641fd2841defcde699bd7c25e55280d7af8b62facd5b7ad9f1cce53b
+- id: D2
+  quantity: photospheric magnetic filling factor from Zeeman broadening
+  result: f* declines with Rossby number roughly as Ro^-2.5 to Ro^-3.4
+  discriminates: []
+  loc:
+    sec: '4'
+    fig: '7'
+    page: '11'
+  quote_sha256: 8254f754c9befb3e4f9f4f8a3941afb3cf43fdfb2888b1729c69d9d9c7d96cd9
+- id: D3
+  quantity: TR number density vs rotation period
+  result: Sun's computed n_TR larger than more active dwarfs, contrasting X-ray density trends (attributed to closed-field dominance)
+  discriminates: []
+  loc:
+    sec: '5.2'
+    fig: '12'
+    page: '17'
+  quote_sha256: 03e9734a66eea6e1c37d82f546f5c16a8a85829cbced0521481959481ec3633f
+limitations:
+- by: author
+  statement: Simplified scaling laws rather than self-consistent solutions of mass, momentum and energy equations; reliance on approximate factors h and theta.
+- by: author
+  statement: Critical points and boundary conditions of time-steady wind not treated; temperature profile not computed.
+- by: author
+  statement: Other processes (acoustic/longitudinal waves, flares, CMEs, pulsations, radiative driving) are excluded; model fails for flare M dwarf and F supergiant.
+- by: author
+  statement: Zeeman measurements do not directly give open-flux filling factor; closed regions likely dominate.
+- by: author
+  statement: Photospheric wave flux sensitive to mixing length, B*/Beq and metallicity.
+- by: extractor
+  statement: Coronal heating mechanism is adopted phenomenologically (cascade rate), not tested against alternatives; agreement is with mass loss rates only.
+missing: []
+overflow: []

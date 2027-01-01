@@ -1,0 +1,381 @@
+schema_version: '0.2'
+card_id: 2010ApJ...722.1013D
+variant: heavy
+paper_type:
+- observation
+- analysis
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: footpoints of active region (plage-related) coronal loops
+    parameters: upflow 50-150 km/s, few % of background brightness, quasi-period 5-12 min
+  quantitative: true
+  hedge: suggest
+  statement: Quasi-periodic propagating disturbances in plage-associated coronal loops are compatible with faint, high-speed upflows recurring quasi-periodically, rather than uniquely with propagating slow-mode waves.
+  loc:
+    sec: Abstract; 7
+    fig: 4, 6
+    eq: ''
+    page: 1, 11
+  quote_sha256: e3c2b6fa088434a42058cf76d72ce7899615698bb1ae0cae64ed5cd468e6e8e4
+- id: C2
+  process:
+  - from: slow_wave@corona
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: plage-related active region loop footpoints
+    parameters: line width oscillation ~1.5 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Line-width oscillations in phase with intensity, velocity and blueward asymmetry across a range of temperatures are hard to reconcile with sound waves in an isothermal medium and pose a challenge to wave models.
+  loc:
+    sec: 3, 6
+    fig: '4'
+    eq: 2, 3
+    page: 4, 9
+  quote_sha256: c592b81f1b7de6ff622bf39a788edd91c8bc52bbc57f79c6ef890c1cb926c56d
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: loop footpoints
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: The upflows are associated with chromospheric jets (spicules) whose plasma is partially and rapidly heated to coronal temperatures at low heights, supplying hot plasma to the corona.
+  loc:
+    sec: Abstract; 6
+    fig: ''
+    eq: ''
+    page: 1, 11
+  quote_sha256: f1d81ff13d15f5f5950372408136eb5f66a5f54a995484a067b61dc6cb889a51
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: loop footpoints
+    parameters: photospheric timescales 4-15 min
+  quantitative: false
+  hedge: speculate
+  statement: The upflows may be driven stochastically by reconnection caused by photospheric motions altering small-scale field, in the chromosphere or transition region; photospheric timescales would make quasi-periodicity natural.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: f5773a20f8f513bbfd94196b57c6d7ce9f811cdaf1493e0a6c0fe95b79144b43
+- id: C5
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: polar plumes, coronal holes (roots of fast wind)
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Propagating disturbances on polar plumes may also be driven upflows rather than waves, and a similar mechanism may operate at the roots of the fast solar wind.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 74f695b480b4049fd6b5eb321d53b2849e7b9053a4973d0490406ffaab813787
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: shock_dissipation
+    to: acoustic_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: loops
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Rapid heating of upflowing plasma could launch both conduction fronts and sound waves alongside flows, but flows are believed to dominate the oscillations in this dataset.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 4aafa819859798a93c3abdcdd18f97c1df647cb34e4a99cd3603be6a89b5b21e
+evidence:
+- id: E1
+  kind: observation
+  statement: EUV spectrograph sit-and-stare timeseries (3 h) of an active region loop footpoint show in-phase oscillations of a few percent in peak intensity and a few km/s in Doppler velocity and line width, with blueward asymmetry (75-125 km/s) peaking with line width, in lines formed ~1.2-2.5 MK.
+  uncertainty: Correlation not perfect but significant; single-pixel S/N ~20, summed ~45; pointing jitter 1-2 arcsec
+  loc:
+    sec: '3'
+    fig: 2, 3, 4
+    eq: ''
+    page: 3-4
+  quote_sha256: 0f782740e572a2d9ddf6abbeea75830c14b816fe51e2f2977c71790253c05109
+- id: E2
+  kind: analysis
+  statement: Wavelet analysis shows significant quasi-periodicity of 5-12 min in intensity, velocity, width and R-B asymmetry.
+  uncertainty: 95% significance against red noise background
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '5'
+  quote_sha256: 0fc3aed5f5dc485dd617daf3e1cb5070db29425e1cbb30c266843b30464c06a4
+- id: E3
+  kind: simulation
+  statement: Monte Carlo forward model of a stationary Gaussian plus a periodically recurring faint blueshifted Gaussian reproduces amplitudes and imperfect correlations of observed single-Gaussian fit parameters; parameter survey allows only amplitudes 3-8% and offsets 30-50 km/s, and no solution at ~10 km/s offsets.
+  uncertainty: Depends on S/N and assumed widths; no solutions for widths <20 or >35 km/s; perfectly periodic driver assumed
+  loc:
+    sec: '4'
+    fig: 6, 7
+    eq: '1'
+    page: 5-7
+  quote_sha256: 36430e15921241b347a55129a588965bfe806abace3b7a9db13bb5c1e64c829d
+- id: E4
+  kind: analysis
+  statement: Asymmetry-guided double-Gaussian fits find a second component of amplitude 6-8%, velocity 45-65 km/s and width 25-35 km/s in the spectroheliogram; in the timeseries its intensity modulates while velocity stays at 35-60 km/s.
+  uncertainty: Double fits for weak components are poorly constrained and sensitive to initial guesses
+  loc:
+    sec: '5'
+    fig: 8, 9, 10
+    eq: ''
+    page: '8'
+  quote_sha256: f2b37b0c6f19508b1207fe186ccf19b286bbe98be4c3ff2363abffdeb0868d6d
+- id: E5
+  kind: analysis
+  statement: If line-width oscillations of ~1.5 km/s were thermal, temperature changes of ~0.66 MK would be needed, which would drastically change intensities, not observed.
+  uncertainty: Order-of-magnitude estimate
+  loc:
+    sec: '6'
+    fig: ''
+    eq: 2, 3
+    page: '9'
+  quote_sha256: 67f2bde90e3c4d7151642ee7cd0ee10c6d02964ba21244b77e845e4e9d7a9611
+- id: E6
+  kind: simulation
+  statement: Adding stochastic upflow events (100 s lifetime, 10% intensity, 70 km/s) to EUV images yields quasi-periodic signals and propagating detections in 15-50% of realizations with standard oscillation-detection tools, though no waves are present.
+  uncertainty: Preliminary; depends on event amplitude, significance level and use of running differences
+  loc:
+    sec: '6'
+    fig: '11'
+    eq: ''
+    page: 10-11
+  quote_sha256: 3f238b79d9a662391a948726f948cdb776b5580e38b29f298effbda69ea3dc88
+premises:
+- id: P1
+  statement: Faint high-speed upflows are ubiquitous at footpoints of coronal loops in active regions and quiet Sun, linked to blueward asymmetries, propagating disturbances and recurring spicules.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 608aae949c04b9fbcbe98b121ee173dae3dcfd0a9061bad9f74a658ac5da5d81
+- id: P2
+  statement: Propagating quasi-periodic disturbances in coronal loops have been widely interpreted as slow magnetoacoustic waves, partly because of 3-min oscillations from sunspots and lack of spectroscopic evidence for fast flows.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: e83e87adebf366f9d48fee2cb7a73fa4656b40f13d4631f240085881c9c3b058
+- id: P3
+  statement: Chromospheric type II spicules show a clear decrease of density with height.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 22987e3bd9ce5c0d43498b93192f345ff15b522c9f7befa684d3162af942918e
+- id: P4
+  statement: Thermal line width relates to temperature through 2kT/m; temperature changes from sound waves produce phase shifts between lines of neighboring ionization stages.
+  source: general
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: '2'
+    page: '9'
+  quote_sha256: a9a038565a613d959b05940b743bc7aeec127c6c1ba77857eae31808aa0087ca
+assumptions:
+- id: A1
+  statement: Line profile is modelled as a steady Gaussian plus a faint second Gaussian whose intensity varies periodically (period 12 min, half-period 6 min) with constant amplitude.
+  loc:
+    sec: '4'
+    fig: '6'
+    eq: '1'
+    page: '5'
+  quote_sha256: 3586f6f04cb8a0b863220a037d14ed58b560fb32d523aa91ecf04a22ef9931c6
+- id: A2
+  statement: Red-minus-blue asymmetry in 75-125 km/s range is interpreted as excess upflowing material.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: a3f382d7e54fa05e2e4ff1cf6acd47ecd7f423769b6edb2e5e7c8f16835cbf93
+- id: A3
+  statement: Stochastic upflow events occur randomly at granular timescale with properties deduced from the spectra.
+  loc:
+    sec: '6'
+    fig: '11'
+    eq: ''
+    page: '10'
+  quote_sha256: 144e681a2ae68b8a27a6e73a5f99caa77e3b7dbb51b6a4e6593820178b93ce3b
+reasoning:
+- from:
+  - P1
+  - E1
+  - E2
+  - E3
+  - E4
+  - A1
+  - A2
+  to: C1
+  note: Correlated moments and asymmetries reproduced by faint recurring blueshifted component; double fits detect it directly.
+- from:
+  - E1
+  - E5
+  - P4
+  - E3
+  to: C2
+  note: Width oscillations too large for thermal origin, in phase across temperatures; wave-required offsets (~10 km/s) excluded.
+- from:
+  - P1
+  - P3
+  to: C3
+  note: Association with spicules and preliminary multi-instrument data of heating to coronal temperature.
+- from:
+  - P1
+  - E2
+  to: C4
+  note: Photospheric timescales match quasi-periods; driver unknown.
+- from:
+  - P1
+  - E6
+  to: C5
+  note: Similarity of plume disturbances to loop disturbances; not analysed spectroscopically here.
+- from:
+  - E1
+  to: C6
+  note: Speculation on coexisting conduction fronts and sound waves.
+predictions:
+- id: F1
+  statement: Distinguishing flows from waves requires […]; imaging alone cannot discriminate.
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+  observable: intensity, Doppler shift, line width and R-B asymmetry correlations
+- id: F2
+  statement: If flows dominate, clean oscillations should be absent in plage loops and quasi-period should vary strongly between locations; non-periodic disturbances should dominate.
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+  observable: periodicity and coherence of propagating disturbances
+- id: F3
+  statement: Spectroscopic analysis of polar plumes or equatorial coronal holes should reveal similar profile asymmetries if upflows also drive plume disturbances.
+  discriminates:
+  - mass_energy_advection
+  observable: blueward asymmetries in plume/coronal hole spectra
+diagnostics:
+- id: D1
+  quantity: Red-minus-blue line profile asymmetry
+  result: Blueward asymmetry at 75-125 km/s oscillates in phase with line width and intensity
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: ''
+    page: '4'
+  quote_sha256: d4fdbb04792a35b5f01e134a0c4092f422c332e9b235e933ce11e7e9e6165157
+- id: D2
+  quantity: Nonthermal line width oscillation
+  result: ~1.5 km/s in phase with intensity and Doppler shift; not explained by thermal changes
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+  loc:
+    sec: 3, 6
+    fig: '4'
+    eq: '3'
+    page: 4, 9
+  quote_sha256: 8626b1262d8dc2c66afba403570e418cc848af0a4759d5b5837d1fd8eb98f842
+- id: D3
+  quantity: Doppler shift and intensity phase across temperatures
+  result: In phase for Fe XII, XIII, XIV lines
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: ''
+    page: '4'
+  quote_sha256: 85f519b1df599a80b2687c9bec34f3e251bb7c598b0f29424ffb802a535a93ab
+limitations:
+- by: author
+  statement: Only one active region observed; scenario not claimed to explain all reported coronal sound waves.
+- by: author
+  statement: Forward model assumes perfectly periodic, constant-amplitude upflow component; should not be overinterpreted.
+- by: author
+  statement: Cannot determine whether the two components lie on neighbouring field lines or are widely separated along line of sight.
+- by: author
+  statement: Driver of upflows and their density/velocity evolution with height are not modelled.
+- by: author
+  statement: Uncorrectable pointing jitter may be a secondary cause of some quasi-periodicities.
+- by: extractor
+  statement: Heating energetics of the upflows are not quantified; wave models with synthetic observables are not tested.
+missing:
+- field: energy flux estimates
+  reason: not_stated
+overflow: []

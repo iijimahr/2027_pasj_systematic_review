@@ -1,0 +1,349 @@
+schema_version: '0.2'
+card_id: 2021ApJ...921L..20P
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, edges of network flux lanes
+    parameters: cancelation rate ~1e18 Mx/hr; 52 campfires
+  quantitative: true
+  hedge: suggest
+  statement: Magnetic flux cancelation at neutral lines is the fundamental process that forms and triggers most campfires, by building and triggering the eruption of tiny cool-plasma flux ropes analogous to pre-jet minifilaments.
+  loc:
+    sec: Abstract; 3.3; 4
+    fig: 2, 3
+    eq: ''
+    page: 1, 7, 10
+  quote_sha256: edddbe014d1d47403aeabdd9aef6d026014ee6fe54d0d88ffa1933f4fb84baff
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun corona, campfire heights 1000-5000 km
+    parameters: free energy 1e26-1e27 erg, B ~20 G assumed; T 0.5-2.5 MK
+  quantitative: true
+  hedge: suggest
+  statement: Campfires contain sufficient free magnetic energy (1e26-1e27 erg) to heat the quiet-Sun corona locally to 0.5-2.5 MK, consistent with their emission measure, and are plausibly small-scale reconnection events.
+  loc:
+    sec: 3.5; 4; 5
+    fig: 11, 12
+    eq: ''
+    page: 9-11
+  quote_sha256: 1ee9737c58fdc8a82811c84f9faa782b070c7c88fb051358f7e54b4262e98e58
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: The tiny flux ropes are most probably created by small-scale flux cancelation, plausibly driven by photospheric random convective flows; the visible cancelation is conjectured to be submergence of lower reconnected loops.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 9-10
+  quote_sha256: e613b572b6c3a09efa750fb388abdc6bfd776f0d424c86f6906c916a1f293b65
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun and generally solar atmosphere
+    parameters: cool plasma in 41 of 52 campfires
+  quantitative: true
+  hedge: suggest
+  statement: Small magnetic flux ropes (cool-plasma structures) may be ubiquitous in the solar atmosphere, not limited to jets and CME eruptions; in campfires their eruptions are mostly confined at the base of closed field.
+  loc:
+    sec: Abstract; 4; 5
+    fig: ''
+    eq: ''
+    page: 1, 10
+  quote_sha256: 470a8ab1c4ce096eead95147ad6d9d6433a4a0150672dfb88a0fb271513ad630
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: campfires lacking clear cool plasma
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Alternatively, reconnection could directly generate some campfires without flux ropes, possibly for the few events lacking a clear cool-plasma structure.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: d41f3e5956fd6ba92d5be8674a6dc853066b35b7a1f62386a9448ed3960784ef
+evidence:
+- id: E1
+  kind: observation
+  statement: 52 campfires at 44 locations, manually identified in high-resolution EUV 174 A images, are all located above magnetic neutral lines at edges of network flux lanes; 40 of 52 (77%) show discernible flux cancelation.
+  uncertainty: manual selection resembling press-release examples; some cases ambiguous (weak flux or canceling flux a few pixels away); magnetogram noise ~7 G
+  loc:
+    sec: 3.5; 4
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: e169192f235f22fa11b6de296e957a0b6fc33354939999fc8e0877f867cde681
+- id: E2
+  kind: observation
+  statement: Most campfires (41 of 52, 79%) are accompanied by a cool-plasma structure at their base along the neutral line; only 2 events show none.
+  uncertainty: cool plasma may be undetectable in smaller events
+  loc:
+    sec: 3.2; 4
+    fig: 2, 5-10
+    eq: ''
+    page: 7, 9
+  quote_sha256: 6b389be8741073950a2cae37ae7627fd81b967110a23a971310badfec68553d6
+- id: E3
+  kind: observation
+  statement: In a detailed example, a cool structure (8000 km x 1300 km) rises before the brightening appears at its root and later erupts; minority flux decreases continuously and a second campfire follows at the same neutral line.
+  uncertainty: EUI-AIA timing offset 3.2 min corrected
+  loc:
+    sec: 3.2; 3.3
+    fig: 2, 3
+    eq: ''
+    page: '7'
+  quote_sha256: 49d0e17b10a5e058f4a29442de697fa4b99d61f7ab3849e6768b00bc5c4ecb15
+- id: E4
+  kind: analysis
+  statement: Flux cancelation rate at campfire base ~1.0e18 Mx/hr in the detailed example; other examples 0.4-3.6e18 Mx/hr, similar to quiet-Sun and coronal-hole jets and lower than active region jets (~1e19).
+  uncertainty: best-fit line to integrated flux; box chosen so no opposite flux crosses
+  loc:
+    sec: 3.3; 4
+    fig: 3, 5-10
+    eq: ''
+    page: 7, 9
+  quote_sha256: d8d009d6ebf55b9b056152a399bbd303a0faf3b1e143163335028b03e11705de
+- id: E5
+  kind: analysis
+  statement: Differential emission measure from six EUV channels shows campfires with emission mostly at ~0.5-2.5 MK; some show EM up to 1-4 MK, others barely any above log T 6.5.
+  uncertainty: DEM inversion; few events analysed
+  loc:
+    sec: '3.4'
+    fig: 11, 12
+    eq: ''
+    page: 7-8
+  quote_sha256: 4b4980abfb298c99abd17cb648852722e837a7f5ac66541360815e719731387f
+- id: E6
+  kind: analysis
+  statement: Mean length 5400 +/- 2500 km, width 1600 +/- 640 km, duration 13.2 +/- 30 min (median 6 min); 40 events last <10 min, up to 198 min; categories loop-like, dot-like, jet-like, complex.
+  uncertainty: uncertainty of the mean from three repeated measurements; sizes above ~400 km resolution
+  loc:
+    sec: '3.5'
+    fig: '4'
+    eq: ''
+    page: '9'
+  quote_sha256: 787ecd876b83a6de30bfb4a37bc8da917d85e81f78ddae5759e1e7a48532dff9
+- id: E7
+  kind: analysis
+  statement: Free magnetic energy estimated as B^2 V / 8pi with B ~20 G and volumes from sizes gives 1e26-1e27 erg.
+  uncertainty: 'crude: no measured coronal field, projected sizes'
+  loc:
+    sec: '3.5'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 1b2893c74bf857cde50a1cb59b13756cfa5192971c9f492624e8b406b7322351
+- id: E8
+  kind: observation
+  statement: Some campfires recur from the same neutral line, each time with a cool-plasma structure.
+  uncertainty: ''
+  loc:
+    sec: '4'
+    fig: 3, 10
+    eq: ''
+    page: '9'
+  quote_sha256: ab362d9c75a3aa7394d86b92902476e412c4981128560eea7c135204377a336f
+premises:
+- id: P1
+  statement: Flux cancelation at neutral lines builds and triggers minifilament eruptions that drive coronal jets.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.3; 4
+    fig: ''
+    eq: ''
+    page: 7, 10
+  quote_sha256: 8680427faada285f7698eff36bc1575a971cbd546dc28d1883005d1de6bf8fc1
+- id: P2
+  statement: Flux ropes/filaments can be formed by flux cancelation (reconnection with submergence of lower loops).
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 6c1162f07a50905f35559b582df4b61f31b85747064d9a1351ec59f6aa25c71b
+- id: P3
+  statement: MHD modelling attributes campfires mostly to component reconnection heating the quiet corona to 1 MK or more, with flux ropes in only one of seven modelled events.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4
+    fig: ''
+    eq: ''
+    page: 2, 10
+  quote_sha256: 96db72254e0c125468dbdf42791727048f7967ff8be9856931938113cb1cadc1
+- id: P4
+  statement: Campfires are small, short-lived coronal brightenings rooted at chromospheric network boundaries at heights 1000-5000 km.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: c0f24042a4a1bb78129b248daa61391f1074d97419139743cd90e3057b7e95e4
+- id: P5
+  statement: Reconnection could also directly generate jets without flux ropes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 06d0789655e9d826e3a3366b2a62db7b33880fd2e33486031977e6bc4c11c74b
+assumptions:
+- id: A1
+  statement: Coronal magnetic field ~20 G and campfire volumes as spheres or cylinders from projected size for free energy estimates.
+  loc:
+    sec: '3.5'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: c82592b4715a4679beaffbfd2802ca166272756d6ad56726e94fcd9f5760529d
+- id: A2
+  statement: Cool-plasma structures at campfire bases indicate magnetic flux ropes.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: ffdcc8c6c8c6a0b483db23c4c396a19d6f2d8d0f14cc68e50ea717a3882c6490
+- id: A3
+  statement: Temporal sequence (cancelation, then cool-plasma rise, then brightening) indicates causation.
+  loc:
+    sec: '3.3'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: a5df528338d9c7e42a6f559f40bc8a20ef67157805ae75156b96d0ea5057b6af
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - E8
+  - P1
+  - A3
+  to: C1
+  note: Co-location with neutral lines, cancelation and preceding cool-plasma eruptions, by analogy with jets.
+- from:
+  - E5
+  - E7
+  - A1
+  - P3
+  to: C2
+  note: Estimated free energy and coronal-temperature EM imply sufficient local heating; reconnection inferred.
+- from:
+  - E2
+  - A2
+  - P2
+  to: C3
+  note: Flux ropes formed by cancelation by analogy; driver conjectured.
+- from:
+  - E2
+  - A2
+  to: C4
+  note: High fraction with cool plasma generalised to ubiquity of flux ropes.
+- from:
+  - P5
+  - E2
+  to: C5
+  note: Events without cool plasma may be direct reconnection.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: emission measure temperature distribution
+  result: mostly 0.5-2.5 MK, barely visible in hottest channels
+  discriminates: []
+  loc:
+    sec: '3.4'
+    fig: 11, 12
+    eq: ''
+    page: '8'
+  quote_sha256: 32f3e9bd4b472101e309bf37a24d0bff1d72e1adaf85e6dc94602f559a64f9db
+- id: D2
+  quantity: photospheric flux cancelation rate
+  result: ~1e18 Mx/hr at campfire bases
+  discriminates:
+  - flux_cancellation
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '9'
+  quote_sha256: 3719d10c1f52721e3d9874ebdbae68dbc4d74e389ac796a6fbaa505d9b6b5eb3
+limitations:
+- by: author
+  statement: 'Free magnetic energy estimates are crude: no measured coronal field and projected sizes.'
+- by: author
+  statement: Cool plasma may be undetectable in smaller events; some cancelation cases ambiguous.
+- by: author
+  statement: Data taken during commissioning, with variable settings and binned frames.
+- by: extractor
+  statement: Manual, non-random-in-practice selection of events resembling press-release examples; no global heating flux compared with coronal losses.
+- by: extractor
+  statement: Causation inferred from temporal sequence and analogy; reconnection not directly observed.
+missing:
+- field: predictions
+  reason: not_stated
+- field: energy flux / heating rate relative to quiet-Sun losses
+  reason: not_stated
+overflow: []

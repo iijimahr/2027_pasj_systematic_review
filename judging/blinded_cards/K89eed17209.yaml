@@ -1,0 +1,220 @@
+blind_id: K89eed17209
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: equatorial coronal hole network (strong unipolar flux concentrations)
+    parameters: fast solar wind source
+  quantitative: false
+  hedge: suggest
+  statement: A significant portion of the energy responsible for transporting heated mass into the fast wind is supplied by episodic small-scale heating and high-speed upflow events above the network at low heights (upper chromosphere/TR), likely driven by reconnection.
+- id: C2
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: network in coronal hole and quiet Sun
+    parameters: chromospheric/low-TR plasma heated to coronal temperatures
+  quantitative: false
+  hedge: suggest
+  statement: Heating events low in the atmosphere […] to coronal temperatures, for both the quiet corona and the fast wind; if deposited at chromospheric heights they appear as type-II spicules.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open vs. closed field boundary of coronal hole
+    parameters: blue-wing asymmetry magnitude
+  quantitative: false
+  hedge: suggest
+  statement: The absence of a change in blue-wing asymmetry across the open/closed boundary argues against coronal-height braiding-driven heating as the driver of mass upflow, favouring energy release in the lower atmosphere.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: coronal hole network
+    parameters: transverse amplitude 10-20 km/s
+  quantitative: true
+  hedge: speculate
+  statement: Excess symmetric broadening in coronal hole profiles is speculated to come from sub-resolution transverse (Alfvenic) motion of type-II spicules, contributing ~3-10 km/s to the line-of-sight width.
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: open magnetic network
+    parameters: spicule material heated well above 1 MK
+  quantitative: false
+  hedge: possible
+  statement: If spicule material is heated far above 1 MK, thermal pressure would let the super-heated portion overcome gravity and join the solar wind; whether spicule-associated Alfvenic waves supply the low-frequency wave energy for acceleration is left open.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Field-line mapping and in situ data show the coronal hole connects to fast wind at 1 AU: footpoint jumps into the hole coincide with low O7+/O6+ and a step in wind speed.'
+  uncertainty: Propagation-delay predictions about half a day late for current-sheet crossings; footpoint error from 32 extra field lines.
+- id: E2
+  kind: observation
+  statement: In the upper-TR/low-coronal line, coronal hole regions show blue shifts up to ~15 km/s, non-thermal widths ~35 km/s and reduced intensity; quiet-Sun-like regions show ~0 km/s and ~22 km/s widths.
+  uncertainty: Spectral pixel ~12 km/s; width to within 0.1 pixel; Si I blends affect centroid.
+- id: E3
+  kind: observation
+  statement: In the mid-TR line, non-thermal widths are ~20 km/s in cell interiors, ~27 km/s on boundaries and ~35 km/s in strongest-flux regions; coronal hole and quiet Sun distributions are largely similar.
+  uncertainty: Not stated beyond spectral resolution.
+- id: E4
+  kind: observation
+  statement: Red-blue asymmetry is red-dominated at low velocities but turns blue-dominated at higher velocities (~50 km/s mid-TR, ~70 km/s upper-TR), concentrated on network vertices, with no clear coronal hole / quiet Sun boundary.
+  uncertainty: Blue asymmetries a few percent of peak, marginally above noise in the coronal hole (S/N > 10 regions).
+- id: E5
+  kind: observation
+  statement: 'Coronal hole network profiles relative to quiet Sun: mid-TR redshift reduced by ~4 km/s, peak 5% dimmer, shallower wings; upper-TR line ~2.5 times dimmer, ~10 km/s blueward centroid shift, 5-10 km/s larger width.'
+  uncertainty: Representative single-pixel profiles.
+- id: E6
+  kind: analysis
+  statement: Forward modelling of photospheric line blends and signal-to-noise tests indicate the faint blue-wing asymmetry is not an artefact; first-order observations free of blends confirm it.
+  uncertainty: Blends 10-20% of line in the coronal hole; asymmetry changes of a few percent with blend amplitude.
+- id: E7
+  kind: analysis
+  statement: Assuming identical upward spicule mass flux in quiet Sun and coronal hole (1-4 spicules of density 1e10 cm^-3 per arcsec^2 per s per network element), spicular mass flux balances solar-wind mass loss even if only 0.5-2.5% reaches above 600,000 K.
+  uncertainty: Order-of-magnitude estimate.
+premises:
+- id: P1
+  statement: Type-II spicules root in unipolar flux concentrations, move upward at 40-150 km/s with 50-100 s lifetimes, are likely caused by reconnection, and fade suggesting rapid heating.
+  source: external
+- id: P2
+  statement: High-velocity blue-wing asymmetries of hot lines have been tied to mass loading of the corona associated with type-II spicules.
+  source: external
+- id: P3
+  statement: Spicules carry transverse Alfvenic motions with amplitude 10-20 km/s and mean inclination 20-30 degrees.
+  source: external
+- id: P4
+  statement: Open coronal field is expected to inhibit coronal field-line braiding, and open/closed field changes the conduction/enthalpy balance.
+  source: external
+- id: P5
+  statement: A small fraction of spicule mass heated to coronal temperatures could supply the corona with hot plasma.
+  source: external
+assumptions:
+- id: A1
+  statement: Ion and electron temperatures equal when removing thermal width.
+- id: A2
+  statement: An upper-TR intensity threshold of 250 counts marks the coronal hole boundary.
+- id: A3
+  statement: Upward mass flux in quiet Sun and coronal hole network is identical.
+- id: A4
+  statement: Blue-wing asymmetry signifies high-velocity plasma upflows.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E4
+  - E6
+  - P2
+  - A4
+  to: C1
+  note: Hole maps to fast wind; network blue asymmetries (upflows) present everywhere in it are taken as the mass/energy source.
+- from:
+  - E4
+  - E5
+  - P1
+  - P5
+  to: C2
+  note: Blue asymmetries at network vertices interpreted as spicule-like heated upflows reaching coronal temperatures.
+- from:
+  - E4
+  - P4
+  to: C3
+  note: Coronal braiding should differ in open vs closed field; asymmetry shows no boundary, so low-atmosphere release favoured.
+- from:
+  - E5
+  - P3
+  to: C4
+  note: Shallower wings require extra broadening; spicule transverse amplitude and inclination give ~3-10 km/s LOS.
+- from:
+  - E7
+  - A3
+  - P5
+  to: C5
+  note: Mass budget sufficient; acceleration mechanism posed as open question.
+predictions:
+- id: F1
+  statement: Energy dumped at chromospheric heights gives upflows visible as type-II spicules; at TR heights there is no chromospheric counterpart but a faint upflowing TR/coronal component.
+  discriminates:
+  - mass_energy_advection
+  observable: chromospheric spicule counterpart of TR/coronal blue-wing upflows
+- id: F2
+  statement: Heating at coronal heights (braiding) would produce a pronounced R-B asymmetry boundary between open and closed field.
+  discriminates:
+  - braiding_thinning
+  - magnetic_reconnection
+  observable: R-B asymmetry change across coronal hole boundary
+diagnostics:
+- id: D1
+  quantity: red-blue line profile asymmetry
+  result: blue-wing excess at 50-70 km/s over network, same in coronal hole and quiet Sun
+  discriminates:
+  - mass_energy_advection
+  - braiding_thinning
+- id: D2
+  quantity: nonthermal line width
+  result: enhanced (~35 km/s) in open, blue-shifted coronal hole regions in upper-TR line
+  discriminates: []
+- id: D3
+  quantity: Doppler shift
+  result: upper-TR blue shift up to ~15 km/s in hole; mid-TR redshift reduced ~4 km/s
+  discriminates: []
+- id: D4
+  quantity: in situ O7+/O6+ charge state ratio
+  result: low ratio when footpoint lies in the coronal hole
+  discriminates: []
+limitations:
+- by: author
+  statement: Blue asymmetries in the coronal hole are only marginally above the noise threshold.
+- by: author
+  statement: Photospheric line blends distort upper-TR centroiding in the coronal hole.
+- by: author
+  statement: Temperature of high-velocity upflows unknown; further simulations and new observations needed.
+- by: extractor
+  statement: Reconnection as driver and wave role are speculative; no energy-flux budget is computed, only a mass-flux estimate.
+missing:
+- field: energy flux estimate
+  reason: not_stated
+overflow: []

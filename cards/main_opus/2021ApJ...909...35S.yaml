@@ -1,0 +1,325 @@
+schema_version: '0.2'
+card_id: 2021ApJ...909...35S
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: upward_propagation
+    to: acoustic_wave@corona
+  - from: acoustic_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun, 10 G mean vertical field, near a spontaneously formed ~1 kG patch
+    parameters: 12.8x12.8x15.2 Mm domain, 6-min series, 18 shocks
+  quantitative: true
+  hedge: assert
+  statement: Shocks originating in the lower atmosphere propagate upward, accelerate through the transition region and penetrate into the low corona with front speeds 1.0-1.2 times the sound speed; they are mostly hydrodynamic.
+  loc:
+    sec: 3.1; 6
+    fig: 4l
+    eq: ''
+    page: 7-9, 18
+  quote_sha256: 24e0a6c97336499fca21f692bec6cbf2f2f4d77e4f456b44b24bc94245b7dc78
+- id: C2
+  process:
+  - from: acoustic_wave@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun simulation, 5e5 K level
+    parameters: enthalpy integrated 60 s after shock reference time
+  quantitative: true
+  hedge: assert
+  statement: Shock passage causes an inflow of enthalpy into the corona with a reversal of vertical velocity from downward to upward, for most (17 of 18) shocks; enthalpy flux decreases by a median ~33% across the transition region.
+  loc:
+    sec: 3.2; 4
+    fig: 5d; 7a
+    eq: '12'
+    page: 9-10, 12-13
+  quote_sha256: 9c97edc7009a4c00ca3e93382733c68a6664b1809f4331cf4da9fb47ba698143
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: quiet Sun granulation
+    parameters: one shock (#17) traced; others preliminary
+  quantitative: false
+  hedge: suggest
+  statement: The traced shock is initiated by a collapsing granule exciting acoustic waves; preliminary analysis indicates intergranular vortex interactions also initiate shocks; relative frequency is not determined.
+  loc:
+    sec: '5'
+    fig: '8'
+    eq: ''
+    page: 16-17
+  quote_sha256: ccdd84e7aa131ea9ddd5309a393d25257e16735a1308e01821b1b117f34576fa
+- id: C4
+  process:
+  - from: acoustic_wave@transition_region
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun
+    parameters: instrument-degraded synthetic UV/EUV emission
+  quantitative: true
+  hedge: suggest
+  statement: The Doppler velocity jump of a transition-region UV line and the relative enhancement of a hot EUV channel are the best proxies for enthalpy deposited by shocks into the corona, enabling remote-sensing diagnosis of shock energy transport.
+  loc:
+    sec: 4; 6
+    fig: '6'
+    eq: ''
+    page: 12, 18-19
+  quote_sha256: 034f8f534e45991a5333637e3a3bd4a491c0e28e792e00b2b114b1d9427bee4a
+evidence:
+- id: E1
+  kind: simulation
+  statement: 18 shocks detected in a 6-min, 2-s cadence radiative MHD series; coronal front speed / sound speed 1.0-1.2 (lower limits on Mach number); local flow speeds about an order of magnitude below front speed.
+  uncertainty: front direction not exactly vertical so ratios are lower limits; ridge ambiguous in 2 events
+  loc:
+    sec: '3.1'
+    fig: '4'
+    eq: ''
+    page: 8-9
+  quote_sha256: ea10b0ad320154a2473aa2b2250ffa20034feb01b6a07f59325f3ece584b7131
+- id: E2
+  kind: analysis
+  statement: Kendall tau between enthalpy deposit and UV line Doppler shift jump is 0.59 (p < 0.001), the strongest found; hot EUV 335 channel enhancement gives 0.38; 193 channel 0.28 (p > 0.05).
+  uncertainty: n = 18 events; p-values reported
+  loc:
+    sec: '4'
+    fig: '6'
+    eq: '1'
+    page: '12'
+  quote_sha256: dbe27611654a9ee0db1a79f09eca64fbb87658b6e1ddbc9f256951376702cb5b
+- id: E3
+  kind: simulation
+  statement: Horizontal-field magnetic energy is below 2.6% of enthalpy for all events; total magnetic energy averages about 7% of enthalpy.
+  uncertainty: not stated
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 255dcc4985b85e08d769bec8a0ec4823a0cdebb912d93face4e1ec829fea4914
+- id: E4
+  kind: simulation
+  statement: During shocks UV lines are enhanced and switch from redshift to blueshift; EUV channels are enhanced up to three times pre-shock values, with the cooler channel delayed.
+  uncertainty: shown in detail for one event; similar behaviour confirmed for majority of 18
+  loc:
+    sec: '3.2'
+    fig: '5'
+    eq: ''
+    page: 9-10
+  quote_sha256: 2941ec0f55e0623fdeb86ad50bc04708c45813b1a81b57b67e4d387b8bf03831
+- id: E5
+  kind: analysis
+  statement: At full computational resolution correlations are weaker (median tau 0.38 for Doppler jump vs enthalpy) and become insignificant for the chromospheric line and EUV.
+  uncertainty: within 250 km x 250 km around shock center
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 13-14
+  quote_sha256: 98cfe275443d7f1e7bf415dc57c4937068b9a8bdc62aeb7b6331d2d373fc523a
+- id: E6
+  kind: theory
+  statement: Single-fluid Rankine-Hugoniot relations imply downstream density and temperature increase with velocity jump, so deposited enthalpy increases with Doppler jump, qualitatively explaining the correlation.
+  uncertainty: assumes local homogeneity and hydrodynamic shocks
+  loc:
+    sec: '5'
+    fig: ''
+    eq: 2-13
+    page: 14-16
+  quote_sha256: bf37e336e44be9af9d77d3562ec962d3e0e7cbf804585f9ebada05c31800a8c8
+- id: E7
+  kind: simulation
+  statement: Time-height diagram of velocity divergence traces one shock to a small granule whose area halved within 2 minutes, faster than typical granule lifetimes.
+  uncertainty: single event
+  loc:
+    sec: '5'
+    fig: '8'
+    eq: ''
+    page: 16-17
+  quote_sha256: 0e9a57e30eb240ce59f53f4db9243a52e0a0e772afacc0b7c569c5a78f93e5b9
+premises:
+- id: P1
+  statement: Observed sunspot shocks show periodic intensity peaks, Doppler shift changes and line broadening in chromospheric and transition-region lines.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 9a0f523d63a0a4577d2998c328a95f7fb2de22765861088b2a97b3576dad6630
+- id: P2
+  statement: Chromospheric bright grains are produced by acoustic shocks from waves slightly above the acoustic cutoff frequency.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 6a0993a0b39177380c612c19fe1511dc4961240e7753005a33674f1bb2c98654
+- id: P3
+  statement: Acoustic waves can be excited by granule collapse and by interacting intergranular vortices.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: 46b404870896dd1bf523fa10b09ce0c93178a3fc78d5966aec21a53a4f68f965
+- id: P4
+  statement: Shock-transition region interaction can be treated as a shock meeting a contact discontinuity, giving an upward shock, an upward-moving discontinuity and a downward rarefaction.
+  source: general
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: a0b584ba8e1e9e349987a61e8af6598219a3bcab652f416386e94276ab87821c
+assumptions:
+- id: A1
+  statement: Radiative MHD with LTE radiation and subgrid turbulence model; artificial coronal heating used to reach ~1 MK then switched off.
+  loc:
+    sec: '2.1'
+    page: 4-5
+  quote_sha256: c09e2b7ef3587a5a79d05d4f5d59e30dbc93a7ad0ebd138e8efd94ce6fd549d0
+- id: A2
+  statement: Line synthesis column-by-column (1.5D) with LTE electron densities; optically thin EUV with standard temperature response functions.
+  loc:
+    sec: 2.2; 2.3
+    page: 5-6
+  quote_sha256: 264b0399f25a0519e634bfa7c67452b46c8fca14a3cfef3d56dc13aa2af76dfc
+- id: A3
+  statement: Instrument degradation by Gaussian PSFs.
+  loc:
+    sec: '2.4'
+    page: '7'
+  quote_sha256: 186bd58e8571b9597319f5c6799172286cb0aa5f5ef66949257754f15abc1133
+- id: A4
+  statement: Coronal shock propagation treated as in an unstratified medium to estimate front speed.
+  loc:
+    sec: '3.1'
+    page: '8'
+  quote_sha256: 77a0445ec3efd764f183a0fc1ebcdbcce80ae31125d2cb60690db733dea3b823
+- id: A5
+  statement: Shocks identified manually from EUV enhancements.
+  loc:
+    sec: '3.1'
+    page: '8'
+  quote_sha256: 1fdefa6ec5293549a4996b6c6d95c64e916c0240718cf7a7c0cf5f34f2d9d267
+reasoning:
+- from:
+  - E1
+  - E3
+  - A4
+  to: C1
+  note: Time-distance ridges give supersonic front speeds; small magnetic fraction implies hydrodynamic shocks.
+- from:
+  - E4
+  - E1
+  to: C2
+  note: Enthalpy flux at 5e5 K level positive after shock passage in 17 of 18 events.
+- from:
+  - E7
+  - P3
+  to: C3
+  note: Ridge traced to photosphere only inside the box with the collapsing granule.
+- from:
+  - E2
+  - E5
+  - E6
+  - P1
+  - A2
+  - A3
+  to: C4
+  note: Rank correlations at instrument resolution plus Rankine-Hugoniot justification identify proxies.
+predictions:
+- id: F1
+  statement: Shocks carrying enthalpy into the corona should appear as correlated UV line Doppler jumps / intensity enhancements and hot EUV brightenings in quiet Sun observations.
+  discriminates:
+  - shock_dissipation
+  - mass_energy_advection
+  observable: co-temporal UV spectrograph Doppler jumps and EUV imager enhancements
+- id: F2
+  statement: Larger Doppler shift jump implies larger deposited enthalpy flux.
+  discriminates:
+  - shock_dissipation
+  observable: transition-region line Doppler shift jump
+diagnostics:
+- id: D1
+  quantity: Doppler shift jump of a transition-region UV line
+  result: Kendall tau 0.59 with deposited enthalpy (p < 0.001); close in magnitude to vertical velocity jump at 2e4 K
+  discriminates:
+  - shock_dissipation
+  - mass_energy_advection
+  loc:
+    sec: '4'
+    fig: 6d; 7d
+    page: 12-13
+  quote_sha256: de549dd2075a9252b919571850d4d7519448f87ed8edff1cde7e433a49bfeec3
+- id: D2
+  quantity: hot EUV channel intensity enhancement ratio
+  result: Kendall tau 0.38 with enthalpy deposit
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: '4'
+    fig: 6e
+    page: '12'
+  quote_sha256: c2e14defd01f055625f9a75d31ecaf97d750c5b981b68db5ac72cd5e6bd3fa2e
+- id: D3
+  quantity: line asymmetry / peak flip and red-to-blue shift sequence
+  result: flip from short- to long-wavelength peak in most shocks
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: '3.2'
+    fig: 5b
+    page: '9'
+  quote_sha256: be69aa82758c0eeb5f0715d81d02c9a2cf4ba4ff93909377302e3af4436d4a69
+limitations:
+- by: author
+  statement: No chromospheric line radiative cooling/heating, possibly causing hotter, denser chromosphere and stronger line intensities than reference model.
+- by: author
+  statement: No non-equilibrium excitation/ionization, whose relaxation times are comparable to shock timescales; quantitative estimates may change.
+- by: author
+  statement: Excitation mechanism traced for only one shock; relative frequency of mechanisms needs statistical study.
+- by: extractor
+  statement: Small sample (18 shocks, 6 min) in a single quiet-Sun run; paper does not compare shock enthalpy flux to coronal energy requirements.
+missing:
+- field: comparison of shock energy flux with coronal heating requirement
+  reason: not_stated
+overflow: []

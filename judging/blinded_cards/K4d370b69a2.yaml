@@ -1,0 +1,239 @@
+blind_id: K4d370b69a2
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: partially ionized chromosphere, uniform vertical 10 G field, 1D
+    parameters: impulsive vertical velocity pulse A = 0.5 to -5 km/s, w = 0.1-0.3 Mm, y0 = 0-0.5 Mm
+  quantitative: true
+  hedge: assert
+  statement: Magnetoacoustic waves excited by a localized photospheric velocity pulse steepen into shocks in the chromosphere, where ion-neutral collisions convert wave energy into thermal energy and significantly heat the chromosphere.
+- id: C2
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere, especially shocks
+    parameters: velocity drift between ions and neutrals up to y = 2 Mm
+  quantitative: true
+  hedge: assert
+  statement: Chromospheric heating correlates with the ion-neutral velocity drift, which grows with height up to about 2 Mm and is largest at shocks, so the heating is attributed to ion-neutral collisions.
+- id: C3
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere and chromosphere
+    parameters: pulse amplitude |A| and width w
+  quantitative: true
+  hedge: assert
+  statement: Larger pulse amplitude and wider pulses give more heating of the chromosphere and larger maximum outflow velocities; wider pulses spread heating over the whole chromosphere.
+- id: C4
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere to transition region
+    parameters: launch height y0 = 0, 0.25, 0.5 Mm
+  quantitative: true
+  hedge: assert
+  statement: Launching the pulse higher in the photosphere gives less chromospheric heating and slower outflows, because the signal crosses fewer pressure scale heights and its amplitude grows less before the transition region.
+- id: C5
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: low corona up to 20 Mm in a 1D vertical model
+    parameters: time-averaged ion velocity 0.02 km/s (A = 0.5) to 0.7 km/s (A = -5) at 20 Mm
+  quantitative: true
+  hedge: speculate
+  statement: Even a single pulse drives time-averaged vertical plasma outflows in the corona, which higher up could contribute to the origin of the solar wind.
+- id: C6
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere to low corona
+    parameters: dominant periods 200-300 s; cut-off period max 240 s at 0.5 Mm
+  quantitative: true
+  hedge: suggest
+  statement: Because of the acoustic cut-off only short-period waves propagate upward; dominant periods shift with height (about 250 s at the base to 300 s in the corona) and partly match observed period-height data.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Time-distance plots of vertical ion velocity show shock formation in the chromosphere, stronger for larger |A|; shocks generated up to about 700 s after the pulse.
+  uncertainty: 1D, numerical noise |Viy/Cs| about 0.08 in corona, 0.02 in chromosphere
+- id: E2
+  kind: simulation
+  statement: Relative ion temperature perturbation reaches 0.55 (A = 0.5 km/s) and 0.8 (A = -5 km/s) near y = 2 Mm; photosphere hardly heated; time-averaged dTi/T about 2.3 at y = 2 Mm for A = -5 km/s.
+  uncertainty: numerical noise max |dTi/T| about 0.065
+- id: E3
+  kind: simulation
+  statement: Ion-neutral velocity drift grows with height to a maximum in the upper chromosphere, is largest in the initial phase, and is small overall (strong coupling); it correlates with the temperature signal.
+  uncertainty: oscillatory signatures near the bottom boundary may be numerical errors
+- id: E4
+  kind: simulation
+  statement: 'Time-averaged vertical ion velocity grows with height: 0.02 km/s at 20 Mm for A = 0.5 km/s, about 0.7 km/s at 20 Mm for A = -5 km/s; averaged ion mass flux about 1e-6 g cm^-2 s^-1 above 1.5 Mm, roughly constant with height.'
+  uncertainty: smaller than semi-empirical velocity of order 40 km/s at 3 Mm
+- id: E5
+  kind: simulation
+  statement: Height- and time-averaged temperature perturbation H and maximum outflow speed increase with |A| and w and decrease with y0; H stays below 1 (100% increase) for all runs.
+  uncertainty: few parameter values per sweep
+- id: E6
+  kind: simulation
+  statement: 'Fourier period vs height: about 250 s below the photosphere, decreasing to about 200 s higher, jump to about 300 s near 1.5 Mm; some points match observed period-height data.'
+  uncertainty: agreement only for some of the data
+premises:
+- id: P1
+  statement: Photosphere and chromosphere radiate more than the corona, so additional heating is needed to compensate radiative losses there.
+  source: external
+- id: P2
+  statement: Lower atmosphere is partially ionized (ionization degree about 1e-4 at the top of the photosphere); the corona is almost fully ionized.
+  source: external
+- id: P3
+  statement: Single-fluid MHD fails on timescales shorter than the ion-neutral collision time; a two-fluid model is needed for faster processes.
+  source: external
+- id: P4
+  statement: Acoustic waves with 30-200 s periods have been shown to heat the chromosphere; ion-neutral collisions alone can balance radiative losses in earlier work.
+  source: external
+- id: P5
+  statement: Waves with period longer than the local acoustic cut-off period are evanescent.
+  source: general
+- id: P6
+  statement: Plasma moving upward requires a momentum source, which MHD waves can provide; outflows generated by granulation may form the solar wind higher up.
+  source: external
+assumptions:
+- id: A1
+  statement: 1D slab geometry with uniform vertical 10 G field; Alfven and internal gravity waves excluded.
+- id: A2
+  statement: Thermal conduction and other nonadiabatic and nonideal terms (including radiation) neglected; gamma = 1.4.
+- id: A3
+  statement: Two-fluid (ion+electron, neutral) equations with collisional momentum and energy exchange; electron dynamics neglected.
+- id: A4
+  statement: Initial hydrostatic equilibrium from a semi-empirical temperature model, perturbed impulsively at t = 0 by a Gaussian vertical velocity pulse mimicking granulation or downdrafts.
+- id: A5
+  statement: Two-fluid equations describe the photosphere poorly but the chromosphere and low corona accurately.
+reasoning:
+- from:
+  - P1
+  - P2
+  - P3
+  - A1
+  - A3
+  - A4
+  - E1
+  - E2
+  to: C1
+  note: Pulse excites waves that steepen into shocks; temperature rises in the chromosphere where shocks form.
+- from:
+  - E3
+  - E2
+  - A3
+  to: C2
+  note: Correlation of velocity drift and temperature plus the drift term in the energy exchange (Eqs. 10-11) attributes heating to ion-neutral collisions.
+- from:
+  - E5
+  - E2
+  to: C3
+  note: Parameter sweeps of amplitude and width.
+- from:
+  - E5
+  - P5
+  to: C4
+  note: Linear growth of amplitude with pressure scale heights explains the fall-off with launch height.
+- from:
+  - E4
+  - P6
+  to: C5
+  note: Positive time-averaged velocity and mass flux in the corona; link to solar wind is extrapolated beyond the domain.
+- from:
+  - E6
+  - P5
+  to: C6
+  note: Cut-off filtering explains period-height spectrum; comparison with observed points.
+predictions:
+- id: F1
+  statement: Dominant wave period should vary with height in the way computed, matching observed period-height relations in the partially ionized atmosphere.
+  discriminates:
+  - upward_propagation
+  observable: Fourier period of vertical velocity vs height
+diagnostics:
+- id: D1
+  quantity: ion-neutral velocity drift
+  result: grows with height, max in upper chromosphere, largest at shocks, correlates with heating
+  discriminates:
+  - ion_neutral_damping
+  - shock_dissipation
+- id: D2
+  quantity: dominant oscillation period vs height
+  result: about 250 s to 200 s to 300 s; partly consistent with observations
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Thermal conduction and nonideal/nonadiabatic terms neglected; conduction would spread heat.
+- by: author
+  statement: Two-fluid equations describe the photosphere poorly (comparable gyro and collision frequencies).
+- by: author
+  statement: Realistic perturbations are more complex than the single Gaussian vertical pulse; Alfven waves left for future work.
+- by: author
+  statement: Simulated outflow speeds are smaller than semi-empirical values (about 40 km/s at 3 Mm).
+- by: extractor
+  statement: No radiative losses in the model, so heating is not compared against a radiative energy budget; solar wind link lies outside the 60 Mm 1D domain.
+missing: []
+overflow: []

@@ -1,0 +1,449 @@
+schema_version: '0.2'
+card_id: 2005A&A...439..335G
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: two magnetic-carpet flux sources advected past each other under a uniform overlying field
+    parameters: 3D non-ideal MHD, isothermal uniform-density atmosphere, driving 0.0125-0.05 (code units)
+  quantitative: true
+  hedge: assert
+  statement: Footpoint motions forcing two independent flux systems together build a separator current sheet in which reconnection releases part of the free magnetic energy, changing connectivity.
+  loc:
+    sec: Abstract, 3
+    fig: 1, 2
+    eq: ''
+    page: 1, 5
+  quote_sha256: 396a3829e178f48d5cfa78c5c5c7eafc6f3e399fb82809a4b707188a02b0e8c2
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: same
+    parameters: varying driving speed by factors of 2
+  quantitative: true
+  hedge: assert
+  statement: To first order the injected energy is proportional to the distance travelled by the sources, independent of driving speed; faster driving gives marginally more free energy.
+  loc:
+    sec: '6'
+    fig: 4, 5
+    eq: '5'
+    page: '21'
+  quote_sha256: 7c53e7ec88520ec30c2e0cdb20fde034059d0d045a879d017b479215d7842435
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: same
+    parameters: varying driving speed
+  quantitative: true
+  hedge: assert
+  statement: Time-integrated Joule dissipation is nearly the same for different driving speeds; fast driving gives bright, intense, short-lived events and slow driving weaker, longer-lived brightenings.
+  loc:
+    sec: 5.1.3, 6
+    fig: '6'
+    eq: ''
+    page: 14-15, 21
+  quote_sha256: fa3f8617f0ccb03ecaa1c866f36c86f200a5feadbc814bf49764ec66a650f414
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  - from: bulk_flow_ke@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: same
+    parameters: all runs
+  quantitative: true
+  hedge: assert
+  statement: Joule dissipation dominates viscous dissipation by factors of about 20-100; kinetic energy is an order of magnitude below free magnetic energy and contributes little to heating.
+  loc:
+    sec: 5.1.2, 5.1.3, 5.2.3
+    fig: 5, 6, 10
+    eq: ''
+    page: 12-13, 20
+  quote_sha256: 0344500bfc909ab7246526261f513b9a43d648c7ca05fbbc5b9fe93da336625c
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: same
+    parameters: overlying field By = 0.076-0.2
+  quantitative: true
+  hedge: suggest
+  statement: A stronger overlying field makes compact flux lobes, giving more rapid energy injection and release; the stronger the overlying field, the more compact and intense the heating.
+  loc:
+    sec: Abstract, 5.2, 6
+    fig: 8, 9, 10
+    eq: ''
+    page: 1, 17-21
+  quote_sha256: 783696c396619ad8784ee645ef91c30ba3e2ac1846069651b334bb87fc89ec33
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: same
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Separator reconnection (closing flux) produces strong, oppositely directed vertical jets; subsequent separatrix-surface reconnection (reopening) gives weaker, mainly horizontal flows.
+  loc:
+    sec: 5.1.4, 6
+    fig: '7'
+    eq: ''
+    page: 15-16, 22
+  quote_sha256: 5ad915e910e72eb16fd7f0d925c511e34bdf71d09622645babcc835c5f27dfa4
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: same
+    parameters: after driving stops
+  quantitative: true
+  hedge: assert
+  statement: After driving stops the field relaxes to a quasi-static state about 7% above the initial magnetic energy, retaining twist (helicity) that dissipates more slowly.
+  loc:
+    sec: 5.1.2
+    fig: '5'
+    eq: ''
+    page: '13'
+  quote_sha256: 5bd62e0150de9c151ad576357481ef028ee64204634f6830154da44c6b932d0b
+- id: C8
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: same
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Potential-field models give rough estimates of available energy, but onset, duration and impact of release require non-ideal nonlinear modelling; predicting energy needs flux, motion and overlying field strength and direction.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '22'
+  quote_sha256: cc7987f3aa2ab802b4531c010c42d1130f4ab77823b78f080cbecce251cd863c
+evidence:
+- id: E1
+  kind: simulation
+  statement: Scaled Poynting flux grows almost linearly with time and is nearly identical across driving speeds when plotted versus distance; initial jump scales with driving/Alfven speed ratio.
+  uncertainty: Undulations at the Alfven travel time; turnover in slowest run near end of driving.
+  loc:
+    sec: 5.1.1
+    fig: '4'
+    eq: 2-6
+    page: 9-11
+  quote_sha256: bb749b9967bec6bbcdf3033b6e0e95b4245927ceb8152436b8aeb232b41af306
+- id: E2
+  kind: simulation
+  statement: Free magnetic energy grows throughout driving without features at reconnection onset; kinetic energy levels off and is an order of magnitude smaller than free magnetic energy.
+  uncertainty: Higher resolution increases free energy (lower Joule dissipation).
+  loc:
+    sec: 5.1.2
+    fig: '5'
+    eq: ''
+    page: '12'
+  quote_sha256: 96897ea771b6789c2269c9ac92182962ef25160af683465daf8f6c8c280f526d
+- id: E3
+  kind: simulation
+  statement: Integrated Joule dissipation over the driving period is close to equal for the three driving speeds; the dissipation rate roughly doubles per doubling of driving speed.
+  uncertainty: Dissipation via 2nd and 4th order numerical diffusion operators.
+  loc:
+    sec: 5.1.3
+    fig: '6'
+    eq: ''
+    page: 14-15
+  quote_sha256: d707b6debbd54b090bc61afe21c2970078e867a4c3abca89ef7ed36a4ea26c56
+- id: E4
+  kind: simulation
+  statement: Joule dissipation exceeds viscous dissipation by 50-100 times (driving-speed runs) and about 20 times (overlying-field runs).
+  uncertainty: Locally the reverse may hold where both are weak.
+  loc:
+    sec: 5.1.3, 5.2.3
+    fig: 6, 10
+    eq: ''
+    page: 13, 20
+  quote_sha256: 4d3ff123b8aa287de77d2203a0e9b25799f7ea68937f591303bb4e6aec969aa3
+- id: E5
+  kind: simulation
+  statement: Connectivity tracking (>12500 flux tubes per source) shows separator reconnection closes flux then separatrix-surface reconnection reopens it; peak closing rate about twice reopening rate; at driving one hundredth of Alfven speed, peak rates are 58% and 29% of the instantaneous (equi-potential) rate.
+  uncertainty: Max 0.03% of source flux per tube; rate formulas from prior paper.
+  loc:
+    sec: 4.1, 4.2
+    fig: 2, 3
+    eq: ''
+    page: 6-9
+  quote_sha256: 524e5108e1c782cd1b9e3dbbc2c44f42b0570a3367a062da1b95daf6ae2d287f
+- id: E6
+  kind: simulation
+  statement: Stronger overlying field gives faster Poynting-flux growth, more free energy, and higher Joule dissipation per unit time; scaled by By, dissipation curves coincide up to t = 15.
+  uncertainty: Compact lobes are less resolved, raising effective resistivity (numerical artifact).
+  loc:
+    sec: '5.2'
+    fig: 8, 9, 10
+    eq: ''
+    page: 17-20
+  quote_sha256: 15ddd459cc6ec4ebc97ea8ed85888b0a0746608ea7cba026d59ab13e3544d973
+- id: E7
+  kind: simulation
+  statement: Peak vertical velocity in the mid-plane increases with driving velocity slower than its square root (0.067, 0.11, 0.15 for driving 0.0125, 0.025, 0.05).
+  uncertainty: Exact scaling unknown; high-resolution run gives 0.16.
+  loc:
+    sec: 5.1.4
+    fig: '7'
+    eq: ''
+    page: 16-17
+  quote_sha256: e9d059178b6eea11c34e0574fd6b2b4eb5b86ef2bd47e26bb8348daf803b0f85
+- id: E8
+  kind: simulation
+  statement: Doubling resolution lowers effective resistivity and slightly slows reconnection; strongly forced separator reconnection depends less on resistivity than less-stressed separatrix reconnection.
+  uncertainty: Only a factor-2 resolution change tested.
+  loc:
+    sec: 4.1, 6
+    fig: 2, 3
+    eq: ''
+    page: 8, 22
+  quote_sha256: ab329107071705c62c99af1bd55b07b66649f0b41d3917dd019f6144210124ac
+premises:
+- id: P1
+  statement: The energy reservoir for coronal heating is the turbulent convection zone; buffeting of field footpoints injects energy that propagates up field lines into the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 4718ff6f0f60326fe93d4081d98f9b3c029a84cbc32f08ecf49e0437a65b673f
+- id: P2
+  statement: Heating models divide into AC (driving faster than Alfven time; waves dissipated by phase mixing or resonant absorption) and DC (slow driving builds current sheets dissipated by reconnection).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 8cf9380d118263cd8680c36b1e80ed052027a5191196c8a320fa52059606bb09
+- id: P3
+  statement: In the magnetic carpet, flux sources advected past each other (not cancelling or emerging) change connectivity via separator reconnection, a possibly more important mechanism than cancellation/emergence.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 4ef3ac8ff122f0e10827813de5e6116f50bae3064249b100537e8c49880f505c
+- id: P4
+  statement: Earlier papers of this series found separator reconnection closes and slower separatrix-surface reconnection reopens flux, and gave formulas for peak reconnection rates vs driving speed.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 4.2
+    fig: ''
+    eq: ''
+    page: 2, 8
+  quote_sha256: 40155ce73030f7d62e93c60d1a74b9967ee020067f48d6ae09424f49ffe4bf32
+- id: P5
+  statement: Under continuous systematic footpoint driving, Poynting flux grows linearly with time; sustained shear driving gives fluctuating energy input as in flux braiding experiments.
+  source: external
+  card_ref: null
+  loc:
+    sec: 5.1.1
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 82c8c6ec96284d8dabe5bf42f8f0abd5a0bfb1bc2ad7a075824d0831b4bf460c
+- id: P6
+  statement: Helicity dissipation generally occurs on longer time scales than magnetic energy dissipation.
+  source: external
+  card_ref: null
+  loc:
+    sec: 5.1.2
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: e92132c6effe96c4e0c12b7c3773fd70c1889bb4baed5d2a7ac8f87b724db1e6
+assumptions:
+- id: A1
+  statement: Isothermal, constant-density atmosphere; solar stratification ignored.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: f4aed4a6c616b1dd9a689e3699169364f220eca6e4588e0b146a6dee71dc5737
+- id: A2
+  statement: Two equal and opposite flux sources with an initial potential field and uniform horizontal overlying field, driven by piecewise uniform advection that keeps source shape.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: '3'
+  quote_sha256: 6ae2a9fd26fce603f74f6521cd9a48f2765063f29b310bf8dbcf80d5fe7d8f3b
+- id: A3
+  statement: Horizontally periodic boundaries during evolution, differing from the closed box used for the initial potential field; resulting spurious currents considered insignificant.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 3-4
+  quote_sha256: 72498ac46ce89d07e188dac9dd90a7073339ab9a1bb00bc21d7429c9814b7387
+- id: A4
+  statement: Dissipation is provided by 2nd and 4th order numerical diffusion operators; resistivity effectively set by resolution.
+  loc:
+    sec: 5.1.3
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: c52cf09bcc0156820dd47537e2614ddcf0bc83f5e94d76486089614e293a2fdd
+- id: A5
+  statement: Simple energy equation without optically thin radiation or anisotropic heat conduction.
+  loc:
+    sec: 5.1.3, 7
+    fig: ''
+    eq: ''
+    page: 15, 22-23
+  quote_sha256: d199c2f8339fb1484a97ab93546ca0d829ac437073ed888b8bf117206de1fd50
+reasoning:
+- from:
+  - P1
+  - P3
+  - A2
+  - E5
+  to: C1
+  note: Driven lobes interlock, current sheet forms on separator, reconnection changes connectivity and dissipates energy.
+- from:
+  - E1
+  - E2
+  to: C2
+  note: Scaled Poynting flux and free energy collapse when plotted vs distance; analytical estimate Eq. 5 explains scaling.
+- from:
+  - E3
+  - A5
+  to: C3
+  note: Equal integrated Joule dissipation and rate proportional to speed imply heating rate scales inversely with event duration.
+- from:
+  - E2
+  - E4
+  to: C4
+  note: Energy ratios show Ohmic dominance.
+- from:
+  - E6
+  - E8
+  - A4
+  to: C5
+  note: Stronger By gives more injection and dissipation per unit time; partly confounded by resolution.
+- from:
+  - E5
+  - E7
+  to: C6
+  note: Velocity peaks timed with closing and reopening phases.
+- from:
+  - E2
+  - P6
+  to: C7
+  note: Free energy decays to common level above potential; twist retained.
+- from:
+  - E1
+  - E5
+  - E6
+  - E8
+  to: C8
+  note: Nonlinear deviations from potential evolution limit predictive power of potential models.
+predictions:
+- id: F1
+  statement: Energy dissipated in such events can be predicted only with knowledge of fragment flux, rate and direction of motion, and strength and orientation of the surrounding field.
+  discriminates:
+  - flux_tube_interaction
+  - magnetic_reconnection
+  observable: magnetogram fragment flux, velocities, overlying field
+- id: F2
+  statement: Fast-moving fragments produce brief intense brightenings, slow ones weaker longer-lived brightenings, with similar total energy.
+  discriminates:
+  - flux_tube_interaction
+  observable: brightening intensity and lifetime vs footpoint speed
+- id: F3
+  statement: Closing phase yields a compact heated region; reopening phase yields fragmented, time-varying heated structures.
+  discriminates:
+  - magnetic_reconnection
+  observable: morphology of heated plasma during closing vs opening
+diagnostics: []
+limitations:
+- by: author
+  statement: Very simple energy equation and isothermal uniform atmosphere; no direct observational predictions; radiation and anisotropic conduction needed.
+- by: author
+  statement: Numerical resistivity changes with lobe resolution, confounding the By dependence of reconnection rate.
+- by: author
+  statement: Continuously driven run uses periodic boundaries, so sources re-enter; interpretation not straightforward.
+- by: author
+  statement: Temperature maps only cover field lines connected to the driving boundary.
+- by: extractor
+  statement: Results are in code units; no conversion to solar energy fluxes or comparison with coronal heating requirements.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

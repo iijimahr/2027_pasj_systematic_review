@@ -1,0 +1,481 @@
+schema_version: '0.2'
+card_id: 2018ApJ...866...38R
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region, single radial flux tube (no superradial expansion)
+    parameters: 'f <= 1e-3 Hz: T < 10%, ~3% at 1e-4 Hz; T ~0.75 at 2e-2 Hz; nearly independent of amplitude 1-2 km/s'
+  quantitative: true
+  hedge: assert
+  statement: 'The chromosphere and transition region act as a high-pass filter for Alfven waves: low-frequency (hour-long) waves are almost totally reflected and hardly reach the corona.'
+  loc:
+    sec: 3.2; App. B
+    fig: 3, 11
+    eq: '14'
+    page: 4, 10-11
+  quote_sha256: 0aa5010833da68366621c3fdc92cb8943f2acbe26a9733e9437dd2eb948726b1
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@corona
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: low corona to inner solar wind, 1-20 Rsun
+    parameters: f0 >= 2e-3 Hz (threshold at 2e-3 Hz for dv = 2 km/s), beta ~0.1, db/B ~0.1
+  quantitative: true
+  hedge: assert
+  statement: Alfven waves of minute-long periods (f >= 2e-3 Hz) launched from the photosphere are unstable to parametric decay between 1 and 20 Rsun, producing a forward sound wave and an inward Alfven wave.
+  loc:
+    sec: 3.3; 6
+    fig: 4, 5, 6
+    eq: 16-17
+    page: 4-6, 8
+  quote_sha256: 10a4ac12dae7a04089f5ff78f6abbf90b054179289b2707bd62cf4c66d0b411e
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: 1-20 Rsun; spectra at 10 Rsun
+    parameters: input 100 s excites up to 30 min; input 200 s up to ~3 h
+  quantitative: true
+  hedge: suggest
+  statement: Parametric decay drives an inverse cascade that generates hour-long Alfvenic fluctuations from minute-long input waves; this may explain low frequencies in the solar wind spectrum despite their reflection at the transition region.
+  loc:
+    sec: 5; 6
+    fig: '10'
+    eq: ''
+    page: '8'
+  quote_sha256: 5f9d1a76b56c12b3051e6a4696bedeff9a2c036735f8f078cda5367feb66b601
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: low corona
+    parameters: high frequencies where coronal reflection is weak (small parameter ~5e-3)
+  quantitative: true
+  hedge: assert
+  statement: At high frequency, parametric decay creates an inward Alfven wave much more efficiently than reflection; the inward peak without decay is over 4 orders of magnitude smaller.
+  loc:
+    sec: 5; 6
+    fig: '10'
+    eq: ''
+    page: 8-9
+  quote_sha256: a189d0cc9a30bb729bb05e55093733b9373b805922b80696060ef18a86aa3a64
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: low corona
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Results suggest solar wind turbulence is generated in situ in the low corona and the process must be compressible.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 196ad8810ece092cc7fc36f6f5bc8a66c2566dae930800b3a8845c6077fb1f1d
+- id: C6
+  process:
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: 5-20 Rsun
+    parameters: density perturbation 0.5 -> 0.1 outward
+  quantitative: true
+  hedge: suggest
+  statement: Density perturbations created by the decay are damped within MHD between 5 and 20 Rsun, likely by shock dissipation; farther out kinetic Landau damping may help remove them.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: c4bd96baeaaa21a00761fccf2fb8f48111312d540be68167e7869e12a2b15381
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: low corona
+    parameters: broadband injection with eps = 0.1-0.5
+  quantitative: true
+  hedge: assert
+  statement: A broadband (non-monochromatic) input spectrum does not prevent the instability and near the threshold can accelerate onset and enhance growth; the frequency threshold is unchanged.
+  loc:
+    sec: '4'
+    fig: 8, 9
+    eq: '25'
+    page: 7-8
+  quote_sha256: 4981e70706efb1d88ea66df2170b9d7992dfa598c54f2ec112a84c77aeeaf0a7
+evidence:
+- id: E1
+  kind: simulation
+  statement: Outward wave-action flux plateaus beyond the transition region, giving transmission coefficients […] for f0 = 2e-2, 1e-2, 5e-3, 2e-3, 1e-3, 1e-4 Hz; nearly the same for 1 and 2 km/s amplitude.
+  uncertainty: Single 1D radial flux tube; values depend on background model (stated).
+  loc:
+    sec: '3.2'
+    fig: '3'
+    eq: '14'
+    page: '4'
+  quote_sha256: daeaad1185c499a0142871d386c4839fa1e7377494be023f955d0ed9f92ba8b4
+- id: E2
+  kind: simulation
+  statement: 'Instability onset threshold near f0 = 2e-3 Hz: unstable for dv = 2 km/s, stable for 1 km/s; all higher frequencies unstable; f0 <= 1e-3 Hz shows only weak reflection-driven inward waves for at least 3 Alfven crossing times.'
+  uncertainty: Monochromatic cases; parameter space limited to dv 1-2 km/s and periods 50-10000 s.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: f69e63ec9e89d07252e117cb343d5241c2bbe9aa7d4e3d00e141c0dd5983f9e4
+- id: E3
+  kind: simulation
+  statement: 'Frequency-wavenumber spectra verify resonance conditions: pump at k = 7 /Rsun, 1e-2 Hz; inward daughter at k = -5 /Rsun, 3e-3 Hz; forward sound wave at k = 12 /Rsun, 7e-3 Hz.'
+  uncertainty: Dispersion relations use spatial averages over the growth region (1.5-7 Rsun).
+  loc:
+    sec: '3.3'
+    fig: '5'
+    eq: 16-17
+    page: 5-6
+  quote_sha256: dc3a5cd78519c470a812398b6ecd0e65d0b6e8f4ba900d7b1ad7309a77a589ba
+- id: E4
+  kind: simulation
+  statement: Acoustic mode grows exponentially then saturates; simulated growth rates 8e-4 to 9e-3 /s scale roughly linearly with f0 and compare well with theoretical rates corrected for expansion and acceleration, especially for 2 km/s.
+  uncertainty: Theory predicts instability at 1e-3 Hz but simulation is stable; lower growth for 1 km/s than theory.
+  loc:
+    sec: '3.3'
+    fig: 6, 7
+    eq: 19-24
+    page: 6-7
+  quote_sha256: 8ca0bddba99347f73fdc32d5e2571fd5deb8d4b5f1b2b7d4e1f35bc5a3765ecb
+- id: E5
+  kind: simulation
+  statement: 'Spectra at 10 Rsun over 3 crossing times: inward wave maxima at 1.9e-4 and 1.6e-4 Hz for inputs 5e-3 and 1e-2 Hz; forward spectrum gains secondary low-frequency maxima; forward-cascade slopes -2.2 and -2.3 (about f^-2).'
+  uncertainty: Arbitrary units; 1D model.
+  loc:
+    sec: '5'
+    fig: '10'
+    eq: ''
+    page: '8'
+  quote_sha256: 927e01a23c4ec809d5db88f57a092180247fc120b21fdc53c89bfac62ae1331d
+- id: E6
+  kind: simulation
+  statement: 'Steady background wind: maximum temperature ~1.7 MK, transition region at 1e-3 to 1e-2 Rsun height, sonic point 3.6 Rsun, Alfven point 13 Rsun, ~380 km/s at 20 Rsun, mass loss 3e-14 Msun/yr; radiative losses ~1/3 of input flux.'
+  uncertainty: Phenomenological exponential heating with 1 Rsun scale height.
+  loc:
+    sec: 2.2; App. A
+    fig: '1'
+    eq: '7'
+    page: 2-3, 10
+  quote_sha256: 567e5760953af40f48b9ce8fa139779a7b9d26b37c5662ee013982a58227875a
+- id: E7
+  kind: simulation
+  statement: After onset, density perturbations decrease from 0.5 to 0.1 between 5 and 20 Rsun.
+  uncertainty: Not stated.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 5bf918937d3caa2dd99a89418cd9767c5103fb637fe53f736fb92353d97b69bb
+- id: E8
+  kind: theory
+  statement: Analytical transmission model evaluated at the top of the transition region fits simulated T; resonant transmission peaks are likely artifacts of exponential coronal profiles.
+  uncertainty: Some oscillatory features remain from scale-height discontinuity.
+  loc:
+    sec: App. B
+    fig: '11'
+    eq: ''
+    page: 10-11
+  quote_sha256: 56394cad1c69405cc333eee557059b7ad500910a03830330404ba30b413dc4cc
+premises:
+- id: P1
+  statement: Chromospheric Alfven waves with periods 100-500 s and amplitudes 20-50 km/s carry enough power to drive the solar wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 43c2acc0361eb4b2a0a2a075dfbe4df691c591e9671fd096db28117e948f2f68
+- id: P2
+  statement: Fast-wind magnetic fluctuations show a broadband spectrum down to 1e-4 to 1e-5 Hz with a 1/f range at low frequencies distinct from the inertial range.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: b8b047a30ea8394fe15ca0109ef6a3b2c359ba7ca7e40fcac1d42bd3ce00214f
+- id: P3
+  statement: Fast streams require extended energy deposition, making weakly dissipative Alfven waves a good candidate to carry energy from photospheric convection to the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 365e74733b14fa60a14eef4fdb62c8f8d8d8da29447f9b865136b9823b8570cb
+- id: P4
+  statement: Parametric decay converts a forward Alfven wave into a forward acoustic wave and an inward Alfven wave at longer wavelength; it is important in low-beta plasma but wind expansion and acceleration may suppress it.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: 20-24
+    page: 1-2, 6
+  quote_sha256: f6a6141531a7994fcfd4c0a06fed4876833e23ea2c7441bb92c765ae99970289
+- id: P5
+  statement: Nonlinear interaction between outward and inward fluctuations can produce a broadband spectrum; reflection on large-scale gradients generates inward waves, stronger at lower frequency.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 880aa8b4990fc18f1e687ec6a4cf58d3bf3c912ebcf7b089d34203e9ab364e91
+- id: P6
+  statement: Strong density perturbations observed in the very low corona have been identified as possible indicators of parametric instability; parametric decay can produce the 1/f slope in a model damping acoustic waves immediately.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: f0396f0486bac2dcc6a0909c304178fc45df797cf02ccd5b1ed5ba8a5985a54c
+- id: P7
+  statement: A similar model with superradial expansion and turbulent heating finds parametric decay onset at a slightly lower threshold (1e-3 Hz).
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 33364f0b2f656acc0e7f83a22c91753fa945f41aee290459656ae51bf0a23fb7
+- id: P8
+  statement: Down to 0.3 AU density perturbations and inward components are very weak in the fast wind, though local parametric decay has been inferred statistically at 1 AU.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: d4b4c59851aecbb1f6a0e5fbd99645f6ba83bd1f710d7f7c2881d7f9724dca24
+assumptions:
+- id: A1
+  statement: 1D single radial flux tube (no superradial expansion, B ~ 1/r^2, surface field 1.5 G), purely parallel Alfven propagation, 1-20 Rsun domain.
+  loc:
+    sec: 2; 6
+    fig: ''
+    eq: ''
+    page: 2, 8
+  quote_sha256: b114fb444c0f7034ea67a12565f88aaef27a2d68975be8e0154c1ab3b957c3d6
+- id: A2
+  statement: Background heated by phenomenological exponential heating (flux 1.5e5 erg/cm^2/s, scale height 1 Rsun), representing unspecified low-corona heating; not fully self-consistent.
+  loc:
+    sec: 2.1; 2.2; 6
+    fig: ''
+    eq: '7'
+    page: 2, 3, 8
+  quote_sha256: c8c80435e4359587c3cb1fb9d3a22d24e7e0f77bba59d2b49b357cfefa8692e2
+- id: A3
+  statement: Ideal compressible MHD with optically thin radiative cooling and collisional-to-collisionless conduction transition at 5 Rsun; fully ionized hydrogen.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: 1-10
+    page: '2'
+  quote_sha256: b5e3b6d103f829cae28d8f716537d26d2b6a5d63f6de0abe9a913d2f582e1858
+- id: A4
+  statement: Circularly polarized outward Alfven waves injected at the base with amplitude 1-2 km/s and periods 50-10000 s, considered remnants of photospheric forcing.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: '12'
+    page: '3'
+  quote_sha256: e7b12ca5d69263b4b2beb7129db7c760f846119a6af9371c82ab73a6042e0432
+- id: A5
+  statement: Lower boundary at 6000 K near hydrostatic equilibrium with zero-gradient condition for reflected inward waves.
+  loc:
+    sec: 2.2; 3.1
+    fig: ''
+    eq: ''
+    page: 2, 4
+  quote_sha256: 2066ee1fec8995af5505b0f0a5cf9655ce92c6ff6851f0045af8ba6524edc80b
+reasoning:
+- from:
+  - E1
+  - E8
+  - A1
+  - A5
+  - P5
+  to: C1
+  note: Wave-action flux plateaus define T, small at low frequency; analytical model confirms high-pass behavior.
+- from:
+  - E2
+  - E3
+  - E4
+  - P4
+  - A4
+  to: C2
+  note: Resonance conditions and growth rates match theory, identifying the instability.
+- from:
+  - C1
+  - E5
+  - P2
+  to: C3
+  note: Since low frequencies cannot pass the transition region, the inverse cascade from decay offers a coronal origin for them.
+- from:
+  - E5
+  to: C4
+  note: Inward-wave power with decay exceeds reflection-only case by >4 orders of magnitude.
+- from:
+  - C2
+  - C3
+  - C4
+  - P6
+  to: C5
+  note: Decay is needed for inward waves and inverse cascade, and it is compressible.
+- from:
+  - E7
+  to: C6
+  note: Decrease of density perturbation amplitude with distance interpreted as shock damping.
+- from:
+  - E2
+  to: C7
+  note: Runs with phase-randomized broadband injection show unchanged or enhanced growth.
+predictions:
+- id: F1
+  statement: If parametric decay occurs in the low corona it destroys outward-mode Alfvenic correlation, so some other process must restore it; to be tested in situ by a near-Sun probe down to 9.8 Rsun.
+  discriminates:
+  - parametric_decay_instability
+  observable: Alfvenic correlation, inward Elsasser component and density fluctuations within ~10-20 Rsun
+- id: F2
+  statement: Hour-long Alfvenic fluctuations and strong density fluctuations (1-20 Rsun) should appear together if low-frequency spectrum originates from parametric decay rather than transmission.
+  discriminates:
+  - parametric_decay_instability
+  - wave_reflection
+  observable: low-frequency (1e-4 Hz) Alfvenic power and density perturbations in the inner heliosphere
+- id: F3
+  statement: Superradial expansion would amplify wave amplitudes and could lower the stability frequency threshold below 2e-3 Hz.
+  discriminates:
+  - parametric_decay_instability
+  observable: onset frequency vs expansion factor in models
+diagnostics:
+- id: D1
+  quantity: density fluctuation amplitude
+  result: 0.5 to 0.1 between 5 and 20 Rsun after onset in simulation; weak below 0.3 AU in observed fast wind
+  discriminates:
+  - parametric_decay_instability
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 6aa37e4880c17becec4fe36ab67e89aa12d56efea0613ea9fc8da524b8ab25b5
+- id: D2
+  quantity: Alfvenicity (correlation of outward mode) and inward Elsasser component
+  result: decay destroys correlation and creates inward wave much more efficiently than reflection
+  discriminates:
+  - parametric_decay_instability
+  - wave_reflection
+  loc:
+    sec: '6'
+    fig: '10'
+    eq: ''
+    page: '9'
+  quote_sha256: 16b8674e183688f694619a5cfba4ed6c632a2747d69f51779f80c05eac2d0bb9
+- id: D3
+  quantity: low-frequency spectral slope of Alfvenic fluctuations
+  result: inward component spectrum near f^-2 below input frequency; forward cascade slopes -2.2 to -2.3
+  discriminates:
+  - parametric_decay_instability
+  - turbulent_cascade
+  loc:
+    sec: '5'
+    fig: '10'
+    eq: ''
+    page: '8'
+  quote_sha256: 8b051a6d2afa3af33da603103d3f0a0dc8a2139789cf9154e128711a3eb431a1
+limitations:
+- by: author
+  statement: Transmission coefficient and stability threshold depend on background model; superradial expansion omitted.
+- by: author
+  statement: Exponential heating prescription is external and not fully self-consistent.
+- by: author
+  statement: Flux-tube approximation implies purely parallel propagation; multidimensional effects (large expansion, phase mixing) not captured.
+- by: author
+  statement: Linear theory predicts instability at 1e-3 Hz where simulations are stable; further theory needed for the stability transition.
+- by: extractor
+  statement: Background wind is slow (~380 km/s), while the motivating observations concern fast wind; no wave heating feedback on the background is analyzed.
+missing:
+- field: evidence.observation
+  reason: not_stated
+overflow: []

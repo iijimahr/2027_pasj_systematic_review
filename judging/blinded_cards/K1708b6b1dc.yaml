@@ -1,0 +1,155 @@
+blind_id: K1708b6b1dc
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: strongly magnetic flux tube (magnetic bright point) in chromosphere
+    parameters: zero-beta, weakly nonlinear torsional pulse
+  quantitative: false
+  hedge: suggest
+  statement: Jet-like (spicule) vertical motion can be driven or influenced by torsional Alfven wave pulses originating in strongly magnetic photospheric regions, via the second-order ponderomotive Lorentz force.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: flux tube crossing a transitional layer with exponential density decrease
+    parameters: alpha = vA2/vA1 ~ 5-25; delta = l/(vA1 tau) << 1
+  quantitative: true
+  hedge: suggest
+  statement: Mass flux above the transitional layer driven by the transmitted wave is of order 1% of that due to the initial pulse; a smooth layer gives slightly more transmitted flux than a discontinuity (about 5% more for delta = 1/3).
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: spicules as solar wind mass source
+    parameters: alpha ~ 10 considered most realistic
+  quantitative: true
+  hedge: suggest
+  statement: Almost all mass lifted by torsional pulses remains in the lower atmosphere; only a small amount, below about 1% for the realistic case alpha = 10, may reach higher layers and contribute to the solar wind.
+- id: C4
+  process:
+  - from: alfven_wave@transition_region
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transitional layer
+    parameters: ratio R increases with l^2, decreases as alpha^-3
+  quantitative: true
+  hedge: assert
+  statement: Transmission increases with transitional layer thickness and decreases strongly with Alfven speed contrast; minimum ratio scales as alpha^-3, limiting the height to which waves can drive jets.
+evidence:
+- id: E1
+  kind: theory
+  statement: Analytical weakly nonlinear ideal cold-plasma MHD solution for a torsional Alfven pulse in a three-layer tube; first-order solution via Bessel functions in the exponential layer, second-order vertical velocity from ponderomotive force.
+  uncertainty: Expansion in small amplitude and in delta up to delta^2.
+- id: E2
+  kind: theory
+  statement: Mass-flux ratio R equals the discontinuity result 4/(alpha(1+alpha)^2) times a positive correction proportional to (l/vA1 tau)^2; the layer's extra contribution is maximized near alpha = 5.082 at about 0.447 delta^2.
+  uncertainty: Valid only for thin layer delta << 1.
+- id: E3
+  kind: analysis
+  statement: 1% transmission threshold met for all l when alpha < 6.717 and never reached for 0 < l < vA1 tau when alpha > 7.638; at alpha = 10 ratio is below 0.5% for any pulse duration 1-150 s.
+  uncertainty: Parameter estimates of Alfven speed imprecise; range alpha ~ 3.4-25 considered.
+premises:
+- id: P1
+  statement: Torsional Alfven waves occur in spicules and magnetic bright points; bright points anchor spicules and channel oscillations upward.
+  source: external
+- id: P2
+  statement: Solar wind mass flux is about 1% of spicule mass flux.
+  source: external
+- id: P3
+  statement: Alfven speed in lower flux tube ~7.7-22 km/s and ~556 km/s near top of spicule heights; density drops from ~1e-4 kg m^-3 to ~1e-11 kg m^-3.
+  source: external
+- id: P4
+  statement: A previous version of the model with a density discontinuity gave the minimum mass-flux ratio reaching 1% at alpha ~ 6.717; a ~150 s pulse can reach spicule heights.
+  source: external
+assumptions:
+- id: A1
+  statement: Zero-beta (cold plasma) ideal MHD; plasma pressure neglected; uniform vertical background field.
+- id: A2
+  statement: Rigid tube boundary; interaction with surrounding plasma disregarded.
+- id: A3
+  statement: 'Three-layer density: constant below, exponential decrease in transitional layer, constant above; upper region treated with constant Alfven speed.'
+- id: A4
+  statement: Transitional layer thin compared with pulse length (delta = l/(tau vA1) << 1); finite-duration pulse.
+- id: A5
+  statement: Gravity neglected; flux tube expansion not explicitly included.
+reasoning:
+- from:
+  - E1
+  - A1
+  - A2
+  - P1
+  to: C1
+  note: Second-order ponderomotive force of torsional pulse produces vertical flow, linked to spicules.
+- from:
+  - E1
+  - E2
+  - A3
+  - A4
+  to: C2
+  note: Transmitted pulse produces mass flux above layer; smooth layer adds positive l^2 correction relative to discontinuity.
+- from:
+  - E3
+  - P2
+  - P3
+  to: C3
+  note: Realistic alpha ~ 10 gives ratio below 1%, consistent with spicules being at most a minor solar wind source.
+- from:
+  - E2
+  - E3
+  - A4
+  to: C4
+  note: Ratio dependence on alpha and l from Eq. 59 shows strong reflection at steep gradients.
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: Model does not include the corona; Alfven speed may continue to increase above the layer so even less mass flux likely reaches higher up.
+- by: author
+  statement: Gravity not included; later trajectory of lifted plasma cannot be predicted.
+- by: author
+  statement: Variation of background field with height and tube expansion not explicitly considered.
+- by: author
+  statement: Thin-layer assumption restricts valid l < vA1 tau; parameter estimates imprecise.
+- by: extractor
+  statement: No comparison with observations of spicule mass flux; zero-beta and rigid-tube idealizations; no heating or dissipation considered.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

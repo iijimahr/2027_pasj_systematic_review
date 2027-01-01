@@ -1,0 +1,141 @@
+blind_id: K3dd17cd32f
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: solar spicules (stratified, sheared flow and field)
+    parameters: standing Alfven waves; v0 = 25 km/s, B0 = 10 G, ne = 1e11 cm^-3, T = 8000 K, nu = eta = 1e3 m^2/s
+  quantitative: true
+  hedge: assert
+  statement: Standing Alfven waves in spicules are dissipated within a few periods by phase mixing when shear flow, shear field and gravitational stratification are present, unlike propagating waves.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: solar spicules
+    parameters: divergent sheared equilibrium field, linear shear flow
+  quantitative: false
+  hedge: assert
+  statement: The divergent sheared magnetic field together with sheared plasma flow accelerates phase mixing and dissipation of standing Alfven waves.
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: phase_mixing
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun corona above spicules
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Because the energy flux stored in oscillating spicule axes is of the order of quiet-Sun coronal losses, dissipation of standing Alfven waves is a candidate mechanism for heating the corona.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Linearized 2D resistive-viscous MHD equations for standing Alfven waves in a gravitationally stratified spicule with linear shear flow and divergence-free sheared field solved numerically; total (kinetic plus magnetic) energy decays after a few periods within ~100 Alfven times.
+  uncertainty: 256 x 256 grid, time step 0.001; no error analysis or parameter scan reported
+- id: E2
+  kind: simulation
+  statement: Perturbed velocity amplitude increases with height (z = 1300, 4000, 6700 km) while perturbed magnetic field amplitude decreases, attributed to density decrease.
+  uncertainty: three sample heights at x = 1000 km
+- id: E3
+  kind: simulation
+  statement: Contour plots at t = 10, 30, 100 tau show damping in time and a stochastic, non-uniform distribution of oscillations across x.
+  uncertainty: qualitative
+premises:
+- id: P1
+  statement: Phase mixing is a mechanism for efficient dissipation of Alfven waves in the corona.
+  source: external
+- id: P2
+  statement: Transverse oscillations of spicule axes observed by a space-borne optical telescope are interpreted as Alfven waves, with standing waves at a rate of about 20%.
+  source: external
+- id: P3
+  statement: Prior observations suggest spicule axis oscillations are close to a standing pattern with no upward or downward propagation.
+  source: external
+- id: P4
+  statement: Phase mixing of propagating Alfven waves in spicules gives damping times much longer than spicule lifetimes.
+  source: external
+- id: P5
+  statement: Energy flux stored in oscillating spicule axes is of the order of quiet-Sun coronal energy loss.
+  source: external
+assumptions:
+- id: A1
+  statement: Linearized, incompressible-polarization (y-polarized, y-independent) perturbations in a 2D x-z plane.
+- id: A2
+  statement: Background flow along the spicule axis varying linearly across it; divergence-free 2D sheared equilibrium field decaying with height.
+- id: A3
+  statement: Isothermal spicule with exponential density stratification (scale height 500 km) and an imposed tanh profile of Alfven speed across the field.
+- id: A4
+  statement: Rigid boundaries at z = 0 and z = 8 (in units of spicule radius) impose standing waves.
+- id: A5
+  statement: Constant viscosity and resistivity of 1e3 m^2/s.
+reasoning:
+- from:
+  - P2
+  - P3
+  - P4
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - E1
+  - E3
+  to: C1
+  note: Observed standing pattern and slow damping of propagating waves motivate the standing-wave model; the simulated energy decays within a few periods.
+- from:
+  - P1
+  - A2
+  - E1
+  to: C2
+  note: Shear flow and divergent sheared field enter the equations as extra gradient terms; the paper attributes fast damping to them (no run without shear is shown).
+- from:
+  - P5
+  - E1
+  to: C3
+  note: Fast dissipation plus the cited energy flux of spicule oscillations comparable to coronal losses gives a candidate coronal heating mechanism.
+predictions: []
+diagnostics: []
+limitations:
+- by: extractor
+  statement: No comparison run without shear flow/field or without stratification is shown, so the claimed acceleration of damping by shear is not directly demonstrated.
+- by: extractor
+  statement: Resistivity and viscosity values and dimensionless normalization are given without a convergence or parameter study; the damping time in seconds is not stated explicitly.
+- by: extractor
+  statement: The link to coronal heating relies on a cited energy flux estimate; no energy transport out of the spicule into the corona is computed (rigid top boundary).
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

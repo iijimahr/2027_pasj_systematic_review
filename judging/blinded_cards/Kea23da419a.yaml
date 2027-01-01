@@ -1,0 +1,262 @@
+blind_id: Kea23da419a
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: quiet Sun, closed small loops at 2-5 Mm height
+    parameters: 50x50 Mm2 box, seven strongest 174 A transients over 16 min
+  quantitative: true
+  hedge: suggest
+  statement: Most simulated campfire-like transients (6 of 7) are energized by component reconnection between interacting field-line bundles at coronal heights; the bundles are driven by horizontal photospheric motions.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: quiet Sun corona
+    parameters: reconnection angles <= 90 deg
+  quantitative: true
+  hedge: suggest
+  statement: Reconnection in the campfires occurs at small angles (90 degrees or less), i.e. component reconnection, unlike the near-antiparallel reconnection in models of explosive events and UV bursts.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet Sun, one event
+    parameters: highly twisted flux rope
+  quantitative: false
+  hedge: possible
+  statement: In one of seven events, untwisting of a highly twisted flux rope initiates heating, possibly via component reconnection between adjacent field lines inside the rope.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet-Sun corona
+    parameters: average energy flux ~3e5 erg cm-2 s-1
+  quantitative: true
+  hedge: speculate
+  statement: The campfire-like events supply an average energy flux comparable to the quiet-Sun coronal requirement, so campfires may contribute significantly to quiet-Sun coronal heating; whether they maintain a hot corona remains unclear.
+- id: C5
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    region: quiet Sun, photosphere below campfires
+    parameters: seven events
+  quantitative: false
+  hedge: assert
+  statement: No signatures of flux emergence or cancellation are found in the photosphere around the simulated campfires, unlike many other small-scale transients thought to be powered by footpoint reconnection.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet Sun
+    parameters: 174 A brightenings
+  quantitative: true
+  hedge: assert
+  statement: The EUV brightening of the campfires is due solely to heating of pre-existing plasma (temperature rising more than tenfold), not to density increase or cooling from higher temperature.
+- id: C7
+  process:
+  - from: convective_ke@photosphere
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: quiet Sun
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Since component reconnection naturally occurs in braided fields and the reconnecting field lines point in similar directions, campfires might be considered indirect evidence for field-line braiding.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D radiation MHD model from the upper convection zone to the corona self-consistently produces a supergranular network field (kG concentrations, several-hundred-G salt-and-pepper elements) and a corona with mean temperature ~1.2 MK.
+  uncertainty: Grid 48.8 km horizontal, 25 km vertical; 16 min of snapshots at 20 s cadence; box 50x50 Mm2, ~17.5 Mm above photosphere.
+- id: E2
+  kind: simulation
+  statement: Seven transients selected in synthetic 174 A images (5 sigma, >= 9 pixels, >= 2 snapshots) have lifetimes ~2 min, lengths 1-4 Mm, heights 2-5 Mm, temperatures ~1 MK (some 3 MK), density ~3e10 cm-3, offset from network concentrations; they match the seven observed campfire properties.
+  uncertainty: Only seven events, selected toward larger ones; selection criterion described as somewhat arbitrary; power-law distributions not recovered.
+- id: E3
+  kind: simulation
+  statement: 'Sample campfire synthetic radiative output: peak ~1000 DN per pixel per s, ~6e5 DN total, ~50 000 photons, within the observed range.'
+  uncertainty: Preliminary EUV imager response calibration; sample on the large/long-lived side.
+- id: E4
+  kind: simulation
+  statement: Field-line tracing from 15-20 seed points per event groups the seven events into crossing bundles (3), forking bundles (3) and a twisted flux rope (1); after six events one bundle is almost completely eroded.
+  uncertainty: Seed point choice varied with similar results; small sample.
+- id: E5
+  kind: simulation
+  statement: Resistive plus viscous heating rate is enhanced where the two field-line bundles cross at small angles; emission appears on the denser bundle near the top, not at footpoints.
+  uncertainty: Shown for one example (Fig. 5).
+- id: E6
+  kind: analysis
+  statement: Integrated dissipated energy per campfire is ~1e27 erg (microflare range, ~two orders below a UV burst); seven events in 16 min over 50x50 Mm2 give ~3e5 erg cm-2 s-1.
+  uncertainty: Order-of-magnitude; heating integrated at peak snapshot within enhanced region; lowering threshold would add events.
+premises:
+- id: P1
+  statement: 'Observed campfires: lifetimes mostly < 2 min, sizes < 4 Mm, aspect ratio 1-5, at edges of network, heights 1-5 Mm, temperatures 1-1.6 MK, power-law radiative losses.'
+  source: external
+- id: P2
+  statement: Quiet-Sun coronal heating requires an energy flux of order 3e5 erg cm-2 s-1.
+  source: external
+- id: P3
+  statement: Many small-scale transients (Ellerman bombs, UV bursts, spicules) are thought to be powered by footpoint reconnection accompanying flux emergence and cancellation.
+  source: external
+- id: P4
+  statement: Component reconnection occurs naturally in braided magnetic fields.
+  source: external
+- id: P5
+  statement: '[…] are not dominant in heating.'
+  source: external
+assumptions:
+- id: A1
+  statement: Synthetic emission uses CHIANTI ionization equilibrium, coronal abundances, a preliminary EUV imager response, vertical line of sight and Gaussian degradation to instrument resolution.
+- id: A2
+  statement: Dissipation is via numerical diffusion (resistive plus viscous) with tuned diffusion parameters; lower boundary allows inflows to carry near-equipartition fields to model deeper recirculation.
+- id: A3
+  statement: Matching observed campfire properties implies the model mechanism may resemble the solar one.
+- id: A4
+  statement: Disappearance of one field-line bundle after the event indicates reconnection as the energy source.
+reasoning:
+- from:
+  - E2
+  - E3
+  - P1
+  - A1
+  - A3
+  to: C1
+  note: Model transients match observed campfires, so their mechanism is taken as a candidate for the real campfires.
+- from:
+  - E4
+  - E5
+  - A4
+  to: C1
+  note: Bundle erosion and localized enhanced Ohmic/viscous heating at crossing indicate reconnection heating.
+- from:
+  - E4
+  to: C2
+  note: Measured angles between reconnecting field lines <= 90 deg.
+- from:
+  - E4
+  to: C3
+  note: Flux rope relaxes and largely untwists during brightening.
+- from:
+  - E6
+  - P2
+  - P5
+  to: C4
+  note: Energy flux estimate compared with canonical requirement; tempered by observational counter-evidence.
+- from:
+  - E1
+  - P3
+  to: C5
+  note: Photospheric field around events shows no emergence/cancellation, contrasting prior transient interpretations.
+- from:
+  - E2
+  to: C6
+  note: Temperature rises tenfold with density decreasing at brightening location.
+- from:
+  - C2
+  - P4
+  to: C7
+  note: Small-angle reconnection is consistent with braiding.
+predictions:
+- id: F1
+  statement: Campfires should not be clearly related to photospheric flux emergence or cancellation; testable with high-resolution magnetic field observations.
+  discriminates:
+  - magnetic_reconnection
+  - flux_cancellation
+  - flux_emergence
+  observable: photospheric magnetograms co-temporal with campfires
+- id: F2
+  statement: Some campfire plasma reaches ~3 MK and might appear in hotter EUV channels or X-rays.
+  discriminates:
+  - magnetic_reconnection
+  observable: hotter EUV (e.g. 211 A) or X-ray emission at campfire locations
+- id: F3
+  statement: Statistical study of model events should show whether they are the same type of feature as observed campfires.
+  discriminates:
+  - magnetic_reconnection
+  observable: distributions of lifetime, size, radiative loss
+diagnostics:
+- id: D1
+  quantity: reconnection angle between field lines
+  result: <= 90 deg (component) vs ~180 deg in UV burst/explosive event models
+  discriminates:
+  - magnetic_reconnection
+  - braiding_thinning
+  - flux_cancellation
+- id: D2
+  quantity: temperature vs density change during EUV brightening
+  result: temperature rises by >10x, density decreases; brightening due to heating
+  discriminates:
+  - magnetic_reconnection
+  - compressional_heating
+  - mass_energy_advection
+limitations:
+- by: author
+  statement: Only seven events studied case by case; power-law distributions of observations not recovered.
+- by: author
+  statement: Model resolution only ~4x better than EUV imager; the smallest observed campfires may have unresolved photospheric sources and be missed.
+- by: author
+  statement: Cannot determine whether the flux-rope mechanism accounts for a substantial fraction of campfires.
+- by: author
+  statement: Whether campfire-like events maintain a hot corona on the real Sun is still unclear; preliminary EUV imager calibration.
+- by: extractor
+  statement: Energy flux estimate is based on dissipation integrated at a single peak snapshot and scaled by event count; no uncertainty quantified.
+missing:
+- field: uncertainty (statistical)
+  reason: not_stated
+overflow: []

@@ -1,0 +1,103 @@
+arrow: wave_excitation
+band: footpoint
+part: "2/3"
+split_line: {line: "L3", chunk: "2/2"}
+sub_questions:
+  - id: Q1
+    question: "existence: do photospheric/subsurface flows and oscillations (granular overshoot and buffeting, vortex flows, p-modes) excite waves at the footpoints of coronal structures?"
+  - id: Q2
+    question: "sufficiency: does the wave energy excited at the footpoint carry enough flux upward to matter for chromospheric/coronal heating and wind acceleration?"
+  - id: Q3
+    question: "variant: how does the driver type (transverse buffeting vs torsional/vortex vs spiral driver, driver width) set the excited wave mode (Alfven vs kink vs sausage vs slow/fast)?"
+  - id: Q4
+    question: "variant: are observed coronal loop kink oscillations (including decayless ones) excited by photospheric footpoint driving?"
+disagreements:
+  - claims: ["K8285fc73fa:C2", "Kccb827c868:C2", "Kd7cd07707c:C2", "Ke6b3901181:C1"]
+    relation: different_context
+    note: "The spiral (logarithmic) vortex driver with finite width in a beta>1 domain gives a small azimuthal (Alfvenic) flux share that shrinks with driver width, whereas pure torsional drivers in other setups give dominant azimuthal flux; the driver geometry and width differ, so both can hold."
+  - claims: ["Kccb827c868:C1", "Kaaeebe754f:C1", "Kccb827c868:C2"]
+    relation: different_variant
+    note: "Transverse buffeting excites strong slow/fast/acoustic waves while torsional driving excites mainly the Alfvenic mode; these are different drivers, not a conflict."
+  - claims: ["Kb8e1c800ec:C6", "Kb8e1c800ec:C4", "Kcbc915ae2c:C1", "Kcbc915ae2c:C2", "Kb8e1c800ec:C3"]
+    relation: other
+    note: "The observed absence of correlation between footpoint motion parameters and kink amplitude is a low-power null result, not a refutation of the simulated p-mode-driven excitation; it leaves the driver of loop kink oscillations open rather than contradicting it."
+  - claims: ["Kbd9785e0cd:C7", "Kf5a2210aa2:C1", "Kf085efefd5:C1"]
+    relation: different_context
+    note: "The insufficiency argument concerns very high-frequency (>300 mHz) Alfven waves, while the sufficiency claims rest on low-frequency (mHz) driving."
+  - claims: ["Kd692c91140:C1", "Kc80a202e9b:C1", "Kc99ca24904:C1", "Kf085efefd5:C1"]
+    relation: different_context
+    note: "Footpoint-driven Alfven waves sustain a hot corona only in a narrow regime in closed 1.5D loops, versus self-consistent heating in open coronal-hole flux tubes; structure differs."
+  - claims: ["Ka32b7b1937:C6"]
+    relation: other
+    note: "Comparison of simulated torsional periods with observed ones; one judge notes the ranges do not overlap, so it is a weak, possibly negative, consistency check rather than a conflict with another claim."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up because direct multi-dataset observation of upward gravity waves agrees with radiative MHD simulations of convective overshoot that reproduce the observed phase signature, and because observed coherent elliptical motions of magnetic elements and measured footpoint flows exist. Rated down because all claims belong to one line (L3), and for Alfvenic/kink modes the excitation step itself is inferred from simulations with prescribed drivers or from indirect observational analogies rather than traced from driver to wave."
+    decisive_claims:
+      - {claim: "Kcec40ff371:C1", why: "Direct observation: coherent negative velocity-velocity phase differences in the gravity-wave regime in all four datasets and line pairs, showing upward energy-carrying gravity waves ubiquitous in the lower atmosphere, the natural product of convective excitation."}
+      - {claim: "Kedb6f5280a:C1", why: "Radiative MHD runs produce upward gravity waves whose synthetic two-line phase signature agrees with an observed phase minimum, linking the simulated overshoot excitation to real data."}
+      - {claim: "Ka9d476ed55:C1", why: "Four simulations with different field strengths consistently locate gravity-wave launching in granular overshoot, directly computing the excitation step and its insensitivity to field."}
+      - {claim: "Kcfd3826958:C1", why: "Independent field configurations all show upward internal gravity wave flux dominating the lower photospheric spectrum, a robustness test of the excitation."}
+      - {claim: "Kfea6866c91:C1", why: "Observed coherent elliptically polarised transverse motions of 35 magnetic elements, robust against seeing and noise controls, show kink-type motions are present at footpoints, though the pulse-superposition origin is a toy-model inference."}
+      - {claim: "Kaaeebe754f:C1", why: "Controlled simulation shows transverse displacement of a network flux tube generating fast, slow and acoustic waves; demonstrates the mechanism for a prescribed driver."}
+    outweighed_claims:
+      - {claim: "Ka530fa4cea:C4", why: "Supportive but only an analogy between base brightenings and type I spicules; it adds nothing direct on p-mode leakage."}
+      - {claim: "Ke2f85a848e:C4", why: "Supportive but the convective-overshoot origin of the observed torsional oscillation is not tested."}
+      - {claim: "K0edb542147:C4", why: "Supportive but purely argued from prior work without data."}
+    would_change_if: "Observations showing no upward-propagating wave signal above granulation or magnetic elements, or simulations showing the gravity-wave and transverse signals are artefacts of boundary driving, would weaken this; a measurement tracing an individual photospheric driving event to a wave packet would raise certainty."
+    self_confidence: high
+    self_confidence_reason: "Several claims with different methods address excitation directly and none contradicts it."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "In open flux tubes (coronal holes, quiet Sun) low-frequency transverse driving with observed-like amplitudes yields coronal-base Alfvenic flux at or slightly above the adopted requirement in models; in closed loops it sustains >1 MK only in a narrow parameter range or requires unobserved small-scale fast footpoint motions; very high-frequency photospheric driving is argued to be insufficient. In the lower chromosphere, acoustic shocks from granular motions dominate local mechanical heating in a model."
+    evidence_certainty: low
+    certainty_reasons: "Rated down because every sufficiency claim is a model result with prescribed or fitted drivers (tuning of amplitude, correlation length, dissipation closure), the flux margins are small (4.2e5 vs 3e5, ~5e5 vs requirement) and could be erased by omitted losses, and all claims come from a single line. Partly rated up because one model uses an observed photospheric velocity spectrum as driver and several models compare output with observed line widths and wind profiles."
+    decisive_claims:
+      - {claim: "Kf5a2210aa2:C1", why: "Drives the model with an observed horizontal velocity spectrum from 14 G-band movies and obtains 4.2e5 erg cm^-2 s^-1 at the corona, the most observationally anchored sufficiency estimate, though the margin is small."}
+      - {claim: "Kf085efefd5:C1", why: "Self-consistent simulation finds ~15% (~5e5 erg cm^-2 s^-1) transmitted into the coronal hole corona after chromospheric reflection, meeting the budget with constrained transverse amplitudes."}
+      - {claim: "Kc80a202e9b:C1", why: "2.5D run from photosphere without assumed corona produces a hot corona and transonic fast wind broadly matching several observed profiles, showing footpoint injection can suffice in open field, with caveats on elevated transition region and amplitudes."}
+      - {claim: "Kd692c91140:C1", why: "A large parameter survey in closed loops finds >1 MK only in a narrow regime (long loops, large expansion, rms >1.6 km/s), the main content limiting sufficiency in closed structures."}
+      - {claim: "Kda73f57b6b:C1", why: "Active-region loop heating matched only if small-scale 1-2 km/s, 60-200 s footpoint motions exist inside kG elements; sufficiency is conditional on an unobserved driver."}
+      - {claim: "Kcbb08e6b92:C1", why: "Quantifies that shocks from granular acoustic waves supply up to 59% of mechanical heating near 1.2 Mm, with threshold and resolution tests, for the lower chromosphere."}
+    outweighed_claims:
+      - {claim: "Kbd9785e0cd:C7", why: "Argues insufficiency only for very high frequencies by extrapolating a cited spectrum; it does not bear on low-frequency driving."}
+      - {claim: "Ke6b3901181:C1", why: "Local Poynting flux >1e7 erg cm^-2 s^-1 from a single tornado event does not establish an area- and time-averaged supply."}
+    would_change_if: "Measured Alfvenic or transverse wave energy flux at the coronal base (from line widths with density) falling well below the requirement, or high-resolution measurements of footpoint motion spectra at sub-100 km scales showing the needed amplitudes are absent, would move this toward refuted in the corresponding structures; models with realistic losses retaining the margin would raise certainty."
+    self_confidence: medium
+    self_confidence_reason: "The split by structure is clear in the content, but all evidence is model-based and the margins are thin, so the line between supported and depends_on_context for open field was a judgment call."
+  - sub_question: Q3
+    verdict: depends_on_context
+    context_split: "Transverse buffeting excites strong compressive slow/fast/acoustic waves (and shocks at <1 km/s driving); pure torsional/vortex drivers excite mainly Alfvenic (azimuthal) flux with negligible compressive modes; a finite-width spiral vortex driver in beta>1 mainly excites fast sausage waves, with the Alfvenic share falling from ~35% to <10% as driver width grows."
+    evidence_certainty: low
+    certainty_reasons: "Rated down because all claims are idealized simulations (2D slab or single tube, single runs, prescribed drivers), untested against observations, with mode identification by velocity component only approximate; single line. Rated up slightly because controlled comparisons with matched input energy (Kccb827c868:C1, K8285fc73fa:C3) show systematic, order-of-magnitude differences."
+    decisive_claims:
+      - {claim: "Kccb827c868:C1", why: "Matched transverse vs torsional pulses in the same tube give a tenfold slow-wave amplitude contrast and two orders in parallel flux, a direct controlled comparison."}
+      - {claim: "Kccb827c868:C2", why: "Same controlled setup shows torsional driving yields azimuthal flux with negligible compressive modes."}
+      - {claim: "K8285fc73fa:C3", why: "Equal-input width sweep shows parallel (fast sausage) flux fraction rising smoothly toward ~90% with driver width, while azimuthal falls, establishing a width dependence."}
+      - {claim: "K8285fc73fa:C2", why: "Within the spiral driver family the azimuthal (Alfvenic) share is small for wide drivers, showing that 'vortex driving' does not automatically mean Alfvenic flux."}
+      - {claim: "Kaaeebe754f:C1", why: "Transverse displacement generates fast, slow and acoustic waves in a network flux tube simulation."}
+    outweighed_claims:
+      - {claim: "Kd7cd07707c:C2", why: "Not outweighed but context-specific: a pure torsional driver launches torsional Alfven waves, consistent with Kccb827c868:C2 rather than in tension with K8285fc73fa:C2, whose driver differs."}
+    would_change_if: "Simulations with realistic (self-consistent convective) vortex flows showing a mode partition independent of driver profile, or observations measuring the mode partition above observed swirls, would change the context split."
+    self_confidence: medium
+    self_confidence_reason: "The driver-dependence is clear, but whether the K8285fc73fa and torsional-driver results truly differ by context rather than by diagnostic method was hard to decide from the terse cards."
+  - sub_question: Q4
+    verdict: insufficient_evidence
+    context_split: ""
+    evidence_certainty: very_low
+    certainty_reasons: "The observational study measures footpoint flows and loop oscillations but finds no driver-amplitude correlation in a small sample and states the mechanism cannot be established; the simulation shows an inclined p-mode driver can excite driven and eigenmode kink oscillations but at amplitudes below observed ones and without observational test. Single line, indirect, imprecise."
+    decisive_claims:
+      - {claim: "Kb8e1c800ec:C6", why: "Direct test: scatter plots show no obvious correlation between kink amplitude and photospheric driving parameters, so footpoint driving is not demonstrated observationally (low statistical power)."}
+      - {claim: "Kcbc915ae2c:C1", why: "3D simulation demonstrates that an inclined 5-min driver excites both a driven kink wave and kink eigenmodes, establishing possibility only."}
+      - {claim: "Kb8e1c800ec:C2", why: "Measured, non-negligible horizontal footpoint motions even in strong-field regions show a candidate driver exists."}
+    outweighed_claims:
+      - {claim: "Kb8e1c800ec:C3", why: "Moat-flow argument relies on comparison with cited simulations rather than a measured excitation."}
+      - {claim: "Kb8e1c800ec:C4", why: "Preference for self-oscillation rests on external literature; authors state no proof."}
+      - {claim: "Kcbc915ae2c:C2", why: "Simulated amplitudes fall short of observed ones and the mechanism is untested in nature."}
+    would_change_if: "A statistically larger sample showing correlation (or a clear absence) between footpoint driver properties and kink amplitudes, or tracing a photospheric disturbance to a loop oscillation, would decide this."
+    self_confidence: medium
+    self_confidence_reason: "Hesitated between insufficient_evidence and supported for possibility, but the content only shows plausibility, not operation."
+overall_note: "In this part (one dependent line), wave excitation at the footpoint is well supported for gravity waves and plausible for transverse/torsional modes; the excited mode depends strongly on driver type and width, and sufficiency for coronal heating rests on models with thin margins that work in open field but only conditionally in closed loops."

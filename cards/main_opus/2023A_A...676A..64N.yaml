@@ -1,0 +1,325 @@
+schema_version: '0.2'
+card_id: 2023A&A...676A..64N
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun, small-scale EUV brightenings with transition-region counterparts
+    parameters: complex brightening with spiral arms and >300 km/s apparent jets; one extended event with +/-22 km/s bidirectional Doppler shifts
+  quantitative: false
+  hedge: suggest
+  statement: Some small-scale EUV brightenings appear to be driven by magnetic reconnection; coronal dynamics of a complex event and bidirectional flows at the ends of an extended event are consistent with reconnection outflows.
+  loc:
+    sec: 3.2; 3.1.2; Abstract
+    fig: 5, 7
+    eq: ''
+    page: 6-7
+  quote_sha256: 7f9f16b4cc86bde8c05e8a8a042e10be8c77ece4476e1e500948c1fdf6516137
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  - from: thermal_energy@corona
+    arrow: thermal_instability
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun, one extended EUV brightening with offset Si IV counterpart
+    parameters: EUV peak ~50 s before Si IV peak
+  quantitative: true
+  hedge: possible
+  statement: Not all detected EUV brightenings mark ongoing heating; at least one event may trace plasma cooling through the EUV passband, favoured to be thermal-instability driven cooling rather than reconnection.
+  loc:
+    sec: 3.1.1; 4
+    fig: 2, 4
+    eq: ''
+    page: 5, 9
+  quote_sha256: dff6cb7928183d45a1f5971b005d13c9d1fbc5df70423a8c07160ee584db74a2
+- id: C3
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun EUV brightenings
+    parameters: 15 events in 7 regions, ~29.4 min dataset
+  quantitative: false
+  hedge: suggest
+  statement: EUV brightenings likely do not share a single driving mechanism, so their importance for coronal heating needs further research.
+  loc:
+    sec: Abstract; 4
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: c8ffc19c4b22172aa1bb39e3de322ec0a6c428332e7b02ac2c1f64c19d519c5f
+- id: C4
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: quiet Sun, events with IRIS response preceding EUV
+    parameters: IRIS increase 100-150 s before EUV increase in three events
+  quantitative: true
+  hedge: possible
+  statement: For some events transition-region brightening precedes the EUV brightening, suggesting heating of plasma from below 8e4 K to above 8e5 K.
+  loc:
+    sec: '4'
+    fig: 4, 8
+    eq: ''
+    page: '9'
+  quote_sha256: 27fbcb24f58368239e8dc7bd40cf7e7cff856b7cb76626cbca8433e9b877fb9c
+evidence:
+- id: E1
+  kind: observation
+  statement: Of 15 EUV brightenings in 7 regions, 11 (7 extended, 4 complex) had co-spatial transition-region (Si IV) imaging responses, 8 also chromospheric (Mg II), and 4 point-like ones had no response.
+  uncertainty: Small sample; IRIS slit-jaw data spatially summed so responses may be unresolved; percentage with response cannot be estimated, only non-zero.
+  loc:
+    sec: 4; Table 1
+    fig: ''
+    eq: ''
+    page: 8-9, 12
+  quote_sha256: 517d4b172976c3db94c481420fa2045d977923c41b3e86f86cb5c6f724606cb1
+- id: E2
+  kind: observation
+  statement: Lightcurves show EUV intensity bumps of ~10-40%, Si IV increases up to 70% and Mg II up to 25%; EUV peaks 50 s before, co-temporal with, or 100-150 s after the IRIS peaks depending on event.
+  uncertainty: Four extended events plotted; three others too faint to be conclusive.
+  loc:
+    sec: 3.1.1
+    fig: '4'
+    eq: ''
+    page: '4'
+  quote_sha256: 468da45d5be711d6de98cbd7141a4fc49718abd7a58d0b835c6cd59632d233e7
+- id: E3
+  kind: observation
+  statement: One extended event on the spectrograph slit showed enhanced, broadened TR lines (up to ~±100 km/s), opposite Doppler shifts of -22 and +22 km/s at its two ends, Si IV ratio ~1.7, no overlaid absorption lines; properties match explosive events.
+  uncertainty: Single Gaussian fit; single event only; no density measurement possible due to low O IV signal.
+  loc:
+    sec: 3.1.2
+    fig: 5, 6
+    eq: ''
+    page: '6'
+  quote_sha256: c8b155f4586d32e08d5c60d11dc4bdd35102087e0cd35368e36b5abb66010d28
+- id: E4
+  kind: observation
+  statement: A complex event evolved from two to five point brightenings, rapid intensity increase, spiral-like arms and two apparent jets faster than 300 km/s; no photospheric flux cancellation was seen.
+  uncertainty: Photospheric magnetograms at 435 km pixels; connectivity hard to infer from imaging alone.
+  loc:
+    sec: '3.2'
+    fig: '7'
+    eq: ''
+    page: '7'
+  quote_sha256: 3d3b02afdf5331ca6625650810e023b2f6bddddafdc18925fe14075b0e0bc3ea
+- id: E5
+  kind: observation
+  statement: Six of seven extended events had Si IV signatures co-spatial with the EUV structure; one was clearly offset and its EUV intensity peaked before Si IV.
+  uncertainty: Alignment by metadata and local cross-alignment; sub-pixel alignment not done.
+  loc:
+    sec: 3.1.1
+    fig: '2'
+    eq: ''
+    page: '3'
+  quote_sha256: 0a4f4a164e87fdaa373e7fe183c412b30fca402eb469c00719f3298eb2fcad94
+- id: E6
+  kind: observation
+  statement: Tentative photospheric bipoles were apparent for 6 of 15 events; many events, including extended ones, showed no bipole or cancellation.
+  uncertainty: Line-of-sight magnetograms at 0.6 arcsec pixels and 45 s cadence; bipole flagged as tentative.
+  loc:
+    sec: Table 1
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 8b7033aae06af7958804e6814ab0ecaa32781d37e66d01ce21eb4d84cd8ad687
+premises:
+- id: P1
+  statement: Many (around 70%) quiet-Sun EUV brightenings occur co-spatial to photospheric bipoles where reconnection is thought possible; simulations and extrapolations support reconnection driving.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 941492a7d6467c8be015b6f8debb690f23ee8d831b5815669daecd8c77905a5c
+- id: P2
+  statement: EUV brightenings form at heights of about 1-5 Mm.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b7cb9436b4e8dc03890f85242247145711ad737e201e5f211a6aac28771eaf8b
+- id: P3
+  statement: Explosive events are typically modelled as reconnection of oppositely directed field in low-beta plasma.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 86a687ff6f04c22cea2d438237bf4bb7d3782a7e0221bc5d5d1f1ba3e51766d4
+- id: P4
+  statement: Thermal instability in coronal loops (coronal rain) produces rapidly cooling plasma and supersonic downflows at loop footpoints.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.1.1; 4
+    fig: ''
+    eq: ''
+    page: 5, 9
+  quote_sha256: a5d4fc422b24ff82625de435a25480616470e2f8f72070345ffefe00b3f86bbc
+- id: P5
+  statement: A Si IV 139.4/140.3 intensity ratio departing from the optically thin value indicates optically thick formation.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.1.2
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: ec97bd3e2293388f78b916386734d6767163b45eeeae7df4636a9492b18f33dd
+assumptions:
+- id: A1
+  statement: 'Filter temperatures are representative: Mg II ~2e4 K, Si IV ~8e4 K, EUV channel ~8e5 K, so time ordering of peaks indicates heating or cooling.'
+  loc:
+    sec: 2; 4
+    fig: ''
+    eq: ''
+    page: 2, 9
+  quote_sha256: ff221e8cee3f5847669172116bb5038bdd05b297facd43ca64d2764bb29798a5
+- id: A2
+  statement: Co-alignment by metadata plus local cross-alignment is adequate for co-spatial comparison of features.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: '3'
+  quote_sha256: c4cdd901160aeb43263c64c5a77e51a1a152b44a9e4ff67c608f97d727638ece
+- id: A3
+  statement: Bidirectional Doppler shifts at the ends of an elongated structure are interpreted as reconnection outflows.
+  loc:
+    sec: 3.1.2
+    fig: '5'
+    eq: ''
+    page: '6'
+  quote_sha256: e6b037e0510b0d20ec03c34b6f862732e1a5a98fade9bf84fefe9e2a9f1786db
+reasoning:
+- from:
+  - P1
+  - P3
+  - E3
+  - E4
+  - A3
+  to: C1
+  note: Bidirectional flows with EE-like spectra and jet/spiral dynamics in complex events are read as reconnection signatures, consistent with prior bipole association.
+- from:
+  - P4
+  - E2
+  - E5
+  - A1
+  to: C2
+  note: EUV peaking before cooler TR emission with spatial offset implies cooling, interpreted as thermal-instability driven rather than reconnection.
+- from:
+  - E1
+  - E2
+  - E6
+  - C1
+  - C2
+  to: C3
+  note: Variety of responses (none, co-temporal, preceding, following) and lack of bipoles in many events implies heterogeneous drivers.
+- from:
+  - E2
+  - A1
+  to: C4
+  note: IRIS increase preceding EUV implies plasma heated from TR to coronal temperatures.
+predictions:
+- id: F1
+  statement: Unsummed IRIS slit-jaw data in future coordinated observations may reveal transition-region responses for point-like events currently lacking them.
+  discriminates:
+  - magnetic_reconnection
+  observable: full-resolution TR imaging co-spatial with point-like EUV brightenings
+- id: F2
+  statement: Larger statistical studies of TR spectra are needed to test whether EE-like spectra are general to EUV brightenings.
+  discriminates:
+  - magnetic_reconnection
+  - thermal_instability
+  observable: TR spectra statistics of EUV brightenings
+diagnostics:
+- id: D1
+  quantity: Doppler shift (Si IV)
+  result: -22 and +22 km/s at opposite ends of one extended event; broadening to ~±100 km/s
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: 3.1.2
+    fig: 5, 6
+    eq: ''
+    page: '6'
+  quote_sha256: 33b0145b6ae299ca18a452b8d40344857fd7145f2cb038a8509eceb90af983e5
+- id: D2
+  quantity: Si IV 139.4/140.3 line ratio
+  result: ~1.7, suggesting optically thick formation
+  discriminates: []
+  loc:
+    sec: 3.1.2
+    fig: '5'
+    eq: ''
+    page: '6'
+  quote_sha256: 331d9e1043664be928a161d7f230710b4c0b8b7be677a81fa80a760552be30fe
+- id: D3
+  quantity: relative timing of multi-temperature lightcurve peaks
+  result: EUV before, with, or after TR peaks depending on event
+  discriminates:
+  - magnetic_reconnection
+  - thermal_instability
+  loc:
+    sec: 3.1.1; 4
+    fig: 4, 8
+    eq: ''
+    page: 4, 9
+  quote_sha256: ec4008f4bec62f3468eaf773bca807e43f94161bf5459c5a7dfa55ef4d0fca16
+limitations:
+- by: author
+  statement: Small sample size precludes estimating the fraction of EUV brightenings with TR response.
+- by: author
+  statement: Only one event lay on the slit with unambiguous response; not general to all events.
+- by: author
+  statement: Spatially summed slit-jaw data may miss unresolved responses; no density measurement possible.
+- by: extractor
+  statement: No energy budget or heating-rate estimate; relevance to coronal heating is not quantified.
+missing:
+- field: energy flux / heating rate
+  reason: not_stated
+overflow: []

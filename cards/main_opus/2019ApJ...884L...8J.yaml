@@ -1,0 +1,293 @@
+schema_version: '0.2'
+card_id: 2019ApJ...884L...8J
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet-Sun magnetic concentrations (network) in lower photosphere
+    parameters: inclined fields; nu_0 = nu_ac cos(theta)
+  quantitative: true
+  hedge: suggest
+  statement: The modified acoustic cut-off frequency is reduced in and around magnetic concentrations, consistent with magneto-acoustic portals that let normally trapped waves escape upward and deposit energy, contributing to local atmospheric heating.
+  loc:
+    sec: '2'
+    fig: 3 caption
+    eq: '9'
+    page: 5-6
+  quote_sha256: 605afde24b35c106b76aa697c1664166d914ca712b2f00b665cba4bb3dfd1d20
+- id: C2
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: wave_reflection
+    to: acoustic_wave@subsurface
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: surroundings of magnetic (active) regions
+    parameters: frequencies above the quiet-Sun cut-off
+  quantitative: true
+  hedge: suggest
+  statement: Regions surrounding magnetic regions show modified cut-off frequencies significantly larger than the quiet-Sun value, extending the range of trapped frequencies and strengthening the acoustic barrier, which would reduce leakage of convective energy into the atmosphere.
+  loc:
+    sec: 2; 3
+    fig: '3'
+    eq: ''
+    page: '5'
+  quote_sha256: 8d0f404199a77959d1856ea93c884fbd7df9243379860131165ef5c224d5c41b
+- id: C3
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: wave_reflection
+    to: fast_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: near active regions (power halos)
+    parameters: frequencies > 5 mHz; a = c_s layer
+  quantitative: false
+  hedge: suggest
+  statement: High-frequency power halos and suppressed-power zones, plus a small feature in phase-difference spectra near 6 mHz, indicate downward propagating waves produced by conversion at the a = c_s layer and reflection of fast magnetic waves.
+  loc:
+    sec: '2'
+    fig: 1, 2
+    eq: '8'
+    page: 3-4
+  quote_sha256: 3917ecb75d39ef829b8a8b405123a9646f7b8dedcc8a420a8be48db5e02efcfb
+- id: C4
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: solar-cycle dependence through number of active regions
+  quantitative: false
+  hedge: possible
+  statement: Because acoustic reflectivity controls leakage of convective energy, a detailed spatial characterization of the cut-off frequency is fundamental to estimate which frequencies can contribute to chromospheric heating by compressive waves; this varies with activity cycle.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 52ced266871679230f86bb4500b8ceb559db17bea579c5a2b4936c79d4b06c54
+evidence:
+- id: E1
+  kind: observation
+  statement: Phase-difference spectra between Doppler velocities at two photospheric heights, averaged over three magnetic-field bins (<30 G, 30-100 G, >100 G), for lower-photosphere (two-line-coefficient) and upper-photosphere (Na vs Fe) pairs over 11 h each.
+  uncertainty: Means of ~977k/65k/6.8k (lower) and ~617k/17k/6k (upper) individual spectra; pixels binned to 1.27 arcsec; individual pixel spectra much noisier.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: '2'
+  quote_sha256: 50134aa9c943eb57b8966cfbe4370f05b4254f988f3c9a1db7c79b0d162ae936
+- id: E2
+  kind: analysis
+  statement: An isothermal acoustic-gravity dispersion relation with radiative damping fits the observed phase differences above 2 mHz well for all field-strength bins, except a small 'wave' feature just above 6 mHz.
+  uncertainty: Model lacks flexibility for the 6 mHz feature; kx = 0 assumed.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: 2-7
+    page: 3, 5
+  quote_sha256: d1cd991642411ae4a33bfc1003e22eec40db35301f7d7670ce902539943d800d
+- id: E3
+  kind: observation
+  statement: High-frequency (6, 7, 10 mHz) power maps show halos around magnetic regions in the lower-photosphere data at 6 mHz but not in upper-photosphere data; at 7 mHz both show halos, and lower data show suppressed power just outside halos where upper data show enhancements.
+  uncertainty: Qualitative maps; not quantified.
+  loc:
+    sec: '2'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 76d6bb17edd5907ad1414f3e178e33dcd5899173495460f5e4c024b50e73b9ca
+- id: E4
+  kind: analysis
+  statement: Adding a reflected downward wave with conversion coefficient alpha <= 1 and frequency-dependent reflection phase reproduces the 6 mHz phase-difference feature.
+  uncertainty: Qualitative reproduction only.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '8'
+    page: '4'
+  quote_sha256: 84a4457b60f42a1d2a7bacd4eea4f21efd146ca06522fb3cfe07921bf1beed47
+- id: E5
+  kind: analysis
+  statement: 'Per-pixel fits give maps of the modified cut-off frequency: lower values (down to ~5.0 mHz lower photosphere, ~3.5 mHz upper) in magnetic regions and values significantly above quiet Sun (up to ~6.0-6.5 mHz) surrounding them, at mean heights ~160 km and ~350 km.'
+  uncertainty: Cross spectra smoothed with 0.5 mHz Gaussian; nu_0 is a lower limit of nu_ac; spatial variations mix horizontal and vertical due to corrugated formation heights.
+  loc:
+    sec: '2'
+    fig: '3'
+    eq: ''
+    page: 5-6
+  quote_sha256: 35fb3e1545f88e8fd7fc480a93a322c2b116f95e4d3a2c320549e42b2a5746e9
+premises:
+- id: P1
+  statement: Acoustic waves generated by near-surface convection can deposit energy via shock formation, and only waves above the acoustic cut-off frequency propagate in a stratified atmosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: b36b332b6fbf482c2234042fcf822c7ddce3bb4dfd3c62782dfc2d0e21dcf386
+- id: P2
+  statement: Power halos near active regions are caused by fast waves converted at the a = c_s layer, refracted and reflected where omega/kx = a; suppressing reflection in models removes halos.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 9aa5de19dfdddc776fda4de848d890173c73e98eb7f053311773c42e6f38ca97
+- id: P3
+  statement: In a magnetic atmosphere the acoustic-like dispersion relation has the same form with cut-off and phase speed modified by cos(theta) in the a >> c_s limit.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '9'
+    page: '5'
+  quote_sha256: f48eed5567ac61592d797531bb11436bdd306bf1f2b57ee17ffdd5b6a96610c6
+- id: P4
+  statement: Global helioseismology indicates shorter acoustic radius in magnetic regions, reflectivity increasing with activity, and cut-off frequency from low-degree modes increasing with activity.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 7a6e5fc082f417a5ffbc06b6b29fad3dee464a60a61f85c8be7fa89d70104bd7
+- id: P5
+  statement: Compressive waves are among proposed mechanisms for chromospheric heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 015af3f59c2ba3f804bd782f1456c99c6b7002b5710cbcfe5e23de219d78a8f5
+assumptions:
+- id: A1
+  statement: Waves are treated as vertically propagating plane waves (kx = 0) in an isothermal atmosphere with constant radiative damping.
+  loc:
+    sec: '2'
+    eq: 3-7
+    page: '3'
+  quote_sha256: f74238610106ca11432599d3b6d3370867cf053e55ceeaa054303c729c7c25cf
+- id: A2
+  statement: The non-magnetic acoustic-gravity dispersion relation is applied to magnetic regions with fitted parameters reinterpreted as modified cut-off and phase speed.
+  loc:
+    sec: '2'
+    page: '5'
+  quote_sha256: 1781e205c095ca7aac9fdbd45794b913fd719e9b1bd1ec62ffd4106e0ae521fc
+- id: A3
+  statement: Quiet Sun defined as unsigned line-of-sight field below 30 G.
+  loc:
+    sec: '2'
+    page: '3'
+  quote_sha256: 06a45bba6c08e1582e0b8caee842e555bd995bf14e37e40e09d91d480323c6e7
+reasoning:
+- from:
+  - E1
+  - E2
+  - A1
+  - A2
+  - P3
+  to: C1
+  note: Fitted modified cut-off maps (E5) show lower values in magnetic regions, interpreted via inclined-field reduction as portals.
+- from:
+  - E5
+  - P4
+  to: C2
+  note: Enhanced cut-off around magnetic regions linked to helioseismic evidence of increased reflectivity with activity.
+- from:
+  - E3
+  - E4
+  - P2
+  to: C3
+  note: Halo morphology and the 6 mHz phase feature matched to modelled conversion/reflection.
+- from:
+  - P1
+  - P5
+  - C1
+  - C2
+  to: C4
+  note: Implication drawn for which frequencies can heat the chromosphere; no heating measured.
+predictions:
+- id: F1
+  statement: Global modes […] minimum, as the number of enhanced regions scales with active regions.
+  discriminates:
+  - wave_reflection
+  observable: cycle variation of acoustic cut-off from global modes
+- id: F2
+  statement: Time variation of the cut-off frequency maps may reveal rapid atmospheric changes such as flares.
+  discriminates: []
+  observable: time series of cut-off frequency maps
+diagnostics:
+- id: D1
+  quantity: modified acoustic cut-off frequency (nu_ac cos theta) from photospheric phase-difference spectra
+  result: reduced in magnetic concentrations, enhanced around them relative to quiet Sun
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+  loc:
+    sec: '2'
+    fig: '3'
+    page: 5-6
+  quote_sha256: d28e4d4b8b1f5c448ab01a5d1e02b7ca1e916febd9171f4f7c943839d8fd9eb2
+- id: D2
+  quantity: Doppler phase difference between two heights vs frequency
+  result: acoustic-gravity dispersion fits; extra feature near 6 mHz attributed to downward waves
+  discriminates:
+  - wave_reflection
+  - mode_conversion
+  loc:
+    sec: '2'
+    fig: '1'
+    page: 2-4
+  quote_sha256: 9e769858f8f274d43234bb19a4e4acb97700188405ae0878c9f9626518041da3
+limitations:
+- by: author
+  statement: Maps are not at fixed geometrical height; corrugated atmosphere and varying contribution functions mix horizontal and vertical variations.
+- by: author
+  statement: The single-wave dispersion model cannot reproduce the 6 mHz feature; downward waves are not included in the per-pixel fits.
+- by: author
+  statement: nu_0 represents only a lower limit of the acoustic cut-off frequency.
+- by: extractor
+  statement: No wave energy flux or heating rate is measured; heating implications are qualitative.
+- by: extractor
+  statement: Two data sets are from different dates and activity phases (2010 minimum, 2017) with different fields of view.
+missing: []
+overflow: []

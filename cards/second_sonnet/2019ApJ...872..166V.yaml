@@ -1,0 +1,211 @@
+schema_version: '0.2'
+card_id: 2019ApJ...872..166V
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: granular upwellings overshooting into stable layer, quiet Sun
+    parameters: vertical mean field 0, 10, 50, 100 G
+  quantitative: true
+  hedge: assert
+  statement: Internal gravity waves are excited by overshooting convection with similar spectra and considerable flux regardless of the presence or strength of the mean magnetic field.
+  loc:
+    sec: '6'
+    fig: Fig. 1-2
+    eq: ''
+    page: '13'
+  quote_sha256: a1755abd03c0601f25d72b3c8b73ed9bfa9f231987acdc30244d2725965afcc0
+- id: C2
+  process:
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: above plasma beta = 1 surface, predominantly vertical field
+    parameters: 50 and 100 G models; z = 700 km
+  quantitative: true
+  hedge: assert
+  statement: With strong, predominantly vertical field, gravity-wave mechanical and Poynting fluxes are directed downward at z = 700 km, so these waves do not propagate upward past the beta = 1 surface.
+  loc:
+    sec: 4.2-4.3; 6
+    fig: Fig. 2b, 3b
+    eq: ''
+    page: 5-6, 13
+  quote_sha256: 8450d2067755c3b9e6c3cf6ffd78f3d09652af2d56abd727598c8e14f2bb2d08
+- id: C3
+  process:
+  - from: gravity_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: beta = 1 surface, vertical field
+    parameters: vertical field only (top boundary forces vertical)
+  quantitative: false
+  hedge: suggest
+  statement: No upward Poynting flux in the gravity-wave regime for strong fields implies no mode coupling to Alfven waves across the beta = 1 surface, hence no direct or indirect contribution to heating above it.
+  loc:
+    sec: 6; Abstract
+    fig: Fig. 3
+    eq: ''
+    page: 1, 13
+  quote_sha256: b6a0002111a2569718fedda17864417c0c92f45f83f5b38afc4244b97d57d690
+- id: C4
+  process:
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: lower atmosphere, high beta
+    parameters: z = 360 km
+  quantitative: true
+  hedge: assert
+  statement: In the high-beta lower atmosphere, gravity-wave mechanical flux is about an order of magnitude larger than acoustic-wave flux and several orders larger than Poynting flux (10^6-10^3 vs 10^3-10^1 W m^-2).
+  loc:
+    sec: 6; Abstract
+    fig: Fig. 2a
+    eq: ''
+    page: 1, 13
+  quote_sha256: 0689f3a147f249dc054bba2b9f1bb2112506a3c41dff343c96674c085ed78aba
+evidence:
+- id: E1
+  kind: simulation
+  statement: Four radiative MHD runs (non-magnetic and vertical initial field 10, 50, 100 G); phase and coherence spectra in k_h-omega show gravity-wave signatures at lower heights independent of field.
+  uncertainty: Periodic lateral boundaries limit maximum wavelength to box size; top boundary forces vertical field; Alfven speed limiter applied (judged not to affect gravity-wave region).
+  loc:
+    sec: '4.1'
+    fig: Fig. 1
+    eq: ''
+    page: 4-5
+  quote_sha256: 98f361476fe289d03aee58e39b95fdd6d096555c0e126121121ef3b2b2065b86
+- id: E2
+  kind: simulation
+  statement: 'Vertical mechanical flux spectra: upward 1-10 W m^-2 per spectral bin at 360 km; at 700 km flux turns downward in the gravity-wave region for stronger fields.'
+  uncertainty: Complete magneto-acoustic-gravity dispersion not considered; propagation boundary loses meaning at low beta.
+  loc:
+    sec: '4.2'
+    fig: Fig. 2
+    eq: ''
+    page: 5-6
+  quote_sha256: 7145690acff5769489e953f311672dc69757f3aef11bf331c33d545a1170f0c8
+- id: E3
+  kind: simulation
+  statement: 'Vertical Poynting flux spectra: upward at 360 km, downward at 700 km in the gravity-wave regime, stronger with field; barely any upward Alfven waves.'
+  uncertainty: Fluxes a few orders smaller than mechanical flux.
+  loc:
+    sec: '4.3'
+    fig: Fig. 3
+    eq: ''
+    page: 6-7
+  quote_sha256: 13bb58c82c74500da7ac7655103c2882f913aeb4c72e8d415da004125ba1c1b4
+- id: E4
+  kind: analysis
+  statement: Simulated lower-atmosphere energy fluxes are close to an order of magnitude larger than those obtained from observations.
+  uncertainty: Not quantified further.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: c96e6a2a590f461ca726889c405f2c81bdb28bb70b71b840d95a26173743b4e6
+premises:
+- id: P1
+  statement: Gravity waves are thought to contribute to the solar atmospheric energy budget; they are observed in the atmosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '1'
+  quote_sha256: ad975bb537c146066fadab750917ec7de2949896a5981419dfbfc1453620d97d
+- id: P2
+  statement: Preceding simulation work found a considerable internal-wave flux generated near the surface that can couple to other magneto-atmospheric waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: 15c3fb6a32617508f217d305682d220c01c9f5055e9f8ab10f3252180fb5d04b
+assumptions:
+- id: A1
+  statement: Atmosphere with predominantly vertical homogeneous initial field; top boundary forces vertical field.
+  loc:
+    sec: '5'
+    page: '13'
+  quote_sha256: 26c961eee24273ce54046895c9f83b4776d15ccb02efd01ba196ffa4e423e9b9
+- id: A2
+  statement: Poynting flux in the gravity-wave regime indicates propagating Alfven (gravito-Alfven) waves.
+  loc:
+    sec: '4.3'
+    page: '6'
+  quote_sha256: f8c1e5064764e621366882262bdcff090cdcb77fb561d98c134bdfea058b4a7c
+reasoning:
+- from:
+  - E1
+  to: C1
+  note: Same phase spectra and flux in all models
+- from:
+  - E2
+  - E3
+  - A1
+  to: C2
+  note: Downward mechanical and Poynting flux at 700 km for strong field
+- from:
+  - E3
+  - A1
+  - A2
+  to: C3
+  note: No upward Poynting flux means no conversion to Alfven waves
+- from:
+  - E2
+  to: C4
+  note: Flux comparison at 360 km
+predictions:
+- id: F1
+  statement: Observed gravity-wave spectra from the same spectral lines should differ between internetwork and plage; waves detectable up to about 900 km in quiet Sun.
+  discriminates:
+  - upward_propagation
+  - mode_conversion
+  observable: k_h-omega flux spectra of photospheric velocity at multiple heights
+diagnostics:
+- id: D1
+  quantity: sign of vertical Poynting and mechanical flux in gravity-wave band
+  result: downward above beta = 1 for strong vertical field
+  discriminates:
+  - upward_propagation
+  - mode_conversion
+  loc:
+    sec: 4.2-4.3
+    fig: Fig. 2-3
+  quote_sha256: a0dd841a7b422fd7a7e19e42d0ad2df55cb0c9356e45d5e80fad6fe96558e39f
+limitations:
+- by: author
+  statement: Only predominantly vertical fields; coupling in horizontal fields may allow gravito-Alfven waves to reach upper layers; low-beta MAG dispersion not treated; Alfven speed limiter and periodic boundaries.
+- by: extractor
+  statement: Simulated fluxes exceed observed by order of magnitude, so absolute fluxes are uncertain.
+missing:
+- field: premises
+  reason: not_extracted
+overflow: []

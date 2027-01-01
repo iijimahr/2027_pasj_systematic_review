@@ -1,0 +1,234 @@
+blind_id: K0ac7bd401e
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: sausage_wave@photosphere
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: four small isolated magnetic pores (diameter ~0.7 Mm) in an active region
+    parameters: frequencies ~1.4-3.0 mHz
+  quantitative: true
+  hedge: assert
+  statement: Concurrent sausage (m=0) and kink (m=1) MHD wave modes exist in all four small photospheric pores, identified from boundary oscillations by modal decomposition.
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: wave_unspecified@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: most magnetically isolated pore
+    parameters: m=2, ~1.8 mHz
+  quantitative: true
+  hedge: assert
+  statement: A higher-order m=2 fluting mode is identified in the most magnetically isolated pore, carrying about 11% of its boundary-oscillation variance.
+- id: C3
+  process:
+  - from: sausage_wave@photosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  - from: kink_wave@photosphere
+    arrow: upward_propagation
+    to: kink_wave@chromosphere
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: small pores
+    parameters: share of variance per mode
+  quantitative: true
+  hedge: possible
+  statement: Sausage modes carry about 34-72% and kink modes about 17-49% of the pores' total wave energy (eigenvalue share); the upward transfer of this energy is not measured and needs multi-height study.
+- id: C4
+  process:
+  - from: kink_wave@photosphere
+    arrow: mode_conversion
+    to: sausage_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: small pores
+    parameters: similar frequencies across modes
+  quantitative: false
+  hedge: suggest
+  statement: Similar frequencies of the identified sausage, kink and fluting modes may suggest that the modes are coupled to each other.
+- id: C5
+  process:
+  - from: kink_wave@photosphere
+    arrow: mode_conversion
+    to: wave_unspecified@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: pores with perpendicular kink modes
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Two perpendicular kink modes in the same pore may together mimic torsional Alfven-wave signatures, complicating detection of Alfvenic motions.
+- id: C6
+  process:
+  - from: sausage_wave@photosphere
+    arrow: upward_propagation
+    to: sausage_wave@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: small pores
+    parameters: area variation up to 40 +/- 10%
+  quantitative: true
+  hedge: suggest
+  statement: Large area variations may indicate a non-linear regime, most likely a fast sausage mode; phase-lag comparisons with ideal flux-tube models are not conclusive.
+evidence:
+- id: E1
+  kind: observation
+  statement: Seeing-free full-Stokes photospheric observations at 60 s cadence and 181 km/pixel of four small pores over 45 min, from a spacecraft at 0.5 au.
+  uncertainty: Noise ~1.8e-3 (Q,V) and 2.2e-3 (U) of continuum; one pore analysed only 37 min; spectral sampling ~3.4 km/s.
+- id: E2
+  kind: analysis
+  statement: Pore areas show maximum variations of 33%, 54%, 39% and 31%; area, intensity, LOS velocity and circular polarisation spectra peak at about 2.5, 2.3, 3.3 and 2.5 mHz.
+  uncertainty: High-pass filtering (<1 mHz removed) alters amplitudes; arbitrary units.
+- id: E3
+  kind: observation
+  statement: Horizontal-velocity perturbations of pore centroids at 2-5 mHz with average amplitude about 0.7 km/s, not in phase between pores (so not spacecraft jitter).
+  uncertainty: Small amplitudes; could be driven by external flow or intrinsic.
+- id: E4
+  kind: analysis
+  statement: Proper orthogonal decomposition of boundary shapes gives first mode = sausage, second = kink in all pores; third = fluting in pore 1 and kink in pores 2-4. Only three modes found physical.
+  uncertainty: Modes identified by dominant motion compared to cylindrical flux-tube model; irregular shapes and mode mixing.
+- id: E5
+  kind: analysis
+  statement: 'Normalised eigenvalues: sausage 56%, 72%, 52%, 34%; kink 23%, 17%, 39%, 49%; fluting 11% in pore 1.'
+  uncertainty: Eigenvalue share of boundary variance, used as proxy for wave energy; sausage energy overestimated if area changes include other modes.
+- id: E6
+  kind: analysis
+  statement: 'Dominant frequencies: sausage 1.5-3.0 mHz, kink 1.4-2.7 mHz, fluting 1.8 mHz; first-mode area differences 50-84%.'
+  uncertainty: Limited frequency resolution from 45-min series.
+- id: E7
+  kind: analysis
+  statement: Wavelet phase lags at sausage-mode frequencies best match fast propagating surface modes for two pores and slow sausage for one, but distributions do not all agree with models.
+  uncertainty: Multiple modes superposed, noise, different formation heights; not conclusive.
+premises:
+- id: P1
+  statement: Multiple MHD wave modes can exist in the same magnetic structure and each can contribute to heating of the outer atmosphere.
+  source: external
+- id: P2
+  statement: Compressible sausage waves are believed to contribute strongly to upper-atmosphere heating, while nearly incompressible kink modes are harder to dissipate.
+  source: external
+- id: P3
+  statement: Buffeting by external granules and vortex-type photospheric drivers excite sausage and kink modes in flux tubes.
+  source: external
+- id: P4
+  statement: Sausage and kink modes can couple, and a kink mode in a thin tube can excite sausage and fluting perturbations, including non-linearly.
+  source: external
+- id: P5
+  statement: Phase relations between intensity, LOS velocity and magnetic field (and area-intensity) in a uniform tube distinguish slow/fast and surface/body sausage modes.
+  source: external
+- id: P6
+  statement: Upper-atmosphere wave energy is often generated in the low photosphere and propagates upward along field lines.
+  source: external
+assumptions:
+- id: A1
+  statement: Data-driven POD modes are identified with MHD eigenmodes of a straight cylindrical flux tube by their dominant motion.
+- id: A2
+  statement: Centroid motion is removed to isolate boundary oscillations from advection by external flow.
+- id: A3
+  statement: Normalised POD eigenvalue (variance share) is taken as the share of wave energy per mode.
+- id: A4
+  statement: Pore boundary is defined by an active-contour level at ~60% of inverted continuum intensity; slight level changes do not affect oscillations.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E4
+  - A1
+  - A2
+  to: C1
+  note: Large area oscillations and POD modes 1-2 matching m=0 and m=1 tube eigenmodes identify sausage and kink; excitation by granular buffeting relies on P3, not measured here.
+- from:
+  - E4
+  - E5
+  - A1
+  to: C2
+  note: Third POD mode of pore 1 matches m=2 shape.
+- from:
+  - E5
+  - A3
+  - P1
+  - P2
+  - P6
+  to: C3
+  note: Energy partition from eigenvalue shares; relevance to heating rests on premises, upward transport not observed.
+- from:
+  - E6
+  - P4
+  to: C4
+  note: Overlapping frequencies plus theoretical coupling motivate suggestion of mode coupling.
+- from:
+  - E4
+  to: C5
+  note: Perpendicular kink polarisations in pores 2-4, compared with prior kink/torsional similarity.
+- from:
+  - E2
+  - E7
+  - P5
+  to: C6
+  note: Area amplitude and tentative phase-lag matches to fast surface sausage modes.
+predictions:
+- id: F1
+  statement: Modelling with realistic drivers should show whether interacting perpendicular kink modes can mimic torsional Alfvenic motions.
+  discriminates:
+  - mode_conversion
+  observable: torsional velocity signatures in pores with dominant kink modes
+- id: F2
+  statement: Multi-height, multi-instrument observations are needed to see whether the identified modes propagate into the upper atmosphere.
+  discriminates:
+  - upward_propagation
+  observable: multi-height phase/amplitude of sausage and kink modes
+diagnostics:
+- id: D1
+  quantity: phase lags between area, intensity, circular polarisation and LOS velocity
+  result: best agreement with fast propagating surface sausage modes in two pores, slow sausage in one; not conclusive
+  discriminates: []
+limitations:
+- by: author
+  statement: Modes identified only by dominant characteristic; irregular pore shapes and mode mixing mean each POD mode may contain other modes.
+- by: author
+  statement: Spatial/temporal resolution and signal-to-noise limit detection; absence of other modes does not mean they are absent.
+- by: author
+  statement: Sausage mode energy is overestimated if area changes are due to multiple modes.
+- by: author
+  statement: Phase-lag comparison affected by superposed modes, noise, different formation heights.
+- by: author
+  statement: Upward propagation and dissipation of the modes not investigated.
+- by: extractor
+  statement: No absolute energy flux is derived; heating relevance is only via premises.
+missing:
+- field: energy flux (absolute)
+  reason: not_stated
+overflow: []

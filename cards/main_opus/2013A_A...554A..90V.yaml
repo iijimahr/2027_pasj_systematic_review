@@ -1,0 +1,387 @@
+schema_version: '0.2'
+card_id: 2013A&A...554A..90V
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: radiation@corona
+    arrow: mode_conversion
+    to: kinetic_plasma_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: magnetic structures with perpendicular density gradients (flux tubes)
+    parameters: T = 1e6 K, n = 1e15 m^-3, Ln = 1e5 m; transverse EM wave frequency far above gyrofrequency
+  quantitative: true
+  hedge: assert
+  statement: Ion acoustic (and Langmuir) waves are linearly excited when a transverse electromagnetic (light) wave and a background density gradient coexist; the coupled ion acoustic mode acquires a cut-off (about 40 Hz for coronal parameters) and can be backward.
+  loc:
+    sec: 2.1; 4
+    fig: 1, 3
+    eq: 16-18, 21
+    page: 6-9 (arXiv)
+  quote_sha256: 5cddc907a3bf4756613b054348112d1b49865e81638cd0c988f5b9bb6c2a2212
+- id: C2
+  process:
+  - from: radiation@corona
+    arrow: mode_conversion
+    to: kinetic_plasma_wave@corona
+  - from: kinetic_plasma_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: solar corona, magnetic flux tubes
+    parameters: Te = Ti (tau = 1)
+  quantitative: true
+  hedge: suggest
+  statement: Landau damping of the gradient-coupled ion acoustic wave is reduced about 33-fold relative to the homogeneous case, yet remaining dissipation allows direct transfer of electromagnetic radiation energy into plasma heating.
+  loc:
+    sec: 2.2; 4
+    fig: '4'
+    eq: '23'
+    page: 11; 18 (arXiv)
+  quote_sha256: f0ecc7f209082e9ee8f816902c26991ccf798db09bd503d51b8b1e4ef9114092
+- id: C3
+  process:
+  - from: radiation@corona
+    arrow: parametric_decay_instability
+    to: kinetic_plasma_wave@corona
+  - from: kinetic_plasma_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: low-density interior of elongated coronal flux tubes
+    parameters: EM amplitude above parametric threshold
+  quantitative: false
+  hedge: possible
+  statement: Density gradients refract and focus electromagnetic waves toward the low-density tube interior, where enlarged amplitudes may drive parametric decay or backscattering into ion acoustic and Langmuir waves that are Landau damped.
+  loc:
+    sec: '2.4'
+    fig: '5'
+    eq: '28'
+    page: 12-14 (arXiv)
+  quote_sha256: bf484971f483ade0d5984b0fb47c0bd9a4ceda2005fc000c8dc0f74ea56e00cb
+- id: C4
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: upper solar atmosphere where plasma from lower layers flows into upper layers (permeating plasmas)
+    parameters: T = 1e6 K all species, n = 1e13 m^-3, wavelength 2 m, threshold vf0/cs ~ 1.7 (~150 km/s)
+  quantitative: true
+  hedge: assert
+  statement: A current-less kinetic instability makes ion acoustic waves grow in permeating plasmas with hot ions once the inflow speed exceeds about 1.7 sound speeds, a threshold over an order of magnitude below electron-current-driven instability.
+  loc:
+    sec: '3.1'
+    fig: 6, 7
+    eq: '31'
+    page: 15-16 (arXiv)
+  quote_sha256: 429443744540c3206fdf05b54a8cfe90298a92480a2267cd192a7a69d07b5f24
+- id: C5
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@corona
+  - from: kinetic_plasma_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: weakly collisional solar corona
+    parameters: high-frequency IA waves (omega > Omega_i, optimum 3-4 Omega_i), oblique propagation, B0 = 5e-4 T
+  quantitative: true
+  hedge: suggest
+  statement: Such growing high-frequency ion acoustic waves can heat coronal ions stochastically via overlapping wave-particle resonances; the critical potential is only about 0.41 V (e phi/kT = 0.005).
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: 34-35
+    page: 17 (arXiv)
+  quote_sha256: 84b0cd8508aad6e1bc7883ad3a9ff85eb3e7cb8482c3d08c95e551f8e1e8a607
+- id: C6
+  process:
+  - from: kinetic_plasma_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere and corona
+    parameters: general
+  quantitative: false
+  hedge: suggest
+  statement: Ion acoustic waves generated in situ in the upper solar atmosphere may contribute to chromospheric and coronal heating, so their role should be reexamined.
+  loc:
+    sec: Abstract
+    fig: ''
+    eq: ''
+    page: 1 (arXiv)
+  quote_sha256: 0081487d93275f58c0ea3e32dc41c62e7063752b784402c6ecd123991e2b8413
+evidence:
+- id: E1
+  kind: theory
+  statement: Multi-component fluid derivation of a wave equation coupling longitudinal (ion acoustic, Langmuir) and transverse EM waves through the equilibrium density gradient term k^2 wpe^4 vTe^4 / Ln^2; without the gradient the modes decouple.
+  uncertainty: Local approximation, small gradients, second-order gradient terms neglected.
+  loc:
+    sec: '2.1'
+    fig: '1'
+    eq: 11-16
+    page: 4-7 (arXiv)
+  quote_sha256: 2868b8e47845989016fe0a90350de9cd038f4a133abeb45d77adba84a31be51e
+- id: E2
+  kind: analysis
+  statement: Numerical solution for coronal parameters shows the coupled IA mode with a cut-off near 40 Hz, orders of magnitude above the gravity-induced cut-off (~1e-3 Hz); backward behavior shown for laboratory parameters, less likely in space.
+  uncertainty: Backward condition requires small Ln not expected to persist in space.
+  loc:
+    sec: 2.1.1-2.1.2
+    fig: 2, 3
+    eq: 19, 21
+    page: 8-9 (arXiv)
+  quote_sha256: 40c58b58c11343c688c7200ce13e6a28fe1ee43c6afc58861506817693dce1be
+- id: E3
+  kind: analysis
+  statement: With a fluid Landau damping model, at a sample wavenumber the coupled IA wave has |gamma/omega| = 0.02 vs 0.67 in homogeneous plasma (over 33 times smaller), because the cut-off shifts phase speed to the ion distribution tail.
+  uncertainty: Fluid-modeled damping differs from exact kinetic damping by 0.008 at tau = 1.
+  loc:
+    sec: '2.2'
+    fig: '4'
+    eq: '23'
+    page: 11 (arXiv)
+  quote_sha256: 9a3688baf6accbd44a4841af4aecf66fa5c36b90fd02ecc8e1853b8838f0124c
+- id: E4
+  kind: theory
+  statement: Kinetic dispersion relation for permeating plasmas (static plus inflowing Maxwellian components) yields a growing IA mode for flow speed 1.9 cs; transition from damping to growth around 1.7 cs at 2 m wavelength; oblique 30 deg propagation raises growth by factor 1.16.
+  uncertainty: Parameters (n = 1e13 m^-3, equal temperatures) chosen to satisfy expansion limits; other parameters require general dispersion equation.
+  loc:
+    sec: '3.1'
+    fig: 6, 7
+    eq: 31, 33
+    page: 15-16 (arXiv)
+  quote_sha256: 9b5cabeaf4f07b5b53b4e5a1d5d39c7882f49cb986f24134b55f5ce9103ca75f
+- id: E5
+  kind: theory
+  statement: Stochastic heating threshold for high-frequency IA waves from resonance overlap gives critical potential 0.41 V for the chosen coronal parameters; heating rates comparable to ion gyrofrequency.
+  uncertainty: Threshold taken from prior theory; heating rate not computed for corona.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: '35'
+    page: 17 (arXiv)
+  quote_sha256: e3852f7d5b61831193abf9bbd87b702b39dca73a61fbd9e49d2b74b9c68410e8
+- id: E6
+  kind: analysis
+  statement: Fluid model of Landau damping (viscous-like term) reproduces exact kinetic damping at Te/Ti = 1 (exact 0.394 omega_r) within 0.008, better than the approximate kinetic expansion, which is off by about factor 2.
+  uncertainty: Not stated.
+  loc:
+    sec: Appendix
+    fig: '8'
+    eq: 40-44
+    page: 19-21 (arXiv)
+  quote_sha256: 863ca8e4332206480857958d10f326e9fc00c760592aaeb23485b55e0f05e43b
+premises:
+- id: P1
+  statement: Ion acoustic waves are normally strongly Landau damped when ion and electron temperatures are equal.
+  source: general
+  card_ref: null
+  loc:
+    sec: Abstract; 1
+    fig: ''
+    eq: ''
+    page: 1-2 (arXiv)
+  quote_sha256: ba10375fa9a35c635f78876e8ead13fd9defb0183c8c291666d28bd08fe2e0b8
+- id: P2
+  statement: Observed photospheric acoustic fluxes are only a factor 2 below the chromospheric heating requirement.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1 (arXiv)
+  quote_sha256: 149d739e9bed8dfbfca2a3aac43811e0b659bfdcd51c7d1f20f916c20e95c278
+- id: P3
+  statement: Stochastic heating by ion acoustic waves requires a much lower density perturbation (0.077) than by Alfven waves (B1/B0 >= 0.75).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2 (arXiv)
+  quote_sha256: e45f149f1514e647897695777f1a0436b7c54ea12aea40fd1258ddc4a14d3a08
+- id: P4
+  statement: Electron-current-driven IA instability in the corona requires electron drift about 27 cs, a high threshold.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2 (arXiv)
+  quote_sha256: 531d589bce0f7912cea5b70a3280f1bb96097cbd814241853f71fd64f9f7ed55
+- id: P5
+  statement: Electromagnetic transverse waves are widespread in the solar atmosphere and density gradients are ubiquitous perpendicular to magnetic structures.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2 (arXiv)
+  quote_sha256: 17f4d1329445a83d68898a087fdd059de79797cb805fa5a0494edcde762ec5cd
+- id: P6
+  statement: Plasma inflows from lower to upper layers are frequent in the solar atmosphere, creating permeating plasmas.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2 (arXiv)
+  quote_sha256: 398b6b97d4dd743278e01bd5e21ae168dc7d4d6228107fc40ff0443fe9441a90
+- id: P7
+  statement: Laboratory laser-plasma heating uses focusing of EM waves by density gradients and parametric decay to Landau-damped plasma waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: 13 (arXiv)
+  quote_sha256: a82a11b47d38e7a714ea306f5d7763bbf336d842a19629cbb256d6693669dbab
+assumptions:
+- id: A1
+  statement: Transverse wave frequency far above gyrofrequency so perpendicular particle dynamics is unmagnetized; magnetic field only confines equilibrium.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '5'
+    page: 4 (arXiv)
+  quote_sha256: fc4f77f91d334c0f34f27ad96e2b6a1e5e131f1b876169766cb0ff59e47ab87d
+- id: A2
+  statement: Quasi-neutrality, local approximation, small equilibrium gradients; cold-ion isothermal limit used for analytic clarity.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: 5 (arXiv)
+  quote_sha256: 77fbcc7bdc1fd87e2ed039f051de1c3f4a96072897c92bb4248b9d7eed1ae11f
+- id: A3
+  statement: Landau damping represented in fluid theory by a viscous-like term calibrated to experimental properties.
+  loc:
+    sec: 2.2; Appendix
+    fig: ''
+    eq: 22, 42
+    page: 9; 20 (arXiv)
+  quote_sha256: 4828a52cd7491f8b07dc9d1ed0f03069928348c351e90a38bef00b8deec90e51
+- id: A4
+  statement: Permeating plasmas described by shifted Maxwellians with equal temperatures 1e6 K and density 1e13 m^-3 chosen to satisfy expansion limits.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: 29, 32
+    page: 14-15 (arXiv)
+  quote_sha256: 807b3a189930e1db24994cbb7094c57f6b9e2694e9453e2f1d6db47cd7421006
+- id: A5
+  statement: Wave energy lost to stochastic heating is replenished by the permeating-plasma instability keeping amplitude above threshold.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: 17 (arXiv)
+  quote_sha256: cb2f7e4633af82acf762c37bd2b96f9da312eb78bd8a6d3235f09f52520a7b5d
+reasoning:
+- from:
+  - E1
+  - E2
+  - A1
+  - A2
+  - P5
+  to: C1
+  note: Linear coupling through density gradient derived and solved for coronal parameters.
+- from:
+  - C1
+  - E3
+  - E6
+  - A3
+  - P1
+  to: C2
+  note: Reduced but finite Landau damping channels EM energy into heat.
+- from:
+  - P7
+  - C1
+  to: C3
+  note: Analogy with laboratory laser heating; focusing by density gradients enables nonlinear coupling.
+- from:
+  - E4
+  - A4
+  - P4
+  - P6
+  to: C4
+  note: Kinetic dispersion relation shows low-threshold current-less instability.
+- from:
+  - C4
+  - E5
+  - A5
+  - P3
+  to: C5
+  note: Growing waves sustained above stochastic-heating threshold.
+- from:
+  - C2
+  - C5
+  - P2
+  to: C6
+  note: Both excitation routes imply in-situ IA waves may heat the upper atmosphere.
+predictions:
+- id: F1
+  statement: Gradient-coupled ion acoustic waves in the corona should show a low-frequency cut-off near omega_c = vTe/Ln (about 40 Hz for Ln = 100 km).
+  discriminates:
+  - mode_conversion
+  observable: ion acoustic wave spectrum cut-off
+- id: F2
+  statement: Ion acoustic waves grow when relative flow between permeating plasmas exceeds about 1.7 cs (about 150 km/s for chosen parameters).
+  discriminates:
+  - kinetic_instability
+  observable: flow speed vs electrostatic fluctuation onset
+diagnostics: []
+limitations:
+- by: author
+  statement: Backward IA mode requires small density scale lengths unlikely to persist long enough in space plasmas.
+- by: author
+  statement: Permeating-plasma parameters chosen to satisfy expansion limits; other parameters require numerical solution of general dispersion equation.
+- by: author
+  statement: For larger wavelengths, collisions may modify Landau damping and dissipation may take longer.
+- by: extractor
+  statement: No heating rate or energy flux compared to coronal requirements; no observational test presented.
+- by: extractor
+  statement: The required electromagnetic (light) wave amplitude or flux in the corona is not quantified.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

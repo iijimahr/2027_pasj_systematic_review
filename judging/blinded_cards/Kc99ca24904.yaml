@@ -1,0 +1,335 @@
+blind_id: Kc99ca24904
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- review
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    - 3b
+    region: open-field coronal holes (1-D super-radially expanding flux tube)
+    parameters: photospheric transverse amplitude ~0.7 km/s, Br0=161 G, ftot=75
+  quantitative: true
+  hedge: suggest
+  statement: Low-frequency Alfvén waves excited by photospheric footpoint motions heat the corona via decay instability and mode conversion into compressive slow waves that steepen into shocks; this is one solution for coronal-hole heating.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: fast solar wind from polar coronal holes, to 0.3 AU
+    parameters: fiducial fast-wind model
+  quantitative: true
+  hedge: assert
+  statement: Heated corona streams out as a transonic solar wind; heating and acceleration in the inner heliosphere are done by Alfvén wave dissipation, matching observed fast-wind speed, temperature and density profiles.
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere and transition region
+    parameters: steep density gradient, wavelengths 1e4-1e6 km
+  quantitative: true
+  hedge: assert
+  statement: A sizable part of the Alfvén wave energy is reflected below the coronal base; only ~15% of the input flux (~5e5 erg/cm2/s) penetrates into the corona, which still meets the coronal-hole energy requirement.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: stratified corona
+    parameters: low-frequency (minutes) waves
+  quantitative: false
+  hedge: assert
+  statement: Density stratification amplifies wave amplitude and causes partial reflection and wave-pressure variation, greatly enhancing nonlinear dissipation compared with a homogeneous background.
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal base
+    parameters: photospheric amplitude 0.3-1.4 km/s
+  quantitative: true
+  hedge: assert
+  statement: Coronal density and wind mass flux depend sensitively on photospheric amplitude via conduction-driven chromospheric evaporation; halving the amplitude reduces mass flux ~100 times, and below ~0.3 km/s the hot corona is not maintained.
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: open flux tubes, wind speed at 1 AU
+    parameters: Br0/ftot
+  quantitative: true
+  hedge: assert
+  statement: Wind speed correlates positively with photospheric field over total expansion factor, because weaker nonlinearity at larger Br0/ftot leaves more wave energy for the supersonic region.
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: fast (coronal hole) and slow (low-latitude) wind
+    parameters: 'slow: amplitude 1.0 km/s, Br0/ftot=322/450; fast: 0.7 km/s, 161/75'
+  quantitative: true
+  hedge: suggest
+  statement: Fast and slow winds can both be explained by a single process, nonlinear low-frequency Alfvén wave dissipation, with different amplitude and Br0/ftot, reproducing the speed-temperature anti-correlation and larger Alfvénic fluctuations in fast wind.
+- id: C8
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: corona / inner wind
+    parameters: frequencies ~1e4 Hz in corona
+  quantitative: false
+  hedge: suggest
+  statement: Ion cyclotron waves can heat minor heavy ions but hardly protons, so low-frequency (<~1 Hz) Alfvén waves are believed to dominate the total heating.
+- id: C9
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: 1 Msun stars from main sequence to red giants
+    parameters: stellar radius 1-31 Rsun
+  quantitative: true
+  hedge: assert
+  statement: Applied to evolving stars, the steady hot corona disappears for red giants because hot plasma is not confined by gravity; winds are accelerated from several stellar radii and are slow.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 1-D MHD simulation from photosphere to 65 Rsun (or ~20 Rsun) with gravity, radiative cooling and conduction; initial 1e4 K static atmosphere heated to ~1e6 K and accelerated to transonic flow, matching observed fast-wind velocity, temperature, density and nonthermal broadening.
+  uncertainty: Variables averaged over 3 min; comparison to observations is visual.
+- id: E2
+  kind: simulation
+  statement: r-t diagrams show outgoing and incoming Alfvén waves and outgoing slow modes generated by Alfvén wave pressure; slow waves steepen to shocks.
+  uncertainty: Not stated.
+- id: E3
+  kind: simulation
+  statement: Wave-action energy flux Sc of outgoing Alfvén waves drops to ~1e-3 of initial value at outer boundary; ~15% of input (~5e5 erg/cm2/s) penetrates into corona.
+  uncertainty: Not stated.
+- id: E4
+  kind: simulation
+  statement: 'Amplitude scan (0.3, 0.4, 0.7, 1.4 km/s): 0.4 km/s gives max T ~5e5 K and density 1-2 orders lower; 0.3 km/s gives T ~2e5 K, density 3 orders lower, no steady state; >=0.7 km/s needed for T >= 1e6 K; 1.4 km/s gives 10 times larger outer density and mass flux.'
+  uncertainty: Time averages over 28 min.
+- id: E5
+  kind: analysis
+  statement: Energetics relation for wind speed at 1 AU (Alfvén wave term ~ Br0/ftot, heating-minus-cooling term, gravity term) compared with interplanetary scintillation speeds versus Br0/ftot for individual coronal holes.
+  uncertainty: Three free parameters set to standard values; agreement described qualitatively.
+- id: E6
+  kind: simulation
+  statement: Slow-wind model (larger amplitude, smaller Br0/ftot) gives higher temperature and density and slower, more gradual acceleration than fast-wind model; fast wind has larger transverse amplitude.
+  uncertainty: Parameters chosen to explain observations.
+- id: E7
+  kind: simulation
+  statement: 'Stellar wind models for 1 Msun at 1, 3.1, 10, 31 Rsun: temperature drops from ~7e5 K (sub-giant) to <=1e5 K (red giants); nearly static regions above photospheres.'
+  uncertainty: Not stated.
+premises:
+- id: P1
+  statement: Photospheric velocity amplitude is about 1 km/s.
+  source: external
+- id: P2
+  statement: Injected Alfvén wave power peaks around 5 min, far below the ion cyclotron frequency, so MHD applies; stratification makes WKB inapplicable.
+  source: external
+- id: P3
+  statement: Mode conversion to compressive waves and parametric decay via three-wave interactions are nonlinear processes not efficient in homogeneous backgrounds.
+  source: external
+- id: P4
+  statement: Solar wind speed at ~1 AU is anti-correlated with flux tube expansion factor; observations show speed better correlated with Br0/ftot.
+  source: external
+- id: P5
+  statement: Energy input in the supersonic region raises wind speed, while input in the subsonic region raises mass flux.
+  source: general
+- id: P6
+  statement: Energy requirement of coronal holes is met by ~5e5 erg/cm2/s.
+  source: external
+- id: P7
+  statement: Ion cyclotron wave energy resonant with protons is already absorbed by heavy ions.
+  source: external
+assumptions:
+- id: A1
+  statement: 1-D ideal MHD in a super-radially expanding open flux tube with prescribed expansion function.
+- id: A2
+  statement: Linearly polarized photospheric transverse fluctuations with 1/nu power spectrum and non-reflecting outer boundaries.
+- id: A3
+  statement: One-fluid approximation; temperature interpreted as electrons, velocity as protons.
+- id: A4
+  statement: Slow wind attributed to larger footpoint amplitude near active regions and larger expansion at low latitudes.
+reasoning:
+- from:
+  - P1
+  - P2
+  - A1
+  - A2
+  - E1
+  - E2
+  to: C1
+  note: Self-consistent simulation from photosphere shows heating; wave diagnostics show decay instability and shock steepening.
+- from:
+  - E1
+  - A3
+  to: C2
+  note: Simulated transonic wind matches fast-wind observations.
+- from:
+  - E3
+  - P6
+  to: C3
+  note: Wave-action flux shows reflection below coronal base, transmitted flux still sufficient.
+- from:
+  - P3
+  - E2
+  - E3
+  to: C4
+  note: Stratification makes nonlinear processes efficient.
+- from:
+  - E4
+  to: C5
+  note: Amplitude scan and feedback between evaporation, density, nonlinearity.
+- from:
+  - P4
+  - P5
+  - E5
+  to: C6
+  note: Nonlinearity controlled by vA ~ Br0/ftot; energetics formula vs observations.
+- from:
+  - E6
+  - A4
+  - C6
+  - C5
+  to: C7
+  note: Two parameter sets reproduce fast and slow wind observations.
+- from:
+  - P7
+  to: C8
+  note: Argument from prior work; not simulated.
+- from:
+  - E7
+  to: C9
+  note: Extension of model to evolved stars.
+predictions:
+- id: F1
+  statement: Wind speed at 1 AU should increase with Br0/ftot following the energetics relation.
+  discriminates:
+  - wave_pressure
+  - thermal_pressure_acceleration
+  observable: interplanetary scintillation wind speed vs photospheric field and expansion factor
+- id: F2
+  statement: Fast wind should contain larger Alfvénic fluctuation amplitude than slow wind.
+  discriminates:
+  - parametric_decay_instability
+  observable: in situ transverse fluctuation amplitude
+- id: F3
+  statement: Hot steady coronae should disappear in red giants (dividing line).
+  discriminates: []
+  observable: coronal emission across HR diagram
+diagnostics:
+- id: D1
+  quantity: nonthermal line broadening / rms transverse velocity
+  result: Simulated transverse amplitude consistent with observed nonthermal broadening and scintillation-derived fluctuations
+  discriminates:
+  - upward_propagation
+- id: D2
+  quantity: Alfvénicity of solar wind fluctuations (fast vs slow)
+  result: Fast wind has larger Alfvénic amplitude, explained by slower dissipation at larger Br
+  discriminates:
+  - parametric_decay_instability
+- id: D3
+  quantity: wind speed vs coronal (electron) temperature
+  result: Anti-correlation reproduced
+  discriminates:
+  - thermal_pressure_acceleration
+  - wave_pressure
+limitations:
+- by: author
+  statement: Validity of 1-D MHD approximation must be carefully examined; multi-dimensional turbulent cascade and kinetic effects not included.
+- by: author
+  statement: Fast/slow wind parameters are chosen to explain observations.
+- by: author
+  statement: One-fluid model cannot separate electron and ion temperatures.
+- by: extractor
+  statement: Review of the author's own prior results; detailed numerical setup deferred to earlier papers.
+missing:
+- field: numerical resolution / convergence tests
+  reason: not_stated
+overflow: []

@@ -1,0 +1,499 @@
+schema_version: '0.2'
+card_id: 2019ApJ...871....3S
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun, expanding network flux tube
+    parameters: injected flux 1e7 erg cm^-2 s^-1, Bph = 1 kG, broadband driver 0.1-300 mHz
+  quantitative: true
+  hedge: assert
+  statement: Only about 1 % of the photospherically driven torsional Alfven wave flux, ~1.5e5 erg cm^-2 s^-1, reaches coronal heights because of reflection and chromospheric dissipation.
+  loc:
+    sec: 5.4; 7
+    fig: 9(a)
+    eq: ''
+    page: 15, 22
+  quote_sha256: f88cb144bdab6fd7fad46069fc2961e7fb341c4030839b32c3e0f7a228da60e4
+- id: C2
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet-Sun corona
+    parameters: transmitted ~1.5e5 vs coronal loss ~3e5 erg cm^-2 s^-1
+  quantitative: true
+  hedge: possible
+  statement: Although small, the transmitted Alfven wave flux may be sufficient to partly compensate the total quiet-Sun coronal energy loss, which is only about twice the transmitted flux.
+  loc:
+    sec: Abstract; 5.4; 7
+    fig: 9(a)
+    eq: ''
+    page: 1, 18, 22
+  quote_sha256: 4955f0263bc26880f3e6945583a5c09d30669dca01cb50000e74193df0273011
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: middle/upper chromosphere and transition region
+    parameters: f <~ fp = 1.59 mHz
+  quantitative: true
+  hedge: assert
+  statement: Low-frequency waves are reflected back to the photosphere, mostly between ~1000 km and the transition region; reflection is negligible in the coronal part.
+  loc:
+    sec: 5.4; 7
+    fig: 9(a), 9(b)
+    eq: ''
+    page: 16-18, 21
+  quote_sha256: d1d7d30ee71cdb1beb60506f23aabd85651db98db25b50a91f305b18d0ad24ef
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet-Sun chromosphere
+    parameters: f >~ fp; Bph = 1 kG
+  quantitative: true
+  hedge: suggest
+  statement: Higher-frequency waves are dissipated in the chromosphere with heating rates compatible with, and in the low chromosphere exceeding, chromospheric radiative losses.
+  loc:
+    sec: 5.6; 7
+    fig: 9(d)
+    eq: 57, 58
+    page: 18-19, 22
+  quote_sha256: 602e7825df1cba66075619f6cf0f0c056a213c6ec6389725c4d2d80035ae0fe0
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: Ohmic dominant up to ~1500 km; friction dominant in narrow layer below TR (~2200 km)
+  quantitative: true
+  hedge: assert
+  statement: Ohmic diffusion dominates heating in the low and middle chromosphere, while ion-neutral friction dominates only in a narrow high-chromosphere layer just below the transition region; Ohmic diffusivity itself is greatly enhanced by electron-neutral collisions.
+  loc:
+    sec: 5.6; 7
+    fig: 9(d), 1(c), 7
+    eq: ''
+    page: 18-19, 21
+  quote_sha256: 5448fd5b650946fc1fb8a79b311fbdbf891ce39e1ca128991b1e64d421e07296
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: low chromosphere where flux tube expands
+    parameters: 2.5D, radially varying Alfven speed
+  quantitative: false
+  hedge: assert
+  statement: Field expansion produces phase mixing, whose cross-field shear generates currents that enhance Ohmic dissipation, increasing chromospheric damping and reducing the flux reaching the corona relative to 1.5D models.
+  loc:
+    sec: 5.3; 5.5; 7
+    fig: 4, 6(b), 8
+    eq: ''
+    page: 14-15, 18, 21
+  quote_sha256: 6fb4dd30e396ec686cf63a74e764ecfee7b1441d9be6c45c161de011f9b8f721
+- id: C7
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: Bph = 100 G-2 kG, Bc = 10 G
+  quantitative: true
+  hedge: assert
+  statement: Transmissivity peaks at ~5 mHz (~0.03) for 1 kG; the peak grows and shifts to higher frequency with stronger photospheric field, but transmission remains a very small fraction; an empirical skewed log-normal fit is provided.
+  loc:
+    sec: 5.5; 6
+    fig: 9(c), 10
+    eq: '72'
+    page: 18, 20
+  quote_sha256: f7fbd823664773d05122e1b5c12a10f927d3a6dde629c2138ac6a930ef2d2b27
+- id: C8
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: low-frequency spectral exponent 0 vs 5/6
+  quantitative: true
+  hedge: assert
+  statement: A flat low-frequency driver spectrum halves the coronal flux (~6e4 erg cm^-2 s^-1) because low frequencies are reflected, while chromospheric heating rates change little since heating is from high frequencies.
+  loc:
+    sec: '5.7'
+    fig: '9'
+    eq: ''
+    page: 19-20
+  quote_sha256: 662d331fbfe6eed898f6dc8794f3ba88465a72324e771a07d68193dbdb720c2b
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Horizontally averaged upward, downward and net fluxes vs height: net flux drops by orders of magnitude from 1e7 to ~1.5e5 erg cm^-2 s^-1 at 4000 km; slight rise in first ~200 km due to filling-factor increase.'
+  uncertainty: Depends on assumed injected flux and driver spectrum; linear steady state.
+  loc:
+    sec: '5.4'
+    fig: 9(a)
+    eq: ''
+    page: 15, 18
+  quote_sha256: fbb5f6466a160e1c61bfcea974374c82fa1cfb220b782c1ef18c4c966b46ffb6
+- id: E2
+  kind: simulation
+  statement: 'Reflectivity, transmissivity and absorption vs frequency: reflection dominates at low frequency, absorption at intermediate/high frequency; transmissivity never the largest, max ~0.03 at ~5 mHz.'
+  uncertainty: Coefficients are background properties independent of driver spectrum.
+  loc:
+    sec: '5.5'
+    fig: 9(c)
+    eq: 54, 55
+    page: '18'
+  quote_sha256: 2a4cc740dbf1b5564bd912cd484cdc3468a7f98463b2c0c69e0fe131a15cb259
+- id: E3
+  kind: simulation
+  statement: Ohmic, frictional and total heating rates vs height; Ohmic dominant up to ~1500 km, frictional dominant in narrow layer below TR; compared with radiative losses 1e-1 (low) and 1e-2 to 1e-3 erg cm^-3 s^-1 (mid/high chromosphere).
+  uncertainty: Linear regime; thermalization, radiation and conduction not computed.
+  loc:
+    sec: '5.6'
+    fig: 9(d)
+    eq: ''
+    page: 18-19
+  quote_sha256: 0de24c6a0146e76dbcaa099db2568325baa57ca1c07c67318a0ed6406ebbb6bb
+- id: E4
+  kind: simulation
+  statement: 'Perturbation amplitudes: ~200 G magnetic perturbation at photosphere decaying with height; ion velocity ~1-2 km/s at photosphere, <~10 km/s in chromosphere, ~20-40 km/s at TR/coronal heights, similar to observed values.'
+  uncertainty: Amplitudes scale with assumed injected flux.
+  loc:
+    sec: '5.1'
+    fig: 3, 5, 6
+    eq: ''
+    page: 13-14
+  quote_sha256: 641e76741433cd057060f7ddb9f5c5d6159f9c72f40d7f235a9b6c50fd9d43e9
+- id: E5
+  kind: simulation
+  statement: Ion-neutral drift is negligible near photosphere, rises to ~2-3 m/s in a layer near 500 km and reaches ~10 m/s just below the transition region, matching where frictional heating peaks.
+  uncertainty: Not stated.
+  loc:
+    sec: '5.2'
+    fig: 4(c), 7
+    eq: ''
+    page: '14'
+  quote_sha256: 37c203fb0a425a28267be922643303778c899a3c49ea167fda3998d3da5af974
+- id: E6
+  kind: simulation
+  statement: Current density concentrated in photosphere/lower chromosphere, practically damped above ~1500 km; perturbations develop small radial scales at low heights, interpreted as phase mixing.
+  uncertainty: Not stated.
+  loc:
+    sec: '5.3'
+    fig: 4(d), 5(b), 6(b), 8
+    eq: ''
+    page: '14'
+  quote_sha256: c894a57057212480e02f7030db4fca336e5a245e9dcbd865bbf644f03ffcbef8
+- id: E7
+  kind: analysis
+  statement: Transmissivity vs frequency for Bph = 100 G, 500 G, 1 kG, 2 kG fitted by a skewed log-normal (R^2 0.996-0.998), with parameters fitted as parabolas in Bph.
+  uncertainty: Parabolic parameter fits R^2 0.89-0.9997; valid for 100 G-2 kG.
+  loc:
+    sec: '6'
+    fig: '10'
+    eq: '72'
+    page: 20-21
+  quote_sha256: 00423f22d7bb26a93367c47c8ca935c8c4125e9fa2dcf6b3d36cc8ec6a56918e
+- id: E8
+  kind: simulation
+  statement: With flat low-frequency spectrum (L = 0), transmitted flux ~6e4 erg cm^-2 s^-1, about half of the L = 5/6 case; heating rates within the same order of magnitude.
+  uncertainty: Not stated.
+  loc:
+    sec: '5.7'
+    fig: '9'
+    eq: ''
+    page: 19-20
+  quote_sha256: 80148441c2b4ff9a3e20b58048a353a1cef7f43dd7f85e1a82fc7c87b5278e1d
+premises:
+- id: P1
+  statement: Horizontal photospheric flows and vortex motions can efficiently drive incompressible torsional waves in flux tubes.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4.1
+    fig: ''
+    eq: ''
+    page: 2, 12
+  quote_sha256: 4c43e2bd8497adecf7a7e3f54e82a081d2bf604338d1c6389dc9f79d5824b61d
+- id: P2
+  statement: Transverse wave flux generated within flux tubes is ~1e9 erg cm^-2 s^-1; with filling factor ~0.01 the photosphere-averaged injected flux is ~1e7 erg cm^-2 s^-1.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: '67'
+    page: '12'
+  quote_sha256: ece43d27683afbd36617c296f6b345ef25dbdeb5c56c7a6072682e7e49992358
+- id: P3
+  statement: Total quiet-Sun coronal energy loss is ~3e5 erg cm^-2 s^-1; chromospheric radiative losses are 1e-1 (low) and 1e-2 to 1e-3 erg cm^-3 s^-1 (middle/high chromosphere).
+  source: external
+  card_ref: null
+  loc:
+    sec: 5.4; 5.6
+    fig: ''
+    eq: ''
+    page: 18, 19
+  quote_sha256: f85a55f606ed983a31afd6249a11ba2d75ef4d314357e158e882c22eb12cc1d9
+- id: P4
+  statement: In partially ionized plasma, electron-neutral collisions greatly enhance magnetic diffusivity, and ion-neutral collisions can damp Alfven waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 2.2
+    fig: 1(c)
+    eq: '16'
+    page: 2, 5
+  quote_sha256: f7741557e434f9259f96a83e9fe7449f6005bc836c1628a1fbb42569b5f9ff15
+- id: P5
+  statement: Phase mixing arises from cross-field Alfven speed gradients; field-line divergence enhances it, gravitational stratification diminishes it.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.3'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 29074e670862bfadb621b59f8c9c334668b121d53618496ef79f6ae20ba1f2e0
+- id: P6
+  statement: When wavelengths become comparable to or smaller than the gravitational scale height, waves propagate with less reflection.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.4'
+    fig: ''
+    eq: ''
+    page: '18'
+  quote_sha256: 9853dc0114b35e4de9e1851dd1253ec92f5db266381c97d90ca2c94e9f26b6ed
+- id: P7
+  statement: The Hall term has a minor impact on Alfven wave damping and heating in the chromosphere for frequencies well below the Hall frequency (~10 rad/s).
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: '29'
+    page: '8'
+  quote_sha256: 808f78c898513510bbd79be36a366bb396b34d55deb8762a037f52612e067c11
+- id: P8
+  statement: Network flux tubes occupy ~1 % of the photospheric volume with ~1 kG fields and expand to fill the volume by 500-1000 km height.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: fd9ad12fc6fbee9a6e4ccb44d4dcb7e463a5544e8183aee6d17613ccd65e2512
+assumptions:
+- id: A1
+  statement: Linearized, steady-state (single-frequency, superposed) wave propagation; nonlinear effects and turbulence not included.
+  loc:
+    sec: 3.1; 3.2
+    fig: ''
+    eq: ''
+    page: 7-8
+  quote_sha256: 345a722cde2882d26f52123beea490a803776f55a642b2ed81ca83b15546c2a0
+- id: A2
+  statement: Static, horizontally invariant semi-empirical quiet-Sun chromosphere extended to the low corona (up to 4000 km), single temperature for all species.
+  loc:
+    sec: '2.1'
+    fig: '1'
+    eq: ''
+    page: '3'
+  quote_sha256: 67825ff21855e163530a3abbefacc9503e88121721c35d7f1220399c0f1a2d7d
+- id: A3
+  statement: 'Potential, untwisted, axisymmetric expanding flux tube: photospheric patch radius 100 km, merging radius 1000 km, coronal field 10 G.'
+  loc:
+    sec: '2.3'
+    fig: '2'
+    eq: 19-24
+    page: '6'
+  quote_sha256: 2ea44252f18548bceb8ce98ce77aee5c1e02524fe1bb2a56a3520830597e5d64
+- id: A4
+  statement: Broadband driver 0.1-300 mHz with power-law spectrum peaking at 1.59 mHz and Kolmogorov-like high-frequency slope; no direct observational evidence for this spectrum.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: '66'
+    page: 11-12
+  quote_sha256: d1477c2ec1b99d3244fd8ff1bca1262240e9e0eb0e9230459f4f9c91aaabe0c0
+- id: A5
+  statement: No incoming waves and no reflection at the upper coronal boundary.
+  loc:
+    sec: 4.1; 7
+    fig: ''
+    eq: 68, 69
+    page: 12, 22
+  quote_sha256: 9877d36fbc9c4d95be73b165e6af3ce9e935f661e82edb549e585ec21382d657
+- id: A6
+  statement: Three-fluid model (ions, H, He I) with only elastic collisions; Hall term neglected; ion-ion drifts neglected.
+  loc:
+    sec: 2.2; 3.1
+    fig: ''
+    eq: ''
+    page: 3, 8
+  quote_sha256: 246392b0296104619b3a766934349064bec1123554774e5780a8615c2c404495
+reasoning:
+- from:
+  - P2
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - E1
+  to: C1
+  note: Net upward flux computed from Elsasser decomposition drops to ~1 % at coronal boundary.
+- from:
+  - C1
+  - P3
+  - E1
+  to: C2
+  note: Transmitted flux compared with quiet-Sun coronal loss, which is only about twice as large.
+- from:
+  - E1
+  - E2
+  - P6
+  to: C3
+  note: Upward vs downward fluxes and frequency-dependent reflectivity show low frequencies reflected in upper chromosphere/TR.
+- from:
+  - E3
+  - P3
+  - P4
+  to: C4
+  note: Computed heating rates compared with classical chromospheric radiative loss estimates.
+- from:
+  - E3
+  - E5
+  - E6
+  - P4
+  to: C5
+  note: Heating split by mechanism; frictional heating coincides with maximum ion-neutral drift; Ohmic follows current density.
+- from:
+  - E6
+  - E2
+  - P5
+  - A3
+  to: C6
+  note: Small radial scales from expansion-induced Alfven speed gradients generate currents, explaining stronger damping than 1.5D.
+- from:
+  - E2
+  - E7
+  to: C7
+  note: Transmissivity curves for several field strengths fitted analytically.
+- from:
+  - E8
+  - E2
+  to: C8
+  note: Changing driver low-frequency weight changes reflected fraction but not high-frequency dissipation.
+predictions:
+- id: F1
+  statement: Alfvenic velocity amplitudes should grow from ~1-2 km/s in the photosphere to ~20-40 km/s at TR/coronal heights (for 1e7 injected flux), consistent with observed amplitudes.
+  discriminates:
+  - upward_propagation
+  observable: torsional/Alfvenic velocity amplitudes vs height
+- id: F2
+  statement: Coronal Alfven wave power transmitted from the photosphere should peak near ~5 mHz for 1 kG footpoints, shifting to higher (lower) frequency for stronger (weaker) fields.
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+  - ohmic_dissipation
+  observable: frequency spectrum of coronal Alfvenic waves vs footpoint field strength
+diagnostics:
+- id: D1
+  quantity: Alfvenic (torsional) velocity amplitude
+  result: ~1-2 km/s photosphere, <~10 km/s chromosphere, ~20-40 km/s TR/corona; comparable to observed values
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '5.1'
+    fig: '6'
+    eq: ''
+    page: '14'
+  quote_sha256: c4e1cfc3030f166b0268ee71d2b13e59b0a333de809e51d574d61c89563a4350
+- id: D2
+  quantity: ion-neutral drift velocity
+  result: ~2-3 m/s near 500 km, ~10 m/s below TR, locating frictional heating
+  discriminates:
+  - ion_neutral_damping
+  - ohmic_dissipation
+  loc:
+    sec: '5.2'
+    fig: '7'
+    eq: ''
+    page: '14'
+  quote_sha256: 436cbae1297ab65afbbbaf5ec9c1909e9f9dde9cd80d01c526c85214a237f0ab
+limitations:
+- by: author
+  statement: Linear steady-state model cannot compute thermalization; nonlinear time-dependent simulations with radiation and conduction are needed.
+- by: author
+  statement: Photospheric driver (incoming flux and spectrum) is assumed due to lack of observational information; results scale with it.
+- by: author
+  statement: No reflection at the upper boundary; coronal structure above 4000 km ignored.
+- by: author
+  statement: Turbulence from counter-propagating waves not included.
+- by: author
+  statement: Static background is an idealization of the dynamic chromosphere.
+- by: extractor
+  statement: Only pure torsional Alfven waves in an axisymmetric tube; coupling to other modes not considered.
+missing:
+- field: coronal heating mechanism for transmitted flux
+  reason: not_stated
+overflow: []

@@ -1,0 +1,324 @@
+schema_version: '0.2'
+card_id: 2021ApJ...917...29R
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: small transient brightenings in active-region fan loops
+    parameters: loop half length ~0.65-1.1 Mm, E ~1e23 erg, heating duration 40-70 s
+  quantitative: true
+  hedge: assert
+  statement: For all three transients, conduction is the dominant coronal cooling in the early phase; radiative losses dominate from about 80 s after the heating starts.
+  loc:
+    sec: 5.4; 6
+    fig: 6, 9, 12, 13
+    eq: 2-4
+    page: 13, 14
+  quote_sha256: 97bbf1950d800de0b5f52d3eb79ec412ef3d2722d4d7510cf9c48b2fb9f3434f
+- id: C2
+  process:
+  - from: thermal_energy@transition_region
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: small transient brightenings
+    parameters: 0-D loop model
+  quantitative: true
+  hedge: assert
+  statement: The time-integrated net enthalpy flux is positive, i.e. into the corona, about an order of magnitude less than the heat input; enthalpy reverses sign when radiation becomes dominant.
+  loc:
+    sec: 5.1.1; Abstract
+    fig: '6'
+    eq: '5'
+    page: '10'
+  quote_sha256: cc82bd9adad11b33e9f82ffd12d2e7e138353721c2fd559ff3ade47126d51515
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: small transient brightenings vs nanoflares, microflares, flares
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Because the same impulsive-heating physics as for nanoflares, microflares and flares reproduces the light curves, these transients likely share a common origin with them.
+  loc:
+    sec: Abstract; 6
+    fig: ''
+    eq: ''
+    page: 1, 15
+  quote_sha256: 94e5f025c4d416d4586b51fcbe2cc085cdae4a685ac5f8e8b9a5fbab7428215d
+- id: C4
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: small transient brightenings
+    parameters: up to half the energy in nonthermal particles
+  quantitative: true
+  hedge: suggest
+  statement: Including nonthermal particles carrying up to half the energy changes light curves by under 5% and worsens agreement with observed temperatures, so it was excluded.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 2de03693f49612edb19c1655eadba7209b39767da164496349e7dbbcf3324069
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: small transient brightenings
+    parameters: method 2 (background not modelled)
+  quantitative: true
+  hedge: possible
+  statement: Better agreement when the background is not modelled may suggest that the transients and the ambient corona are dynamically distinct.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 87b1ae30c70a690d952a029ee3336a8920cfafad5effc0e737968a3d7896731a
+evidence:
+- id: E1
+  kind: simulation
+  statement: Loops of half length ~1 Mm with ~1e23 erg deposited in ~40-70 s triangular pulses reproduce observed 193 A rise times and average intensities for three events.
+  uncertainty: parameters chosen by matching, not fitting; heating duration bracketed at 0.5x and 2x
+  loc:
+    sec: 5; Table 1
+    fig: 4, 7, 10
+    eq: '7'
+    page: 7, 8
+  quote_sha256: bfe83d2f9d818b5c658c0a9323f1ef76d0262471be197f4fc21e9b27bb06ae5d
+- id: E2
+  kind: simulation
+  statement: Average simulated intensities match 193 A well but differ by factors 2-5.5 (method 1) or 2-3 (method 2) in other channels, largest discrepancies in 171 and 131 A.
+  uncertainty: ranges from 0.5x-2x heating duration given in Table 2
+  loc:
+    sec: 6; Table 2
+    fig: 5, 8, 11
+    eq: ''
+    page: '14'
+  quote_sha256: ff5eec76b66604159c4aa0bcbe7f7ed145f6df2a099501dbca110480f7b30827
+- id: E3
+  kind: simulation
+  statement: Time-integrated conduction losses 1.9-3.7e23 erg and net enthalpy into the corona 3.5-5.1e22 erg for the three events (method 1).
+  uncertainty: 0-D model; full loop values
+  loc:
+    sec: 5.1.1, 5.2.1, 5.3.1
+    fig: 6, 9, 12
+    eq: ''
+    page: 10, 12, 13
+  quote_sha256: 4c6792671343260d82702700865b3cd2127491a2294039ccea60230d79f2afa7
+- id: E4
+  kind: simulation
+  statement: Conduction-to-radiation loss ratio shows an initial conduction-dominated phase in all events and both methods, ending ~80 s after heating starts.
+  uncertainty: cusps in ratio are artefacts of background subtraction
+  loc:
+    sec: '5.4'
+    fig: '13'
+    eq: ''
+    page: '13'
+  quote_sha256: 0b49277feac6931d6632acd63748867410ba1e7539cdce0d7fbd630ba90d9f4e
+- id: E5
+  kind: simulation
+  statement: Allowing up to half the energy budget in nonthermal particles changes light curves by less than 5%.
+  uncertainty: not shown in figures
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: b7da9809b12a3e83b6b0549c1b10708c473b36d27cc32439286a005c708df836
+- id: E6
+  kind: observation
+  statement: Prior DEM analysis of these brightenings gives temperatures 10^6.2-6.6 K, densities ~1e9 cm^-3, radiative losses 1e24-25 erg.
+  uncertainty: crude static-equilibrium estimates per the paper
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: be3c0dbb5ea1352a09cce3728935b3feeb49ec298b17f0353edc074e4e28d458
+premises:
+- id: P1
+  statement: Nanoflare-dominated heating requires a flare energy power-law index greater than 2; observed indices range 1.6-2.2.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1, 2
+  quote_sha256: f47158851d6feb8e6415f617ea2b91014751d952c16538a825daeb91e4bbf06b
+- id: P2
+  statement: Earlier static estimates found conduction to be the dominant cooling for these Hi-C brightenings, and magnetic energy ~1e26 erg suffices to power them.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 2
+    fig: ''
+    eq: ''
+    page: 2, 3
+  quote_sha256: 180c7481353d6a6aa78abbf3e554f11bbcf1df6cf5a26a0930a048d379fe580a
+- id: P3
+  statement: Conduction-dominated early cooling is reported for flares and microflares and expected for nanoflares.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 7b0b91e3019cb8f6b2dfd6087fe9a1764465b38ca37a010a590a8f36e8df1467
+- id: P4
+  statement: 0-D enthalpy-based loop model differs from 1-D hydrodynamic simulations by at most 15-20%.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: ff505842c27f30fedab461290be0e4fe7c555c5eaf8aa73081d7e7cbc14a0174
+assumptions:
+- id: A1
+  statement: Subsonic flows, uniform heating along loop, uniform cross section, symmetric loop; length-averaged quantities.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 0fae2c2feed0df880e3ceb73e63e093ec074ad90a15a80b784df5e285778b692
+- id: A2
+  statement: Transient heating is a triangular pulse superposed on steady background heating set by a scaling law (method 1) or 1e-4 erg cm^-3 s^-1 (method 2).
+  loc:
+    sec: 4.1.1; 4.2.1
+    fig: ''
+    eq: 6, 7
+    page: 6, 7
+  quote_sha256: ed834d2def0947ec09795453e64edae9ab809bbea60e4cfc254128b7625a2be8
+- id: A3
+  statement: Semicircular loops confined in 2x2 detector pixels giving half length ~0.65 Mm; cross-section one pixel.
+  loc:
+    sec: 4.1.1
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: a269fa6e296e715120b1e6112bc756383ef6aa3a94d29140d0298204fd3c556f
+- id: A4
+  statement: Single monolithic loop (no multi-strand structure).
+  loc:
+    sec: 5.1.1; 6
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: ad9a18f64a8451b80fc419fbeb1f1935b2cbe1fa8d719e584be4f9e73947ca00
+reasoning:
+- from:
+  - P2
+  - A1
+  - A2
+  - E1
+  - E3
+  - E4
+  to: C1
+  note: Energy-loss terms in matched simulations show conduction then radiation.
+- from:
+  - A1
+  - E3
+  to: C2
+  note: Enthalpy at loop base integrated over the event.
+- from:
+  - P1
+  - P3
+  - E1
+  - C1
+  to: C3
+  note: Same impulsive heating physics reproduces data, implying common origin; specific mechanism (reconnection) not named in paper.
+- from:
+  - E5
+  - E6
+  to: C4
+  note: Nonthermal option tested and switched off.
+- from:
+  - E2
+  to: C5
+  note: Better multi-channel agreement for method 2.
+predictions:
+- id: F1
+  statement: Raising background temperature would require loops >=8 Mm and lifetimes >=6x observed; fixing ~1 Mm loops would raise intensities and worsen agreement.
+  discriminates: []
+  observable: loop length and lifetime of small brightenings
+diagnostics:
+- id: D1
+  quantity: multi-channel EUV light curves and average intensities
+  result: 193 A matched; 171/131 A overpredicted by up to ~5.5x
+  discriminates: []
+  loc:
+    sec: 6; Table 2
+    fig: '5'
+    eq: ''
+    page: '14'
+  quote_sha256: 7dbdedfc7123928414c73bee385558e653c8c31661f80ee28956a37a8c115844
+- id: D2
+  quantity: emission-measure-weighted temperature
+  result: simulated temperatures lower than observed; nonthermal particles worsen agreement
+  discriminates:
+  - beam_heating
+  loc:
+    sec: 5; 6
+    fig: ''
+    eq: ''
+    page: 7, 15
+  quote_sha256: 6ed9de7ce42b27ffa864154702e05960174c2133984c78a65b2ea532a232c28f
+limitations:
+- by: author
+  statement: Simulated temperatures lower than observed, so the relative importance of conduction is underestimated.
+- by: author
+  statement: Parameters selected by matching, not fitting; 0-D monolithic loop; multi-stranded simulations and higher resolution observations needed to assess role in coronal heating.
+- by: author
+  statement: Decay times subject to large systematic errors, so only rise times are matched.
+- by: extractor
+  statement: Only three events; heating mechanism is prescribed, not modelled.
+missing:
+- field: heating_mechanism
+  reason: not_stated
+overflow: []

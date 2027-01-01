@@ -1,0 +1,407 @@
+schema_version: '0.2'
+card_id: 2017ApJ...836...63T
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: center of a newly emerging flux region (mixed-polarity bright points)
+    parameters: 7 mixed-polarity Ca II H bright points; earliest hours of emergence
+  quantitative: true
+  hedge: suggest
+  statement: Heating events in the center of an emerging flux region are due to magnetic reconnection within cancelling undular (U-shaped, bald-patch) fields, like Ellerman bombs, heating the lower atmosphere.
+  loc:
+    sec: Abstract; 5
+    fig: 9b
+    eq: ''
+    page: 1, 6
+  quote_sha256: 5a4b83cf2b5ac4a8326b529ce6a7c0665619fb23c3ecb0f61c8f266338e7ca50
+- id: C2
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: mixed-polarity bright points in emerging flux region center
+    parameters: Si IV/C II wings up to +-150 km/s
+  quantitative: true
+  hedge: suggest
+  statement: The enhanced red- and blue-shifted transition-region line wings in mixed-polarity events are interpreted as bi-directional jets from the reconnection sites.
+  loc:
+    sec: '5'
+    fig: 9b
+    eq: ''
+    page: '6'
+  quote_sha256: 8428725227466cd8b4f038c5d06fc44e0c7717c5517f62f0579b809b3d2310f8
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: unipolar footpoints of the arch filament system at emerging flux region edges
+    parameters: downflows up to 35.7-40 km/s vs. estimated sound speed ~30 km/s
+  quantitative: true
+  hedge: possible
+  statement: Peripheral unipolar […] entering the dense lower atmosphere.
+  loc:
+    sec: Abstract; 5
+    fig: 9c, 9d
+    eq: ''
+    page: 1, 6-7
+  quote_sha256: 625e035dce1b825c5e29601cd72e02d647bd2cc87097a7837dcc89960d405abe
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: unipolar footpoints of the arch filament system
+    parameters: shock fronts not directly detected
+  quantitative: false
+  hedge: possible
+  statement: As an alternative to shocks, strong compressions and condensations by the downflows may locally heat the atmosphere at the arch filament system footpoints.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 7d6f725ec9b682d2d5aa024cdffc2e47c8e70e70eeb360ae4002cd3c614a4ca9
+- id: C5
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: unipolar bright points at emerging flux region periphery
+    parameters: unresolved or same-polarity component reconnection
+  quantitative: false
+  hedge: possible
+  statement: For the unipolar heating, unresolved magnetic reconnection or component reconnection between colliding same-polarity patches cannot be ruled out.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: f43c40dd59966362c0add7d96e905bfd0268397e005b4149d2fdc03017e3e54d
+- id: C6
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: mixed-polarity bright points
+    parameters: positional Doppler dependence (DC-side red, limb-side blue)
+  quantitative: false
+  hedge: suggest
+  statement: A siphon flow along a small Omega-loop is disfavored as the explanation of the red/blue shifts; dominance of bald-patch inversion lines favors U-loop cancellation, with the positional Doppler pattern attributed to viewing angle.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 20eadada008ffc102ff38480646ac12590adf460bfc500cb27d51b55baa0b795
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Of 151 Ca II H bright points, 29 were covered by the spectropolarimeter scan; 7 are mixed-polarity (EFR center) and 22 unipolar (10 at the EFR edges: 5 limb-side, 5 DC-side).'
+  uncertainty: single spectropolarimetric raster; threshold 5 sigma above mean of 1700 A quiet Sun
+  loc:
+    sec: 3.2, 3.3
+    fig: '2'
+    eq: '1'
+    page: '3'
+  quote_sha256: 0f455217c244d4ea9404ea9ed5c2fb33e552c7daab527808ed58a448ae2fb39d
+- id: E2
+  kind: observation
+  statement: Mixed-polarity bright points show Si IV peak intensities up to ~50-100 times quiet Sun (averaged ~9 times), line wings reaching +-150 km/s, and flare-like light curves lasting 10-15 min that recur about every 20 min.
+  uncertainty: averaged over 7 events; Ca lifetime limited by 1 min cadence and 25 min duration
+  loc:
+    sec: 3.3.1, 3.3.4, 3.4, 4
+    fig: 3, 6, 7
+    eq: ''
+    page: 3-6
+  quote_sha256: 418481473e61ebfd1806f172ae4d8c614f9acd494e634eec13df62ef2fd5d122
+- id: E3
+  kind: analysis
+  statement: In five of seven mixed-polarity bright points (71%) the polarity inversion line is dominated by bald-patch (concave-up) configuration.
+  uncertainty: single-layer magnetogram; 7 events
+  loc:
+    sec: 3.3.1; Appendix A
+    fig: 3, A1
+    eq: 2-5
+    page: 4, 17
+  quote_sha256: a90d6d61b125aecb3d0eb7f29baed6a861118ac8322974a9ec2898be4623fdcf
+- id: E4
+  kind: observation
+  statement: Unipolar bright points at the arch filament system footpoints are weaker (Si IV at most ~10 times quiet Sun) with systematic redshifts up to ~40 km/s (Gaussian-fit range -8.4 to 35.7 km/s), steady evolution, smaller size.
+  uncertainty: single-Gaussian fitting may be affected by multi-component profiles
+  loc:
+    sec: 3.3.2, 3.3.3, 3.5, 4
+    fig: 4, 5, 8
+    eq: ''
+    page: 4-6
+  quote_sha256: eee4e19a23c47e2c5d10b2487eec7d692aaf8b6e466891b49ada6be5e619f6bb
+- id: E5
+  kind: observation
+  statement: Mg II triplet emission, indicating a steep temperature rise in the lower chromosphere, is seen in cores of mixed-polarity bright points and occasionally in unipolar ones.
+  uncertainty: triplet emission rare; not seen in averaged mixed-polarity profile
+  loc:
+    sec: 3.3.1, 3.3.4
+    fig: 3, 6
+    eq: ''
+    page: 4-5
+  quote_sha256: 6a1e96359a39f9c7960db4f803378d2b841d1471ccd82c960239a4355708c1fc
+- id: E6
+  kind: analysis
+  statement: Assuming a Si IV temperature of ~40,000 K at denser footpoints gives a sound speed of ~30 km/s, so observed downflows up to 35.7 km/s are comparable to or exceed it.
+  uncertainty: assumed temperature; equilibrium formation temperature would give >=40 km/s
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: 6-7
+  quote_sha256: 3e3d73fd6e09c4aa1cbf7f180f2f6e8f48845bb13025170bf569f1dbff9e557c
+- id: E7
+  kind: analysis
+  statement: Mixed-polarity bright points are brighter in Ca II H (threshold ~1600 DN), larger (areas 0.8-4.5e6 km^2) and have Si IV Doppler range -32.4 to 20.4 km/s.
+  uncertainty: 29 events
+  loc:
+    sec: '3.5'
+    fig: '8'
+    eq: ''
+    page: '5'
+  quote_sha256: d8ff85eca3483a16f850a798f0a2d371f2e81949d6a113db20aabbef3b4428ea
+premises:
+- id: P1
+  statement: Ellerman bombs are photospheric heating events located at sites of photospheric magnetic reconnection with flame-like structures.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 5
+    fig: ''
+    eq: ''
+    page: 1, 6
+  quote_sha256: 13b96a9f6190686d9f9a544c98a381721deeeacbe67287c9aa89e9e2273e4b3a
+- id: P2
+  statement: Mg II triplet emission […].
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.3.1
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 6fbb447f3b5979ebfcd81f307c6586712d7fb386318e01c78ebef17f15b785f7
+- id: P3
+  statement: MHD simulations of emerging flux regions suggest bright plages near arch filament footpoints are caused by shocks from fast downflows of 30-50 km/s entering the dense lower atmosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: b057fac7920485fb21ed54df439f0dbda2b1ef5e264aaa7417b0c398425c1c4c
+- id: P4
+  statement: Fast downdrafts of ~50 km/s along arch filament field lines at both footpoints were observed in H-alpha.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 808a962101e22073da00ffffb4bcbc9cafa27122965ba398f09307e41afb0110
+- id: P5
+  statement: U-loop (bald-patch) cancellation theory explains reconnection in undular emerging fields.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: 9b
+    eq: ''
+    page: '6'
+  quote_sha256: 4c3e348a6d9e3fab29f0fb7dea6297db303bd031685d2e2daee1a7c8a6321e1c
+- id: P6
+  statement: Single-peaked Mg II k profiles are found above plage and imply a hot, dense chromosphere (~6500 K) with a transition region at high column mass.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.3.2
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 3b94c66b288da3aa0895b6daec416bca1367eb66960d0ad697584d836c0a053c
+assumptions:
+- id: A1
+  statement: Si IV formation temperature at the footpoints is assumed ~40,000 K (denser, cooler than coronal equilibrium value) to estimate the sound speed.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: fd18f2a0c36de3911ef602458df58c78606f8f395ad8e60d59c35f93b79b2526
+- id: A2
+  statement: Positional Doppler dependence (DC-side vs limb-side) is attributed to the slanted viewing angle (~26 deg from disk center).
+  loc:
+    sec: '5'
+    fig: '9'
+    eq: ''
+    page: '6'
+  quote_sha256: 2db2858e0b45765d9fff1aa5315e5b00a43fd583776f029e507bb1e76becc55a
+- id: A3
+  statement: Mixed-polarity bright points are identified with Ellerman bombs despite no H-alpha observation.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: b2b05431d99b1a4ce734590aa008a382f83d1a75aa3dd35078e67d1e2ceb2c74
+- id: A4
+  statement: Bald patches are defined from a single-layer photospheric vector magnetogram via the horizontal-gradient condition.
+  loc:
+    sec: 3.3.1
+    fig: ''
+    eq: '4'
+    page: '4'
+  quote_sha256: 9c3ea05226bd237f8c408209a53727093a02388ca32e4366391f56b727e53ce5
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E5
+  - P1
+  - P5
+  - A3
+  to: C1
+  note: Mixed polarity, bald-patch inversion lines, flare-like light curves and strong UV enhancement, matching Ellerman bomb spectra, point to reconnection in cancelling U-loops.
+- from:
+  - E2
+  - A2
+  to: C2
+  note: Broad red and blue wings at the reconnection site read as bi-directional jets; positional shift dependence explained by viewing angle.
+- from:
+  - E4
+  - E6
+  - P3
+  - P4
+  - A1
+  to: C3
+  note: Systematic redshifts at arch filament footpoints at or above the estimated sound speed, plus prior simulations of downflow shocks.
+- from:
+  - E4
+  - E6
+  to: C4
+  note: Shock fronts not directly detected; Mg II not strongly shifted, so at least compression is invoked.
+- from:
+  - E4
+  to: C5
+  note: Authors acknowledge limited resolution cannot exclude unresolved or component reconnection.
+- from:
+  - E3
+  - P5
+  - A2
+  to: C6
+  note: Bald-patch dominance favors U-loop cancellation over siphon flow along Omega-loops.
+predictions:
+- id: F1
+  statement: Numerical modelling including radiative transfer is needed to examine the proposed reconnection and downflow-shock scenarios.
+  discriminates:
+  - magnetic_reconnection
+  - shock_dissipation
+  observable: synthetic chromospheric/TR spectra (Si IV, C II, Mg II) from radiative MHD simulations of emerging flux
+diagnostics:
+- id: D1
+  quantity: Si IV / C II Doppler shift and line width
+  result: 'mixed-polarity: wings to +-150 km/s, both signs; unipolar: one-sided redshifts up to ~40 km/s'
+  discriminates:
+  - magnetic_reconnection
+  - shock_dissipation
+  loc:
+    sec: 3.5, 4
+    fig: 6, 8
+    eq: ''
+    page: 5-6
+  quote_sha256: b3025fdfca7b8adc853caeaf8766fe6ece39d40e2b01491050e86ef7526cc8b7
+- id: D2
+  quantity: degree of mixed polarity and bald-patch vs top inversion-line configuration
+  result: 7 of 29 mixed-polarity; 5 of 7 bald-patch dominated
+  discriminates:
+  - magnetic_reconnection
+  - flux_cancellation
+  loc:
+    sec: 3.2; Appendix A
+    fig: 2b, A1
+    eq: 1-5
+    page: 3, 17
+  quote_sha256: 62778771101a61f53719457d82f565fb9b4f6edcf917283774b541a47d971c0b
+- id: D3
+  quantity: Mg II triplet emission
+  result: 'present in mixed-polarity cores and sometimes unipolar events: lower-chromospheric heating'
+  discriminates: []
+  loc:
+    sec: 3.3.1
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: 849b4d70cdfa02380718b2032ff3db0caa70084f0f560a685c015d16e3d899c3
+limitations:
+- by: author
+  statement: Reconnection flames may be unresolved at 0.22 arcsec pixel size and blurred by scattering in 1700 A.
+- by: author
+  statement: Shock fronts were not directly detected; Si IV formation temperature uncertain.
+- by: author
+  statement: Single-Gaussian fitting gives core Doppler velocity and may be affected by multi-component profiles.
+- by: author
+  statement: Only a single spectropolarimetric scan and single-layer magnetogram; Ca lifetime limited by cadence and duration.
+- by: author
+  statement: No H-alpha observation to confirm Ellerman bomb identification.
+- by: extractor
+  statement: Small sample (29 events, 7 mixed-polarity) in a single emerging flux region; heating is in the lower atmosphere and no energy budget for corona is given.
+missing:
+- field: energy flux / heating rate estimate
+  reason: not_stated
+overflow: []

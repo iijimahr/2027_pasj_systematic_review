@@ -1,0 +1,371 @@
+schema_version: '0.2'
+card_id: 2026ApJ..1001...10E
+variant: heavy
+paper_type:
+- theory
+- analysis
+- simulation
+origin_type:
+- new_idea
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: weakly ionized chromosphere (ionization < 1e-3, |kappa_e| > 0.1)
+    parameters: T 2000-5000 K, n 10^17.5-10^23.5 m^-3, H ionization 1e-9 to 1e-3; E/B speed in neutral frame
+  quantitative: true
+  hedge: assert
+  statement: The thermal Farley-Buneman instability […] sufficient E/B drift speed in the neutral frame; 1000 m/s is never enough, 3160 m/s is sometimes enough.
+  loc:
+    sec: '5'
+    fig: '5'
+    eq: ''
+    page: '11'
+  quote_sha256: 4dc71ba18632619032d197483407d17c5125b422280f5ffbe10b932e6f3c9b0c
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: 2.5D plage simulation chromosphere
+    parameters: electric field inferred from multifluid zeroth-order equations with heavy ions
+  quantitative: true
+  hedge: assert
+  statement: Applied to a 2.5D radiative MHD plage model, the instability grows only in small, sparse regions, much less than previously predicted, mostly because including heavy ions gives much smaller electric fields; growth regions align with some of the coldest regions.
+  loc:
+    sec: 4.1; 5
+    fig: '3'
+    eq: 4b
+    page: 7, 11
+  quote_sha256: 8d6fb22496a04b450db657b06e803d36444c6a43752ffc07103241f53fc20d8c
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coldest chromospheric regions
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Wherever it occurs, instability-driven turbulence may convert electric field energy into heating missing from current models, possibly explaining why models are too cold compared with observations.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: ad582a1cc5c0868b086a50fc7f94d9bbe1efbc161df9a965521d9ecc4c58a572
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: weakly ionized chromosphere, coldest regions
+    parameters: zeroth-order multifluid drifts and electron-neutral temperature differences
+  quantitative: true
+  hedge: suggest
+  statement: Existing single-fluid models may miss a significant amount of zeroth-order frictional heating, mainly because they assume small charged-species drifts and neglect electron-neutral temperature differences.
+  loc:
+    sec: Appendix A
+    fig: '6'
+    eq: A4
+    page: 12-13
+  quote_sha256: 1b4ef05c1116e3ad3dd50a4c32e06e3ca43f382323bcc8f12009d10d64921f75
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere 5D parameter grid
+    parameters: T, n, H ionization fraction
+  quantitative: true
+  hedge: suggest
+  statement: Higher density or temperature tends to increase growth rates, while higher relative proton density decreases growth and raises the threshold, suggesting protons suppress the instability.
+  loc:
+    sec: 4.2; 5
+    fig: '5'
+    eq: ''
+    page: 10, 12
+  quote_sha256: 6980d2754e1976c61b41f522d848f5f0f4a718f4d03e17a011f5c604cab9e21a
+evidence:
+- id: E1
+  kind: analysis
+  statement: Linear theory solved directly on plage-simulation parameters gives physically significant growth (>0.1 Hz) in only ~2% of the instability-appropriate region; scaling E by 10 spreads growth but area remains small.
+  uncertainty: Simulation electric fields may be underestimated (2D, finite resolution)
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: 9f4c80e873b3b75fdbda21833a3a218dbac1bdf681c13a7fbd093d89960cd166
+- id: E2
+  kind: analysis
+  statement: 'Imposing constant E/B over the simulation: no significant growth anywhere at 1000 m/s; growth across ~37% of the appropriate region at 3160 m/s.'
+  uncertainty: Grid step in E/B of 0.5 dex
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: 3e5caf2d6cc241ffa67af073bd95f90f9f68d7133b0db55cd12b443e68f83c3b
+- id: E3
+  kind: analysis
+  statement: Across a 5D grid (E/B, temperature, H ionization fraction, electron magnetization, density), every subplot shows physically significant growth for some combination of magnetization and E/B.
+  uncertainty: Grid includes some non-chromospheric points (B < 0.1 G or > 1000 G, low proton fraction), hatched
+  loc:
+    sec: '4.2'
+    fig: '5'
+    eq: ''
+    page: '9'
+  quote_sha256: c5637b329ea9bf5e0a3db9bed96ef332a1f9006e21271813694cb57e765e9a58
+- id: E4
+  kind: theory
+  statement: Threshold drift speed is set by overcoming diffusion scaling with ion thermal speed squared; at 2000 K ion thermal speeds are ~550-4100 m/s, comparable to the found threshold.
+  uncertainty: not stated
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 7e7b9f375e5fe2759cd9b36c31e729e996f6d69929f7e24bf8eca1d87a4fc777
+- id: E5
+  kind: simulation
+  statement: In the plage simulation, regions of large E/B speed align with many of the coldest regions, and the temperature histogram shows a spike at the minimum bin caused by ad hoc heating.
+  uncertainty: not stated
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: '5'
+  quote_sha256: 4cb332f6d2cd21e58c210ea725dc46fb0dfe16d5c92fed55b6fc75eb8cacdc4c
+- id: E6
+  kind: analysis
+  statement: Zeroth-order neutral frictional heating rate is below 1 K/s over most of the appropriate region but exceeds 100 K/s in some areas aligned with the coldest regions; electron contribution exceeds all ions in 45% of the region.
+  uncertainty: not stated
+  loc:
+    sec: Appendix A
+    fig: '6'
+    eq: A4
+    page: '12'
+  quote_sha256: f1c6fbbef4650ebcc79eab6d6e24d18133f7ded411808d95aa6c31b0448e3357
+- id: E7
+  kind: analysis
+  statement: Ratio of growth rate to neutral heating rate exceeds 12 everywhere with growth in the simulation (>130 in 99%), and exceeds 1 in 96% of grid points with E/B <= 10^4 m/s, so the instability usually grows faster than background heats.
+  uncertainty: Authors caution future work should double-check
+  loc:
+    sec: Appendix A
+    fig: ''
+    eq: A5
+    page: '13'
+  quote_sha256: 3b67db580b172ba5a52ac0141b941b921d3fc36137a6cdfe30089e2a5cb80a7c
+premises:
+- id: P1
+  statement: Large-scale chromospheric models predict temperatures down to 2000 K or less, more than 1000 K colder than observed, and fail to match some line widths.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 0e13929a95faa6968049a0ff12d5b7fb09a9d854210a29e04be4bc6c42743730
+- id: P2
+  statement: Single-fluid MHD neglects drifts between charged species, which breaks down in weakly ionized chromosphere where electrons are magnetized but ions are demagnetized by neutral collisions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: cd61a8de64aab7514a8b209e498c550fa133b8f951c7adaa08afb983687bfbe0
+- id: P3
+  statement: Prior simulations at a few parameter points showed the instability drives turbulent heating and motions robustly across multifluid, kinetic, 2D and 3D methods.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: acaddbfd077c308cf30ece270ff043171e607506def943d06b47c4962a35f395
+- id: P4
+  statement: The instability is analogous to the ionospheric Farley-Buneman instability, with thermal effects important because hydrogen collisions cool less efficiently.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: bf37c68bcde3ed45a7aa5bd25e2b728fb4db3b438e4ba3bfd13b00479b93b439
+- id: P5
+  statement: Higher resolution 3D simulations produce larger currents and hence should produce larger electric fields.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 9765bb3f513a94efe2305169792846fd3f026102c08b30991388859ee7e4656a
+assumptions:
+- id: A1
+  statement: Linear multifluid fluid theory with constant, uniform weakly ionized background, single neutral species (H), no Coulomb collisions, electrostatic perturbations, valid only below mean-free-path and Debye wavenumbers.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '1'
+    page: 2-3
+  quote_sha256: 78cc0c48c44fef9121b48ff3168c13a89d45f04025a8b5bba829f28d8837879c
+- id: A2
+  statement: Zeroth-order electric field in the neutral frame is derived from the simulation current via multifluid equilibrium (no parallel field).
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: 4a
+    page: '3'
+  quote_sha256: dbe8dfc77ea7c4f590dd7ea5764dd93b74826ab4155a9bf89b3ad5dae7d1c848
+- id: A3
+  statement: Heavy ion densities from photospheric abundances and Saha ionization equilibrium, grouped into three species; He II and H2 neglected; neutral temperature equals single-fluid temperature.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 3cfac824a134f6d1cc467d86b25963758241f32aded6b6557d2f321e4d4a6f9f
+- id: A4
+  statement: Growth rates below 0.1 Hz are treated as physically irrelevant.
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: 368d09b3a20eb06dad0ff9d0d921d1ad1b49199284c11a407670ead651bb522c
+- id: A5
+  statement: Instability-appropriate region defined by ionization fraction < 1e-3, |kappa_e| > 0.1 and min kappa_i < 10.
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: '5'
+  quote_sha256: e31cc6fa0f2b5be6c096b9de39035e08f21620769a9f68fe8112be2117793563
+reasoning:
+- from:
+  - A1
+  - A4
+  - E2
+  - E3
+  - E4
+  to: C1
+  note: Grid and constant-E/B tests show growth possible everywhere above a threshold set by ion thermal speeds.
+- from:
+  - A2
+  - A3
+  - E1
+  - E5
+  - P5
+  to: C2
+  note: Directly inferred fields are small after including heavy ions, giving sparse growth located in cold regions.
+- from:
+  - P1
+  - P3
+  - E5
+  - E7
+  - C1
+  to: C3
+  note: Turbulent heating found in prior simulations plus growth in cold regions suggests a missing heating source.
+- from:
+  - P2
+  - E6
+  to: C4
+  note: Zeroth-order friction with drifts and temperature differences gives significant neutral heating in cold regions.
+- from:
+  - E3
+  to: C5
+  note: Trends read off the 5D grid.
+predictions:
+- id: F1
+  statement: Instability growth requires E/B drift speed in neutral frame above ~1 km/s; below it no chromospheric growth.
+  discriminates:
+  - kinetic_instability
+  observable: chromospheric electric field / drift speed (multifluid models)
+- id: F2
+  statement: Higher-resolution 3D simulations and the real chromosphere should yield larger electric fields and more common growth.
+  discriminates:
+  - kinetic_instability
+  observable: growth occurrence in 3D high-resolution models
+- id: F3
+  statement: Unresolved meter-scale turbulent motions would appear as nonthermal broadening of chromospheric spectral lines.
+  discriminates:
+  - kinetic_instability
+  - turbulent_dissipation
+  observable: nonthermal line widths (e.g. Mg II h&k)
+diagnostics:
+- id: D1
+  quantity: nonthermal broadening of chromospheric lines
+  result: Proposed as signature of unresolved instability-driven turbulence (not measured here)
+  discriminates:
+  - kinetic_instability
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 565cc8705cc33f0df318676ea4041443df0c65c84d5cc66bc894a491ff5cd3c2
+- id: D2
+  quantity: electron-neutral temperature difference (zeroth order)
+  result: Can be large in instability-appropriate regions; up to > 1e5 K at E/B = 1e5 m/s, likely nonphysical
+  discriminates:
+  - ion_neutral_damping
+  loc:
+    sec: 4.2; Appendix A
+    fig: 4C, 6
+    eq: 2d
+    page: 9, 12
+  quote_sha256: e2ec1bcf615aea4e302a3c50116fe0f9d8ae7fd3c94ae234b6eedd1586b578db
+limitations:
+- by: author
+  statement: Linear fluid theory lacks kinetic effects (e.g. Landau damping) at scales below collisional mean free paths.
+- by: author
+  statement: Electric fields inferred from single-fluid 2D simulations may be underestimated; simulation excludes charged-species drifts.
+- by: author
+  statement: Unclear error from assuming photospheric abundances and ionization equilibrium for heavy ions; CO cooling not included.
+- by: author
+  statement: Only growth locations are predicted; the amount of turbulent heating is not quantified (left to future work).
+- by: extractor
+  statement: No observational test; heating contribution to energy budget is not estimated.
+missing:
+- field: evidence.uncertainty (E4-E6)
+  reason: not_stated
+overflow: []

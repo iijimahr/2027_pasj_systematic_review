@@ -1,0 +1,372 @@
+schema_version: '0.2'
+card_id: 2025ApJ...990L...6G
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: small coronal hole / network feature, quiet Sun
+    parameters: LOS magnetograms, ~2 hr, 45 s cadence
+  quantitative: true
+  hedge: suggest
+  statement: Apparent flux cancellation events in a small coronal hole release potential magnetic energy at photospheric altitudes with power densities above 1e6 erg cm^-2 s^-1 (lower limit).
+  loc:
+    sec: Abstract; 4.1; 5
+    fig: '4'
+    eq: '12'
+    page: 1, 6, 9
+  quote_sha256: 61caab9ffe03f9995d7ebc5860bd61ba8f3d15efe23fd7ed5d43e8b5b864476e
+- id: C2
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    region: same coronal hole
+    parameters: factor ~4 difference in spatial resolution
+  quantitative: true
+  hedge: assert
+  statement: Lower-resolution magnetograms underestimate unsigned flux (x2.4), potential energy (x2.1), energy-variation amplitude (x5.2) and released power density (x5.4); small-scale activity is widespread and energetic.
+  loc:
+    sec: Abstract; 4.1; 4.2; 5
+    fig: '2'
+    eq: ''
+    page: 1, 6, 9
+  quote_sha256: ce54af035ea7957a6463dee7515cf451f21dd0094252b574ed692d58b8fee3fb
+- id: C3
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: small_scale_dynamo
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: coronal hole / quiet Sun
+    parameters: flux replenishment time ~46 min (high-res), ~113 min (low-res)
+  quantitative: true
+  hedge: suggest
+  statement: Photospheric flux in the field of view is replaced almost three times in ~2 hr (replenishment time ~46 min), attributed to a near-surface dynamo.
+  loc:
+    sec: 4.1; 5
+    fig: ''
+    eq: '11'
+    page: 6, 8
+  quote_sha256: 1e7a73b007ecf1b7a371b5270b529c7c22c56667f5d341bc7608b5dc8f7f581d
+- id: C4
+  process:
+  - from: thermal_energy@photosphere
+    arrow: upward_propagation
+    to: thermal_energy@corona
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole, network open-closed boundary
+    parameters: ~10% of released energy reaching the solar wind
+  quantitative: true
+  hedge: possible
+  statement: The released energy would suffice for coronal heating and the fast solar wind if effectively propagated upward; ~10% reaching the solar wind is enough, possibly via jetlets, spicules or Alfvenic pulses.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: 9-10
+  quote_sha256: 4ff55d8c5d061fb14e069acd9c392c89cf17fe6687f898466936ba4777af02ee
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: network regions with open-closed boundary
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Network regions are prime power sources for the solar wind because their open-closed boundary hosts frequent interchange reconnection and escape of ejecta along open field lines.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 0ec28c1b486f019cbad07da5d7cf43f417144abb30c6ec62e4446dac1b0ab39b
+evidence:
+- id: E1
+  kind: observation
+  statement: 'High-resolution LOS magnetograms (142 frames, ~0.24 arcsec) vs cospatial lower-resolution space magnetograms (167 frames) of a small coronal hole: mean unsigned flux 2.47e20 vs 0.99e20 Mx; mean potential energy 7.61e28 vs 3.59e28 erg.'
+  uncertainty: Monte Carlo noise 2-3 G (≤8 G); seeing fluctuation ≲1% in flux, ≲1.2% in energy; poorer seeing in 17/142 frames
+  loc:
+    sec: 3; 4.1
+    fig: '2'
+    eq: ''
+    page: 4, 7
+  quote_sha256: 3dbd97761656412035a6d577ae44f72355dc7d9445096cd8118f2045432b42c7
+- id: E2
+  kind: analysis
+  statement: Potential energy scales with unsigned flux as a power law, index 1.21±0.15 (high-res) and 1.33±0.18 (low-res), from 100,000 random sub-areas.
+  uncertainty: fit errors as given
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: '10'
+    page: '5'
+  quote_sha256: 4821be6b5640e58da6efc77ccdf08dfc8d494fc6041e22aa3f72b9f71522963d
+- id: E3
+  kind: analysis
+  statement: 'Energy losses when both polarities decrease: (11.1±16.5)e28 erg (high-res) and (2.3±1.9)e28 erg (low-res); best-fit losses 15.0e28 and 2.4e28 erg giving power densities 1.73e6 and 3.2e5 erg cm^-2 s^-1, ~32% and ~18% of typical Poynting flux.'
+  uncertainty: case-by-case values insignificant due to large uncertainties; best-fit via power law used instead
+  loc:
+    sec: '4.1'
+    fig: '4'
+    eq: '12'
+    page: 6-7
+  quote_sha256: 0ee872a05a76ba2df3bfd562d06cf213001813f02e0f29c84f59a826a31bc005
+- id: E4
+  kind: analysis
+  statement: Flux replenishment times ~46 min (high-res) vs ~113 min (low-res).
+  uncertainty: inferred from energy-flux scaling
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: '11'
+    page: '6'
+  quote_sha256: 3e1c7c19b129bd45e5f95eb4f09353774eb0d3bd56a68cb1bb0782b692a1e302
+- id: E5
+  kind: observation
+  statement: A single handpicked cancellation event (~6.1 arcsec^2, ~8 min) releases ~1e26 erg (~4.7e25 erg best fit), with an associated chromospheric EUV brightening.
+  uncertainty: ~10%
+  loc:
+    sec: '4.2'
+    fig: 5, 6
+    eq: ''
+    page: '7'
+  quote_sha256: 38e0ae9002f9ef9093e9fdc8281dbde9400ef0f2c7f7eeaa0b5f65ec4d00037a
+- id: E6
+  kind: analysis
+  statement: Four equal-area subfields all give power densities ~1e6 erg cm^-2 s^-1 or above (mean 1.5e6) and replenishment times 36-54 min; small features are more dynamic than the main network feature.
+  uncertainty: best-fit estimates
+  loc:
+    sec: '4.2'
+    fig: '7'
+    eq: ''
+    page: 7, 12
+  quote_sha256: 2d2c0033b47b89d0cb1d3dc881e24a793fd8e0061631afc5a4edd07ab16a68e9
+- id: E7
+  kind: analysis
+  statement: 'Method validated on active-region magnetograms: surface-integral potential energy agrees with volume integral to ~1.5%; virial formula overestimates by ~24%; spurious negative densities give ~2.2% uncertainty.'
+  uncertainty: ~2.2%
+  loc:
+    sec: Appendix
+    fig: 8-11
+    eq: A1
+    page: 11-12
+  quote_sha256: 72c4da7f31f671f5907629668e18a67fa4bb546597e596e84136292d478a55e0
+- id: E8
+  kind: analysis
+  statement: Solar wind energy budgets extrapolated to the coronal base give requirements of (1-2)e5 erg cm^-2 s^-1, an order of magnitude below the estimated release.
+  uncertainty: assumes power density × area conserved
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 8039d5bc94cd41a6cc181292b60fa807cf68904027f13c4c74c10d47ec192e20
+premises:
+- id: P1
+  statement: Poynting flux from emergence and advection is amply sufficient to heat the corona and power the solar wind; the challenge is how deposited energy is released.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 3ee678919f2432abe746e9c210dd88eb6638b608b0e06a3e5db5f707bc2ba3c3
+- id: P2
+  statement: Free energy in quiet Sun is a small fraction of potential energy; even in active regions it is <50%.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 7698325bc81f66cc562c4a4124db4aaee316dfb869574e25939bdd1f30cc285a
+- id: P3
+  statement: Interchange reconnection simulations give ~5e5 erg cm^-2 s^-1, close to fast-wind requirements; minuscule jets supply the fast wind with mass and energy.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: a088b041ecbf2a2049fc72bd87c16f51641f31fe75ca815ce29edd5c44ca84f9
+- id: P4
+  statement: Quiet-Sun / coronal-hole flux mainly stems from a near-surface small-scale turbulent dynamo.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 97ab464f9a99f2265d89bb7dd2996e4cb67970a9f4e336d7c2b2e7073e2747e6
+- id: P5
+  statement: Energy needed to maintain coronal holes and quiet corona (classic budgets).
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 72de928afecd27638ba1d24d2f163c3bdea0d6e79dbc7ac6ddc13bf27f9b13e5
+- id: P6
+  statement: The potential-energy surface integral is locally gauge-invariant, so energies of sub-areas are additive.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 1, 2
+    page: 2-3
+  quote_sha256: a6780ce096b4273478e15263796c8b4e3e3b0631d829f7a7e0c8eac1f9988d82
+assumptions:
+- id: A1
+  statement: Potential-energy decrease when both polarities lose flux counts as energy release; it is a lower limit (free energy excluded, factor ≤2).
+  loc:
+    sec: 1; 2
+    fig: ''
+    eq: '12'
+    page: 2-4
+  quote_sha256: 268657e3f658354d05b4f5d5b1b90259b26d19cce7a1d982414b31978b48da1c
+- id: A2
+  statement: Lateral and top boundary contributions are insignificant (non-line-tied quiet Sun / coronal hole fields).
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 3e091650d696fa1c03d6b0c3f82d46e205799983b37e0a28a07099653acf4e32
+- id: A3
+  statement: LOS field taken as vertical (no cosine correction applied).
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: ae8c91b7dd1bd63d53f94a5189defbf88f6ae3cda1585245c8e52a63191cb116
+- id: A4
+  statement: Energy-flux power law used to convert measured flux changes into maximum-likelihood energy changes.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: '10'
+    page: '9'
+  quote_sha256: 6ecb3ca453e4decb1a9651b65dc9561367b16da9b0cb88d70a350825ce8b0d2e
+- id: A5
+  statement: Power density × area conserved when extrapolating solar wind budgets back to the coronal base.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 7cbd3597f0e12564233fb2c0a51b96458b6ce291c3ff4b2ee0ca0b325172e2fd
+reasoning:
+- from:
+  - P6
+  - A1
+  - A2
+  - A3
+  - A4
+  - E2
+  - E3
+  - E6
+  to: C1
+  note: Gauge-invariant potential energy tracked in time; losses with bilateral flux decrease converted via power-law fit to power densities ~1e6.
+- from:
+  - E1
+  - E3
+  - E4
+  to: C2
+  note: Direct comparison of cospatial data sets at two resolutions.
+- from:
+  - P4
+  - E4
+  - E6
+  to: C3
+  note: Quasi-steady flux with frequent replacement interpreted as near-surface dynamo.
+- from:
+  - C1
+  - E8
+  - P5
+  - P3
+  - A5
+  to: C4
+  note: Release exceeds extrapolated requirements by ~10x, so ~10% upward transmission would suffice; transport channel not observed.
+- from:
+  - P3
+  - P1
+  to: C5
+  note: Interpretive statement on network open-closed boundary; not measured.
+predictions:
+- id: F1
+  statement: Apparent energy release from high-resolution magnetograms should be comparable with in situ energy at Parker Solar Probe for connected source regions.
+  discriminates:
+  - flux_cancellation
+  - upward_propagation
+  observable: coordinated high-res magnetograms and in situ energy flux at perihelia
+- id: F2
+  statement: Applying the method at two formation heights gives the energy residing in the intervening volume (spent on waves, heating, mass elevation).
+  discriminates:
+  - flux_cancellation
+  - upward_propagation
+  observable: simultaneous photospheric and chromospheric magnetograms
+diagnostics: []
+limitations:
+- by: author
+  statement: Free energy from currents not accessible; potential energy changes are a lower limit.
+- by: author
+  statement: Flux disappearance can also be emergence to higher layers or diffusion; interchange reconnection may not change flux in the plane.
+- by: author
+  statement: Case-by-case energy estimates insignificant due to large uncertainties; results rely on power-law scaling.
+- by: author
+  statement: Not applicable to active regions or line-tied structures; larger FOVs mix emergence and cancellation.
+- by: author
+  statement: Chromospheric canopy blocks much of the released power from reaching higher layers.
+- by: author
+  statement: EUV brightenings reported elsewhere do not predominantly correlate with apparent flux cancellation.
+- by: extractor
+  statement: Single small coronal hole, ~2 hr, one day; filling factor not treated; the conversion product of the released energy (heat, flows, waves) is not identified.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

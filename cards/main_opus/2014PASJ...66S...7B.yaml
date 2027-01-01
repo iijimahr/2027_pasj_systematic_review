@@ -1,0 +1,315 @@
+schema_version: '0.2'
+card_id: 2014PASJ...66S...7B
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: corona above a stable active region and surrounding quiet Sun
+    parameters: observation-driven 3D MHD, 230 km horizontal resolution, constant magnetic diffusivity 1e10 m^2/s
+  quantitative: true
+  hedge: suggest
+  statement: Within the model, field-line braiding / flux-tube tectonics driven by photospheric horizontal motions is supported as the driver of coronal energy input, with Ohmic (DC) dissipation of induced currents heating the active-region corona.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: cdf6c68b26fb0a0ff1c2701febe4050ef84b64c004ebf25e22d2b999db2d71a3
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: active region
+    parameters: photospheric driving timescales
+  quantitative: false
+  hedge: assert
+  statement: In the model, photospheric horizontal motions act on timescales too long to excite Alfven (AC) waves; they instead produce quasi-static changes of the coronal field with continuous diffusion and dissipation.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 48444e8e1a2c94e50bbf3ee32fdcf5ef1fdcf6d6b716ecde62162bafd8c79b29
+- id: C3
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region core vs quiet Sun
+    parameters: Poynting flux at 3 Mm height
+  quantitative: true
+  hedge: assert
+  statement: Hot, short core loops require a higher energy input at the coronal base; in the model this is supplied by a stronger upward Poynting flux in the active-region core (~1e7 erg/s/cm^2) than in the surrounding quiet Sun.
+  loc:
+    sec: 3.5; 4
+    fig: '7'
+    eq: ''
+    page: 6-7
+  quote_sha256: dad2e363a7aa2f771a3a53ade1d43201fa0f08354c8a7bd760abbf338fb74d50
+- id: C4
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: active-region coronal loops
+    parameters: 67,000 field lines; lengths ~20-110 Mm
+  quantitative: true
+  hedge: assert
+  statement: Scaling laws predict loop temperatures well for 60-80 Mm loops, but densities deviate strongly from the model, so coronal pressure and radiative losses require self-consistent 3D models.
+  loc:
+    sec: 3.3; 3.4; 4
+    fig: 5-6
+    eq: 9-10
+    page: 5-7
+  quote_sha256: d4d02aaa236d3f0b14022bcc8253f20d3c3b8d84ac2b473a68f69ad9dabf7334
+evidence:
+- id: E1
+  kind: simulation
+  statement: Synthetic EUV/X-ray emission shows hot short loops in the active-region core and cooler loops spanning higher at the periphery, qualitatively matching observations; loops form at the observed locations.
+  uncertainty: Qualitative comparison.
+  loc:
+    sec: 3.1; abstract
+    fig: '4'
+    eq: ''
+    page: 1, 4
+  quote_sha256: 77c1cae91bf165ebe0ecd42d5762323cc25a0dacb9bee8a3d8b518e4e155d362
+- id: E2
+  kind: simulation
+  statement: For ~67,000 field lines, model peak temperatures agree reasonably with scaling-law predictions, best for 60-80 Mm lengths; scaling laws overestimate temperatures at low heat input.
+  uncertainty: Low-temperature loops (< several 1e5 K) are intermittent, not static.
+  loc:
+    sec: '3.3'
+    fig: '5'
+    eq: '9'
+    page: '5'
+  quote_sha256: 462045326ff9764eb76b6c299cd3b746a7e198b597da5a8e1dfc9b41545f14b1
+- id: E3
+  kind: simulation
+  statement: Hot core loops (~2 MK) are under-dense and most model field lines cooler than ~1 MK are over-dense relative to scaling laws; turnover near ~0.8 MK; density scatter much larger than temperature scatter.
+  uncertainty: A minority of points do not follow the trend.
+  loc:
+    sec: '3.4'
+    fig: '6'
+    eq: '10'
+    page: 5-6
+  quote_sha256: 5f9f68bcf09b02a30fe15fa40dd57ffa223ce8251c6001aa5a5bc4d07967723e
+- id: E4
+  kind: simulation
+  statement: Vertical Poynting flux at 3 Mm averages ~1e7 erg/s/cm^2 above the active-region core; the brightest hot loops are rooted in areas of strong net positive Poynting flux.
+  uncertainty: Net vertical Poynting flux does not necessarily equal the energy input into a field line.
+  loc:
+    sec: '3.5'
+    fig: '7'
+    eq: ''
+    page: '6'
+  quote_sha256: 5580383010ee88518f9c2c2cf87941bb77d1d1a7287eec2d3f267b10442d191e
+- id: E5
+  kind: simulation
+  statement: After ~48 min Ohmic heating becomes efficient in the corona and maximum temperature rises rapidly, then plateaus because conduction and radiation increase with temperature.
+  uncertainty: Timing consistent with Alfven crossing time (30-40 min) plus granule lifetimes.
+  loc:
+    sec: '2.4'
+    fig: '3'
+    eq: ''
+    page: 3-4
+  quote_sha256: b5e505314a96b39a8374cf8d10014750b2e6ff9cf52d743f66527f72a4695ae0
+- id: E6
+  kind: simulation
+  statement: The hot core subvolume has lower density because it lost mass to the chromosphere and the field topology shields it from incoming downflows.
+  uncertainty: Model interpretation.
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 3ac859306300105b119bd0068e267ac1bcd9f5f89cb783ff516543a194374738
+premises:
+- id: P1
+  statement: Earlier downscaled 3D models showed a loop-dominated corona heated by Ohmic dissipation of currents induced by photospheric horizontal motions (field-line braiding, flux-tube tectonics).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: e92afc082a0eefc729d8ae4a7d60e05744994b8ef16248fa46e4d9b47e16fe80
+- id: P2
+  statement: The same model was previously shown to reproduce the 3D structure of observed active-region loops and flows matching observed Doppler shifts.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4
+    fig: ''
+    eq: ''
+    page: 1, 6
+  quote_sha256: 19be1b5804b55f68e16ee640a95b48856e1cd5b8b6c89118b5ee339852d79169
+- id: P3
+  statement: Static loop scaling laws relate apex temperature and density to heating rate and loop length, with corrections for pressure and heating scale heights.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: 1-6
+    page: '4'
+  quote_sha256: ad6259f99e08a321b7b1977468cdfe19fc252d9abf98d1ded1f7ab9fd4ba06af
+- id: P4
+  statement: Observed cooler (~1 MK) loops tend to be over-dense and hotter (~2 MK) loops under-dense.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 7502c66a11f91c8c24b6eb5ee39ac69d4417835a1210209dac99c2a97c659cb8
+- id: P5
+  statement: Spitzer heat conduction (proportional to T^5/2) acts as a thermostat, so peak temperature depends weakly on energy input.
+  source: general
+  card_ref: null
+  loc:
+    sec: 2.4; 3.4
+    fig: ''
+    eq: '9'
+    page: 4, 6
+  quote_sha256: b63e5785cee42129c5137e3948863f738f5aaa83ce390e24119aaaf5cd3bb861
+assumptions:
+- id: A1
+  statement: Lower boundary driven by observed line-of-sight magnetograms, horizontal velocities from local correlation tracking, plus an added granulation-like velocity field.
+  loc:
+    sec: '2.1'
+    page: '2'
+  quote_sha256: b58dae37efb5a19babec73bd0352d2972c3cc1e3f26b3432db534fd386aac271
+- id: A2
+  statement: Constant magnetic diffusivity set so currents dissipate at grid scale, giving Reynolds number ~1 at grid scale.
+  loc:
+    sec: 2; 2.5
+    page: 2, 4
+  quote_sha256: 21164db91e63d30f3b8848a90151a4d6de8db7618a11619f7faf296d6e421285
+- id: A3
+  statement: Potential-field lower and upper boundary conditions; boundaries closed for mass flows; horizontally periodic.
+  loc:
+    sec: '2.1'
+    page: '2'
+  quote_sha256: da8720ec390bae7f4022a4e3f52f3226488f4fcea78ea753e254e674cec538ad
+- id: A4
+  statement: Initial potential-field extrapolation and relaxed 1D stratified atmosphere; conduction, radiation switched on gradually.
+  loc:
+    sec: 2.2-2.3
+    page: 2-3
+  quote_sha256: 11f90c5042e62640fb7a8a5c034a7ed7c7fdb613837b72e743e5896c85f73543
+- id: A5
+  statement: Optically thin radiative losses and field-aligned Spitzer conduction in the energy equation.
+  loc:
+    sec: '2.5'
+    page: '4'
+  quote_sha256: 4e500d3866f5ca4ec0a2fae8008a918df42b4771dd89ef56d96c805e374b1e32
+reasoning:
+- from:
+  - P1
+  - P2
+  - A1
+  - A2
+  - E1
+  - E5
+  to: C1
+  note: Observation-driven braiding model reproduces loop locations and hot-core / cool-periphery structure, supporting DC Ohmic heating within the model.
+- from:
+  - A1
+  - E5
+  to: C2
+  note: Photospheric driving timescales are long relative to Alfven waves, giving quasi-static evolution.
+- from:
+  - P3
+  - E4
+  - E1
+  to: C3
+  note: Scaling laws imply shorter loops are cooler for equal input; observed hot short core loops thus require larger base input, provided by stronger core Poynting flux.
+- from:
+  - P3
+  - P4
+  - P5
+  - E2
+  - E3
+  - E6
+  to: C4
+  note: Temperature insensitive to heating (thermostat) so scaling laws match; density sensitive so they fail.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: loop density relative to scaling law vs temperature
+  result: hot (~2 MK) loops under-dense, loops < ~1 MK over-dense, turnover ~0.8 MK
+  discriminates:
+  - ohmic_dissipation
+  loc:
+    sec: '3.4'
+    fig: '6'
+    page: '5'
+  quote_sha256: 454d1d5aa7d061e041d32a963f00742eac55b848db7a9d89f63bd295afd1c845
+- id: D2
+  quantity: synthetic emission in lines from 0.04 to 2.5 MK
+  result: cool high peripheral loops over hot short core loops, as observed
+  discriminates:
+  - ohmic_dissipation
+  - braiding_thinning
+  loc:
+    sec: '3.1'
+    fig: '4'
+    page: '4'
+  quote_sha256: b6d9f0d707de0b70da340882cbaa680162ffe784f69c4c1e0a514c8a6399758c
+limitations:
+- by: author
+  statement: Net vertical Poynting flux does not necessarily represent the real energy input into a field line.
+- by: author
+  statement: Conclusions hold within the framework of the model.
+- by: author
+  statement: Low-temperature loops are intermittent and not described by static scaling laws.
+- by: extractor
+  statement: Grid-scale resistivity and 230 km resolution preclude resolving dissipation scales; Alfven-wave excitation by unresolved or high-frequency motions is not tested.
+- by: extractor
+  statement: Stereoscopic loop-shape comparison is claimed in the abstract but not detailed in the text.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

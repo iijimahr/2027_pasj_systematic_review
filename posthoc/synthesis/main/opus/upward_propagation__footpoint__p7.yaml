@@ -1,0 +1,66 @@
+arrow: upward_propagation
+band: footpoint
+part: "7/8"
+split_line: {line: "L1", chunk: "6/6"}
+sub_questions:
+  - id: Q1
+    question: "existence: does wave (AC) or magnetic-stress (DC) energy flux propagate upward from the photosphere/chromosphere through the transition region into the corona (in at least some structures)?"
+  - id: Q2
+    question: "sufficiency: is the energy flux that reaches the corona large enough to match coronal (or coronal-hole / bright-point) energy losses?"
+  - id: Q3
+    question: "transmission fraction of Alfven waves: what fraction of the photospherically injected Alfven-wave flux survives reflection/loss in the chromosphere and transition region?"
+disagreements:
+  - claims: ["Kbd9785e0cd:C1", "Kf085efefd5:C1"]
+    relation: different_context
+    note: "Transmission of ~1% (quiet-Sun expanding tube, broadband 0.1-300 mHz torsional driver, 4000 km domain) versus ~15% (super-radial polar coronal-hole tube, low-frequency 20 s-30 min spectrum); driver spectrum and geometry differ, and both come from the same line, so this is not an independent conflict."
+  - claims: ["Kccb827c868:C3", "Kf085efefd5:C1"]
+    relation: different_variant
+    note: "Compressive slow/fast waves from buffeting that likely dissipate in the chromosphere versus transverse Alfven waves that partly reach the corona; different wave modes."
+  - claims: ["Kedb78971ad:C1", "Kf9c82d5170:C1"]
+    relation: different_variant
+    note: "DC Poynting flux from stochastic convective stressing of a bright-point field versus an AC Alfven-wave Poynting flux scaled with |B|; complementary rather than conflicting."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "All claims in this part belong to a single line (L1), so independence is absent; rated down for reliance on one source. The evidence is mostly simulations with prescribed drivers (indirectness) and none directly measures flux crossing the transition region. Several different numerical setups (Alfven, compressive, DC Poynting) agree that some flux is carried upward, which keeps it from very_low."
+    decisive_claims:
+      - {claim: "Kf085efefd5:C1", why: "Driven simulation of granular transverse motions in an open coronal-hole tube explicitly computes the outgoing Alfven-wave flux and finds ~15% (~5e5 erg cm^-2 s^-1) entering the corona, with amplitude comparisons partly constraining the model."}
+      - {claim: "Kedb78971ad:C1", why: "3D simulation computes time-averaged vertical Poynting flux in a bright point exceeding surroundings at all heights, showing DC flux transport from photospheric stressing upward."}
+      - {claim: "Kbd9785e0cd:C1", why: "Single- and multi-fluid linear models both show a nonzero (~1%) torsional Alfven flux reaching the corona; robust to fluid treatment."}
+    outweighed_claims:
+      - {claim: "Kedb78971ad:C5", why: "Speculation that inner-spine upflows come from channelled magnetosonic waves, with no wave identification; adds nothing to existence."}
+      - {claim: "Kd965b30c03:C1", why: "Inverse-FIP composition patches are only indirectly compatible with fast waves reflected in the low chromosphere; the upward propagation step is inferred, not shown."}
+      - {claim: "Ke24837a18e:C3", why: "A single transient acoustic shock front in a model with possible artefacts; flux at the shock is not shown to pass into the corona."}
+    would_change_if: "Direct observational measurement of wave or Poynting flux above and below the transition region in the same structure, or an independent line finding negligible transmission under realistic drivers."
+    self_confidence: medium
+    self_confidence_reason: "The claims consistently show upward flux, but all come from one line, so the certainty judgment is straightforward while the verdict rests on dependent evidence."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Sufficient in modeled polar coronal-hole open tubes with low-frequency drivers (Kf085efefd5:C1) and in modeled bright points via DC Poynting flux (Kedb78971ad:C1); insufficient or marginal for broadband torsional driving in a quiet-Sun expanding tube (~1%, Kbd9785e0cd:C1) and for a single acoustic shock (~20% of coronal-hole loss, Ke24837a18e:C3)."
+    evidence_certainty: very_low
+    certainty_reasons: "Rated down for single-line dependence, for indirectness (sufficiency is judged against adopted loss estimates or an ad hoc heating function, not measurements), and for strong dependence on prescribed driver spectra and geometry (tuning). No independent test of the energy budgets."
+    decisive_claims:
+      - {claim: "Kf085efefd5:C1", why: "Quantitative transmitted flux ~5e5 erg cm^-2 s^-1 compared with the coronal-hole requirement; most direct budget comparison for AC waves."}
+      - {claim: "Kedb78971ad:C1", why: "Integrated Poynting-flux deposition ~7e24 erg/s exceeds observed bright-point loss estimates of 1e23-1e24 erg/s without imposed organized flows."}
+      - {claim: "Kbd9785e0cd:C1", why: "Shows that with a broadband torsional driver only ~1% of injected flux arrives, so sufficiency depends on the driver spectrum."}
+    outweighed_claims:
+      - {claim: "Kf9c82d5170:C1", why: "Reproduces an ad hoc heating function with P/|B| chosen from prior estimates; it is a consistency check against a model, not a test of whether the photospheric flux actually suffices (tuning concern)."}
+      - {claim: "Ke24837a18e:C3", why: "Single transient event compared with a global loss estimate; acoustic share uncertain."}
+    would_change_if: "Measured frequency spectra and amplitudes of photospheric transverse/torsional drivers fed into transmission models, or observed coronal wave fluxes compared directly with loss rates in the same structures."
+    self_confidence: medium
+    self_confidence_reason: "The split by driver spectrum and structure is clear in the claims, but I hesitated between depends_on_context and insufficient_evidence given the single line."
+  - sub_question: Q3
+    verdict: depends_on_context
+    context_split: "~15% transmission for low-frequency (20 s-30 min) drivers in a super-radial coronal-hole tube; ~1% for a broadband 0.1-300 mHz torsional driver in a quiet-Sun expanding tube; in both, most flux is lost or reflected below the coronal base."
+    evidence_certainty: low
+    certainty_reasons: "Two simulations agree that the large majority of Alfven flux is lost/reflected in the lower atmosphere, and one is robust to single- vs multi-fluid treatment; rated down for single-line dependence and for the result being sensitive to the assumed driver power distribution (noted by a judge)."
+    decisive_claims:
+      - {claim: "Kbd9785e0cd:C1", why: "Computes net flux vs height in two fluid treatments with nearly identical results, giving ~1% transmission."}
+      - {claim: "Kf085efefd5:C1", why: "Computes wave action and reflection, attributing the ~85% loss to reflection where the Alfven-speed scale is comparable to the wavelength."}
+    outweighed_claims: []
+    would_change_if: "Observational constraint on the driver spectrum, or a calculation showing transmission independent of the frequency distribution."
+    self_confidence: medium
+    self_confidence_reason: "Both numbers are clearly stated, and their difference is plausibly explained by the different setups, but the dossier gives limited detail on the frequency dependence."
+overall_note: "In this part (one line only), simulations consistently show upward wave and Poynting flux into the corona, with heavy lower-atmosphere reflection of Alfven waves; whether the arriving flux suffices depends on driver spectrum and structure, and no claim tests the budget against independent measurements."

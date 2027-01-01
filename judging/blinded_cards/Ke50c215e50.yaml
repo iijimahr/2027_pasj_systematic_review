@@ -1,0 +1,282 @@
+blind_id: Ke50c215e50
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@subsurface
+    arrow: upward_propagation
+    to: acoustic_wave@photosphere
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: slow_wave@photosphere
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: sunspot umbra (model), driver at axis or off axis
+    parameters: frequencies above acoustic cut-off (50 s, 180 s)
+  quantitative: true
+  hedge: suggest
+  statement: The fast (acoustic) mode generated below the photosphere is transformed at the cS = vA layer into a slow acoustic mode that propagates upward along field lines; for high-frequency waves this is the most efficient way wave energy reaches the upper atmosphere.
+- id: C2
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: sunspot axis
+    parameters: 50 s harmonic driver
+  quantitative: true
+  hedge: assert
+  statement: The upward slow acoustic wave grows in amplitude with the density drop and develops into shocks above about 500 km, with saw-tooth velocity profiles. Dissipation into heat is not computed (inferred step).
+- id: C3
+  process:
+  - from: fast_wave@photosphere
+    arrow: wave_reflection
+    to: fast_wave@subsurface
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: sunspot
+    parameters: all driver periods
+  quantitative: false
+  hedge: assert
+  statement: The fast (magnetic) mode produced above the cS = vA layer is refracted and reflected back to the sub-photosphere by the Alfven-speed gradient, so its energy does not reach high layers; on return it converts again into fast acoustic and slow magnetic modes.
+- id: C4
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: sunspot, driver 3 Mm off axis
+    parameters: 50 s harmonic driver; nonzero angle between wave vector and field
+  quantitative: true
+  hedge: assert
+  statement: Conversion from the fast (acoustic) mode to the Alfven mode occurs only when the driver is off the sunspot axis, and the resulting Alfven energy flux is about 20 times lower than the slow (acoustic) flux, i.e. inefficient.
+- id: C5
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: sunspot axis
+    parameters: driver at axis; 50 s, 180 s, 300 s
+  quantitative: false
+  hedge: assert
+  statement: With the driver at the sunspot axis (zero angle between wave propagation and field), no conversion to Alfven waves is found in any run.
+- id: C6
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: sunspot axis
+    parameters: 5-minute waves (below cut-off, max cut-off 5.8 mHz)
+  quantitative: true
+  hedge: suggest
+  statement: Waves in the 5-minute band are evanescent or turn into reflected fast magnetic modes, so their acoustic and magnetic energy remains almost entirely below cS = vA and cannot supply energy to the chromosphere for a driver at the spot center.
+- id: C7
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot umbra
+    parameters: wavelet driver centered at 3.33 mHz
+  quantitative: true
+  hedge: assert
+  statement: The change of dominant period from 5 minutes in the photosphere to 3 minutes in the chromosphere is due to linear field-aligned propagation of 3-minute power coming directly from the photosphere, whose amplitude grows faster than that of evanescent 5-minute waves.
+- id: C8
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: slow_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: sunspot, away from source
+    parameters: all runs
+  quantitative: false
+  hedge: assert
+  statement: Fast acoustic waves moving horizontally away from the source continually touch the cS = vA layer and produce field-aligned slow acoustic waves in the upper atmosphere far from the source.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D nonlinear ideal MHD simulations of a magnetostatic sunspot model (about 900 G at axis), domain 2.5 Mm vertical by 15 Mm horizontal, driven by a vertical force 0.5 Mm below the surface with 50 s, 180 s, 300 s harmonic and 300 s wavelet drivers.
+  uncertainty: Grid 25 km vertical, 75 km horizontal; physical domain only z = -1 to 1 Mm; artificial diffusivity and filtering; radiative losses set to zero.
+- id: E2
+  kind: simulation
+  statement: 'Time-averaged acoustic and magnetic energy fluxes for the on-axis 50 s driver: about 95% of the flux at the driver is acoustic (fast mode); above cS = vA at the axis the slow acoustic mode dominates; no field-aligned magnetic flux attributable to Alfven waves.'
+  uncertainty: Mode separation via projections and flux formulas is approximate in a realistic atmosphere.
+- id: E3
+  kind: simulation
+  statement: 'On-axis 50 s run: vertical velocity develops saw-tooth shocks with peak-to-peak about 8 km/s above 500 km; slow-mode phase speed matches local sound speed from -200 to 700 km and amplitude follows linear theory up to 700 km.'
+  uncertainty: Above about 850 km amplitude is damped by large imposed diffusivity; above 700 km nonlinearity causes departure.
+- id: E4
+  kind: simulation
+  statement: 'Off-axis (3 Mm) 50 s run: Alfven-mode magnetic flux computed from perpendicular projections propagates upward along field lines; at its maximum it is about 20 times lower than the acoustic flux at that location.'
+  uncertainty: Decomposition from an idealized asymptotic theory; possible contamination by partially refracted fast waves (authors argue flux is field-aligned, so mostly Alfven).
+- id: E5
+  kind: simulation
+  statement: '300 s wavelet run: cut-off frequency reaches 5.8 mHz at z = 0 on axis; power spectrum at 750 km peaks at 5.9 mHz (170 s) while lower layers peak below 4 mHz; chromospheric 3-min amplitudes reach almost 400 m/s without shocks. A 300 s harmonic run shows no 3-min power in the chromosphere.'
+  uncertainty: Upper boundary only about 1 Mm above cS = vA; nature of 5-min waves far from axis unresolved due to domain size.
+- id: E6
+  kind: simulation
+  statement: '300 s wavelet run fluxes: most energy stays below cS = vA; only frequencies above cut-off convert into slow acoustic modes carrying a small fraction of driver energy to the chromosphere; magnetic flux along field lines negligible.'
+  uncertainty: Qualitative description of averaged flux maps; fraction not quantified.
+- id: E7
+  kind: simulation
+  statement: Code verification tests (wave speeds, shock resolution, energy conservation, absorbing boundary) agree with analytical solutions or other codes.
+  uncertainty: Details in appendix (not extracted).
+premises:
+- id: P1
+  statement: In the magnetically dominated region the fast mode is refracted and reflected down by Alfven-speed gradients, and nearly all fast energy is reflected where field inclination is large.
+  source: external
+- id: P2
+  statement: Mode transformation occurs at the layer vA = cS; its direction and efficiency depend on frequency and the angle between wave vector and field.
+  source: external
+- id: P3
+  statement: Chromospheric umbral oscillations peak near 3 minutes with saw-tooth (shock) profiles, while photospheric umbral oscillations peak near 5 minutes.
+  source: external
+- id: P4
+  statement: Conversion to Alfven waves is effective at certain field inclinations and azimuths in idealized 3D theory.
+  source: external
+- id: P5
+  statement: Waves below the acoustic cut-off frequency are evanescent vertically and do not carry energy upward.
+  source: general
+assumptions:
+- id: A1
+  statement: Ideal MHD for perturbations on a magnetohydrostatic, untwisted, axisymmetric sunspot model; viscosity, conduction and physical magnetic diffusion neglected (artificial diffusion only); radiative losses zero; constant gamma ideal gas.
+- id: A2
+  statement: Waves are excited by a localized vertical force 0.5 Mm below the surface with prescribed period/spectrum.
+- id: A3
+  statement: Wave modes are identified by projecting velocity and field onto directions along/normal to the background field, and by acoustic and magnetic energy fluxes; upward field-aligned magnetic flux above cS = vA is attributed to Alfven waves.
+- id: A4
+  statement: Large artificial diffusivity is imposed at high layers for numerical stability.
+reasoning:
+- from:
+  - P2
+  - E1
+  - E2
+  - E3
+  - A3
+  to: C1
+  note: Flux maps and projections show fast-to-slow conversion at cS = vA and upward field-aligned slow acoustic flux for above-cut-off periods.
+- from:
+  - E3
+  to: C2
+  note: Amplitude growth by density drop leads to saw-tooth shocks; heating itself not evaluated.
+- from:
+  - P1
+  - E1
+  - E2
+  to: C3
+  note: Transversal velocity/field snapshots show refraction of the fast magnetic mode and secondary transformations on return.
+- from:
+  - P4
+  - E4
+  - A3
+  to: C4
+  note: Perpendicular-projection magnetic flux identifies upward Alfven flux only in off-axis run; magnitude compared with acoustic flux.
+- from:
+  - E2
+  - E6
+  - A3
+  to: C5
+  note: No perpendicular oscillation or field-aligned magnetic flux in on-axis runs (node at driver plane).
+- from:
+  - P5
+  - E5
+  - E6
+  to: C6
+  note: 5-min energy evanescent or reflected; only above cut-off frequencies propagate.
+- from:
+  - P3
+  - E5
+  to: C7
+  note: Spectrum-driven run reproduces 3-min chromospheric dominance; harmonic 300 s run without 3-min input shows none, excluding nonlinear generation.
+- from:
+  - E1
+  - P2
+  to: C8
+  note: Inclined slow-wave fronts far from source have speed cS and propagate near field direction.
+predictions:
+- id: F1
+  statement: Chromospheric 3-minute power in umbrae should be present only if 3-minute power exists at the photosphere (linear propagation), not generated from 5-minute waves.
+  discriminates:
+  - upward_propagation
+  - mode_conversion
+  observable: Simultaneous photospheric and chromospheric spectropolarimetric velocity power spectra in umbrae
+- id: F2
+  statement: Alfven waves from mode conversion should appear only where the wave vector is inclined to the field (off spot axis), with energy much below the slow-mode energy.
+  discriminates:
+  - mode_conversion
+  observable: Perpendicular velocity oscillations in sunspot chromosphere vs position relative to axis
+diagnostics:
+- id: D1
+  quantity: dominant oscillation period vs height (power spectra)
+  result: 5 min at photosphere changes to about 3 min (5.9 mHz) at 750 km, matching observations
+  discriminates:
+  - upward_propagation
+- id: D2
+  quantity: acoustic vs magnetic wave energy flux (Fac = p1 v1, Fmag)
+  result: Acoustic slow flux dominates above cS = vA; Alfven flux about 20 times lower off axis, absent on axis
+  discriminates:
+  - mode_conversion
+limitations:
+- by: author
+  statement: Fast/Alfven decomposition is based on an idealized asymptotic theory (uniform field, plane wave, infinite Alfven speed) not fulfilled by the realistic atmosphere.
+- by: author
+  statement: Limited horizontal driver extent excites small horizontal wavenumbers; some fast waves may be only partly refracted within the 1 Mm atmosphere above cS = vA, complicating fast/Alfven separation.
+- by: author
+  statement: Domain extends only about 1 Mm above cS = vA; nature of 5-minute waves far from axis cannot be determined; larger domains needed.
+- by: author
+  statement: High-layer diffusivity damps amplitudes above about 850 km; Alfven speed near 1000 km/s at top limits time step.
+- by: author
+  statement: Results for 5-minute waves hold for this sunspot model and on-axis source; need further exploration with other sources and models.
+- by: extractor
+  statement: Domain stops in the low chromosphere; no corona, no heating rates, and no radiative losses, so coronal energy supply is not addressed.
+missing: []
+overflow: []

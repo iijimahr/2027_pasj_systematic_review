@@ -1,0 +1,346 @@
+schema_version: '0.2'
+card_id: 2019PhPl...26h2902H
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: partially ionised plasma with field-aligned shear flow (lower solar atmosphere, prominences named as examples)
+    parameters: ionisation fraction 0.015, plasma beta 200, 2D
+  quantitative: false
+  hedge: assert
+  statement: At scales where dynamics are faster than the neutral-ion collision frequency, the shear-flow instability develops fully formed vortices in the neutral fluid while the plasma velocity field stays a shear flow; at larger scales coupling flattens the vortices.
+  loc:
+    sec: IV
+    fig: 5-8
+    eq: ''
+    page: 15-16
+  quote_sha256: 36419ca89b768346c9a510e4e083212e400d4d96add7d171c343889673dfd7c7
+- id: C2
+  process:
+  - from: vortex_flow_ke@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: partially ionised shear-flow (mixing) layer
+    parameters: 'decoupled scales: layer width W below about 0.1 (nondimensional)'
+  quantitative: true
+  hedge: assert
+  statement: Where neutral flow is decoupled from the magnetic field, frictional (ion-neutral drift) heating is independent of mixing-layer width; above the coupling scale it falls as the layer width to the -2 power.
+  loc:
+    sec: III B 4, IV
+    fig: '13'
+    eq: 31, 33
+    page: 13-16
+  quote_sha256: 625da00b039eff0c0638df241f8341c6b4574b850241df857c75bcc3dba171ee
+- id: C3
+  process:
+  - from: vortex_flow_ke@chromosphere
+    arrow: turbulent_cascade
+    to: vortex_flow_ke@chromosphere
+  - from: vortex_flow_ke@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: partially ionised turbulent shear layer
+    parameters: assumes E(k) ~ k^-5/3 for the scaling argument
+  quantitative: true
+  hedge: suggest
+  statement: Although an energy cascade produces faster-rotating small vortices, frictional dissipation is dominated by the largest scales, unlike viscous or resistive dissipation.
+  loc:
+    sec: III B 4
+    fig: 10, 11, 13
+    eq: 34, 35
+    page: 14-15
+  quote_sha256: 176cffa2529f1dacd78dd32a4b3481f0a744ff5b19ad58fdc3183a0049289efa
+- id: C4
+  process:
+  - from: vortex_flow_ke@chromosphere
+    arrow: turbulent_cascade
+    to: vortex_flow_ke@chromosphere
+  - from: vortex_flow_ke@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: partially ionised plasma, high-frequency (decoupled) scales
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: When a cascade reaches decoupled scales, purely hydrodynamic neutral turbulence can hold most of the cascade energy, and its dissipation will require viscosity rather than ion-neutral friction.
+  loc:
+    sec: IV
+    fig: ''
+    eq: ''
+    page: 16-17
+  quote_sha256: 9037d049a9357b53f9a90fff9ed21f1bd1805e47fca1fe8b5bba7670d13b58eb
+- id: C5
+  process:
+  - from: vortex_flow_ke@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: partially ionised plasma
+    parameters: dynamics below the strong-coupling scale
+  quantitative: true
+  hedge: assert
+  statement: The single-fluid ambipolar-diffusion (strong-coupling) approximation overestimates frictional heating for dynamics below the strong-coupling scale, while working well at large scales.
+  loc:
+    sec: III B 4, IV
+    fig: '13'
+    eq: '33'
+    page: 14, 16
+  quote_sha256: 63e920e82e0483f48f1a38bed7ffd1561e73a2a2d4dc58188972276b579bf174
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Reference single-fluid runs: the hydrodynamic case forms merging vortices with a velocity spectrum near k^-5/3 over about a decade; the MHD case grows linearly but forms no overturning vortices (nonlinearly suppressed by magnetic tension), with spectral peaks about one order of magnitude lower.'
+  uncertainty: Spectra taken before statistical steady state; MHD slope fitting ambiguous between -1 and -2.5.
+  loc:
+    sec: III A
+    fig: 1-4
+    eq: ''
+    page: '4'
+  quote_sha256: 3e0cfb119afbcca81aa44a4851331a1df43aa8348f229d09215276837f4f1ecb
+- id: E2
+  kind: simulation
+  statement: 'High-resolution two-fluid run: at the smallest scales the neutral fluid evolves almost hydrodynamically with |By/Bx| below 0.01; drift velocity reaches about 60 percent of the initial shear, later up to about 80 percent locally in vortex cores.'
+  uncertainty: Single 2D run; values read from zoomed snapshots.
+  loc:
+    sec: III B
+    fig: 5, 6
+    eq: ''
+    page: 4-5
+  quote_sha256: 88a616ff24d51343e34ea12ae6f16ab93db1599ea0cb4bfc23115320ce1f9f5b
+- id: E3
+  kind: simulation
+  statement: Plasma density follows neutral vortex structures although plasma flow stays a shear flow frozen to the field; a thermal-pressure model predicts mean plasma density 0.0175 versus simulated 0.0170 for a 20 percent temperature drop.
+  uncertainty: Simple isothermal estimate.
+  loc:
+    sec: III B 1
+    fig: 8, 9
+    eq: 24-29
+    page: 8-11
+  quote_sha256: 50a8b740bdd7d76e8134c18edd292b7d3c09742c7473ab5931f34cae3c23ecd4
+- id: E4
+  kind: simulation
+  statement: Vorticity measured across vortices of decreasing size rises from about 1.1 to 1.8 to 5.1, below the Kolmogorov estimate of 12.9 for the smallest, showing a cascade with faster small-scale rotation that reaches decoupling.
+  uncertainty: Smallest vortex resolved by only about 30 grid points.
+  loc:
+    sec: III B 2
+    fig: 10, 11
+    eq: '30'
+    page: 11-13
+  quote_sha256: c15e0c622586588e7a03422242f92e212dc46a5c3719145b025aca05cd4306d7
+- id: E5
+  kind: simulation
+  statement: 'Frictional heating rate versus layer width: saturated near 0.01 for widths below about 0.1, about 6 percent of the upper bound 0.18 (equivalent to mean drift about one fifth of the shear), then decreasing, matched by a W^-2 strong-coupling estimate with a fitted constant C = 5.'
+  uncertainty: C depends on the definition of W; two simulations at different scales combined.
+  loc:
+    sec: III B 4
+    fig: '13'
+    eq: 31-33
+    page: 13-14
+  quote_sha256: b1a7b61077346f5743782f9ab67f9f8182ad2f7aa9fa9cf14d43f95f28eb08e7
+- id: E6
+  kind: simulation
+  statement: Power spectra of neutral velocity, plasma velocity and By diverge beyond k of about 300, marking dynamic decoupling at small scales.
+  uncertainty: Not in statistical steady state; no single slope dominates.
+  loc:
+    sec: III B 3
+    fig: '12'
+    eq: ''
+    page: '13'
+  quote_sha256: 165580ed718a06c4e41a0b0e293beeb08ad9d305c2167f35b1f2fd2f0b571f82
+- id: E7
+  kind: simulation
+  statement: 'Larger-scale two-fluid run (strong coupling): no neutral vortices form, the result resembles the MHD reference, neutral density shows striations from slip across the field, and peak drift lies above and below the interface.'
+  uncertainty: Decoupled scales unresolved in this run.
+  loc:
+    sec: III C
+    fig: 14, 15
+    eq: ''
+    page: '15'
+  quote_sha256: 86aaa27187378169349e9201836757705b57c2431f1c1a71633a9b8a03186e55
+- id: E8
+  kind: theory
+  statement: 'Linear analysis: neutral fluid and coupled fluids are unstable, but the plasma alone is stable (sigma^2/k^2 = -0.31); decoupling wavenumbers estimated near 46 (neutrals onto ions) and 531 (ions onto neutrals).'
+  uncertainty: Incompressible estimates; compressibility about 0.048.
+  loc:
+    sec: II C
+    fig: ''
+    eq: 15-23
+    page: 2-3
+  quote_sha256: 1f4b4a32b5b83914370990a44f6fdfccc6d91e686d9f6b326ed62a153632fdef
+premises:
+- id: P1
+  statement: Magnetic tension can suppress the shear-flow instability; field-aligned flows need a velocity difference exceeding twice the minimum Alfven speed.
+  source: external
+  card_ref: null
+  loc:
+    sec: I
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 5df58292f2879963cbd9f5f03178d4e2a8b9c2ac5707f3e67f0b070cf6eb9887
+- id: P2
+  statement: Ion-neutral drift causes frictional heating and can be dynamically important for energy dissipation; single-fluid ambipolar diffusion applies only when dynamic frequency is much below collision frequencies.
+  source: external
+  card_ref: null
+  loc:
+    sec: I
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 7ff030c8c9b53b44ca04bace12c27fbacfc874c696d7292dd67775e24ac7ad75
+- id: P3
+  statement: Linear two-fluid analyses show that finite ion-neutral coupling lets sub-Alfvenic flows trigger the instability in prominences.
+  source: external
+  card_ref: null
+  loc:
+    sec: I
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: e40a16ef3e587acf463f74242c073b905e62e736bff9e9dafdcef4c437416682
+- id: P4
+  statement: In 2D hydrodynamic shear-layer mixing, a Kolmogorov-like spectrum arises from a cascade driven by the baroclinic term.
+  source: external
+  card_ref: null
+  loc:
+    sec: III A 1
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: d0cc1268535a3fd593411bb249248510f63035f570021dc2515ec8c6f39f6bf2
+- id: P5
+  statement: Kolmogorov structure function scaling of velocity difference with r^(1/3) is used to estimate vorticity versus scale.
+  source: general
+  card_ref: null
+  loc:
+    sec: III B 2
+    fig: ''
+    eq: '30'
+    page: '13'
+  quote_sha256: 02b85b295a28bb395fe4a0a9036345b98e6fa7c61bd8db6a398162f083e8dff8
+assumptions:
+- id: A1
+  statement: 'Two-fluid model: neutral hydrogen fluid and a fully collisionally coupled ion-electron plasma, ideal gas, coupled only by collisional momentum and energy exchange; no ionisation/recombination.'
+  loc:
+    sec: II A
+    fig: ''
+    eq: 1-10
+    page: '2'
+  quote_sha256: 7314f5e6b7038d6bcae4e371ada86cf7f16bbbedd730211b65dae8660c01203c
+- id: A2
+  statement: No explicit viscosity or resistivity; artificial viscosity and diffusion for numerical stability.
+  loc:
+    sec: II A
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 730fd80fd5ff7e04e545141bb0abfb1d0ec2012a245472a640fb25a08265efc3
+- id: A3
+  statement: 2D setup with uniform field-aligned magnetic field, density contrast 1.5, velocity difference 0.2, plasma beta 200, ionisation fraction 0.015, collisional coefficient 300, white-noise perturbation, periodic x boundaries.
+  loc:
+    sec: II B
+    fig: ''
+    eq: 11-14
+    page: '2'
+  quote_sha256: 9c36e3aa76506da87c79f24ef60434873202a9dd83b64819c6bba990bbddfaa4
+- id: A4
+  statement: Kolmogorov spectrum assumed for the argument that frictional dissipation is dominated by large scales.
+  loc:
+    sec: III B 4
+    fig: ''
+    eq: '35'
+    page: '14'
+  quote_sha256: 2cddce0c866b5bbda87f60fa180a3b5a375915334b71f34f16043c52fb706ceb
+reasoning:
+- from:
+  - E1
+  - E2
+  - E8
+  - A1
+  - A3
+  to: C1
+  note: Linear estimates set decoupling scales; simulations at successive scales show vortices in neutrals only at decoupled scales and flattened vortices once coupled.
+- from:
+  - E5
+  - P2
+  - E7
+  to: C2
+  note: Measured heating vs layer width shows a flat regime and a W^-2 regime reproduced by the strong-coupling Lorentz-force balance estimate.
+- from:
+  - E4
+  - E5
+  - A4
+  - P5
+  to: C3
+  note: Small vortices rotate faster but generate little drift; integrating a k^-5/3 dissipation spectrum gives large-scale dominance.
+- from:
+  - E4
+  - E6
+  - A2
+  to: C4
+  note: Cascade reaches decoupled scales where neutral turbulence is purely hydrodynamic, so friction no longer removes its energy.
+- from:
+  - E5
+  - P2
+  to: C5
+  note: Strong-coupling formula fits only above the coupling width; applying it below would exceed the saturated rate.
+predictions:
+- id: F1
+  statement: Frictional heating rate should be independent of shear-layer width at decoupled scales and scale as W^-2 at strong-coupling scales.
+  discriminates:
+  - ion_neutral_damping
+  observable: heating rate versus mixing-layer width
+- id: F2
+  statement: Plasma density will respond to neutral dynamics even at very low plasma beta, via thermal coupling and field-aligned compression.
+  discriminates: []
+  observable: plasma density structure versus neutral structure
+diagnostics: []
+limitations:
+- by: author
+  statement: Spectra are taken during dynamic evolution before a statistical steady state, so slopes are not unique.
+- by: author
+  statement: Smallest analysed vortex is near the resolution limit (about 30 grid points).
+- by: author
+  statement: The strong-coupling constant C is heavily dependent on the definition of the layer width.
+- by: extractor
+  statement: Idealised 2D nondimensional setup (plasma beta 200) applied generically to partially ionised systems including molecular clouds; no direct mapping to chromospheric or coronal heating budgets is given.
+- by: extractor
+  statement: No ionisation/recombination or radiative losses in the model.
+missing:
+- field: diagnostics
+  reason: not_stated
+- field: observation
+  reason: not_stated
+overflow: []

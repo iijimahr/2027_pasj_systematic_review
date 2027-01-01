@@ -1,0 +1,470 @@
+schema_version: '0.2'
+card_id: 2009ApJ...702..129M
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@chromosphere
+  - from: magnetic_energy@chromosphere
+    arrow: upward_propagation
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: emerging flux in weak-field quiet/semi-quiet region
+    parameters: twisted tube B0 ~4500 G, twist 0.3-0.6; untwisted 1100 G
+  quantitative: true
+  hedge: assert
+  statement: The emerging tube stalls in the photosphere and fragments; only patches expand into the chromosphere and corona (mean expansion ~16 km/s), lifting the transition region above 5-6 Mm. No flux-rope emergence above the photosphere is seen.
+  loc:
+    sec: 4.1, 5
+    fig: 2, 3
+    eq: ''
+    page: 9-11, 18
+  quote_sha256: 151b7119b36282cee2f98b9a92fdcb87d231d3c601c82dfefe59b6f3943eaeff
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: interface of emerging flux and pre-existing ambient field
+    parameters: simulation A2
+  quantitative: false
+  hedge: assert
+  statement: Emerging flux interacts and merges (reconnects) with the pre-existing coronal field, rotating the ambient field orientation; previously open field lines close and are pulled down.
+  loc:
+    sec: 4.1, 5
+    fig: 4, 5
+    eq: ''
+    page: 12, 18
+  quote_sha256: 6bd666b0b1650fb7eb38c7e1abdff7203868cc97ae68fcb1ea7a031b0fe2d81b
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: boundaries of cold magnetized bubbles in chromosphere
+    parameters: z ~1100 km; Joule time scale 300-550 s
+  quantitative: true
+  hedge: assert
+  statement: Joule heating from expanding emerging flux concentrates at the boundaries of rising cold magnetized bubbles in the chromosphere, exceeding ambient-field Joule heating by more than a factor 10 and being more important than in the photosphere.
+  loc:
+    sec: '4.2'
+    fig: 7, 8
+    eq: '10'
+    page: '14'
+  quote_sha256: 22cae255061ad3a2638aa33f5463117b7301a1ba4f02e44b0b3d7b2cb8354144
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: upper chromosphere and lower corona, current sheets between emerging and ambient field
+    parameters: Joule time scale ~10 s at 2.5 Mm
+  quantitative: true
+  hedge: assert
+  statement: Joule heating increases in importance with height, forming banana-shaped structures at field-orientation discontinuities between emerging and ambient field, and becomes comparable to conduction and radiative losses, a dominant term in coronal energetics.
+  loc:
+    sec: 4.2, 5
+    fig: 9, 10
+    eq: ''
+    page: 14-15, 19
+  quote_sha256: b29cd71dcd459ea3dee411c2c0d69a4d72d516741ba2001e9b5b8320c754eea8
+- id: C5
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: ohmic_dissipation
+    to: thermal_energy@transition_region
+  - from: thermal_energy@transition_region
+    arrow: thermal_conduction
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: loop footpoints near transition region
+    parameters: events repeat ~every 3 min; max coronal T 5.9-6.8e5 K
+  quantitative: true
+  hedge: assert
+  statement: Episodic Joule heating events at loop footpoints near the transition region, where emerging flux contacts ambient field, produce hot blobs whose heat spreads into the corona by conduction within ~20 s; events repeat and weaken.
+  loc:
+    sec: 4.2, 5
+    fig: 11, 12
+    eq: ''
+    page: 15-16, 19
+  quote_sha256: 3c399b44270fdfb24882c209392a42a09e4033be3ea74bedf274356fe8508ebb
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: corona of simulated box
+    parameters: ambient unsigned photospheric field 16 G vs 155 G
+  quantitative: true
+  hedge: suggest
+  statement: Additional Joule heating from emergence is more vigorous with stronger pre-existing field; with weak ambient field the corona cools because dissipated Poynting flux cannot balance conduction and radiative losses, while with strong field the maximum temperature rises to ~2 MK.
+  loc:
+    sec: 4.3, 5
+    fig: '11'
+    eq: ''
+    page: 16-17, 19
+  quote_sha256: 1c8f942f34d1fc56651b7e58d065fca71bd69995dae495f314ece94c92fd16e0
+- id: C7
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: simulated corona without emergence
+    parameters: 155 G ambient field maintains ~1 MK; 16 G gives ~5e5 K and falling
+  quantitative: true
+  hedge: assert
+  statement: Footpoint braiding by photospheric motions builds stresses sufficient to maintain coronal temperatures only with stronger ambient field; with weak field the energy from braiding is insufficient and the corona slowly cools.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 82e02d8f5b78939a0f1267354a8503c76a443c8f1c6aa3abc79fd8cdbdedd2fd
+- id: C8
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: magnetic_force_acceleration
+    to: gravitational_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: dips of twisted emerging field
+    parameters: structures to ~5 Mm; draining ~20 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Dense chromospheric material is lifted with expanding field to ~5 Mm and held in twist-produced magnetic dips, then drains to footpoints; buoyant low-density inclusions rise at ~10 km/s, suggestive of quiescent prominence dynamics.
+  loc:
+    sec: 4.1, 5
+    fig: 4, 6
+    eq: ''
+    page: 13, 18-19
+  quote_sha256: 12be618312389b0ed0c10df979855538a138ee8dec4deb4e14525c79ce3892a5
+- id: C9
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region and corona
+    parameters: synthetic He II, O VI, Ne VIII, Fe XII, Fe XV
+  quantitative: true
+  hedge: assert
+  statement: Flux emergence raises O VI and Ne VIII emission; coronal Fe XII and Fe XV appear only in the strong-field run. Line intensity does not follow temperature one-to-one because density evolves on longer time scales than heating.
+  loc:
+    sec: 4.3, 5
+    fig: '11'
+    eq: '22'
+    page: 17, 20
+  quote_sha256: 00bae26fb2c97d8e16f4dd570d811f37699b27eb7bf25394805be21e28f23849
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Ratio of horizontal to vertical field vs height and time: tube rises ~3 km/s in convection zone (matching estimated buoyant velocity), expands ~16 km/s above photosphere; ~5 min wavelike pattern with phase speed near slow-mode then splitting to slow and Alfven speeds.'
+  uncertainty: axis/apex cannot be followed due to fragmentation
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: 18-21
+    page: 10-11
+  quote_sha256: 52a593404c7e175196f15489777be20249aa8efd69ba51e90021fd94cd915b41
+- id: E2
+  kind: simulation
+  statement: Joule heating at 458 km increases by more than factor 3 when flux crosses, without significant temperature change; A2 has twice A1's heating (time scales 2500 vs 6000 s).
+  uncertainty: artificial (hyper)diffusivity many orders larger than solar
+  loc:
+    sec: '4.2'
+    fig: '7'
+    eq: ''
+    page: 13-14
+  quote_sha256: aba5574096761fa233b22cbdf3b3523942b9e1b80f12fe52a4928af320c67d51
+- id: E3
+  kind: simulation
+  statement: At z = 1100 km Joule heating and vorticity concentrate at boundaries of cold bubbles (T ~2300 K contour); bubbles have mean horizontal/vertical field ratio 25.7; dispersed after ~4800 s, returning to shock-dominated chromosphere.
+  uncertainty: range of ratio [0.23, 4081.8]
+  loc:
+    sec: '4.2'
+    fig: 7, 8
+    eq: ''
+    page: '14'
+  quote_sha256: 30e2a7ce319425f34826708446388070bcaeb1138011d336047f822c6070f7ca
+- id: E4
+  kind: simulation
+  statement: 'Height PDFs of Joule heating at 1400 s vs 5460 s: coronal (10 Mm) magnetic energy increases factor 20 to 2.5e-3 J/m^3; coronal heating rate grows by an order of magnitude to 8e-7 W/m^3, while 1 Mm value stays ~8e-4 W/m^3.'
+  uncertainty: horizontal variation of 1-3 orders of magnitude at a given height
+  loc:
+    sec: '4.2'
+    fig: '10'
+    eq: ''
+    page: '15'
+  quote_sha256: f9096b943a2869fdd491e99fbe58a6df33d99185e1afc95ba2bb70a7af44c20f
+- id: E5
+  kind: simulation
+  statement: Volume-integrated Joule heating above 1e5 K rises from 2000 to 3700 s, increases with banana structures 3600-4200 s, and jumps at 4700 s with hot footpoint blobs (>6e5 K), Joule time scale ~4.5 s.
+  uncertainty: not stated
+  loc:
+    sec: '4.2'
+    fig: 11, 12
+    eq: ''
+    page: 15-16
+  quote_sha256: e4031a11997a9f21a9fbd3ff8a552708f364a9cd395e446f058f81d5f5bf3518
+- id: E6
+  kind: simulation
+  statement: Maximum coronal temperature in A1 falls from 8.5e5 to 5.5e5 K over 1000-5700 s, with decline slowing as Joule heating increases ~3500 s; in B1 rises from 1 MK to nearly 2 MK by 2500 s. Photospheric unsigned field rises from ~15 G to 50-55 G in A runs.
+  uncertainty: not stated
+  loc:
+    sec: '4.3'
+    fig: '11'
+    eq: ''
+    page: 16-17
+  quote_sha256: ce7df625fc5040db5a55b1d3953517320890110d31fd47c7acfadeb020d1b434
+- id: E7
+  kind: simulation
+  statement: 'Synthetic EUV line intensities: He II roughly constant in A runs, rising to ~100 mW m^-2 sr^-1 in B1; O VI doubles in A runs, 5 to 60 in B1; Ne VIII ~1; Fe XII to >300 and Fe XV ~100 mW m^-2 sr^-1 in strong-field run. Synthetic O VI image shows dark hole at low-density region.'
+  uncertainty: optically thin approximation, vertical integration
+  loc:
+    sec: 4.1, 4.3
+    fig: 5, 11
+    eq: '22'
+    page: 13, 17
+  quote_sha256: d3c689dd27b56603a70a092c089e1075ad7414d5be6b967f0aef60e6dc508dac
+- id: E8
+  kind: simulation
+  statement: Low-density coronal region persists >30 min, formed by downflow along field to the photosphere; high-density structures drain at ~20 km/s at 4.1 Mm and vanish after 5000 s; buoyant bubble rises ~10 km/s in synthetic Ca II H.
+  uncertainty: not stated
+  loc:
+    sec: 4.1, 5
+    fig: 4, 6
+    eq: ''
+    page: 13, 18
+  quote_sha256: c9026fed1c5cdd61d87335f4e392f3960c2118b86dd389af5cf04b0346509132
+premises:
+- id: P1
+  statement: Photospheric motions do work on magnetic structures, producing Poynting flux into chromosphere and corona that presumably dissipates and heats them.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 6a5a3d2381e12891063c901749da6e22985b187ad3d1618ac4604875aa46db40
+- id: P2
+  statement: Only parts of the tube with field-strength gradient exceeding the photospheric superadiabatic excess can expand upward (buoyancy instability); greater twist lets more flux pass.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: e6276c40d30593e639d6a930bb8c37fd032da0e5a956ee1a36a4345000f64f17
+- id: P3
+  statement: Stressed coronal field from footpoint braiding can maintain coronal temperatures in 3D simulations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 7e8a8ededd1af6082a7c263bc131dfec70e77ee8a8129daaefb0bf0bed94eaff
+- id: P4
+  statement: 'Earlier stages: emergence produces cool, dim magnetized chromospheric bubbles and raises the chromosphere up to 6 Mm.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: a7ff35dd76bda7d4bcad6f7f69f3196a5ade88d823650143e52d6b999ec5662f
+- id: P5
+  statement: Twist of the tube naturally produces magnetic dips.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: aa03316de8e3cc3ca1c582dbbded2c84d3860ec30c00b2827876ff833ca1ef78
+- id: P6
+  statement: A coherent rising tube would require magnetic energy more than 10 times the convective equipartition energy.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 3d571ce4057193b7c689456425afee4af7b209d8c307fbb2eadf6813d0897377
+assumptions:
+- id: A1
+  statement: Full MHD with non-grey non-LTE radiative transfer in photosphere/lower chromosphere, parametrized losses above, and field-aligned thermal conduction.
+  loc:
+    sec: 1, 2
+    fig: ''
+    eq: 1-4
+    page: '4'
+  quote_sha256: 6747770c00b54d6b1e8e40e94572c57a156f43f35b04b4475d27665f3182815f
+- id: A2
+  statement: Artificial hyper-diffusive resistivity many orders larger than solar, so dissipation begins at much smaller gradients.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: 5-14
+    page: '6'
+  quote_sha256: 660d8b55686adb001fe38ad6acc6600fbb405bf5007fe2f28b22c386bc0553e6
+- id: A3
+  statement: Domain 16x8x16 Mm^3 from 1.4 Mm below photosphere, 65 km horizontal grid, 32.5 km vertical in photosphere/TR.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: f4fbac9910d5303f0e2fdde1cdb497a25f81c8bf82bbe8be3b183da1c6645e23
+- id: A4
+  statement: Initial ambient field is potential from 20-30 random patches at the bottom; horizontal Gaussian twisted flux tube injected at bottom boundary moving with inflow.
+  loc:
+    sec: 3, 3.1
+    fig: ''
+    eq: 15-17
+    page: 7-8
+  quote_sha256: 407494469fbd3dbd5ffd869ee3232a1ca6743d1dbfa33d93417ff210be4a586d
+- id: A5
+  statement: Synthetic EUV intensities computed in optically thin approximation, integrated vertically.
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: '22'
+    page: '17'
+  quote_sha256: 9b0cab7b5d64ce49254d59ebbbeec0952a9ccb2eba120ad2ef027db58d3b2dda
+reasoning:
+- from:
+  - E1
+  - P2
+  - P6
+  - A4
+  to: C1
+  note: Field ratio evolution shows stalling and patchy expansion.
+- from:
+  - E7
+  - E8
+  to: C2
+  note: Diagonal orientation of low-density region and field rotation indicate reconnection.
+- from:
+  - E2
+  - E3
+  - A2
+  to: C3
+  note: Joule heating maps at bubble boundaries and time scales.
+- from:
+  - E4
+  - E5
+  - A2
+  to: C4
+  note: Heating PDFs and banana structures at orientation discontinuities; comparable to losses.
+- from:
+  - E5
+  - A1
+  to: C5
+  note: Hot footpoint blobs and conductive spreading.
+- from:
+  - E6
+  - P1
+  to: C6
+  note: Comparison of weak (A1/A2) and strong (B1) ambient field runs.
+- from:
+  - P3
+  - E6
+  to: C7
+  note: 'Initial setup runs: braiding sustains corona only with stronger field.'
+- from:
+  - E8
+  - P5
+  to: C8
+  note: Dense material held in twist-produced dips; draining.
+- from:
+  - E7
+  - A5
+  to: C9
+  note: Synthetic line intensities vs maximum temperature.
+predictions:
+- id: F1
+  statement: Emerging flux into corona should produce a dark low-density region in transition-region lines (O VI) bounded by bright loop footpoints.
+  discriminates:
+  - flux_emergence
+  - magnetic_reconnection
+  observable: O VI 103.2 nm intensity maps
+- id: F2
+  statement: Coronal line intensities should not track temperature one-to-one because density responds on longer time scales than heating.
+  discriminates:
+  - ohmic_dissipation
+  observable: Fe XII / Fe XV intensity vs temperature time series
+diagnostics: []
+limitations:
+- by: author
+  statement: Resistivity is artificially many orders of magnitude larger than solar.
+- by: author
+  statement: Tube axis/apex cannot be followed due to fragmentation; filaments are larger than can be simulated; not all limb dynamics have counterparts.
+- by: author
+  statement: Weak ambient-field runs have coronae that cool (heating insufficient).
+- by: extractor
+  statement: Small domain (16 Mm) and limited runtime (<6300 s); only three runs, no observational comparison beyond qualitative.
+- by: extractor
+  statement: Text refers once to a 'B2' simulation for coronal lines; table lists only A1, A2, B1 (likely B1).
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

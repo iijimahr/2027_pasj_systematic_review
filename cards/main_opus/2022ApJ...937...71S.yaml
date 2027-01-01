@@ -1,0 +1,470 @@
+schema_version: '0.2'
+card_id: 2022ApJ...937...71S
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loop (100 Mm, warm 0.5 MK background)
+    parameters: spicule tip 2, 1, 0.02 MK; injection 50 and 150 km/s
+  quantitative: true
+  hedge: assert
+  statement: Injected spicule material drives shocks into the loop that heat pre-existing loop plasma; hot tips give pressure-driven shocks faster than injection, cold tips give piston-driven shocks near injection speed.
+  loc:
+    sec: 3.1, 4
+    fig: 3, 11
+    eq: '5'
+    page: 5-6, 11
+  quote_sha256: 0086d0282f28ecb952f8dafacd80f84e4993f3c325d442ed8a7e6ba825c31461
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loop ahead of shock front
+    parameters: efficient field-aligned conduction
+  quantitative: true
+  hedge: assert
+  statement: Prolonged hot emission comes from pre-existing loop material heated by shock compression and by thermal conduction from the shock front, which makes the shock nearly isothermal.
+  loc:
+    sec: 3.1, 3.2, 4
+    fig: 3, 4
+    eq: '5'
+    page: 5-6, 12
+  quote_sha256: 77dc6e8cdb2f44406a6a41e9b1b52b9c8c4a152ce32591eae249306eb2c270dd
+- id: C3
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: spicule hot tip in coronal loop
+    parameters: no external heating
+  quantitative: true
+  hedge: assert
+  statement: Without external heating, the hot spicule tip cools rapidly by expansion and conduction before reaching substantial height, so its coronal-line emission is short-lived and confined to low altitudes.
+  loc:
+    sec: 3.2, 4
+    fig: '5'
+    eq: ''
+    page: 7, 12
+  quote_sha256: cf7b62875c9eb15f7ab87a84dcc6856a64973c4d1c2a8a446d15d9c1a2ec162a
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun and active regions
+    parameters: spicule widths 200-400 km; Run1 lower limit
+  quantitative: true
+  hedge: suggest
+  statement: Explaining observed coronal intensities by spicules alone would require about 100 times more spicules in the quiet Sun and 10-1000 times more in active regions than observed; spicules contribute relatively little to coronal emission and thermal energy.
+  loc:
+    sec: 3.3, 4
+    fig: 7, 8
+    eq: ''
+    page: 9, 12
+  quote_sha256: 1c42450f928fcdf75f336ed07e3234f33af48d8ab8b04f3431d359328ffcaa93
+- id: C5
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: hot (2 MK apex) loops along a line of sight
+    parameters: red-blue asymmetry ~0.04
+  quantitative: true
+  hedge: assert
+  statement: Reproducing observed red-blue line asymmetries requires spicule to non-spicule loop ratios of about 1:150 (Fe XII) and 1:72 (Fe XIV), so spicules are minor contributors overall though important in loops where they occur.
+  loc:
+    sec: 3.4, 4
+    fig: '9'
+    eq: ''
+    page: 10, 12
+  quote_sha256: a586e403e53c1788d8c9ee8c1e4f732da68cf00e21daa148960338b41718ac15
+- id: C6
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: corona
+    parameters: spicule material heated later by another mechanism
+  quantitative: false
+  hedge: possible
+  statement: The results do not rule out spicules supplying significant coronal mass, if the ejected material is heated by another coronal mechanism; observational evidence for such a process is lacking.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 573ddeebcf27b5565589e4004d421f1b93b508c47019eed76ddd9522edefefaf
+- id: C7
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: wave_excitation
+    to: wave_unspecified@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: surroundings of the spicule flux tube
+    parameters: not modeled
+  quantitative: false
+  hedge: possible
+  statement: Waves launched or currents created outside the flux tube during spicule ejection are not ruled out and could heat some non-spicule loops, but are doubted to explain the many non-spicule loops implied by line asymmetries.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: dd60c76f3dcaa0b12b09214a6811af2d04ecfe2d16696c0fd882837da9ebfaf5
+- id: C8
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: A heating mechanism operating in the corona itself and unrelated to spicules must play the primary role in producing hot coronal plasma; ejecting hot or cold material from below is insufficient.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: d71a712445a9ad8e2ce84aa3ed743dbc7a4fefbb0618bcf95eb950ee2bbd297f
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Run with 2 MK tip and 150 km/s injection: shock at 562 km/s with density ratio 10.7 and velocity ratio 0.094, consistent with Rankine-Hugoniot for Mach 3.37 and gamma = 1.015 (nearly isothermal).'
+  uncertainty: Single snapshot (t = 70 s); RH conditions ignore losses included in simulation.
+  loc:
+    sec: '3.1'
+    fig: '3'
+    eq: '5'
+    page: '5'
+  quote_sha256: 383440b8d315a4184e352ae576043669aef874ca3a2d66e3a0c1c4e495c2ad53
+- id: E2
+  kind: simulation
+  statement: Compression ratio across six runs ranges from 11.2 (2 MK, 150 km/s) to 1.7 (0.02 MK, 50 km/s); average shock speeds 520, 400, 210 km/s for 2, 1, 0.02 MK tips at 150 km/s.
+  uncertainty: Shock speed varies along loop with ambient pressure.
+  loc:
+    sec: '3.1'
+    fig: '11'
+    eq: ''
+    page: '6'
+  quote_sha256: b6aec54621bc738166b61f75b390c245d1bb2fb5bccea1105a5184399161e9ea
+- id: E3
+  kind: simulation
+  statement: Coronal-line emission is dominated by the hot tip at t = 10 s and by shock-heated ambient plasma by t = 70 s; time-integrated, the tip still contributes more because of its higher density.
+  uncertainty: Simulation unreliable after shock reaches far boundary; neglected later emission estimated as up to 0.97 (Fe XII) and 2.76 (Fe XIV) times the earlier integrated emission.
+  loc:
+    sec: 3.2, 4
+    fig: 4, 5
+    eq: '6'
+    page: 6-7, 12
+  quote_sha256: 6c86a58f7510a4fb71606192cb17a5866067e8bc83f0b67e6a5a7c87663f9a71
+- id: E4
+  kind: simulation
+  statement: Synthetic spatially and temporally averaged coronal line profiles are highly non-Gaussian and blue-shifted by ~150 km/s, versus observed shifts under 5 km/s and mild asymmetries.
+  uncertainty: Forward model assumes loop in vertical plane viewed from above, EIS-pixel cross section.
+  loc:
+    sec: 3.2, 4
+    fig: '6'
+    eq: C3-C8
+    page: 7, 12
+  quote_sha256: aae484ece4d40f1c9737c042e1a052cff4ecd95edd7f8cf50a882d2795d00949
+- id: E5
+  kind: analysis
+  statement: Time-averaged Run1 intensities are 56.36 and 4.22 DN/s/pix in Fe XII and Fe XIV versus observed 162/34 (AR/QS) and 35/4; required full-disk spicule number exceeds 1e7 (quiet Sun) and 1e8 (active regions), vs observed 1e5 to 2e7.
+  uncertainty: Lower limits from brightest run; other runs need more spicules (up to 1e14-1e20 for cold slow tips).
+  loc:
+    sec: '3.3'
+    fig: 7, 8
+    eq: ''
+    page: 8-9, 11
+  quote_sha256: 5e63e644b2cd3e262856f4b0e33ead16bac40c31bce9d74716b17beb2912a795
+- id: E6
+  kind: simulation
+  statement: 'Spicule injected into a hot (2 MK apex) loop: matching observed red-blue asymmetry ~0.04 requires spicule to non-spicule strand ratios 1:150 (Fe XII) and 1:72 (Fe XIV).'
+  uncertainty: Single hot-loop run; mixing of strands assumed along line of sight.
+  loc:
+    sec: '3.4'
+    fig: '9'
+    eq: ''
+    page: '10'
+  quote_sha256: 24eb32e180699b699e6675eae3ed82180dcb525915216f0525b56ae92c1b5b08
+premises:
+- id: P1
+  statement: Type II spicules appear all over the Sun with lifetimes 10-150 s and speeds 50-150 km/s and have been proposed as a major source of coronal mass and energy.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 038d2766b79f78b776172dba4af029246da13a984f0e5f577f33784a05ef17ca
+- id: P2
+  statement: A hot spicule tip expanding explosively without bodily ejection is inconsistent with several observational features of coronal emission.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: cdb8cb4cf5ddd4a761e0c992dacd8e2cd5febf6763d82ed0aa98837255edc929
+- id: P3
+  statement: Injecting cold dense chromospheric material with initial velocity produces a shock whose coronal emission comes from pre-existing coronal material.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 5018f5dafe8aed1ab5b30d0be63169b986686e3047463979a4d52b0e215eed5d
+- id: P4
+  statement: Large-scale volume currents in radiative MHD spicule models would not dissipate efficiently at the real coronal resistivity; real coronal heating involves reconnection at many thin current sheets.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 4b7d5afa3024e1a64c6e72517c9f2ce28eb2063f1a0ad826c897833944263ce1
+- id: P5
+  statement: 'Observed coronal-line intensities: AR 162 and QS 34 DN/s/pix (Fe XII 195), AR 35 and QS 4 (Fe XIV 274); observed Doppler shifts below 5 km/s; red-blue asymmetries generally below 0.05; disk spicule numbers 1e5 to 2e7; widths 200-400 km.'
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.2, 3.3, 3.4
+    fig: ''
+    eq: ''
+    page: 7-10
+  quote_sha256: c16dac85f9049f30602074cfdc4425c043ad59ca0b5308fb964fa44c85543c55
+- id: P6
+  statement: Upward mass flux from blue-wing emission in lines hotter than 0.6 MK is too small to supply active region coronal mass.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 9c28e85725ad4750e3258b49a10b12c031cb408e9e255d004ddd3ee48b664634
+assumptions:
+- id: A1
+  statement: Straight 2D slab flux tube with uniform 10 G field, rigid walls, no area expansion; effectively 1D hydrodynamics with semicircular-loop gravity.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 94139c3db64d8e52bc909fcd76481c5436f242a9a4de5a14a7f2b831f162255e
+- id: A2
+  statement: Background loop is warm (0.5 MK apex) and tenuous so the coronal emission tested comes from spicules; no external coronal heating during evolution beyond background equilibrium heating.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: '3'
+  quote_sha256: 3608f180207d6195801ffbef0cbb157a7e096b1e0bf856b297c0154cc4ac836f
+- id: A3
+  statement: Chromosphere is only a mass reservoir; partial ionization and optically thick radiation not included; modified radiative loss keeps it near 2e4 K.
+  loc:
+    sec: 2, A
+    fig: '10'
+    eq: A1, A2
+    page: 3, 13
+  quote_sha256: 834ea933240445453cd4043485c899ff2c77cc78eeb0525d81a7e24cf3871467
+- id: A4
+  statement: Spicule modeled as boundary injection of a hot dense tip followed by cold dense body with prescribed density, velocity and temperature time profiles; top 10% of body hot.
+  loc:
+    sec: '2'
+    fig: '2'
+    eq: 1, 2, 4
+    page: '4'
+  quote_sha256: a0027f1a8c17110cbf5d173dbad016f957ffbbc190da257fd84f4f5289d4926c
+- id: A5
+  statement: Spatial and temporal average of a single loop over the shock transit time (~190 s) represents many unresolved loops at different stages; spicule lifetime taken as 190 s for occurrence rates.
+  loc:
+    sec: 3.2, 3.3
+    fig: ''
+    eq: ''
+    page: 7-8
+  quote_sha256: 4d5b04575124e1c10c21ca213bc1038312f9dfbf8e4df7daa3d83829d857b237
+- id: A6
+  statement: Field-aligned Spitzer conduction with saturation (phi = 0.9) and optically thin coronal radiative losses.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: c2dcb011b2ea167daf7e9c5537741d4accedfd20745ee8d42a50ce88209549eb
+reasoning:
+- from:
+  - E1
+  - E2
+  - A1
+  - A4
+  to: C1
+  note: Simulated shocks with RH-consistent jumps; shock type set by tip temperature/pressure.
+- from:
+  - E1
+  - E3
+  - A6
+  to: C2
+  note: Near-isothermal shock (gamma 1.015) attributed to efficient conduction carrying heat ahead of the shock.
+- from:
+  - E3
+  - P2
+  - A2
+  to: C3
+  note: Tip emission falls off rapidly after injection ends; consistent with earlier hot-tip models.
+- from:
+  - E4
+  - E5
+  - P5
+  - A5
+  to: C4
+  note: Intensities per loop too low and profiles too shifted; required spicule counts exceed observed by 1-3 orders.
+- from:
+  - E6
+  - P5
+  to: C5
+  note: Observed small asymmetries require mostly non-spicule loops.
+- from:
+  - P6
+  to: C6
+  note: Mass supply not addressed by emission argument; prior observation argues against hot upflow mass supply.
+- from:
+  - P4
+  - E6
+  to: C7
+  note: Waves/currents outside tube not modeled; number of non-spicule loops needed makes this doubtful.
+- from:
+  - C4
+  - C5
+  - A2
+  to: C8
+  note: 'Elimination: spicule ejection alone fails, so in-situ coronal heating needed; mechanism not specified.'
+predictions:
+- id: F1
+  statement: If coronal emission were mainly from spicule ejecta or shock-heated ambient plasma, coronal lines would show strongly non-Gaussian profiles with ~100 km/s blue shifts and far larger asymmetries than observed.
+  discriminates:
+  - mass_energy_advection
+  - shock_dissipation
+  observable: coronal line (Fe XII, Fe XIV) Doppler shifts and red-blue asymmetry
+- id: F2
+  statement: Spicule-dominated coronal emission would require full-disk spicule numbers 1-3 orders of magnitude above observed counts.
+  discriminates:
+  - mass_energy_advection
+  observable: spicule occurrence rate and number on disk
+diagnostics:
+- id: D1
+  quantity: coronal line Doppler shift
+  result: synthetic ~150 km/s blue shift vs observed < 5 km/s
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: 3.2, 4
+    fig: '6'
+    eq: ''
+    page: 7, 12
+  quote_sha256: 74c4821a2fb79136aa30c86942c40396118dbd7bbc06408192d63595ba2b7256
+- id: D2
+  quantity: red-blue line profile asymmetry
+  result: observed ~0.04 requires spicule:non-spicule loops 1:150 (Fe XII), 1:72 (Fe XIV)
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: '3.4'
+    fig: '9'
+    eq: ''
+    page: '10'
+  quote_sha256: 474a5242de78869dd6baaf8767922760f60f1f08d8685e225b49301368aff7dd
+- id: D3
+  quantity: averaged coronal line intensity vs required occurrence rate
+  result: required spicule numbers > 1e7 (QS), > 1e8 (AR)
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: '3.3'
+    fig: 7, 8
+    eq: ''
+    page: '9'
+  quote_sha256: 0f1de76ab383bad3fc1e61120bfabc28197665647e5c8f903ec56144573d6968
+limitations:
+- by: author
+  statement: Conclusion applies strictly to the ejected spicule material; no claims about emission from waves or coronal currents generated during ejection.
+- by: author
+  statement: Simulation unreliable after shock reaches the rigid far boundary; neglected emission estimated as upper limit and does not change conclusions.
+- by: author
+  statement: Simulated spicules reach ~23 Mm, higher than typical ~10 Mm, so spicule emission is likely overestimated (discrepancy conservative).
+- by: author
+  statement: No flux tube expansion and no chromospheric physics (partial ionization, optically thick radiation).
+- by: extractor
+  statement: Effectively 1D hydrodynamic model; magnetic field plays no dynamical role, so spicule generation mechanism and associated wave or current heating cannot be assessed.
+missing:
+- field: 'diagnostics: composition'
+  reason: not_stated
+overflow: []

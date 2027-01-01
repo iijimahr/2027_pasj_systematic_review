@@ -1,0 +1,395 @@
+schema_version: '0.2'
+card_id: 2026MNRAS.548ag565G
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_emergence
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: active region mixed-polarity footpoint of a small hot transient loop (GOES A-class microflare)
+    parameters: loop length 9-11 Mm, lifetime ~2 min, T > 10 MK
+  quantitative: false
+  hedge: assert
+  statement: Continuous emergence of both positive and negative flux next to each other in a mixed-polarity region leads to reconnection that powers the small-scale transient and heats plasma to more than 10 MK.
+  loc:
+    sec: '4'
+    fig: 4, 5
+    eq: ''
+    page: 9-10
+  quote_sha256: 6806eeff8e330a3f9fef1e2256974dc43670b2af6ea3e8ef0a8160eca89322f1
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: footpoint of a small hot transient loop
+    parameters: time lags of seconds between transition region and temperature-minimum passbands
+  quantitative: true
+  hedge: assert
+  statement: Peak intensities appear first at transition region temperatures and later at chromospheric and temperature-minimum temperatures, showing heat flux penetrating from the upper atmosphere into the lower atmosphere, down to the photosphere.
+  loc:
+    sec: 3.1, 4
+    fig: '3'
+    eq: ''
+    page: 4, 9
+  quote_sha256: e46f27ef0e9a8913f7f48dc1fd29b35289cc4c6b1ac0107eda4df0938f4b9611
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  - from: nonthermal_particles@chromosphere
+    arrow: beam_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: footpoint of a small hot transient loop
+    parameters: Mg II triplet emission; redshifted TR and chromospheric lines
+  quantitative: false
+  hedge: suggest
+  statement: The lower atmosphere is heated by a hybrid of non-thermal electrons (indicated by Mg II triplet emission) and thermal conduction (indicated by redshifts) acting simultaneously.
+  loc:
+    sec: '4'
+    fig: 7, 8
+    eq: ''
+    page: '9'
+  quote_sha256: 0805f68899f6175aa69c9b198b64847ce116a7c199b3dd7f7269b5367ebaa152
+- id: C4
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: footpoint of a small hot transient loop
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Alternatively, the enhanced lower-atmosphere emission may originate from local heating at chromospheric heights; this possibility cannot be ruled out.
+  loc:
+    sec: 3.1, 4
+    fig: ''
+    eq: ''
+    page: 4, 10
+  quote_sha256: 717732b2fc36a74f8e47732c09ee4009cdf0fb29da891092fce2579dffc56f21
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transient loop
+    parameters: X-ray peaks 44-55 s after IRIS 1400 peak; AIA 131 rises first
+  quantitative: true
+  hedge: suggest
+  statement: Very hot (~10 MK) plasma appears first and its cooling then appears successively in X-ray and EUV light curves.
+  loc:
+    sec: '3.3'
+    fig: 9, 3
+    eq: ''
+    page: '8'
+  quote_sha256: aa9c3d471261186bc55ce8daf9812c7d33ff7e62fd9cb307996dba8d1061d55c
+evidence:
+- id: E1
+  kind: observation
+  statement: Footpoint brightening of about 1 min lifetime and ~1300 km size, followed by a hot (~7 MK) transient loop of ~2 min lifetime and 9-11 Mm length; brightening size decreases with decreasing passband temperature.
+  uncertainty: co-alignment within 1 arcsec; AIA 0.6 arcsec pixels
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: '1'
+    page: 3-4
+  quote_sha256: 73de2cda82013314ee9b8dfe1fbe79dcd100ace09227e453a61c081ff2dfad84
+- id: E2
+  kind: observation
+  statement: 'Lower-atmosphere light curves peak in order of decreasing temperature: TR UV passband at 0 s, second TR/chromospheric passband at 8 s, two temperature-minimum UV passbands at 13 s and 16 s; no clear pattern in coronal passbands.'
+  uncertainty: cadence 12 s (EUV), 24 s (UV), 36.8 s (slit-jaw); spline interpolation; broad Mg II passband peak at 19 s uncertain
+  loc:
+    sec: '3.1'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: c7fb6c5a82d4443b0d88039415f89559ce5a890713b2a0b6aef5084e137c5a0e
+- id: E3
+  kind: observation
+  statement: 'Photospheric magnetograms beneath the transient show flux emergence of both polarities: negative field rising from 160 to 300 G in ~35 min in one box; in a larger box negative from 112 to 125 G and positive from 5 to 30 G.'
+  uncertainty: checked with various box sizes; not due to patch motion as stated
+  loc:
+    sec: '3.1'
+    fig: '4'
+    eq: ''
+    page: 4-5
+  quote_sha256: 93fc3ca1ab7e68fe12618c912f9d7f5cb184867122961b0f090520e903e1ab7b
+- id: E4
+  kind: analysis
+  statement: DEM of footpoint shows new hot (6-14 MK, peak 10.5 MK) and cool (0.16 MK) components during the transient; loop-top peaks at 8.5 MK. EM-derived densities 2-5e9 cm^-3 at footpoint, 5.3e9 cm^-3 at loop top.
+  uncertainty: filling factor 1 gives lower limits; with 0.1 at footpoint density ~1e10 cm^-3
+  loc:
+    sec: '3.1'
+    fig: '5'
+    eq: ''
+    page: 5-7
+  quote_sha256: 356475a7f04a1f83b731b6edb6d5fa6f1ea441c9a3a59a494db10cf3cf9bb07a
+- id: E5
+  kind: observation
+  statement: Density-sensitive TR line pair gives electron density 10^11.22 cm^-3 at the footpoint, corresponding to chromospheric height.
+  uncertainty: Gaussian fitting of averaged profile
+  loc:
+    sec: '3.2'
+    fig: '6'
+    eq: ''
+    page: '7'
+  quote_sha256: 79a4af91e36b2ebe4901efaf5bdfc81ef1a4b662f844de3c56532508e860a764
+- id: E6
+  kind: observation
+  statement: 'All lines at the footpoint are redshifted, decreasing with depth: TR lines 10-15 km/s, singly ionized carbon ~8 km/s, neutral lines ~5 km/s; non-thermal widths enhanced.'
+  uncertainty: error bars from fitting; optically thick lines give upper limits on non-thermal velocity
+  loc:
+    sec: '3.2'
+    fig: '7'
+    eq: ''
+    page: '7'
+  quote_sha256: a537fa9769b2b47657516eecc6150a6b6b5299b394c9b60700fb9afd4c1e5c07
+- id: E7
+  kind: observation
+  statement: Mg II subordinate triplet lines appear in emission at the footpoint.
+  uncertainty: qualitative detection
+  loc:
+    sec: '3.2'
+    fig: '8'
+    eq: ''
+    page: 7-8
+  quote_sha256: 061f9ccede64566638926ccb6b84efb24071a03b604ebe08639b12572f1f1a2b
+- id: E8
+  kind: analysis
+  statement: 'Soft X-ray flux enhanced at 1.0-3.2 keV with lines at 1.3 and 1.8 keV; X-ray peaks 44-55 s after the TR peak. Energy estimate: ~1.24e25 erg in cool TR plasma plus ~1.5e25 erg thermal in hot plasma, total ~2.7e25 erg (lower limit).'
+  uncertainty: assumed cubic volume of 1300 km side; lower limits
+  loc:
+    sec: 3.3, 3.4
+    fig: '9'
+    eq: '2'
+    page: 8-9
+  quote_sha256: fd98f38468c425a10ac672d0d0e4a31170d446fd688516b9c447b3523e5987c5
+premises:
+- id: P1
+  statement: Simulations show blueshift of TR Si IV lines and Mg II triplet emission are signatures of non-thermal particle heating, while redshift of Si IV is a signature of thermal conduction heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 6531d1078d893fe309b721fd3ddf85d764d16e74d08c557df42a77e8c6d367b8
+- id: P2
+  statement: Mg II triplet emission requires a steep temperature rise (>1500 K) in the lower chromosphere with density above 1e11 cm^-3; flare models place its formation near the upper chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 7e136baed5d13217de7f25d1f4b3f26f97e1ff5c8d67d276381c795ff10a0150
+- id: P3
+  statement: Flare energy may be transported to the chromosphere by non-thermal electron beams, thermal conduction, or downward Alfven waves, each with different signatures.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: bffe9682b20b6ad5027f025ee0aa0af8681ac2d10173370b0b6a5d7b750156a3
+- id: P4
+  statement: In chromospheric evaporation models hot plasma flows up and cooler TR/chromospheric plasma flows down (condensation).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 53300ca0f3959b13f474ed717687fcb8ea55cf50da04840e5bf361a4d75852cc
+- id: P5
+  statement: Small-scale hot loops are generally associated with photospheric flux cancellation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 125593337a7a60df5865604fa3089b5297afb0afe00786a6e86c769b35bbd880
+- id: P6
+  statement: Flare excess emission in the UV temperature-minimum passbands can be attributed to chromospheric lines.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 9903fbb9daa595b3cb4c39ac4c35beaf2ffd0305a4b5289f7b9993151a080bd6
+assumptions:
+- id: A1
+  statement: Passband peak-time ordering maps to height ordering of heating (hotter passbands = higher layers).
+  loc:
+    sec: '3.1'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: cb2403f903f20a19985d2fc0c173e560cac73938664e00d2ff49b7d0cb423406
+- id: A2
+  statement: Plasma filling factor 1 (and 0.1 alternative at footpoint); emission volume a cube of ~1300 km side.
+  loc:
+    sec: 3.1, 3.4
+    fig: ''
+    eq: '2'
+    page: 5, 9
+  quote_sha256: 34cff2bb738996219cbaeb4d50021a1f8b33585d9ba20db2a9f0802f933c8eb9
+- id: A3
+  statement: Magnetic field increase in boxes is interpreted as flux emergence rather than patch motion.
+  loc:
+    sec: '3.1'
+    fig: '4'
+    eq: ''
+    page: '5'
+  quote_sha256: 7c141e2e38c171dbbfe69286227da3fe01f5c89cb91209ce8e9f1421ca1a31d0
+- id: A4
+  statement: Spectral signatures (redshift vs blueshift, Mg II triplet) from prior simulations map uniquely to heating mechanism.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 16f9acbb535e8c8a6508959aa1e555dfd5f416f38b6e7d08af44a8a5b38f507e
+reasoning:
+- from:
+  - E3
+  - E4
+  - E8
+  - A3
+  - P5
+  to: C1
+  note: Flux emergence of both polarities under the transient plus >10 MK plasma imply reconnection-powered transient.
+- from:
+  - E2
+  - A1
+  - P6
+  to: C2
+  note: Sequential peaks from TR to temperature minimum interpreted as downward heat flux.
+- from:
+  - E6
+  - E7
+  - P1
+  - P2
+  - P3
+  - A4
+  to: C3
+  note: Redshifts match conduction signatures; Mg II triplet emission matches non-thermal electron signatures; both together indicate hybrid heating.
+- from:
+  - P6
+  - P2
+  - E7
+  to: C4
+  note: UV excess may be chromospheric in origin and Mg II triplet forms high, allowing local heating.
+- from:
+  - E8
+  - E4
+  to: C5
+  note: Fast rise in 10 MK line passband then successive peaks in X-ray and EUV interpreted as cooling.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: Doppler shift of TR and chromospheric lines
+  result: redshift 10-15 km/s (TR), ~8 km/s (chromospheric ion), ~5 km/s (neutrals); attributed to conduction heating
+  discriminates:
+  - thermal_conduction
+  - beam_heating
+  loc:
+    sec: 3.2, 4
+    fig: '7'
+    eq: ''
+    page: 7, 9
+  quote_sha256: cbc2a0070bd6fca896c5f39ce86f677a4619ab5f0eea77221786628049988e03
+- id: D2
+  quantity: Mg II subordinate triplet emission
+  result: present; attributed to non-thermal electron heating
+  discriminates:
+  - beam_heating
+  - thermal_conduction
+  loc:
+    sec: '4'
+    fig: '8'
+    eq: ''
+    page: '9'
+  quote_sha256: 51dfeda7aed61680d4151221041dfcd84c8b86f8983211c01e0292232a597968
+- id: D3
+  quantity: time lags of peak intensity across temperature-sensitive passbands
+  result: lower-atmosphere peaks ordered from hotter to cooler over ~16 s
+  discriminates:
+  - thermal_conduction
+  loc:
+    sec: '3.1'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: 764f8f3ac90034d9a448a90ba605f019563d93a17284a4bb0962d1ec5aa00366
+- id: D4
+  quantity: nonthermal line width
+  result: enhanced at the footpoint
+  discriminates: []
+  loc:
+    sec: '4'
+    fig: '7'
+    eq: ''
+    page: '9'
+  quote_sha256: 3e941aa08e5505257f57459ce9d77fae5acfa8adf19e74773f7f1a4fa446d545
+limitations:
+- by: author
+  statement: Densities and energies from EM with filling factor 1 are lower limits.
+- by: author
+  statement: Broad chromospheric passband light curve gives larger uncertainty in peak time.
+- by: author
+  statement: Local chromospheric origin of lower-atmosphere emission cannot be ruled out.
+- by: extractor
+  statement: Single event; cadences (12-37 s) comparable to the measured lags (8-16 s), relying on spline interpolation.
+- by: extractor
+  statement: Heating mechanism attributions rely on prior simulation signatures; no hard X-ray evidence of non-thermal electrons is presented.
+- by: extractor
+  statement: Event is a flare-class transient; relevance to steady coronal heating is not argued quantitatively in the paper beyond a brief mention of mass and energy requirements.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

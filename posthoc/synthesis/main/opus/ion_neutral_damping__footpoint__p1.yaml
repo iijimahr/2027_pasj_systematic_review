@@ -1,0 +1,93 @@
+arrow: ion_neutral_damping
+band: footpoint
+part: "1/2"
+sub_questions:
+  - id: Q1
+    question: "existence: does ion-neutral friction / ambipolar (Pedersen) dissipation convert wave, vortex or magnetic energy into heat in the partially ionized chromosphere (in at least some structures)?"
+  - id: Q2
+    question: "sufficiency: does this dissipation deposit enough energy to matter for the chromospheric (or transition-region / spicule) energy budget?"
+  - id: Q3
+    question: "variant: in chromospheric reconnection current sheets, is ion-neutral (ambipolar / Pedersen) heating a significant share of the dissipation compared with Joule (electron-ion / electron-neutral), effective-diffusion and compression heating?"
+disagreements:
+  - claims: ["K096765e86a:C4", "K1296ea4e2d:C1"]
+    relation: different_context
+    note: "L5 finds frictional heating orders of magnitude below Joule in dense temperature-minimum sheets, while L3 finds Pedersen dissipation supplies 62-77% of Joule heating in strongly magnetized (25-150 G) lower-middle chromospheric sheets; height/density/magnetization differ and the two partition the dissipation differently (multi-fluid friction vs Pedersen part of generalized Ohm's law), so both can hold."
+  - claims: ["K69033b91d4:C3", "Kda278c0fac:C5", "K4cf26d92b2:C3"]
+    relation: different_context
+    note: "Ambipolar reconnection heating is inefficient around the temperature minimum but becomes comparable to compression heating in the upper chromosphere (2000 km, beta0 > 0.5); a height-dependent result, not a conflict."
+  - claims: ["K8b58926854:C2", "Kda278c0fac:C3"]
+    relation: other
+    note: "Both concern the effect of ion-neutral decoupling on the reconnection rate (small in the low-beta sheet; slowing in the upper chromosphere), not whether ambipolar heating exists; Kda278c0fac:C3 in fact reports higher X-point temperature with ambipolar diffusion."
+  - claims: ["K1296ea4e2d:C1", "K1296ea4e2d:C5"]
+    relation: existence_vs_sufficiency
+    note: "Pedersen-heated sheets radiate strongly, but their small filling factor means bright sheets alone cannot be the only chromospheric heat source."
+  - claims: ["K1af5101def:C4", "K1af5101def:C5"]
+    relation: existence_vs_sufficiency
+    note: "A localized heating peak near the transition region exists in the model but is judged unlikely to dominate chromospheric or coronal heating."
+  - claims: ["K3b1f462f6b:C2", "K616813c3ee:C1", "Keef557c1b8:C2"]
+    relation: different_context
+    note: "1D two-fluid runs with small imposed fast-wave amplitudes give ~0.5-1 K temperature rises, while 3D dynamo runs find 30-40% absorption of Poynting flux by ambipolar damping of incompressible waves; amplitude, wave mode and geometry differ."
+  - claims: ["K616813c3ee:C2"]
+    relation: other
+    note: "Internal comparison of wave periods (short periods damp more, long periods heat higher layers more); refines rather than contests the process."
+  - claims: ["K616813c3ee:C3"]
+    relation: other
+    note: "Methodological comparison of single-fluid ambipolar vs two-fluid treatments; both show the heating, differing slightly in height distribution."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Rated up because within the dominant line several distinct methods agree (analytic dispersion/WKB matching linear two-fluid runs, 1D two-fluid vs single-fluid, 3D radiative MHD with the ambipolar term switched on and off, multi-fluid instability runs) and an independent line (L3) finds the same dissipation channel in self-consistent current-sheet solutions; one result has a partial check via synthetic spectra resembling observed RBEs. Rated down for indirectness (all evidence is model-based; the two observational papers cannot isolate ion-neutral effects) and because most evidence comes from a single dependent line (L5)."
+    decisive_claims:
+      - {claim: "K3b1f462f6b:C4", why: "Linear two-fluid simulations match the WKB analytic solution over 1-20 s periods and artificially raising collision rates removes the decoupling, an intervention test that ties the attenuation to charge-neutral collisions rather than reflection."}
+      - {claim: "K616813c3ee:C1", why: "Two independent fluid treatments (two-fluid friction, single-fluid ambipolar) both show upward fast-wave flux declining where collisional heating terms peak, with explicit heating in the energy equation."}
+      - {claim: "Keef557c1b8:C1", why: "3D radiative magneto-convection runs differing only by the ambipolar term show a 20-30% reduction of incompressible wave power above 0.6 Mm; a controlled switch-on test in a realistic setting."}
+      - {claim: "Kf0613be532:C5", why: "Ambipolar dissipation of whiplash currents heats spicule plasma above 1e4 K within minutes, and the synthetic Ca II, Mg II and Si IV profiles reproduce observed RBE behaviour, giving a partial observational check."}
+      - {claim: "K1296ea4e2d:C8", why: "Independent line (L3): removing the magnetization-induced (Pedersen) resistivity eliminates the chromospheric current-sheet solutions, showing the channel is essential in the weakly ionized, strongly magnetized chromosphere."}
+    outweighed_claims:
+      - {claim: "K69033b91d4:C3", why: "Refers to the relative efficiency of ambipolar reconnection heating at the temperature minimum, not to its absence; it bears on sufficiency in one context."}
+      - {claim: "K096765e86a:C4", why: "Shows friction is small relative to Joule heating in dense temperature-minimum sheets; it does not deny that the dissipation operates and is restricted to one context."}
+      - {claim: "K8b58926854:C2", why: "Concerns the contribution of decoupling to the reconnection rate in a strongly ionized sheet, not heating by ion-neutral friction in general."}
+    would_change_if: "Observations resolving co-spatial ion and neutral velocities in the chromosphere showing no measurable drift or no wave attenuation at frequencies where the models predict strong damping, or multi-fluid models with realistic non-equilibrium ionization showing the drift heating vanishes."
+    self_confidence: medium
+    self_confidence_reason: "The direction of the evidence is clear, but how far to rate down for all-model evidence and a single dominant line was a judgment call."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Potentially significant in the middle/upper chromosphere, in spicules and at cold pockets or flux-tube walls (ambipolar heating comparable to compression heating; 30-40% absorption of incompressible Poynting flux; spicule heating to TR temperatures); negligible in the photosphere, low chromosphere and temperature-minimum reconnection; its share of the total chromospheric budget is not established and a dominant role is not shown."
+    evidence_certainty: very_low
+    certainty_reasons: "Rated down for indirectness (no measured energy budget; quantities are model outputs and some rest on assumptions such as equal Poynting flux between runs), imprecision (heating fractions depend on imposed wave spectra, amplitudes, Prandtl number and ionization treatment), and reliance mainly on one line; 1D wave studies use small imposed amplitudes so their tiny temperature rises are not a budget estimate. Slight up for consistency of the height trend between L5 and L3."
+    decisive_claims:
+      - {claim: "Kda278c0fac:C5", why: "Resolved heating-term power densities show ambipolar heating changing by only ~2 orders from photosphere to top of chromosphere while compression and Joule drop by ~6, making it comparable to compression heating in the upper chromosphere; this establishes the height dependence directly in the model."}
+      - {claim: "Keef557c1b8:C2", why: "Quantifies that ambipolar dissipation absorbs 30-40% of Poynting flux reaching the chromosphere in 3D runs, the only estimate of a budget-level fraction, though it relies on an equal-flux assumption."}
+      - {claim: "K1296ea4e2d:C5", why: "Independent line: individual Pedersen-heated sheets radiate 5-45% of the observed chromospheric loss, but small filling factors mean they cannot be the sole source; bounds sufficiency from above for this variant."}
+      - {claim: "K69033b91d4:C3", why: "Energy-term comparison and switch-off runs show ambipolar heating is minor around the temperature minimum, setting the low-height side of the split."}
+    outweighed_claims:
+      - {claim: "K3b1f462f6b:C2", why: "Temperature rise of ~0.5 K comes from small imposed short-period fast waves in 1D; it shows the pathway but not a realistic flux, so it does not argue against sufficiency."}
+      - {claim: "K616813c3ee:C1", why: "Order-1 K heating follows from a ~10 m/s imposed amplitude; not a budget statement."}
+      - {claim: "K03a3d095e3:C4", why: "A back-of-envelope 3e6 erg cm^-2 s^-1 flux in spicules from assumed wave parameters; too uncertain to support sufficiency."}
+      - {claim: "Kbea2423e0b:C4", why: "Speculation that missing zeroth-order drift heating could remove ad hoc heating in models; no budget comparison."}
+      - {claim: "Kcc512fb847:C4", why: "Local frictional heating rates exceed 100 K/s only in some cold areas; no matched budget shows a significant missing contribution."}
+      - {claim: "Kc877a3a8b0:C2", why: "Observed Mg II flux-field correlation is compatible with but not specific to ion-neutral damping of torsional waves."}
+      - {claim: "K1af5101def:C5", why: "Model-based judgement that a localized TR-base heating peak is unlikely to dominate; consistent with, not decisive for, the split."}
+    would_change_if: "A self-consistent multi-fluid radiative model with realistic driving and non-equilibrium ionization that reports the ambipolar heating as a fraction of chromospheric radiative losses, or observations constraining high-frequency Alfvénic power and ion-neutral drift in the chromosphere."
+    self_confidence: medium
+    self_confidence_reason: "The height split is consistent across claims, but I hesitated between depends_on_context and insufficient_evidence for the global budget."
+  - sub_question: Q3
+    verdict: depends_on_context
+    context_split: "Minor in dense, low-chromosphere / temperature-minimum reconnection sheets where ions and neutrals stay coupled and Joule or effective-diffusion heating dominates; comparable to compression and viscous heating in the upper chromosphere at higher beta; dominant (Pedersen) in strongly magnetized lower-middle chromospheric steady sheets in the L3 model. Part of the apparent difference may reflect how each model labels the dissipation terms."
+    evidence_certainty: low
+    certainty_reasons: "Rated up for direct energy-term comparisons and switch-off runs within the models and for agreement on the height trend between two lines; rated down for model dependence (fixed ionization, single-fluid ambipolar treatment, large Prandtl number, simplified 1D radiation) and for definitional ambiguity between 'Joule' and 'Pedersen/ambipolar' heating across studies."
+    decisive_claims:
+      - {claim: "K69033b91d4:C3", why: "Heating maps plus switching off ambipolar diffusion show little change near the temperature minimum, and fixed ionization biases toward more ambipolar heating, strengthening the negative result for that context."}
+      - {claim: "K096765e86a:C4", why: "Domain energy budget shows friction several orders of magnitude below Joule heating in all simulated temperature-minimum cases."}
+      - {claim: "Kda278c0fac:C5", why: "Shows ambipolar heating rising to comparability with compression heating in the upper chromosphere, establishing the height dependence."}
+      - {claim: "K1296ea4e2d:C1", why: "Independent line: in self-consistent strongly magnetized chromospheric sheets the Pedersen part supplies 62-77% of positive Joule heating, increasing with height."}
+    outweighed_claims:
+      - {claim: "K8b58926854:C2", why: "Addresses the reconnection rate via scale comparisons, not the heating partition."}
+      - {claim: "Kda278c0fac:C3", why: "About ambipolar slowing of reconnection; it reports higher X-point temperature, so it does not argue against heating."}
+      - {claim: "K5037eab948:C3", why: "Pedersen dominance of Joule heating in spicule acceleration is clear, but viscous heating is ten times larger in a budget without an energy equation; tangential to current-sheet partition."}
+    would_change_if: "A common multi-fluid model run across heights and field strengths with a uniform definition of frictional vs Joule heating, showing whether the L3 Pedersen dominance survives when ionization and radiation are treated self-consistently."
+    self_confidence: medium
+    self_confidence_reason: "The height split is clear but the terminology mismatch between multi-fluid friction and Pedersen dissipation made the K096765e86a vs K1296ea4e2d relation hard to classify."
+overall_note: "In this part of the evidence, ion-neutral (ambipolar/Pedersen) dissipation is consistently found in models to heat the partially ionized chromosphere, increasingly with height and in spicules or strongly magnetized sheets, but nearly all evidence is model-based and from one dependent line plus one independent line, and its share of the chromospheric budget remains unquantified."

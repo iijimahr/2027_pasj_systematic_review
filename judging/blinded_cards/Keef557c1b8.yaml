@@ -1,0 +1,322 @@
+blind_id: Keef557c1b8
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun internetwork, small-scale dynamo
+    parameters: above ~0.6 Mm; frequencies below 30 mHz
+  quantitative: true
+  hedge: assert
+  statement: Ambipolar diffusion dissipates incompressible (Alfven) perturbations, reducing their power by 20-30% relative to the run without it.
+- id: C2
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun chromosphere
+    parameters: 30-40% absorption
+  quantitative: true
+  hedge: assert
+  statement: The ambipolar effect absorbs Poynting flux reaching the chromosphere through dissipation of incompressible waves, by some 30-40%.
+- id: C3
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun chromosphere
+    parameters: Hall term on vs off
+  quantitative: true
+  hedge: assert
+  statement: Including the Hall effect yields about twice larger Alfvenic power and Poynting flux in the chromosphere, replacing waves dissipated by ambipolar diffusion; the Hall term itself is non-dissipative.
+- id: C4
+  process:
+  - from: magnetic_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun chromosphere
+    parameters: ambipolar-only run
+  quantitative: false
+  hedge: suggest
+  statement: With ambipolar diffusion alone the chromospheric field is weaker and more horizontal, consistent with dissipation of magnetic energy into thermal energy.
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: 0.56-1.1 Mm
+    parameters: time lag ~100 s (50-200 s)
+  quantitative: true
+  hedge: assert
+  statement: Ambipolar heating rate correlates positively with local temperature increase about 100 s later where ambipolar diffusion is included.
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromospheric flux tubes, beta < 1, 1.1-1.3 Mm
+    parameters: high-frequency waves 8.3-50 mHz
+  quantitative: false
+  hedge: assert
+  statement: Larger-amplitude Alfven waves are cospatial with more frequent high temperatures in the Hall run, confirming the role of Alfven waves in heating chromospheric flux tubes.
+- id: C7
+  process:
+  - from: fast_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: vertical-field locations in chromosphere
+    parameters: Hall parameter large in upper domain
+  quantitative: false
+  hedge: possible
+  statement: There are indications of more Alfven waves at vertical-field locations attributable to Hall-induced mode transformation, but no direct confirmation was found because correlations with Hall parameter are opposite to expectation.
+- id: C8
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun
+    parameters: high-beta photosphere
+  quantitative: false
+  hedge: suggest
+  statement: Most plausibly the incompressible perturbations are produced in the high-beta photosphere by granulation and reach upper layers more where stronger, more vertical field structures exist.
+- id: C9
+  process:
+  - from: fast_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere above 0.5 Mm
+    parameters: ambi vs batt; >25 mHz
+  quantitative: true
+  hedge: suggest
+  statement: Ambipolar diffusion increases compressible (fast/acoustic) wave power by 30-40% above 0.5 Mm, giving more abundant fast shocks; the Hall effect reduces it by 30-40%.
+- id: C10
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: braiding_thinning
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: 1.1 Mm
+    parameters: current sheet width peaks 32/43/56 km
+  quantitative: true
+  hedge: assert
+  statement: Current sheets are narrower with ambipolar diffusion only and wider when the Hall effect is added.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Three 3D radiative magneto-convection small-scale dynamo runs (ideal with battery, + ambipolar, + ambipolar and Hall), 5.8x5.8 Mm box up to 1.4 Mm, 20/14 km grid, ~4 h each, last 2 h at 10 s cadence analyzed statistically.
+  uncertainty: Realizations diverge after 10-15 min, so only statistical comparison; differences between first and second hour attributed to statistical fluctuations.
+- id: E2
+  kind: simulation
+  statement: 'Power ratio maps of incompressible velocity: ambi/batt shows 20-30% decrease above 600 km below 30 mHz; ambihall/batt 40-60% excess above 1 Mm; Hall run gives almost twice the power of the ambi run.'
+  uncertainty: Statistical fluctuations noted; decrease does not extend to higher frequencies, unexplained.
+- id: E3
+  kind: simulation
+  statement: 'Ideal Poynting flux power ratio: ambi/batt shows 30-40% absorption; ambihall shows absorption at 400-500 km and ~20% excess above; ambihall/ambi about twice larger flux to upper layers.'
+  uncertainty: Assumes total Poynting flux statistically equal among runs.
+- id: E4
+  kind: simulation
+  statement: 'Median temperature: ambi run hotter than ideal at 0.9-1 Mm; ambihall hotter already at 0.7-1 Mm.'
+  uncertainty: Differences seen only in medians of 2D histograms.
+- id: E5
+  kind: simulation
+  statement: High-frequency (8.3-50 mHz) incompressible power increases with field strength and is maximal for vertical fields; compressible power anticorrelates; temperature is maximum where field and incompressible power are maximum; Hall parameter is minimum there.
+  uncertainty: Selection beta < 10, inclination < 40 deg at 1.1-1.3 Mm; too few beta < 1 points for stricter cut.
+- id: E6
+  kind: simulation
+  statement: Instantaneous ambipolar heating rate anticorrelates with temperature, but ambipolar heating correlates positively with temperature rise 100 s later (best lag; 50-200 s similar); no such trend in ideal run.
+  uncertainty: Threshold-selected locations at 0.56-1.1 Mm.
+- id: E7
+  kind: simulation
+  statement: Current-sheet width distributions at 1.1 Mm peak at 32 km (ambi), 43 km (batt), 56 km (ambihall); Mach > 1 locations slightly more abundant in ambi and less in ambihall.
+  uncertainty: Approximate width measure L_J = B/(J mu0).
+- id: E8
+  kind: simulation
+  statement: Magnetic field is weaker and more horizontal above ~0.6 Mm in the ambi run and stronger, more vertical in the ambihall run; less unsigned vertical flux reaches chromosphere with ambipolar diffusion.
+  uncertainty: Mean field ~100 G at surface; plasma beta mostly > 1.
+premises:
+- id: P1
+  statement: Ambipolar diffusion damps incompressible magnetic waves and currents and converts magnetic perturbations into thermal energy.
+  source: external
+- id: P2
+  statement: In partially ionized plasma the Hall term couples fast magneto-acoustic and Alfven modes, generating Alfven waves, more efficiently at higher frequency and when the Hall parameter peaks in low-beta layers.
+  source: external
+- id: P3
+  statement: Ambipolar heating may matter in the upper photosphere of quiet-Sun dynamo simulations where energy goes directly to temperature.
+  source: external
+- id: P4
+  statement: Ambipolar diffusion helps form sharper current sheets and drives current sheet collapse.
+  source: external
+- id: P5
+  statement: Ambipolar heating has a characteristic time of 10-100 s.
+  source: external
+- id: P6
+  statement: Geometrical mode transformation of fast to Alfven waves requires fast waves produced at beta = 1 to refract, favoured at large field inclinations.
+  source: external
+- id: P7
+  statement: The Hall term is non-dissipative and only redistributes magnetic energy; the ambipolar term is dissipative.
+  source: general
+assumptions:
+- id: A1
+  statement: Instantaneous ionization equilibrium (LTE equation of state) and gray LTE radiative transfer.
+- id: A2
+  statement: Single-fluid generalized Ohm's law with battery, ambipolar and Hall terms; numerical hyper-diffusion.
+- id: A3
+  statement: Incompressible velocity projection along the field is identified with Alfven waves and compressible perpendicular projection with fast (acoustic) waves; shocks do not significantly affect the decomposition.
+- id: A4
+  statement: Total Poynting flux is on average the same in the three runs, so differences in the ideal part reflect nonideal contributions.
+- id: A5
+  statement: Closed upper boundary at 1.4 Mm, no net vertical flux, no flux inflow at bottom; domain lacks corona.
+- id: A6
+  statement: Two-minute subintervals freeze the granulation pattern for high-frequency correlation analysis.
+reasoning:
+- from:
+  - E1
+  - E2
+  - P1
+  - A3
+  to: C1
+  note: Power deficit of incompressible perturbations in ambi run attributed to ambipolar dissipation.
+- from:
+  - E3
+  - P7
+  - A4
+  to: C2
+  note: Since total flux is assumed equal, lower ideal Poynting flux means ambipolar absorption.
+- from:
+  - E2
+  - E3
+  - E8
+  - P7
+  to: C3
+  note: Hall run has stronger vertical fields and more Alfvenic power; Hall term redistributes, ambipolar dissipates.
+- from:
+  - E8
+  - P1
+  to: C4
+  note: Weaker field consistent with magnetic energy conversion to heat.
+- from:
+  - E6
+  - P5
+  to: C5
+  note: Lagged correlation chosen from heating timescale.
+- from:
+  - E4
+  - E5
+  - E6
+  to: C6
+  note: Cospatial high temperature and high incompressible power in Hall run; ambi run lacks high-amplitude waves.
+- from:
+  - E5
+  - P2
+  - P6
+  to: C7
+  note: Bimodal vertical-field Alfvenic power hints at Hall transformation but Hall parameter is minimum where power is maximum.
+- from:
+  - E5
+  - P6
+  - A5
+  to: C8
+  note: Fast-mode refraction height mostly outside domain and Hall correlations opposite, so granulation origin judged most plausible.
+- from:
+  - E2
+  - E7
+  to: C9
+  note: Excess compressible power at high frequency steepens to more shocks.
+- from:
+  - E7
+  - P4
+  to: C10
+  note: Width distributions compared at 1.1 Mm; Hall result unexplained.
+predictions:
+- id: F1
+  statement: Evaluation of ambipolar and Hall roles requires simulations with stronger magnetization and net vertical flux (plage, sunspot); results may differ there.
+  discriminates:
+  - ion_neutral_damping
+  - mode_conversion
+  observable: simulation comparison at different magnetization
+- id: F2
+  statement: Nonideal effects grow with decreasing scales, so results should change with resolution.
+  discriminates:
+  - ion_neutral_damping
+  observable: resolution study
+diagnostics: []
+limitations:
+- by: author
+  statement: Instantaneous ionization equilibrium; nonequilibrium ionization causes overionization and may reduce ambipolar heating.
+- by: author
+  statement: Weak fields give little low-beta volume; fast-mode refraction height mostly outside the domain.
+- by: author
+  statement: Numerical resolution must be improved; nonideal effects increase at smaller scales.
+- by: author
+  statement: Small-scale dynamo only, no net flux; may differ in flux emergence, plage or sunspot settings.
+- by: author
+  statement: Hall-induced mode transformation not directly confirmed.
+- by: extractor
+  statement: Domain top at 1.4 Mm with closed boundary; no transition region or corona, so no link to coronal heating.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

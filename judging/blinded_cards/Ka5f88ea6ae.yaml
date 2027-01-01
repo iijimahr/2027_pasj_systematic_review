@@ -1,0 +1,183 @@
+blind_id: Ka5f88ea6ae
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot chromosphere at footpoints of short active-region core loops
+    parameters: frequencies above 4 mHz, heights about 958-1393 km
+  quantitative: true
+  hedge: assert
+  statement: Downward-propagating magnetic waves above 4 mHz are detected in the upper chromosphere at footpoints of strongly fractionated core loops, giving clear evidence of wave reflection in the chromosphere.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: 'sunspot: long loops (1000-2000 Mm) vs short core loops (10-100 Mm)'
+    parameters: loop resonant frequencies 1-10 mHz (long) vs 0.1-1 Hz (short)
+  quantitative: true
+  hedge: suggest
+  statement: 'Wave propagation differs between loops resonant and nonresonant with the observed frequencies: resonant waves are more balanced in the coronal sections, and wave properties are set by conditions at both loop ends, so fractionation is nonlocal.'
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region sunspot, core loops and long loops
+    parameters: Si/S fractionation about 3.5 (core), FIP bias 1.5-2 vs 3-4
+  quantitative: true
+  hedge: assert
+  statement: The wave ponderomotive force acting on chromospheric ions but not neutrals separates them, and this is seen as the coronal FIP effect when the plasma is lifted into the corona; the wave model reproduces observed fractionations.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - '4'
+    region: solar wind source regions
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Different turbulence properties (Alfvenicity, imbalance) in various solar wind regimes, as well as abundances, might be seeded by the same chromospheric/coronal wave field at their solar origins.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Multi-height spectropolarimetric phase-lag analysis (300-1300 km) of chromospheric line Stokes V with coherence above 90 percent: all waves in the weakly fractionated region travel upward; in the strongly fractionated region waves below 4 mHz go up, above 4 mHz go down at 958-1393 km.'
+  uncertainty: Only phases with coherence above 90 percent; heights from a quiet-Sun atmosphere model.
+- id: E2
+  kind: observation
+  statement: EUV spectrometer Si/S ratio map shows coronal FIP bias 1.5-2 on the side connected to long loops/open field and 3-4 in core loops magnetically linked to locations of enhanced chromospheric wave power.
+  uncertainty: Field connectivity from linear force-free and potential-field extrapolations.
+- id: E3
+  kind: analysis
+  statement: 'Extrapolated loops: core loops 10-100 Mm, 50-500 G, density about 1e9 cm^-3 give resonant frequencies 0.1-1 Hz; long loops 1000-2000 Mm, about 10 G, 1e7-1e8 cm^-3 give 1-10 mHz, the observed range.'
+  uncertainty: Order-of-magnitude estimates.
+- id: E4
+  kind: theory
+  statement: Wave transport models in a static chromosphere model reproduce observed directionality at 1500 km, better preservation at 3.04 mHz at 500-1200 km, nearly equal up/down components lower, and Si/S fractionation of about 3.5 for nonresonant waves with twice the amplitude.
+  uncertainty: Model height intervals differ slightly from observed; damping neglected; no data at opposite footpoints.
+premises:
+- id: P1
+  statement: Coronal abundances of low-FIP elements are enhanced by about a factor of 3 relative to high-FIP elements.
+  source: external
+- id: P2
+  statement: A ponderomotive force model, with a coronal loop as a resonant cavity and chromospheric reflection/refraction, separates ions from neutrals; it reproduces various fractionations including the fast vs slow wind difference.
+  source: external
+- id: P3
+  statement: Fast-wind turbulence near Earth is more Alfvenic and more imbalanced than slow-wind turbulence.
+  source: external
+- id: P4
+  statement: Strong chromospheric magnetic waves in this sunspot were previously linked to coronal loops of high FIP bias.
+  source: external
+- id: P5
+  statement: Ionisation balance of H and Ca does not vary dramatically from static chromospheric models; fractionation at the chromosphere top requires element neutral fraction below about 0.5 percent.
+  source: external
+assumptions:
+- id: A1
+  statement: Spectral-point formation heights from a quiet-Sun static atmosphere model are adequate for the sunspot.
+- id: A2
+  statement: Waves excited at about 1000 km in one chromosphere and transported to the other footpoint; wave damping neglected.
+- id: A3
+  statement: Stokes V phase shifts trace Alfvenic (magnetic) wave propagation direction; positive phase means upward.
+- id: A4
+  statement: Nonresonant waves in core loops assumed to have the same frequencies as in the long-loop region with about twice the amplitude.
+reasoning:
+- from:
+  - E1
+  - A3
+  - A1
+  to: C1
+  note: Downward phases at upper heights indicate a source or reflection above.
+- from:
+  - E1
+  - E3
+  - E4
+  - A2
+  to: C2
+  note: '[author] loops resonant at observed frequencies vs short loops nonresonant; models match directionality per case.'
+- from:
+  - E2
+  - E4
+  - P1
+  - P2
+  - P4
+  - P5
+  - A4
+  to: C3
+  note: Wave model with ponderomotive acceleration reproduces observed Si/S fractionation in regions linked to wave power.
+- from:
+  - C2
+  - P3
+  to: C4
+  note: Balance differences between resonant and nonresonant waves are paralleled with solar wind turbulence differences.
+predictions:
+- id: F1
+  statement: 'Fractionation is nonlocal: it depends on wave conditions at both loop ends and on the resonance with the loop.'
+  discriminates:
+  - wave_pressure
+  - wave_reflection
+  observable: FIP bias vs loop length/resonance and opposite-footpoint wave properties
+- id: F2
+  statement: Solar wind turbulence properties (balance, Alfvenicity) should correlate with the source-region wave field that also sets fractionation.
+  discriminates:
+  - wave_pressure
+  observable: in situ cross-helicity and composition
+diagnostics:
+- id: D1
+  quantity: coronal FIP bias (Si/S ratio)
+  result: 3-4 in core loops linked to strong chromospheric wave power vs 1.5-2 in long loops/open field; modelled Si/S about 3.5
+  discriminates:
+  - wave_pressure
+- id: D2
+  quantity: wave propagation direction (phase lag of magnetic field perturbations)
+  result: downward propagation above 4 mHz only in the high-FIP-bias region
+  discriminates:
+  - wave_reflection
+limitations:
+- by: author
+  statement: No observations of opposite loop footpoints or coronal sections, so fiducial atmospheres are not possible.
+- by: author
+  statement: Wave damping neglected, though parametric sound generation and turbulent cascade are expected below 1000 km.
+- by: author
+  statement: Model height intervals differ slightly from observed ones, reflecting different reflection properties.
+- by: extractor
+  statement: Single active region, single sunspot, one observation date.
+- by: extractor
+  statement: Downward waves could also indicate a source higher up or in the opposite chromosphere, as the paper itself notes.
+missing:
+- field: heating_claims
+  reason: not_stated
+overflow: []

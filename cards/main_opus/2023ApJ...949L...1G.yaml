@@ -1,0 +1,348 @@
+schema_version: '0.2'
+card_id: 2023ApJ...949L...1G
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: kink_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: kinetic_alfven_wave@corona
+  - from: kink_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed coronal loop, half-length 100 Mm, field ~40 G, chromosphere to corona
+    parameters: footpoint driver at eigenperiod 288 s, amplitude 4 km/s
+  quantitative: true
+  hedge: assert
+  statement: Footpoint-driven kink oscillations induce Kelvin-Helmholtz rolls spreading over the loop cross section; dissipation at the resulting small scales raises temperature and internal energy in the coronal part of the loop relative to a non-driven loop.
+  loc:
+    sec: 3; 4
+    fig: 3, 4, 5
+    eq: ''
+    page: 8-14
+  quote_sha256: 38a262da1a01e8554df77ff71147e01e439e9a743c820560294870101fdb43dc
+- id: C2
+  process:
+  - from: kink_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@transition_region
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: loop footpoint region, 2-8 Mm
+    parameters: thermal conduction included; transition region artificially broadened
+  quantitative: true
+  hedge: assert
+  statement: 'Wave heating near the loop footpoint, with thermal conduction, drives gentle chromospheric evaporation: upward enthalpy and mass flows raise coronal density, though averaged temperature and density change by less than about 4%.'
+  loc:
+    sec: 3; 4
+    fig: '4'
+    eq: 5, 6
+    page: 11, 14
+  quote_sha256: 26beebc559f517330a334b6b03088079f40dc0a99387140981cb9b439d9e99b7
+- id: C3
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  - from: kink_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal part of loop (z >= 9 Mm)
+    parameters: heating efficiency 42% (<40 min), 55% (50-100 min), 76.5% (last 20 min)
+  quantitative: true
+  hedge: suggest
+  statement: Evaporative enthalpy flows redistribute vertical density and temperature structure, making wave energy dissipation in the corona more efficient, with heating efficiency rising to about 77% late in the run.
+  loc:
+    sec: 3; Abstract
+    fig: '5'
+    eq: 7, 8
+    page: 13-14
+  quote_sha256: 1a5252f22b292e0e1eb63af4b1c8062353228351ae842d804cf637e5171ff8ee
+- id: C4
+  process:
+  - from: kink_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal part of model loop
+    parameters: input energy flux 30.7-78.1 J m^-2 s^-1
+  quantitative: true
+  hedge: suggest
+  statement: Wave heating can overcome or balance the conductive loss in the model corona for the driving duration, though the model input flux falls short of the observed quiet-corona conductive loss of about 200 J m^-2 s^-1.
+  loc:
+    sec: 3; 4
+    fig: '5'
+    eq: ''
+    page: 12, 16
+  quote_sha256: 936a9a0330a8d75a571d3875b7821660ca55b725445ab11591f8bd9ecc3c87b5
+- id: C5
+  process:
+  - from: kink_wave@corona
+    arrow: wave_pressure
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: loop
+    parameters: period ~20 min, close to slow transit time
+  quantitative: true
+  hedge: suggest
+  statement: A ~20 min periodicity in temperature, density and enthalpy flux is associated with the ponderomotive force and attributed to slow waves, which affect vertical profiles.
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: ''
+    page: '11'
+  quote_sha256: 0c9de15fdfae5525977b71980817ba630526988a435655197a62c25685ef7f86
+- id: C6
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: loop
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Because evaporation causes only slight density and temperature changes, it has no significant effect on the resonance conditions in the model.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 23312f13fff05a83c7c93ca574ebbb77e9e47ef6a31e4c143f168ffa89f0e42d
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D ideal MHD simulation (with anisotropic thermal conduction, numerical dissipation only) of half a closed straight loop from chromosphere to corona, driven vs non-driven; transverse resolution ~47 km.
+  uncertainty: no explicit resistivity/viscosity; broadened transition region; monoperiodic driver
+  loc:
+    sec: '2'
+    fig: 1, 2
+    eq: 1-3
+    page: 4-8
+  quote_sha256: abefb7494ff0f973949e4adf3bb92837ab2f9f106bcf415c49f891c4f50fb24b
+- id: E2
+  kind: simulation
+  statement: Transverse-wave-induced Kelvin-Helmholtz rolls visible at loop apex; loop core heated at apex though resistive dissipation is smaller there than near footpoints.
+  uncertainty: qualitative isosurfaces at t = 8060 s
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: '8'
+  quote_sha256: 5a5f8557e830454cd6c4feb57bc4c9724ba488e062606f85ef0958b2f05fb15e
+- id: E3
+  kind: simulation
+  statement: Surface-averaged temperature increases near the footpoint, upward enthalpy and mass flux in 2-8 Mm, density drop and temperature rise near 4 Mm; relative changes less than 4%.
+  uncertainty: surface averaging includes external plasma; averages smaller than local values
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: 4-6
+    page: 8-12
+  quote_sha256: ac52c296a0b86a0f093d24cb3e4d742c4cd18a234c3e8e927466bb61a00d8c04
+- id: E4
+  kind: simulation
+  statement: 'Energy budget of coronal part (z >= 9 Mm): input Poynting flux 78.1, 30.7, 45.1 J m^-2 s^-1 in three phases; internal energy rise 32.8, 16.8, 34.5 J m^-2 s^-1; efficiencies 42%, 55%, 76.5%. Non-driven internal energy drops from conductive loss; driven stays positive before 120 min.'
+  uncertainty: enthalpy flux at lower boundary neglected as much smaller than Poynting flux
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: 7, 8
+    page: 12-14
+  quote_sha256: c785bd17151b048244ec6bb57ef76a6aa59224ba9f0ae1a5534c9e05b08c2f5f
+- id: E5
+  kind: simulation
+  statement: Loop cross-section expansion when turbulence develops reduces magnetic field, traceable down to the transition region, slowing Poynting input after ~50 min.
+  uncertainty: not stated
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '13'
+  quote_sha256: fafe96ed7b28d79a2cc732b0e603c6dc236a3d398e2ae3d027b7e321add61470
+premises:
+- id: P1
+  statement: Kink waves are ubiquitous in coronal loops.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: eb0980c6875508dcaa5a776ae8509455d1724656d5ad3077bc32e2049cfef733
+- id: P2
+  statement: Kink waves undergo resonant absorption into local Alfven waves at inhomogeneous boundaries, which phase mix and enhance shear-flow instability, producing small scales for dissipation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: 895c70dabd00be503d1db0fe8c0d2cdc1a5f8472f845e8ba5c3329ab5b1da8ce
+- id: P3
+  statement: Efficient dissipation requires small spatial scales because coronal Lundquist and Reynolds numbers are ~10^12.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: 9a03b6d73086838a855b4c81b0c994efd80f3744954833f3c153cee30f2b7065
+- id: P4
+  statement: Resistive heating of kink waves peaks near loop footpoints where current density is maximal.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '3'
+  quote_sha256: 149937290b5e74c65631b56fe0eea65efb2b12af7d5b211115fbeeb2e9ef15f0
+- id: P5
+  statement: Numerical dissipation in ideal simulations gives the same heating locations as explicit resistive/viscous models, with smaller heating magnitude.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    page: '15'
+  quote_sha256: 260e097d25c6206db77dd09e1822ee9a6aa8283c64132911c50bb1e7a44cb4c4
+- id: P6
+  statement: Observed quiet-corona conductive loss is about 200 J m^-2 s^-1, and observed energy flux is sufficient even for active regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    page: '16'
+  quote_sha256: 51d0620dc77b984e4e070f6c6f073f5ec39d8cad7fe6c8b5ee82afefbd658760
+assumptions:
+- id: A1
+  statement: Straight, vertically uniform magnetic field (~42 G) flux tube with gravity along the loop; half loop with symmetric apex.
+  loc:
+    sec: '2'
+    page: '4'
+  quote_sha256: 9deacd1e298a83876a477a74c8ecd857c9a4fba8f1ff098f4ea9d1a1eea7cb0f
+- id: A2
+  statement: Analytic temperature profile approximating the chromosphere-to-corona atmosphere; transition region broadened by modified conductivity below 2.5e5 K.
+  loc:
+    sec: 2; 4
+    eq: '1'
+    page: 4-5, 14
+  quote_sha256: b72bd9d51ac6e5ffbddbcd023b108736b2b8021f5f66ac9adb1fa35acd112552
+- id: A3
+  statement: Ideal MHD with numerical dissipation only.
+  loc:
+    sec: '4'
+    page: '15'
+  quote_sha256: 08f3241435296d950dfa1af06b4ce565bff560e952dbd5a35b4ae856b8fd1dfb
+- id: A4
+  statement: Continuous monoperiodic driver at the loop eigenfrequency (288 s) with 4 km/s amplitude.
+  loc:
+    sec: '2'
+    page: '8'
+  quote_sha256: 90b0f95f1e0b6dbee54f70302dda351640949b44aaf53487bd9339d1044c645f
+- id: A5
+  statement: Region above 9 Mm treated as the coronal counterpart for energy analysis.
+  loc:
+    sec: '3'
+    page: '12'
+  quote_sha256: 5274b18bb6c51ab51ac19490ba671c40278fdd52b5c0a8ab0aeddd0feccbc5c2
+reasoning:
+- from:
+  - P2
+  - P3
+  - E1
+  - E2
+  - E4
+  - A3
+  to: C1
+  note: Driven vs non-driven comparison shows KHI structures and internal energy increase in corona.
+- from:
+  - P4
+  - E3
+  - A2
+  to: C2
+  note: Footpoint heating plus conduction yields upward enthalpy/mass flux signatures of evaporation.
+- from:
+  - E3
+  - E4
+  - E5
+  to: C3
+  note: Heating efficiency higher than earlier corona-only models attributed to evaporation-modified vertical structure.
+- from:
+  - E4
+  - P6
+  - A1
+  to: C4
+  note: Driven internal energy stays above conductively-losing non-driven case; real field stronger at photosphere so real input probably sufficient.
+- from:
+  - E3
+  to: C5
+  note: ~20 min period matched to slow transit time and attributed to ponderomotive slow waves, as in earlier simulations.
+- from:
+  - E3
+  - P2
+  to: C6
+  note: Slight changes imply resonance conditions unaffected.
+predictions:
+- id: F1
+  statement: Evaporation from realistic small-amplitude (decayless) kink waves not driven at eigenfrequency should be smaller; the model is an upper limit.
+  discriminates:
+  - chromospheric_evaporation
+  - kelvin_helmholtz_instability
+  observable: upflows / enthalpy flux at loop footpoints associated with kink oscillations
+diagnostics: []
+limitations:
+- by: author
+  statement: Simplified atmosphere lacking lower-atmosphere detail compared with semi-empirical models.
+- by: author
+  statement: Ideal MHD with numerical resistivity several orders larger than real; results viewed as upper limit.
+- by: author
+  statement: Monoperiodic eigenfrequency driver; broadband driver needs study.
+- by: author
+  statement: Model input flux cannot supply the observed quiet-corona conductive loss; vertically uniform field underestimates photospheric input.
+- by: author
+  statement: Surface averaging includes external plasma; local changes not straightforward to quantify.
+- by: extractor
+  statement: No radiative losses mentioned in the energy balance; only conduction is compared.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

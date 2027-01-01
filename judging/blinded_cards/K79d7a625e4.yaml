@@ -1,0 +1,348 @@
+blind_id: K79d7a625e4
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: open flux tube (coronal hole-like), mid/upper chromosphere
+    parameters: 1D non-ideal MHD, <dv0> = 1.25 km/s, Rm < 10 in chromosphere
+  quantitative: true
+  hedge: assert
+  statement: Alfvenic […], so the Alfvenic Poynting flux reaching the transition region drops to about one third of the ideal MHD case.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region and low corona of open flux tube
+    parameters: cases with ambipolar diffusion vs ideal
+  quantitative: true
+  hedge: assert
+  statement: Reduced Poynting flux lowers the low-coronal temperature and downward conductive flux, suppressing chromospheric evaporation, raising the transition region and lowering coronal and wind density.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: solar wind from open flux tube up to 40 Rsun
+    parameters: ideal vs non-ideal, <dv0> = 1.25 km/s
+  quantitative: true
+  hedge: assert
+  statement: With Ohmic and ambipolar diffusion, the solar wind mass loss rate falls by a factor of about 6 relative to ideal MHD, so the non-ideal cases at the fiducial driver cannot reproduce the observed mass loss rate.
+- id: C4
+  process:
+  - from: alfven_wave@photosphere
+    arrow: wave_reflection
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere-chromosphere
+    parameters: all four cases at <dv0> = 1.25 km/s
+  quantitative: true
+  hedge: assert
+  statement: Most of the injected Alfvenic Poynting flux is reflected back to the photosphere (about 89% ideal, 79% and 74% in diffusive cases); reflection is the primary reason only a tiny fraction reaches wind kinetic energy.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: corona and wind
+    parameters: cases with ambipolar diffusion
+  quantitative: true
+  hedge: assert
+  statement: Lower coronal temperature in non-ideal cases steepens the density decline, increasing reflection in the corona and wind (higher Elsasser ratio), an indirect reduction of Alfvenic energy transport; the ratio stays below about 0.4 within 10 Rsun.
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: open flux tube
+    parameters: <dv0> = 1.25-1.70 km/s with OD+AD
+  quantitative: true
+  hedge: assert
+  statement: A modest increase in photospheric velocity amplitude (1.25 to 1.49 km/s, ~40% more input energy) raises the mass loss rate sixfold, because ambipolar damping is quenched in the denser chromosphere and reflection is reduced, recovering present-day wind values.
+- id: C7
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@corona
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: low corona 0.01-0.3 Rsun above surface
+    parameters: M3-149 vs M0 (similar global wind)
+  quantitative: true
+  hedge: assert
+  statement: Ambipolar diffusion preferentially damps high-frequency Alfvenic waves, suppressing generation of short-wavelength compressible perturbations by decay instability and nonlinear mode conversion, so low-coronal density fluctuations are smaller.
+- id: C8
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: low corona
+    parameters: comparison with remote-sensing density fluctuation data
+  quantitative: true
+  hedge: suggest
+  statement: Coronal density fluctuations can serve as an observational signature of chromospheric non-ideal dissipation; available low-coronal intensity-fluctuation data favor the non-ideal case.
+- id: C9
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: all cases
+  quantitative: false
+  hedge: assert
+  statement: The chromosphere is primarily heated by shock dissipation of longitudinal waves; ambipolar damping of transverse waves adds heating and slightly raises chromospheric temperature.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Magnetic Reynolds number (V = 10 km/s, L = 100 km) drops to 1-10 near 1000 km and stays below 10 in the middle/upper chromosphere up to ~5000 km; Ohmic diffusion dominates below ~500 km but Rm > 1e4 there.
+  uncertainty: ionization equilibrium assumed; Hall term neglected
+- id: E2
+  kind: simulation
+  statement: 'Time-averaged outputs (Table 1): Alfvenic luminosity at chromosphere top 8.49, 7.79, 3.66, 2.70 (1e27 erg/s) for M0-M3; mass loss 2.04e-14, 1.83e-14, 5.82e-15, 3.52e-15 Msun/yr; input outgoing luminosity ~9.0-9.1e28 erg/s in all.'
+  uncertainty: averages over t = 3-6 simulation units; single 1D tube
+- id: E3
+  kind: simulation
+  statement: Diffusive Poynting luminosity peaks at ~2e-4 Rsun (Ohmic) and ~1.5e-3 Rsun (ambipolar) above the surface, where the Alfvenic luminosity drops; it is ~1e3 times smaller than the Alfvenic one since it is instantly converted to heat and radiated.
+  uncertainty: LD shown multiplied by 1e3
+- id: E4
+  kind: simulation
+  statement: 'Temperature, density and velocity profiles: ambipolar cases have slightly hotter chromosphere, higher transition region, lower coronal-base density; temperatures converge above ~0.5 Rsun; winds reach several hundred km/s with speed anticorrelated with density.'
+  uncertainty: time averages
+- id: E5
+  kind: simulation
+  statement: 'Reflection fractions of injected Alfvenic flux: ~89% (ideal), ~79% (Ohmic), ~74% (Ohmic + ambipolar). Elsasser ratio peaks at the transition region; it remains <~0.4 below 10 Rsun even with ambipolar diffusion.'
+  uncertainty: 1D; reflection from Alfven speed gradient only
+- id: E6
+  kind: simulation
+  statement: 'Driver-amplitude scan (OD+AD): mass loss 3.52e-15, 2.01e-14, 3.57e-14 Msun/yr for 1.25, 1.49, 1.70 km/s; survival fraction to transition region rises with amplitude; wind kinetic efficiency saturates above 1.49 km/s; both stay below the ideal 1.25 km/s case.'
+  uncertainty: three amplitudes only
+- id: E7
+  kind: simulation
+  statement: 'Relative density fluctuation profiles: non-ideal M3-149 has notably smaller fluctuations in 0.01-0.3 Rsun than ideal M0; they converge beyond ~0.3 Rsun; peak near 10 Rsun from decay instability. Both exceed most observational data, but low-coronal intensity-fluctuation data are closer to the non-ideal case.'
+  uncertainty: 1D tubes tend to overestimate density perturbations; radio-scintillation data may be underestimated by line-of-sight cancellation
+- id: E8
+  kind: simulation
+  statement: Transverse velocity amplitude exceeds magnetic amplitude in the chromosphere; magnetic amplitude dips near 1e-3 Rsun from ambipolar diffusion and jumps at the transition region; coronal amplitudes compared with observed nonthermal line broadening.
+  uncertainty: comparison with line-width data shown graphically only
+premises:
+- id: P1
+  statement: Convective motions excite waves, and transverse (Alfvenic) waves can carry energy far upward because, being incompressible, they avoid shock dissipation; such waves are observed in the chromosphere and corona.
+  source: external
+- id: P2
+  statement: In the partially ionized photosphere and chromosphere ideal MHD fails; Ohmic diffusion dominates in denser layers, ambipolar diffusion from ion-neutral drift in the chromosphere.
+  source: external
+- id: P3
+  statement: Higher-frequency waves, above the ion-neutral collision frequency, are more strongly affected by ambipolar diffusion.
+  source: external
+- id: P4
+  statement: Alfvenic waves dissipate via nonlinear mode conversion, parametric decay, shocks, turbulent cascade, phase mixing and resonant absorption.
+  source: external
+- id: P5
+  statement: Observed photospheric horizontal velocities range from 0.37 to 2.4 km/s; 1.25 km/s is a typical value.
+  source: external
+- id: P6
+  statement: Present-day solar wind mass loss rate is about 2e-14 Msun/yr.
+  source: external
+- id: P7
+  statement: Downward conductive flux from the corona is radiated away in the chromosphere/transition region; optically thin radiative loss scales as density squared.
+  source: external
+assumptions:
+- id: A1
+  statement: 1D super-radially expanding open flux tube from photosphere to 40 Rsun, fixed in time, with surface filling factor 1/1265 and 1.48 kG footpoint field.
+- id: A2
+  statement: Turbulent dissipation of Alfvenic waves treated phenomenologically with Elsasser-variable damping, coefficient 0.1 and correlation length 1000 km at the base scaling with tube width.
+- id: A3
+  statement: Ionization degree computed under ionization-recombination equilibrium including heavy elements; non-equilibrium ionization ignored.
+- id: A4
+  statement: Hall term and nonlinear-coupling parts of ambipolar diffusion are neglected; only isotropic diffusion is kept.
+- id: A5
+  statement: Waves driven by velocity-only perturbations at the photosphere with broadband spectrum P ~ 1/omega from 0.3 to 30 min, equal transverse and longitudinal amplitude.
+- id: A6
+  statement: Spitzer-type conductivity used everywhere and empirical chromospheric cooling plus optically thin coronal cooling.
+reasoning:
+- from:
+  - P2
+  - P3
+  - A3
+  - E1
+  - E2
+  - E3
+  to: C1
+  note: Low Rm in chromosphere lets ambipolar diffusion convert Alfvenic Poynting flux into heat, reducing flux at the transition region.
+- from:
+  - E2
+  - E4
+  - P7
+  to: C2
+  note: Less coronal heating -> lower temperature -> weaker conduction -> less evaporation -> lower density.
+- from:
+  - E2
+  - P6
+  to: C3
+  note: Mass loss rates of OD+AD cases compared with ideal case calibrated to observed value.
+- from:
+  - E5
+  to: C4
+  note: Ratio of input outgoing to net luminosity gives reflected fraction.
+- from:
+  - E4
+  - E5
+  to: C5
+  note: Faster density decline from lower temperature increases Alfven speed gradient and reflection.
+- from:
+  - P5
+  - E6
+  to: C6
+  note: Denser chromosphere (magnetic pressure support) quenches ambipolar diffusion; reduced reflection raises survival fraction.
+- from:
+  - P3
+  - P4
+  - E7
+  to: C7
+  note: High-frequency waves removed in chromosphere so fewer compressive fluctuations excited in low corona.
+- from:
+  - E7
+  to: C8
+  note: Comparison with observational density fluctuation data.
+- from:
+  - E4
+  to: C9
+  note: Chromospheric heating attributed mainly to longitudinal-wave shocks with additional ambipolar heating.
+predictions:
+- id: F1
+  statement: Density fluctuation amplitude in the low corona (about 0.01-0.3 Rsun above surface) should be reduced if non-ideal chromospheric damping is operating, even when global wind properties match the ideal case.
+  discriminates:
+  - ion_neutral_damping
+  - parametric_decay_instability
+  - mode_conversion
+  observable: relative density fluctuation from coronal intensity variation, radio scintillation, type III bursts
+- id: F2
+  statement: Hall instability in the chromosphere could destabilize open flux tubes and change the results; needs multidimensional study.
+  discriminates:
+  - kinetic_instability
+  observable: multidimensional simulation
+- id: F3
+  statement: Non-ideal MHD effects should be more essential for winds of cooler low-mass main-sequence stars.
+  discriminates:
+  - ion_neutral_damping
+  observable: stellar wind mass loss rates of low-mass stars
+diagnostics:
+- id: D1
+  quantity: relative density fluctuation in low corona
+  result: smaller with chromospheric ambipolar diffusion; observed low-coronal intensity fluctuation data favor non-ideal case
+  discriminates:
+  - ion_neutral_damping
+  - parametric_decay_instability
+- id: D2
+  quantity: solar wind mass loss rate
+  result: factor 6 lower with OD+AD at fiducial driver; recovered with 1.49 km/s
+  discriminates:
+  - ion_neutral_damping
+  - wave_reflection
+- id: D3
+  quantity: nonthermal line broadening vs transverse wave amplitude
+  result: simulated amplitudes plotted against observed nonthermal broadening (no quantitative verdict stated)
+  discriminates:
+  - upward_propagation
+- id: D4
+  quantity: Elsasser ratio
+  result: peaks at transition region; higher in corona with ambipolar diffusion but <~0.4 below 10 Rsun
+  discriminates:
+  - wave_reflection
+limitations:
+- by: author
+  statement: Hall term and nonlinear ambipolar terms neglected; Hall instability may strongly affect open flux tubes and requires multidimensional modelling.
+- by: author
+  statement: Ionization equilibrium assumed although equilibration times in the chromosphere can exceed Alfven-wave transit times.
+- by: author
+  statement: 1D flux tube tends to overestimate density perturbations because compressible waves are confined.
+- by: author
+  statement: Many setup freedoms remain; results depend sensitively on the photospheric velocity amplitude.
+- by: extractor
+  statement: Turbulent dissipation in the corona is phenomenological with a fixed coefficient and correlation length; coronal heating mechanism itself is not resolved.
+missing:
+- field: evidence.observation
+  reason: not_stated
+overflow: []

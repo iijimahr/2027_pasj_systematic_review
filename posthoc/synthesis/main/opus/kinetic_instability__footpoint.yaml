@@ -1,0 +1,68 @@
+arrow: kinetic_instability
+band: footpoint
+sub_questions:
+  - id: Q1
+    question: "existence: can kinetic/plasma instabilities (Farley-Buneman-type, drift, ion-acoustic, ion-cyclotron-range) grow in the chromosphere / transition region from cross-field drifts, gradients or flows?"
+  - id: Q2
+    question: "sufficiency: does the instability carry enough energy to matter for chromospheric (or TR/coronal) heating?"
+  - id: Q3
+    question: "prevalence: in realistic (radiative-MHD) chromospheric models, are the conditions for growth met over a significant volume?"
+disagreements:
+  - claims: ["K3cc2af4182:C2", "Kd285a92733:C1", "K7bd32d5ee5:C2", "Kbea2423e0b:C1", "Kcc512fb847:C3"]
+    relation: existence_vs_sufficiency
+    note: "The L2 refutations exclude global quasi-steady heating by large-scale resolved currents, while the L4 support claims show local heating where super-threshold drifts are imposed; L2 itself allows local action (Kd285a92733:C3)."
+  - claims: ["Kd285a92733:C2", "Kbea2423e0b:C1"]
+    relation: other
+    note: "C2 says FB-type heating is less efficient than direct Joule dissipation of the driving current; the PIC suite reports the instability adds ~50% to the zeroth-order frictional neutral heating, which is an enhancement on top of, not a replacement for, direct dissipation, so the two are compatible."
+  - claims: ["K7bd32d5ee5:C1", "Kcc512fb847:C2"]
+    relation: different_context
+    note: "Same line (L4); widespread predicted growth in one 2.5D snapshot versus sparse (~2%) growth in a plage model once heavy ions reduce the inferred electric field, so the difference is in the background model and E-field reconstruction, not an independent conflict."
+  - claims: ["K5b335ad6b0:C1", "K5b335ad6b0:C3", "Ka32d981afb:C1", "Ka811b39756:C4", "Kcc512fb847:C1"]
+    relation: different_variant
+    note: "Gradient-driven drift waves, funnel cross-field-drift slow/ion-cyclotron-range modes and current-less ion-acoustic instability in permeating plasma are different variants from the FB-type instability and do not contradict it."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Rated up because several independent lines with different methods (L2 analytic multi-fluid dispersion, L4 linear multi-fluid theory plus multi-fluid and 33-run PIC simulations that reproduce the linear growth within ~10%, L5 kinetic drift-wave rates, L1 multi-fluid funnel analysis) agree that growth is possible. Rated down for indirectness and lack of any observational test: all growth is conditional on drifts, gradient scales (1 m-1 km) or inflow speeds that are assumed, not measured, and every claim is untested."
+    decisive_claims:
+      - {claim: "Kbea2423e0b:C1", why: "Fully kinetic PIC suite over orders of magnitude in five chromospheric parameters shows growth, turbulent saturation and charged-species heating under super-threshold driving; the most direct nonlinear demonstration."}
+      - {claim: "K7bd32d5ee5:C1", why: "Linear theory cross-checked by a multi-fluid simulation (growth within ~7%) and applied to a radiative-MHD snapshot, giving meter-scale growth in cold regions."}
+      - {claim: "Kcc512fb847:C1", why: "5D parameter scan with an imposed-drift test establishes a concrete threshold (E/B ~1-3 km/s in the neutral frame) tied to ion thermal speeds, defining when growth occurs."}
+      - {claim: "K3cc2af4182:C1", why: "Independent group's analytic dispersion relation shows Coulomb collisions allow growth even for magnetized ions in the upper chromosphere, extending the regime."}
+      - {claim: "K5b335ad6b0:C1", why: "Independent kinetic calculation for a different variant (drift waves) also finds chromospheric growth, adding a different mechanism and method."}
+    outweighed_claims: []
+    would_change_if: "Measured chromospheric cross-field drifts / current densities at sub-km scales consistently below the ~1-3 km/s threshold, or radio scintillation searches for 0.1-3 m irregularities (K3cc2af4182:C4) returning negative results where currents are strong."
+    self_confidence: high
+    self_confidence_reason: "All lines point the same way on conditional growth and the claims are clear about their assumptions."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Global, quasi-steady chromospheric heating by large-scale (>=100 km) resolved currents: not sufficient (required currents ~50x observed). Local heating in cold, high-drift patches: occurs in simulations but its contribution to the chromospheric energy budget is unquantified."
+    evidence_certainty: low
+    certainty_reasons: "The negative global result rests on a single line (L2, two papers) using one semi-empirical atmosphere and a single observed-current benchmark, though the margin (~50x) is large and it was partly checked against measured currents. The positive local evidence (L4) is simulation-only with imposed or inflated currents, a single idealized multi-fluid run for heating, and no energy budget; rated down for indirectness and imprecision. No line provides a heating rate compared with chromospheric losses."
+    decisive_claims:
+      - {claim: "K3cc2af4182:C2", why: "Quantitative threshold-versus-height calculation shows the required current density far exceeds observed currents, a wide-margin comparison with measured data that excludes global quasi-steady heating."}
+      - {claim: "Kd285a92733:C1", why: "Same line extends the threshold analysis with electron thermal effects; even reduced thresholds still exceed observed large-scale currents."}
+      - {claim: "Kbea2423e0b:C1", why: "Shows the instability does heat electrons (+~4000 K) and heavy ions and raises neutral heating by ~50% over zeroth-order friction under super-threshold driving, establishing a real local heating channel."}
+    outweighed_claims:
+      - {claim: "Kcc512fb847:C3", why: "Speculative link between cold patches and missing heating with no heating estimate; both judges rate very_low."}
+      - {claim: "K5b335ad6b0:C3", why: "Excitation-below/damping-above coronal heating scenario is inferred from separate local growth-rate calculations with no flux or heating estimate."}
+      - {claim: "K7bd32d5ee5:C2", why: "Single idealized run with an imposed 5 A/m^2 current and no energy partition; neutrals, which dominate the mass, warm by only ~10 K."}
+      - {claim: "Kd285a92733:C2", why: "Relative-efficiency statement rests on order-of-magnitude reasoning, not a computed nonlinear heating rate; it nonetheless points the same way (not dominant)."}
+    would_change_if: "A measurement or realistic 3D model showing unresolved sub-km currents above threshold over a substantial chromospheric volume, combined with a nonlinear heating rate compared to radiative losses."
+    self_confidence: medium
+    self_confidence_reason: "I hesitated between refuted (for global heating) and depends_on_context, since the local contribution is simply unquantified."
+  - sub_question: Q3
+    verdict: depends_on_context
+    context_split: "Growth predicted at many cold locations when drifts are taken from one 2.5D radiative-MHD snapshot (K7bd32d5ee5:C1); only ~2% of the appropriate region when heavy ions are included in reconstructing E in a plage model (Kcc512fb847:C2)."
+    evidence_certainty: very_low
+    certainty_reasons: "Both results come from one line (L4) and post-process different 2.5D models; the outcome hinges on the electric-field reconstruction, which the authors say is likely underestimated; no observational constraint."
+    decisive_claims:
+      - {claim: "Kcc512fb847:C2", why: "Applies the linear theory directly to plage-model parameters with heavy ions included, the more complete reconstruction, finding sparse growth even with E scaled by 10."}
+      - {claim: "K7bd32d5ee5:C1", why: "Earlier snapshot analysis finding widespread growth in cold regions, showing sensitivity to model and ion composition (C+ drives, H+ suppresses)."}
+    outweighed_claims: []
+    would_change_if: "Higher-resolution 3D multi-fluid chromospheric models with self-consistent electric fields, or observational constraints on small-scale cross-field drifts."
+    self_confidence: medium
+    self_confidence_reason: "Only two dependent results with differing model inputs, so the split is clear but the weighting is uncertain."
+overall_note: "Kinetic (mainly Farley-Buneman-type) instabilities can grow in the cold chromosphere given super-threshold cross-field drifts, as shown by consistent theory and simulations from independent groups, but nothing is observed; they cannot supply global quasi-steady heating via resolved currents, and their local contribution and prevalence remain unquantified."

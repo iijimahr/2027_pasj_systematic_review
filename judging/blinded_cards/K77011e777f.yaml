@@ -1,0 +1,196 @@
+blind_id: K77011e777f
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: quiet Sun, 12 Mm box, corona at 3.5-5.5 Mm
+    parameters: self-consistent convective driving, no imposed footpoint motion
+  quantitative: true
+  hedge: suggest
+  statement: Convection-driven quiet-Sun fields produce a coronal reconnection heating event at a hyperbolic flux tube, with Joule heating ~5.4e17 J (nanoflare range) and temperatures up to 1.47 MK.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet Sun corona, pre-existing tangled field
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: The reconnecting arcade and twisted flux rope form gradually from pre-existing tangled field lines, possibly by an inverse cascade of magnetic helicity through smaller reconnection events.
+- id: C3
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@corona
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    region: this simulated event
+    parameters: over ~600 s turnover time
+  quantitative: false
+  hedge: assert
+  statement: The reconnecting structures are not formed by coherent flux emergence, ordered twisting/converging photospheric motion or flux cancellation; they need only long-lived photospheric roots.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: quasi-separatrix layer / HFT
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Current-sheet formation and null-less reconnection at the HFT agree phenomenologically with idealized line-tied zero-beta models; footpoint motions of any form can form current sheets at an HFT.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet Sun
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Reconnection is constant but strong heating occurs only after features store enough energy; the sum of many comparable events could contribute to overall quiet-Sun heating and may be ubiquitous.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Horizontally averaged Joule heating shows several impulsive events; strongest between t = 10800-11500 s at 3.5-5.5 Mm, with maximum temperature rising to 1.47 MK.
+  uncertainty: Single run; heating set by hyper-diffusion; no statistics over events.
+- id: E2
+  kind: simulation
+  statement: Joule heating integrated over 11200-11500 s and heights 4.5-6 Mm is ~5.4e17 J, comparable to nanoflare energies (~1e17 J).
+  uncertainty: Volume and time window chosen by authors.
+- id: E3
+  kind: simulation
+  statement: X-shaped current sheet with high J/B and two intersecting oval QSLs identify a horizontal weakly twisted flux rope and an arcade reconnecting with a nearly anti-parallel overlying horizontal field.
+  uncertainty: Field-line tracing depends on seeding; overlying field partly an artifact of periodic boundaries.
+- id: E4
+  kind: simulation
+  statement: Lagrangian markers show field lines tangled at t = 9669-10840 s, gradually ordering into arcade and flux rope by 11270 s, then reconnecting; large-scale twist forms by coalescence of smaller helical features.
+  uncertainty: Output cadence 10 s; markers assume frozen-in field.
+- id: E5
+  kind: simulation
+  statement: Photospheric Bz and vertical velocity 600 s apart show no large-scale emergence; main positive roots persist through the turnover time.
+  uncertainty: Qualitative visual comparison.
+premises:
+- id: P1
+  statement: Idealized line-tied coronal models show footpoint motions (shearing, rotation, convergence) expand loops until reconnection at QSLs/HFTs.
+  source: external
+- id: P2
+  statement: Co-rotating footpoint driving in plane-parallel loop simulations yields reconnection that transfers helicity to larger scales (inverse cascade).
+  source: external
+- id: P3
+  statement: Flux emergence and flux cancellation have been proposed to power chromospheric reconnection and coronal heating; quiet-Sun emergence rates have been measured.
+  source: external
+- id: P4
+  statement: Typical nanoflare energies are ~1e17 J.
+  source: external
+- id: P5
+  statement: Convection-driven field braiding causes coronal field lines to reconnect continually.
+  source: external
+assumptions:
+- id: A1
+  statement: Strong localized Joule heating marks dissipating current sheets and serves as a proxy for reconnection sites.
+- id: A2
+  statement: Box 12 Mm wide, 23 km resolution, -2.5 to 8 Mm; periodic horizontal boundaries; field reinitialized from potential extrapolation; LTE hydrogen.
+- id: A3
+  statement: Dissipation is via global plus localized hyper-diffusion, which regulates current-sheet formation and reconnection.
+- id: A4
+  statement: Lagrangian markers advected with the flow follow field lines (frozen-in), enabling time tracing.
+reasoning:
+- from:
+  - A1
+  - A2
+  - E1
+  - E2
+  - E3
+  - P4
+  to: C1
+  note: Joule heating localized at X-shaped HFT current sheet with temperature rise identifies reconnection heating in convection-driven model.
+- from:
+  - A4
+  - E4
+  - P2
+  to: C2
+  note: Ordering of tangled lines and coalescence of helical features resembles inverse helicity cascade; further evidence required.
+- from:
+  - E4
+  - E5
+  - P3
+  to: C3
+  note: No coherent emergence, no twisting or converging motions, roots persist.
+- from:
+  - P1
+  - E3
+  to: C4
+  note: Phenomenological similarity to idealized models.
+- from:
+  - P5
+  - E1
+  - E2
+  to: C5
+  note: Constant reconnection but heating peaks only after energy storage; generalization to ubiquity.
+predictions:
+- id: F1
+  statement: Quiet-Sun reconnection heating events not associated with coherent flux emergence should exist in observations; synthesized chromospheric and coronal EUV signatures will be compared to observations.
+  discriminates:
+  - flux_emergence
+  - magnetic_relaxation
+  observable: EUV/UV brightenings without coherent emergence or cancellation beneath
+diagnostics: []
+limitations:
+- by: author
+  statement: Periodic boundaries make the overlying horizontal field partly an artifact of cross-boundary loops.
+- by: author
+  statement: Reconnection is governed by hyper-diffusion; corks cannot follow reconnecting field lines directly.
+- by: author
+  statement: Inverse helicity cascade requires further evidence in a future study.
+- by: extractor
+  statement: Single event in a single small-box run; ubiquity and contribution to the global heating budget are not quantified.
+- by: extractor
+  statement: No energy flux into the corona (Poynting flux) or comparison to heating requirements is given.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

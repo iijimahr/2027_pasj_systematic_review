@@ -1,0 +1,201 @@
+blind_id: K6553c0ccb2
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: closed field of a simple low-lying active region (sunspot-like topology)
+    parameters: nondimensional ideal 3D MHD, numerical dissipation only, vortical driving inside PIL
+  quantitative: false
+  hedge: assert
+  statement: Slow vortical […] reconnection in the corona; reconnection is the assumed heating source (nanoflare paradigm).
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed loops near footpoints, low corona of active region
+    parameters: bottom 20% of half-loop; two location methods disagree
+  quantitative: true
+  hedge: suggest
+  statement: Reconnection in the simulation occurs preferentially near loop footpoints (bottom ~20% of the half-loop), lending some support to self-consistent heating localized near footpoints.
+- id: C3
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_instability
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed loops; prominence formation / coronal rain
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Footpoint-localized reconnection between closed loops would lead to thermal nonequilibrium, relevant to prominence formation and coronal rain.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: closed active-region loops
+    parameters: median reconnection angle ~2 deg; numerical resistivity
+  quantitative: true
+  hedge: suggest
+  statement: Reconnection angles are very small (median ~2 deg), smaller than the 10-30 deg needed to match observed heating; at 2 deg energy release is about five times below required losses, but the angle is not considered physically reliable.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: closed loops
+    parameters: loop lengths vary by factor 5-6
+  quantitative: true
+  hedge: suggest
+  statement: 'Reconnection appears agnostic to loop length: reconnecting field lines are sampled roughly in proportion to their prevalence, with no correlation between half-length and reconnection location.'
+evidence:
+- id: E1
+  kind: simulation
+  statement: Ideal 3D MHD simulation of a sunspot-like closed/open topology driven by 199 vortical photospheric cells within the PIL; two snapshots ~30 rotation cycles into driving, 14 time steps apart, 401x401 traced field lines.
+  uncertainty: No explicit resistivity; 384x384x128 grid; no adaptive refinement to thin current sheets; nondimensional units.
+- id: E2
+  kind: analysis
+  statement: Reconnecting field lines identified by comparing expected vs actual displacement of the driven footpoint (threshold alpha=3); about 15,000 reconnecting closed field lines found.
+  uncertainty: Results said not quantitatively different for other alpha; short field lines under-counted due to threshold; closed-open reconnection excluded.
+- id: E3
+  kind: analysis
+  statement: Both location methods (maximum bifurcation, minimum distance) give a median reconnection angle of about 2 degrees.
+  uncertainty: Individual-event angles from the two methods correlate only weakly; angle not expected to be physically meaningful given numerical diffusion.
+- id: E4
+  kind: analysis
+  statement: 'Reconnection locations along the half-loop: bifurcation method finds events throughout with peak near 0.1; minimum-distance method strongly concentrated even closer to footpoints; clear preference for bottom 20%.'
+  uncertainty: Locations from the two methods are uncorrelated event by event; cannot tell which footpoint (driven or undriven).
+- id: E5
+  kind: analysis
+  statement: Length distribution of reconnecting field lines matches that of all closed field lines, except a deficit of very short lines and lines near length 2 (box height).
+  uncertainty: Deficits attributed to threshold alpha and exclusion of closed-open reconnection.
+- id: E6
+  kind: simulation
+  statement: A large fraction of the photospheric field in the model is inclined from the vertical well beyond 10-20 degrees.
+  uncertainty: Qualitative description of a map.
+premises:
+- id: P1
+  statement: Small-scale reconnection converting magnetic to thermal energy (nanoflares) is thought to heat the corona.
+  source: external
+- id: P2
+  statement: Heating localized near the chromosphere evaporates plasma to the loop top, enhancing radiative cooling and triggering catastrophic cooling (thermal nonequilibrium), forming prominences or coronal rain.
+  source: external
+- id: P3
+  statement: The reconnection (shear) angle sets the efficiency and amount of energy released; 10-30 deg is derived by equating observed heating to photospheric Poynting flux, 45 deg for secondary tearing instability.
+  source: external
+- id: P4
+  statement: Average delay between reconnection events on a strand is about 100 s; canonical coronal energy loss rate 1e7 erg cm^-2 s^-1 is reproduced for a 10 deg angle.
+  source: external
+- id: P5
+  statement: The reconnection angle is argued to be similar to the inclination of the field from vertical at the photosphere.
+  source: external
+assumptions:
+- id: A1
+  statement: Line-tied footpoints moving only with imposed flows; any mismatch between expected and actual displacement is due to reconnection.
+- id: A2
+  statement: Interval between snapshots is short enough that each field line undergoes at most one reconnection event.
+- id: A3
+  statement: Reconnection occurs where the two reconnecting field lines are closest; grid size, current density and current-sheet width play no role.
+- id: A4
+  statement: Driving at one footpoint is energetically equivalent to driving both; location of reconnection likely insensitive to this.
+- id: A5
+  statement: Numerical diffusion enables reconnection; reconnection location (not angle) considered physically meaningful.
+- id: A6
+  statement: Only closed-closed reconnection considered; open field lines and closed-open reconnection excluded.
+reasoning:
+- from:
+  - E1
+  - P1
+  to: C1
+  note: Driven simulation shows energy injection and copious reconnection; heating by reconnection taken from the nanoflare paradigm, not computed (no thermodynamics of heating analyzed).
+- from:
+  - E2
+  - E4
+  - A1
+  - A2
+  - A3
+  - A5
+  to: C2
+  note: Identified reconnecting lines and their locations cluster near footpoints, interpreted as footpoint-localized heating.
+- from:
+  - C2
+  - P2
+  to: C3
+  note: Footpoint heating is a known ingredient of thermal nonequilibrium models, so the result is applied to prominence/rain formation.
+- from:
+  - E3
+  - P3
+  - P4
+  - P5
+  - E6
+  - A5
+  to: C4
+  note: Small measured angle inserted into energy scaling gives ~5x less energy than needed, but authors discount the angle because the model lacks physics to suppress reconnection.
+- from:
+  - E5
+  - E4
+  to: C5
+  note: Reconnecting-line length distribution follows the population and location shows no length dependence.
+predictions:
+- id: F1
+  statement: Higher-resolution simulations resolving thin current sheets are needed to verify the reconnection angle; if critical-angle suppression exists, angles should be larger.
+  discriminates:
+  - magnetic_reconnection
+  - plasmoid_formation
+  observable: reconnection angle distribution in high-resolution MHD
+diagnostics: []
+limitations:
+- by: author
+  statement: No kinetic scales resolved, no adaptive refinement; numerical resistivity cannot suppress reconnection until a critical angle, so angle is not reliable.
+- by: author
+  statement: Two location methods disagree event by event; methods are a proof of concept.
+- by: author
+  statement: Inability to suppress reconnection and driving concentrated in strong-flux region may artificially localize reconnection near footpoints.
+- by: author
+  statement: Applies only to closed field of a simple low-lying active region, not helmet streamers, jets or pseudostreamers; nondimensional units.
+- by: author
+  statement: Assumption of single reconnection per interval not rigorously tested.
+- by: extractor
+  statement: No energy equation with heating/conduction/radiation is analyzed; heating location is inferred from reconnection location only.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

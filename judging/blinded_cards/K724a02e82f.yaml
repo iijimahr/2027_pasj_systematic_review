@@ -1,0 +1,259 @@
+blind_id: K724a02e82f
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: mid- and high-latitude open field of a helmet streamer configuration, sub-Alfvenic region
+    parameters: broadband driver, periods 100-4000 s, max amplitude 9 km/s, 100 and 200 events
+  quantitative: true
+  hedge: assert
+  statement: Randomly driven Alfven waves form a time-variable cavity bounded by an Alfven-speed peak in which reflected backward waves reach large amplitudes; the cavity size is proportional to the dominant driver period and is not a cavity resonance.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: fast wind at mid- and high latitudes; slow wind at low latitudes unaffected
+    parameters: inside cavity, roughly 1-15 Rsun
+  quantitative: true
+  hedge: assert
+  statement: Large-amplitude backward waves in the cavity transfer energy to longitudinal motions by nonlinear coupling, giving an additional push to the wind via the ponderomotive force, mainly in fast wind at mid/high latitudes.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: mid/high latitudes
+    parameters: episodic localized broadband driver vs continuous monochromatic driver (previous study)
+  quantitative: false
+  hedge: assert
+  statement: Episodic, localized broadband wave trains heat and accelerate the solar wind more efficiently than continuous monochromatic waves launched uniformly from all latitudes; more events give stronger acceleration and heating.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed-field equatorial streamer region to fast wind at higher latitudes
+    parameters: 100 and 200 events; heating larger with 200 events
+  quantitative: true
+  hedge: suggest
+  statement: Backward Alfven waves couple nonlinearly to latitudinal motions that disrupt the hot dense closed-field region and transfer heat and mass poleward to the fast wind, raising its temperature.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: equatorial plasma sheet around 15 Rsun
+    parameters: breakups faint with 100 events, absent with 200 events
+  quantitative: false
+  hedge: assert
+  statement: Large-amplitude waves deplete plasma from the equatorial plasma sheet, suppressing plasmoid breakup and ejection; with 200 events breakups disappear.
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: open-field solar wind
+    parameters: turbulent cascade not resolved
+  quantitative: false
+  hedge: suggest
+  statement: The enhanced heating and acceleration in the model stem from large-scale wave interactions rather than turbulent dissipation, suggesting such processes may act even without a developed cascade.
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: slow wind band around current sheet
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: The broadening of the slow wind band around the current sheet may also arise from heat and mass transfer driven by nonlinearly coupled Alfven waves, rather than only the S-web picture; higher resolution is needed to verify.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Azimuthal velocity snapshots show an inner cavity with large-amplitude backward waves (peak around 120 km/s) and an outer region of lower-amplitude forward waves; cavity outer boundary near 20 Rsun at 35.6 hr, shrinking to about 16 Rsun at 66 hr.
+  uncertainty: single realization per driver; 2.5D axisymmetric
+- id: E2
+  kind: simulation
+  statement: Time-distance diagrams at 45 deg show the Alfven radius varying inversely with wave amplitude between about 10 and 13 Rsun; backward waves reverse beyond 10-15 Rsun.
+  uncertainty: not stated
+- id: E3
+  kind: analysis
+  statement: Power spectral density versus distance shows larger amplitudes near the Sun, higher amplitudes for low-frequency drivers, and a shift from white noise toward pink/red noise with distance.
+  uncertainty: power below 0.25 mHz attributed to numerical noise from finite run duration
+- id: E4
+  kind: simulation
+  statement: Radial velocity with waves exceeds the background (background reaches about 270 km/s by 25 Rsun); 200 events give stronger acceleration over longer distances; little acceleration at low latitudes.
+  uncertainty: not stated
+- id: E5
+  kind: simulation
+  statement: Azimuthal kinetic energy decreases with radius, implying an outward wave pressure force; radial kinetic energy dominates at 10 Rsun, and the latitudinal fraction grows with event number.
+  uncertainty: not stated
+- id: E6
+  kind: simulation
+  statement: Temperature with 100 events is slightly above background; 200 events give a significant increase; arc-shaped heat-wave patches propagate outward beyond 12 Rsun, absent with monochromatic driving.
+  uncertainty: not stated
+- id: E7
+  kind: simulation
+  statement: Alfven speed increases with wave activity, mainly because wave-induced acceleration lowers density via mass-flux conservation; magnetic field variations contribute little.
+  uncertainty: not stated
+- id: E8
+  kind: simulation
+  statement: Plasmoid breakups from the equatorial sheet near 15 Rsun occur in the background, fade with 100 events and vanish with 200 events; latitudinal velocity perturbations coincide with arch-shaped heating.
+  uncertainty: qualitative, from animations
+premises:
+- id: P1
+  statement: A peak in the Alfven speed in a gravitationally stratified open atmosphere reflects and traps long-period Alfven waves whose wavelength exceeds the density scale length.
+  source: external
+- id: P2
+  statement: Conservation of wave energy flux means slower backward waves (speed vA - Vr) must have larger amplitudes (wave shoaling).
+  source: general
+- id: P3
+  statement: The ponderomotive force from nonlinear Alfven wave coupling can accelerate solar wind plasma along the field.
+  source: external
+- id: P4
+  statement: Large energy fluxes from cavity resonances require a phase-coherent driver matched to resonator nodes and a fixed resonator over many periods.
+  source: external
+- id: P5
+  statement: Alfven waves with periods from minutes to an hour are observed in the corona, with amplitudes consistent with the adopted driver.
+  source: external
+- id: P6
+  statement: Backward waves reversed by flows can be negative energy waves, subject to Kelvin-Helmholtz and resonant flow instabilities.
+  source: external
+assumptions:
+- id: A1
+  statement: 2.5D ideal MHD in spherical coordinates with azimuthal symmetry, optically thin radiation and collisional/collisionless thermal conduction, from the coronal base to about 30 Rsun.
+- id: A2
+  statement: A prescribed artificial heating term decaying with radius maintains coronal temperatures and drives the background wind.
+- id: A3
+  statement: Inner boundary at the upper transition region with fixed temperature 5e5 K; the lower atmosphere is not modelled.
+- id: A4
+  statement: Driver is a superposition of azimuthal velocity events at random latitudes, start times, durations, periods (100-4000 s) and amplitudes up to 9 km/s, with latitudinal width ~18 deg.
+- id: A5
+  statement: Background is a dipole field stretched into a helmet streamer by the wind.
+- id: A6
+  statement: Periods below 100 s are excluded because they are poorly resolved and likely damped by kinetic effects.
+reasoning:
+- from:
+  - P1
+  - P2
+  - P4
+  - E1
+  - E3
+  - A4
+  to: C1
+  note: Random driving still produces large backward amplitudes in a variable cavity, so they arise from Alfven-speed-peak reflection plus shoaling, not phase-coherent resonance.
+- from:
+  - P3
+  - E4
+  - E5
+  - A1
+  to: C2
+  note: Higher Vr than background and decreasing azimuthal kinetic energy indicate wave pressure acceleration where backward waves are abundant.
+- from:
+  - E4
+  - E6
+  to: C3
+  note: Comparison with the earlier monochromatic run and between 100 and 200 events.
+- from:
+  - E6
+  - E8
+  - A5
+  to: C4
+  note: Latitudinal perturbations coincide with arch heating events; heat transported poleward.
+- from:
+  - E8
+  to: C5
+  note: Breakups diminish with event number; attributed to plasma depletion of the sheet.
+- from:
+  - A1
+  - E4
+  - E6
+  to: C6
+  note: Model has no resolved cascade, yet heating/acceleration occur.
+- from:
+  - E4
+  - C4
+  to: C7
+  note: Broader slow wind region with waves in Fig. 5.
+predictions:
+- id: F1
+  statement: Slow wind band broadening should arise from wave-driven heat and mass transfer; requires higher-resolution, larger-amplitude simulations to verify.
+  discriminates:
+  - wave_pressure
+  - interchange_reconnection
+  observable: angular width of slow wind around current sheet
+- id: F2
+  statement: The Alfven surface should move closer to the Sun during periods of high wave activity (10-13 Rsun range).
+  discriminates:
+  - wave_pressure
+  observable: Alfven radius versus transverse velocity amplitude
+diagnostics:
+- id: D1
+  quantity: Alfven wave power spectrum shape with distance
+  result: white driver spectrum evolves to pink/red noise, consistent with observed steepened coronal Alfven wave spectrum
+  discriminates:
+  - wave_reflection
+limitations:
+- by: author
+  statement: Small-scale turbulent cascade is not resolved.
+- by: author
+  statement: '[…] is not addressed; lower atmosphere not modelled.'
+- by: author
+  statement: Whether equatorial slow wind releases result from numerical diffusivity needs higher-resolution study with viscosity and finite resistivity.
+- by: author
+  statement: Amplitudes limited to 9 km/s and periods >=100 s by resolution; higher amplitudes may form shocks.
+- by: extractor
+  statement: Background wind is driven by an artificial heating term, so the wave contribution is measured relative to a prescribed heating; no quantitative energy budget of wave heating vs prescribed heating is given.
+- by: extractor
+  statement: 2.5D axisymmetry excludes azimuthal structuring and genuine 3D instabilities.
+missing: []
+overflow: []

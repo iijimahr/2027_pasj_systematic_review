@@ -1,0 +1,203 @@
+blind_id: K7bd32d5ee5
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- new_idea
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: colder regions of the chromosphere (weakly ionized, strongly magnetized electrons)
+    parameters: n_ion/n_neutral < 0.01; electron magnetization > 2; meter-scale wavelengths, ms timescales
+  quantitative: true
+  hedge: suggest
+  statement: A meter-scale electrostatic thermal Farley-Buneman-type instability, driven by cross-field drifts between charged fluids and neutrals, is predicted to grow throughout many of the colder chromospheric regions.
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: relatively cold chromospheric region (2D periodic box)
+    parameters: B = 10 G, imposed current 5 A/m^2, T ~ 4000-7000 K; e-, H, H+, C+ fluids
+  quantitative: true
+  hedge: suggest
+  statement: In the nonlinear, turbulent stage the instability heats all fluids through collisions that convert drift kinetic energy to thermal energy, most of which passes to neutrals; this supports a contribution to chromospheric heating.
+- id: C3
+  process:
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere as represented by single-fluid radiative MHD models
+    parameters: sub-grid (meter, millisecond) scales
+  quantitative: false
+  hedge: possible
+  statement: Because macro-scale single-fluid models do not resolve or include this instability, it may account for part of the missing heating and the too-cold temperatures and too-narrow line profiles of such models compared with observations.
+evidence:
+- id: E1
+  kind: theory
+  statement: Linear multi-fluid theory for cold-region parameters gives peak growth rate ~2440 s^-1 at wavelength 0.91 m, wave frequency 2.0e4 s^-1; wavevector direction shows both thermal and Farley-Buneman effects matter.
+  uncertainty: Assumes uniform background, electrostatic, k perpendicular to B; numerical root finding of 18th-order polynomial.
+- id: E2
+  kind: analysis
+  statement: Applying the linear theory to a 2.5D radiative MHD snapshot (x 50 Mm, z 0-1.1 Mm) predicts positive growth in many locations, correlated with colder temperatures; regions not satisfying assumptions are masked.
+  uncertainty: Underlying single-fluid model does not include the instability; conversion assumptions and neglected gradients may make predictions inaccurate.
+- id: E3
+  kind: analysis
+  statement: A finer wavevector sweep (24 magnitudes, 60 directions) in a sub-region gives the same unstable regions with slightly larger growth rates; electric fields in the macro model exceed 1000 V/m in places.
+  uncertainty: Single sub-region examined.
+- id: E4
+  kind: simulation
+  statement: 'The multi-fluid simulation reproduces linear growth: peak growth rate 6.6% below theory, |k| 9.6% smaller, direction 10.8 deg off; with 10x current and ion densities the discrepancy grows (11.6%, 7.4%, 14.7 deg), attributed to zeroth-order acceleration and heating.'
+  uncertainty: Remaining discrepancy from imposed-current background effects; magnetic perturbations < 1% of density perturbations; numerical diffusion small.
+- id: E5
+  kind: simulation
+  statement: 'Nonlinear heating: electron temperature overshoots +3000 K from 7000 K and settles ~1300 K above original; C+ peaks +1200 K, settles +400 K above the no-instability model; H+ +100 K peak, +30 K settled; neutrals ~+10 K.'
+  uncertainty: Single parameter set; nonlinear behavior may differ for other parameters; no-instability baseline is a linear extrapolation.
+- id: E6
+  kind: simulation
+  statement: 'Moderate transport: electron velocity parallel to E ends ~120 m/s below the no-instability model; perpendicular mean velocities change by ~5%; mean electric field rises from 8.9 to a peak 10.3 V/m and ends at 9.35 V/m.'
+  uncertainty: Single parameter set.
+- id: E7
+  kind: simulation
+  statement: Random-motion speeds (std of speed) settle at ~2500 m/s (electrons), ~750 m/s (C+), ~400 m/s (H+), ~4 m/s (neutrals) after overshoots.
+  uncertainty: Single parameter set; baseline is zero for unresolved models.
+- id: E8
+  kind: theory
+  statement: Recomputing growth with only H+ gives smaller growth peaked closer to k = 0; with only C+ gives larger growth at larger k; C+ drives and H+ suppresses the instability.
+  uncertainty: Similar densities and temperatures assumed.
+premises:
+- id: P1
+  statement: Observed chromospheric line profiles (e.g. Mg II) are wider than profiles synthesized from radiative MHD models.
+  source: external
+- id: P2
+  statement: Comparisons with UV and mm observations indicate model spicules are up to a few thousand degrees too cold, even with ion-neutral and non-equilibrium effects.
+  source: external
+- id: P3
+  statement: Convective neutral motions dragging collisionally demagnetized ions across the field, with electrons tied to the field, produce currents and electrostatic waves leading to Farley-Buneman instability and possibly heating.
+  source: external
+- id: P4
+  statement: Ion magnetization effects reduce the prevalence of the Farley-Buneman instability in the chromosphere.
+  source: external
+- id: P5
+  statement: Kinetic particle simulations showed temperature perturbations significantly affect the instability under chromospheric parameters (thermal variant), and C+ is among the most important ions.
+  source: external
+- id: P6
+  statement: Linear theory indicates a multi-fluid model may be sufficient to reproduce the thermal instability for chromospheric parameters.
+  source: external
+- id: P7
+  statement: In weakly ionized chromospheric regions Coulomb collisions are orders of magnitude smaller than collisions with neutrals.
+  source: external
+- id: P8
+  statement: Inversions of observations infer chromospheric microturbulence values comparable to the simulated random motions.
+  source: external
+assumptions:
+- id: A1
+  statement: Weakly ionized plasma with one neutral fluid that does not respond to perturbations; constant collision frequencies; Coulomb collisions neglected (turned off in simulation).
+- id: A2
+  statement: Electrostatic perturbations with k perpendicular to B and spatially/temporally uniform background (no gradients) in the linear theory.
+- id: A3
+  statement: Driving by an imposed current of 5 A/m^2 (about 10 times macro-model currents); linear theory unchanged if ion densities scale by the same factor.
+- id: A4
+  statement: 'Conversion of single-fluid output: all fluid temperatures equal, neutral velocity zero, charged velocities from ambipolar (Hall) drift, C+ density from photospheric abundance and statistical equilibrium ionization.'
+- id: A5
+  statement: Fluid models neglect ionization/recombination, thermal conduction and gravity; ideal gas for each species.
+- id: A6
+  statement: 2D periodic box with electrons, H, H+, C+ only; 2.5 cm grid, 512x512 cells; artificial hyperdiffusion at <=5 grid cells.
+reasoning:
+- from:
+  - P3
+  - P4
+  - P5
+  - P6
+  - E1
+  - E8
+  - A1
+  - A2
+  to: C1
+  note: Multi-fluid linear theory including thermal effects and arbitrary magnetization yields positive growth for cold-region parameters.
+- from:
+  - E2
+  - E3
+  - A4
+  to: C1
+  note: Applying theory to a radiative MHD snapshot finds growth widely in cold regions.
+- from:
+  - E4
+  - E5
+  - E6
+  - A3
+  - A6
+  to: C2
+  note: Simulation validated against linear theory then shows nonlinear collisional heating of all fluids above a no-instability baseline.
+- from:
+  - P1
+  - P2
+  - E2
+  - E5
+  - E7
+  - P8
+  to: C3
+  note: Models lack the instability yet are too cold and give too-narrow lines; instability regions coincide with cold regions; simulated heating and random motions point in the needed direction.
+predictions:
+- id: F1
+  statement: Instability-driven random motions should broaden chromospheric spectral lines.
+  discriminates:
+  - kinetic_instability
+  observable: nonthermal line broadening / microturbulence in cold chromospheric regions
+- id: F2
+  statement: Including the instability in macro-scale models (e.g. via modified collision frequencies / cross-field conductivities) should mitigate large electric fields and raise temperatures in cold regions.
+  discriminates:
+  - kinetic_instability
+  - ion_neutral_damping
+  observable: model-observation temperature and line-width comparison
+diagnostics:
+- id: D1
+  quantity: nonthermal line width / microturbulence
+  result: simulated random speeds ~2500 m/s (e-), ~750 m/s (C+), ~400 m/s (H+), consistent with inferred microturbulence
+  discriminates:
+  - kinetic_instability
+- id: D2
+  quantity: electron/ion vs neutral temperature (Ti/Te, Tn)
+  result: electrons +1300 K, C+ +400 K, H+ +30 K, neutrals +10 K after saturation
+  discriminates:
+  - kinetic_instability
+  - ion_neutral_damping
+limitations:
+- by: author
+  statement: Single-fluid macro model does not represent the instability; conversion assumptions and neglected gradients may make growth-rate predictions inaccurate.
+- by: author
+  statement: Imposed current ~10x too large for computational reasons; likely contributes to small linear-regime error.
+- by: author
+  statement: Nonlinear effects may differ for other parameters; quantifying impacts may require a suite of simulations over a wide parameter range.
+- by: author
+  statement: Instability growth in weakly magnetized/demagnetized electron regions at long wavelengths was masked and not analyzed.
+- by: extractor
+  statement: No volumetric heating rate or comparison to chromospheric radiative losses is given; the heating magnitude relevant to the real chromosphere is not quantified. Simulation lasts only ~8 ms.
+missing:
+- field: observational evidence
+  reason: not_stated
+overflow: []

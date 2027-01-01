@@ -1,0 +1,100 @@
+arrow: mode_conversion
+band: footpoint
+part: "2/3"
+split_line: {line: "L1", chunk: "2/2"}
+sub_questions:
+  - id: Q1
+    question: "existence: does mode conversion (acoustic/fast to slow, magnetic or Alfvenic; Alfven to slow/longitudinal) operate between the photosphere and the coronal base in at least some structures?"
+  - id: Q2
+    question: "sufficiency: does conversion in the lower atmosphere carry or redirect enough energy (or momentum) to matter for coronal heating, spicule lifting or wind driving?"
+  - id: Q3
+    question: "geometry dependence: does the efficiency of linear acoustic-to-magnetic/Alfvenic conversion depend on the angle between wave vector and magnetic field (field inclination, on- vs off-axis driving)?"
+  - id: Q4
+    question: "nonlinear variant: does nonlinear Alfven-to-slow (longitudinal) conversion produce chromospheric shocks that lift the transition region (spicules) or dissipate energy before it reaches the corona?"
+disagreements:
+  - claims: ["Ke50c215e50:C5", "Ke50c215e50:C4"]
+    relation: different_context
+    note: "No Alfven conversion with the driver on the sunspot axis (zero attack angle) versus weak Alfven conversion with an off-axis driver; both follow from the same geometric dependence."
+  - claims: ["Kdca46bca99:C5", "Kd365d771d7:C3", "Kd365d771d7:C1"]
+    relation: different_context
+    note: "Little acoustic-to-magnetic conversion in a vertical loop with field-aligned wave vector versus increasing conversion and kink-wave excitation for inclined tubes; the difference is inclination."
+  - claims: ["Ke50c215e50:C4", "Ke111bb465f:C1", "Ke111bb465f:C5"]
+    relation: different_context
+    note: "Inefficient (factor ~20 below slow flux) fast-to-Alfven conversion in a strong-field 3D sunspot versus efficient longitudinal-to-transverse conversion in a 1D open tube where beta crosses unity in the chromosphere; different structure, field strength and model dimensionality."
+  - claims: ["Kf5a2210aa2:C4", "Kd692c91140:C1"]
+    relation: different_context
+    note: "Nonlinear Alfven-to-slow conversion as a chromospheric loss reducing coronal flux (short periods / large amplitudes) versus the same conversion heating the corona in long, strongly expanding loops; different period/amplitude regime and location of conversion."
+  - claims: ["Keef557c1b8:C7"]
+    relation: other
+    note: "Hall-induced conversion is suggested but its expected Hall-parameter correlation is opposite to what is found, so the paper itself leaves this variant unconfirmed; it conflicts with no other claim directly."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Rated down because every claim in this part belongs to one line (L1), so there is no independent replication; most direct evidence is from idealized simulations (indirectness to the real Sun). The simulations do show conversion with internal diagnostics (flux partition across the equipartition layer, phase speeds, polarization) and one compares quantitatively with an analytic coefficient, which keeps it from very_low. Observational claims (power halos, pore power maps, plage phase relations, inverse-FIP patches) are only consistent with conversion and do not isolate it."
+    decisive_claims:
+      - {claim: "Ke50c215e50:C1", why: "3D nonlinear sunspot simulation shows the energy flux changing from fast/acoustic to field-aligned slow character across cS = vA, with slow-mode phase speed matching the local sound speed and amplitude following linear theory; a direct, internally diagnosed demonstration."}
+      - {claim: "Kd365d771d7:C3", why: "Simulated magnetic/(magnetic+acoustic) flux ratio rises with inclination and is concentrated in low-beta regions crossed by the waves, showing conversion at the equipartition layer in a multi-loop atmosphere."}
+      - {claim: "Kd365d771d7:C4", why: "Quantitative agreement (within 0.1 absolute or 40% relative) between simulated flux ratio and an analytic conversion coefficient; a cross-check between theory and simulation within the same study."}
+      - {claim: "Ke111bb465f:C1", why: "Controlled runs varying the longitudinal input show net longitudinal-to-transverse energy transfer and increased Alfvenic Poynting flux at the coronal base."}
+    outweighed_claims:
+      - {claim: "Kd9d57253c3:C1", why: "Power maps around a pore are consistent with a p-mode driver but conversion to fast modes is inferred, not shown."}
+      - {claim: "Ke498bf909d:C3", why: "Power-halo morphology and a 6 mHz phase feature are reproduced by a tuned reflection model; conversion layer and mode are not identified."}
+      - {claim: "K8c64f17f15:C2", why: "Noisy magnetic phase relations against idealized modes; the authors state definitive identification is not possible."}
+      - {claim: "Kd965b30c03:C1", why: "Composition pattern only compatible with a wave/ponderomotive picture; the conversion step is not probed."}
+      - {claim: "Kdca46bca99:C6", why: "Sausage-mode sequence explicitly inconclusive."}
+      - {claim: "Keef557c1b8:C7", why: "Hall-induced conversion not confirmed; the key correlation goes the wrong way."}
+    would_change_if: "Observations that resolve the equipartition layer and show no change of wave character (no magnetic/slow signal appearing above it) in inclined-field regions, or an independent group's simulations failing to reproduce the flux partition."
+    self_confidence: medium
+    self_confidence_reason: "Existence is clear within the simulations, but the single-line nature of this part makes the certainty rating the main judgement call."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Conversion to slow/acoustic modes is the dominant transmission route for high-frequency waves in strong-field sunspot umbrae (Ke50c215e50:C1) and conversion to transverse waves raises Alfvenic flux where beta crosses unity in the chromosphere (Ke111bb465f:C5); conversion to Alfven waves is inefficient for near-field-aligned or strong-field sunspot geometries (Ke50c215e50:C4, Kdca46bca99:C5). Whether converted energy heats the corona depends on loop length/expansion and on wave period and amplitude (Kd692c91140:C1, Kd692c91140:C2, Kf5a2210aa2:C4)."
+    evidence_certainty: very_low
+    certainty_reasons: "Rated down for single line, for model inputs (imposed drivers, 1D/1.5D geometry, phenomenological dissipation) rather than measured energy budgets, for judges flagging serious method concerns in the 1.5D loop survey, and for no observational test of the energy fluxes. No rating up: no independent method agrees quantitatively on a converted flux."
+    decisive_claims:
+      - {claim: "Ke50c215e50:C1", why: "Time-averaged flux budget showing the slow acoustic mode dominates the transmitted energy above cS = vA for frequencies above cut-off; quantitative within the model."}
+      - {claim: "Ke50c215e50:C4", why: "Off-axis run gives Alfven flux about 20 times below the slow flux, a direct (though decomposition-limited) efficiency estimate."}
+      - {claim: "Kdca46bca99:C5", why: "Flux ordering (hydrodynamic flux 10-100 times parallel Poynting flux) quantifies little magnetic conversion for a vertical loop."}
+      - {claim: "Ke111bb465f:C5", why: "Weak-field run with beta = 1 in the chromosphere more than doubles the mass-loss rate for the same input, linking conversion to a wind-relevant quantity, though from a single run pair."}
+      - {claim: "Kd692c91140:C1", why: "Parameter survey shows a >1 MK corona maintained via nonlinear conversion and shocks only in a narrow regime, framing sufficiency as conditional."}
+    outweighed_claims:
+      - {claim: "Kd692c91140:C2", why: "The exclusion of short/thin loops rests on a 1.5D uniform-heating model; one judge rates it low with a serious coherence concern, so it cannot generalize the cutoff."}
+      - {claim: "Kfb5846fba6:C3", why: "Twists propagate at Alfvenic speeds but the carried energy is not quantified."}
+      - {claim: "K225ff8a4da:C5", why: "Speculative, no evidence."}
+    would_change_if: "Multi-dimensional simulations with realistic, observationally constrained drivers that budget the converted energy flux reaching the coronal base, or observations measuring Poynting versus acoustic flux above the equipartition layer in different field geometries."
+    self_confidence: medium
+    self_confidence_reason: "The contexts are clearly different in the claims, but the split could be framed in several ways and the sufficiency evidence is thin."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Two different simulation setups (sunspot with on/off-axis driving; multi-loop atmosphere with inclination scan) plus a vertical-loop run agree on the direction of the dependence, and one compares with an analytic coefficient; rated down because all belong to line L1 and are idealized simulations without observational test."
+    decisive_claims:
+      - {claim: "Kd365d771d7:C3", why: "Inclination scan (0-30 deg) shows conversion rising with angle, mainly where waves cross beta = 1."}
+      - {claim: "Kd365d771d7:C1", why: "Kink waves appear only for inclined tubes and not for vertical field, a clear on/off test of geometry."}
+      - {claim: "Ke50c215e50:C5", why: "No Alfven conversion in any on-axis run, consistent with symmetry and theory; a clean null at zero attack angle."}
+      - {claim: "Kdca46bca99:C5", why: "Vertical loop with field-aligned wave vector shows almost no magnetic flux, matching the expectation for small attack angle."}
+    outweighed_claims: []
+    would_change_if: "Observations or simulations showing strong acoustic-to-magnetic conversion where the wave vector is field-aligned, or no inclination dependence in a broader parameter range."
+    self_confidence: high
+    self_confidence_reason: "The claims are mutually consistent and directly address the geometric dependence."
+  - sub_question: Q4
+    verdict: supported
+    context_split: ""
+    evidence_certainty: very_low
+    certainty_reasons: "Several simulation studies within line L1 produce slow shocks from nonlinear Alfven-wave conversion that lift the transition region, but the comparisons with observed spicules are qualitative (by eye, shape mismatch) and the dissipation attribution is not isolated; rated down for single line, indirectness and the lack of tested predictions."
+    decisive_claims:
+      - {claim: "Kf5a2210aa2:C3", why: "Simulation with an observed driver spectrum yields slow shocks lifting the transition region to a mean 4.7 Mm, partly compared with observed spicule heights."}
+      - {claim: "K70f5fc910b:C4", why: "Spicule height co-varies with slow-shock strength across field strengths, with tracked shock diagnostics."}
+      - {claim: "K70f5fc910b:C2", why: "Intermediate shocks identified by characteristic tracking in highly nonlinear torsional waves, showing chromospheric dissipation of Poynting flux."}
+      - {claim: "Kf5a2210aa2:C4", why: "Coronal flux drops for short periods or large amplitudes, consistent with chromospheric loss through conversion, though the cause is not isolated."}
+    outweighed_claims:
+      - {claim: "Ke111bb465f:C7", why: "Spicule link to converted Alfven waves is qualitative, with unexcluded alternatives."}
+      - {claim: "Kb578142cc8:C1", why: "Spicule lifting via slow shocks is shown, but the slow waves come from acoustic driving rather than Alfven conversion, so it bears on a different variant."}
+      - {claim: "K4ad4179a1a:C5", why: "Kink-to-fluting coupling raised only as a possibility, no evidence."}
+    would_change_if: "Observations correlating torsional Alfvenic power with spicule heights and slow-shock signatures, or simulations showing spicule heights insensitive to Alfven-wave nonlinearity."
+    self_confidence: medium
+    self_confidence_reason: "The variant is clearly simulated, but whether to call it supported versus insufficient hinges on how much weight to give model-internal evidence."
+overall_note: "In this part (all one author line), simulations consistently show mode conversion in the lower atmosphere at the equipartition layer, with efficiency set by field inclination and attack angle; how much converted energy matters for heating or spicules depends on geometry and wave regime and lacks independent observational tests."

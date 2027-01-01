@@ -1,0 +1,276 @@
+blind_id: Kfade984acf
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- review
+- simulation
+origin_type:
+- review
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: closed corona, active region (60x60x37 Mm box)
+    parameters: granulation-like horizontal driving of observed active-region magnetogram
+  quantitative: true
+  hedge: suggest
+  statement: Heating by field-line braiding driven by photospheric footpoint motions is a prime candidate for coronal heating, since 3D MHD box models driven this way reproduce observed emission measure, Doppler shifts and variability.
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region and low corona of simulated active region
+    parameters: lines below 5e5 K
+  quantitative: true
+  hedge: assert
+  statement: 'Transition-region line redshifts arise from the dynamic response to braiding energy input: partly expansion of the heated corona, partly chromospheric evaporation by low-lying heating and downward heat flux.'
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona above active regions, near magnetic neutral lines
+    parameters: plasma beta
+  quantitative: true
+  hedge: assert
+  statement: About 5% of the bright coronal plasma has beta > 1; these high-density, weak-field regions lie along magnetic neutral lines where strong currents heat the plasma and raise its density.
+- id: C4
+  process:
+  - from: magnetic_energy@chromosphere
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole open funnels
+    parameters: whirl-flow driving; injection ~10 Mm between C IV and Ne VIII formation heights
+  quantitative: false
+  hedge: suggest
+  statement: Reconnection between open and closed fields, driven by photospheric whirl flows, injects energy and plasma into open funnels and drives an outflow, supporting the interpretation that fast-wind plasma is injected around 10 Mm.
+- id: C5
+  process:
+  - from: magnetic_energy@chromosphere
+    arrow: interchange_reconnection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: ion_cyclotron_wave@corona
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open corona / coronal hole network
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: 'Reviewed idea: small-scale reconnection in network concentrations produces high-frequency Alfven waves that propagate upward and resonantly heat protons and heavy ions, driving the wind.'
+- id: C6
+  process:
+  - from: magnetic_energy@chromosphere
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal holes
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Even in quiet coronal holes, the assumption of a stationary magnetic configuration simply channeling a continuous outflow from the chromosphere is not justified; interactions between field structures must be included.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Synthetic DEM from the 3D MHD box (integrated over the active region) matches the observed quiet-Sun DEM (scaled by 2), including the rise below ~1e5 K, caused by numerous low-lying cool structures.
+  uncertainty: DEM inversion assumes ionization equilibrium, constant abundances and pressure; single time step.
+- id: E2
+  kind: simulation
+  statement: Average Doppler shifts of synthetic lines (two time steps 7 min apart) match the observed transition-region redshift trend below 5e5 K without fine-tuning; low-corona blueshifts are not reproduced.
+  uncertainty: Bars show standard deviation; upper boundary condition may cause missing coronal blueshift.
+- id: E3
+  kind: simulation
+  statement: RMS fluctuations of intensity and Doppler shift versus line formation temperature follow the observed trend after degrading resolution to match the space instruments.
+  uncertainty: Absolute rms values depend on spatial resolution; trend does not.
+- id: E4
+  kind: simulation
+  statement: Transition region is low-beta throughout; in the corona ~5% of the bright Mg X-emitting volume (which supplies ~90% of emission) has beta > 1.
+  uncertainty: not stated
+- id: E5
+  kind: observation
+  statement: Coronal-line blueshifts in coronal holes coincide with magnetic funnels but no systematic transition-region blueshifts are found there within instrumental uncertainty (~1-2 km/s), while expected outflow at C IV heights is ~1 km/s.
+  uncertainty: Doppler accuracy 1-2 km/s at resolution limit.
+- id: E6
+  kind: simulation
+  statement: 'Open-field box model with whirl-flow driving and plasma-neutral coupling: after open-closed reconnection, plasma below 1e5 K falls down and plasma above 1e5 K leaves through the top; downdrafts concentrate above magnetic concentrations.'
+  uncertainty: Simplified energy equation without heat conduction or radiative losses.
+- id: E7
+  kind: simulation
+  statement: Braiding-driven 3D model yields […] in a dynamic quasi-stationary state.
+  uncertainty: Grid down to 150 km; resistivity set by resolution.
+premises:
+- id: P1
+  statement: Plasma beta changes from above to below one between photosphere and corona, so granular motions shuffle magnetic field and restructure the upper-atmosphere field, inducing reconnection events.
+  source: general
+- id: P2
+  statement: Field-line braiding heats the corona as proposed in topological-dissipation theory.
+  source: external
+- id: P3
+  statement: MHD studies with different resolution and resistivity show energy deposition does not change significantly over accessible scales.
+  source: external
+- id: P4
+  statement: Heat conduction (strongly temperature dependent) acts as a thermostat; increased heating leads to chromospheric evaporation with little coronal temperature change.
+  source: general
+- id: P5
+  statement: Fast wind originates in coronal holes; strongest blueshifts are at network-lane intersections and coincide with strong network magnetic concentrations.
+  source: external
+- id: P6
+  statement: Only ~50% of quiet-Sun coronal field is rooted in network patches; photospheric connectivity cannot be determined at ~5 Mm and changes on minutes to days.
+  source: external
+- id: P7
+  statement: Earlier 1D loop and wind models used parameterized heating and failed to reproduce the DEM increase below 1e5 K.
+  source: external
+assumptions:
+- id: A1
+  statement: 'Closed-region box: potential field extrapolated from observed magnetogram, upper boundary potential (prevents open structures), Newtonian cooling keeps chromospheric temperature near a prescribed profile.'
+- id: A2
+  statement: Lower-boundary driving by Voronoi-tessellation flows mimicking granular velocity and vorticity spectra.
+- id: A3
+  statement: Spectral synthesis assumes ionization equilibrium and thermal line widths.
+- id: A4
+  statement: MHD-scale energy deposition approximates the smoothed result of unresolved micro-physical dissipation; resistivity is set by resolution.
+- id: A5
+  statement: Open-region model uses switch-on resistivity above a current-carrier velocity threshold and a simplified energy equation.
+reasoning:
+- from:
+  - P1
+  - P2
+  - A1
+  - A2
+  - A4
+  - E1
+  - E2
+  - E3
+  - E7
+  to: C1
+  note: Forward-modelled observables of a braiding-heated box match observations without tuning, taken as evidence for braiding heating; author notes other mechanisms might also match.
+- from:
+  - E2
+  - P4
+  to: C2
+  note: Flows in the model arise from braiding energy deposition; mechanism of redshifts read from model dynamics.
+- from:
+  - E4
+  to: C3
+  note: High-beta bright plasma located at neutral lines with strong currents.
+- from:
+  - P5
+  - E5
+  - E6
+  - A5
+  to: C4
+  note: Observed absence of TR blueshift motivates injection at ~10 Mm; open-closed reconnection simulation produces such injection.
+- from:
+  - P5
+  to: C5
+  note: Presented as an existing idea from prior 1D models; not tested here.
+- from:
+  - P6
+  - E6
+  - E5
+  to: C6
+  note: Constant photospheric reshuffling and reconnection contradict a stable funnel configuration.
+predictions:
+- id: F1
+  statement: Other heating mechanisms might reproduce the same average observables; they must be forward-modelled to the same observables to discriminate.
+  discriminates:
+  - braiding_thinning
+  observable: DEM, average Doppler shifts, rms intensity/shift fluctuations, line widths
+- id: F2
+  statement: Direct coronal magnetic field measurements at <=1 Mm resolution could detect the non-force-free reconfiguration predicted by the open-closed reconnection (furnace) model.
+  discriminates:
+  - interchange_reconnection
+  observable: VUV/radio spectro-polarimetric coronal magnetic field
+- id: F3
+  statement: Whether fast-wind outflow is continuous from the chromosphere or injected near 10 Mm requires Doppler measurements below ~1 km/s at C IV heights.
+  discriminates:
+  - interchange_reconnection
+  - mass_energy_advection
+  observable: transition-region Doppler shifts in coronal-hole funnels
+diagnostics:
+- id: D1
+  quantity: Differential emission measure below 1e5 K
+  result: 3D braiding model reproduces observed increase toward low temperatures, unlike 1D/2D models
+  discriminates:
+  - braiding_thinning
+- id: D2
+  quantity: Average Doppler shift vs line formation temperature
+  result: TR redshifts reproduced; coronal blueshift not reproduced
+  discriminates:
+  - braiding_thinning
+  - chromospheric_evaporation
+- id: D3
+  quantity: RMS fluctuations of line intensity and Doppler shift
+  result: match observed trend with temperature
+  discriminates:
+  - braiding_thinning
+- id: D4
+  quantity: Transition-region vs coronal Doppler blueshift in coronal-hole funnels
+  result: coronal blueshift in funnels, no systematic TR blueshift
+  discriminates:
+  - interchange_reconnection
+  - mass_energy_advection
+limitations:
+- by: author
+  statement: Other energy-input mechanisms might also reproduce the average observables; it remains to be seen.
+- by: author
+  statement: Energy dissipation occurs at scales far below MHD resolution; a fluid energy equation may not be properly definable; models must include a physical dissipation mechanism.
+- by: author
+  statement: Potential upper boundary prevents open structures and may explain missing coronal blueshifts.
+- by: author
+  statement: Open-region model lacks heat conduction and radiative losses and synthesized VUV emission; no final conclusion yet.
+- by: extractor
+  statement: Mostly a review of others' and the author's prior simulations; the heating mechanism in the braiding model is numerical resistivity, not a resolved process.
+missing: []
+overflow: []

@@ -1,0 +1,64 @@
+arrow: plasmoid_formation
+band: footpoint
+sub_questions:
+  - id: Q1
+    question: "existence: do current sheets in the photosphere, chromosphere and transition region tear into plasmoids (flux ropes / islands)?"
+  - id: Q2
+    question: "sufficiency: does plasmoid-mediated reconnection in the lower atmosphere release enough energy to matter for heating (local events such as UV bursts and small flares, and the wider energy supply)?"
+  - id: Q3
+    question: "variant: is the plasmoid instability what makes reconnection fast in the partially ionized lower atmosphere?"
+disagreements:
+  - claims: ["K8b58926854:C3", "Kda278c0fac:C1", "K4cf26d92b2:C1"]
+    relation: different_context
+    note: "Same line (L4): a photospheric case reaching only S ~2000 without islands in a strongly magnetized, small-scale sheet differs in scale and beta from the runs that find plasmoids from 400 km upward; the onset depends on Lundquist number and aspect ratio, so both hold."
+  - claims: ["Kdf40766078:C7", "K8b58926854:C1"]
+    relation: other
+    note: "The theoretical aspect-ratio argument is conditional on a conducting ion-electron layer surviving in weakly ionized plasma, whereas the simulation treats a strongly ionized sheet; no conflict, only an unverified precondition."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ''
+    evidence_certainty: moderate
+    certainty_reasons: "Independent lines with different methods agree: high-resolution H-alpha imaging of plasmoids in a ~2 Mm sheet with matching 2.5D simulation (L4), plasmoids observed in flare current sheets of jet sources (L5), transition-region explosive-event spectra reproduced by plasmoid simulations (L3), fully kinetic tearing in a chromosphere-like sheet (L3), and interface-layer tearing in radiative MHD (L2). Rated up for observation-model agreement across independent groups. Rated down because the direct observations are few events with blob identification by morphology, and the spectral evidence is indirect (consistent with plasmoids but not uniquely)."
+    decisive_claims:
+      - {claim: "K059bbf992d:C1", why: "Direct imaging of an X-shaped region with an elongated ~2 Mm current sheet and two ~150 km blobs moving along it, with magnetic connectivity from extrapolation and a partially ionized radiative simulation reproducing multiple plasmoids."}
+      - {claim: "K4aeca309f1:C5", why: "Independent observational line showing plasmoids in flare current sheets below rising minifilaments in two well-resolved events."}
+      - {claim: "K332aa05e1c:C1", why: "3D particle-in-cell run directly shows tearing break-up of the current sheet into multi-scale flux ropes, an independent kinetic method, though mapping to chromospheric conditions is assumed."}
+      - {claim: "K69033b91d4:C1", why: "Emerging-flux simulation with resolution study shows the sheet becomes plasmoid-unstable above 0.5 Mm at Lundquist numbers far above critical."}
+    outweighed_claims:
+      - {claim: "K235b46b978:C4", why: "Fragmentation is suggested but no tearing diagnostic is given and sheet widths are set by grid resistivity; it adds little either way."}
+      - {claim: "Kff1b77be31:C1", why: "Supports existence only conditionally (if the events are reconnection sites); the qualitative profile match does not identify plasmoids uniquely."}
+    would_change_if: "Higher-resolution observations showing that the moving blobs are not magnetic islands (e.g. density condensations or waves), or 3D partially ionized simulations in which lower-atmosphere sheets do not reach plasmoid-unstable aspect ratios."
+    self_confidence: high
+    self_confidence_reason: "All claims point the same way and the observational and model evidence is clearly described."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Supported for local, event-scale heating (UV bursts to ~1e5 K, small flares of 1e25-1e27 erg heating to MK, loop heating after plasmoid merging), where models give explicit heating budgets; not established for the wider energy supply to the corona, since no claim compares area- or time-averaged energy flux with heating requirements."
+    evidence_certainty: low
+    certainty_reasons: "Event-scale heating rests mainly on idealized 2.5D simulations from L4 (one source despite several papers) and one radiative MHD line (L2), with numerical resistivity and resolution affecting peak temperatures. Rated down for indirectness (no observed energy measurement), single-line dominance on heating partition, and imprecision. Rated up slightly because two independent model lines and one observational event (K059bbf992d) agree on heating associated with plasmoids."
+    decisive_claims:
+      - {claim: "Kb551358363:C2", why: "Radiative MHD run resolves tearing at interface current layers followed by plasmoid ejection and clusters of small flares of 1e25-1e27 erg heating plasma to 1-6 MK, an explicit event energy budget."}
+      - {claim: "K69033b91d4:C1", why: "Plasmoid coalescence heats plasma from several thousand K to ~1e5 K with resolution comparison, matching UV-burst temperatures and line widths."}
+      - {claim: "Kda278c0fac:C4", why: "Heating-term power densities show compression heating from plasmoid interaction dominates in the unstable stage at all simulated altitudes, identifying the heating channel."}
+      - {claim: "K4cf26d92b2:C1", why: "Parameter scan over heights and beta shows more plasmoids and stronger compression heating at low beta, coincident with kinetic-energy drops; same line as Kda278c0fac, so it reinforces rather than independently confirms."}
+    outweighed_claims:
+      - {claim: "Kdf40766078:C7", why: "Gives free energy per sheet area (~3-10 J m^-2) but is conditional on sheet survival and does not compute dissipated flux."}
+      - {claim: "K235b46b978:C4", why: "Intermittent heating is shown, but its attribution to plasmoids is not demonstrated."}
+    would_change_if: "Observational estimates of the occurrence rate and energy of plasmoid-mediated events integrated over the lower atmosphere, compared with chromospheric and coronal heating requirements; or 3D models showing the event heating is much lower than in 2.5D."
+    self_confidence: medium
+    self_confidence_reason: "Local heating is well documented in models, but deciding how far sufficiency extends required separating event-scale from global questions that the dossier does not address directly."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ''
+    evidence_certainty: low
+    certainty_reasons: "Model evidence for a sharp rise of reconnection rate after plasmoid onset comes from L4 (scale scan and multi-height runs) and is consistent with L2 (inflow ratio ~0.1) and L1 (tearing growth at ideal rates in a coronal-loop setting reaching the footpoint band). Rated down because the rate evidence is entirely idealized 2D/2.5D modelling with resistivity dependence, the strongest quantitative work is a single line, and observations (K059bbf992d:C1, Kff1b77be31:C1) lack an event-specific rate measurement."
+    decisive_claims:
+      - {claim: "K8b58926854:C1", why: "Systematic scale scan shows Sweet-Parker scaling before islands and a five-fold rate increase to ~0.035 after plasmoid onset, with sheet widths well above ion-neutral and ion inertial scales, and plasmoids rather than recombination controlling the rate."}
+      - {claim: "Kda278c0fac:C1", why: "Across heights from 400 to 2000 km, rate and inflow rise sharply after plasmoid instability in every case (rates ~0.03-0.07)."}
+      - {claim: "Kb551358363:C2", why: "Independent radiative MHD line finds fast reconnection (inflow/Alfven ~0.1) associated with tearing of interface layers."}
+      - {claim: "Kff1b77be31:C1", why: "Independent observational-modelling line: plasmoid simulations, unlike a single-site Petschek picture, reproduce bright cores with broad wings in Si IV explosive events; conditional and qualitative."}
+    outweighed_claims: []
+    would_change_if: "3D partially ionized or kinetic simulations showing that other effects (ambipolar thinning, Hall reconnection, recombination) set the rate independently of plasmoids, or observed inflow speeds in lower-atmosphere reconnection events inconsistent with plasmoid-mediated rates."
+    self_confidence: medium
+    self_confidence_reason: "No claim opposes the conclusion, but the support is concentrated in idealized simulations from one group."
+overall_note: "Plasmoid formation in lower-atmosphere current sheets is supported by both observation and independent simulations, and models consistently tie it to fast reconnection and to event-scale heating (UV bursts, small flares); its contribution to the overall energy supply is not quantified."

@@ -1,0 +1,390 @@
+schema_version: '0.2'
+card_id: 2026ApJ..1008..222X
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: resonant_absorption
+    to: kinetic_alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot chromosphere with sub-resolution km-scale filamentary structures
+    parameters: low beta me/mp < beta < 1; vA 20-200 km/s; kappa_perp ~1e-3 m^-1
+  quantitative: true
+  hedge: assert
+  statement: Alfven waves crossing the Alfven resonant surface in km-scale filamentary structures are converted to kinetic Alfven waves by resonant mode conversion, with amplitude efficiency about 0.01-0.1 increasing with height in the chromosphere.
+  loc:
+    sec: 3; 4
+    fig: 2b
+    eq: 1, 2
+    page: 5, 8
+  quote_sha256: b9210eaadd1af43ff001e4d62e14406dbc51b42975c2f6b345ca1059619909c6
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: resonant_absorption
+    to: kinetic_alfven_wave@chromosphere
+  - from: kinetic_alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot upper chromosphere and quiet chromosphere
+    parameters: kx rho_p = 0.5; required B_AW/B0 0.02-0.2% (sunspot), ~1.2% (quiet)
+  quantitative: true
+  hedge: assert
+  statement: In the partially ionized chromosphere, Coulomb-collisional ohmic dissipation of KAWs produced by mode conversion balances radiative cooling, requiring Alfven wave amplitudes well below those observed.
+  loc:
+    sec: 3; 4
+    fig: 2c, 2d
+    eq: 5, 6
+    page: 5-6, 8
+  quote_sha256: f6b5af21e84fa5f527c192c3d1f827f0a5ea85360153a0135d04e68324a2a1ba
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: resonant_absorption
+    to: kinetic_alfven_wave@corona
+  - from: kinetic_alfven_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active-region coronal loop tops and quiet corona
+    parameters: kx rho_p = 0.5, omega = 30 s^-1, efficiency ~0.15; required B_AW/B0 ~0.29% (loops), ~3.5% (quiet)
+  quantitative: true
+  hedge: suggest
+  statement: In the collisionless corona, electron Landau damping of mode-converted KAWs can compensate radiative losses in coronal loops and the quiet corona with Alfven wave amplitudes below observed values.
+  loc:
+    sec: 3; 4
+    fig: ''
+    eq: '7'
+    page: 7-8
+  quote_sha256: 4a685b126a077790d9bd210f45b387ca3a6bc7888777e5f6043399b9be2c846f
+- id: C4
+  process:
+  - from: kinetic_alfven_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loops
+    parameters: resonance omega/kz ~ vTe
+  quantitative: false
+  hedge: suggest
+  statement: Because KAW Landau damping requires the parallel phase speed to match the electron thermal speed, heating is spatially nonuniform, consistent with nonuniform loop temperatures; electrons are predominantly heated in the corona, both species in the chromosphere.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: 7-8
+  quote_sha256: 21f588c375b903d42a2942aa29236aba900d4c700cc0e24db21d1222bf0f6581
+- id: C5
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: resonant_absorption
+    to: kinetic_alfven_wave@corona
+  - from: kinetic_alfven_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: solar magnetic atmosphere, chromosphere to corona
+    parameters: 1-10% of AWs converted
+  quantitative: true
+  hedge: assert
+  statement: 'A unified framework: photospheric Alfven waves propagate upward, about 1-10% are converted to KAWs at resonant surfaces, and KAWs dissipate by collisions in the chromosphere and Landau damping in the corona.'
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '9'
+  quote_sha256: 75f0722d525930929680873dbb06d58a9eaa2459ddf786928ae555b3b4be39ed
+evidence:
+- id: E1
+  kind: theory
+  statement: Analytic electric field of the surface Alfven wave near the resonant surface and of the excited KAW (Airy function); KAW amplitude maximum at about 20 proton gyroradii from the resonant surface.
+  uncertainty: parameters alpha = 89.5 deg, kappa_perp rho_p = 1e-5, kz vA0/omega = 0.3, Te/Tp = 1
+  loc:
+    sec: 2; 3
+    fig: 2a
+    eq: 1, 2
+    page: 3, 5
+  quote_sha256: 5be0712aed908338fe6ed728567c70895748ea2d0d6050b0b9f031e0750ca24f
+- id: E2
+  kind: analysis
+  statement: 'Semiempirical sunspot atmosphere: B0 falls from ~1e3 to ~1e2 G in the chromosphere; vA rises from ~20 to ~200 km/s and to ~2000 km/s in the corona; beta from 0.3 to 0.002; density gradient nearly perpendicular to B (alpha ~ 90 deg).'
+  uncertainty: model profiles adopted from prior work; kappa_perp fixed at 1e-3 m^-1
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: '5'
+  quote_sha256: 01255c5e90682684b73c8debb41b681caac4c1bbac95116104806ad8aca3dfa1
+- id: E3
+  kind: analysis
+  statement: Mode-conversion efficiency rises monotonically from below 5% in the lower chromosphere (z < 1e6 m) to above 5% in the upper chromosphere.
+  uncertainty: not stated
+  loc:
+    sec: '3'
+    fig: 2b
+    eq: ''
+    page: '5'
+  quote_sha256: 8125d7d29c90e1cf3c1ca56520acc935cbfe188bc234b4d50ca24f78c799a19c
+- id: E4
+  kind: analysis
+  statement: 'Sunspot chromosphere: required AW field 0.02-0.2 G, i.e. B_AW/B0 0.02-0.2%, versus observed 5-10%.'
+  uncertainty: single parameter set kx rho_p = 0.5
+  loc:
+    sec: '3'
+    fig: 2c, 2d
+    eq: 5, 6
+    page: '6'
+  quote_sha256: 6317d30268169f878436525b27a23a89c55442636972456bca9e0ac8e6876e55
+- id: E5
+  kind: analysis
+  statement: 'Quiet chromosphere: cooling rate 0.027 erg cm^-3 s^-1 requires B_KAW ~6.6e-3 G and B_AW/B0 ~1.02% (table: ~1.2%), versus observed ~11.8%.'
+  uncertainty: efficiency taken as 0.066; observed fluctuation derived from velocity amplitude and assumed vA
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '6'
+    page: 6-7
+    table: '1'
+  quote_sha256: ebc89b512d552f2554cc2553014128618b77fef5594b3307613d48d61c50215f
+- id: E6
+  kind: analysis
+  statement: 'Coronal loop top: radiative loss 1.6e-3 erg cm^-3 s^-1 requires B_KAW ~0.112 G and B_AW/B0 ~0.29%, versus observed ~1%.'
+  uncertainty: typical parameters Tp=Te~3e6 K, n~5.3e9 cm^-3, B0~266 G; efficiency 0.15
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '7'
+    page: '7'
+    table: '1'
+  quote_sha256: 91bd80bb7fde5e155e5f6c42df9ec4165b062c63bbf82a4c8f93da46de9a4328
+- id: E7
+  kind: analysis
+  statement: 'Quiet corona: radiative loss 2.5e-5 erg cm^-3 s^-1 requires B_KAW ~0.026 G and B_AW/B0 ~3.5%, comparable to observed ~4%.'
+  uncertainty: typical parameters T~1e6 K, n~5e8 cm^-3, B0~5 G; observed fluctuation from 20 km/s velocity and assumed vA ~500 km/s
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '7'
+    page: '7'
+    table: '1'
+  quote_sha256: cb127393ef04abdbc36fc39b5423be2ab35d0977e7e57a37212fc770dba58e2c
+premises:
+- id: P1
+  statement: Alfven waves driven by photospheric turbulence carry enough energy into the corona to heat it; the problem is converting this energy into particle energy.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4
+    fig: ''
+    eq: ''
+    page: 1, 8
+  quote_sha256: a4229e6fb743d76c3df61cc2fd12e3e655f5e1e89fec4d0c81590373c85fa8cc
+- id: P2
+  statement: The solar atmosphere contains ubiquitous sub-resolution filamentary structures of about 1 km scale, inferred from radio scintillation and Stokes profile asymmetry.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: d13ec075e9de8fbece310158d566ccf43f4c0cc49290ea4a9e92af1468a795e0
+- id: P3
+  statement: Field-aligned currents driven by photospheric convection self-pinch into current-carrying filaments with steep transverse density gradients (Bennett pinch), filling factor 1e-1 to 1e-4.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: c163a5995871f776923a348687714c9b6cfc35945ed03aa3f47d790bb56ae4ae
+- id: P4
+  statement: In a nonuniform plasma, an Alfven wave at the resonant surface is converted into a KAW when finite gyroradius effects remove the singularity.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 07b6273d15b0df9c0656f82e02439c1c1e42a697dead4c4d3c7d52bea3683182
+- id: P5
+  statement: KAW heating via ohmic dissipation dominates in the partially ionized upper chromosphere and Landau damping in the corona; this can explain bright plages, sunspot upper-chromosphere heating and loop brightness.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 493aae18db4b5217c5a85272951cad9685dfa071274667cd4c049e9a1cca6a6a
+- id: P6
+  statement: 'Observed relative Alfven wave fluctuations: 5-10% in sunspot chromosphere, ~2.6 km/s velocities in quiet chromosphere, ~1% in loops, ~20 km/s in quiet corona.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: 6-7
+    table: '1'
+  quote_sha256: e16e269366feec9c7e563fee4116c2b676bc326a8e4b9f2f4e8290fdf95a2ad0
+- id: P7
+  statement: Near-Sun spacecraft observations show KAWs are prevalent in the near-Sun solar wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 8a56065866384f60c41d1c19aa799d6e8392085d702284dc686b66a72a9f1809
+assumptions:
+- id: A1
+  statement: Low-beta (me/mp < beta < 1), low-frequency (omega << proton cyclotron frequency) regime.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '2'
+    page: 3-4
+  quote_sha256: 3a050d855c9a69e9f1e15330f9d0126a6c3b56ccac0e1abdd9b702549859b014
+- id: A2
+  statement: Transverse density gradient kappa_perp ~1e-3 m^-1 from km-scale filaments; parallel gradients much smaller.
+  loc:
+    sec: 2; 3
+    fig: 1c
+    eq: ''
+    page: 3, 5
+  quote_sha256: cf588c2394e1459cd716cc97222ac936cfe5642bc34e423c78d9154fa4bf66c4
+- id: A3
+  statement: 'Heating balance: KAW heating rate set equal to the radiative cooling rate to derive required wave amplitudes.'
+  loc:
+    sec: '3'
+    fig: 2c
+    eq: 5, 6, 7
+    page: '5'
+  quote_sha256: 2661c557fd0c3683ddd067e27aad4db4043c823f98dacf4100d5e18e68debf40
+- id: A4
+  statement: Typical wave parameters kx rho_p = 0.5, omega = 30 s^-1, kz vA0/omega = 0.3, Te = Tp; chromospheric Alfven speed from total gas density.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: 5, 7
+  quote_sha256: 3a90f3a661fff52eb3132225fb88b237b1111924870563d86894c83715bade31
+- id: A5
+  statement: Maxwellian distributions; non-Maxwellian effects (anisotropy, beams) deferred.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: eb3e2a5698a12b81aed8412c98b75b25ce1f3afebc7502aaa199416185ed677a
+reasoning:
+- from:
+  - P2
+  - P3
+  - P4
+  - A1
+  - A2
+  - E1
+  - E2
+  - E3
+  to: C1
+  note: Analytic RMC fields evaluated on a semiempirical sunspot model with filament-scale gradients give the efficiency profile.
+- from:
+  - C1
+  - P5
+  - P6
+  - A3
+  - E4
+  - E5
+  to: C2
+  note: Required AW amplitude for heating balance compared with observed amplitudes in sunspot and quiet chromosphere.
+- from:
+  - P5
+  - P6
+  - A3
+  - A4
+  - E6
+  - E7
+  to: C3
+  note: Same balance using Landau damping heating rate and coronal radiative loss.
+- from:
+  - P5
+  to: C4
+  note: Resonance condition plus prior theory on electron vs proton heating.
+- from:
+  - P1
+  - C1
+  - C2
+  - C3
+  to: C5
+  note: Combines chromospheric and coronal estimates into unified scheme (Fig. 3).
+predictions:
+- id: F1
+  statement: Coronal heating by KAW Landau damping should be spatially nonuniform, localized where omega/kz ~ vTe, and should preferentially heat electrons in the corona.
+  discriminates:
+  - landau_damping
+  - ohmic_dissipation
+  observable: temperature distribution along loops; Te vs Ti
+diagnostics:
+- id: D1
+  quantity: relative Alfven wave magnetic fluctuation B_AW/B0
+  result: required 0.02-0.2% (sunspot chromosphere), ~1.2% (quiet chromosphere), ~0.29% (loops), ~3.5% (quiet corona) vs observed 5-10%, ~11.8%, ~1%, ~4%
+  discriminates:
+  - resonant_absorption
+  - landau_damping
+  - ohmic_dissipation
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '7'
+    table: '1'
+  quote_sha256: fbc3acf7f060145ea841b7463448f0bea4b7237d29ed7be3f6945a444db5ce1c
+limitations:
+- by: author
+  statement: Details of electron and proton heating by KAWs are left to future work.
+- by: author
+  statement: Non-Maxwellian distributions (anisotropy, beams) that affect conversion and heating are not included.
+- by: extractor
+  statement: Order-of-magnitude estimates with single typical parameter sets; no propagation/transmission losses or reflection of AWs between photosphere and corona are computed.
+- by: extractor
+  statement: Coronal mode-conversion efficiency (~0.15) is adopted rather than derived from a coronal profile; quiet-corona margin (3.5% required vs 4% observed) is small.
+- by: extractor
+  statement: Filament scale ~1 km and kappa_perp are inferred indirectly and fixed; results depend sensitively on them.
+missing: []
+overflow: []

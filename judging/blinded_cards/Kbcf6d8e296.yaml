@@ -1,0 +1,201 @@
+blind_id: Kbcf6d8e296
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal hole base (photosphere)
+    parameters: energy-containing transverse length scale of u^2 and b_t^2 fluctuations
+  quantitative: true
+  hedge: assert
+  statement: The characteristic energy-containing length of photospheric fluctuations in coronal holes is 600-2000 km, on average an order of magnitude below values adopted in turbulence-dissipation heating models; since the dissipation rate scales inversely with this length, it is a critical input for such models.
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: coronal hole, inter-granular lanes
+    parameters: transverse velocity fluctuations from feature tracking
+  quantitative: true
+  hedge: assert
+  statement: The averaged characteristic length of squared transverse velocity fluctuations is 1260±500 km and of squared transverse magnetic fluctuations 950±560 km; the velocity scale exceeds the magnetic one by 20-70%.
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: turbulent_cascade
+    to: convective_ke@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: coronal hole photosphere
+    parameters: parallel vs normal velocity correlation functions
+  quantitative: true
+  hedge: possible
+  statement: Parallel velocity correlation functions lie below normal ones at all scales, opposite to homogeneous isotropic hydrodynamic turbulence; this may reflect the magnetic field and/or anisotropy.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: coronal hole
+    parameters: spatial resolution dependence
+  quantitative: true
+  hedge: suggest
+  statement: Because the correlation function narrows with improving spatial resolution, the reported length scales may be regarded only as upper limits.
+- id: C5
+  process:
+  - from: convective_ke@photosphere
+    arrow: small_scale_dynamo
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: coronal hole photosphere
+    parameters: turbulent magnetic diffusivity, cross-helicity
+  quantitative: true
+  hedge: suggest
+  statement: The measured velocity and length scale give a turbulent magnetic diffusivity of about 500±200 km^2/s, implying photospheric cross-helicity at least five times larger than a previous estimate.
+evidence:
+- id: E1
+  kind: observation
+  statement: High-cadence (12-13 s), diffraction-limited granulation time series in two coronal holes (about 20 min and 2 h) from a ground-based 1.6 m telescope; transverse flows derived by local correlation tracking.
+  uncertainty: Tracking velocities underestimated by factor 2-3; correlation functions unaffected by constant factor; mean flows below 35 m/s.
+- id: E2
+  kind: analysis
+  statement: For u^2 the integral scale is 1770-2130 km, correlation length 660-1070 km, e-folding length 840-1460 km; all increase with accumulation time (2 to 20 min).
+  uncertainty: Averages 1890±120, 830±160, 1050±220 km.
+- id: E3
+  kind: observation
+  statement: Squared transverse field from space spectro-polarimeter quiet-Sun data (220×120 Mm) yields integral scale ≈1600 km, correlation length ≈640 km, e-folding ≈620 km.
+  uncertainty: Average 950±560 km; transverse data from quiet Sun, not coronal hole.
+- id: E4
+  kind: analysis
+  statement: Parallel correlation length of velocity components 800±160 km, normal 1310±280 km; Bp < Bn at all scales for all data sets.
+  uncertainty: As stated (standard deviations over T and both holes).
+- id: E5
+  kind: observation
+  statement: Comparison of LOS-field correlation functions for the same area from three instruments (pixel 0.5, 0.16, 0.098 arcsec) shows narrower functions and smaller lengths with better resolution.
+  uncertainty: Qualitative trend; three instruments.
+- id: E6
+  kind: analysis
+  statement: 'Sensitivity tests of tracking parameters: rms velocity 1.21 km/s for 13 s cadence vs 0.26 km/s for 65 s; 1.71 to 1.06 km/s for accumulation 2 to 20 min.'
+  uncertainty: No indication which accumulation interval is closest to the real value.
+premises:
+- id: P1
+  statement: Turbulent dissipation rate responsible for heating and solar wind acceleration in turbulence models is inversely proportional to the transverse energy-containing length at the coronal base.
+  source: external
+- id: P2
+  statement: Previous models adopted 3-30×10^3 km, based roughly on network spacing.
+  source: external
+- id: P3
+  statement: Photospheric magneto-convection generates MHD waves that carry energy from the coronal base outward and contribute to wind acceleration.
+  source: external
+- id: P4
+  statement: Alfvén waves are thought to be generated by rapid footpoint displacements driven by inter-granular flows, which are mostly associated with strong quiet-Sun fields.
+  source: external
+- id: P5
+  statement: Tests of correlation tracking on simulated granulation found velocities underestimated by about 2-3 times, with best performance near tau=1 and 10-30 s cadence.
+  source: external
+- id: P6
+  statement: For homogeneous isotropic hydrodynamic turbulence the parallel correlation function exceeds the normal one at all scales.
+  source: general
+assumptions:
+- id: A1
+  statement: Photospheric fluctuation scales are taken as the energy-containing scale at the coronal base used by turbulence models.
+- id: A2
+  statement: Quiet-Sun transverse field fluctuations represent those in coronal holes, as LOS correlation functions are similar in both.
+- id: A3
+  statement: Integral scale is cut at 5 Mm and sub-1-sigma pixels set to zero to suppress noise and adjacent features.
+- id: A4
+  statement: Tracking parameters are chosen to maximize detected velocities, focusing on inter-granular dynamics.
+- id: A5
+  statement: The three proxies (integral scale, correlation length, e-folding length) are treated as independent estimates of the characteristic length.
+reasoning:
+- from:
+  - P1
+  - P2
+  - A1
+  - E2
+  - E3
+  to: C1
+  note: Measured photospheric scales compared to model values; inverse dependence of dissipation rate makes the smaller scale important for heating efficiency.
+- from:
+  - E2
+  - E3
+  - A2
+  - A5
+  to: C2
+  note: Ratios of the three proxies for u^2 and b_t^2.
+- from:
+  - E4
+  - P6
+  to: C3
+  note: Observed Bp<Bn contrasts with isotropic expectation.
+- from:
+  - E5
+  - A2
+  to: C4
+  note: Resolution trend in LOS field, assumed to carry over to transverse field, implies upper limit.
+- from:
+  - E1
+  - E2
+  to: C5
+  note: Turbulent diffusivity estimated as u_rms l/3 and scaled to cross-helicity using external relations.
+predictions:
+- id: F1
+  statement: Improved instruments should yield smaller transverse magnetic length scales.
+  discriminates:
+  - turbulent_dissipation
+  observable: correlation length of squared transverse field at higher resolution
+diagnostics: []
+limitations:
+- by: author
+  statement: Transverse field fluctuations obtained for a quiet-Sun region, not the coronal holes where velocities were measured.
+- by: author
+  statement: Correlation-tracking velocities underestimated by 2-3 times; lengths depend on accumulation interval.
+- by: author
+  statement: Lengths are perhaps upper limits because of finite resolution.
+- by: author
+  statement: Comparison with tracking of magnetic elements is left for future work.
+- by: extractor
+  statement: No coronal or wave measurement; link to coronal heating is via model dependence only, not tested.
+- by: extractor
+  statement: Photospheric scales are applied to the coronal base without accounting for flux-tube expansion through the chromosphere.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

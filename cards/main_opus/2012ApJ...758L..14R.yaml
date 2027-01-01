@@ -1,0 +1,303 @@
+schema_version: '0.2'
+card_id: 2012ApJ...758L..14R
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: turbulent_cascade
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: magnetic_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: interface between closed loop and open (coronal hole) field threaded by strong unipolar field, no null points
+    parameters: reduced MHD; driving 0.5 km/s, scale ~15 Mm; loop length 600 Mm; ~1800 Alfven times
+  quantitative: true
+  hedge: suggest
+  statement: Photospheric shuffling of footpoints drives an MHD turbulent cascade that forms field-aligned current sheets where component reconnection occurs; near open-closed boundaries this produces continual stochastic interchange reconnection without neutral points.
+  loc:
+    sec: '4'
+    fig: 1-3
+    eq: 1-2
+    page: '5'
+  quote_sha256: b26ef6e7e6feefbcdcf4fc3bd45a4e9aadf9c584d754c6119faa8e436d7d2105
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: magnetic_energy@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: open-closed boundary
+    parameters: field lines starting within ~0.1 of 60 Mm from boundary
+  quantitative: true
+  hedge: assert
+  statement: The open-closed boundary becomes fractal and dynamic; field lines started near it have about 20% probability of changing connectivity, with an average boundary displacement of order the supergranular scale (~15 Mm).
+  loc:
+    sec: 3, 4
+    fig: 4, 5
+    eq: '3'
+    page: 4-5
+  quote_sha256: dc2ea50130323dd70dddec5f49aa273f408e4c01a03433b0cd3b6a296cd61e84
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: loop-coronal hole boundaries, fanlike open regions at active region edges; around heliospheric current sheet
+    parameters: qualitative extrapolation
+  quantitative: false
+  hedge: suggest
+  statement: Turbulent interchange reconnection can inject loop plasma along open-closed boundaries and adjacent fanlike regions, so slow wind may originate everywhere along such boundaries and diffuse around the heliospheric current sheet.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: e34da01491f7632f4cb2cd29d1c5f4908971e956939985f4f7432e3150080823
+evidence:
+- id: E1
+  kind: simulation
+  statement: After an initial linear growth, a nonlinear turbulent stage is reached at about 10 Alfven times, producing many dynamic field-aligned current sheets with reconnection; roughly half of those within a correlation length of the boundary encounter it.
+  uncertainty: Single run; grid 512x256x120; hyperdiffusion n=4.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '3'
+  quote_sha256: bc886d282d632f0043434522318a71a56140ce77a0899eac499adb655fb0fcbf
+- id: E2
+  kind: simulation
+  statement: 'Footpoint displacements of 12,800 field lines traced at 320 times: lines starting far from the boundary (x0 = 0.5, 1.5) never change connectivity; those at x0 = 0.9, 1.1 change with ~20% probability, with distributions narrower across the boundary.'
+  uncertainty: Statistics from 320 times x 40 points per x0; no error bars.
+  loc:
+    sec: '3'
+    fig: 3, 4
+    eq: ''
+    page: 3-4
+  quote_sha256: 0ebcfe7546b7377f2fa0e097c3cabcb3bdb976a22e317472d7da4d52f3905d09
+- id: E3
+  kind: simulation
+  statement: Mean square transverse displacement grows linearly with height (diffusive), with diffusion coefficients […], 1.5; fluctuations leak into the open region but are weaker there.
+  uncertainty: Computation not shown in figure.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '3'
+    page: '4'
+  quote_sha256: 4af2be5465e4e111446f3d8a53fcfa3bb4aff45b71ec528666bf8690dcf51ac2
+- id: E4
+  kind: simulation
+  statement: The boundary magnetic surface computed at a later time is fractal, like a pleated drape with folds; average excursion given by (2 D Lz)^(1/2).
+  uncertainty: Minor numerical tearing from small diffusivity.
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: '4'
+    page: 4-5
+  quote_sha256: 812c690568169f2686b4b9c5a3a575b838b080dd66d76a60b6a00b5fa81543ad
+- id: E5
+  kind: theory
+  statement: Estimates of quasi-linear and Bohm field-line random-walk diffusion coefficients are of the same order under reduced MHD ordering (b/B0 ~ 2% in closed region), so the spreading is expected to be of quasi-linear order.
+  uncertainty: Order-of-magnitude; full theory deferred.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: ca936fcad645a1e3f7b8e4de93d580aca9c5b4c3a0974b623c24d20ab7787006
+premises:
+- id: P1
+  statement: Simulations of the footpoint-shuffling coronal heating model show a turbulent cascade in unipolar closed fields with no nulls, continually forming and dissipating current sheets where sheared orthogonal components reconnect (nanoflares).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 6ed0a528437fe6ce5640499b3bc7742c96d5523be9d45cd2ebeb44889d482eb1
+- id: P2
+  statement: Slow wind composition (FIP ratios, charge states) resembles coronal loops while fast wind resembles the photosphere; interchange reconnection releases loop plasma and has been proposed as a primary slow wind source.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 60c72d8f4514d62b07d95569a806f875079fcc70aa4ba16ca6174e3958910d10
+- id: P3
+  statement: Outflows with loop composition are observed along fanlike open field at active region edges, linked to in situ slow wind, which cannot be explained by interchange at streamer apices.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 16a01dde0da5e81e8380299aed3f05d88cc422c3167266e02e79f3e98e5eb44f
+- id: P4
+  statement: Interchange reconnection is usually thought to occur at Y/X-type neutral points at streamer and pseudo-streamer apices.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 4
+    fig: ''
+    eq: ''
+    page: 2, 5
+  quote_sha256: 96ec2be01043999588b7d9cf566c6d9008db21a26c42ee8dfe05e2128cc52bf4
+- id: P5
+  statement: Magnetic field lines undergo random walk in turbulent fields.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 4429d058c37086b1ebf349ecf10b0db3d07cbd333155d92533e9c427d6145456
+- id: P6
+  statement: Low coronal resistivity means field lines are frozen except at very small scales, so small scales are needed for reconnection.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 4d15743e96de0adaf2b2c5bc810f193054266d5a39931043c461a2a953ab46ee
+assumptions:
+- id: A1
+  statement: Reduced MHD in Cartesian geometry with strong uniform axial field, uniform density, no curvature or expansion.
+  loc:
+    sec: '2'
+    fig: '2'
+    eq: 1-2
+    page: 2-3
+  quote_sha256: c1a006159f66719428a7ea3498c7d13addc5026ae8bf3cfc292e62eb5252c343
+- id: A2
+  statement: Photospheric motions applied only in the closed region; open region driven only by leakage; non-reflecting open top boundary.
+  loc:
+    sec: '2'
+    fig: '2'
+    eq: ''
+    page: 2-3
+  quote_sha256: 5f8e6964ebe2fbfce0fbb7f936a31132fbc08e5cac8100312871c1e60f8c526b
+- id: A3
+  statement: Line-tying and high conductivity so connectivity change implies reconnection; hyperdiffusion n=4.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: bc84ac15afee38f0b1f8d6932cfea82ee11eb5970714f418b72c96f73d4773e0
+- id: A4
+  statement: 'Changing connectivity from closed to open releases loop plasma to the wind (not simulated: no plasma transport in model).'
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: d62878c1a990c21182333a751ae3b40edbe957d5521701708e4234f37438b540
+- id: A5
+  statement: In realistic geometry, fanlike-region field lines expand super-radially and map to an extended region around the current sheet.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 65c2028cd18cda97efc5827b6c8ba88186e80fd021703d8be51b6c029b456d1d
+reasoning:
+- from:
+  - P1
+  - P6
+  - A1
+  - A2
+  - A3
+  - E1
+  to: C1
+  note: Shuffling-driven turbulence produces current sheets near the boundary; connectivity changes across a null-free boundary imply component interchange reconnection.
+- from:
+  - E2
+  - E3
+  - E4
+  - E5
+  - P5
+  to: C2
+  note: Field-line statistics and boundary-surface computation quantify connectivity change and fractal boundary.
+- from:
+  - C1
+  - C2
+  - P2
+  - P3
+  - P4
+  - A4
+  - A5
+  to: C3
+  note: Continual open-closed exchange along boundaries plus observed loop-composition outflows motivates slow wind sourcing along all boundaries and spread around the current sheet.
+predictions:
+- id: F1
+  statement: Slow wind with loop composition should originate all along loop-coronal hole boundaries, not only at streamer apices, and flows should diffuse away from the heliospheric current sheet.
+  discriminates:
+  - interchange_reconnection
+  observable: location of loop-composition outflows and spread of slow wind around current sheet
+- id: F2
+  statement: More realistic models with curvature and expansion should determine the relative importance of apex neutral-point and stochastic component interchange.
+  discriminates:
+  - interchange_reconnection
+  - magnetic_reconnection
+  observable: simulated reconnection rates at nulls vs. along boundaries
+diagnostics:
+- id: D1
+  quantity: plasma composition (FIP ratios, O7+/O6+) of slow wind vs. loops
+  result: used as motivating evidence that slow wind contains loop plasma; not computed in model
+  discriminates:
+  - interchange_reconnection
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: f66d34a3978a82cd234c6da0f73062f7d451e601b6f9571951c2e4f10bf90f8f
+limitations:
+- by: author
+  statement: Only a small volume of the interface is simulated; curvature, expansion and alternate boundary conditions are left for future work.
+- by: author
+  statement: Quantitative diffusion theory of connectivity change deferred to a later paper.
+- by: extractor
+  statement: No plasma density, temperature or outflow is computed (uniform density reduced MHD), so mass release into the wind is inferred, not simulated.
+- by: extractor
+  statement: Single run at one Reynolds number; dependence of connectivity-change probability on parameters not shown.
+missing:
+- field: energy budget of interchange release
+  reason: not_stated
+overflow: []

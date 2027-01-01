@@ -1,0 +1,256 @@
+blind_id: K5e0f8bfe70
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: unipolar region with parasitic polarity and coronal 3D null
+    parameters: rotational driver v0 = 1 km/s, period 240 s, ideal linear MHD, domain 0-10 Mm
+  quantitative: true
+  hedge: assert
+  statement: Vortex flows at the surface excite MHD waves, predominantly Alfvenic, that reach the corona and contribute significantly to the Poynting flux there.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: fan surface of a coronal 3D null
+    parameters: time-averaged over three wave periods
+  quantitative: true
+  hedge: assert
+  statement: Alfven wave energy flux accumulates on the fan surface of the null, because Alfven speed drops near the null and waves spread along the diverging fan field lines.
+- id: C3
+  process:
+  - from: fast_wave@corona
+    arrow: upward_propagation
+    to: fast_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: vicinity of coronal null point
+    parameters: driver with little fast-mode power
+  quantitative: true
+  hedge: assert
+  statement: Fast wave energy flux is refracted by the inhomogeneous Alfven speed and focused near the null point.
+- id: C4
+  process:
+  - from: fast_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: Alfven-acoustic equipartition layer surrounding the null
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: The sharp increase of slow wave energy flux near the null may result from mode conversion at the equipartition layer surrounding the null.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: phase_mixing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: spine and fan surface of coronal null
+    parameters: ideal MHD; resistivity not included
+  quantitative: false
+  hedge: suggest
+  statement: Alfven waves spreading along the fan create field gradients and strong currents at spine and fan; finite resistivity would dissipate this wave energy and heat plasma there.
+- id: C6
+  process:
+  - from: wave_unspecified@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: 3D null topology (null, spine, fan)
+    parameters: stochastically excited waves
+  quantitative: false
+  hedge: suggest
+  statement: Location of current accumulation depends on the driver's wave type; with stochastic convective excitation heating may occur at null, spine or fan.
+- id: C7
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: from prior realistic simulations
+  quantitative: false
+  hedge: assert
+  statement: Slow magneto-acoustic waves carry enough flux to heat the chromosphere but dissipate there by shocks and contribute little higher up; magnetic waves may heat the corona.
+- id: C8
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal null
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Enhanced magneto-acoustic energy flux and currents near nulls may be important for triggering jets and impulsive plasma flows.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D ideal MHD simulation of a stratified atmosphere (photosphere to 1 MK corona) with a potential null field; rotational driver at bottom; quasi-steady state reached after ~15 min of ~48 min run.
+  uncertainty: linear regime, small amplitude; transition region smoothed; no conduction or resistivity; 200x200x300 grid
+- id: E2
+  kind: analysis
+  statement: New field-line (Frenet-frame) wave decomposition gives velocity components for slow, fast and Alfven modes that match the flux-surface method on three flux surfaces.
+  uncertainty: small differences attributed to numerics (seed point number, integration step)
+- id: E3
+  kind: simulation
+  statement: On the surface far from the null, energy flux is shared between magneto-acoustic and Alfven waves with little fast-wave flux; on surfaces near spine/fan, Alfven flux and magnetic flux dominate.
+  uncertainty: time-averaged over three periods; normalized 'available' fluxes, restricted to low-beta parts
+- id: E4
+  kind: simulation
+  statement: On the surface closest to the null, sharp increase of slow and fast flux and of acoustic flux near s ~ 5 Mm, with a dip in Alfven flux.
+  uncertainty: surface does not cross the equipartition layer around the null
+- id: E5
+  kind: simulation
+  statement: Time-averaged current density shows strong buildup at the spine and fan surface but not at the null point.
+  uncertainty: ideal MHD; current is a proxy for heating location only
+premises:
+- id: P1
+  statement: Torsional surface motions propagate vorticity upward as torsional Alfven waves carrying substantial energy.
+  source: external
+- id: P2
+  statement: Incompressible Alfven waves need mode conversion, phase mixing or turbulent cascade to heat plasma.
+  source: external
+- id: P3
+  statement: Reconnection heating has been preferred because wave energy flux is often found insufficient to balance radiative losses.
+  source: external
+- id: P4
+  statement: Magnetic null points are expected throughout the chromosphere and corona from extrapolations, but are not directly observable.
+  source: external
+- id: P5
+  statement: Fast waves directed at a null are focused there and produce current accumulation at the null; Alfven waves accumulate at the fan surface.
+  source: external
+- id: P6
+  statement: Magneto-acoustic waves couple and undergo mode mixing where sound and Alfven speeds are comparable.
+  source: external
+assumptions:
+- id: A1
+  statement: Ideal MHD without resistivity, conduction or radiation; current density used as proxy for heating sites.
+- id: A2
+  statement: Small-amplitude monochromatic rotational driver (240 s period) mimics surface vortex flows.
+- id: A3
+  statement: Axisymmetric potential field with a parasitic polarity producing a single 3D null.
+- id: A4
+  statement: Mode-specific 'available' energy fluxes estimated as ram pressure times group speed, valid only in low-beta regions.
+- id: A5
+  statement: Absorbing top layer removes reflections; quasi-steady state balances driver input with damping.
+reasoning:
+- from:
+  - P1
+  - E1
+  - E3
+  - A2
+  - A4
+  to: C1
+  note: Decomposed fluxes show driver energy mainly in Alfven/magnetic flux reaching coronal heights.
+- from:
+  - E3
+  - E4
+  - P5
+  to: C2
+  note: Alfven flux dominant near fan and dips near null; interpreted via vanishing Alfven speed.
+- from:
+  - E4
+  - P5
+  to: C3
+  note: Fast flux rise nearest the null interpreted as refraction/focusing.
+- from:
+  - E4
+  - P6
+  to: C4
+  note: Slow flux rise near the null equipartition layer interpreted as mode conversion.
+- from:
+  - E5
+  - E3
+  - A1
+  - P2
+  to: C5
+  note: Currents at spine/fan co-located with Alfven flux spreading; resistive dissipation inferred.
+- from:
+  - E5
+  - P5
+  - A2
+  to: C6
+  note: Absence of null current vs earlier fast-wave-driven studies attributed to driver type.
+- from: []
+  to: C7
+  note: Stated from the authors' earlier realistic simulations, not this run.
+- from:
+  - E4
+  - E5
+  to: C8
+  note: Enhanced flux and currents linked to jets by citation.
+predictions:
+- id: F1
+  statement: The location of current accumulation (null vs spine/fan) depends on whether driven waves are fast-mode or Alfvenic.
+  discriminates:
+  - ohmic_dissipation
+  - mode_conversion
+  observable: heating sites in null topologies relative to wave polarization
+diagnostics: []
+limitations:
+- by: author
+  statement: Decomposition valid only for linear waves in low-beta plasma; fails near the null where beta > 1.
+- by: author
+  statement: Ideal MHD without resistivity; heating locations inferred from currents only.
+- by: author
+  statement: Single-frequency, small-amplitude driver; real convective excitation is broadband and stochastic; nonlinear effects not studied.
+- by: author
+  statement: Transition region smoothed; thermal conduction ignored.
+- by: extractor
+  statement: No heating rate or comparison of coronal Poynting flux with radiative/conductive losses is given; 'significant contribution' is not quantified against heating requirements.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

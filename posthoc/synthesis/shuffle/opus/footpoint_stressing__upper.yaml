@@ -1,0 +1,77 @@
+arrow: footpoint_stressing
+band: upper
+sub_questions:
+  - id: Q1
+    question: "existence: do footpoint motions stress the coronal field and build free energy that is then released (reconnection, Ohmic dissipation, turbulence) in coronal loops and at open-closed boundaries?"
+  - id: Q2
+    question: "sufficiency: does footpoint stressing inject and dissipate enough energy to heat active-region loops?"
+  - id: Q3
+    question: "variant: does quasi-static braiding on observable scales (or random granular-scale shuffling with a realistic diffusion constant) account for active-region loop structure and heating?"
+  - id: Q4
+    question: "regime: does long-timescale (DC-like) driving inject more Poynting flux and heating than short-timescale (AC-like) driving of the same amplitude?"
+disagreements:
+  - claims: ["Kda73f57b6b:C5", "K188c8d64ba:C1"]
+    relation: different_variant
+    note: "Kda73f57b6b:C5 rejects braiding on observable (> few arcsec) scales and a specific random-walk model, while K188c8d64ba:C1 favours a footpoint-shuffling reconnection scaling that does not require resolved braids."
+  - claims: ["Kda73f57b6b:C5", "Kf1ef36d745:C7"]
+    relation: different_context
+    note: "Kda73f57b6b:C5 estimates heating from random granular motions with D ~250 km^2/s in real AR loops, while Kf1ef36d745:C7 reports injected (not dissipated) Poynting flux for a slow random driver in a short idealized 10 Mm arcade with <5% heating efficiency; the two quantities and settings differ."
+  - claims: ["Kf4be55e7c8:C1", "Kf1ef36d745:C1"]
+    relation: other
+    note: "Both are DC-vs-AC comparisons from the same line (L3) and agree; listed only because their direction is 'compare'."
+  - claims: ["K086e78f5e3:C8"]
+    relation: different_variant
+    note: "Compares vortex arrangements and handedness of rotational driving, which changes storage versus steady turbulent release rather than conflicting with other claims."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Two independent simulation lines (L2 reduced MHD with shuffling and vortex drivers; L3 3D MHD arcade with random drivers) show stressing builds free energy and dissipates it, and an independent observational line (L4) finds loop heating scaling consistent with a shuffling-reconnection model; rated down because in simulations stressing is imposed by construction, because L4's discrimination is weak (poorly constrained beta, alternatives not excluded), and for missing conduction/radiation in L3."
+    decisive_claims:
+      - {claim: "K188c8d64ba:C1", why: "Only observational test: heating flux of 18 AR loops scales with base field and half-length as beta ~1, lambda ~-1, closest to the shuffling reconnection model among 17 models; lambda is well constrained, giving partly independent support."}
+      - {claim: "K9e678e2234:C1", why: "Reduced-MHD simulation shows shuffling drives a turbulent cascade into field-aligned current sheets with component reconnection, including stochastic interchange near open-closed boundaries."}
+      - {claim: "Kf1ef36d745:C8", why: "Shows that even short-timescale random driving produces DC-like stressing with currents and magnetic energy dominating kinetic energy, indicating stressing is generic to footpoint motion."}
+    outweighed_claims:
+      - {claim: "Kda73f57b6b:C5", why: "Refutes only specific variants (observable-scale braids, a given diffusion-constant model), not the existence of stressing; it bears on Q2/Q3."}
+    would_change_if: "High-resolution coronal observations showed no current build-up or no correlation between photospheric motions and coronal free energy, or a loop-scaling study with tighter beta excluded the stressing models."
+    self_confidence: medium
+    self_confidence_reason: "Existence is clear in models, but the only observational evidence is a weakly discriminating scaling fit."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Slow (long-timescale) random driving in a short idealized AR arcade injects Poynting flux comparable to, but slightly below, AR requirements, though dissipated heating is a small fraction; random granular shuffling with a realistic diffusion constant in real AR loops is estimated to give heating 10-40 times too small."
+    evidence_certainty: very_low
+    certainty_reasons: "Rated down for imprecision (single realisations, approximate benchmarks), for indirectness (injected flux rather than dissipated heating; AR requirement taken from elsewhere; analytical estimate from a premised diffusion constant), for missing conduction and radiation, and for each context resting on a single line."
+    decisive_claims:
+      - {claim: "Kf1ef36d745:C7", why: "Directly computes cumulative injected energy versus an AR requirement in a 3D MHD run; it is the only quantitative injection estimate, but the heating efficiency is <5%, so it supports injection more than heating."}
+      - {claim: "Kda73f57b6b:C5", why: "Quantitative energetic estimate that a specific random-walk shuffling model falls 10-40x short, backed by an observational constraint on resolved braids; decisive for that variant only."}
+    outweighed_claims:
+      - {claim: "K188c8d64ba:C1", why: "Fits the scaling of heating flux, not its absolute supply by stressing; it does not show that stressing provides the required energy."}
+    would_change_if: "Data-driven simulations with realistic photospheric velocities, loop lengths, conduction and radiation that computed the dissipated heating rate against measured AR losses."
+    self_confidence: low
+    self_confidence_reason: "I hesitated between contested and depends_on_context because the two lines differ in setting and quantity but point in opposite directions on sufficiency."
+  - sub_question: Q3
+    verdict: refuted
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Rated down for reliance on a single line, a single soft X-ray image subject to projection and resolution limits, and a premised diffusion constant; not lower because the observational limit on visible braids and the independent energetic estimate both point the same way."
+    decisive_claims:
+      - {claim: "Kda73f57b6b:C5", why: "Soft X-ray imaging shows threads co-aligned within a few degrees with no braiding on > few arcsec scales, and a realistic-diffusion random-walk model yields 10-40x too little heating, rejecting both variants."}
+    outweighed_claims: []
+    would_change_if: "Higher-resolution imaging revealing braided threads on resolvable scales, or measurements of footpoint diffusion constants substantially larger than assumed."
+    self_confidence: medium
+    self_confidence_reason: "The refutation is narrowly scoped and from one line, but no claim in the dossier opposes it."
+  - sub_question: Q4
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Two papers but one line (L3), so a single source; matched-amplitude runs at three timescales show a consistent trend; rated down for missing gravity, conduction and radiation, a single realisation, possible underestimate of AC dissipation, and no observational test."
+    decisive_claims:
+      - {claim: "Kf1ef36d745:C1", why: "Controlled comparison at equal driver amplitude: the 300 s driver gives almost an order of magnitude more heating than the 15 s driver."}
+      - {claim: "Kf4be55e7c8:C1", why: "Same line, resistive runs reach higher temperatures and thermal line widths under DC driving; confirms within the model but not independent."}
+    outweighed_claims:
+      - {claim: "Kf4be55e7c8:C5", why: "Notes that intensity alone may not distinguish AC from DC heating; this bears on observability, not on which injects more."}
+    would_change_if: "Simulations with full energy equation and resolved AC dissipation (phase mixing, resonant absorption) showing comparable heating, or Doppler-frequency observations (as proposed in Kf4be55e7c8:C5) indicating AC-dominated driving."
+    self_confidence: medium
+    self_confidence_reason: "Result is clear within the model, but its generality is limited by the single line and simplified physics."
+overall_note: "Footpoint stressing operating in the corona is supported by simulations and a weakly discriminating loop-scaling observation, and slow driving outperforms fast driving in one line's models; whether it supplies enough heating for active regions is unresolved, and quasi-static braiding on observable scales is disfavoured."

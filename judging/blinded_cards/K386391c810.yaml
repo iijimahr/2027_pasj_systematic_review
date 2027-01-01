@@ -1,0 +1,205 @@
+blind_id: K386391c810
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region spicules at the equatorial limb (AR border)
+    parameters: 0-4200 km above limb; 2-8 mHz
+  quantitative: true
+  hedge: assert
+  statement: Active-region spicules carry Alfvenic wave energy flux of about 1.8-11.2 kW m^-2, sufficient to heat the (localized) corona to multi-million degrees.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region spicules
+    parameters: estimated flux vs ~1e6 erg cm^-2 s^-1 requirement
+  quantitative: true
+  hedge: assert
+  statement: The estimated wave energy flux in active-region spicules is sufficient to accelerate the solar wind.
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region border, slow wind source
+    parameters: filling factor 0.01, upward speed 20-30 km/s
+  quantitative: true
+  hedge: assert
+  statement: Spicule upward mass flux is 10-60 times the solar wind mass loss, so only about 0.02-0.1 of spicule mass needs to escape; spicules can balance the slow solar wind mass loss.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region edges
+    parameters: periods 2-8 min
+  quantitative: false
+  hedge: suggest
+  statement: Active-region outflows/upflows, which share the 2-8 min periods found in spicule oscillations, may represent heated and accelerated spicules.
+- id: C5
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: upward_propagation
+    to: wave_unspecified@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region spicules
+    parameters: coherence ~3-min (5.5 mHz); phase speeds 250-425 km/s
+  quantitative: true
+  hedge: assert
+  statement: Spicule intensity oscillations are coherent between heights and propagate upward with phase speeds of 250-425 km/s increasing with height.
+evidence:
+- id: E1
+  kind: observation
+  statement: Fourier power spectra of limb Ca II H intensity at four heights (up to ~4200 km above the limb) peak at 2-8 mHz; power decreases with height; wavelet analysis gives similar dominant frequencies.
+  uncertainty: Shown for selected time slices (e.g. one example row); one 56-min data set at 8 s cadence; no error bars given.
+- id: E2
+  kind: analysis
+  statement: Wavelet coherency between adjacent heights shows coherent oscillations at about 5.5 mHz (3 min); conclusions instead state about 3.5 mHz.
+  uncertainty: Coherency threshold 75%; internal inconsistency between 5.5 and 3.5 mHz.
+- id: E3
+  kind: analysis
+  statement: Phase differences at maximum coherency give mean phase speeds of 250, 350 and 425 km/s between successive height pairs.
+  uncertainty: Means over all time slices; spread not stated.
+- id: E4
+  kind: analysis
+  statement: Energy flux from F = rho v^2 V_A / 2 with V_A taken equal to the phase speeds, amplitude 20-30 km/s and density from prior work gives 1.8-11.2 kW m^-2 (1.8-11.2e6 erg cm^-2 s^-1).
+  uncertainty: Amplitude and density are adopted from other studies, not measured here; phase speed assumed equal to Alfven speed.
+- id: E5
+  kind: analysis
+  statement: Upward spicule mass flux, with filling factor 0.01 and upward speed 20-30 km/s, is roughly 3e-10 to 2e-9 g cm^-2 s^-1, 10-60 times the solar wind mass flux of about 3e-11 g cm^-2 s^-1.
+  uncertainty: Filling factor taken from a textbook count of spicules; exponents garbled in extracted text; ratio stated as 10-60 and 10-66 in different places.
+premises:
+- id: P1
+  statement: Coronal heating requires about 200-2000 W m^-2 in active regions, 10-200 W m^-2 in quiet Sun and 5-10 W m^-2 in coronal holes.
+  source: external
+- id: P2
+  statement: Heating the quiet corona and/or driving the solar wind needs an energy input of order 1e6 erg cm^-2 s^-1.
+  source: external
+- id: P3
+  statement: Transverse spicule motions are Alfvenic (mixed kink/Alfven) waves; the term Alfvenic is adopted.
+  source: external
+- id: P4
+  statement: The slow solar wind may originate from active region boundaries, and outflows at AR edges are candidate slow wind sources.
+  source: external
+- id: P5
+  statement: Type I spicules dominate in active regions and are driven by magnetoacoustic shocks from leaked photospheric oscillations and flows.
+  source: external
+- id: P6
+  statement: Solar wind mass flux is about 3e-11 g cm^-2 s^-1.
+  source: external
+assumptions:
+- id: A1
+  statement: The measured intensity phase speed equals the Alfven speed in the energy flux formula.
+- id: A2
+  statement: Half of spicules move upward and half of the material flows upward; spicule filling factor is 0.01.
+- id: A3
+  statement: Observed intensity oscillations are interpreted as Alfvenic waves for the energy flux estimate.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  to: C5
+  note: Coherent oscillations at multiple heights with phase delays imply upward propagation.
+- from:
+  - E3
+  - E4
+  - A1
+  - A3
+  - P3
+  - P1
+  - P2
+  to: C1
+  note: Estimated Alfvenic flux exceeds published coronal heating requirements; dissipation mechanism not specified.
+- from:
+  - E4
+  - P2
+  to: C2
+  note: Flux exceeds the ~1e6 erg cm^-2 s^-1 requirement for wind driving; acceleration mechanism not specified.
+- from:
+  - E5
+  - A2
+  - P6
+  - P4
+  to: C3
+  note: Upward spicule mass flux exceeds solar wind loss by 10-60 times.
+- from:
+  - E1
+  - P4
+  to: C4
+  note: Period similarity between spicule oscillations and AR outflows.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: phase speed from cross-height phase difference
+  result: 250-425 km/s increasing with height, of the same order as prior AR transverse disturbance speeds (~600 km/s).
+  discriminates:
+  - upward_propagation
+- id: D2
+  quantity: coherence spectrum of intensity oscillations between heights
+  result: coherent at ~3-min period
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Flux estimates are uncertain, e.g. spicule birthrate/number depends on resolution, instrument and viewpoint.
+- by: extractor
+  statement: Wave amplitude and density are borrowed from other studies; Alfven speed is set equal to the measured intensity phase speed, so the energy flux is not independently measured.
+- by: extractor
+  statement: Intensity oscillations (likely compressive) are interpreted as Alfvenic waves without measuring transverse motions in this paper.
+- by: extractor
+  statement: No dissipation or acceleration mechanism is identified; sufficiency is argued only by flux comparison.
+- by: extractor
+  statement: Inconsistent coherence frequency (5.5 vs 3.5 mHz) and mass flux ratio (10-60 vs 10-66) within the paper; single data set.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

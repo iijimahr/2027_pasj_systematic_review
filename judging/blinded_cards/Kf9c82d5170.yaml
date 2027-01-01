@@ -1,0 +1,252 @@
+blind_id: Kf9c82d5170
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: global corona, closed-field regions
+    parameters: P/|B| ~ 1.1e6 W/(m2 T) at photosphere; L_perp sqrt|B| = 50-100 km T^1/2; Kolmogorov cascade
+  quantitative: true
+  hedge: assert
+  statement: A photospheric Alfven-wave Poynting flux proportional to |B| plus nonlinear dissipation of isotropic Kolmogorov turbulence reproduces in detail the unsigned-flux-based ad hoc heating function for closed-field regions, including a dissipation length near 40 Mm.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal holes (1-2.5 Rsun) vs closed-field regions
+    parameters: same boundary Poynting flux; C_refl = 0.01-0.1
+  quantitative: true
+  hedge: suggest
+  statement: The weaker heating in coronal holes arises from reduced turbulent cascade rate in strongly imbalanced turbulence (few inward waves), so only a few percent of the Poynting flux is absorbed below 2.5 Rsun, giving colder coronal holes.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open field
+    parameters: reflection coefficient C_refl ~ 0.01-0.1
+  quantitative: true
+  hedge: assert
+  statement: Inward waves needed for cascade in open regions arise from non-WKB partial reflection of outward waves; dissipation of the dominant wave is controlled by the minor counter-propagating wave amplitude, floored by a reflection coefficient.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: global corona to 20 Rsun, CR2107
+    parameters: Alfven turbulence as only energy/momentum source
+  quantitative: true
+  hedge: assert
+  statement: A global 3D model with Alfven wave turbulence and its dissipation as the only energy and momentum source, without ad hoc heating, produces bimodal wind (~600 and ~300 km/s) and reproduces observed EUV morphology with no significant loss of quality.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: coronal hole boundaries vs centers
+    parameters: C_refl = A f_exp^delta (proposed)
+  quantitative: false
+  hedge: suggest
+  statement: Making the reflection coefficient depend on expansion factor (larger for bent lines and near hole boundaries with sharp density gradients) could reproduce slow wind from coronal hole boundaries via higher wave absorption.
+- id: C6
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: heating decay length ~0.6 Mm for T0 = 2e4 K
+  quantitative: true
+  hedge: speculate
+  statement: Chromospheric heating must come from a local mechanism, presumably absorption of shock-forming magnetoacoustic waves; it cannot be supplied from the corona by conduction, which is very low at chromospheric temperatures.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Derivation: with P proportional to |B| at the photosphere and full deposition, total heating scales linearly with unsigned flux; along flux tubes heating e = (P/|B|)|B| exp(-integral dl/L)/L, recovering e proportional to |B| or exponential envelopes.'
+  uncertainty: Assumes waves propagate only along flux tubes and all wave energy deposited in closed regions.
+- id: E2
+  kind: analysis
+  statement: 'Several independent prior models/observations give consistent P/|B|: lower bound ~7e5 W/(m2 T), X-ray scaling estimate ~1.1e6 W/(m2 T), corresponding to ~15 km/s turbulent velocity at the top of chromosphere; another wave model gives 0.5-1.0e6.'
+  uncertainty: Lower bound neglects losses; observed oscillation velocities not Poynting flux; X-ray to total power factor 1-2e-2 assumed.
+- id: E3
+  kind: theory
+  statement: Estimated dissipation length at coronal base L ~ 40 Mm x sqrt(VA/400 km/s), close to ad hoc 40 Mm for VA ~200-500 km/s.
+  uncertainty: Depends on Hollweg-type correlation length scaling constant 50-100 km T^1/2.
+- id: E4
+  kind: simulation
+  statement: Global 3D MHD simulation of CR2107 with synoptic magnetogram boundary to 20 Rsun gives fast wind ~600 km/s and slow wind ~300 km/s.
+  uncertainty: Smallest cell ~1e-3 Rsun (0.7 Mm); transition region artificially broadened; no 1 AU comparison yet.
+- id: E5
+  kind: simulation
+  statement: Compared with tomographic DEM reconstructions at 1.035-1.225 Rsun, model density agrees for most regions but is lower in active and polar regions; model temperature is lower by a factor ~2 at 1.05 Rsun, better at higher altitude.
+  uncertainty: Tomographic method has larger uncertainty in active and polar regions; assumes no time variation.
+- id: E6
+  kind: simulation
+  statement: Synthesized EUV images in three bands reproduce observed morphology of active regions and coronal holes.
+  uncertainty: Qualitative morphological comparison; contrast ratio needs improvement.
+premises:
+- id: P1
+  statement: Chromospheric observations indicate wave magnetic perturbations powerful enough that 10-20% of their energy propagating outward could heat the corona and accelerate the wind.
+  source: external
+- id: P2
+  statement: Observed total X-ray luminosity scales as a power law (index ~1.15) of unsigned photospheric magnetic flux; an unsigned-flux heating function best reproduces EUV and X-ray images.
+  source: external
+- id: P3
+  statement: Empirical coronal-hole heating functions use a much longer decay scale (0.7 Rsun) than closed regions (~40 Mm).
+  source: external
+- id: P4
+  statement: Isotropic Alfven turbulence dissipation rate scales as sqrt(w/rho)/L_perp with L_perp proportional to |B|^-1/2.
+  source: external
+- id: P5
+  statement: Real cascade requires counter-propagating waves; correlations between inward and outward waves omitted in WKB are important.
+  source: external
+- id: P6
+  statement: Semi-empirical wind models relate wind speed to expansion factor and distance from coronal-hole boundary; slow wind originates near hole boundaries.
+  source: external
+assumptions:
+- id: A1
+  statement: Alfven wave turbulence and its nonlinear dissipation are the only momentum and energy source for coronal heating and wind driving.
+- id: A2
+  statement: Photospheric Poynting flux proportional to local |B| ('percolation' boundary condition), same in coronal holes and closed regions.
+- id: A3
+  statement: WKB propagation of wave energy densities with phenomenological dissipation; reflection parameterized by constant coefficient 0.01-0.1.
+- id: A4
+  statement: Kolmogorov spectrum and k_perp proportional to k_parallel within phenomenological cascade.
+- id: A5
+  statement: Transition region artificially broadened by enhancing conduction below 2.2e5 K; chromosphere boundary at fixed T and density, no chromospheric heating.
+- id: A6
+  statement: Polytropic index 5/3, separate electron/ion energy equations with field-aligned conduction and optically thin radiation.
+reasoning:
+- from:
+  - P2
+  - A2
+  - P4
+  - A4
+  - E1
+  - E2
+  - E3
+  to: C1
+  note: Boundary flux proportional to |B| satisfies flux-heating scaling; cascade-based dissipation gives the 40 Mm length.
+- from:
+  - P3
+  - A2
+  - P5
+  to: C2
+  note: Same input flux but much weaker heating in holes implies reduced dissipation rate, explained by imbalance.
+- from:
+  - P5
+  - A3
+  to: C3
+  note: Reduced MHD Elsasser derivation shows dissipation controlled by minor wave; non-WKB reflection supplies it.
+- from:
+  - A1
+  - A6
+  - E4
+  - E5
+  - E6
+  to: C4
+  note: Simulation output compared with tomography and EUV images validates the model.
+- from:
+  - P6
+  - A3
+  to: C5
+  note: Proposed parameterization linking reflection to expansion factor; not yet tested.
+- from:
+  - A5
+  to: C6
+  note: Analytic hydrostatic/radiative balance solution gives short heating scale; conduction negligible at chromospheric temperatures.
+predictions:
+- id: F1
+  statement: A reflection coefficient parameterized by expansion factor should allow fitting solar wind parameters at 1 AU (to be tested in future work).
+  discriminates:
+  - wave_reflection
+  - turbulent_dissipation
+  observable: solar wind speed at 1 AU vs expansion factor
+- id: F2
+  statement: Shorter loops with more balanced counter-propagating waves should be heated more intensely than long loops.
+  discriminates:
+  - turbulent_cascade
+  - turbulent_dissipation
+  observable: heating rate vs loop length
+diagnostics:
+- id: D1
+  quantity: Electron density and temperature from EUV tomography
+  result: Density agrees for most regions; temperature lower by factor ~2 at 1.05 Rsun
+  discriminates:
+  - turbulent_dissipation
+- id: D2
+  quantity: Nonthermal / turbulent velocity at top of chromosphere
+  result: Boundary condition implies ~15 km/s, consistent with observed turbulent velocities
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Reflection coefficient is the most uncertain parameter; should account for realistic field and density gradients.
+- by: author
+  statement: WKB omits correlations between inward and outward waves; Eq. (8) is a crude approximation.
+- by: author
+  statement: Solar wind propagation to 1 AU and in-situ comparison not yet done; image contrast to be improved.
+- by: author
+  statement: Model temperature low by factor ~2 at 1.05 Rsun; density low in active and polar regions.
+- by: extractor
+  statement: Validation against EUV is morphological; heating mechanism is assumed (sole source), so agreement does not discriminate against alternatives.
+missing: []
+overflow: []

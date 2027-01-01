@@ -1,0 +1,439 @@
+schema_version: '0.2'
+card_id: 2019ApJ...883...26K
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: closed corona (line-tied plane-parallel loops)
+    parameters: random photospheric rotational cells; helicity preference 0%, 50%, 100%
+  quantitative: true
+  hedge: assert
+  statement: Reconnection responsible for helicity condensation converts the majority of the injected magnetic energy into heat; the internal energy rise exceeds 75% of total injected energy even for 100% helicity preference.
+  loc:
+    sec: 3.4; 6
+    fig: 4e
+    eq: '3.16'
+    page: 8, 11
+  quote_sha256: 5bd5ca9322aeb0f043402fd5d298560bdea7116be76641ebb2ff9b9b5958e9e6
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet Sun and active regions
+    parameters: v = 1 km/s; B = 10 G (QS), ~100 G (AR); extrapolated to S ~ 1e12
+  quantitative: true
+  hedge: assert
+  statement: Extrapolated to coronal Lundquist numbers, the heating flux is about 2.4e5 erg cm^-2 s^-1 for quiet Sun and 2.4e7 for active regions, matching observed energy losses.
+  loc:
+    sec: '5'
+    fig: '9'
+    eq: 5.4-5.9
+    page: 10-11
+  quote_sha256: b9dfa17e6a617ad31093ead455d213957aed704bc6acddf0ace229fe2f3dd06d
+- id: C3
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: closed corona
+    parameters: helicity preference 0-100%
+  quantitative: true
+  hedge: assert
+  statement: The heating rate depends only weakly on net helicity preference; 100% preference heats least and 0% most, differing by about 15% at the highest resolution.
+  loc:
+    sec: Abstract; 3.4; 4
+    fig: 4e, 7f
+    eq: ''
+    page: 1, 8, 9
+  quote_sha256: 397f8510bd0bc091aa70b54857c73ab43a1043a96a8505772d26bbcf69730bc6
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: polarity inversion line / filament channel
+    parameters: net helicity preference > 0
+  quantitative: true
+  hedge: assert
+  statement: With net helicity injection, reconnection transports small-scale twist to the boundary, building sheared filament channels that store free energy while leaving a smooth interior; free energy for 100% is over three times that for 0%.
+  loc:
+    sec: 3.3; 6
+    fig: 4d, 5, 6
+    eq: 3.6-3.14
+    page: 7-8, 11
+  quote_sha256: ee64fbb7c96b2d201a9e342fdcf7a0d3c3921a3e95dd05ee26909634bec1a39c
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: filament channels
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: In the combined model, helicity collects at the largest scales and is lost only through occasional explosive ejections, while most energy is converted to heat.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: d2c661fca86b69873ea220ff8c57867ebd0e44acf6267acc800c8a856f2b743f
+- id: C6
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: photospheric boundary
+    parameters: p = 0%
+  quantitative: true
+  hedge: assert
+  statement: Net Poynting flux stays positive even under random driving because reconnection keeps the field near potential; the 0% case reaches a statistically steady state after a few cycles.
+  loc:
+    sec: '3.2'
+    fig: 3, 4a-c
+    eq: 3.2-3.5
+    page: 5-7
+  quote_sha256: 640c759989bc4a32f37577b94f99109e0ae5ab01346f687e96fa94e0f1a365b3
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D compressible MHD with total-energy conservation between two line-tied plates driven by 61 randomly rotated vortical cells for 20 cycles plus 5 relaxation cycles; three helicity preferences.
+  uncertainty: Numerical (grid-scale) resistivity and viscosity; no conduction or radiation; beta rises above unity.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: 2.1-2.12
+    page: 3-4
+  quote_sha256: 791d9d27b8db71c134fdee86d33ecc63fc9d8585743359439eff5ff804fed96b
+- id: E2
+  kind: simulation
+  statement: Midplane temperature rises by almost an order of magnitude at the center of the driven region and is about the same in all three helicity cases.
+  uncertainty: No radiative loss; temperatures accumulate monotonically.
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: 4-5
+  quote_sha256: 075b1952b97a194913c006f65e2afff55925c872c7551393b466b5b54bc4e2c9
+- id: E3
+  kind: simulation
+  statement: Quasi-steady cycle-averaged Poynting flux for 0% is about 5.4e-2 (density 9.0e-3, code units); the cases with net helicity show quasi-linear growth from the boundary shear.
+  uncertainty: Large cycle-to-cycle fluctuations with 61 cells.
+  loc:
+    sec: '3.2'
+    fig: 4a-c
+    eq: 3.4, 3.5
+    page: 6-7
+  quote_sha256: 27bfac3403af2de32f2e0b31e61aa5cd0216ec2413d306d67b9a05b6f438cd85
+- id: E4
+  kind: simulation
+  statement: Free magnetic energy levels off at ~30% of initial potential energy for 0%; for 100% it reaches ~1.12, matching an analytic band-of-shear estimate, and is concentrated near the driven-region boundary.
+  uncertainty: Approximation breaks down as shear energy approaches initial energy; closed-box walls confine.
+  loc:
+    sec: '3.3'
+    fig: 4d, 5
+    eq: 3.7-3.14
+    page: 7-8
+  quote_sha256: d45f0d1bd5b2b3f5a5569ee2b5fb0bd1b28f6202d48c7d4d63328bd380b37579
+- id: E5
+  kind: simulation
+  statement: Internal energy increase accounts for more than 75% of total injected energy and is nearly identical among helicity preferences over the last cycles.
+  uncertainty: Plasma beta well above unity by cycle 20.
+  loc:
+    sec: '3.4'
+    fig: 4e
+    eq: '3.16'
+    page: '8'
+  quote_sha256: 45d95aeb98df7762ee135d0658d89ee5c05355513184dba2fe8d0eba826a3e3d
+- id: E6
+  kind: simulation
+  statement: 'Resolution study (8-64 points per cell): Poynting flux, magnetic and internal energies increase with resolution; effective diffusivity scales with grid spacing; heating rate fits a logarithmic law in Lundquist number.'
+  uncertainty: Simulated S ~ 1e3-1e4; fit not as tight; lowest level omitted.
+  loc:
+    sec: '4'
+    fig: 7, 8, 9
+    eq: 4.5, 4.6, 4.8
+    page: 9-10
+  quote_sha256: 53cf4572fb1ef271553f26c81d54857bed03c2d46882169e6af1e5d7e0e38803
+- id: E7
+  kind: analysis
+  statement: Parker angle is ~6 degrees at simulated resolution and ~17 degrees when extrapolated to S ~ 1e12, near the 22 degrees required for coronal heating.
+  uncertainty: Extrapolation over ~8 orders of magnitude in S.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: 5.3, 5.5
+    page: '10'
+  quote_sha256: 3a0a15588c7e7d8c4eeaa814d7ce138f5dea438021d8742d7be0c121dbf32b25
+- id: E8
+  kind: analysis
+  statement: Converted heating flux is 2.4e5 erg cm^-2 s^-1 for quiet Sun (v = 1 km/s, B = 10 G) and 2.4e7 for active regions.
+  uncertainty: Assumed photospheric speed and field strength.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: 5.7-5.9
+    page: 10-11
+  quote_sha256: 3c68e79f27e9f3947b9fb8678ad132d6489211202fac2cbd0ad6d0ca785e0192
+premises:
+- id: P1
+  statement: Required coronal energy flux is ~1e7 erg cm^-2 s^-1 in active regions and 3e5 in quiet Sun.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 564eef84f9888097ba7eb73931af6369e8c65f4f9c319873bfd8df67c319c362
+- id: P2
+  statement: At high Lundquist number magnetic helicity is conserved under reconnection; reconnection rearranges but does not destroy it.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 01bca65c78eed1356a3b66d712720cc0541664101da98b575ea3f48aad2400cf
+- id: P3
+  statement: The corona appears simple and laminar with well-aligned loops; little large-scale helicity is observed except in filament channels.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 59207d12bf07e96de9ad0566e3dd161126c8229bf14cb10d8638e2cb794c6d6a
+- id: P4
+  statement: Earlier helicity-conserving simulations showed helicity condensation forms sheared filament channels at PILs and leaves a smooth corona, even with mixed-sign injection.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 560bc6d3528f0162af85fbd4d1a3804c7f67414d03bb42bc2b196d74bb61f8ff
+- id: P5
+  statement: Photospheric vortices are observed at convection-cell boundaries.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: e95ebb65ce6acb68ba07442a4c3bf0a40ab1a88c766cede53035a55cb29ac076
+- id: P6
+  statement: In a statistically steady state, the heating rate relates to the field inclination (Parker angle); about 22 degrees is needed to account for coronal heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: 5.1, 5.2
+    page: '10'
+  quote_sha256: 6da470248ae9f0e334724afb93c2422af71e40171beafdabd51d4d1f3b8d1a97
+- id: P7
+  statement: In turbulent 3D MHD, energy cascades to the dissipation scale while helicity cascades up in scale.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 1f2d16e1b4dd58acb813eae01191e3bc5a005152bdbb26944f1d6b160a05fd77
+- id: P8
+  statement: Eruptions occur when free energy reaches about 50% of the initial potential energy.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: 7-8
+  quote_sha256: cd25d632f56ad7834a9bf7f168b1dbc0536981679da8f0fcb834454ed38cbcbc
+assumptions:
+- id: A1
+  statement: Initially straight uniform field between two line-tied plates represents coronal loops (Parker geometry).
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: '3'
+  quote_sha256: 9f184df2f1d3a6ba64ff2f9b1205b5811c5f6505c21ed4b1db0cabaf7eef1d56
+- id: A2
+  statement: Random convective driving is approximated by rotational cells with randomly shifted pattern and, for p < 100%, random rotation sense.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: 2.10-2.12
+    page: 3-4
+  quote_sha256: 2d9726c5ff8fd04239610af1a992401ab13b788c98a82debbaf51f3570f6654d
+- id: A3
+  statement: Dissipation is numerical (grid-scale) resistivity and viscosity, lumped into an effective resistivity.
+  loc:
+    sec: 2; 4
+    fig: ''
+    eq: '4.1'
+    page: 3, 9-10
+  quote_sha256: 9ca635b0f373d4a2aac866a71a89b2740f0c8925d4e864fe3bbde9d7cc73ec2b
+- id: A4
+  statement: No thermal conduction or radiation; heating accumulates monotonically.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 86506cf039ae36bfdd5719afc176fe47988ebd6ebb8eb59336e7ff7d0229a864
+- id: A5
+  statement: Heating rate scales logarithmically with Lundquist number and can be extrapolated to S ~ 1e12.
+  loc:
+    sec: '5'
+    fig: '9'
+    eq: 4.8, 5.4
+    page: '10'
+  quote_sha256: 577626a7aa794c689894192dccf7cb28d0e2bbc4b3a7024f76dd2357399739cc
+- id: A6
+  statement: Photospheric flow 1 km/s and mean flux density 10 G (quiet Sun), an order of magnitude larger in active regions.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: 5.8, 5.9
+    page: '11'
+  quote_sha256: 39678275588356fbeee816940f9ff55f408ba50cb553472c9b4d026f83d15a7f
+reasoning:
+- from:
+  - E1
+  - E3
+  - E5
+  - A1
+  - A2
+  - A3
+  - A4
+  to: C1
+  note: Energy-conserving runs show most injected Poynting flux ends as internal energy.
+- from:
+  - E6
+  - E7
+  - E8
+  - P1
+  - P6
+  - A5
+  - A6
+  to: C2
+  note: Resolution scaling extrapolated to coronal S gives a Parker angle and heating flux matching required losses.
+- from:
+  - E2
+  - E5
+  - E6
+  - P7
+  to: C3
+  note: Internal energies nearly identical across helicity preference; highest resolution shows ~15% lower heating for 100%.
+- from:
+  - E4
+  - P2
+  - P3
+  - P4
+  to: C4
+  note: Helicity conserved under reconnection condenses at the boundary as shear, storing free energy there.
+- from:
+  - P8
+  - C4
+  to: C5
+  note: Stored shear energy is released only in occasional eruptions.
+- from:
+  - E3
+  to: C6
+  note: Positive net Poynting flux and steady state follow from reconnection keeping field near potential.
+predictions:
+- id: F1
+  statement: The helicity preference of photospheric motions cannot be inferred from the coronal heating rate, but strongly affects stored free energy (filament channels).
+  discriminates:
+  - magnetic_relaxation
+  - magnetic_reconnection
+  observable: coronal heating rate vs filament-channel shear
+- id: F2
+  statement: Heating rate scales with photospheric v B^2 (H ≈ 0.024 v B^2), so active regions heat ~100 times more than quiet Sun.
+  discriminates:
+  - footpoint_stressing
+  observable: coronal energy loss vs photospheric field strength and flow speed
+diagnostics:
+- id: D1
+  quantity: Parker angle (field inclination from vertical)
+  result: ~6 deg at simulated resolution, ~17 deg extrapolated vs 22 deg required
+  discriminates:
+  - footpoint_stressing
+  - magnetic_reconnection
+  loc:
+    sec: '5'
+    fig: ''
+    eq: 5.3, 5.5
+    page: '10'
+  quote_sha256: 2853037807baf95f1ae5645806de16c3bc76081cdae6f619d925c2d68ff92434
+limitations:
+- by: author
+  statement: No radiation or conduction, so plasma beta becomes artificially large.
+- by: author
+  statement: Uniform normal field and equal field-line lengths create artificial uniformity.
+- by: author
+  statement: Numerical Lundquist numbers far below coronal; results rely on extrapolation.
+- by: author
+  statement: Closed-box walls confine the filament-channel field, unlike the infinite corona; area ratio of filament channel to loop region changes results.
+- by: author
+  statement: Whether reconnection proceeds as nanoflare storms or single events, and the role of true PIL topology, remain to be explored.
+- by: extractor
+  statement: Heating rate increases with resolution; the logarithmic extrapolation spans many decades in S.
+missing:
+- field: diagnostics (observational)
+  reason: not_stated
+overflow: []

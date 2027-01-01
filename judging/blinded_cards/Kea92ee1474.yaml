@@ -1,0 +1,204 @@
+blind_id: Kea92ee1474
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: chromosphere, horizontally averaged model with uniform vertical field
+    parameters: input wave flux ~1e7 erg cm^-2 s^-1 at z = 0; several photospheric field strengths
+  quantitative: true
+  hedge: assert
+  statement: Collisional (ion-neutral) damping of upward Alfven waves in a uniform vertical field predicts heating too large at low altitudes and orders of magnitude too small where radiative loss occurs, so it does not account for the empirical chromospheric radiative loss.
+- id: C2
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: photosphere to transition region, gravitationally stratified static atmosphere
+    parameters: undamped intermediate-mode waves, WKB-type local approximation
+  quantitative: false
+  hedge: assert
+  statement: Global propagation of pure Alfven waves without coupling to other modes requires field lines on vertical flux surfaces, no vertical or field-aligned currents, and ambient quantities constant along z x B; such symmetry is not present in the solar atmosphere.
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: inhomogeneous, non-symmetric chromosphere
+    parameters: magnetic field lacking planar or axial 2D symmetry
+  quantitative: false
+  hedge: assert
+  statement: In realistic fields without two-dimensional symmetry, Alfven waves unavoidably mix with fast and slow modes as they propagate, transferring part of the energy flux to modes that carry and dissipate energy differently.
+- id: C4
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: photosphere to transition region
+    parameters: models and 2.5D simulations assuming pure Alfven wave propagation
+  quantitative: false
+  hedge: suggest
+  statement: Conclusions from models assuming Alfven waves propagate from the photosphere to the transition region, including 2.5D simulations whose geometry matches the planar symmetric case, should be viewed with caution in the nonsymmetric atmosphere.
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: nonuniform magnetic field; k not aligned with B
+  quantitative: false
+  hedge: assert
+  statement: The one-dimensional field-line integration method for the altitude profile of Alfven wave heating applies only when k is aligned with B, which in a nonuniform field is inconsistent with gravitational equilibrium except for a horizontally uniform vertical field.
+evidence:
+- id: E1
+  kind: analysis
+  statement: Modeled local heating rates for input flux 1e7 erg cm^-2 s^-1 at z = 0 and several photospheric field values are compared with empirical net radiative loss rates; bulk of predicted heating is below the temperature minimum and heating is several orders of magnitude too small where losses are inferred.
+  uncertainty: Total input power is difficult to estimate independently; comparison relies on spatial distribution.
+- id: E2
+  kind: analysis
+  statement: A previously proposed two-dimensional network/internetwork field, applied as a geometric weighting of vertical fields with source at z = 220 km, gives slightly higher heating but still disagrees by orders of magnitude, too high low down and too low higher up.
+  uncertainty: No quantitative model field was inserted into the equations in that proposal.
+- id: E3
+  kind: theory
+  statement: Requiring zero density perturbation and divergence-free wave field gives div(dV) = 0 and dV tangent to constant-density surfaces; in a stratified atmosphere dV must be horizontal, so k must be coplanar with B and z.
+  uncertainty: Analytic; ambient medium static, gravity uniform and vertical.
+- id: E4
+  kind: theory
+  statement: Consistency of the perturbed momentum and induction equations with Alfven-wave geometry requires J_z = 0 and J_parallel = 0, and that B_z, B^2 and P be constant along z x B.
+  uncertainty: Collisional damping terms not included in this derivation.
+- id: E5
+  kind: theory
+  statement: 'The constrained magnetic field has only two solutions: a planar 2D field or a 2D field axially symmetric about a vertical axis, imposed globally over the altitude range.'
+  uncertainty: Derived via quadratic polynomial solution of |grad psi|^2 = const psi (Appendix B).
+- id: E6
+  kind: theory
+  statement: For k not aligned with B, Alfven waves have nonzero field-aligned current perturbation, so heating rate depends on angle between k and B; alignment everywhere requires a density-field relation inconsistent with hydrostatic equilibrium.
+  uncertainty: Analytic.
+premises:
+- id: P1
+  statement: Chromospheric non-LTE radiative cooling must be balanced by nonthermal heating with energy supplied from below, presumably related to the convection zone.
+  source: external
+- id: P2
+  statement: Damping of Alfven waves from sub-photospheric sources in partially ionized plasma has long been proposed as a chromospheric heating mechanism.
+  source: external
+- id: P3
+  statement: An analytical method reduces the heating calculation to 1D integrals along field lines in a horizontally averaged model, and a numerical simulation confirmed it.
+  source: external
+- id: P4
+  statement: Empirical chromospheric radiative loss rates from semi-empirical models; input power of order 0.5-1e7 erg cm^-2 s^-1.
+  source: external
+- id: P5
+  statement: 2D numerical simulations including Alfven and other modes from the source predict heating comparable with observations, with shock dissipation of slow-mode waves as the main heating.
+  source: external
+- id: P6
+  statement: Intermediate-mode waves have perturbations perpendicular to k and B, no density or pressure perturbation, and obey the Walen relation.
+  source: general
+- id: P7
+  statement: The observed chromosphere is very dynamic.
+  source: external
+assumptions:
+- id: A1
+  statement: Ambient medium is static and in magnetohydrostatic equilibrium with uniform vertical gravity.
+- id: A2
+  statement: Wavelengths short compared to ambient gradient scales (locally uniform medium); constant-density surfaces approximately horizontal.
+- id: A3
+  statement: Collisional damping terms omitted when deriving propagation constraints; undamped propagation examined first.
+- id: A4
+  statement: In the heating model, wave frequency is much below the neutral-ion collision frequency, so plasma and neutrals move nearly together.
+reasoning:
+- from:
+  - P1
+  - P3
+  - P4
+  - E1
+  - E2
+  to: C1
+  note: Spatial distribution of predicted heating compared with empirical radiative loss is the critical test; mismatch by orders of magnitude.
+- from:
+  - P6
+  - A1
+  - A2
+  - A3
+  - E3
+  - E4
+  - E5
+  to: C2
+  note: Requiring governing equations to evolve only Alfven-type perturbations yields global 2D symmetry constraints.
+- from:
+  - E4
+  - E5
+  - P5
+  to: C3
+  note: Without the symmetry, inhomogeneities generate fast/slow-mode perturbations from Alfven-geometry ones.
+- from:
+  - C2
+  - E5
+  - P7
+  to: C4
+  note: Symmetric planar case equals 2.5D geometry; dynamic chromosphere further undermines static-atmosphere wave heating.
+- from:
+  - E6
+  - A4
+  - A1
+  to: C5
+  note: k-B alignment required by the 1D method conflicts with hydrostatic density set by temperature and gravity.
+predictions:
+- id: F1
+  statement: Realistic wave-heating models must include fast and slow modes generated by propagating Alfven waves; Alfven-only collisional heating cannot be validated in nonsymmetric fields.
+  discriminates:
+  - ion_neutral_damping
+  - mode_conversion
+  - shock_dissipation
+  observable: altitude profile of heating rate compared with empirical chromospheric radiative loss
+diagnostics: []
+limitations:
+- by: author
+  statement: Total input power from below is difficult to estimate independently, so total heating vs total loss comparison is inconclusive.
+- by: author
+  statement: Whether collisional heating by Alfven waves alone could be viable in an appropriate field remains not conclusively settled.
+- by: author
+  statement: Does not treat mode coupling processes, local generation or nonlinear effects; addresses only when Alfven waves remain pure.
+- by: extractor
+  statement: No new heating-rate calculation for a non-symmetric field is performed; the argument is a consistency constraint, not a quantitative prediction.
+- by: extractor
+  statement: Figure 1 comparison re-plots previously published model curves and empirical estimates rather than new computation.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

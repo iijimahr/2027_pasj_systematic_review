@@ -1,0 +1,207 @@
+blind_id: K2f12168649
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet-Sun diffuse coronal patch above unipolar network (decayed active-region remnant)
+    parameters: ~1 MK, supergranular scale
+  quantitative: false
+  hedge: possible
+  statement: Spicular upflows at the unipolar network footpoints are one possible mechanism feeding heated plasma into the diffuse coronal patch.
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: footpoints of diffuse coronal patch
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Alternatively, coronal heating events could drive conduction-induced chromospheric evaporation supplying the material; the data cannot distinguish this from spicule injection.
+- id: C3
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: diffuse patch at one end of ~300 Mm long loop
+    parameters: siphon flow from conjugate footpoint
+  quantitative: false
+  hedge: suggest
+  statement: Mass supply by a siphon flow from the far footpoint of the long loop seems less likely, since no significant transition-region redshifts are found at the diffuse region.
+- id: C4
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: long-ranging loops from decayed active-region unipolar flux
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: The diffuse emission arises from heated plasma in the near-vertical stems of long-ranging loops over one pressure scale height, appearing featureless by line-of-sight averaging; such loops may contribute substantially to ambient coronal emission.
+- id: C5
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: unipolar footpoints, analogy with coronal-hole plumes
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: By analogy with plumes, footpoint activity such as jetlets from minority-polarity cancellation might be important for forming and sustaining the diffuse region for hours.
+evidence:
+- id: E1
+  kind: observation
+  statement: Diffuse 171 A patch of about 15 x 20 Mm between two same-polarity spicular regions persists over five hours with average intensity varying by no more than about 10% and no substructure.
+  uncertainty: single event; EUV imager 12 s cadence, 0.6 arcsec pixels
+- id: E2
+  kind: observation
+  statement: Patch visible in 171 A, weaker in 131/193/211 A, dark in O IV and Si IV and 304 A, so plasma near 1 MK rather than ~0.3 MK.
+  uncertainty: temperature inferred from channel responses assuming ionization equilibrium
+- id: E3
+  kind: observation
+  statement: Si IV profiles near the patch are on average redshifted by 8.1 km/s; blue-wing excess (red-blue asymmetry) appears at network edges, red-wing excess at network centres, correlated with larger nonthermal widths.
+  uncertainty: RBA computed in +-30-50 km/s windows; grid ~0.9 km/s matching line-shift error
+- id: E4
+  kind: analysis
+  statement: Potential-field source-surface extrapolation shows closed field lines from the patch with footpoint separation about 300 Mm.
+  uncertainty: grid ~6 Mm; potential field assumption
+- id: E5
+  kind: observation
+  statement: Average Si IV and O IV profiles at the patch show no significant redshifts, i.e. no indication of downflows at transition-region temperatures.
+  uncertainty: no 1 MK spectroscopy
+premises:
+- id: P1
+  statement: Coronal loops may be fed with mass through spicules.
+  source: external
+- id: P2
+  statement: Blue-wing emission in transition-region lines is expected where spicular bushels feed coronal structures.
+  source: external
+- id: P3
+  statement: Coronal heating events can cause chromospheric evaporation at footpoints via heat conduction.
+  source: external
+- id: P4
+  statement: Coronal cooling time of 1 MK plasma is shorter than one hour.
+  source: general
+- id: P5
+  statement: Plume footpoint activity (jetlets, transient bright points) from minority-polarity cancellation may sustain plumes for hours to days.
+  source: external
+- id: P6
+  statement: Individual coronal loops contribute only 10-20% of total radiance; diffuse emission contributes strongly.
+  source: external
+assumptions:
+- id: A1
+  statement: Plasma near-barometric over one pressure scale height (~50 Mm) in a near-vertical loop stem.
+- id: A2
+  statement: Semicircular field line closing 300 Mm away so the stem displaces only ~8.5 Mm horizontally at 50 Mm height.
+- id: A3
+  statement: The two same-polarity spicular bushels are the footpoints of the diffuse emission, forming a canopy.
+reasoning:
+- from:
+  - P1
+  - P2
+  - E3
+  - A3
+  to: C1
+  note: Blue-wing excess at footpoints interpreted as upflows possibly filling the patch; relation could be coincidence.
+- from:
+  - P3
+  - E3
+  to: C2
+  note: Upflows may also result from evaporation; temporal and 1 MK spectral data needed.
+- from:
+  - E4
+  - E5
+  to: C3
+  note: Long loop allows far-footpoint supply, but no TR redshifts observed at patch.
+- from:
+  - E1
+  - E2
+  - E4
+  - A1
+  - A2
+  - P4
+  - P6
+  to: C4
+  note: Geometry of a vertical stem matches ~10 Mm extent; long line of sight averages features.
+- from:
+  - P5
+  to: C5
+  note: Analogy with plumes due to unipolar surroundings.
+predictions:
+- id: F1
+  statement: Spicule injection versus evaporation could be distinguished with temporal evolution in TR lines and spectra of ~1 MK plasma.
+  discriminates:
+  - mass_energy_advection
+  - chromospheric_evaporation
+  observable: time-resolved TR and coronal spectroscopy at footpoints
+- id: F2
+  statement: Viewing in quadrature (disk and limb) should reveal the vertical extension (~50 Mm) of such diffuse features.
+  discriminates: []
+  observable: simultaneous on-disk and limb EUV imaging
+diagnostics:
+- id: D1
+  quantity: Si IV red-blue asymmetry
+  result: blue-wing excess at network edges (upflows), red-wing excess at network centres
+  discriminates:
+  - mass_energy_advection
+  - chromospheric_evaporation
+- id: D2
+  quantity: Doppler shift of Si IV and O IV at the patch
+  result: no significant redshift; average area redshift 8.1 km/s typical of quiet Sun
+  discriminates:
+  - mass_energy_advection
+- id: D3
+  quantity: Si IV nonthermal line width
+  result: larger widths spatially correlated with strong RBA
+  discriminates: []
+limitations:
+- by: author
+  statement: Upflows may not be related to the diffuse emission; apparent relation could be coincidence.
+- by: author
+  statement: No temporal evolution in Si IV and no spectra at ~1 MK, so formation mechanism remains elusive.
+- by: author
+  statement: 171 A channel also has a ~0.26 MK TR contribution, requiring O IV to constrain temperature.
+- by: extractor
+  statement: Single event case study; potential-field extrapolation at ~6 Mm resolution.
+missing:
+- field: quantitative_energy_budget
+  reason: not_stated
+overflow: []

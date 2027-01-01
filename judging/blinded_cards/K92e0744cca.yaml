@@ -1,0 +1,250 @@
+blind_id: K92e0744cca
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@subsurface
+    arrow: pumping
+    to: bulk_flow_ke@photosphere
+  - from: bulk_flow_ke@photosphere
+    arrow: wave_excitation
+    to: slow_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: isolated strong (kG) magnetic flux concentration (flux slab) in network / bright points
+    parameters: 2D, pumping events every ~5-15 (roughly 10) min
+  quantitative: true
+  hedge: assert
+  statement: Convective downdrafts next to a flux slab pump plasma inside it downward; when pumping stops the downflow rebounds and adiabatic compression near the optical surface excites upward slow magnetoacoustic waves.
+- id: C2
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: flux slab chromosphere
+    parameters: filling factor ~0.1 in chromosphere
+  quantitative: true
+  hedge: suggest
+  statement: The slow waves steepen into shocks in the chromosphere whose viscous dissipation (~1.6e4 W m^-2 for the setup's filling factor) suffices for chromospheric radiative losses; magnetic pumping may be an important chromospheric heat source.
+- id: C3
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@transition_region
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region and lower corona above flux slab
+    parameters: corona ~4e5 K in model, up to 12 Mm
+  quantitative: false
+  hedge: assert
+  statement: Shocks lift the transition region and create a compressive offspring wave that propagates into the corona; the process may produce certain dynamic fibrils.
+- id: C4
+  process:
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: lower corona above flux slab
+    parameters: viscous flux 7.4e2 W m^-2, net with pdV negative
+  quantitative: true
+  hedge: suggest
+  statement: Viscous dissipation of compressive and shock waves is the main dissipative energy flux in chromosphere and corona, exceeding Joule heating; this may change in 3D complex fields.
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: flux slab
+    parameters: Joule ~1e8 vs viscous ~1e10 erg g^-1 s^-1
+  quantitative: true
+  hedge: suggest
+  statement: Joule heating is much smaller than viscous heating in this 2D model, though it may gain importance in more complex 3D magnetic structures.
+- id: C6
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@photosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: single vertical flux slab
+    parameters: 2D; no shear Alfven waves
+  quantitative: true
+  hedge: suggest
+  statement: Longitudinal waves dominate the flux slab; transverse waves are transient, rarely excited and not the dominant carrier of wave-energy flux in this simulation.
+- id: C7
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: vertical flux concentrations (bright points, network)
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: In vertical flux concentrations, magnetic pumping is […] leakage of global acoustic modes.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Strong pumping event at t=16 min near optical surface followed for ~8 min; similar events roughly every 10 min; width-change rate < +-10 km/s.
+  uncertainty: single flux slab, 68 min run
+- id: E2
+  kind: simulation
+  statement: Compressive and shock waves propagate at approximately the tube speed at all heights above the optical surface; waves are predominantly acoustic.
+  uncertainty: flux slab not always vertical; actual speed may be slightly faster
+- id: E3
+  kind: simulation
+  statement: Maximum longitudinal velocity amplitude ~+-50 km/s (rms 15 km/s) vs transverse ~+-15 km/s (rms 8.5 km/s); longitudinal amplitudes follow wave-energy-flux conservation.
+  uncertainty: not stated
+- id: E4
+  kind: simulation
+  statement: Longitudinal power concentrates at ~4 mHz between 1-3 Mm and persists >50 min; transverse oscillations (~3.3 mHz) are transient (<20 min); magnetic field oscillations (dB/B ~0.1) coupled to longitudinal waves.
+  uncertainty: 95% confidence contours; cut-off formula breaks down for nonlinear waves
+- id: E5
+  kind: simulation
+  statement: 'Energy fluxes (viscous/Joule/pdV): chromosphere 1.6e4 / 4.6e2 / -7.3e3 W m^-2; corona 7.4e2 / 4.6e1 / -2.9e3 W m^-2; chromospheric viscous flux exceeds empirical losses 2500-4300 W m^-2.'
+  uncertainty: arbitrary filling factor (photosphere ~0.01, chromosphere ~0.1); numerical dissipation, not realistic
+- id: E6
+  kind: simulation
+  statement: When compressive waves reach the transition region they become shocks and occasionally create compressive offspring into the corona (12 instances marked); others dissipate below 2 Mm.
+  uncertainty: not stated
+premises:
+- id: P1
+  statement: Earlier 2D simulations found magnetic pumping by downflow jets adjacent to a flux sheet excites longitudinal body waves; similar waves create jets at the transition region.
+  source: external
+- id: P2
+  statement: 'Two candidates for chromospheric emission in magnetic regions: MHD wave dissipation and direct current dissipation.'
+  source: external
+- id: P3
+  statement: Acoustic modes below cut-off can leak along inclined fields (ramp effect).
+  source: external
+- id: P4
+  statement: In a thin stratified flux tube/slab, longitudinal and kink waves obey Klein-Gordon equations with cut-off frequencies; after impulsive disturbance the atmosphere oscillates at the cut-off.
+  source: general
+- id: P5
+  statement: Observations show plenty of large-amplitude transverse waves in the solar atmosphere.
+  source: external
+assumptions:
+- id: A1
+  statement: Two spatial dimensions; translationally invariant flux slab, excluding shear Alfven waves and 3D instabilities.
+- id: A2
+  statement: Single isolated flux concentration, avoiding interactions of multiple concentrations.
+- id: A3
+  statement: Numerical (not physical) dissipation; energy fluxes depend on arbitrary filling factor.
+- id: A4
+  statement: 'Radiative losses: optically thick in photosphere/lower chromosphere, parameterized upper chromosphere, optically thin TR/corona, field-aligned conduction; upper corona extrapolated field.'
+reasoning:
+- from:
+  - P1
+  - E1
+  - A1
+  - A2
+  to: C1
+  note: Self-consistent magnetoconvection shows pumping events followed by rebound and upward slow waves.
+- from:
+  - E2
+  - E3
+  - E5
+  - A3
+  to: C2
+  note: Shocks in chromosphere; integrated viscous flux compared with empirical losses.
+- from:
+  - E6
+  to: C3
+  note: Wave trajectories show TR lift and coronal offspring; sawtooth profiles resemble dynamic fibrils.
+- from:
+  - E5
+  - A3
+  to: C4
+  note: Integrated dissipation rates by layer.
+- from:
+  - E5
+  - A1
+  to: C5
+  note: Joule vs viscous comparison; caveat for 3D.
+- from:
+  - E3
+  - E4
+  - P5
+  - A1
+  to: C6
+  note: Transverse amplitudes and power small and transient; conflict with observations attributed partly to 2D/single slab.
+- from:
+  - P3
+  - E4
+  to: C7
+  note: Power at 4 mHz inside slab distinct from canopy 3.3 mHz leakage.
+predictions:
+- id: F1
+  statement: Simultaneous high-resolution vector magnetograms and Doppler velocities around magnetic elements should detect variations in diameter and field strength associated with adjacent downflow jets, and subsequent chromospheric/TR responses.
+  discriminates:
+  - pumping
+  - wave_excitation
+  observable: magnetic element diameter, field strength, Doppler velocities
+- id: F2
+  statement: Longitudinal oscillations inside flux concentrations at chromospheric heights should be persistent at ~4 mHz, coupled to magnetic field-strength oscillations.
+  discriminates:
+  - pumping
+  observable: chromospheric velocity and magnetic oscillation spectra in flux concentrations
+diagnostics:
+- id: D1
+  quantity: phase relation of gas and magnetic pressure perturbations
+  result: anti-correlated (slow mode) for pumping-driven waves; correlated for transverse body wave event
+  discriminates: []
+limitations:
+- by: author
+  statement: 2D geometry excludes shear Alfven waves and reduces transverse freedom; dominant 3D process unconfirmed.
+- by: author
+  statement: Dissipation is numerical; localization and relative strength of heating depend on the scheme; fluxes scale with filling factor.
+- by: author
+  statement: Lack of transverse waves conflicts with observations; multiple flux concentrations or weaker fields may produce more.
+- by: author
+  statement: Magnetic pumping not yet observationally detected.
+- by: extractor
+  statement: Model corona only ~4e5 K and 12 Mm high; coronal heating sufficiency not evaluated (net coronal flux with pdV negative).
+missing:
+- field: solar wind
+  reason: not_stated
+overflow: []

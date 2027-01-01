@@ -1,0 +1,149 @@
+blind_id: K41924b25c2
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- simulation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: plage (strong-flux, dynamic)
+    parameters: upper chromosphere / lower transition region; mm brightness temperature jumps 10-20% from ~7500 K
+  quantitative: true
+  hedge: suggest
+  statement: Recurrent brightness temperature jumps at mm wavelengths, coincident with shock signatures in UV spectral lines, indicate localized heating of the upper chromosphere above plage by passing shocks.
+- id: C2
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: plage
+    parameters: dynamic fibrils
+  quantitative: false
+  hedge: assert
+  statement: Dynamic fibrils in plage are driven by slow-mode magnetoacoustic shocks propagating from the photosphere into the chromosphere (stated as background, used to interpret observations).
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spicules and dynamic fibrils in plage and its periphery (simulation + observation)
+    parameters: tops of spicules/fibrils, 8000-10000 K plasma next to ~80000 K plasma
+  quantitative: false
+  hedge: possible
+  statement: Upper parts of spicules and dynamic fibrils are subject to shocks or other heating/cooling (ambipolar heating, adiabatic expansion) that can raise plasma to transition-region temperatures, giving multi-thermal structures.
+evidence:
+- id: E1
+  kind: observation
+  statement: Above plage, mm brightness temperature shows repetitive increases of 10-20% from a baseline of about 7500 K (max 8500 K), decaying in 60-120 s, coincident with sawtooth blue-shift excursions in Mg II k and Si IV spectra.
+  uncertainty: 5% Tb uncertainty; data gaps; mm beam about one order coarser than UV spectra so shock filling factor < 1 (true enhancements may be higher)
+- id: E2
+  kind: observation
+  statement: Autocorrelation times of Mg II k2v above plage are about 150-200 s, some locations about 300 s; brightening recurrence sometimes about 120 s.
+  uncertainty: single 34-min time series; small 1x1 arcsec sub-region
+- id: E3
+  kind: observation
+  statement: mm emission correlates highly and persistently with Si IV across the field of view, but only sporadically or anti-correlates with Mg II k; plage correlation of mm with Mg II features is low (0.49-0.56).
+  uncertainty: Pearson correlation sensitive to outliers and to plage definition; values change by 3-5% with different masks
+- id: E4
+  kind: simulation
+  statement: In a 2.5D radiative MHD simulation with ambipolar diffusion and non-equilibrium ionization, synthetic mm emission and Si IV emissivity come from similar parts of spicules and dynamic fibrils, just below their tips; a network-jet brightening heats spicule plasma impulsively.
+  uncertainty: model mm brightness temperatures about 2000 K lower than observed; model not a perfect representation
+- id: E5
+  kind: analysis
+  statement: Including plage-periphery pixels in a plage sample raises the mm vs Mg II correlation from about 0.56 to 0.74, reproducing higher values from earlier studies.
+  uncertainty: 578 plage and 480 periphery pixels after binning
+premises:
+- id: P1
+  statement: The chromosphere is the layer through which energy and mass from the photosphere must pass to heat the corona and power the solar wind.
+  source: general
+- id: P2
+  statement: Upward-propagating shocks are ubiquitous in the quiet chromosphere and may energize it.
+  source: external
+- id: P3
+  statement: Dynamic fibrils in plage are driven by slow-mode magnetoacoustic shocks propagating from photosphere upward.
+  source: external
+- id: P4
+  statement: mm free-free emission has an LTE source function in the Rayleigh-Jeans regime, so brightness temperature traces local plasma temperature, though formation height is uncertain.
+  source: general
+- id: P5
+  statement: Shock periodicity in Mg II k above plage has been reported as 3.5-4 min; inversions suggest shock emission in mm comes from higher heights in plage.
+  source: external
+assumptions:
+- id: A1
+  statement: Plage is the hot magnetic canopy above photospheric concentrations, excluding pores (masked via mm Tb >= 6500 K) and superpenumbra; magnetogram threshold ±0.1 kG as guide.
+- id: A2
+  statement: Simulation viewed along the vertical is a reasonable proxy for near-disk-center observations.
+- id: A3
+  statement: Coincident Tb jumps and spectral-line blue-shift excursions (sawtooth) are interpreted as signatures of passing shocks.
+reasoning:
+- from:
+  - P2
+  - P3
+  - P4
+  - E1
+  - E2
+  - E3
+  - A3
+  to: C1
+  note: mm Tb measures local temperature; its formation height near Si IV places the heating in upper chromosphere/lower TR; synchronized Tb jumps with shock signatures imply shock heating; beam dilution suggests enhancements may be larger.
+- from:
+  - P3
+  to: C2
+  note: Taken from prior work as interpretive framework; not newly tested.
+- from:
+  - E4
+  - E3
+  to: C3
+  note: Simulation shows mm and Si IV emission co-located at spicule/fibril tops; heating mechanism (shocks, ambipolar) proposed as possibility.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: mm brightness temperature time modulation
+  result: 10-20% jumps from ~7500 K, decay 60-120 s, coincident with shock blue-shifts
+  discriminates:
+  - shock_dissipation
+- id: D2
+  quantity: Doppler shift sawtooth pattern in Mg II k and Si IV lambda-t plots
+  result: blue-shifted excursions drifting redward, recurring; Tb jumps track them
+  discriminates:
+  - shock_dissipation
+limitations:
+- by: author
+  statement: mm beam is about an order of magnitude coarser than UV rasters; shock filling factor < 1, so true temperature enhancements may be higher locally.
+- by: author
+  statement: Si IV signal occasionally poor due to low photon counts; data gaps in mm series.
+- by: author
+  statement: Simulation (2.5D) is not a perfect plage representation; modeled mm brightness temperatures 2000 K below observed.
+- by: author
+  statement: Correlation coefficients are very sensitive to plage definition and outliers.
+- by: extractor
+  statement: No energy flux or heating rate is estimated; the shock-heating result is a 'first-cut' indication from one small sub-region.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

@@ -1,0 +1,439 @@
+schema_version: '0.2'
+card_id: 2021A&A...653A..92P
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: global_flow_ke@photosphere
+    arrow: upward_propagation
+    to: global_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: 'global corona: streamers, pseudo-streamers, coronal holes'
+    parameters: differential or solid-body surface rotation; solar minimum, maximum, decay phase
+  quantitative: true
+  hedge: assert
+  statement: 'Surface rotation is transmitted to the corona in a structured way set by magnetic topology: closed-field regions rotate nearly as solid bodies, while open field near coronal hole boundaries acquires the lowest rotation rates at mid coronal heights.'
+  loc:
+    sec: 2.1-2.3; 4.1
+    fig: 1, 2
+    eq: '6'
+    page: 4-6, 12
+  quote_sha256: 180089010d6a56f4ab572b1eea98862378ea1d6301717e7222b8bbebe6222e92
+- id: C2
+  process:
+  - from: global_flow_ke@corona
+    arrow: upward_propagation
+    to: global_flow_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: coronal hole/streamer boundaries, HCS vicinity, pseudo-streamer stalks
+    parameters: up to model top at 15 Rsun
+  quantitative: true
+  hedge: assert
+  statement: Persistent, spatially extended wind-speed and rotational shear develop in thin layers along coronal hole/streamer boundaries and extend outward near current sheets and pseudo-streamer stalks; rotational shear gives field-aligned vorticity there.
+  loc:
+    sec: 2.5; 4.1
+    fig: 4, 5, 6
+    eq: ''
+    page: 7-8, 12
+  quote_sha256: c07e7d2e951bacf84d37871339f8ba0498b581697aa740f14dfed5e7beab1a09
+- id: C3
+  process:
+  - from: global_flow_ke@corona
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@corona
+  - from: vortex_flow_ke@corona
+    arrow: wave_excitation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: boundaries between large equatorial streamer and coronal holes
+    parameters: instability thresholds and growth rates not modelled
+  quantitative: false
+  hedge: possible
+  statement: The boundary shear regions are potential hosts of continuously driven shear instabilities, which can potentially introduce Alfvenic perturbations or helical pressure-balanced structures (switchbacks) into the wind.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 3e4a71183b34e42753ad31e185fdaa4df2ed2312ebd240b2475386d62f9bf587
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: slow wind from coronal hole boundaries
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: 'Shears persisting to large distances may favour the propagation or amplification of magnetic perturbations formed in the low corona, supporting a hybrid origin: low-coronal generation plus sustenance through the high corona and heliosphere.'
+  loc:
+    sec: 3.2; 4.1; 4.2
+    fig: ''
+    eq: ''
+    page: 11-13
+  quote_sha256: 143a252d27f47f0b754fb6750484b4019eeb02f93b332237b16305cf8d1a25fe
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole/streamer boundaries
+    parameters: boundary orientation relative to rotation direction
+  quantitative: false
+  hedge: suggest
+  statement: Rotation-driven interchange reconnection is expected to be enhanced at boundaries orthogonal or inclined to rotation and reduced at azimuthally aligned ones, which dominated during the analysed period; the latter still allow shear flows.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 14012563c5c0684ebd4d96b97be95f9eb6926471c01c5ecd41a3b19fec2b9049
+- id: C6
+  process:
+  - from: global_flow_ke@solar_wind
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: pseudo-streamer axis vs large equatorial streamer boundaries
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: The long column of field-aligned vorticity above a pseudo-streamer perhaps injects helicity and transverse perturbations more efficiently and over longer distances than the milder shear at large equatorial streamer boundaries.
+  loc:
+    sec: '4.2'
+    fig: '6'
+    eq: ''
+    page: '13'
+  quote_sha256: 0ce6b59f30aa965a700c3fc7bfc4af5d47c981d7e873d7bff70025d2cc30883a
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Rotation period vs latitude at 1.03-16 Rsun: periods peak strongly just outside coronal hole/streamer boundaries along their whole extent; coronal holes approach solid-body rotation with height; imposed surface profile imprints only in the first few radii; trend can reverse in high corona.'
+  uncertainty: 2.5D axisymmetric isothermal model; peaks harder to distinguish at maximum
+  loc:
+    sec: '2.3'
+    fig: '2'
+    eq: ''
+    page: 5-6
+  quote_sha256: c6adb9ca2f63b46786a37ea8833d19ba30c4beea24b27ba32b4ef6d17811a712
+- id: E2
+  kind: simulation
+  statement: Gradients of flow speed and rotation rate are maximal in broad regions around boundaries, extending into coronal holes and upward around current sheets; current density accumulates at boundaries, streamer tip and HCS; plasma beta exceeds 1 near streamer tip.
+  uncertainty: gradients smoother than in real wind; values in normalised units
+  loc:
+    sec: '2.5'
+    fig: '4'
+    eq: ''
+    page: '7'
+  quote_sha256: 50eb06240646593476bde475d6a41ba5c9573707340031c60363faa9671c1a62
+- id: E3
+  kind: simulation
+  statement: 'Azimuthal-to-meridional ratios: closed regions have high u_phi ratio and B_phi ~ 0 (solid-body); open regions have u_phi ratio decaying and B_phi ratio growing with altitude; boundaries show stark pitch-angle contrasts, also above mid-latitude pseudo-streamers.'
+  uncertainty: differentially rotating cases only shown
+  loc:
+    sec: '2.5'
+    fig: '5'
+    eq: ''
+    page: 7-8
+  quote_sha256: 884a4ab8a6a2339fb8b1f2472ce9bf0ac3354fe6e4981614edcf7a8fed73efe0
+- id: E4
+  kind: simulation
+  statement: Flow vorticity is maximal at closed/open interfaces and extends along streamer and pseudo-streamer stalks; most coronal hole vorticity is dominated by wind-speed shear, but pseudo-streamer axes show elongated zones of rotation-induced (field-aligned) vorticity.
+  uncertainty: laminar flow, no developed turbulence
+  loc:
+    sec: '2.5'
+    fig: '6'
+    eq: ''
+    page: 8-9
+  quote_sha256: 096bbe3d8602738ba5f9b16d35269aba15b30d462f8ce0b414b0c1af560c02ff
+- id: E5
+  kind: simulation
+  statement: Differential and solid-body surface rotation give qualitatively similar results; positions of fast/slow streams and of high/low rotation regions unchanged, while amplitudes differ and gradients are steeper with differential rotation.
+  uncertainty: few configurations
+  loc:
+    sec: '2.3'
+    fig: 1, 2
+    eq: ''
+    page: 5-6
+  quote_sha256: f0ebf55018d80862be2058133c3cfbbabe57c99b8aebb2025d62a82693dc5994
+- id: E6
+  kind: analysis
+  statement: Back-mapping of wind measured in situ for encounters 1, 2 and 4 places most sources along azimuthally aligned boundaries between the equatorial streamer and polar coronal holes, with streams passing through the plasma sheet near the HCS.
+  uncertainty: uncertainty ellipse of footpoints; errors rarely change topological region; runs with lower/higher wind speed did not change results
+  loc:
+    sec: 3.1, 3.2
+    fig: 7, 8
+    eq: ''
+    page: 9-11
+  quote_sha256: f9f872912450a461c3ab888a469cc09dacf5cdec80a3fcce64a280abcbc61cf1
+- id: E7
+  kind: observation
+  statement: During the first encounter, when connectivity switched from an equatorial streamer boundary to a low-latitude pseudo-streamer, in situ field data changed from strong, very frequent switchbacks to lower-amplitude, more spaced events.
+  uncertainty: single episode; qualitative
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 0842d887ddfb78af9c691ff2b9f7f7658c03de08a636f6186c5ea35e4f246a8c
+premises:
+- id: P1
+  statement: Switchbacks are ubiquitous near the Sun, highly Alfvenic with constant field magnitude, and accompanied by unexpectedly large solar wind rotation speeds close to the Sun.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: d497af150e74b162347e2774bd3e05c4a6b4e4532ca0b2a6cab385a31254e639
+- id: P2
+  statement: 'Competing hypotheses: switchbacks from low-coronal dynamics survive only in an unperturbed background, versus formation or amplification in situ by turbulence or wind shear; wind-speed shear has been argued essential for survival to 1 au.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 7592f8b5c8f8e1677f746d95b103df2814a8eecd3ede121b4fec088f29b684ad
+- id: P3
+  statement: Spectroscopic coronal observations at solar minimum show low rotation rates near coronal hole/streamer boundaries; at maximum a flatter profile.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 2.3
+    fig: ''
+    eq: ''
+    page: 2, 6
+  quote_sha256: f48a719f349908e043eb241bb6ca67f97c80d7cc851b3f695fe7a5acb7c2a07d
+- id: P4
+  statement: Closed loops tend to uniform rotation along them, while open field lines develop wind whose azimuthal speed decreases with distance by angular momentum conservation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: eb630a284011bb1d08cabf91fc73f5738f387156f98474fddbe9847d87fda608
+- id: P5
+  statement: Shear layers can develop shearing, resistive or Kelvin-Helmholtz instabilities that transport mass, vorticity and helicity across topological regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 033f40476f49fa0159e9db4a298f5175568c8bc21f3392afccda8f52c95b179d
+- id: P6
+  statement: Interchange reconnection has been proposed as a switchback generation mechanism linking large-scale rotation to reconnection.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 3.2
+    fig: ''
+    eq: ''
+    page: 1, 11
+  quote_sha256: d66e402999459395a4da63cba9437b0adbed66329d2bba91fa9014eeb7ebc935
+- id: P7
+  statement: In situ transitions from streamer-boundary to coronal-hole-core flows coincide with decreased variability, in switchback frequency and amplitude and density fluctuations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: e237d47b322de1fa9ce54c95e121fc478228e1423a1d686493fd719211c64266
+assumptions:
+- id: A1
+  statement: 2.5D axisymmetric model with boundaries parallel to rotation; this inhibits rotation-induced interchange reconnection, shear instabilities, full vortical flows and helicity injection.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: cb0b0200967352e62f4b7be7c46120ec5a54ba2ce2f4211dbded19b485316603
+- id: A2
+  statement: One-fluid isothermal plasma at 1.3 MK with gamma = 1; heating and cooling not modelled; weaker fast/slow contrast than real.
+  loc:
+    sec: 2.1; 4.2
+    fig: ''
+    eq: 1-4
+    page: 3, 12
+  quote_sha256: 4d8d7dc8e80df15afa2005ff5831e1b5693a2f026a07267882bf7faaf52ee303
+- id: A3
+  statement: Chromosphere and transition region treated as a discontinuity with Alfven-wave reflectivity; low transparency (~1e-3) used rather than more realistic 1e-2 to keep rotation stable.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '5'
+    page: 3-4
+  quote_sha256: 48116b4fd0d4888bf613817bfeee2d15eee78e4a2c34997b75f6293c8f35578c
+- id: A4
+  statement: Background potential field from an idealised dynamo model for cycle phases, not a specific event.
+  loc:
+    sec: 2.1; 4.2
+    fig: ''
+    eq: ''
+    page: 3, 12
+  quote_sha256: 6592fe50f046519fc19d0c61a6c106fd1d36aceaf0a2c802a72f23e3277dc4fa
+- id: A5
+  statement: Connectivity from PFSS extrapolation of flux-transport magnetograms with a wind profile fitted to measured speed; aim is topological source type, not exact footpoint.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 7421aada56a060a63dcac313d93bd0f8e66e268169d4f38d8d12d07fe414ad87
+- id: A6
+  statement: Grid-scaled viscosity and magnetic diffusivity; resistivity affects width of regions but not overall rotation rates.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: 3-4
+  quote_sha256: 7c03bdbff8a82be886cae9117b4aa3acb173fabde3cbeab1b47877d838f9e7ea
+reasoning:
+- from:
+  - P3
+  - P4
+  - E1
+  - E3
+  - E5
+  - A1
+  - A2
+  - A3
+  to: C1
+  note: Simulated rotation patterns per topology, compared with spectroscopic observations.
+- from:
+  - E2
+  - E3
+  - E4
+  - A6
+  to: C2
+  note: Gradient, pitch-angle and vorticity maps show persistent extended shear layers.
+- from:
+  - P5
+  - C2
+  - E6
+  - P7
+  to: C3
+  note: Sources of in situ streams lie in shear layers where instabilities could be driven; instabilities themselves are not simulated.
+- from:
+  - P2
+  - C2
+  to: C4
+  note: Shear extends beyond streamer heights, which prior work links to switchback survival or amplification.
+- from:
+  - P6
+  - E6
+  - A1
+  to: C5
+  note: Orientation argument; observed boundaries mostly azimuthal.
+- from:
+  - E4
+  - E7
+  to: C6
+  note: Field-aligned vorticity column on pseudo-streamer axis and a single in situ transition episode.
+predictions:
+- id: F1
+  statement: Wind from coronal hole/streamer boundaries and pseudo-streamer stalks should show more switchbacks and transverse variability than wind from coronal hole cores.
+  discriminates:
+  - kelvin_helmholtz_instability
+  - interchange_reconnection
+  observable: in situ switchback rate and amplitude vs mapped source region
+- id: F2
+  statement: Rotation-driven interchange reconnection should be stronger at boundaries inclined to the rotation direction than at azimuthally aligned ones.
+  discriminates:
+  - interchange_reconnection
+  observable: switchback occurrence vs source boundary orientation
+- id: F3
+  statement: Neighbouring streams at different rotation rates near the HCS should increase variability of transverse (rotational) velocities in the slow wind.
+  discriminates:
+  - kelvin_helmholtz_instability
+  observable: transverse solar wind velocity variability near the HCS
+- id: F4
+  statement: Real shear amplitudes should be higher than simulated because real boundaries are sharper.
+  discriminates:
+  - kelvin_helmholtz_instability
+  observable: coronal rotation and wind speed gradients across boundaries
+diagnostics:
+- id: D1
+  quantity: coronal rotation period vs latitude
+  result: simulated peaks just outside coronal hole/streamer boundaries consistent with spectroscopic rotation measurements below 2 Rsun at minimum
+  discriminates:
+  - kelvin_helmholtz_instability
+  loc:
+    sec: '2.3'
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: 368f5dd1c07d45c763651370af13792540c519f293d33d70ace67cd7f62d82a2
+- id: D2
+  quantity: switchback frequency and amplitude vs source region
+  result: frequent strong switchbacks from equatorial streamer boundary; fewer, weaker from low-latitude pseudo-streamer
+  discriminates:
+  - kelvin_helmholtz_instability
+  - interchange_reconnection
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: e6e43b3d9a41e7254442b71c8add2f661939e70651c6a01253b1904b974f9f45
+limitations:
+- by: author
+  statement: Axisymmetric setup inhibits interchange reconnection, shear instabilities and helicity injection, so their onset cannot be identified.
+- by: author
+  statement: Gradients are much smoother than in the real wind and flow stays laminar without developed turbulence.
+- by: author
+  statement: Isothermal polytropic thermodynamics gives weaker fast/slow wind contrast and broader transitions.
+- by: author
+  statement: Lower boundary transparency lower than realistic to keep rotation stable; surface convective torques absent.
+- by: author
+  statement: Idealised dynamo field, not modelling specific events; boundary dynamics on supergranular timescales not modelled.
+- by: extractor
+  statement: Link between shear layers and switchback generation is inferred from co-location, not simulated; the in situ supporting evidence is one qualitative episode.
+missing: []
+overflow: []

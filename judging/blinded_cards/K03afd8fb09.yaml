@@ -1,0 +1,291 @@
+blind_id: K03afd8fb09
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+- review
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: open field (coronal hole, slow-wind source) and closed loops
+    parameters: top of chromosphere vs low chromosphere where H is neutral; chromospheric field 10-30 G
+  quantitative: true
+  hedge: assert
+  statement: FIP fractionation arises from the ponderomotive force of Alfvenic waves propagating through or reflecting in the chromosphere, separating ions from neutrals; the altitude of fractionation sets the S, P, C and He pattern.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: open field with closed-loop-like field strength (slow wind source)
+    parameters: shear vs torsional Alfven waves; high vs low wave energy flux
+  quantitative: true
+  hedge: suggest
+  statement: Nonresonant waves in open field, especially torsional rather than shear Alfven waves (which drive weaker slow-mode amplitudes), allow fractionation low in the chromosphere and reproduce enhanced S, P, C of the slow wind; shear waves better match fast wind.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open field adjacent to closed twisted loops
+    parameters: torsional Alfven waves from twist transfer
+  quantitative: false
+  hedge: suggest
+  statement: Interchange reconnection of open field with twisted closed loops transfers twist and excites upward and downward torsional Alfven waves, which can fractionate slow-wind plasma; reconnection is thus both a release mechanism and a wave source.
+- id: C4
+  process:
+  - from: thermal_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: slow solar wind sources (closed/open boundaries)
+    parameters: mixing of closed-loop and open-field plasma
+  quantitative: true
+  hedge: suggest
+  statement: Slow wind is a mixture of plasma from originally closed and open fields released by interchange reconnection; observed S abundances lie between the closed-loop and open-field slow-wind models, consistent with this.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: ion_cyclotron_wave@corona
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: extended corona, fluid-to-collisionless transition (~1.5 Rsun)
+    parameters: heavy ions; T_perp >> T_par
+  quantitative: false
+  hedge: suggest
+  statement: Heavy ions are heated, likely by ion cyclotron resonance with waves generated in situ by a turbulent cascade, beginning where plasma becomes collisionless; perpendicular heating converted to outflow accelerates the wind.
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: magnetic_force_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: expanding open field
+    parameters: first adiabatic invariant (mirror force) on ions with T_perp
+  quantitative: false
+  hedge: assert
+  statement: Perpendicular ion temperature is converted to parallel velocity in the expanding field […].
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: fast wind from coronal holes
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: The thermally driven wind concept has been modified to one where MHD waves drive the wind directly; in open field the shear waves that fractionate also reflect, cascade and accelerate the fast wind.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Coronal-hole model (10 G): fractionation sets in above about 1400 km; Fe, Mg, Si enhanced by 1.5-2.0, S and C by 1.1-1.2, Ar, Ne, He depleted.'
+  uncertainty: model-dependent; slow-mode amplitude cutoff criterion assumed
+- id: E2
+  kind: theory
+  statement: 'Closed-loop model (30 G, resonant loop wave ~50 km/s): Fe, Mg, Si enhanced by 3-4.5, S and C by 1.1-1.6; ponderomotive acceleration spike ~1e6 cm s^-2 at 2150 km.'
+  uncertainty: wave amplitude tuned to best match observed fractionations
+- id: E3
+  kind: theory
+  statement: 'Open-field slow-wind models: lower shear-wave flux or torsional waves reduce slow-mode amplitudes, shift fractionation lower where H is neutral, enhancing S and C and removing He depletion (S/O ~2.3, C/O ~2.1 for torsional).'
+  uncertainty: model results; values in Table 1
+- id: E4
+  kind: observation
+  statement: 'Observed fractionations: SEPs and closed loops show S, P, C as high-FIP; slow wind and CIR particles show them more like low-FIP (compiled data compared with models).'
+  uncertainty: error bars from compiled tables; S has large error bars in fast wind
+- id: E5
+  kind: theory
+  statement: In the open-field model, Alfven wave energy flux at the beta=1 layer (~1000 km) is ~4e7 erg […] flux (1e8) that generates these waves.
+  uncertainty: assumed wave spectrum and acoustic flux
+- id: E6
+  kind: theory
+  statement: Gravitational settling times in a quiescent closed loop (n~1e9, T~1 MK, L=75000 km) are […].
+  uncertainty: order-of-magnitude estimate
+premises:
+- id: P1
+  statement: Fast wind comes from coronal holes with unbalanced Alfvenic turbulence; slow wind shows strong fractionation and more balanced turbulence and is often thought to originate in closed loops released by interchange reconnection.
+  source: external
+- id: P2
+  statement: Reconnection of open field with a twisted closed loop produces a large-scale torsional Alfven wave in simulations.
+  source: external
+- id: P3
+  statement: Resonant loop waves are likely excited within coronal loops as a byproduct of coronal heating mechanisms.
+  source: external
+- id: P4
+  statement: MHD turbulence in an open slow-wind flux tube can produce some low-FIP enhancement without interchange reconnection.
+  source: external
+- id: P5
+  statement: Significant O5+ heating inferred from line broadening begins where plasma becomes collisionless; ion cyclotron waves likely generated by a turbulent cascade, with T_perp >> T_par.
+  source: external
+- id: P6
+  statement: Isotopic fractionation (lighter isotopes enhanced in slow wind) is opposite to ponderomotive prediction, so other mechanisms are also at work.
+  source: external
+assumptions:
+- id: A1
+  statement: Fractionation ceases where slow-mode/sound wave amplitude exceeds local Alfven speed (mixing by counter-propagating Alfven waves cascading), restricting it to beta < 1.
+- id: A2
+  statement: Static semi-empirical chromosphere with force-free field (constant above beta=1); ionization balance from local temperature, density and radiation field.
+- id: A3
+  statement: Acoustic waves of flux 1e8 erg cm^-2 s^-1 grow per WKB until reaching sound speed, then excess energy is lost to radiation/conduction.
+- id: A4
+  statement: Alfven waves modeled by Elsasser transport equations with a five-wave spectrum from a coronal-hole model; closed loop uses one resonant coronal wave with amplitude tuned to observations.
+- id: A5
+  statement: Torsional Alfven waves generate weaker slow-mode waves than shear waves.
+reasoning:
+- from:
+  - A1
+  - A2
+  - A3
+  - A4
+  - E1
+  - E2
+  - E4
+  to: C1
+  note: Model fractionation computed from ion-neutral momentum equations with ponderomotive acceleration; the altitude of fractionation (controlled by slow-mode amplitudes) determines whether S, P, C fractionate, matching observed patterns.
+- from:
+  - E3
+  - E4
+  - A5
+  to: C2
+  note: Lowering slow-mode amplitude (low flux or torsional waves) moves fractionation into neutral-H region, enhancing S, P, C as in slow wind.
+- from:
+  - P2
+  - A5
+  - E3
+  to: C3
+  note: Twist transfer during interchange reconnection should excite torsional waves whose amplitudes are consistent with models.
+- from:
+  - P1
+  - P4
+  - E2
+  - E3
+  to: C4
+  note: S observations between the two model endpoints suggest mixing of closed and open plasma.
+- from:
+  - P5
+  to: C5
+  note: Drawn from prior observational/theoretical work, not modeled here.
+- from:
+  - P5
+  to: C6
+  note: Stated as the mechanism linking ion heating to acceleration; not modeled.
+- from:
+  - P1
+  to: C7
+  note: Background framework; not tested.
+predictions:
+- id: F1
+  statement: He, C, Ne, P and S abundances differ most between closed-loop and slow-wind models and should be measured off-limb to identify slow-wind sources and the contribution of interchange reconnection.
+  discriminates:
+  - interchange_reconnection
+  - wave_pressure
+  observable: off-limb FUV/EUV line intensities of S X, S XI, He II 1640, P, C, Ne lines at 1.3-3 Rsun
+- id: F2
+  statement: Solar-wind abundances should correlate with turbulence cross-helicity (balance of sunward/anti-sunward waves); two-slit observations can distinguish balanced vs unbalanced waves and wave modes.
+  discriminates:
+  - wave_pressure
+  - turbulent_cascade
+  - interchange_reconnection
+  observable: line centroid, width, intensity oscillations in two off-limb slits
+- id: F3
+  statement: Ion cyclotron resonant heating should be observable as ion line broadening across a wider variety of ions; cascade-driven vs directly excited waves give different broadening distributions.
+  discriminates:
+  - ion_cyclotron_resonance
+  - turbulent_cascade
+  - magnetic_reconnection
+  observable: non-thermal line widths of multiple ions off-limb (resolution ~3000)
+- id: F4
+  statement: He II line polarization can be interpreted directly in terms of He acceleration in the solar wind.
+  discriminates:
+  - ion_cyclotron_resonance
+  observable: He II 1640/1085 linear polarization off-limb
+diagnostics:
+- id: D1
+  quantity: FIP bias (low-FIP/O enhancement)
+  result: closed loop 3-4.5; coronal hole 1.5-2.0 (model)
+  discriminates:
+  - wave_pressure
+- id: D2
+  quantity: S, P, C abundance relative to O
+  result: high-FIP-like in closed loops/SEPs; low-FIP-like in slow wind; reproduced by low-altitude fractionation by torsional waves
+  discriminates:
+  - wave_pressure
+  - interchange_reconnection
+- id: D3
+  quantity: He abundance (He/O, He/H)
+  result: He depletion indicates fractionation at top of chromosphere; extreme depletions (He/H ~1%) attributed to gravitational settling
+  discriminates:
+  - wave_pressure
+- id: D4
+  quantity: Ne/O ratio
+  result: rises to 0.25 in quiescent streamers/slowest wind at solar minimum, consistent with gravitational settling
+  discriminates: []
+- id: D5
+  quantity: isotopic fractionation (fast vs slow wind)
+  result: lighter isotopes enhanced in slow wind; matched by first adiabatic invariant conservation, not ponderomotive force
+  discriminates:
+  - wave_pressure
+- id: D6
+  quantity: turbulence cross-helicity / Alfvenicity
+  result: fast wind unbalanced Alfvenic; slow wind more balanced, less Alfvenic
+  discriminates:
+  - interchange_reconnection
+limitations:
+- by: author
+  statement: Ponderomotive fractionation cannot explain isotopic fractionation or extreme He depletions; other mechanisms (gravitational settling, adiabatic invariant, inefficient Coulomb drag) are needed.
+- by: author
+  statement: Inefficient Coulomb drag effect is difficult to quantify; may be much smaller than earlier estimates (speculative).
+- by: author
+  statement: Torsional waves may not participate in wind acceleration since they couple less to other modes.
+- by: extractor
+  statement: Closed-loop wave amplitude is tuned to match observations; static semi-empirical chromosphere; no direct observational test of the torsional-wave scenario is presented.
+- by: extractor
+  statement: Large part of the paper (Sec. 5) is an instrument concept; ion cyclotron and wave-driven acceleration claims rest on prior work.
+missing:
+- field: evidence (new observations)
+  reason: not_stated
+overflow: []

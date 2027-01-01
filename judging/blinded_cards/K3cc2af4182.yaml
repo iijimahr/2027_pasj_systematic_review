@@ -1,0 +1,177 @@
+blind_id: K3cc2af4182
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: solar chromosphere, especially upper half (h > 1000 km)
+    parameters: partially ionized, finite ion magnetization, Coulomb collisions included
+  quantitative: true
+  hedge: assert
+  statement: Including Coulomb (electron-ion) collisions, the instability driven by ion-electron relative drift can develop even when ion magnetization exceeds unity, because Coulomb collisions reduce the stabilizing Hall response more than the Pedersen response.
+- id: C2
+  process:
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: kinetic_instability
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: inter-network chromosphere
+    parameters: global / quasi-steady heating; threshold drift ~2 km/s, B 30-60 G
+  quantitative: true
+  hedge: assert
+  statement: The instability cannot be responsible for quasi-steady chromospheric heating at global scales, since the required current densities greatly exceed observed currents.
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: lower chromosphere (~850 km)
+    parameters: currents at threshold, U0cr ~2 km/s
+  quantitative: true
+  hedge: assert
+  statement: If above-threshold currents exist at small scales, the associated ion-neutral frictional dissipation (~40 erg/cm^3/s, equivalent flux ~4e8 erg/cm^2/s) would exceed radiative losses by an order of magnitude and dominate over instability heating.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere with strong cross-field currents
+    parameters: wavelengths 0.1-3 m; growth rate ~2e3 /s at 1000 km
+  quantitative: true
+  hedge: suggest
+  statement: With strong cross-field currents the instability can sporadically produce 0.1-3 m density irregularities, which could scintillate decimetric radio waves and serve as a diagnostic of such currents.
+evidence:
+- id: E1
+  kind: theory
+  statement: Linear dispersion relation for electrostatic perturbations perpendicular to B including finite ion magnetization and Coulomb collisions; growth rate with destabilizing Pedersen and stabilizing Hall terms.
+  uncertainty: Terms of order ~2.6e-3 neglected; low-frequency long-wavelength limit.
+- id: E2
+  kind: analysis
+  statement: Using a semi-empirical chromospheric model, the ratio of Coulomb to electron-neutral collision frequency exceeds 1 above about 1000 km.
+  uncertainty: Single semi-empirical model.
+- id: E3
+  kind: analysis
+  statement: Threshold relative velocity vs height computed for B = 30 and 60 G, for protons and heavy ions, with and without Coulomb collisions; lower chromosphere threshold ~2 km/s corresponds to current density ~2.4e6 statA/cm^2.
+  uncertainty: Not stated.
+- id: E4
+  kind: analysis
+  statement: Frictional dissipation at threshold at ~850 km is ~40 erg/cm^3/s, i.e. flux ~4e8 erg/cm^2/s over a ~100 km layer, at least ten times the chromospheric radiative loss requirement.
+  uncertainty: Order-of-magnitude estimate with characteristic layer width assumed.
+- id: E5
+  kind: theory
+  statement: 'Preliminary full dispersion analysis: strongest growth at wavelengths 0.1-3 m varying with height; at 1000 km maximum growth ~2e3 /s at ~16 cm.'
+  uncertainty: Described as preliminary.
+premises:
+- id: P1
+  statement: Without Coulomb collisions, the instability is stable for any neutral flow velocity when ion magnetization exceeds unity (Hall current perturbations weaken it).
+  source: external
+- id: P2
+  statement: Earlier work suggested the instability, driven by convective motions / neutral flows, could heat the chromosphere and be present in its upper half.
+  source: external
+- id: P3
+  statement: Observed chromospheric currents at scales of ~100 km and above are ~5e4 statA/cm^2.
+  source: external
+- id: P4
+  statement: Chromospheric ionization degree is relatively high (1e-2 to 1e-4), so Coulomb collisions cannot be ignored, unlike in the ionospheric E-layer.
+  source: external
+- id: P5
+  statement: Frictional dissipation rate in partially ionized plasma from electron-ion, electron-neutral and ion-neutral friction.
+  source: general
+- id: P6
+  statement: Measured acoustic flux generally fails to heat the whole chromosphere; transient brightenings are insufficient; resistive current dissipation contributes but does not dominate in a sunspot chromosphere.
+  source: external
+assumptions:
+- id: A1
+  statement: Weakly ionized plasma of electrons, one singly charged ion species and neutral hydrogen; uniform B; neutral background flow perpendicular to B.
+- id: A2
+  statement: Linear electrostatic perturbations, quasi-neutrality, massless electrons.
+- id: A3
+  statement: Chromospheric parameters taken from one semi-empirical model; B = 30 and 60 G.
+- id: A4
+  statement: Unstable layer characteristic width ~100 km used to convert volumetric heating to flux.
+reasoning:
+- from:
+  - P1
+  - P4
+  - A1
+  - A2
+  - E1
+  - E2
+  to: C1
+  note: Adding Coulomb collisions modifies Hall vs Pedersen responses, removing the kappa > 1 stability.
+- from:
+  - E3
+  - P3
+  - P2
+  to: C2
+  note: Threshold currents are ~50 times larger than observed currents, so not a global heating source.
+- from:
+  - P5
+  - E4
+  - A4
+  to: C3
+  note: Even if strong currents exist at small scales, the zeroth-order friction they imply would overheat the chromosphere and dominate.
+- from:
+  - E5
+  to: C4
+  note: Small-scale growth gives density irregularities that scatter radio waves.
+predictions:
+- id: F1
+  statement: Strong cross-field currents, if present, should produce 0.1-3 m density irregularities causing observable scintillation of decimetric radio emission.
+  discriminates:
+  - kinetic_instability
+  observable: decimetric radio scintillation
+- id: F2
+  statement: Global chromospheric heating by the instability would require energy fluxes ~4e8 erg/cm^2/s, not observed.
+  discriminates:
+  - kinetic_instability
+  - ion_neutral_damping
+  observable: chromospheric radiative losses and current densities
+diagnostics:
+- id: D1
+  quantity: chromospheric electric current density
+  result: observed ~5e4 statA/cm^2 vs required ~2.4e6 statA/cm^2 for instability
+  discriminates:
+  - kinetic_instability
+- id: D2
+  quantity: radio wave scintillation
+  result: proposed as remote diagnostic of instability irregularities (not measured)
+  discriminates:
+  - kinetic_instability
+limitations:
+- by: author
+  statement: Sporadic instability events at unresolved small scales cannot be excluded.
+- by: author
+  statement: Full dispersion analysis is preliminary; radio diagnostic requires further investigation.
+- by: extractor
+  statement: Linear theory only; no nonlinear saturation or turbulent heating computed; single ion species and single atmospheric model.
+missing:
+- field: simulation or observational evidence
+  reason: not_stated
+overflow: []

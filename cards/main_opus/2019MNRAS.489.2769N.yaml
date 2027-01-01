@@ -1,0 +1,296 @@
+schema_version: '0.2'
+card_id: 2019MNRAS.489.2769N
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  - from: magnetic_energy@photosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: coronal hole, quiet region; weak-field blob associated with granulation
+    parameters: 2D resistive MHD with thermal conduction; blob peak field 77 G (B0 = 180 G), width 200 km, rising at 5 km/s in 5 G vertical ambient field
+  quantitative: true
+  hedge: assert
+  statement: A weak magnetic blob emerging from the photosphere reconnects with the vertical ambient field, getting flattened and deformed, and launches a vertical outflow of hot plasma.
+  loc:
+    sec: Abstract; 4.1
+    fig: 3, 4
+    eq: ''
+    page: 1, 4
+  quote_sha256: 214609e855fba1283c26d39eea48550d43677ad10d6ce4e8fded653df68b4fb5
+- id: C2
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coronal hole chromosphere up to coronal base
+    parameters: t = 240 s; shock speed 30 km/s
+  quantitative: true
+  hedge: assert
+  statement: The blob emergence triggers a shock wave that reaches nearly the coronal base, carrying a spicule-shaped mass outflow hotter than its surroundings.
+  loc:
+    sec: '4.1'
+    fig: '4'
+    eq: ''
+    page: '4'
+  quote_sha256: 461baa0cca854bb1dff0a0b28040247519449581459d130d9a2e0c6c5f0c1297
+- id: C3
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: upward_propagation
+    to: acoustic_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coronal hole
+    parameters: vertical energy flux 300 W/m^2 low chromosphere, 200 W/m^2 at shock front
+  quantitative: true
+  hedge: assert
+  statement: The vertical energy flux associated with the shock is about […] at the shock front, about 20% of the estimated coronal-hole energy loss.
+  loc:
+    sec: '4.1'
+    fig: '4'
+    eq: ''
+    page: '4'
+  quote_sha256: 586bebd2f982a8748fe0bcd77920aa13397487901c50585dfe63618e3242eefd
+- id: C4
+  process:
+  - from: magnetic_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere [x=-1,1]x[z=0.25,2.1] Mm
+    parameters: Spitzer resistivity and thermal conduction; t = 210 s; varying B0
+  quantitative: true
+  hedge: assert
+  statement: Dissipative mechanisms heat the chromospheric plasma; the averaged chromospheric temperature increase grows nearly linearly with blob field strength, about 7.5% for B0 = 180 G.
+  loc:
+    sec: 4.1; 5
+    fig: '6'
+    eq: '15'
+    page: 5-6
+  quote_sha256: b1e7e78d6e8771e8018f15996dd4b79706d81a9f9f70bd5f5ffce2dc123f56cf
+- id: C5
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet region / coronal hole
+    parameters: blob occurrence ~0.04 1/s in granulation simulation
+  quantitative: false
+  hedge: possible
+  statement: Outflows associated with granulation-driven emerging blobs […] corona; the mechanism remains unclear but may be effective given the non-negligible occurrence frequency.
+  loc:
+    sec: Abstract; 5
+    fig: ''
+    eq: ''
+    page: 1, 6
+  quote_sha256: e6c5e1c2713638bf1ddff553de9ed0a249ac7161395ccfec2c83797ecd0872a7
+evidence:
+- id: E1
+  kind: simulation
+  statement: Two-fluid radiative granulation simulations show magnetic blobs in convection zone and photosphere with fields 9-30 G, speeds 3-30 km/s, appearing at ~0.04 1/s, moving upward until they vanish or reconnect.
+  uncertainty: Values read from a few snapshots; no statistics given.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: '2'
+  quote_sha256: ec99241ada61273151fcbe822e2ea2ac8192ad1c73d2f298e30f5fa1ce548b68
+- id: E2
+  kind: simulation
+  statement: At t = 100 s a new blob of radius 100 km (half the initial size) forms via reconnection with ambient field; it flattens and vanishes by t = 200 s.
+  uncertainty: Not stated.
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: a6737212e2848c96fae23550bbe2424ab1ef9c157dde943fcb599d0f1fb89117
+- id: E3
+  kind: simulation
+  statement: At t = 240 s a shock front with 30 km/s nearly reaches the coronal base, with a spicule-shaped hotter mass outflow; vertical energy flux 300 W/m^2 in low chromosphere and 200 W/m^2 at shock front.
+  uncertainty: Shock and part of heating may be artefacts of boundary-driven emergence not in force balance.
+  loc:
+    sec: '4.1'
+    fig: '4'
+    eq: ''
+    page: '4'
+  quote_sha256: 39b23ca1baee0543d9007d9a37daa31535f67392b3bb08fd08a0ee39af8cd8f4
+- id: E4
+  kind: simulation
+  statement: 'Domain-averaged magnetic, internal and kinetic energies in the chromosphere vary in time: magnetic energy peaks as blob forms (t=125 s) then decreases; internal energy grows roughly linearly after t=80 s; kinetic energy peaks at t=100 s.'
+  uncertainty: Not stated.
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: 14-15
+    page: 4-5
+  quote_sha256: d745cedcceee31751e26d01fad4fac95cd6fa588537b1324b872cf0444ba145f
+- id: E5
+  kind: simulation
+  statement: 'Parametric study: relative chromospheric temperature change at t=210 s grows close to linearly with blob field parameter B0; about 7.5% for B0 = 180 G.'
+  uncertainty: Not stated; number of runs not given.
+  loc:
+    sec: '4.1'
+    fig: '6'
+    eq: ''
+    page: 5-6
+  quote_sha256: 4b667977ab0002ec7f69ffb100f5da4dc2fa45feac69b85629c259706265fa68
+premises:
+- id: P1
+  statement: MHD waves and flares are among the few candidates for supplying energy to the upper atmosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 0eb97314640b90678ce0b0579102bfa28d158c869cba16c3f8e2e5c57307a3a7
+- id: P2
+  statement: Flux emergence occurs in quiet regions at lower rates than in active regions, but with similar physical processes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: d4f43da2364019c7c985145722acd4d3af288e587eff9e707357ff5a5fcad152
+- id: P3
+  statement: The energy flux loss in a coronal hole has an estimated value against which the shock flux is compared.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 3f5495c051fab8be4b1ab5c84aa947bf7a5800ef67935a17e0c1d26376a9aef5
+- id: P4
+  statement: Semi-empirical temperature profile of the quiet atmosphere is used for the initial hydrostatic state.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: 9-10
+    page: '3'
+  quote_sha256: 2d0e9229416a17bb6babc192cac858b0a6cf03dd21cbbd6c6db96ba20e8e59d0
+assumptions:
+- id: A1
+  statement: 2D single-fluid MHD with Spitzer resistivity and field-aligned thermal conduction; no radiation or convection.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: 1-6
+    page: '3'
+  quote_sha256: bf728b4f84cc800aa2ccb17ca594ec9f06cff9249c219a3767f5f932b81285c7
+- id: A2
+  statement: Emergence is imposed through the bottom boundary as a circular Gaussian blob rising at constant 5 km/s with width 200 km and peak 77 G.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: 11-13
+    page: '3'
+  quote_sha256: 6d9870c376b47eb5dca21469e0a6972e6c1e721c846aaaddd9c9b280d54f9213
+- id: A3
+  statement: Coronal hole modelled as initially hydrostatic atmosphere with uniform vertical 5 G field.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: ecd43d94a0198b5d009cb4e11f423b11515bacb7525d4d578c70b66aee747c8c
+- id: A4
+  statement: Blob parameters are chosen to match blobs detected in the two-fluid granulation simulation.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 19a8bbb01cd226a62c15bd3ef2db7754fab743bbc94f2ef84718686342f21c77
+reasoning:
+- from:
+  - E1
+  - A2
+  - A4
+  to: C1
+  note: Granulation simulations motivate blob parameters; imposed blob reconnects with ambient field (E2) producing outflow.
+- from:
+  - E2
+  - E3
+  - A1
+  to: C2
+  note: Emergence drives a shock with spicule-like outflow in the simulation.
+- from:
+  - E3
+  - P3
+  to: C3
+  note: Computed vertical energy flux compared with coronal-hole loss estimate.
+- from:
+  - E4
+  - E5
+  - A1
+  to: C4
+  note: Energy budget and parametric temperature rise attributed to dissipative mechanisms (resistivity, conduction).
+- from:
+  - E1
+  - E3
+  - E5
+  - P2
+  to: C5
+  note: Non-negligible blob occurrence frequency plus heating and flux results suggest possible chromospheric/coronal heating source.
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: Boundary-imposed emergence is not in force balance; enhanced total pressure may generate the shock and part of the temperature increase.
+- by: author
+  statement: The heating mechanism through emerging blobs remains unclear.
+- by: author
+  statement: Single-fluid model omits convection and radiation, unlike the more realistic two-fluid granulation model.
+- by: extractor
+  statement: 2D geometry, single blob, short time span; coronal heating is not directly computed (domain top at 8.25 Mm, ~6.5e5 K).
+- by: extractor
+  statement: Contributions of resistive dissipation, conduction and shock heating to chromospheric temperature rise are not separated.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

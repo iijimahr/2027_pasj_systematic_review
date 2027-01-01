@@ -1,0 +1,385 @@
+schema_version: '0.2'
+card_id: 2020ApJ...896L..18S
+variant: heavy
+paper_type:
+- observation
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, coronal hole and active-region periphery jets
+    parameters: minifilament flux rope
+  quantitative: false
+  hedge: suggest
+  statement: Photospheric flux cancellation builds a minifilament flux rope whose eruption produces the coronal jet; the paper concludes this is likely for the studied jets.
+  loc:
+    sec: 2.1, 4.1
+    fig: Fig. 1, Fig. 4(d-f)
+    eq: ''
+    page: 2-5
+  quote_sha256: 3a6bacc71f2b6429d941d16f630a16a457e0f5bfc9354b4e436ae1fce2d2a8ae
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open field above jet base
+    parameters: twist imparted by erupting flux rope
+  quantitative: false
+  hedge: suggest
+  statement: External (interchange) reconnection of the erupting twisted minifilament field with open ambient field transfers twist onto the open field, which propagates outward as an Alfvenic twist wave packet.
+  loc:
+    sec: '2.2'
+    fig: Fig. 2
+    eq: ''
+    page: '3'
+  quote_sha256: 76edd95d18a11e24ed8520683e16916673916f01a2849f198997b0df54eee611
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: open field to PSP distances (~36 Rsun)
+    parameters: packet speed ~400 km/s at PSP; passage under ~25 min
+  quantitative: true
+  hedge: suggest
+  statement: The Alfvenic twist packet propagates into the solar wind, its pitch angle steepening as Alfven speed falls, and can appear as a switchback at the spacecraft.
+  loc:
+    sec: '3'
+    fig: Fig. 3
+    eq: ''
+    page: '4'
+  quote_sha256: ab7547b51389731120870efafd0ea941955e38488a48cc78eeb353078ba100e6
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: solar_wind_bulk_ke@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: equatorial active-region-periphery jets
+    parameters: white-light jet speed ~800 km/s in COR2, ~750 km/s in Hi1
+  quantitative: true
+  hedge: suggest
+  statement: Jets from the studied active-region periphery are tracked as white-light jets through the outer corona and inner heliosphere, so jet consequences can plausibly reach PSP distances.
+  loc:
+    sec: 4.2, 4.3
+    fig: Fig. 5
+    eq: ''
+    page: '6'
+  quote_sha256: 8e3996f8e3e526bc19475e79d36d78875456b71132262cfeb2c3b72ea8165533
+- id: C5
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: minifilament channel
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: An alternative view is that photospheric shearing or rotational motion builds up the energy released by the eruption; the paper cannot rule out alternatives such as flux emergence for some jets.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: f9f49bec305ae14edb5bb731c6c517bc4550e14d60c483de7a56ef43303ad597
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@solar_wind
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - '4'
+    region: solar wind
+    parameters: switchback angle much greater than 90 deg
+  quantitative: false
+  hedge: speculate
+  statement: How the angle could exceed 90 degrees is not explained; a non-linear or turbulent effect or another solar-wind process may be needed.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 7a6e0dc24144021bdc07d219f64738440de96c0771bbafdf668cbc1d399e9f56
+evidence:
+- id: E1
+  kind: observation
+  statement: Magnetograms show a positive-polarity patch between two neutral lines shrinking over several hours, consistent with convergence and cancellation of flux, at the source of a series of homologous jets.
+  uncertainty: Visual inspection of movies; no quantitative flux budget.
+  loc:
+    sec: '4.1'
+    fig: Fig. 4(d-f)
+    eq: ''
+    page: '5'
+  quote_sha256: 47937c46a7416170a9adfee0591156142d0b1c6a148b17e99be4b8af6dccf61f
+- id: E2
+  kind: observation
+  statement: Seven of eight jets in a 4.8 hour series show spinning during onset, 0.25 to 1.5 turns, mean 0.8 turns; only two have fewer than 0.5 turns.
+  uncertainty: Turn counts from visual tracking of a feature; one jet has no obvious spin.
+  loc:
+    sec: '4.1'
+    fig: Table 1
+    eq: ''
+    page: '5'
+  quote_sha256: e6440c34f0a6f46d850bd9233339048eae3ef26b4f6a541f820d4deee1d433e7
+- id: E3
+  kind: observation
+  statement: Jet outflow speeds in 304 A range about 135 to 615 km/s; the fastest corresponds to a C1.6 flare and the fastest white-light jet (841 km/s).
+  uncertainty: Speeds from spire feature tracking during fast-rise phase.
+  loc:
+    sec: '4.1'
+    fig: Table 1
+    eq: ''
+    page: 5-6
+  quote_sha256: db5714076ba4ddcd3afd1e5c264539571b8c6c6e1a44af04b39b7ce5c7b8d921
+- id: E4
+  kind: observation
+  statement: White-light jets associated with the jets are followed from COR1 into COR2 (2.5-15 Rsun) at about 800 km/s and into Hi1 (15-84 Rsun) at about 750 km/s.
+  uncertainty: COR2 15-min cadence cannot separate individual jets; Hi1 identification relies on position angle matching.
+  loc:
+    sec: 4.2, 4.3
+    fig: Fig. 5
+    eq: ''
+    page: '6'
+  quote_sha256: de757901595f437d36f2411c38dbece464c66fbd43bdd07aaad17ff97f9b063c
+- id: E5
+  kind: theory
+  statement: 'Order-of-magnitude estimate: packet length ~VA x 600 s ~600,000 km near the Sun; at 400 km/s it passes the spacecraft in about 1500 s, an upper bound given steepening.'
+  uncertainty: Uses typical jet duration of ten minutes and assumed Alfven speeds of ~1000 and ~100 km/s.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: c433704bf0ec52f13098c4b4e9e1a45034077fe31cae4cd889bf91ad772e4ca1
+premises:
+- id: P1
+  statement: Most or all coronal jets, at least in quiet Sun and coronal holes, result from eruption of a small-scale filament (minifilament) and its enveloping field.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 69286a043365ec198da777062ab41c0dddf38368ab165ac1a9e5dc5deaeabc56
+- id: P2
+  statement: Flux cancellation at the base of the pre-eruption minifilament creates the flux rope and triggers the eruption in many cases.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: f909c863705ed6b85fd5fdb65ff8b1c5017e7df5f7bda61630acbebbeb2a47f1
+- id: P3
+  statement: Jets that extend into white-light jets in coronagraphs tend to carry more twist (0.5 to 2.5 turns) than the general jet population.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.2, 4.1
+    fig: ''
+    eq: ''
+    page: 3-5
+  quote_sha256: 95be6ab968dc008c0bbc87cf9c701b49cb9f2a307ff62c52545882e04cfed120
+- id: P4
+  statement: External reconnection of a twisted erupting flux rope with oppositely directed open field transfers twist to the open field.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.2'
+    fig: Fig. 2
+    eq: ''
+    page: '3'
+  quote_sha256: 09daaf4d551583294b747206e193dfd272a6bd2f3cfb39278f8981124bba6fd2
+- id: P5
+  statement: Near-Sun solar wind shows many transient magnetic field direction reversals (switchbacks) whose source is unknown; their inclination grows with distance; durations range from under a second to over an hour.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 3, 5
+    fig: ''
+    eq: ''
+    page: 2, 4, 6
+  quote_sha256: 69e98b2e637f3edd7381b3a1c77bad93686bb7fd990e98782bfc196a1326f08d
+- id: P6
+  statement: Simulations show disturbances placed on open coronal field can persist out to many solar radii.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 3d4d07b5c35e7976f77651415937b7a79c69f3f5ceea1eee280250ea7b9905b6
+- id: P7
+  statement: Alfven speed is about 1000 km/s in the corona and about 100 km/s in the solar wind near PSP perihelion, where wind speed is about 300 km/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 690c8832ef0e434dd12d9771b8e8426d61b3137011e1d14767e3bcea80b2614d
+assumptions:
+- id: A1
+  statement: The reconnected minifilament flux rope manifests as an outward propagating Alfvenic twist wave packet on open field.
+  loc:
+    sec: Abstract, 3
+    fig: Fig. 3
+    eq: ''
+    page: 1, 4
+  quote_sha256: 309e24a782cd6a336492bbf209c0eddd51bac1e9d795523e16843a3f7e8551a2
+- id: A2
+  statement: The front of the packet moves more slowly than its rear because Alfven speed decreases outward, compressing the packet and increasing its pitch angle.
+  loc:
+    sec: '3'
+    fig: Fig. 3
+    eq: ''
+    page: '4'
+  quote_sha256: 4b3691e16dc5aa4aac4c0b21520dcefb3d155325ac94a194a40cf4c434e39cda
+- id: A3
+  statement: Packet duration scales with typical jet duration (about ten minutes), and smaller network jets or jetlets work like coronal jets to give briefer switchbacks.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 8f430dbc43869bfdaad95631919f541f9b14df95ab8ccb72a3d263dc3bf7c73a
+- id: A4
+  statement: Twist is inferred from visual tracking of spinning features; spin is interpreted as unwinding of the field containing cool jet material.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: acca9c5a1c95b2b6ae8e94620fbf20ccb90230d7d8d6ceefd9c20875a2750f50
+reasoning:
+- from:
+  - P1
+  - P2
+  - E1
+  to: C1
+  note: General minifilament-eruption picture plus observed flux convergence at this jet source leads to the likely cancellation-driven origin.
+- from:
+  - P3
+  - P4
+  - E2
+  - A4
+  to: C2
+  note: Jets carry twist; external reconnection hands it to open field; twist-bearing jets reach the corona.
+- from:
+  - C2
+  - A1
+  - A2
+  - A3
+  - P7
+  - E5
+  - P6
+  to: C3
+  note: Twist packet propagates out and steepens as Alfven speed falls, giving a switchback-like pulse with an estimated duration.
+- from:
+  - E3
+  - E4
+  to: C4
+  note: Tracked white-light jets persist out to Hi1 distances, so effects of jets plausibly reach PSP space.
+predictions:
+- id: F1
+  statement: Switchback pulses from jets should pass the spacecraft in under about 25 minutes at about 400 km/s.
+  discriminates:
+  - upward_propagation
+  observable: switchback duration and speed at PSP
+- id: F2
+  statement: A switchback mapped back along the Parker spiral to a footpoint with a jet or jets observed at the proper time would support the idea.
+  discriminates:
+  - eruption
+  - interchange_reconnection
+  observable: footpoint mapping and jet timing
+- id: F3
+  statement: Simulations of jets driven by minifilament eruption with connection to the heliosphere can test the picture.
+  discriminates:
+  - interchange_reconnection
+  - upward_propagation
+  observable: simulated propagation of twist into the heliosphere
+diagnostics:
+- id: D1
+  quantity: Jet spin (number of axial turns)
+  result: 0.25 to 1.5 turns, mean 0.8; comparable to jets that make white-light jets
+  discriminates:
+  - interchange_reconnection
+  - eruption
+  loc:
+    sec: '4.1'
+    fig: Table 1
+    eq: ''
+    page: '5'
+  quote_sha256: f6700613294d90e6766f8e80aceb10ae586a7f84d37a6c4dff48734ec9e42098
+- id: D2
+  quantity: Switchback inclination angle versus distance
+  result: Angle increases with radial distance, as the picture predicts; few exceed 90 degrees
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 45cf660cf2a7262f58de8f7203e7495941299e740b7b1839d2d35e39be1f2c5f
+limitations:
+- by: author
+  statement: The jet-switchback connection is speculation; other ideas cannot be ruled out.
+- by: author
+  statement: It is unclear how the field angle could exceed 90 degrees.
+- by: author
+  statement: Jet twist measured by visual inspection only; COR2 cadence cannot separate individual jets.
+- by: author
+  statement: Some jets might arise from other processes such as flux emergence.
+- by: extractor
+  statement: No observation links any individual switchback to a jet; the argument is a plausibility chain of schematics and order-of-magnitude estimates.
+missing:
+- field: kinetic or energy budget of switchbacks
+  reason: not_stated
+overflow: []

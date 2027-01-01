@@ -1,0 +1,242 @@
+blind_id: Kf742f9483d
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@transition_region
+  - from: slow_wave@transition_region
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: fan loops rooted in a sunspot umbra (one active region)
+    parameters: 1.5-min (1-2 min) and 3-min (2.3-3.6 min) period bands
+  quantitative: true
+  hedge: suggest
+  statement: Slow magnetoacoustic waves in the 3-min band propagate along umbral fan loops from the photosphere to the corona; 1.5-min power is present from the temperature minimum upward, while 5-min power is confined to the photosphere.
+- id: C2
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: umbral fan loop 6 and seven other loops
+    parameters: 3-min flux ~1e7 (photosphere) -> ~1e4 (chromosphere) -> ~1e3 erg cm^-2 s^-1 (corona)
+  quantitative: true
+  hedge: assert
+  statement: Slow-wave energy flux decreases with height by about four orders of magnitude from photosphere to low corona, giving evidence of wave damping with damping lengths of ~170 km (1.5-min) and ~208 km (3-min) for loop 6.
+- id: C3
+  process:
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: eight umbral fan loops
+    parameters: loop cross-sectional area at 95% correlation contour
+  quantitative: true
+  hedge: assert
+  statement: Correcting for loop area divergence (total wave energy content) lengthens the actual damping lengths […] waves; flux-based damping lengths overestimate true dissipation because area expansion is purely geometric.
+- id: C4
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: umbral fan loops
+    parameters: 1.5-min vs 3-min period bands
+  quantitative: true
+  hedge: suggest
+  statement: 'Damping is frequency dependent: higher-frequency (1.5-min) waves are damped faster than lower-frequency (3-min) waves, in all eight loops.'
+- id: C5
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: umbral chromosphere
+    parameters: relative intensity amplitude maximum at Mg II 2796 height
+  quantitative: false
+  hedge: suggest
+  statement: Relative amplitudes steepen with height owing to density fall, peaking in the chromosphere where waves become nonlinear, show saw-tooth velocity patterns and develop into shocks.
+- id: C6
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: umbral fan loops
+    parameters: ''
+  quantitative: true
+  hedge: suggest
+  statement: Damping lengths from the loop-center pixel and from the loop cross-section average are similar, suggesting energy flux is uniformly distributed across loops and a similar damping mechanism operates throughout the umbra.
+evidence:
+- id: E1
+  kind: observation
+  statement: Fourier power spectra along fan loop locations at each height (photospheric continuum/Doppler, UV, chromospheric, TR and coronal EUV channels) show […] bands; 3-min at all heights, 1.5-min above the photosphere, 5-min only at the photosphere.
+  uncertainty: 95% and 99% confidence levels; photospheric cadence 45 s may hide 1.5-min power.
+- id: E2
+  kind: observation
+  statement: 'Velocity amplitudes: ~33 m/s (3-min) and ~73 m/s (5-min) at the photosphere from Dopplergrams; ~1 km/s for 3-min in the chromosphere from Mg II 2796 Doppler shifts, with saw-tooth pattern.'
+  uncertainty: Standard errors sigma/sqrt(N); TR/corona velocities derived from intensity assuming linear relation; inclination 10-30 deg changes velocities by 2-15%.
+- id: E3
+  kind: analysis
+  statement: WKB energy flux (rho dv^2 v_s) for 3-min waves falls from ~1e7 erg cm^-2 s^-1 at the photosphere to ~2e3 at the low corona; 1.5-min from ~3e5 at temperature minimum to ~400; 5-min ~6e7 at photosphere, decaying rapidly.
+  uncertainty: Densities/temperatures from a semi-empirical sunspot model with assumed 20% errors; linear waves assumed; 1.5-min photospheric flux unreliable.
+- id: E4
+  kind: analysis
+  statement: Exponential fits to energy flux of loop 6 give damping lengths 171±10 km and 208±7 km (center pixel), 169±9 km and 208±6 km (cross-section) for 1.5-min and 3-min.
+  uncertainty: Fit errors as quoted; some points excluded from fit to improve chi-square.
+- id: E5
+  kind: analysis
+  statement: Total wave energy content (flux times loop area) for loop 6 decays with damping lengths 172±3 km (1.5-min) and 303±10 km (3-min).
+  uncertainty: Area from 95% correlation contour as upper limit; photospheric cross-section limited to 1 pixel (~435 km); filling factor assumed one.
+- id: E6
+  kind: analysis
+  statement: Across eight loops, flux damping lengths range ~131-231 km (1.5-min) and ~188-307 km (3-min); total-energy damping lengths ~129-250 km and ~225-341 km; 1.5-min flux damping length shorter than 3-min in all loops.
+  uncertainty: Fit errors listed per loop (typically 3-24 km).
+- id: E7
+  kind: observation
+  statement: Integrated umbra analysis gives amplitudes and fluxes of similar order; no significant 3-min power enhancement at the photosphere in the integrated umbra.
+  uncertainty: 3-min photospheric point treated as unreliable.
+premises:
+- id: P1
+  statement: Chromospheric and coronal energy losses in active regions are ~2e7 and ~1e7 erg cm^-2 s^-1.
+  source: external
+- id: P2
+  statement: Photospheric mechanical energy flux available is ~1.2e9 erg cm^-2 s^-1 for a 500 G mean field, from interaction of field and convection.
+  source: external
+- id: P3
+  statement: 3-min waves propagate from photosphere to corona along these fan loops, previously traced with loop locations and expanding cross-sections at each height.
+  source: external
+- id: P4
+  statement: Area divergence makes amplitude decay as 1/sqrt(A) without heating, and expanding fields enhance transmission by reducing reflection.
+  source: external
+- id: P5
+  statement: Above the photosphere 3-min oscillations dominate because 5-min oscillations are below the acoustic cutoff.
+  source: external
+- id: P6
+  statement: Slow-wave shock dissipation within sunspot umbrae does not contribute to umbral atmospheric heating.
+  source: external
+- id: P7
+  statement: Proposed slow-wave damping mechanisms include compressive viscosity, thermal conduction, area divergence, mode coupling and shocks; the sharp photosphere-chromosphere drop may arise from leaky waves, shock dissipation and radiative cooling.
+  source: external
+assumptions:
+- id: A1
+  statement: WKB energy flux F = rho dv^2 v_p with phase speed equal to the sound speed (low-beta).
+- id: A2
+  statement: Linear waves assumed; TR/coronal velocity amplitudes derived from relative intensity via 2I'/I0 = v'/v_s.
+- id: A3
+  statement: Density, temperature and formation heights taken from a semi-empirical sunspot model with 20% errors.
+- id: A4
+  statement: Velocity amplitudes for 1.5-min and 5-min bands and at the temperature minimum obtained by scaling/linear interpolation from the 3-min photospheric and chromospheric values.
+- id: A5
+  statement: Loop cross-section taken as the area within 95% of maximum inter-height correlation; filling factor one along the loop.
+- id: A6
+  statement: Projection effects negligible (mu ~ 0.99); exponential decay function fitted to flux vs height.
+reasoning:
+- from:
+  - E1
+  - P3
+  - P5
+  to: C1
+  note: Presence of the same period bands at successive heights along traced loops is taken as propagation.
+- from:
+  - E2
+  - E3
+  - E4
+  - A1
+  - A2
+  - A3
+  - A4
+  - P7
+  to: C2
+  note: Flux decreasing with height despite rising amplitudes is interpreted as damping; possible mechanisms (shocks, radiative cooling, leakage) are cited, not identified.
+- from:
+  - E5
+  - A5
+  - P4
+  to: C3
+  note: Multiplying flux by loop area removes the geometric decrease, leaving longer damping lengths for actual energy loss.
+- from:
+  - E4
+  - E6
+  to: C4
+  note: Shorter damping lengths for 1.5-min than 3-min in all loops.
+- from:
+  - E2
+  to: C5
+  note: Amplitude peak and saw-tooth chromospheric Doppler signal indicate nonlinear steepening into shocks.
+- from:
+  - E4
+  - E6
+  to: C6
+  note: Similar center-pixel and cross-section damping lengths imply uniform flux distribution.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: frequency dependence of damping length
+  result: 1.5-min damping length shorter than 3-min in all 8 loops
+  discriminates:
+  - shock_dissipation
+  - thermal_conduction
+  - ohmic_dissipation
+- id: D2
+  quantity: Doppler velocity waveform (saw-tooth)
+  result: saw-tooth pattern in chromospheric Mg II 2796 Doppler velocity
+  discriminates:
+  - shock_dissipation
+limitations:
+- by: author
+  statement: How much flux is damped, reflected or transmitted upward is not determined; detailed MHD simulations with non-LTE modelling are needed.
+- by: author
+  statement: Waves assumed linear in flux calculations although they become nonlinear/shocks in the chromosphere.
+- by: author
+  statement: Photospheric 1.5-min power may be missed due to 45 s cadence; photospheric loop cross-section limited to one pixel.
+- by: author
+  statement: The umbral photosphere contains the beta = 1 layer which affects wave mode propagation.
+- by: extractor
+  statement: The damping mechanism (shock, conduction, viscosity, leakage, radiation) is not identified; the dissipated energy is not shown to heat the plasma, and the cited prior work states umbral shock dissipation does not heat the umbral atmosphere.
+- by: extractor
+  statement: Single active region, single 4-h dataset; passband formation heights taken from a model.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

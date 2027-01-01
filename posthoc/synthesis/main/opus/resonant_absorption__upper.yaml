@@ -1,0 +1,72 @@
+arrow: resonant_absorption
+band: upper
+sub_questions:
+  - id: Q1
+    question: "existence: does resonant absorption transfer energy from global transverse (kink, and for some claims sausage) modes to localized Alfvenic motions in inhomogeneous coronal structures?"
+  - id: Q2
+    question: "sufficiency: does the energy transferred by resonant absorption, once dissipated (phase mixing, KHI, kinetic damping), heat coronal structures at a rate comparable to their losses?"
+  - id: Q3
+    question: "wave damping and filtering: does resonant absorption control the observed damping and height or frequency dependence of coronal kink-wave amplitudes?"
+disagreements:
+  - claims: ["K16e3087b72:C1", "K71c09bf7fa:C3"]
+    relation: different_variant
+    note: "Both address active-region loop heating, but the refute uses resistive MHD phase mixing driven by the observed transverse spectrum while the support uses electron Landau damping of mode-converted kinetic Alfven waves with an assumed conversion efficiency."
+  - claims: ["K16e3087b72:C1", "K333959d996:C5"]
+    relation: different_context
+    note: "Active-region loop with dissipation computed vs prominence threads with only an available-flux estimate (not a dissipated heating rate)."
+  - claims: ["K16e3087b72:C1", "Kccf52ade1d:C2"]
+    relation: existence_vs_sufficiency
+    note: "The open-tube simulation shows that some dissipation and warming occur; the refute is about whether dissipation reaches the radiative-loss level in an active-region loop."
+  - claims: ["K16e3087b72:C1", "K333959d996:C2"]
+    relation: existence_vs_sufficiency
+    note: "The prominence simulation shows the RA-KHI-dissipation chain operating but does not quantify it against losses."
+  - claims: ["Ka04293ed4a:C3", "K3b74ac6570:C1"]
+    relation: different_variant
+    note: "Resonant damping of axisymmetric sausage modes in twisted tubes vs kink modes; compared only as a reference, not a conflict."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Rated up for agreement of analytic thin-tube results with full resistive eigenvalue calculations (K3b74ac6570:C1) and for 3-D simulations showing the transfer and its boundary-layer products (Kccf52ade1d:C1, Kb1ec866c34:C1, K333959d996:C2), plus one observational signature that matches a forward-modelled prediction (K333959d996:C1). Rated down because these all come from one line (L2), because the only observation concerns prominence threads with an unresolved resonant layer and a small sample, and because the independent support from L5 (K09bdf15b47:C3) does not localize the transfer at a resonance. Other lines (L4, L3) only note that their models exclude it."
+    decisive_claims:
+      - {claim: "K3b74ac6570:C1", why: "Analytic damping per wavelength agrees with full resistive eigenvalue solutions without thin-tube approximations, which establishes the transfer mechanism robustly for non-uniform tubes."}
+      - {claim: "K333959d996:C1", why: "Coordinated imaging and spectroscopy show the predicted ~180 degree displacement-Doppler phase difference and transverse coherence, reproduced by forward modelling, the only observational test in the dossier."}
+      - {claim: "Kccf52ade1d:C1", why: "3-D simulation shows kink amplitude decaying with height by resonant damping and boundary fine structure forming, demonstrating the transfer in an open coronal tube."}
+      - {claim: "K09bdf15b47:C3", why: "Independent line in which a scattered kink wave decays while total flux stays Alfvenic, consistent with resonant coupling, though not isolated at a resonant surface."}
+    outweighed_claims:
+      - {claim: "Kda73f57b6b:C7", why: "States only that its model excludes cross-field Alfven-speed variation by construction; it carries no evidence against the process."}
+      - {claim: "K3b3c1ed38f:C7", why: "A set-up caveat that resonant absorption is excluded at the loop boundary; no evidence either way."}
+    would_change_if: "Observations resolving the resonant layer (e.g. azimuthal Alfvenic flows at loop or thread boundaries) in coronal loops would raise certainty; finding the predicted phase and coherence signatures absent in well-sampled coronal loops would lower it."
+    self_confidence: medium
+    self_confidence_reason: "The mechanism is clearly shown in models, but most evidence comes from one line and the observation is of prominence threads, which made the certainty rating a close call."
+  - sub_question: Q2
+    verdict: insufficient_evidence
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "The most direct calculation (K16e3087b72:C1) computes dissipation driven by the observed active-region transverse spectrum and finds it about two orders of magnitude below radiative losses, which favours insufficiency in active-region loops. But it is a single untested simulation with low realized amplitudes and anomalous resistivity. The positive claims are an available-flux estimate without dissipation (K333959d996:C5), a feasibility estimate with an assumed conversion efficiency for a kinetic variant (K71c09bf7fa:C3), a modest temperature rise from numerical dissipation (Kccf52ade1d:C2), and a marginal 1 Hz detection that does not identify the mechanism (K5b1b24dc33:C1, K5b1b24dc33:C2). Rated down for imprecision, indirectness and single-line reliance on both sides."
+    decisive_claims:
+      - {claim: "K16e3087b72:C1", why: "Resistive minus ideal comparison with an observationally matched driver gives a quantitative heating rate (~1% of boundary-shell radiative losses), the only direct budget in the dossier; it leans toward insufficiency in active-region loops."}
+      - {claim: "K71c09bf7fa:C3", why: "Gives required Alfven amplitudes below or near observed values for KAW Landau heating, keeping a kinetic variant energetically open, but the efficiency is adopted, not derived."}
+    outweighed_claims:
+      - {claim: "K333959d996:C5", why: "Estimates wave energy flux available in prominence threads, not the dissipated fraction, with several assumed inputs."}
+      - {claim: "Kccf52ade1d:C2", why: "A ~6000 K average rise in 20 min from numerical dissipation, with adiabatic effects not separated; it shows some heating but is not compared with losses."}
+      - {claim: "K5b1b24dc33:C1", why: "Detects ~1% intensity power near 1 Hz on bright loops but identifies neither the mode nor resonant absorption, nor any heating rate."}
+    would_change_if: "A self-consistent simulation or observation that closes the energy budget, with resonantly converted wave energy dissipated at a rate compared with radiative and conductive losses for realistic amplitudes and broadband drivers, including kinetic-scale damping."
+    self_confidence: medium
+    self_confidence_reason: "I hesitated between insufficient_evidence and refuted for active-region loops, because the one direct budget is negative but single and untested."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Theory gives a robust 1/f damping length and spatial-temporal equivalence (K3b74ac6570:C2, K3b74ac6570:C5), and a simulation shows the height profile of amplitude shaped by resonant damping (Kccf52ade1d:C1). Sausage-mode resonant damping times are consistent with one observed pulsation (Ka04293ed4a:C4). Rated down because the links to observations (in-situ dissipation from outward/inward power, missing overtones) are qualitative (K3b74ac6570:C4, K3b74ac6570:C6), the sausage comparison rests on assumed priors, and all of this comes from one line (L2)."
+    decisive_claims:
+      - {claim: "K3b74ac6570:C2", why: "Analytic, semi-analytic and full resistive calculations agree on a damping length that scales as 1/f, giving a quantitative, testable filtering prediction."}
+      - {claim: "Kccf52ade1d:C1", why: "Simulation shows amplitude rising then falling with height, with resonant damping dominating above ~45 Mm."}
+    outweighed_claims:
+      - {claim: "K3b74ac6570:C6", why: "Missing overtones attributed to filtering is a possible explanation only, not tested against detection statistics."}
+      - {claim: "Ka04293ed4a:C4", why: "Agreement with one observed sausage-mode damping uses broad assumed parameter ranges and is not discriminating."}
+    would_change_if: "Measured frequency-dependent damping lengths of propagating coronal kink waves that deviate from 1/f, or damping explained quantitatively by another mechanism, would change the verdict."
+    self_confidence: medium
+    self_confidence_reason: "The theory is clear, but observational links are qualitative and come from a single line."
+overall_note: "Resonant absorption of kink (and sausage) modes in inhomogeneous coronal structures is well established in theory and models, with one prominence observation matching its signature. Whether it heats the corona is unresolved: the one direct active-region budget finds about 1% of losses, while the positive cases rest on flux estimates or assumed efficiencies."

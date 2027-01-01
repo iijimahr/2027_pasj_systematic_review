@@ -1,0 +1,295 @@
+blind_id: Kc2bfe44250
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- analysis
+- simulation
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: active-region closed loops, L = 8-180 Mm
+    parameters: observed vector fields and inferred horizontal velocities; footpoint Poynting flux
+  quantitative: true
+  hedge: suggest
+  statement: Photospheric horizontal motions acting on observed fields supply a footpoint Poynting flux into closed loops averaging ~7e7 erg cm^-2 s^-1, taken as the free-energy input to the loops.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: reconnecting Harris-type current sheets with guide field, one per loop
+    parameters: theta_D 8-50 deg; E_rec 0.01-100 V/m (super-Dreicer)
+  quantitative: true
+  hedge: assert
+  statement: Super-Dreicer DC electric fields in reconnecting current sheets accelerate electrons to 0.1-8 keV and protons to 0.3-470 keV.
+- id: C3
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active-region loops
+    parameters: efficiency f = 0.1 for protons; T = 1e6 K pre-nanoflare
+  quantitative: true
+  hedge: assert
+  statement: Thermalization of accelerated electrons and protons gives loop heating rates of ~1e-4 to 1 erg cm^-3 s^-1, with proton/electron heating ratio 0.1-5.
+- id: C4
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: 5000 extrapolated loops
+    parameters: heating vs loop length
+  quantitative: true
+  hedge: suggest
+  statement: The computed heating rate scales with loop length with exponent about -1.5, fairly consistent with observationally derived exponents (-4.5 to -1, most probable -2).
+- id: C5
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active-region loops incl. footpoint (transition region) DEM
+    parameters: impulsive step heating, t_heat = 15-500 s, 0D hydrodynamics
+  quantitative: true
+  hedge: assert
+  statement: Such heating rates sustain coronal-temperature plasma in the loops and produce DEMs peaking at log T 6.4-6.6 with magnitudes in agreement with observed active-region DEMs.
+- id: C6
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: radiation@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: loop footpoints (thick target)
+    parameters: electron distribution from all 5000 loops, one nanoflare active at a time
+  quantitative: true
+  hedge: suggest
+  statement: Thick-target X-ray spectra from the accelerated electrons peak at ~3 keV (~1e-2 photons s^-1 keV^-1 cm^-2 per loop), fall steeply, and are of the order of quiet-Sun upper limits.
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active-region loops
+    parameters: particle heating / Poynting-flux heating ratio
+  quantitative: true
+  hedge: suggest
+  statement: Particle heating exceeds the heating implied by the supplied Poynting flux by ~20 (9-50), attributed to lack of self-consistency of test-particle methods; loop thermalization via magnetic-to-particle energy conversion is still possible in order of magnitude.
+evidence:
+- id: E1
+  kind: observation
+  statement: Twelve photospheric vector magnetograms over ~4.5 h (0.55 arcsec, 20 min cadence) of one active region; horizontal velocities inferred; potential extrapolation to ~50 Mm yields ~5000 closed loops (L = 8-180 Mm), mean field ~180 G for short and ~60 G for long loops.
+  uncertainty: Footpoint motion directions unresolved on binned grid; vertical velocity assumed negligible.
+- id: E2
+  kind: analysis
+  statement: Footpoint Poynting flux averages 7e7 erg cm^-2 s^-1 (s.d. ~1e8), 95% between 5e5 and 5e8, independent of loop length; corresponding volumetric heating 1e-5 to 0.4 erg cm^-3 s^-1, decreasing with length.
+  uncertainty: Absolute sum of footpoint fluxes used; order-of-magnitude estimate.
+- id: E3
+  kind: analysis
+  statement: Current-sheet electric fields 0.01-100 V/m (99%), inflow 0.1-100 km/s (96%), thickness 0.01-1 m; electric fields exceed Dreicer field by factors 1 to 1e4 in 97% of cases.
+  uncertainty: Depends on assumed theta_D distribution and scaling-law densities.
+- id: E4
+  kind: simulation
+  statement: Test-particle runs for 10 representative sheets agree with the analytic energy formula; all electrons are accelerated but only ~10% of protons gain energy.
+  uncertainty: Only 10 representative cases; 1000 particles each.
+- id: E5
+  kind: analysis
+  statement: Heating rates from particle thermalization span 1e-4 to 1 erg cm^-3 s^-1; log-fit exponent versus loop length about -1.5; Qp/Qe 0.1-5, >1 in half of loops.
+  uncertainty: Large scatter; phenomenological heating expression.
+- id: E6
+  kind: analysis
+  statement: Ratio of particle heating to Poynting-flux heating is 9-50 for 95% of loops (mean 21), tending to a lower limit ~8 at large theta_D.
+  uncertainty: Not stated beyond spread.
+- id: E7
+  kind: simulation
+  statement: Average electron energy distribution follows power law with index ~ -4; thick-target X-ray flux per loop peaks at 3 keV at 1e-2 and falls to 1e-4 photons s^-1 keV^-1 cm^-2 at 7 keV.
+  uncertainty: Assumes simultaneous triggering and one active nanoflare at a time; lower limit; spectrum shape not compared with observed spectra.
+- id: E8
+  kind: simulation
+  statement: 0D hydrodynamic loop runs give DEM maxima 9e20 to 1.5e22 cm^-5 K^-1 at log T 6.4-6.6 for heating durations 15-500 s; peak-temperature distribution nearly uniform, with a 2-7 MK plateau for 500 s.
+  uncertainty: Heating duration is a free parameter; observed DEMs show broad peak at log T 6-6.5 at a few 1e21.
+premises:
+- id: P1
+  statement: Photospheric motions stress, twist and entangle coronal field lines, storing free energy that is released by reconnection (nanoflares) once a critical inclination is reached.
+  source: external
+- id: P2
+  statement: The critical inclination (Parker angle) in active regions is ~5-20 deg from simulations and energy arguments, with values up to 40-45 deg for twice the angle.
+  source: external
+- id: P3
+  statement: With a guide field, the current sheet becomes unstable to reconnection when its thickness reaches the Hall scale.
+  source: external
+- id: P4
+  statement: An analytic formula gives the maximum kinetic-energy gain of particles in a Harris-type sheet as a function of initial energy and sheet parameters.
+  source: external
+- id: P5
+  statement: Hydrostatic loop scaling laws give loop densities for a given maximum temperature and length.
+  source: external
+- id: P6
+  statement: Loops subjected to direct thermal and particle heating do not differ substantially in maximum temperature and density for the same total energy.
+  source: external
+- id: P7
+  statement: Observed active-region loop heating rates scale with length with exponents between -4.5 and -1, most probably -2.
+  source: external
+- id: P8
+  statement: In large flares, electron acceleration accounts for ~50% of released energy.
+  source: external
+assumptions:
+- id: A1
+  statement: Each loop contains one average Harris-type current sheet from footpoint to footpoint (equivalent to many identical sheets), with discontinuity angle drawn uniformly from 8 to 50 deg.
+- id: A2
+  statement: All loops reach the critical angle and the footpoint Poynting flux is entirely converted into accelerated-particle kinetic energy.
+- id: A3
+  statement: Acceleration is collisionless because fields are super-Dreicer; particles start from a 1e6 K Maxwellian and interact with one sheet only.
+- id: A4
+  statement: Particle thermalization is the sole heating source, via a phenomenological rate with 10% proton efficiency, and is treated as spatially uniform thermal heating in 0D hydrodynamics.
+- id: A5
+  statement: Footpoint Poynting flux from horizontal velocities only, ignoring flux emergence/submergence (non-decaying active region).
+- id: A6
+  statement: Heating duration is a free parameter (15-500 s or Alfven crossing time); all nanoflares triggered simultaneously for the X-ray estimate.
+reasoning:
+- from:
+  - E1
+  - E2
+  - P1
+  - A5
+  to: C1
+  note: Observed fields and inferred velocities give the Poynting flux entering loops.
+- from:
+  - E3
+  - E4
+  - P3
+  - P4
+  - A1
+  - A3
+  to: C2
+  note: Sheet parameters derived from loop field and theta_D feed the analytic energy formula, checked by test particles.
+- from:
+  - C2
+  - E5
+  - A4
+  - P8
+  to: C3
+  note: Particle energies times injected plasma volume over loop volume give heating rates.
+- from:
+  - E5
+  - P7
+  to: C4
+  note: Fitted length exponent compared with observed range.
+- from:
+  - C3
+  - E8
+  - P5
+  - P6
+  - A6
+  to: C5
+  note: Heating rates input into 0D loop model; DEMs compared with observed DEMs.
+- from:
+  - E7
+  - C2
+  to: C6
+  note: Electron energy distribution converted to thick-target X-rays and compared with quiet-Sun upper limits.
+- from:
+  - E2
+  - E6
+  to: C7
+  note: Excess over Poynting supply explained as test-particle non-self-consistency; order-of-magnitude viability retained.
+predictions:
+- id: F1
+  statement: For active regions with stronger photospheric fields (e.g. 5000 G), electron energies up to ~10 keV are expected (electron energy ∝ footpoint field^0.65).
+  discriminates:
+  - particle_acceleration
+  observable: nonthermal electron energies / hard X-ray
+- id: F2
+  statement: Nanoflare electrons produce a narrow, steep thick-target X-ray spectrum peaking near 3 keV with a power-law index ~ -4.
+  discriminates:
+  - particle_acceleration
+  - beam_heating
+  observable: X-ray spectrum of active regions / quiet Sun
+- id: F3
+  statement: Loop heating rate scales with loop length as L^-1.5 and linearly with footpoint Poynting flux.
+  discriminates:
+  - magnetic_reconnection
+  - beam_heating
+  observable: heating rate vs loop length
+diagnostics:
+- id: D1
+  quantity: differential emission measure (DEM)
+  result: maxima 9e20-1.5e22 cm^-5 K^-1 at log T 6.4-6.6, consistent with observed AR DEMs
+  discriminates:
+  - beam_heating
+- id: D2
+  quantity: thick-target hard X-ray spectrum
+  result: peak 1e-2 photons s^-1 keV^-1 cm^-2 at 3 keV per loop; same order as quiet-Sun upper limits
+  discriminates:
+  - particle_acceleration
+- id: D3
+  quantity: heating rate vs loop length exponent
+  result: -1.5 vs observed -4.5 to -1
+  discriminates:
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: The conversion of photospheric Poynting flux into free magnetic energy and the approach to the critical angle are not modeled.
+- by: author
+  statement: Reconnection is non-steady and guide-field effects are not fully understood; Harris geometry ignores particle feedback on fields and complex topology.
+- by: author
+  statement: Hydrostatic scaling laws used for densities and initial conditions; evaporation feedback not included.
+- by: author
+  statement: Particle heating exceeds the Poynting supply by ~20 because test-particle approaches lack self-consistency.
+- by: author
+  statement: X-ray spectrum covers a narrow energy range and is a lower limit; shape not compared with observed spectra.
+- by: author
+  statement: Proof-of-concept calculation, not aimed at reproducing specific observational details.
+- by: extractor
+  statement: The discontinuity angle is not observed but drawn randomly; a scaling-law estimate gives <4 deg, outside the adopted range.
+- by: extractor
+  statement: Abstract quotes heating rates down to 1e-6 erg cm^-3 s^-1 while Section 6 and conclusions give 1e-4 to 1.
+- by: extractor
+  statement: Single active region; no alternative heating mechanism is tested against the DEM.
+missing: []
+overflow: []

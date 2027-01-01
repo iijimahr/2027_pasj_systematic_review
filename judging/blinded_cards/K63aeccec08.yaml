@@ -1,0 +1,201 @@
+blind_id: K63aeccec08
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: open-closed boundary, coronal hole edges, global corona, Solar Cycle 24
+    parameters: near-OCB band of 25 Mm (one supergranule) on the photosphere
+  quantitative: true
+  hedge: suggest
+  statement: The correlation between the source-surface area fraction of open flux rooted within 25 Mm of the open-closed boundary and the observed slow-wind fraction supports slow wind being carried out along open field near that boundary.
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: global corona
+    parameters: PFSS, static magnetofrictional, time-dependent magnetofrictional models
+  quantitative: true
+  hedge: assert
+  statement: The fraction of total open flux within 25 Mm of the open-closed boundary is independent of model assumptions, so the slow/fast wind totals could be predicted with a simple potential-field model.
+- id: C3
+  process:
+  - from: magnetic_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: narrow, stretched midlatitude coronal holes near active regions at solar maximum
+    parameters: solar maximum vs minimum
+  quantitative: false
+  hedge: possible
+  statement: Near maximum nearly all open flux lies within one supergranule of the boundary, so structures attributed to interchange reconnection, such as switchbacks, may be more common near maximum.
+- id: C4
+  process:
+  - from: thermal_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed field adjacent to the open-closed boundary
+    parameters: near-OCB closed field-line length bins <0.2, 0.2-0.5, 0.5-1.0, >1.0 Rsun
+  quantitative: true
+  hedge: possible
+  statement: Shorter near-boundary closed loops carry a larger flux share at maximum than minimum, which may account for the cycle variation of slow-wind composition if reconnection height sets charge states.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Near-OCB open flux makes up 80-100% of total open flux leading up to maximum and drops toward minimum; this percentage agrees closely across the three coronal field models.
+  uncertainty: absolute values depend on magnetogram resolution and smoothing; focus on relative differences
+- id: E2
+  kind: analysis
+  statement: Source-surface area fraction of near-OCB open flux is about 70-100% up to and during maximum and declines to about 40% at minimum, matching interplanetary scintillation slow-wind area fractions of ~80% (2011) to ~40% (2019).
+  uncertainty: slow wind defined as < 530 km/s bins; comparison by visual agreement of curves, no correlation coefficient given
+- id: E3
+  kind: simulation
+  statement: Open-closed boundary length is longest in the time-dependent magnetofrictional model, then static magnetofrictional, then potential-field; length is more sensitive to model than to cycle phase.
+  uncertainty: length depends strongly on input smoothing (Appendix A.2)
+- id: E4
+  kind: simulation
+  statement: Midlatitude open flux in the potential-field model is ~83% of the static magnetofrictional value, which is ~70% of the time-dependent value; coronal hole areas ~77% and ~65% respectively.
+  uncertainty: single date (2010 December 18)
+- id: E5
+  kind: simulation
+  statement: Total unsigned near-OCB closed flux peaks around maximum and declines toward minimum, closely tracking monthly sunspot number, especially in the time-dependent model.
+  uncertainty: qualitative correlation
+- id: E6
+  kind: simulation
+  statement: Long near-OCB closed field lines (>1 Rsun) carry about 50% of near-OCB closed flux at maximum and about 80% at minimum.
+  uncertainty: shown for time-dependent model only; little variation between models stated
+- id: E7
+  kind: simulation
+  statement: No correlation found between total open flux and boundary length over the cycle; open flux depends more on proximity of coronal holes to strong-field regions.
+  uncertainty: not stated
+premises:
+- id: P1
+  statement: Slow wind and closed corona share similar low-to-high FIP element ratios, suggesting slow-wind plasma originates in closed flux and is accelerated along open flux.
+  source: external
+- id: P2
+  statement: Owing to high conductivity, plasma can only transfer from closed to open regions via reconnection; interchange reconnection is the leading hypothesis for slow-wind origin.
+  source: external
+- id: P3
+  statement: Dynamic broadening of the open-closed boundary is driven by supergranular flows and flux emergence at a scale of ~25-30 Mm.
+  source: external
+- id: P4
+  statement: 'Interplanetary scintillation measurements give the source-surface area fraction of slow wind over Cycle 24: ~80% in 2011 to ~40% in 2019.'
+  source: external
+- id: P5
+  statement: Potential-field source-surface models tend to underestimate observed open flux.
+  source: external
+assumptions:
+- id: A1
+  statement: Slow-wind source is identified with open flux rooted within one supergranule diameter (25 Mm) of the open-closed boundary.
+- id: A2
+  statement: Boundary analyzed at the photosphere; difference from 2.5 Mm height is 1-2% in length.
+- id: A3
+  statement: Magnetofrictional models neglect gravity, temperature, plasma pressure and density; outflow is an imposed radial profile; outer boundary at 2.5 Rsun.
+- id: A4
+  statement: Slow wind in the observational comparison taken as speeds below 530 km/s.
+reasoning:
+- from:
+  - P1
+  - P2
+  - P3
+  - A1
+  - A4
+  - E1
+  - E2
+  - P4
+  to: C1
+  note: If slow wind comes from interchange-released plasma near the boundary, the near-boundary open-flux area fraction should track the slow-wind fraction; it does.
+- from:
+  - E1
+  - E4
+  - E3
+  to: C2
+  note: Despite differing total open flux and boundary length across models, the near-boundary fraction agrees, explained by area vs perimeter scaling.
+- from:
+  - E1
+  - E5
+  to: C3
+  note: Near-maximum dominance of near-boundary open flux implies more interchange-related structures then.
+- from:
+  - E6
+  - P1
+  to: C4
+  note: Shorter loops at maximum would imply lower reconnection heights and different charge states.
+predictions:
+- id: F1
+  statement: The near-boundary open-flux fraction from simple models predicts the slow-wind fraction over the cycle.
+  discriminates:
+  - interchange_reconnection
+  observable: slow-wind area fraction from scintillation or in situ vs model near-OCB fraction
+- id: F2
+  statement: Switchback occurrence should be higher near solar maximum.
+  discriminates:
+  - interchange_reconnection
+  observable: switchback rate vs cycle phase
+- id: F3
+  statement: Slow-wind charge-state ratios should link to near-boundary coronal loop lengths and heights.
+  discriminates:
+  - interchange_reconnection
+  observable: charge-state ratio vs source loop length
+diagnostics:
+- id: D1
+  quantity: slow-wind area fraction from interplanetary scintillation speed
+  result: ~80% at 2011 to ~40% at 2019, matched by near-OCB open-flux area fraction at source surface
+  discriminates:
+  - interchange_reconnection
+- id: D2
+  quantity: FIP element ratios (slow wind vs closed corona)
+  result: similar; cited as motivation for closed-field origin
+  discriminates:
+  - interchange_reconnection
+- id: D3
+  quantity: charge-state and elemental composition variation over the cycle
+  result: proposed to relate to shorter near-boundary loops at maximum; not computed
+  discriminates:
+  - interchange_reconnection
+limitations:
+- by: author
+  statement: Absolute boundary length and open/closed proportions depend strongly on magnetogram smoothing and resolution.
+- by: author
+  statement: Magnetofrictional models are simplifications that neglect plasma pressure, gravity and temperature; outflow is imposed.
+- by: author
+  statement: Time-dependent model omits small-scale supergranular motions believed to release the wind; frequent interchange reconnection might bring the time average closer to steady models.
+- by: author
+  statement: Topology of high-Q structures, expansion factors and charge-state links left for future work.
+- by: extractor
+  statement: No energy transfer or heating is computed; interchange reconnection is inferred from field topology and a correlation, not modelled.
+- by: extractor
+  statement: Agreement with scintillation data is visual over one cycle without a quantitative statistic.
+missing: []
+overflow: []

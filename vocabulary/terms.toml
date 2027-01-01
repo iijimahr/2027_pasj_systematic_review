@@ -1,0 +1,833 @@
+# 用語の逆引き（正本）
+#
+# - text: 札や論文に出る表現。candidates: 指しうる form か arrow の id（categories.toml）。「観測で付いた名前（診断の量）」の term は診断量で、node・arrow には札の現れとして引くだけ（README.md）、ありそうな順。
+# - layer（任意）: その表現が言う層。form の候補をこの層の node に数える。無ければ札の height 列から層を近似する。
+# - context: 候補の中から文脈でどう選ぶかの手がかり。観測で付いた名前は「…の現れとして書かれる」と書く。
+# - match: mechanism_labels.tsv の札（mech_A・mech_B）を数える正規表現（Python re、大小文字を区別しない）。
+#   照合の前に NFKC で正規化し、é を e に直す。exclude に当たった部分を先に消してから match を探す。
+# 正規表現は TOML の literal string（'...'）で書く。
+
+[[term]]
+text = "対流 / convection"
+layer = "photosphere"
+candidates = ["convective_ke"]
+context = "ほぼ常に光球の対流の運動。「対流電場」は electrodynamic_coupling。"
+match = '対流(?!電場)|convect'
+exclude = '対流不安定|convective instab|convection electric'
+
+[[term]]
+text = "粒状斑・超粒状斑 / granulation"
+layer = "photosphere"
+candidates = ["convective_ke", "magnetic_energy", "solar_wind_bulk_ke"]
+context = "観測で付いた名前（photospheric imprint on solar wind structure (fractal, cell, super-Parker spiral)）。photospheric convective kinetic energy・photospheric magnetic flux (network / internetwork, mixed polarity)・solar wind bulk kinetic energy の現れとして書かれる。光球の 1/f・fractal・granulation の構造や footpoint の移動（super-Parker spiral）が太陽風に映るという観測。 太陽風の細胞構造・揺らぎとの対応を言う札なら solar_wind_imprint。"
+match = '粒状|粒間|granul|mesogran|supergran'
+
+[[term]]
+text = "足元の運動 / footpoint motion"
+layer = "photosphere"
+candidates = ["convective_ke", "footpoint_stressing", "wave_excitation"]
+context = "編み込み・電流・stress が続けば footpoint_stressing、波が続けば wave_excitation。"
+match = '足元|フットポイント|footpoint'
+
+[[term]]
+text = "光球の運動・駆動 / photospheric driving"
+layer = "photosphere"
+candidates = ["convective_ke", "wave_excitation", "footpoint_stressing"]
+context = "「光球の運動 → Alfvén 波」なら wave_excitation の始点。DC の文脈なら footpoint_stressing。"
+match = '光球(の|境界の|面の|表面の)?(ランダム|無作為|乱雑な?|水平)?(運動|流れ?|速度|駆動|揺さぶり|かき混ぜ|揺らぎ|揺動)|光球流|光球運動|光球境界|ランダム駆動|乱雑な駆動|random driv|photospheric (motion|driv|flow)'
+
+[[term]]
+text = "かき混ぜ・揺さぶり / shuffling, buffeting, overshoot"
+layer = "photosphere"
+candidates = ["convective_ke", "wave_excitation"]
+context = "揺さぶりで波を出す札が多い（wave_excitation）。"
+match = 'かき混ぜ|攪拌|shuffl|ランダムウォーク|random walk|揺さぶ|揺らされ|buffet|overshoot|オーバーシュート'
+
+[[term]]
+text = "光球の乱流 / photospheric turbulence"
+layer = "photosphere"
+candidates = ["convective_ke", "turbulent_cascade"]
+context = "対流層・光球の turbulence は source の運動。上空の turbulence は「乱流」の term へ。"
+match = '対流層の乱流|乱流(的)?対流|対流の乱流|光球(下)?の?乱流|光球乱流|乱流(的な?)?運動|乱流駆動|乱流的駆動'
+
+[[term]]
+text = "渦 / vortex, swirl"
+candidates = ["vortex_flow_ke", "kelvin_helmholtz_instability"]
+context = "KH・shear flow の文脈の渦なら kelvin_helmholtz_instability。光球・彩層の swirl なら vortex_flow_ke。"
+match = '渦|swirl|スワール|vortex|vortic'
+
+[[term]]
+text = "磁気トルネード / magnetic tornado"
+candidates = ["vortex_flow_ke"]
+context = "回転する磁気構造。"
+match = 'トルネード|竜巻|tornado|サイクロン|cyclone'
+
+[[term]]
+text = "回転運動 / rotational motion"
+candidates = ["vortex_flow_ke", "footpoint_stressing"]
+context = "黒点・極の回転で twist を入れる札なら footpoint_stressing。"
+match = '回転(運動|する|ネットワーク|流)|rotational (motion|flow)'
+exclude = '差動回転'
+
+[[term]]
+text = "p モード / p-mode, global oscillation"
+layer = "photosphere"
+candidates = ["p_mode_oscillation"]
+context = "光球の振動。"
+match = 'p ?モード|p-mode|大域振動|全球振動|global oscillation'
+
+[[term]]
+text = "5 分・3 分振動 / 5-min, 3-min oscillation"
+candidates = ["p_mode_oscillation", "acoustic_wave", "slow_wave"]
+context = "光球の 5 分は p_mode、本影・彩層の 3 分は slow_wave（または acoustic_wave）。周期だけを言う札もある。"
+match = '5 ?分|3 ?分|300 ?秒|180 ?秒|180 ?s|five-minute|three-minute'
+
+[[term]]
+text = "光球の振動・本影の振動 / photospheric, umbral oscillation"
+layer = "photosphere"
+candidates = ["p_mode_oscillation", "slow_wave"]
+context = "本影（umbral）の振動は slow_wave の可能性が高い。"
+match = '光球(・彩層)?の?振動|本影.{0,3}振動|(?<!pen)umbral|動径振動|radial oscillation'
+
+[[term]]
+text = "差動回転・子午面流 / differential rotation, meridional flow"
+candidates = ["global_flow_ke", "large_scale_flux_transport"]
+context = "open flux の移動を言うなら large_scale_flux_transport。"
+match = '差動回転|子午面|differential rotation|meridional|磁束の移動|flux transport'
+
+[[term]]
+text = "浮上磁場・磁束浮上 / flux emergence"
+layer = "subsurface"
+candidates = ["flux_emergence", "magnetic_energy"]
+context = "過程を言うなら flux_emergence、浮上前の磁場そのものなら magnetic_energy（subsurface）。"
+match = '浮上|emerg|Ω ?ループ|omega loop'
+
+[[term]]
+text = "エフェメラル領域 / ephemeral region"
+layer = "photosphere"
+candidates = ["flux_emergence", "magnetic_energy"]
+context = "新しく浮上した小さな双極。"
+match = 'エフェメラル|ephemeral'
+
+[[term]]
+text = "打ち消し・相殺 / flux cancellation"
+candidates = ["flux_cancellation"]
+context = "逆極性の flux の消滅。「磁場の消滅」が対消滅（dark matter）なら exotic。"
+match = '打ち消し|相殺|キャンセ|cancel|磁束(の)?(消滅|消失|減少)|磁場(の)?消滅'
+
+[[term]]
+text = "収束 / convergence"
+candidates = ["flux_cancellation", "convective_ke"]
+context = "逆極性の flux が近づくなら flux_cancellation。流れの収束なら convective KE。"
+match = '収束|converg'
+
+[[term]]
+text = "剪断・ねじれ・ヘリシティ注入 / shear, twist, helicity injection"
+candidates = ["footpoint_stressing", "magnetic_free_energy"]
+context = "注入の過程なら footpoint_stressing、蓄えた状態（sheared core field）なら magnetic_free_energy。shear Alfvén wave は除く。"
+match = '剪断|せん断|shear|シア|ヘリシティ|helicity|twist|ねじれた(磁|ループ|磁束|フラックス)'
+exclude = 'shear ?alfven|シア ?alfven|helicity (condensation|barrier)|ヘリシティ(の)?(凝縮|障壁|放出)|shear(ed)? flow|velocity shear|速度シア'
+
+[[term]]
+text = "ヘリシティの凝縮・Taylor 緩和 / helicity condensation, Taylor relaxation"
+candidates = ["magnetic_relaxation"]
+context = "小スケールの歪みが大きなスケールへ集まる像。helicity barrier も。"
+match = 'helicity (condensation|barrier)|ヘリシティ(の)?(凝縮|障壁|放出)|taylor|α ?効果|alpha effect'
+
+[[term]]
+text = "ダイナモ / dynamo"
+layer = "subsurface"
+candidates = ["small_scale_dynamo", "magnetic_energy"]
+context = "小規模・局所 dynamo なら small_scale_dynamo。大規模 dynamo は浮上前の磁場の元。"
+match = 'ダイナモ|dynamo'
+
+[[term]]
+text = "磁気カーペット・内部ネットワーク・混合極性 / magnetic carpet, internetwork, mixed polarity"
+layer = "photosphere"
+candidates = ["magnetic_energy"]
+context = "光球の小さな磁場。"
+match = 'カーペット|carpet|小規模磁場|小スケール磁場|小さな磁場|内部ネットワーク|internetwork|intranetwork|網内|混合極性|mixed.polarity|磁気要素|磁気断片|小磁気要素|magnetic element|小さな双極|小双極'
+
+[[term]]
+text = "ネットワーク / network"
+candidates = ["magnetic_energy"]
+context = "場所の名前として出ることが多い（network jet・network の reconnection）。"
+match = 'ネットワーク|network|網状|磁気網'
+exclude = '内部ネットワーク|internetwork|intranetwork'
+
+[[term]]
+text = "相互作用・衝突・合体 / interaction, collision, coalescence"
+candidates = ["flux_tube_interaction", "magnetic_reconnection"]
+context = "flux tube・loop どうしなら flux_tube_interaction。波と粒子・波どうしの相互作用（turbulence）もあるので文脈で選ぶ。ion-neutral collision は除く。"
+match = '相互作用|衝突|合体|すれ違い|flyby|collision|coalesc|interaction'
+exclude = 'イオン.?中性.{0,3}衝突|中性.{0,4}衝突|衝突(減衰|散逸|で|性|加熱)|無衝突|クーロン衝突|coulomb|ion-neutral collision|collisionless|wave-particle interaction|波.粒子相互作用'
+
+[[term]]
+text = "フラックスロープ・ミニフィラメント / flux rope, minifilament"
+candidates = ["eruption", "flux_cancellation", "magnetic_free_energy", "bulk_flow_ke"]
+context = "観測で付いた名前（minifilament eruption）。eruption (minifilament / flux rope)・flux cancellation / convergence・magnetic free energy (stress, current sheet, twist)・bulk flow kinetic energy and mass (jet, spicule, upflow) の現れとして書かれる。小さな filament・flux rope の噴出。coronal jet の引き金とされる。 噴出を言えば eruption（現象として minifilament_eruption）。構造だけなら free energy の入れ物。"
+match = 'フィラメント.{0,2}噴出|minifilament|ミニフィラメント|フラックスロープ|flux rope|磁束ロープ|ブレイクアウト|breakout'
+
+[[term]]
+text = "噴出 / eruption"
+candidates = ["eruption", "bulk_flow_ke", "magnetic_reconnection", "interchange_reconnection", "alfven_wave"]
+context = "観測で付いた名前（coronal / X-ray jet, network jet, surge）。bulk flow kinetic energy and mass (jet, spicule, upflow)・magnetic reconnection・interchange reconnection・eruption (minifilament / flux rope)・Alfvén wave の現れとして書かれる。根元から噴き出すプラズマの流れとして観測される jet（coronal jet・X-ray jet・network jet・surge・blowout jet）。 flux rope の噴出なら eruption、物質の噴き出しなら bulk_flow_ke（jet）。"
+match = '噴出(?!流)|eruption|erupt|噴き出|噴き上げ'
+
+[[term]]
+text = "編み込み・もつれ / braiding, tangling, tectonics"
+candidates = ["braiding_thinning", "magnetic_free_energy", "footpoint_stressing"]
+context = "薄い current sheet を作る過程なら braiding_thinning、蓄えた歪みなら free energy。"
+match = '編み込み|編まれ|braid|もつれ|tangl|tectonics|テクトニクス'
+
+[[term]]
+text = "磁場のストレス・自由エネルギー / magnetic stress, free energy"
+candidates = ["magnetic_free_energy", "footpoint_stressing"]
+context = "蓄えた状態なら free energy、ためる過程なら footpoint_stressing。wave stress は wave_pressure。"
+match = 'ストレス|stress|自由エネルギー|free energy|非ポテンシャル|non-?potential|磁気エネルギーの?(蓄積|解放)'
+exclude = '波の?応力|wave stress'
+
+[[term]]
+text = "電流シート・接線不連続 / current sheet, tangential discontinuity"
+candidates = ["magnetic_free_energy", "braiding_thinning"]
+context = "できる過程なら braiding_thinning、その状態なら free energy。"
+match = '電流シート|電流層|current sheet|接線不連続|tangential discontinuit|電流フィラメント|電流の?集中|電流の?散逸'
+
+[[term]]
+text = "DC 加熱・磁気加熱 / DC heating, magnetic heating"
+candidates = ["magnetic_free_energy", "ohmic_dissipation", "magnetic_reconnection"]
+context = "波（AC）と対にした言い方。散逸の仕方を言わない。"
+match = '(?<![a-z])dc(?![a-z])|直流|磁気加熱|magnetic heating'
+
+[[term]]
+text = "Poynting 流束 / Poynting flux"
+candidates = ["upward_propagation", "alfven_wave", "footpoint_stressing", "magnetic_free_energy"]
+context = "波か DC かを言わない電磁エネルギーの流れ。波が続けば alfven_wave、編み込み・電流が続けば footpoint_stressing。"
+match = 'poynting|ポインティング'
+
+[[term]]
+text = "電気回路・熱電・誘導電場 / circuit, thermoelectric, induced electric field"
+candidates = ["electrodynamic_coupling"]
+context = "光球とコロナを回路で結ぶ像。"
+match = '熱電|thermoelectric|回路|circuit|lrc|電気力学|electrodynamic|誘導電場|induced electric|unipolar|単極誘導|対流電場|convection electric|振動電場|逆制動放射|inverse bremsstrahlung'
+
+[[term]]
+text = "リコネクション / magnetic reconnection"
+candidates = ["magnetic_reconnection"]
+context = "開いた磁場と閉じたループの間なら interchange_reconnection（別の term で数える）。"
+match = 'リコネクション|reconnect|つなぎ替え|つなぎかえ|tether|slingshot'
+exclude = 'interchange|インターチェンジ|交換(型)?リコネクション|開いた.{0,8}(閉じた|ループ).{0,10}リコネクション|閉じた.{0,12}開いた.{0,10}リコネクション'
+
+[[term]]
+text = "インターチェンジ・リコネクション / interchange reconnection"
+candidates = ["interchange_reconnection"]
+context = "閉じた loop と開いた磁場の reconnection。"
+match = 'interchange|インターチェンジ|交換(型)?リコネクション|開いた.{0,8}(閉じた|ループ).{0,10}(リコネクション|reconnect|合体)|閉じた.{0,12}開いた.{0,10}(リコネクション|reconnect|合体)'
+
+[[term]]
+text = "開閉境界 / open-closed boundary"
+candidates = ["interchange_reconnection", "solar_wind_bulk_ke"]
+context = "S-web・streamer の縁など、slow wind の源の場所。"
+match = '開閉|open.closed|s-web|開いた磁場と閉じた|閉じた磁場と開いた'
+
+[[term]]
+text = "ヌル点・セパレータ・QSL / null point, separator, QSL"
+candidates = ["magnetic_reconnection", "magnetic_free_energy"]
+context = "reconnection の場所のトポロジー。"
+match = 'ヌル|null|separat|セパレータ|セパラトリクス|qsl|準セパラトリクス|skeleton|スケルトン'
+
+[[term]]
+text = "テアリング / tearing"
+candidates = ["plasmoid_formation", "magnetic_reconnection"]
+context = "current sheet が割れる過程。"
+match = 'テアリング|tearing'
+
+[[term]]
+text = "プラズモイド / plasmoid"
+candidates = ["plasmoid_formation", "bulk_flow_ke", "magnetic_force_acceleration"]
+context = "current sheet の中の塊なら plasmoid_formation。放出され太陽風に入る diamagnetic plasmoid なら magnetic_force_acceleration。"
+match = 'プラズモイド|plasmoid'
+
+[[term]]
+text = "ナノフレア / nanoflare"
+candidates = ["magnetic_reconnection", "braiding_thinning", "magnetic_free_energy", "thermal_energy", "alfven_wave", "turbulent_dissipation"]
+context = "観測で付いた名前（nanoflare）。magnetic reconnection・braiding / current sheet formation・magnetic free energy (stress, current sheet, twist)・thermal energy (heating)・Alfvén wave・turbulent dissipation (turbulent heating) の現れとして書かれる。約 1e24 erg の小さく間欠的なエネルギー解放（Parker）。reconnection の事象を指すことが多いが、波の散逸を nanoflare と呼ぶ札もある。"
+match = 'ナノフレア|nano ?flare'
+
+[[term]]
+text = "マイクロフレア・小さなフレア / microflare"
+candidates = ["magnetic_reconnection", "nonthermal_particles", "thermal_energy"]
+context = "観測で付いた名前（microflare）。magnetic reconnection・non-thermal particles (beams, suprathermal tails)・thermal energy (heating) の現れとして書かれる。nanoflare より大きい（約 1e27 erg）小さなフレア。"
+match = 'マイクロフレア|micro ?flare|微小フレア|小規模フレア|小さなフレア|ミニフレア|mini ?flare'
+
+[[term]]
+text = "ピコフレア / picoflare"
+candidates = ["magnetic_reconnection", "bulk_flow_ke"]
+context = "観測で付いた名前（picoflare）。magnetic reconnection・bulk flow kinetic energy and mass (jet, spicule, upflow) の現れとして書かれる。nanoflare より小さいエネルギーの事象（picoflare jet など）。"
+match = 'picoflare|ピコフレア'
+
+[[term]]
+text = "キャンプファイア / campfire"
+candidates = ["magnetic_reconnection", "flux_cancellation", "alfven_wave", "kink_wave"]
+context = "観測で付いた名前（campfire）。magnetic reconnection・flux cancellation / convergence・Alfvén wave・kink wave (transverse wave) の現れとして書かれる。Solar Orbiter/EUI の quiet Sun の小さな EUV 増光。reconnection 起源とも Alfvén wave 起源とも書かれる。"
+match = 'campfire|キャンプファイア'
+
+[[term]]
+text = "増光・間欠的加熱 / brightening, impulsive heating"
+candidates = ["magnetic_reconnection", "thermal_energy", "shock_dissipation"]
+context = "観測で付いた名前（small-scale transient brightening）。magnetic reconnection・thermal energy (heating)・shock formation and dissipation の現れとして書かれる。名前の付かない小さな増光・impulsive heating・間欠的な加熱・microflash。"
+match = '増光|brightening|衝動的|impulsive|間欠的な?(加熱|エネルギー)|過渡的|transient|microflash|マイクロフラッシュ|小規模(な)?(事象|イベント|エネルギー解放)|small-scale (event|energy release)'
+
+[[term]]
+text = "輝点 / bright point"
+candidates = ["magnetic_reconnection", "flux_cancellation", "flux_emergence", "magnetic_energy"]
+context = "観測で付いた名前（bright point (X-ray / coronal bright point)）。magnetic reconnection・flux cancellation / convergence・flux emergence・photospheric magnetic flux (network / internetwork, mixed polarity) の現れとして書かれる。小さな双極の磁場の上の明るい点（XBP・CBP、彩層の輝点）。"
+match = '輝点|bright ?point|ブライトポイント|xbp|cbp'
+
+[[term]]
+text = "Ellerman bomb / QSEB"
+layer = "photosphere"
+candidates = ["magnetic_reconnection", "flux_emergence", "flux_cancellation"]
+context = "観測で付いた名前（Ellerman bomb (EB, QSEB)）。magnetic reconnection・flux emergence・flux cancellation / convergence の現れとして書かれる。光球下部の reconnection に伴う Hα の翼の増光（quiet Sun の QSEB を含む）。"
+match = 'ellerman|qseb|エラーマン'
+
+[[term]]
+text = "UV バースト / UV burst, IRIS bomb"
+layer = "transition_region"
+candidates = ["magnetic_reconnection", "plasmoid_formation", "flux_emergence"]
+context = "観測で付いた名前（UV burst (IRIS bomb)）。magnetic reconnection・tearing / plasmoid formation・flux emergence の現れとして書かれる。IRIS の Si IV などで見える遷移層温度の小さな爆発的な増光。"
+match = 'uv ?burst|uv ?バースト|iris ?bomb|iris ?爆弾'
+
+[[term]]
+text = "爆発的現象 / explosive event"
+layer = "transition_region"
+candidates = ["magnetic_reconnection", "bulk_flow_ke", "plasmoid_formation", "thermal_energy", "shock_dissipation"]
+context = "観測で付いた名前（explosive event）。magnetic reconnection・bulk flow kinetic energy and mass (jet, spicule, upflow)・tearing / plasmoid formation の現れとして書かれる。遷移層の線で両翼が広がる双方向の高速流の事象。"
+match = 'explosive|爆発'
+
+[[term]]
+text = "ブリンカー / blinker"
+layer = "transition_region"
+candidates = ["magnetic_reconnection", "interchange_reconnection", "thermal_energy"]
+context = "観測で付いた名前（blinker）。magnetic reconnection・interchange reconnection・thermal energy (heating) の現れとして書かれる。SOHO/CDS で見える network の遷移層の増光。"
+match = 'blinker|ブリンカー'
+
+[[term]]
+text = "ジェットレット / jetlet"
+candidates = ["magnetic_reconnection", "interchange_reconnection", "bulk_flow_ke", "alfven_wave"]
+context = "観測で付いた名前（jetlet）。magnetic reconnection・interchange reconnection・bulk flow kinetic energy and mass (jet, spicule, upflow)・Alfvén wave の現れとして書かれる。plume・coronal hole の根元の小さな jet。switchback・microstream の源とされる。"
+match = 'jetlet|ジェットレット'
+
+[[term]]
+text = "ジェット・サージ / jet, surge"
+candidates = ["bulk_flow_ke", "magnetic_reconnection", "interchange_reconnection", "eruption", "alfven_wave"]
+context = "観測で付いた名前（coronal / X-ray jet, network jet, surge）。bulk flow kinetic energy and mass (jet, spicule, upflow)・magnetic reconnection・interchange reconnection・eruption (minifilament / flux rope)・Alfvén wave の現れとして書かれる。根元から噴き出すプラズマの流れとして観測される jet（coronal jet・X-ray jet・network jet・surge・blowout jet）。"
+match = 'ジェット|jet|サージ|surge|噴出流|blowout'
+exclude = 'jetlet|ジェットレット|microjet|マイクロジェット|spicule|スピキュール'
+
+[[term]]
+text = "マイクロジェット / penumbral microjet"
+candidates = ["magnetic_reconnection", "bulk_flow_ke"]
+context = "観測で付いた名前（penumbral microjet）。magnetic reconnection・bulk flow kinetic energy and mass (jet, spicule, upflow) の現れとして書かれる。半暗部の filament の上の短い jet。 半暗部の jet。"
+match = 'microjet|マイクロジェット|半暗部'
+
+[[term]]
+text = "スピキュール・mottle・fibril / spicule"
+layer = "chromosphere"
+candidates = ["bulk_flow_ke", "mass_energy_advection", "shock_dissipation", "magnetic_reconnection", "alfven_wave", "kink_wave"]
+context = "観測で付いた名前（spicule (type I / II, RBE / RRE, mottle, fibril)）。bulk flow kinetic energy and mass (jet, spicule, upflow)・mass and energy advection (mass supply, enthalpy flux)・shock formation and dissipation・magnetic reconnection・Alfvén wave・kink wave (transverse wave) の現れとして書かれる。彩層の細い突起。物質の供給とも、shock・Alfvén wave・reconnection の結果とも、波の導管とも書かれる。物質の供給なら bulk_flow_ke、「spicule の kink wave」なら波の導管（kink_wave）。"
+match = 'spicule|スピキュール|(?<![a-z])(rbe|rre)(?![a-z])|mottle|fibril|フィブリル|type ?ii'
+
+[[term]]
+text = "活動領域の上昇流 / active region upflow"
+candidates = ["interchange_reconnection", "bulk_flow_ke", "mass_energy_advection"]
+context = "観測で付いた名前（active region upflow）。interchange reconnection・bulk flow kinetic energy and mass (jet, spicule, upflow)・mass and energy advection (mass supply, enthalpy flux) の現れとして書かれる。活動領域の縁の青方偏移の upflow。slow solar wind の源とされる。 活動領域の縁の upflow。"
+match = '活動領域.{0,6}(上昇流|アップフロー|upflow|outflow|流出)|ar upflow|active region upflow'
+
+[[term]]
+text = "減衰しない振動 / decayless oscillation"
+candidates = ["kink_wave", "convective_ke", "kelvin_helmholtz_instability"]
+context = "観測で付いた名前（decayless kink oscillation）。kink wave (transverse wave)・photospheric convective kinetic energy・Kelvin-Helmholtz / shear-flow instability の現れとして書かれる。コロナループの減衰しない小振幅の kink oscillation。 コロナループの kink。"
+match = 'decayless|減衰しない'
+
+[[term]]
+text = "スイッチバック / switchback"
+candidates = ["alfven_wave", "interchange_reconnection", "bulk_flow_ke", "convective_ke"]
+context = "観測で付いた名前（switchback）。Alfvén wave・interchange reconnection・bulk flow kinetic energy and mass (jet, spicule, upflow)・photospheric convective kinetic energy の現れとして書かれる。太陽風の磁場の折れ返り（rotational discontinuity）。Alfvén wave の成長した形とも、interchange reconnection の産物とも書かれる。"
+match = 'switchback|スイッチバック|折れ返|磁場の反転|回転不連続|rotational discontinuit'
+
+[[term]]
+text = "マイクロストリーム / microstream"
+candidates = ["interchange_reconnection", "bulk_flow_ke", "solar_wind_bulk_ke"]
+context = "観測で付いた名前（microstream）。interchange reconnection・bulk flow kinetic energy and mass (jet, spicule, upflow)・solar wind bulk kinetic energy の現れとして書かれる。fast wind の中の数時間の速度の山。jetlet・plume の根元の reconnection と結び付けられる。"
+match = 'microstream|マイクロストリーム'
+
+[[term]]
+text = "コロナの雨・熱的非平衡 / coronal rain, thermal non-equilibrium"
+layer = "chromosphere"
+candidates = ["thermal_instability", "thermal_energy"]
+context = "観測で付いた名前（coronal rain）。thermal instability / thermal non-equilibrium・thermal energy (heating) の現れとして書かれる。footpoint に集中した加熱で thermal non-equilibrium が起き、凝縮した物質が落ちる現象。 凝縮の現象なら coronal_rain、過程なら thermal_instability。"
+match = 'coronal rain|コロナルレイン|コロナの雨|熱的非平衡|thermal non-?equilibrium|熱的不安定|thermal instabil|電離.{0,4}(不安定|層の変化)'
+
+[[term]]
+text = "自己組織化臨界 / self-organized criticality, avalanche"
+candidates = ["magnetic_reconnection", "magnetic_free_energy"]
+context = "観測で付いた名前（self-organized criticality (avalanche, 1/f)）。magnetic reconnection・magnetic free energy (stress, current sheet, twist) の現れとして書かれる。事象のエネルギーの冪分布・1/f のゆらぎを avalanche として説明する像。"
+match = '自己組織化臨界|self-organi[sz]ed critical|(?<![a-z])soc(?![a-z])|avalanche|雪崩|スケール不変'
+
+[[term]]
+text = "1/f・フラクタル / 1/f, fractal"
+candidates = ["convective_ke", "magnetic_energy", "solar_wind_bulk_ke", "magnetic_reconnection", "magnetic_free_energy"]
+context = "観測で付いた名前（photospheric imprint on solar wind structure (fractal, cell, super-Parker spiral)）。photospheric convective kinetic energy・photospheric magnetic flux (network / internetwork, mixed polarity)・solar wind bulk kinetic energy の現れとして書かれる。光球の 1/f・fractal・granulation の構造や footpoint の移動（super-Parker spiral）が太陽風に映るという観測。"
+match = '1/f|fractal|フラクタル|細胞構造|super-parker|超パーカー'
+
+[[term]]
+text = "FIP・組成 / FIP bias, composition"
+candidates = ["wave_pressure", "ion_neutral_damping", "interchange_reconnection", "mass_energy_advection"]
+context = "観測で付いた名前（診断の量）（FIP bias / composition）。wave pressure / ponderomotive force・ion-neutral damping / ambipolar diffusion・interchange reconnection・mass and energy advection (mass supply, enthalpy flux) の現れとして書かれる。元素の組成（FIP bias、逆 FIP、同位体）。ponderomotive force の分別や源の場所（閉・開）の手がかり。 ponderomotive force の分別を言うなら wave_pressure も。"
+match = '(?<![a-z])fip|first ionization|組成|composition|存在比|abundance|同位体|isotop|分別|fractionat'
+
+[[term]]
+text = "Alfvén 的な風 / Alfvénic wind, Alfvénicity"
+candidates = ["alfven_wave", "interchange_reconnection"]
+context = "観測で付いた名前（診断の量）（Alfvénicity (Alfvénic wind)）。Alfvén wave・interchange reconnection の現れとして書かれる。太陽風の揺らぎの Alfvén らしさ（Alfvénic slow wind など）。源の場所と波の寄与の手がかり。 太陽風の性質を言う。波の伝播そのものではない。"
+match = 'alfven ?(的|性)の?な? ?(遅い|速い|高速|低速)?(太陽)?風|alfvenicity|alfvenic (slow )?(solar )?wind'
+
+[[term]]
+text = "非熱的線幅 / non-thermal line width"
+candidates = ["alfven_wave", "turbulent_cascade", "kink_wave"]
+context = "観測で付いた名前（診断の量）（non-thermal line width）。Alfvén wave・turbulent cascade・kink wave (transverse wave) の現れとして書かれる。分光線の非熱的な幅（非熱速度）。波・turbulence の振幅の手がかり。 診断の量。"
+match = '線幅|line width|非熱(的な?)?(幅|広がり|速度)|non-?thermal (velocit|broaden|width)'
+
+[[term]]
+text = "選択的加熱・温度異方性・イオン加熱 / preferential heating, anisotropy, ion heating"
+candidates = ["ion_cyclotron_resonance", "kinetic_alfven_wave", "landau_damping", "shock_dissipation"]
+context = "観測で付いた名前（診断の量）（preferential ion heating / temperature anisotropy）。ion cyclotron resonance・kinetic Alfvén wave (KAW)・Landau damping / collisionless damping・shock formation and dissipation の現れとして書かれる。重イオン・陽子の選択的な加熱、T_perp と T_par の違い、T_i/T_e。散逸の機構を分ける手がかり。 重イオン・陽子と電子の違い、T_perp と T_par の違い。"
+match = '選択的(な)?(加熱|加速)|preferential|重イオン|heavy ion|温度異方性|anisotrop|非等方|イオン加熱|ion heating|陽子加熱|proton heating|t_?perp|ti ?/ ?te'
+
+[[term]]
+text = "Alfvén 波 / Alfvén wave"
+candidates = ["alfven_wave"]
+context = "Alfvén point・speed・surface・半径、Alfvénic wind、sub/super-Alfvénic は除く。"
+match = 'alfven|アルヴェン|アルフベン|アルフヴェン|アルフヴェーン'
+exclude = 'alfven ?(点|面|速度|半径|臨界|point|surface|speed|radius|critical)|alfven ?(的|性)の?な? ?(遅い|速い|高速|低速)?(太陽)?風|alfvenicity|alfvenic (slow )?(solar )?wind|超 ?alfven|sub-?alfven|super-?alfven|運動論的 ?alfven|kinetic alfven|高周波 ?(の)?alfven|high-frequency alfven|ねじれ ?alfven|alfven ?パルス|alfven pulse'
+
+[[term]]
+text = "ねじれ Alfvén 波 / torsional Alfvén wave, Alfvén pulse"
+candidates = ["alfven_wave", "vortex_flow_ke"]
+context = "flux tube をねじる向きの Alfvén wave。vortex に駆動されると書く札が多い。"
+match = 'ねじれ ?alfven|torsional|ねじれ波|捩れ波|ねじり波|alfven ?パルス|alfven pulse'
+
+[[term]]
+text = "高周波 Alfvén 波 / high-frequency Alfvén wave"
+candidates = ["alfven_wave", "ion_cyclotron_wave"]
+context = "cyclotron 周波数まで言えば ion_cyclotron_wave。"
+match = '高周波 ?(の)?alfven|high-frequency alfven'
+
+[[term]]
+text = "運動論的 Alfvén 波 / kinetic Alfvén wave (KAW)"
+candidates = ["kinetic_alfven_wave"]
+context = "kinetic スケールの Alfvén wave。"
+match = '運動論的 ?alfven|(?<![a-z])kaw|kinetic alfven'
+
+[[term]]
+text = "Alfvénon・孤立波 / alfvenon, soliton"
+candidates = ["alfven_wave", "particle_acceleration"]
+context = "電位構造でイオンを加速するとする札が多い。"
+match = 'alfvenon|soliton|ソリトン|孤立波|solitary'
+
+[[term]]
+text = "イオンサイクロトロン / ion cyclotron"
+candidates = ["ion_cyclotron_resonance", "ion_cyclotron_wave"]
+context = "共鳴・減衰・加熱なら resonance（arrow）、波を運ぶなら ion_cyclotron_wave（node）。"
+match = 'サイクロトロン|cyclotron'
+
+[[term]]
+text = "キンク波 / kink wave"
+candidates = ["kink_wave"]
+context = "kink instability は除く。「Alfvén 的キンク波」は alfven_wave の term にも当たる。"
+match = '(?<!磁気)kink|(?<!磁気)キンク'
+exclude = 'kink ?(不安定|instabil)|キンク ?不安定'
+
+[[term]]
+text = "横波 / transverse wave"
+candidates = ["kink_wave", "alfven_wave"]
+context = "kink と Alfvén の両方を指しうる。flux tube 全体の揺れなら kink_wave。"
+match = '横波|横 ?mhd ?波|横方向の?(振動|波|揺れ)|transverse'
+
+[[term]]
+text = "楕円偏波・管波 / elliptical polarization, tube wave"
+candidates = ["kink_wave", "sausage_wave"]
+context = "細い flux tube の波。"
+match = '楕円偏|管波|tube ?wave|チューブ波'
+
+[[term]]
+text = "ソーセージ波 / sausage wave"
+candidates = ["sausage_wave"]
+context = "sausage pinch instability は除く。"
+match = 'sausage|ソーセージ'
+exclude = 'sausage ?pinch'
+
+[[term]]
+text = "音波 / acoustic wave"
+candidates = ["acoustic_wave", "slow_wave"]
+context = "強い磁場に沿う縦波なら slow_wave。magnetoacoustic・ion acoustic・acoustic-gravity は除く。"
+match = '音波|音響|acoustic|sound wave|(?<![a-z])(?-i:N) ?波'
+exclude = '磁気音|イオン音波|ion.acoustic|magnetoacoustic|magneto-acoustic|音響重力|acoustic.gravity'
+
+[[term]]
+text = "音響重力波・重力波 / acoustic-gravity wave, gravity wave"
+candidates = ["gravity_wave", "acoustic_wave"]
+context = "浮力の波。gravitational wave ではない。"
+match = '重力波|gravity wave|音響重力|acoustic.gravity|magneto-?gravity'
+
+[[term]]
+text = "遅い磁気音波・縦波 / slow magnetoacoustic wave, longitudinal wave"
+candidates = ["slow_wave", "acoustic_wave"]
+context = "細い flux tube の縦波は slow_wave に寄せる。acoustic_wave との境はあいまい。"
+match = '遅い磁気音|遅い ?(mhd|モード|表面波|波)|遅進|低速磁気音|低速モード|遅波|遅モード|slow[ -]?(波|mode|モード|磁気|magneto|sausage|shock|wave)|スロー波|縦波|縦磁気音波|longitudinal|遅い・速い|速い・遅い'
+
+[[term]]
+text = "速い磁気音波 / fast magnetoacoustic wave"
+candidates = ["fast_wave"]
+context = "fast mode。「高速風」は除く。"
+match = '速い磁気音|高速磁気音波|速進|(?<![遅高低])速波|速モード|高速モード|fast[ -]?(mode|モード|magneto|wave)|速い mhd|遅い・速い|速い・遅い'
+
+[[term]]
+text = "磁気音波（種類を言わない） / magnetoacoustic wave (unspecified)"
+candidates = ["slow_wave", "fast_wave"]
+context = "fast・slow を書かない。光球・彩層の鉛直の伝播なら slow、横切る伝播なら fast が多い。"
+match = '磁気音|magnetoacoustic|magnetosonic|magneto-acoustic'
+exclude = '(遅い|速い|高速|低速|slow|fast) ?(磁気音|magneto)'
+
+[[term]]
+text = "圧縮波 / compressive wave"
+candidates = ["slow_wave", "acoustic_wave", "fast_wave"]
+context = "圧縮性の揺らぎ。"
+match = '圧縮波|圧縮性(の)?(波|揺らぎ|振動|モード)|compressi(ve|onal|ble) (wave|fluctuation|mode)'
+
+[[term]]
+text = "MHD 波・磁気流体波 / MHD wave"
+candidates = ["wave_unspecified", "alfven_wave", "kink_wave", "sausage_wave", "slow_wave", "fast_wave"]
+context = "種類を書かない MHD の波。文脈で種類が決まらなければ wave_unspecified。"
+match = 'mhd ?波|mhd wave|磁気波|磁気流体波|hydromagnetic|中間モード'
+
+[[term]]
+text = "波（種類を言わない） / wave (unspecified)"
+candidates = ["wave_unspecified", "alfven_wave", "kink_wave", "sausage_wave", "acoustic_wave", "slow_wave", "fast_wave"]
+context = "種類を書かない「波」。文脈で種類が決まらなければ wave_unspecified。候補に波の node を並べた。ほかの波の term に当たる部分は除く。同じ札に種類のわかる波があればそちらを取る。"
+match = '波動|波|waves?(?![a-z])'
+exclude = '(alfven|アルヴェン|アルフベン|アルフヴェン|kink|キンク|sausage|ソーセージ|mhd ?|磁気流体|磁気|重力|音|衝撃|横|縦|速い ?|遅い ?|速|遅|圧縮性?の?|電磁|ねじれ ?|捩れ|ねじり|管|表面|kaw|サイクロトロン|混成|ドリフト|ホイッスラー|熱伝導|孤立|n|slow|fast|acoustic|gravity|shock|transverse|torsional|kinetic alfven|whistler|drift|compressive|magnetoacoustic|magnetosonic|tube|surface|heat|alfvenic|ion cyclotron|langmuir|lower hybrid) ?(の)?(mhd ?)?(波|waves?)|周波|波(長|束|形|面|数|及|紋)|wavelength|鋸歯状'
+
+[[term]]
+text = "キネティックなプラズマ波 / ion acoustic, lower hybrid, whistler, drift, Langmuir wave"
+candidates = ["kinetic_plasma_wave", "kinetic_instability"]
+context = "不安定で生まれる波として書かれる。"
+match = 'イオン音波|ion.acoustic|低域混成|lower.hybrid|ホイッスラー|whistler|ドリフト波|drift wave|langmuir|ラングミュア'
+
+[[term]]
+text = "衝撃波 / shock wave"
+candidates = ["shock_dissipation", "bulk_flow_ke"]
+context = "散逸（加熱）の仕方なら shock_dissipation。spicule・jet を押し上げるなら bulk_flow_ke へ向かう同じ矢印。"
+match = '衝撃波|shock|衝撃加熱|鋸歯'
+
+[[term]]
+text = "波の励起・生成 / wave excitation, generation"
+candidates = ["wave_excitation", "magnetic_reconnection"]
+context = "流れ・振動から波なら wave_excitation、reconnection で波ができるなら reconnection の矢印。"
+match = '波の?(励起|生成|発生)|(励起|生成|発生)(される|した|する)?(波|alfven|kink)|wave (excitation|generation)|excit|launch|過安定|overstab|対流不安定|convective instab'
+
+[[term]]
+text = "伝播・透過・エネルギー流束 / propagation, transmission, energy flux"
+candidates = ["upward_propagation", "mass_energy_advection"]
+context = "波なら upward_propagation、流れなら mass_energy_advection。"
+match = '伝播|伝搬|propagat|透過|transmi|漏れ|leak|エネルギー流束|energy flux|上向き(の)?(エネルギー)?流束|輸送|transport|運ぶ|運ば'
+exclude = '磁束の移動|flux transport'
+
+[[term]]
+text = "反射・閉じ込め・共鳴空洞 / reflection, trapping, resonant cavity"
+candidates = ["wave_reflection"]
+context = "turbulence の引き金としての反射。"
+match = '反射|reflect|閉じ込め|共鳴空洞|resonant cavit|trapp'
+
+[[term]]
+text = "モード変換・モード結合 / mode conversion, mode coupling"
+candidates = ["mode_conversion"]
+context = "「〜に変換」は熱への変換（散逸）も拾う。"
+match = 'モード変換|モード結合|mode conversion|mode coupling|変換層|conversion layer|に変換|非線形.{0,6}(結合|交換)'
+
+[[term]]
+text = "共鳴吸収 / resonant absorption"
+candidates = ["resonant_absorption"]
+context = "不均一な境界層の共鳴。"
+match = '共鳴吸収|resonant absorption|共鳴減衰|resonant damping|critical layer|臨界層'
+
+[[term]]
+text = "共鳴（種類を言わない） / resonance"
+candidates = ["resonant_absorption", "ion_cyclotron_resonance", "wave_reflection", "electrodynamic_coupling"]
+context = "cusp resonance・共鳴増幅は resonant_absorption、cyclotron は ion_cyclotron、共鳴空洞は reflection、LRC 共鳴は electrodynamic。"
+match = '共鳴|resonan'
+exclude = 'cyclotron|サイクロトロン|共鳴吸収|resonant absorption|共鳴減衰|resonant damping|共鳴空洞|resonant cavit'
+
+[[term]]
+text = "位相混合 / phase mixing"
+candidates = ["phase_mixing"]
+context = "隣の磁力線との位相のずれ。"
+match = '位相混合|phase ?mixing'
+
+[[term]]
+text = "パラメトリック崩壊 / parametric decay instability (PDI)"
+candidates = ["parametric_decay_instability"]
+context = "modulational instability・parametric amplification も入れた。"
+match = 'パラメトリック|parametric|(?<![a-z])pdi(?![a-z])|modulational|変調不安定'
+
+[[term]]
+text = "乱流（場所を言わない） / turbulence"
+candidates = ["turbulent_cascade", "turbulent_dissipation", "alfven_wave", "convective_ke"]
+context = "上空の Alfvén wave turbulence なら cascade・dissipation。対流層・光球の turbulence は source（別の term）。"
+match = '乱流|turbulen'
+exclude = '対流層の乱流|乱流(的)?対流|対流の乱流|光球(下)?の?乱流|光球乱流|乱流(的な?)?運動|乱流駆動|乱流的駆動|乱流ダイナモ|中性粒子の乱流|乱流(の)?(散逸|加熱)|turbulent (dissipation|heating)|乱流カスケード|turbulent cascade'
+
+[[term]]
+text = "カスケード / cascade"
+candidates = ["turbulent_cascade"]
+context = "スケール空間の矢印。"
+match = 'カスケード|cascade|uniturbulence'
+
+[[term]]
+text = "乱流散逸・乱流加熱 / turbulent dissipation, turbulent heating"
+candidates = ["turbulent_dissipation"]
+context = "散逸のスケールで熱になる。"
+match = '乱流(の)?(散逸|加熱)|turbulent (dissipation|heating)'
+
+[[term]]
+text = "KH 不安定 / Kelvin-Helmholtz instability"
+candidates = ["kelvin_helmholtz_instability"]
+context = "velocity shear の instability。negative energy wave・shear flow の不安定も入れた。"
+match = '(?<![a-z])khi?(?![a-z])|kelvin|ケルビン|twikh|負エネルギー|negative energy|shear(ed)? flow|velocity shear|速度シア'
+
+[[term]]
+text = "イオン-中性衝突・両極性拡散 / ion-neutral collision, ambipolar diffusion"
+layer = "chromosphere"
+candidates = ["ion_neutral_damping"]
+context = "部分電離の彩層の散逸。ambipolar electric field（double layer）は除く。neutron は除く。"
+match = '両極|ambipolar|イオン.?中性|ion-neutral|中性粒子|中性原子|中性流|neutral|摩擦|friction|部分電離|partial(ly)? ioni[sz]|pedersen|cowling|衝突(減衰|散逸|加熱)'
+exclude = '中性子|neutron|両極性?(の)?電場|ambipolar electric'
+
+[[term]]
+text = "ジュール・抵抗・粘性散逸 / Joule, Ohmic, resistive, viscous dissipation"
+candidates = ["ohmic_dissipation"]
+context = "電流の抵抗と粘性。"
+match = 'joule|ジュール|ohm|オーム|抵抗|resistiv|粘性|viscous|viscosity|hyperdiffus|超拡散'
+exclude = 'ohm.{0,3}law|オームの法則'
+
+[[term]]
+text = "散逸（仕方を言わない） / dissipation, damping"
+candidates = ["thermal_energy"]
+context = "熱への何かの矢印。仕方の語が同じ札にあればそちら（turbulent・Ohmic・ion-neutral など）を取る。"
+match = '散逸|dissipat|減衰|damp|吸収|absor'
+exclude = '共鳴吸収|resonant absorption|landau|ランダウ|無衝突減衰|衝突(減衰|散逸)|乱流(の)?散逸|turbulent dissipation|減衰しない|decayless'
+
+[[term]]
+text = "Landau 減衰 / Landau damping, collisionless damping"
+candidates = ["landau_damping"]
+context = "波と粒子の共鳴。"
+match = 'landau|ランダウ|無衝突減衰|barnes|transit.time'
+
+[[term]]
+text = "キネティックな不安定 / two-stream, Farley-Buneman, Hall instability"
+candidates = ["kinetic_instability"]
+context = "プラズマの instability。"
+match = '二流|two-stream|farley|buneman|tfbi|hall ?(不安定|instabil|効果|effect|mhd|電流)|ホール ?(効果|電流|不安定)|平行電場|準静電|filamentation|フィラメント化|微視的不安定|microinstab|ピンチ不安定|pinch instab|熱流束(の)?不安定|heat flux instab|wave-particle|波.粒子'
+
+[[term]]
+text = "波圧・ponderomotive 力・運動量 / wave pressure, ponderomotive force, momentum"
+candidates = ["wave_pressure"]
+context = "散逸を伴わない加速・分別。"
+match = '波圧|波の圧力|wave pressure|ponderomotive|ポンデロ|波の?張力|運動量|momentum|波の?応力|wave stress|wave force|圧力仕事|反作用'
+
+[[term]]
+text = "熱圧・圧力勾配による加速 / thermal pressure acceleration"
+candidates = ["thermal_pressure_acceleration"]
+context = "加熱 → 加速の二段（thermal energy → solar wind）。"
+match = '熱圧|ガス圧|圧力勾配|pressure gradient|thermal pressure|parker|熱的(な)?加速|thermally driven'
+
+[[term]]
+text = "粒子加速・二重層 / particle acceleration, double layer"
+candidates = ["particle_acceleration", "nonthermal_particles"]
+context = "過程なら particle_acceleration。"
+match = '粒子加速|particle acceleration|イオン加速|電子加速|陽子加速|ion acceleration|直接加速|二重層|double layer|両極性?(の)?電場|ambipolar electric|runaway|逃走電子'
+
+[[term]]
+text = "電子ビーム・非熱粒子 / electron beam, non-thermal particles"
+candidates = ["nonthermal_particles", "beam_heating"]
+context = "ビームが彩層を加熱するなら beam_heating。"
+match = '電子ビーム|粒子ビーム|陽子ビーム|イオンビーム|beam|非熱(的な?)?(電子|粒子|分布)|non-?thermal (electron|particle)|加速電子|高エネルギー(粒子|イオン|電子)|energetic particle|suprathermal|超熱|粒子流'
+
+[[term]]
+text = "ビーム加熱 / beam heating"
+candidates = ["beam_heating"]
+context = "非熱粒子の衝突による加熱。"
+match = 'ビーム加熱|beam heating|(ビーム|非熱電子).{0,8}(による|で).{0,4}加熱'
+
+[[term]]
+text = "速度フィルタ・non-Maxwell 分布 / velocity filtration, non-Maxwellian"
+candidates = ["velocity_filtration", "nonthermal_particles"]
+context = "波の注入なしにコロナの高温を説明する像。"
+match = '速度フィルタ|速度ろ過|velocity filt|非 ?maxwell|non-?maxwell|kappa|カッパ'
+
+[[term]]
+text = "ポンピング / magnetic pumping, ionization pumping"
+candidates = ["pumping"]
+context = "磁場の勾配・電離の変動で渡す。"
+match = 'pumping|ポンピング'
+
+[[term]]
+text = "Lorentz 力・反磁性 / Lorentz force, diamagnetic force"
+candidates = ["magnetic_force_acceleration"]
+context = "J × B 力で物質を持ち上げる・加速する。"
+match = 'lorentz|ローレンツ|j ?× ?b|j ?x ?b|diamagnetic|反磁性|plasma bubble|プラズマバブル|pikel|磁気の袋|準静的な?膨張|ほどけ'
+
+[[term]]
+text = "圧縮加熱・断熱・ピンチ / compressional, adiabatic heating, pinch"
+candidates = ["compressional_heating"]
+context = "流れ・pinch による圧縮。"
+match = '断熱|adiabatic|圧縮(による)?加熱|compressional heating|compressive heating|(?<!sausage )pinch|ピンチ(?!不安定)|piston|ピストン'
+
+[[term]]
+text = "放射・光子 / radiation, photon"
+candidates = ["radiation", "radiative_absorption"]
+context = "加熱の出口（放射冷却）か入口（吸収・放射圧）か。"
+match = '放射(?!線)|radiat|光子|photon|黒体|太陽光|sunlight|lyα|ly-?alpha'
+exclude = '放射冷却|放射損失|radiative (loss|cool)'
+
+[[term]]
+text = "放射冷却 / radiative cooling"
+candidates = ["radiative_cooling"]
+context = "熱の出口。"
+match = '放射冷却|放射損失|radiative (loss|cool)'
+
+[[term]]
+text = "重力による落下・沈降 / gravitational infall, settling"
+candidates = ["gravitational_release", "gravitational_energy"]
+context = "prominence の落下・streamer の沈降。prominence の語は別の term。"
+match = '重力(による)?(沈降|減衰)|落下|infall|位置エネルギー'
+
+[[term]]
+text = "プロミネンス / prominence"
+layer = "chromosphere"
+candidates = ["gravitational_energy", "gravitational_release", "magnetic_free_energy"]
+context = "コロナの高さにある彩層温度のプラズマ。落下を言えば gravitational_release、磁場の支えを言えば free energy。height は付けない（札の height 列から来る）。"
+match = 'prominence|プロミネンス'
+
+[[term]]
+text = "冷たいループ・低温の層 / cool loops"
+layer = "transition_region"
+candidates = ["thermal_energy"]
+context = "遷移層温度の loop。コロナの高さまで伸びうる。height は付けない。"
+match = '冷たい ?ループ|cool loop|低温ループ|遷移層温度の ?ループ'
+
+[[term]]
+text = "アクシオン・暗黒物質・中性子 / axion, dark matter, neutron"
+candidates = ["exotic_energy", "exotic_energy_release"]
+context = "磁場・波によらない元。"
+match = 'アクシオン|axion|暗黒物質|ダークマター|dark matter|aqn|中性子|neutron|accretion|降着|対消滅'
+
+[[term]]
+text = "上昇流・流出 / upflow, outflow"
+candidates = ["bulk_flow_ke", "mass_energy_advection"]
+context = "流れそのものなら bulk_flow_ke、上へ運ぶ働きなら advection。"
+match = '上昇流|上向き(の)?(プラズマ)?流(?!束)|upflow|アップフロー|流出|outflow|持ち上げ|プラズマ流|高速流|双方向流|bi-?directional flow'
+
+[[term]]
+text = "質量供給・サイフォン流 / mass supply, siphon flow"
+candidates = ["mass_energy_advection", "bulk_flow_ke"]
+context = "コロナ・太陽風への物質の補給。"
+match = '質量.{0,4}(供給|輸送|流束|損失)|物質.{0,3}(供給|放出|輸送)|プラズマ.{0,2}(供給|放出|注入)|mass[- ](supply|loading|flux|transport)|質量流|サイフォン|siphon|補充|補給'
+
+[[term]]
+text = "エンタルピー流束 / enthalpy flux"
+candidates = ["mass_energy_advection", "chromospheric_evaporation"]
+context = "流れが熱を運ぶ。"
+match = 'エンタルピー|enthalpy'
+
+[[term]]
+text = "彩層蒸発 / chromospheric evaporation"
+candidates = ["chromospheric_evaporation"]
+context = "上からの熱・beam で彩層の物質が上がる。"
+match = '蒸発|evaporat'
+
+[[term]]
+text = "熱伝導 / thermal conduction"
+candidates = ["thermal_conduction"]
+context = "熱を上下に運ぶ。electron heat flux の instability は kinetic_instability。"
+match = '熱伝導|伝導前線|conducti|熱流束|heat flux'
+exclude = '熱流束(の)?不安定|heat flux instab'
+
+[[term]]
+text = "加熱（場所を言わない） / heating"
+candidates = ["thermal_energy"]
+context = "熱への矢印の終点。場所は下の term で見る。"
+match = '加熱|heating|昇温|高温'
+
+[[term]]
+text = "彩層加熱 / chromospheric heating"
+layer = "chromosphere"
+candidates = ["thermal_energy"]
+context = "高さ ② の下部の熱。"
+match = '彩層.{0,6}加熱|彩層の?加熱|彩層を加熱|彩層で(散逸|吸収)|彩層・コロナ|chromospheric heating'
+
+[[term]]
+text = "遷移層の加熱・注入 / transition region heating, energy injection"
+layer = "transition_region"
+candidates = ["thermal_energy", "upward_propagation"]
+context = "高さ ② の上部。「遷移層への注入」は伝播の矢印の終点のこともある。"
+match = '遷移層.{0,8}(加熱|エネルギー|注入|増光)|遷移層温度|transition region heating'
+
+[[term]]
+text = "コロナ加熱 / coronal heating"
+layer = "corona"
+candidates = ["thermal_energy"]
+context = "高さ ③a の熱（loop・quiet Sun・active region・coronal hole）。"
+match = 'コロナ.{0,8}加熱|ループ加熱|コロナの加熱|コロナで散逸|coronal heating|loop heating|(?<![0-9])1 ?mk|コロナ温度|百万度'
+
+[[term]]
+text = "コロナへの供給・注入 / supply into the corona"
+layer = "corona"
+candidates = ["upward_propagation", "mass_energy_advection", "thermal_energy"]
+context = "エネルギーなら伝播、物質なら advection。"
+match = 'コロナへ|コロナに|into the corona|to the corona|コロナ・太陽風|コロナ・風'
+
+[[term]]
+text = "太陽風・恒星風 / solar wind"
+layer = "solar_wind"
+candidates = ["solar_wind_bulk_ke"]
+context = "太陽風の加熱・加速・質量の供給。fast・slow は下の term。"
+match = '太陽風|solar wind|恒星風|stellar wind|風の?加速|風へ|極域(の)?風|polar wind'
+
+[[term]]
+text = "加速（何をか言わない） / acceleration"
+candidates = ["solar_wind_bulk_ke", "bulk_flow_ke", "wave_pressure", "thermal_pressure_acceleration"]
+context = "「加熱・加速」は太陽風の加速が多い。仕方の語（波圧・熱圧）があればそちら。粒子加速は除く。"
+match = '加速(?!度)|accelerat'
+exclude = '粒子加速|particle acceleration|イオン加速|電子加速|陽子加速|加速電子|ion acceleration|直接加速'
+
+[[term]]
+text = "高速風 / fast solar wind"
+layer = "solar_wind"
+candidates = ["solar_wind_bulk_ke"]
+context = "coronal hole の開いた磁場からの風。"
+match = '高速風|速い太陽風|速い風|高速太陽風|高速の太陽風|fast (solar )?wind'
+
+[[term]]
+text = "低速風 / slow solar wind"
+layer = "solar_wind"
+candidates = ["solar_wind_bulk_ke", "interchange_reconnection"]
+context = "源が開閉境界なら interchange_reconnection と結ぶ札が多い。"
+match = '遅い太陽風|遅い風|低速風|低速太陽風|低速の太陽風|slow (solar )?wind'
+
+[[term]]
+text = "熱力学的な上限 / thermodynamic upper limit"
+candidates = ["thermal_energy", "convective_ke"]
+context = "まれ。対流層の温度から大気の温度の上限を言う。"
+match = '熱力学的(な)?上限|thermodynamic (limit|bound)'

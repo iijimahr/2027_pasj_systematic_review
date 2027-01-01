@@ -1,0 +1,50 @@
+bibcode: 2016MNRAS.463..502M
+question: Which of shock heating and MHD turbulent heating dominates the dissipation of photospherically excited Alfvén waves along a coronal loop, as a function of height?
+context:
+  phenomenon: single coronal loop (100 Mm long, 3 Mm wide) powered by Alfvén waves excited at the photosphere, including chromosphere and transition region
+  conditions: 2.5D compressible MHD, super-radially expanding flux tube (expansion ~128), photospheric random transverse driver ~2.2 km/s, grid 25 to 3 km; numerical (not explicit) dissipation; no density gradient at loop boundary
+alternatives:
+- label: shock heating
+  arrows:
+  - wave_excitation
+  - upward_propagation
+  - mode_conversion
+  - shock_dissipation
+  predicted_signature: compressible heating concentrated where div v <= 0; nonlinear Alfvén waves create slow and/or fast shocks through nonlinear mode conversion
+- label: turbulent heating (MHD turbulence)
+  arrows:
+  - wave_excitation
+  - upward_propagation
+  - turbulent_cascade
+  - turbulent_dissipation
+  predicted_signature: incompressible heating from direct dissipation of magnetic and velocity shear; cascade of Alfvén waves to small scales in z, thin current sheets; heating independent of resolution
+discriminants:
+- quantity: ratio of compressible (shock) to total heating vs height
+  kind: simulation
+  how_measured: numerical heating rate Gamma from discretization error of total energy, split into convergent (div v <= 0) and divergent periods, eqs. 13-17, Fig. 8
+  why_it_discriminates: shear heating is assumed always active while shock heating occurs only during compression, so the excess heating in convergent periods isolates the shock contribution.
+- quantity: spectral energy transfer rates TKBT (field stretching) vs TKBP (compression) in By power spectrum
+  kind: simulation
+  how_measured: Fourier analysis in z of By at 4-7 Mm and loop top 40-50 Mm, Run 4, Fig. 10
+  why_it_discriminates: shows whether the turbulent cascade is driven by compressible motion or by incompressible field stretching in chromosphere vs corona.
+- quantity: loop-top temperature and density vs spatial resolution
+  kind: simulation
+  how_measured: Runs 1-4 (25 to 3 km grid), Figs. 1-2
+  why_it_discriminates: if turbulent heating is active, temperature and density should be independent of resolution; tests whether heating is maintained as current sheets thin.
+result:
+  favored: turbulent heating (MHD turbulence) above the magnetic canopy (~4 Mm); shock and turbulent heating comparable at 1-4 Mm
+  disfavored:
+  - shock heating (above 4 Mm, <10% of total)
+  strength: suggestive
+  caveats: not converged with resolution (T, n keep increasing); 2.5D lacks 3D turbulence and reconnection; decomposition is a crude approximation; shear Alfvén waves only, may overestimate chromospheric shock heating; resonant absorption may be underestimated (no boundary density gradient); model inconsistent with observed flat temperature profiles, over/under-dense loops, TR height; transverse velocity ~5x observed
+  what_would_settle_it: full 3D treatment and wide parameter survey; further study to distinguish from resonant absorption
+evidence:
+- loc: Abstract
+  quote_sha256: 19e6c545f4f291ba7cb88806b002617650b9f8574fcad159235779370b32ac0b
+- loc: Sect. 3.3
+  quote_sha256: b002685311cda65aff21f3f8af37a8b7ef3efff0a364cec80b04006b08ba44ec
+- loc: Sect. 5
+  quote_sha256: 7bbd746d6c0ee89ed62c7db30093e298fac41ec7088ca9f58f935f3f90bd4065
+- loc: Sect. 5
+  quote_sha256: a1af39dfd92ea0168a8d9100f3ca36d6532137cf3d6bcde39dffc0de744b3a86
+note: 'Secondary: in the chromosphere both compressible and field-stretching motions drive the cascade, in the corona only field stretching (|TKBP| << |TKBT|). Resonant absorption, phase mixing, nanoflares mentioned but not compared.'

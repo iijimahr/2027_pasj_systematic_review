@@ -1,0 +1,283 @@
+blind_id: K3b3c1ed38f
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: single closed coronal loop, 100 Mm long
+    parameters: photospheric transverse driver 2.2 km/s rms, expansion factor ~128, resolution 25-3 km
+  quantitative: true
+  hedge: assert
+  statement: A hot coronal loop (~1 MK, obeying RTV scaling) is reproduced as a natural consequence of transport and dissipation of Alfven waves excited at the photosphere, given the maximum observed photospheric energy input.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: chromosphere below the magnetic canopy (1-4 Mm)
+    parameters: Run 4, 3 km resolution
+  quantitative: true
+  hedge: assert
+  statement: Below the magnetic canopy (1-4 Mm), compressible (shock) heating from nonlinearly mode-converted Alfven waves and incompressible turbulent heating are comparable, each about 50%.
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_cascade
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: wave nonlinearity ~0.3
+  quantitative: true
+  hedge: suggest
+  statement: In the chromosphere, corrugated shocks and nonlinear interaction of magnetoacoustic and Alfven waves drive MHD turbulence; both compressive motion and field stretching transfer energy to small scales, so compressibility neglected in reduced MHD matters.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: above the magnetic canopy (>4 Mm) and the corona
+    parameters: Run 4
+  quantitative: true
+  hedge: assert
+  statement: Above the magnetic canopy, shock heating falls below 10% of total heating and MHD turbulence (field stretching, on thin current sheets) supplies heating that balances radiative and conductive losses.
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region of the loop footpoints
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Shocks from mode-converted Alfven waves collide with the transition region and lift chromospheric material to coronal heights, interpretable as spicules; chromospheric turbulence can create thread-like structures even with z-uniform driving.
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: amplitude ~10 km/s
+  quantitative: true
+  hedge: assert
+  statement: Gentle oscillations of the corrugated transition region are compressible fast waves produced by nonlinear mode conversion of Alfven waves, with ~10 km/s amplitude, much smaller than the parent Alfven waves.
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: resonant_absorption
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: coronal loop
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Resonant absorption is excluded at the loop boundary by the periodic set-up and may be underestimated, though density gradients across internal threads could allow self-consistent resonant absorption.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Loop-top temperature reaches a quasi-steady state after ~1.5 h; Run 4 gives 1.03 MK, 1.63e8 cm^-3, loop length 84 Mm; RTV-predicted temperature is 1.0 MK.
+  uncertainty: few-percent temporal fluctuations; 66% confidence intervals from auto-regressive model
+- id: E2
+  kind: simulation
+  statement: Loop-top temperature increases monotonically with resolution from 0.86 to 1.03 MK (25 to 3 km) and density also increases; not converged (2% difference between Runs 3 and 4, statistically significant).
+  uncertainty: 66% confidence intervals
+- id: E3
+  kind: simulation
+  statement: Compressible-to-total heating ratio is ~50% at 1-4 Mm and incompressible heating exceeds 90% above 4 Mm (canopy top).
+  uncertainty: crude decomposition assuming statistically steady shear heating; 150 km and 1 h averages
+- id: E4
+  kind: simulation
+  statement: Numerically estimated heating rate decreases exponentially below 20 Mm (scale height ~2 Mm in chromosphere) and is nearly uniform in the corona; radiation dominates losses below 20 Mm, conduction in the corona.
+  uncertainty: heating derived from numerical dissipation (discretization error) rather than explicit terms
+- id: E5
+  kind: simulation
+  statement: Magnetic power spectra of By show no clear inertial or exponential dissipation range (k^-6 tail; flatter than k^-1 at high resolution), suggesting non-Kolmogorov turbulence.
+  uncertainty: 2.5D, only By considered
+- id: E6
+  kind: simulation
+  statement: 'Energy transfer analysis: field stretching transfer is positive at almost all scales; compressible transfer is negative at >~100 km but positive at smaller scales in the chromosphere, and very small at loop top. Effective Lundquist number 7e4 (chromosphere), 7e5 (loop top).'
+  uncertainty: numerical resistivity fit only matches at small scales
+- id: E7
+  kind: simulation
+  statement: Rms transverse velocity increases with temperature to ~100 km/s at loop top, about five times larger than nonthermal line-width observations.
+  uncertainty: comparison with several observational datasets
+- id: E8
+  kind: simulation
+  statement: Transition region height 7.7 Mm (observed ~2 Mm); ram pressure from converted magnetoacoustic waves exceeds gas pressure between 4 and 10 Mm; loop-top DEM narrow (0.13 in log T), threads with power-law widths and no elemental width.
+  uncertainty: single run
+premises:
+- id: P1
+  statement: The ultimate energy source of coronal heating is convective motion; the transport and dissipation mechanisms are unidentified.
+  source: external
+- id: P2
+  statement: In super-radially expanding flux tubes Alfven waves grow nonlinear and form slow/fast shocks by nonlinear mode conversion; such waves with >1 km/s photospheric amplitude can drive spicules, heat the corona and accelerate the wind.
+  source: external
+- id: P3
+  statement: Earlier simulations suggested shock heating dominates below and turbulent heating above the transition region, but 1D and reduced-MHD models cannot decide, and earlier 2.5D runs were under-resolved.
+  source: external
+- id: P4
+  statement: Photospheric velocity fluctuations reach a few km/s from bright-point motions and local correlation tracking.
+  source: external
+- id: P5
+  statement: RTV scaling relates loop temperature to pressure and length.
+  source: general
+- id: P6
+  statement: Observed loops have flatter temperature profiles and are often over- or under-dense, which requires impulsive heating such as nanoflares.
+  source: external
+- id: P7
+  statement: Nonlinear steepening of shear Alfven waves is less effective than that of torsional waves.
+  source: external
+assumptions:
+- id: A1
+  statement: 2.5D straight loop, 100 Mm by 3 Mm, periodic across the loop, curvature ignored, half-circle gravity.
+- id: A2
+  statement: Photospheric driver is random transverse velocity (2.2 km/s total, 2.5e-4 to 2e-2 Hz) uniform across the loop, driving only shear Alfven waves.
+- id: A3
+  statement: No explicit dissipation; heating is estimated from numerical dissipation of the scheme.
+- id: A4
+  statement: Compressible heating attributed to periods with div v <= 0, with shear heating statistically constant.
+- id: A5
+  statement: Expansion factor ~128 from potential field with 1800 G peak; empirical chromospheric cooling function; temperature-dependent mean molecular weight.
+reasoning:
+- from:
+  - P1
+  - P4
+  - A2
+  - E1
+  - E4
+  to: C1
+  note: Alfven-wave heating balances losses and reproduces RTV-consistent loop.
+- from:
+  - P2
+  - A4
+  - E3
+  to: C2
+  note: Heating decomposition gives ~50% compressible at 1-4 Mm.
+- from:
+  - P3
+  - E6
+  - E5
+  to: C3
+  note: Transfer analysis shows compressive transfer to small scales in chromosphere.
+- from:
+  - E3
+  - E4
+  - E6
+  to: C4
+  note: Incompressible heating >90% above canopy; stretching dominates transfer at loop top.
+- from:
+  - P2
+  - E8
+  to: C5
+  note: Shock-transition-region collisions in the dynamics lift chromospheric material.
+- from:
+  - E8
+  to: C6
+  note: Observed oscillation pattern of transition region.
+- from:
+  - A1
+  to: C7
+  note: Periodic boundary removes boundary density gradient.
+predictions:
+- id: F1
+  statement: Different heating mechanisms produce different coronal temperature and density profiles, and thus different mass loss.
+  discriminates:
+  - shock_dissipation
+  - turbulent_dissipation
+  observable: coronal temperature and density profiles along loops
+- id: F2
+  statement: Spicule-like thread structures arise when chromospheric wave nonlinearity is large (~0.3), even with uniform driving.
+  discriminates:
+  - turbulent_cascade
+  - shock_dissipation
+  observable: thread widths, power-law width distribution
+diagnostics:
+- id: D1
+  quantity: Nonthermal line width (rms transverse velocity vs temperature)
+  result: Simulated ~100 km/s at loop top, ~5x larger than observed
+  discriminates: []
+- id: D2
+  quantity: Loop-top DEM width and RTV temperature profile
+  result: Narrow DEM (0.13 in log T); profile matches RTV above 20 Mm but observations show flatter profiles
+  discriminates: []
+limitations:
+- by: author
+  statement: Temperature and density not converged with resolution.
+- by: author
+  statement: Model is quasi-steady and cannot explain flatter observed temperature profiles or over/under-dense loops; transition region too high (7.7 vs 2 Mm); transverse velocities ~5x observed.
+- by: author
+  statement: '2.5D: no direct Alfven-Alfven nonlinear cascade, no 3D reconnection; only shear Alfven waves, so chromospheric shock heating may be overestimated.'
+- by: author
+  statement: Resonant absorption is neglected at the loop boundary; other heating processes may be underestimated.
+- by: author
+  statement: Heating decomposition into shock and turbulent parts is a crude approximation.
+- by: extractor
+  statement: Heating is inferred from numerical dissipation, so the dissipation physics is scheme-dependent.
+missing: []
+overflow:
+- field: evidence
+  dropped: 1
+  kinds: 'simulation: pressure profiles (ram and wave pressure exceed gas pressure 3-10 Mm) merged into E8'

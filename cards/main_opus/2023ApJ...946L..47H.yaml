@@ -1,0 +1,260 @@
+schema_version: '0.2'
+card_id: 2023ApJ...946L..47H
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    - 3b
+    - '4'
+    region: open field regions, global corona and inner heliosphere
+    parameters: one Carrington rotation per year 2011-2019; Poynting flux per B 0.1-1.2 MW m^-2 T^-1
+  quantitative: true
+  hedge: assert
+  statement: The wave energy input per unit field strength needed for a wave-turbulence-driven global model to best reproduce 1 au wind density and speed is strongly correlated with open-field area (Spearman 0.96) and anticorrelated with mean unsigned radial field in open regions (-0.91).
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: 1, 2
+    page: '4'
+  quote_sha256: c019975c2987720b340aeda870b6595215fc78a42b382ebb22ce0d0a37a9f0ad
+- id: C2
+  process:
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: open field regions at the inner boundary (lower transition region)
+    parameters: solar cycle 24
+  quantitative: true
+  hedge: suggest
+  statement: The average wave Poynting flux in open-field regions required by the model is approximately constant over the solar cycle (about 47 W m^-2 with standard deviation about 13 W m^-2), varying much less than the parameter or open area.
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: '5'
+  quote_sha256: fec77e12e921657a3a083fa17b0d078fdc58683f8a219fb315ffef135a9a5f4f
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere below open field regions
+    parameters: solar cycle phase
+  quantitative: false
+  hedge: possible
+  statement: The chromospheric turbulence (wave amplitude per field strength) may vary with the solar cycle and be anticorrelated with mean unsigned radial field in open regions, contrary to the previously assumed constant value.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: cfd9352dd406a5d2adba2c5e43db10205fb520731e5d60fd5a1f9bef703c6630
+evidence:
+- id: E1
+  kind: simulation
+  statement: For nine Carrington rotations (2011-2019), the wave energy input parameter was scanned in steps of 0.05 (0.025 below 0.2) MW m^-2 T^-1 and simulated 1 au wind compared with hourly in situ data; optimal values range from 0.175 (near maximum) to 1.1 (near minimum).
+  uncertainty: Single magnetogram realization (7th of 12) used for all rotations; discrete parameter grid.
+  loc:
+    sec: 2, 3
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: e8262edbfd70bc42876522274dc5a199a3fa34755e6c34a07abc47c2b5fe75b2
+- id: E2
+  kind: simulation
+  statement: Near solar maximum, the energy input parameter drastically changes the 1 au wind (many runs give unrealistic field >25 nT or wrong speed); near minimum the impact is smaller but still significant.
+  uncertainty: Qualitative from time-series plots; two rotations shown.
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: '2'
+  quote_sha256: f482d4ecf8c6e61f12a63989574702e44b65f7596bc8099a21fb60d899f79649
+- id: E3
+  kind: simulation
+  statement: The distance between simulated and observed density/speed increases monotonically away from the optimum, so the optimum is well defined; it depends on whether density or speed distance is used.
+  uncertainty: Optimum chosen by average of density and velocity distances.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: 2-3
+  quote_sha256: dc5372412a0f4afe3168996a6ac8268acbdb7b890ec5aae5c3adbf25dd604cf7
+- id: E4
+  kind: analysis
+  statement: 'Linear regressions: optimal parameter = 0.42 x open area [Rs^2] + 0.02 (+-0.11); = -0.07 x mean unsigned Br [G] + 1.29 (+-0.16). Optimal parameter and open area are small at maximum (2013-2014) and increase toward minimum.'
+  uncertainty: Standard error of regression 0.11 and 0.16 MW m^-2 T^-1; nine data points.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: 1, 2
+    page: '4'
+  quote_sha256: 66bfce936c2fea58a16164843eb0c1b249706e377d8c68caa83f39bffa524a61
+- id: E5
+  kind: analysis
+  statement: The mean Poynting flux in open regions (product of mean unsigned Br and optimal parameter) averages 47.42 W m^-2 with standard deviation 13.12 W m^-2 over the cycle.
+  uncertainty: Standard deviation 13.12 W m^-2.
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: '5'
+  quote_sha256: 5fb1875d0d005b3476bb1b25500b27e9df6dc4ea9183266906df86111a118d8b
+premises:
+- id: P1
+  statement: Alfven wave turbulence models, including nonlinear interaction of forward and reflected waves, are used as the energy source for coronal heating and wind acceleration.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 90255fac02b34c7d8ba012b17379c36e96264e646a37b9810250fb7857f259b1
+- id: P2
+  statement: A prior estimate of the energy input parameter (about 1.1 MW m^-2 T^-1) was based on a single chromospheric turbulence observation; values of 1 and 0.5 were later adopted for minimum and maximum.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 1e2a9d298665e0888f667bdd04de26924054020543abe80174332b78f2993f14
+- id: P3
+  statement: The model has previously been validated against observations at solar minimum and maximum, from low corona to inner heliosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: ab367aced3d6ee0006635433c58a9970592c52398920b5559ce13e781a12500f
+- id: P4
+  statement: Different magnetograms generally produce different simulated solar wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: e224080a5639b5abb6003297d22a0c289e6495999cece6d7f313704544f39147
+assumptions:
+- id: A1
+  statement: Alfven […] coronal heating and wind driving; other wave mechanisms and small-scale reconnection are excluded.
+  loc:
+    sec: '2'
+    page: '2'
+  quote_sha256: 2fc47f2fcfa1e0021dc45c23a61836cff9edad3c9069565f1c5440d19f6f3418
+- id: A2
+  statement: Inner boundary in the lower transition region with uniform density 2e17 m^-3 and temperature 50,000 K; wave energy flux set proportional to field strength.
+  loc:
+    sec: '2'
+    page: '2'
+  quote_sha256: 0e452eafd346116327ea0d5fca750ce9452790dcebb3f5b80718281d01029f3d
+- id: A3
+  statement: The dissipation correlation length is held fixed; only the energy input parameter is varied.
+  loc:
+    sec: '3'
+    page: '2'
+  quote_sha256: 6b13adb9e8a050842714724bf565886ad0dfd8c17633e37df96db0ad9a0c1374
+- id: A4
+  statement: Model validation is limited to 1 au in situ density and speed; remote observations such as white-light images are not used.
+  loc:
+    sec: '2'
+    page: '2'
+  quote_sha256: a73700b9739174260389e9df9dd60bc64ab568fe0795c0ff6117a9672f29e322
+reasoning:
+- from:
+  - A1
+  - A2
+  - A3
+  - A4
+  - E1
+  - E2
+  - E3
+  to: C1
+  note: Optimal input found per rotation by minimizing model-data distance, then correlated with magnetic structure (E4).
+- from:
+  - E4
+  - E5
+  - A1
+  to: C2
+  note: Product of optimal parameter and mean |Br| in open regions gives near-constant flux.
+- from:
+  - P2
+  - E4
+  - A1
+  to: C3
+  note: Since the parameter is tied to chromospheric turbulence in the model, its cycle variation implies a varying chromospheric turbulence.
+predictions:
+- id: F1
+  statement: Chromospheric turbulence in open regions should vary over the solar cycle, anticorrelated with mean unsigned Br.
+  discriminates:
+  - upward_propagation
+  observable: chromospheric nonthermal velocity / turbulence in open regions across the cycle
+- id: F2
+  statement: Average wave energy flux into open-field regions should be nearly constant over the solar cycle; observations may confirm or contradict.
+  discriminates:
+  - upward_propagation
+  observable: Poynting flux in open field regions vs cycle phase
+- id: F3
+  statement: Whether the empirical relation holds in solar cycle 25 and for other magnetograms remains to be tested.
+  discriminates: []
+  observable: optimal input for cycle 25 rotations / other magnetogram types
+diagnostics:
+- id: D1
+  quantity: 1 au solar wind density and bulk speed (model-data distance)
+  result: Used to choose the optimal energy input per rotation; optimum well defined.
+  discriminates: []
+  loc:
+    sec: '3'
+    fig: '2'
+    page: '2'
+  quote_sha256: ba0e2f143f6bc84ce74750d86575a7dd36b0e088660f0182b9bf6487ff8db52e
+limitations:
+- by: author
+  statement: Only one magnetogram type and one realization used; other magnetograms may give different results.
+- by: author
+  statement: Larger uncertainties near solar maximum due to magnetogram construction; simulations sometimes fail to match observations.
+- by: author
+  statement: Validation limited to in situ data at 1 au; no remote observations.
+- by: author
+  statement: Only one Carrington rotation per year over one cycle (nine rotations).
+- by: extractor
+  statement: The heating/acceleration mechanism is assumed, not tested; results constrain the input of an assumed scenario rather than discriminating scenarios.
+missing:
+- field: diagnostics (composition, charge state, etc.)
+  reason: not_stated
+overflow: []

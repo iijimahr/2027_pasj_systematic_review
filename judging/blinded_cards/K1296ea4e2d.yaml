@@ -1,0 +1,333 @@
+blind_id: K1296ea4e2d
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: radiative_cooling
+    to: radiation@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: lower to middle chromosphere, horizontal current sheets
+    parameters: B_x 25-150 G; total H density 1e13-1e15 cm^-3; 50 km domain
+  quantitative: true
+  hedge: assert
+  statement: In self-consistent chromospheric current sheets, Joule heating drives the radiative emission, and proton Pedersen current dissipation supplies 62-77% of the positive Joule heating.
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: near the neutral sheet where plasma is weakly magnetized
+    parameters: no guide field (Bz = 0)
+  quantitative: true
+  hedge: assert
+  statement: The remaining Joule heating comes from electron (Spitzer-resistivity) current dissipation, which dominates near the weakly magnetized neutral sheet.
+- id: C3
+  process:
+  - from: magnetic_energy@chromosphere
+    arrow: braiding_thinning
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: lower and middle chromosphere
+    parameters: sheet emitting thickness 0.5-13 km; Harris-like profiles
+  quantitative: true
+  hedge: suggest
+  statement: Radiating current sheets with Harris-like field profiles arise spontaneously from the model's transport physics, suggesting sub-resolution horizontal sheets in the chromosphere, a few tens of which could emit the total chromospheric radiative flux.
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: chromospheric current sheets associated with flux emergence
+    parameters: flow normal to sheet, constant mass flux
+  quantitative: false
+  hedge: suggest
+  statement: The sheet heating does not involve Sweet-Parker reconnection, so current sheets may heat the chromosphere before or without reconnecting; reconnection is not the only explanation of thermal phenomena with flux emergence.
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: filling factor of sheets
+  quantitative: false
+  hedge: suggest
+  statement: Such strongly radiating sheets cannot be the only significant chromospheric heat source because their small filling factor would make emission too inhomogeneous; results are read as evidence for heating in sheets with a range of rates and filling factors.
+- id: C6
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@chromosphere
+  - from: magnetic_energy@chromosphere
+    arrow: braiding_thinning
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet and active regions, granular-scale emerging bipoles
+    parameters: footpoint separation 500-4000 km
+  quantitative: false
+  hedge: speculate
+  statement: Horizontal sheets might form as emerging bipoles rise into overlying opposite-polarity horizontal field; as emergence is continual over the Sun, it might be an important quasi-steady driver of chromospheric heating.
+- id: C7
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: electrodynamic_coupling
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: current sheets
+    parameters: '|Vz Bx / c Ey| ~ 1e-4 to 1e-1; E_y 0.12-0.25 V/m'
+  quantitative: true
+  hedge: assert
+  statement: Joule heating is driven directly by the quasi-static (induction) electric field rather than the convection electric field; net upward Poynting flux into the slab, 20-1000 times other non-radiative fluxes, powers heating and emission.
+- id: C8
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere vs chromosphere vs corona
+    parameters: magnetization-induced resistivity Gamma*eta
+  quantitative: false
+  hedge: assert
+  statement: Pedersen current dissipation can only be effective in the weakly ionized, strongly magnetized chromosphere, not in the weakly magnetized photosphere or strongly ionized corona; without the magnetization-induced resistivity the sheet solutions do not exist.
+- id: C9
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere (argued to apply to all chromospheric and coronal heating drivers)
+    parameters: resolution 5-100 m
+  quantitative: true
+  hedge: assert
+  statement: Radiative loss and ionization are exponentially sensitive to resistivity, so transport processes must be accurately modelled and resolved (here ~5-100 m) to predict radiative loss.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Four steady 1D solutions (labelled by base H density 3.8e12-1e15 cm^-3) contain current sheets whose B_x profiles are close to Harris profiles with peak fields ~25-150 G; smooth non-sheet solutions are weakly heated.
+  uncertainty: full solution space unknown; inputs chosen heuristically
+- id: E2
+  kind: simulation
+  statement: Radiative flux per sheet 0.49-4.45e6 erg/cm^2/s (5-45% of observed ~1e7); emitting thickness ~0.5-13 km, 40-70% from sub-regions 10 times thinner; ~2-20 sheets needed to supply total chromospheric loss.
+  uncertainty: sheets fully resolved by adaptive step size
+- id: E3
+  kind: simulation
+  statement: Inside sheets temperature is ~2000-3000 K higher (max 5800-9000 K), ionization fraction 2-20 times higher, electron density 10-100 times higher than surroundings.
+  uncertainty: not stated
+- id: E4
+  kind: simulation
+  statement: Joule heating flux exceeds radiative flux by factors 1.04-1.34; the excess is balanced mainly by negative compressive heating.
+  uncertainty: not stated
+- id: E5
+  kind: simulation
+  statement: Pedersen fraction of resistive heating F_P/(F_P+F_S) = 0.62-0.77, increasing with height; thermoelectric term is negative, 0.02-15% of resistive heating.
+  uncertainty: not stated
+- id: E6
+  kind: simulation
+  statement: Net Poynting flux into the slab is 20-1000 times larger than enthalpy, kinetic and ionization fluxes; total energy conservation holds to 0.55-2.26% numerical error.
+  uncertainty: relative numerical error 0.55-2.26%
+- id: E7
+  kind: simulation
+  statement: Convection-to-static electric field ratio is 1e-4 to 1e-1 where Joule heating is significant; vertical flow 3-10 m/s in emitting regions, 2-3 orders below sound and MHD wave speeds.
+  uncertainty: not stated
+- id: E8
+  kind: simulation
+  statement: Mimicking a guide field one tenth of B_x changes radiative flux by ≤0.11%; setting the magnetization factor to zero eliminates the sheet solutions.
+  uncertainty: guide field effect estimated ad hoc, not from full model
+premises:
+- id: P1
+  statement: The observed net chromospheric radiative loss is ~1e7 erg/cm^2/s, emitted mostly in the lower to middle chromosphere.
+  source: external
+- id: P2
+  statement: Granular-scale bipoles continually emerge, rise into the chromosphere with footpoint separations 500-4000 km, lifetimes 2-40 min, and associated enhanced emission ~30 min.
+  source: external
+- id: P3
+  statement: Chromospheric radiative losses can be computed as effectively thin to within a factor of two of detailed transfer calculations.
+  source: external
+- id: P4
+  statement: Hydrogen ionization in the chromosphere is controlled by Balmer-continuum photoionization with Lyman transitions in detailed balance.
+  source: external
+- id: P5
+  statement: A generalized Ohm's law for a three-species partially ionized plasma includes Hall, magnetization-induced (Pedersen) resistivity and thermoelectric terms.
+  source: external
+- id: P6
+  statement: Prior models indicate Pedersen current dissipation driven by convection electric fields, Alfven waves, slow waves or fast shocks can supply all chromospheric radiative loss.
+  source: external
+- id: P7
+  statement: Chromospheric network intensity oscillations have periods ~5-20 min and ~20% amplitude, used to estimate the quasi-static electric field.
+  source: external
+- id: P8
+  statement: Earlier wave-damping analyses by charged-neutral collisions underestimated heating because they used field strengths orders of magnitude too small.
+  source: external
+assumptions:
+- id: A1
+  statement: Steady state, 1D in height with B_y = B_z = 0, so only horizontal current sheets arise; 50 km height range.
+- id: A2
+  statement: Pure hydrogen plasma with simplified NLTE ionization balance and quasi-neutrality.
+- id: A3
+  statement: Effectively thin radiative loss with Lyman lines contributing nothing; absorption of radiation neglected; fit valid below 1.5e4 K.
+- id: A4
+  statement: Viscous heating and diffusive thermal (conductive) energy flux omitted.
+- id: A5
+  statement: The horizontal electric field E_y is constant, representing a quasi-static field over ~600 s.
+- id: A6
+  statement: Five input parameters chosen by heuristic guidelines; no a priori way to know which inputs give physical solutions.
+reasoning:
+- from:
+  - P4
+  - P5
+  - A1
+  - A2
+  - A3
+  - A4
+  - E4
+  - E5
+  to: C1
+  note: Energy-equation budget of computed sheets shows Joule heating balancing radiation, dominated by Pedersen term.
+- from:
+  - E5
+  - A1
+  to: C2
+  note: Magnetization vanishes at the neutral sheet (no guide field), so Spitzer term dominates there.
+- from:
+  - A6
+  - E1
+  - E2
+  - E3
+  - P1
+  to: C3
+  note: Sheets appear without being imposed; per-sheet emission compared with observed total loss gives number of sheets needed.
+- from:
+  - A1
+  - P2
+  to: C4
+  note: Flow is normal to sheet with constant mass flux, so no Sweet-Parker reconnection; heating occurs anyway.
+- from:
+  - E2
+  - P1
+  to: C5
+  note: Small thickness and few sheets imply too small a filling factor versus observed emission homogeneity.
+- from:
+  - P2
+  to: C6
+  note: Observed emerging bipoles provide plausible formation route for horizontal sheets.
+- from:
+  - E6
+  - E7
+  - A5
+  - P7
+  to: C7
+  note: Static field dominates convection field; Poynting flux dominates non-radiative energy input; heuristic Ey estimate matches solutions.
+- from:
+  - E8
+  - P6
+  - P8
+  to: C8
+  note: Magnetization-induced resistivity is essential; ionization/magnetization regimes restrict Pedersen heating to chromosphere.
+- from:
+  - E2
+  - E3
+  to: C9
+  note: Exponential temperature sensitivity of radiation and ionization ties emission to resistivity.
+predictions:
+- id: F1
+  statement: Imaging individual edge-on sheets requires spatial resolution of a few km, and resolving their properties ~10-100 times finer; current ~100 km images cannot rule them out.
+  discriminates:
+  - ion_neutral_damping
+  - magnetic_reconnection
+  observable: high-resolution chromospheric imaging of thin bright sheets
+- id: F2
+  statement: Effectiveness of Pedersen heating can be tested by computing current densities from measured chromospheric magnetic fields.
+  discriminates:
+  - ion_neutral_damping
+  observable: curl of chromospheric vector magnetic field
+- id: F3
+  statement: Sheets with ~4 times smaller heating and emission rates exist (work in progress), allowing many more sheets with larger filling factor.
+  discriminates:
+  - ion_neutral_damping
+  observable: filling factor and homogeneity of chromospheric emission
+diagnostics:
+- id: D1
+  quantity: local temperature and ionization-fraction enhancement in sheets
+  result: T +2000-3000 K; ionization fraction 2-20 times surroundings
+  discriminates:
+  - ion_neutral_damping
+  - ohmic_dissipation
+- id: D2
+  quantity: spatial inhomogeneity / filling factor of chromospheric emission
+  result: few-tens-of-sheets scenario would be more inhomogeneous than observed
+  discriminates:
+  - ion_neutral_damping
+- id: D3
+  quantity: chromospheric current density from vector magnetic field
+  result: proposed; not measured here
+  discriminates:
+  - ion_neutral_damping
+limitations:
+- by: author
+  statement: 1D steady model with no guide field; sheets seen at random angles would appear as larger structures unspecified by the model.
+- by: author
+  statement: Full solution space unknown; inputs found heuristically and many input sets have no solution.
+- by: author
+  statement: Radiation absorption neglected; effectively thin loss fit fails above 1.5e4 K.
+- by: author
+  statement: Guide-field effect estimated only by an ad hoc modification.
+- by: author
+  statement: Strongly radiating sheets alone are inconsistent with observed emission homogeneity.
+- by: extractor
+  statement: Origin of the quasi-static electric field and Poynting flux is not modelled; the driver is imposed via boundary inputs.
+- by: extractor
+  statement: Thermal conduction omitted, though sheets are only km thick with large temperature contrasts.
+missing:
+- field: evidence (observation)
+  reason: not_stated
+overflow: []

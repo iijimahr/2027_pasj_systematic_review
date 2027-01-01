@@ -1,0 +1,81 @@
+arrow: wave_excitation
+band: footpoint
+part: "3/3"
+sub_questions:
+  - id: Q1
+    question: "existence: do photospheric/subsurface flows and oscillations (convection, vortices, p-modes) excite waves in the photosphere-to-transition-region region?"
+  - id: Q2
+    question: "sufficiency: is the excited wave energy flux large enough to matter for chromospheric/coronal heating?"
+  - id: Q3
+    question: "driver variant: which driver (granular convection, vortex flows, p-modes/global oscillations, other) excites which wave mode?"
+disagreements:
+  - claims: ["K805d8d8a95:C2", "Kab141284fc:C1"]
+    relation: different_context
+    note: "One rules out 5-minute oscillations as the source of short-period (35-70 s) kink waves, the other computes p-mode buffeting of thin tubes at frequencies below 5 mHz; different frequency regimes, both can hold."
+  - claims: ["K805d8d8a95:C2", "Kceb5f12007:C1", "Keccec0771a:C1"]
+    relation: different_variant
+    note: "Granular driving of high-frequency kink waves versus p-mode driving of 3-6 min longitudinal/slow waves concern different wave modes and periods."
+  - claims: ["Kf3e35f3ea0:C2"]
+    relation: other
+    note: "Compares granular with supergranular injection scales; no claim in this part argues for supergranular injection, so it is not a conflict here."
+  - claims: ["K89d45aa372:C5"]
+    relation: other
+    note: "Discusses alternatives for transition-region fluctuations (single mode unlikely, common lower excitation possible); it neither supports nor opposes excitation directly."
+  - claims: ["K4df59ead1f:C7", "K72a3ed7a3e:C1"]
+    relation: existence_vs_sufficiency
+    note: "K4df59ead1f:C7 allows spicule-launched waves but doubts they explain many loops (a sufficiency doubt, unmodelled), while K72a3ed7a3e:C1 concerns photospheric-shear Alfvenic input in a loop model."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up for several independent lines using different methods that agree: convective-generation calculations (L1), a radiative-MHD simulation tracing a shock to a collapsing granule (L13), driven 3D MHD of vortex flows (L14), semianalytic p-mode buffeting of flux tubes (L6), and observations of p-mode-period modulation across many quiet-Sun datasets (L19) and of kink waves in a chromospheric vortex (L11). Rated down because the excitation step itself is rarely observed directly (most observations infer the driver from periods, scales or phase relations), and several simulations impose the driver rather than derive it."
+    decisive_claims:
+      - {claim: "Kceb5f12007:C1", why: "Observations across 11 quiet-Sun datasets show 4-7 min periodicities in brightening counts concentrated above the network, with a response model reproducing lags and amplitudes; direct evidence that p-mode-period driving reaches the transition region (L19)."}
+      - {claim: "K39721f718a:C3", why: "A convection simulation traces a specific shock back to a rapidly collapsing granule, showing the excitation step explicitly, though for one event (L13)."}
+      - {claim: "Ka83823a724:C6", why: "Computes wave generation by convective turbulence for acoustic and longitudinal tube waves, giving the excitation from a physical source model (L1)."}
+      - {claim: "K5e0f8bfe70:C1", why: "3D MHD shows surface vortex flows launching predominantly Alfvenic waves that reach the corona (L14); driver is imposed but the excitation and propagation are resolved."}
+      - {claim: "K3b6b785be3:C1", why: "Observed upward-propagating kink waves with low cut-off and supersonic phase speed in a persistent vortex, an independent observational line (L11)."}
+    outweighed_claims:
+      - {claim: "K805d8d8a95:C2", why: "Not opposed to existence; it argues only against p-modes as source of one class of short-period kink waves, via a tuned model fit."}
+    would_change_if: "High-resolution observations or realistic convection simulations showing that the observed chromospheric/TR oscillations arise locally (e.g., from reconnection) with no coherent link to photospheric drivers."
+    self_confidence: medium
+    self_confidence_reason: "Many claims are speculative or indirect, so weighting the few direct ones to reach moderate certainty is a judgment call."
+  - sub_question: Q2
+    verdict: supported
+    context_split: "Supported only for the generated (launched) photospheric flux; transmission to and dissipation in upper layers are not established in this part."
+    evidence_certainty: low
+    certainty_reasons: "Rated down because the flux values are theoretical estimates or idealized calculations (order-of-magnitude scalings, upper-limit boundary conditions, mixing-length source models) with no measured wave flux, and none follow transmission and losses. Rated up because independent lines with different approaches (convective generation, field-line dragging scaling, impulsive pulse estimate, p-mode buffeting) all give launched fluxes of 1e5-1e8 erg cm^-2 s^-1 per filling factor or more, and one scaling is checked against an empirical flux-vs-field relation."
+    decisive_claims:
+      - {claim: "Ka83823a724:C6", why: "Quantitative generation calculation gives 1.1e8 (acoustic) and 2.8e8 (longitudinal tube) erg cm^-2 s^-1 (L1)."}
+      - {claim: "K3e6a1aa61d:C1", why: "Analytic Poynting-flux scaling gives >1e7 erg cm^-2 s^-1 for 0.5 km/s motions, with linear B scaling consistent with an empirical relation (L5)."}
+      - {claim: "Kab141284fc:C1", why: "Semianalytic p-mode buffeting gives kink fluxes up to ~1e6 erg cm^-2 s^-1 per filling factor, an independent conditional upper limit (L6)."}
+      - {claim: "K64271b2b47:C3", why: "Pulse-energy estimate ~5e8 erg cm^-2 s^-1 at the photosphere (L4), crude and without transmission."}
+    outweighed_claims:
+      - {claim: "K28b087e03e:C5", why: "Deep-interior pulsation supply argument with no amplitude or efficiency estimate."}
+      - {claim: "K4df59ead1f:C7", why: "Doubt about spicule-launched waves heating many loops is unmodelled and concerns a specific source."}
+      - {claim: "K5e0f8bfe70:C1", why: "Says the coronal contribution is significant but does not compare it with an energy requirement."}
+    would_change_if: "Measured photospheric/chromospheric wave energy fluxes (mode-resolved) and calculations of transmission through the chromosphere and transition region showing the delivered flux falls well below radiative and conductive losses."
+    self_confidence: medium
+    self_confidence_reason: "I hesitated between supported and insufficient_evidence because the estimates concern launched flux rather than the energy that actually matters for heating."
+  - sub_question: Q3
+    verdict: depends_on_context
+    context_split: "Granular convection is favoured for high-frequency transverse (kink/Alfvenic) waves on flux tubes; p-modes for 3-6 min longitudinal/slow and acoustic waves along inclined network fields and for thin-tube buffeting below 5 mHz; vortex flows for Alfvenic/torsional and kink waves in swirls."
+    evidence_certainty: low
+    certainty_reasons: "Rated down because driver identification mostly rests on period or size coincidences, imposed drivers in simulations, and single structures; few claims test alternative drivers. Rated up modestly because the p-mode attribution is reproduced in many datasets and the vortex attribution appears in both simulation and observation from independent lines."
+    decisive_claims:
+      - {claim: "Kceb5f12007:C1", why: "Robust ~5 min periodicity across many datasets supports p-mode leakage for TR brightenings (L19)."}
+      - {claim: "Keccec0771a:C1", why: "180/300 s Doppler oscillations above bright points fit p-mode buffeting, independently of L19 (L17), though mode identity is assumed."}
+      - {claim: "K805d8d8a95:C2", why: "Fitted photospheric wavelength matching granule size and a period far from 5 min favours granular driving of short-period kink waves (L4)."}
+      - {claim: "K5e0f8bfe70:C1", why: "Vortex driver yields predominantly Alfvenic flux in 3D MHD (L14)."}
+      - {claim: "K3b6b785be3:C2", why: "Phase gradient across one swirl suggests torsional waves driven by rotation (L11); weak, single swirl."}
+      - {claim: "Kf3e35f3ea0:C1", why: "Chromospheric injection scale ~1.5 Mm near granule size supports granular driving of turbulent injection (L18), via an indirect proxy."}
+    outweighed_claims:
+      - {claim: "K28b087e03e:C1", why: "Parametric amplification by global radial pulsation is mathematically shown but the pump and geometry are unsupported."}
+      - {claim: "K3d80883400:C7", why: "Differential-rotation source for stellar Alfvenic turbulence is speculative."}
+      - {claim: "K7b1f9c9780:C3", why: "Untwisting emerging flux as a torsional-wave source is speculative with no wave measured."}
+      - {claim: "Kdf40766078:C8", why: "KH-vortex excitation of kinetic waves is a possibility statement that the paper says has not been detected."}
+    would_change_if: "Simultaneous multi-height observations that trace individual waves to identified photospheric drivers (granule collapse, vortex onset, p-mode phase) and quantify the share of each driver per mode."
+    self_confidence: low
+    self_confidence_reason: "The driver claims are heterogeneous and mostly indirect, so the split is partly my organization of loosely related claims."
+overall_note: "In this part, wave excitation by photospheric flows and oscillations is supported by independent theory, simulation and observation, with drivers differing by wave mode and period; the launched fluxes are estimated to be large, but these estimates are theoretical and do not follow the energy to where it would heat."

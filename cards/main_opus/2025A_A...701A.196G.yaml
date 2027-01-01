@@ -1,0 +1,358 @@
+schema_version: '0.2'
+card_id: 2025A&A...701A.196G
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: fast_wave@photosphere
+    arrow: upward_propagation
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: stratified chromosphere (600-2000 km), weakly ionised, horizontal uniform ~17 G field
+    parameters: fast magneto-acoustic waves, periods 1, 3, 5 s, velocity amplitude ~10 m/s; hydrogen only, elastic collisions
+  quantitative: true
+  hedge: assert
+  statement: Vertically propagating fast magneto-acoustic waves are damped by charge-neutral collisions in the chromosphere, raising the background temperature through frictional (2F) or ambipolar (1F) heating.
+  loc:
+    sec: 3; 6
+    fig: 2, 4, 5
+    eq: 27-29
+    page: 7-9, 17
+  quote_sha256: 7796c0aeb198b6349e6af1892c73429a82a41ad4734c6501a1bccf04e821a241
+- id: C2
+  process:
+  - from: fast_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: periods 1-5 s
+  quantitative: true
+  hedge: assert
+  statement: Collisional damping is more effective for short-period waves, but long-period waves increase the background temperature more because they carry more energy to high layers of weak coupling.
+  loc:
+    sec: 3; 6
+    fig: 4, 5
+    eq: ''
+    page: 7, 11, 17
+  quote_sha256: c88055e87c28df6b09940b08f82415953b9a502d767334e2a19c40facc371a5c
+- id: C3
+  process:
+  - from: fast_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: weakly ionised chromosphere
+    parameters: single-fluid with ambipolar diffusion vs two-fluid with elastic collisions
+  quantitative: true
+  hedge: assert
+  statement: The single-fluid model gives slightly higher temperature increase than the two-fluid model, especially for long periods, because the two-fluid model dissipates more at deep layers and so transports less energy upward.
+  loc:
+    sec: Abstract; 3; 6
+    fig: 4, 9
+    eq: ''
+    page: 1, 11, 17
+  quote_sha256: 7d0795fa6b1255db39ca028dff3fbadac17fdbaf8cd745883efe680d90390e73
+- id: C4
+  process:
+  - from: fast_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere, around and above beta = 1 layer
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Charge-neutral dissipation becomes more efficient as more of the wave energy is exchanged into magnetic energy, i.e. as the fast wave changes from acoustic-like to magnetic-like above the equipartition layer.
+  loc:
+    sec: '3'
+    fig: '7'
+    eq: '35'
+    page: 10-11
+  quote_sha256: aab2f8a478f4fc4ff86d3d9f9333b21530299bef491568612f3259664f67034e
+- id: C5
+  process:
+  - from: fast_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: weakly ionised chromosphere
+    parameters: linear theory and 1F energy equation
+  quantitative: true
+  hedge: suggest
+  statement: Model discrepancies at deep layers come from the thermal-pressure drift term and a heat-flux-like term from the centre-of-mass frame; at high layers inertial terms tentatively explain them. Both terms are needed to recover the two-fluid heating rate.
+  loc:
+    sec: 5.1; 5.2; 6
+    fig: 11, 13
+    eq: 55-60
+    page: 15-17
+  quote_sha256: f88ab043044e298b01f509b921eef01bb3ef88a7e7cd01349344377f027e37a9
+evidence:
+- id: E1
+  kind: simulation
+  statement: '1D numerical experiments of fast waves (P = 1, 3, 5 s) launched from 600 km: amplitude grows with height then decays once collisional damping overcomes stratification; 1F broadly agrees with 2F and reproduces neutral behaviour; drift velocity becomes comparable to centre-of-mass velocity in damped layers.'
+  uncertainty: 'Resolution tests: dz ~500 m sufficient for 3 and 5 s, 4x finer for 1 s; explicit vs semi-implicit 2F schemes show no significant differences.'
+  loc:
+    sec: '3'
+    fig: 2, 3
+    eq: ''
+    page: 6-7
+  quote_sha256: 9e3c390efa7e171a8503389dce2849ca7f03a8583a92e129db029d3c46e5e4ec
+- id: E2
+  kind: simulation
+  statement: Heating terms (2F frictional, 1F ambipolar) peak at heights that increase with wave period; time-averaged temperature increase is of order 1 K; 1F exceeds 2F above the peak and the reverse below; residuals of order 0.02-0.05 K.
+  uncertainty: Upper layers excluded for 1 s due to noise; averaging method may introduce systematics; heating terms and temperature increase cannot be quantitatively confirmed to match.
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: 32-34
+    page: 7-9
+  quote_sha256: 47f5ff12a81e5f82fb42a078890d5c2b1e97023afbb300b136591d89aa40bdb5
+- id: E3
+  kind: simulation
+  statement: Average temperature increase at the heating peak grows linearly in time; short-period 1F and 2F points overlap, longer periods differ more.
+  uncertainty: Small-amplitude regime; increment minor compared to background temperature.
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '9'
+  quote_sha256: 23260a2542889c84d7755fdc5f9b6426216a533bc4cd24b5ca59c306ee2894af
+- id: E4
+  kind: simulation
+  statement: Wave energy flux is constant at low layers then decreases once collisional dissipation sets in; energy shifts from acoustic to magnetic with height; 1F minus 2F flux difference is mostly positive.
+  uncertainty: Buoyancy term omitted in energy densities.
+  loc:
+    sec: '3'
+    fig: 7, 8, 9
+    eq: '35'
+    page: 10-11
+  quote_sha256: b020bed67fbbddd81eeb0c2d997ed9bf28ebc15e850e497bf72b88cd135c5fd7
+- id: E5
+  kind: theory
+  statement: 'Eikonal dispersion relations: 2F fast mode more damped than 1F at deep layers, less at high layers; real kz differences ~0.1% deep, up to 1% high for 1 s; quality factor >100 periods below 1000 km and ~1 at high layers.'
+  uncertainty: Linear theory; heating (second order) not captured; background derivatives neglected.
+  loc:
+    sec: '4'
+    fig: 10, 11, 12
+    eq: 48-54
+    page: 13-14
+  quote_sha256: a36dad4f0125aaada972a4c14d7b4d71fc92fe4c76d18d03d6f3898c8a69d98e
+- id: E6
+  kind: theory
+  statement: An extended 1F dispersion relation including thermal-pressure drift and centre-of-mass heat-flux terms removes discrepancies at deep and intermediate layers; inertial-term estimator shows trend and magnitude comparable to remaining high-layer discrepancies.
+  uncertainty: No direct proof for inertial terms.
+  loc:
+    sec: '5.1'
+    fig: 11, 13
+    eq: 56-57, 22
+    page: 15-16
+  quote_sha256: 0041f45cdc767265ce5fb45b498f5681eb76e194e6aefcfb34c4ca1b2221c814
+- id: E7
+  kind: theory
+  statement: Including the thermal-pressure drift term with the heat-flux term is required to recover the exact 2F heating rate in the 1F model, neglecting inertial terms.
+  uncertainty: Not stated.
+  loc:
+    sec: '5.2'
+    fig: ''
+    eq: 58-60
+    page: '16'
+  quote_sha256: 8711da1e9cdc51fd2a97f4ffe8ee91947d96acef977bd8591ef3796c67625132
+premises:
+- id: P1
+  statement: Friction from charge-neutral collisions dissipates kinetic and magnetic energy into internal energy in partially ionised plasma, most effective when MHD and collision timescales are comparable.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 0e78ff37c9175ff72a9a62a523998a1155b3c2f99fce9c96eeb6dfcf76993ca5
+- id: P2
+  statement: High-frequency Alfvén and fast waves are effectively damped by ambipolar diffusion in quiet Sun, flux tubes and prominences; slow waves are weakly affected.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 548b006051b025b3cb44e7b82cf95641aa3f27bf59cc5f52072e60e902ee7948
+- id: P3
+  statement: Charge-neutral collisional damping exceeds viscous, conductive or Ohmic damping in prominences and flux tubes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 635b8040d9179eccead957912b6cb6316d6fc8fa447cade1a16418054b486a79
+- id: P4
+  statement: Previous stratified-atmosphere simulations found temperature increments decrease for shorter wave periods, with ~5 s waves producing largest drift velocities.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 3
+    fig: ''
+    eq: ''
+    page: 2, 7
+  quote_sha256: c38ca20429e869c584b749fe056446973fca5bd5cad512c7ba5b2eb399531695
+- id: P5
+  statement: Observed wave amplitudes in the upper photosphere reach ~1000 m/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: ade6ab43c7a075e15fc24db45c42a93434f5ee2f2deb6c0f56339b62692a2260
+- id: P6
+  statement: Hydrostatic equilibrium is built from a standard semi-empirical chromospheric temperature profile.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: '30'
+    page: '5'
+  quote_sha256: bb1e55159505d08bd99e941710940613d88c1ddc71122e957f09e80768328574
+assumptions:
+- id: A1
+  statement: Pure hydrogen plasma, elastic collisions only; no ionisation/recombination, viscosity, heat flux, Ohmic, Hall or Biermann terms.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 06efd2de80d099f6e7c05201eb696f20f89806ad93d84b90e2386b4ce0c6c3ca
+- id: A2
+  statement: 1D vertical propagation with uniform horizontal ~17 G field placing beta = 1 mid-domain; each fluid in its own hydrostatic equilibrium; ionisation fraction 1e-4 to 1e-2.
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: 5-6
+  quote_sha256: b6237e114998a01ef3e6e2a81f651655ba82973b151ea64dd3f2586765b9c7bb
+- id: A3
+  statement: Small amplitude (1e-3 of sound speed) to avoid shocks and numerical diffusivities, so heating is negligible relative to background.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 64ba6a5dc44c6aaeb13f246775aa67dbedc6fd932692268edb44dcf0954089ca
+- id: A4
+  statement: 1F model neglects thermal-pressure drift term and inertial terms in drift velocity.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: 23-25
+    page: '4'
+  quote_sha256: dfa2f8b93550f8045d0fac1b6ea0eae37c6d278c8c3a86896893e514a531a407
+- id: A5
+  statement: 'Eikonal approximation: amplitude varies on scales larger than wavelength.'
+  loc:
+    sec: '4'
+    fig: ''
+    eq: '48'
+    page: '13'
+  quote_sha256: 507ede1c568ab060e8e95b72093b23f86312c0f01707aeee2adb2d16cf6356a9
+reasoning:
+- from:
+  - P1
+  - P2
+  - E1
+  - E2
+  - A1
+  - A2
+  to: C1
+  note: Simulated waves damp and heating terms grow where collisions matter.
+- from:
+  - E2
+  - E3
+  - E4
+  - P4
+  to: C2
+  note: Temperature increase larger for longer periods despite weaker local damping; energy transport to weakly coupled layers argued.
+- from:
+  - E2
+  - E4
+  - E5
+  to: C3
+  note: Flux difference positive and linear theory shows stronger 2F damping deep; consistent with temperature residuals.
+- from:
+  - E4
+  - P2
+  to: C4
+  note: Energy partition analysis shows dissipation tracks magnetic energy fraction.
+- from:
+  - E6
+  - E7
+  - A4
+  to: C5
+  note: Extended 1F dispersion relation and heating-rate derivation identify neglected terms.
+predictions:
+- id: F1
+  statement: For realistic photospheric amplitudes (~1000 m/s), the temperature increase would be proportionally larger than in the small-amplitude runs.
+  discriminates:
+  - ion_neutral_damping
+  observable: chromospheric temperature increase vs wave amplitude
+- id: F2
+  statement: At higher ionisation fractions the decoupling mechanisms and heating are reduced, so 1F-2F discrepancies shrink.
+  discriminates:
+  - ion_neutral_damping
+  observable: heating vs ionisation fraction
+- id: F3
+  statement: For much longer periods the trend must reverse as both models converge to ideal MHD.
+  discriminates:
+  - ion_neutral_damping
+  observable: drift velocity/heating vs wave period
+diagnostics: []
+limitations:
+- by: author
+  statement: 'Neglect of ionisation/recombination: ionisation fraction set only by stratification; non-equilibrium ionisation can change ambipolar heating substantially.'
+- by: author
+  statement: Helium not included; helium may reduce applicability of 1F models.
+- by: author
+  statement: Amplitudes reduced to avoid shocks; viscosity, Ohmic resistivity, shock and adiabatic heating not compared.
+- by: author
+  statement: Linear theory cannot capture heating (second order); inertial-term explanation not directly proven.
+- by: author
+  statement: Conclusions limited to the low-ionisation model atmosphere considered.
+- by: extractor
+  statement: 1D horizontal-field geometry only; no energy-budget comparison with chromospheric radiative losses.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

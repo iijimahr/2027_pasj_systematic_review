@@ -1,0 +1,196 @@
+blind_id: Kd7cd07707c
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@photosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: kelvin_helmholtz_instability
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: intense flux tube (magnetic bright point) opening into open coronal field
+    parameters: field-aligned upflow pulse, A = 10 km/s, tau = 90 s
+  quantitative: true
+  hedge: assert
+  statement: An impulsive field-aligned upflow in a kG flux tube produces magnetic field folds at its edges via a Rayleigh-Taylor (possibly Richtmyer-Meshkov) type instability at chromospheric heights, which can give full local field reversals and plasmoids through reconnection.
+- id: C2
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: flux tube in open field region
+    parameters: torsional driver A = 3-6 km/s, period 320 s or decaying vortex
+  quantitative: true
+  hedge: assert
+  statement: Photospheric vortex flows launch torsional Alfven waves that become super-Alfvenic in amplitude (up to 1.5 Mach) as the tube expands; nonlinear steepening creates Alfvenic switchbacks limited to about pi/2 deflection.
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: upward_propagation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere to low corona
+    parameters: all drivers studied, ideal MHD, ~850 s
+  quantitative: false
+  hedge: suggest
+  statement: 'Switchbacks generated in the lower atmosphere do not enter the corona: jet-induced roll-ups stay frozen into dense chromospheric plasma, and steepened torsional wave bends unwind at the Alfven-speed jump, even though waves do reach the corona.'
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: upward_propagation
+    to: magnetic_free_energy@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - '4'
+    region: photosphere/chromosphere as origin of in-situ switchbacks
+    parameters: present model
+  quantitative: false
+  hedge: suggest
+  statement: '[…], within the presented ideal MHD model.'
+- id: C5
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    region: flux tube footpoint
+    parameters: decaying vortex characteristic time
+  quantitative: true
+  hedge: assert
+  statement: With a decaying vortex driver, strongly bent wavefronts form only if the vortex persists long enough; stopping after about 3 minutes prevents their formation.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Upflow driver: folds form around 500 km at the edges of the upflow trailing a fast shock, are advected up until the pulse peaks at ~170 s, then stop and unfold at the same height.'
+  uncertainty: single driver profile; amplitude above observed photospheric upflows (up to 6 km/s)
+- id: E2
+  kind: simulation
+  statement: Higher upflow amplitudes raise the peak height and produce spicule-like dense structures protruding into the corona, but in all cases the switchbacks remain in chromospheric plasma.
+  uncertainty: amplitudes not quantified in text
+- id: E3
+  kind: simulation
+  statement: 'Oscillating torsional driver: Alfvenic Mach number rises from 0.1-0.3 at the base to up to 1.5; later wavefronts steepen, producing strong bends; late stage shows small-scale structure resembling transition to turbulence.'
+  uncertainty: driver period not well constrained by observations
+- id: E4
+  kind: simulation
+  statement: Torsional-wave deflections reach at most pi/2 without full polarity reversals; the coronal field stays mostly straight with minimal deflections although waves enter the corona.
+  uncertainty: not stated
+- id: E5
+  kind: simulation
+  statement: Run duration ~850 s exceeds the sonic (~340 s) and Alfven (~400 s) vertical transit times, so perturbations had time to reach the corona.
+  uncertainty: effective resolution ~5.2 x 6.5 km
+premises:
+- id: P1
+  statement: Switchbacks are omnipresent near the Sun, have a power-law-like deflection distribution, and are localized kinks rather than polarity reversals or closed loops.
+  source: external
+- id: P2
+  statement: Alfvenic correlation, near-constant magnetic pressure and velocity enhancements suggest propagating nonlinear Alfven waves; ion temperature rises at boundaries favor reconnection origin.
+  source: external
+- id: P3
+  statement: In the low-beta lower corona, field lines are hardly bendable by non-reconnection processes; observed transverse wave amplitudes are 30-50 times below the Alfven speed.
+  source: external
+- id: P4
+  statement: Previous simulations show switchbacks in a uniform corona tend to unfold and reconnection-made twisted Alfven waves untwist rapidly, while constant-magnetic-pressure switchbacks may survive.
+  source: external
+- id: P5
+  statement: Magnetic bright points are kG flux concentrations buffeted by surrounding flows, host vortex and shear flows, and connect to open coronal field.
+  source: external
+assumptions:
+- id: A1
+  statement: Ideal 3D MHD without partial ionisation, thermal conduction or radiative cooling, apart from slight numerical dissipation.
+- id: A2
+  statement: Axisymmetric self-similar flux tube of 1 kG and 300 km width expanding to 15 G background, in magnetohydrostatic equilibrium with a semi-empirical atmosphere.
+- id: A3
+  statement: 'Drivers are prescribed boundary flows: a 10 km/s field-aligned pulse (above observed values, used to induce a strong jet) and 3-6 km/s torsional flows.'
+- id: A4
+  statement: Domain 4 x 4 x 10 Mm with open lateral boundaries.
+reasoning:
+- from:
+  - E1
+  - A2
+  - A3
+  to: C1
+  note: Field-line snapshots show folds at jet edges trailing a shock.
+- from:
+  - E3
+  - E4
+  - A3
+  to: C2
+  note: Torsional wave amplitude growth with expansion and density drop; steepening seen in snapshots.
+- from:
+  - E1
+  - E2
+  - E4
+  - E5
+  - A1
+  to: C3
+  note: Deflections confined to chromosphere over times longer than transit; explained by frozen-in dense plasma and wave elongation at Alfven-speed jump.
+- from:
+  - C3
+  - P1
+  - P4
+  to: C4
+  note: If lower-atmosphere switchbacks cannot enter the corona, they cannot be the in-situ population.
+- from:
+  - E3
+  to: C5
+  note: Parameter study of vortex decay time.
+predictions:
+- id: F1
+  statement: Including non-ideal chromospheric effects such as ambipolar diffusion that violate frozen-in could change whether switchbacks escape the chromosphere.
+  discriminates:
+  - ion_neutral_damping
+  observable: follow-up simulations with partial ionisation
+diagnostics:
+- id: D1
+  quantity: magnetic field deflection angle (sunward Bz)
+  result: jet driver gives full reversals; torsional driver limited to ~pi/2; coronal field nearly straight
+  discriminates:
+  - kelvin_helmholtz_instability
+  - wave_excitation
+limitations:
+- by: author
+  statement: Conclusions hold only for ideal MHD; ambipolar diffusion and resistive effects could matter and are left to a follow-up.
+- by: author
+  statement: Whether switchbacks already in the corona can propagate to in-situ distances is not addressed here.
+- by: author
+  statement: Upflow driver speed exceeds observed photospheric upflows; torsional period not well constrained by observations.
+- by: extractor
+  statement: Domain only 10 Mm high; the claim about solar-wind switchbacks extrapolates beyond the simulated region.
+- by: extractor
+  statement: Paper concerns magnetic structure (switchbacks), not energy budgets of heating or acceleration.
+missing: []
+overflow: []

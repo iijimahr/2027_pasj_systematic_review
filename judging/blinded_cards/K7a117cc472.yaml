@@ -1,0 +1,273 @@
+blind_id: K7a117cc472
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- simulation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal bright points (fan-spine topology) in quiet Sun and coronal holes
+    parameters: 11 high-resolution EUV datasets, 2021-2023
+  quantitative: true
+  hedge: assert
+  statement: Coronal bright points launch thin coronal jets of 253-706 km width that reach projected lengths up to 22 Mm while staying narrow, and are 30-85% brighter than surroundings.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: current sheet above a coronal bright point (Case 08)
+    parameters: cadence 5 s, exposure 1.65 s, pixel ~166 km
+  quantitative: true
+  hedge: assert
+  statement: 'Plasmoid-mediated reconnection is directly identified in a bright-point current sheet: a plasmoid of about 332 km forms and propagates at about 40 km/s, the smallest such plasmoid reported in coronal EUV observations.'
+- id: C3
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: outflow region of a bright-point jet (Case 01)
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Intermittent boomerang-like brightness patterns in the outflow region are indirect signatures of plasmoids ejected from the current sheet that collide with the ambient field and undergo secondary reconnection, redistributing their plasma along reconnected field lines.
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: fan-spine coronal bright point with null at 8 Mm
+    parameters: 2D radiative MHD, ~16 km resolution
+  quantitative: false
+  hedge: assert
+  statement: Stochastic granular motions suffice to stress a bright point's fan-spine null, forming a current sheet whose sustained, intermittent reconnection produces persistent thin recurrent jets and plasmoids.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal hole bright point (Case 01)
+    parameters: gentle phase vs enhanced phase
+  quantitative: false
+  hedge: possible
+  statement: The transition of jetting activity from a gentle to an enhanced phase may reflect a change of reconnection regime from smooth to plasmoid-mediated, as expected for high-Lundquist-number current sheets.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: coronal bright points
+    parameters: 11 datasets
+  quantitative: false
+  hedge: suggest
+  statement: No large blowout jets or filament eruptions were seen; most observed thin jets appear related to gentle, non-impulsive phases of bright-point evolution rather than eruptions.
+- id: C7
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: coronal bright points, coronal holes
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Narrow jets can propagate over long distances and potentially contribute to the solar wind; the richer jetting from bright points suggests they might play a more significant role in shaping the solar wind.
+evidence:
+- id: E1
+  kind: observation
+  statement: Across 11 bright-point datasets, thin jets have projected widths 253-706 km and lengths 4.1-22.1 Mm; brightness 30-85% above surroundings; previous EUV imagers typically reported widths above 2 Mm.
+  uncertainty: projected quantities; widths by FWHM with pixel sizes 108-212 km; widths near resolution limit
+- id: E2
+  kind: observation
+  statement: In one coronal-hole bright point, a gentle-phase jet of 22.1 Mm length moved at 102 km/s with width 253 km, and a later enhanced-phase jet with broader base moved at about 137 km/s with width 310 km; the gentle jet is not visible in the lower-resolution EUV imager.
+  uncertainty: pixel size 108 km; projected velocities from space-time plots
+- id: E3
+  kind: observation
+  statement: A blob of about two pixels (332 km) forms in a ~2.6 Mm current sheet and moves at about 40 km/s projected, with lifetime about 20 s, resolved in four consecutive 5-s frames.
+  uncertainty: size ~2 pixels; projected velocity; single clear case
+- id: E4
+  kind: simulation
+  statement: In the 2D radiative MHD bright-point model, a plasmoid of about 300 x 200 km forms in the current sheet and remains detectable in synthetic 174 A emission degraded to 108 km pixels, but moves at 148 km/s.
+  uncertainty: simulation not intended to reproduce the observed event; velocity difference attributed to projection, reconnection rate or plasma beta
+- id: E5
+  kind: observation
+  statement: In the enhanced phase of one event, a double boomerang-like discontinuous pattern appears slightly brighter than surroundings, with apparent velocity of only a few km/s and small intensity humps.
+  uncertainty: no plasmoid directly detected; interpretation conjectural
+- id: E6
+  kind: simulation
+  statement: 'Simulated plasmoids: one at ~3 MK is invisible in the 174 A synthetic band; on colliding with the pre-existing field it generates a shock, loses its island identity via reconnection, and leaves a boomerang-like density/emission enhancement propagating at ~23 km/s after degradation.'
+  uncertainty: second plasmoid visible in a single 2-s snapshot only
+- id: E7
+  kind: observation
+  statement: Photospheric magnetograms show parasitic polarities embedded in opposite-sign field in all cases except one; seven of eleven bright points have diameters of 3-6 Mm.
+  uncertainty: not stated
+premises:
+- id: P1
+  statement: Coronal bright points are often associated with fan-spine topologies where interchange reconnection between closed and open field occurs, relevant to the low-atmospheric origin of solar wind switchbacks.
+  source: external
+- id: P2
+  statement: A prior 3D model found that bright-point heating occurs mainly at […] null-point heating.
+  source: external
+- id: P3
+  statement: Prior 2D simulations of fan-spine current sheets found plasmoids of 0.2-0.5 Mm, lifetimes 10-20 s and velocities up to 50 km/s.
+  source: external
+- id: P4
+  statement: Plasmoid speeds scale with the Alfven speed.
+  source: external
+- id: P5
+  statement: High-Lundquist-number current sheets are theoretically expected to enter a fast, plasmoid-mediated reconnection regime.
+  source: external
+- id: P6
+  statement: Numerical models suggest interchange reconnection in low-corona fan-spine topologies can produce jets and Alfvenic perturbations propagating into the heliosphere.
+  source: external
+- id: P7
+  statement: Optically thin emission depends quadratically on plasma density.
+  source: general
+- id: P8
+  statement: Hot bright-point outflows with low density contrast can lack significant EUV emission, as shown in prior synthetic observables and spectroscopic detections.
+  source: external
+assumptions:
+- id: A1
+  statement: The 2D radiative MHD bright-point simulation (null at 8 Mm, ~16 km grid) is used as a proof of concept, not a reproduction of the observed events.
+- id: A2
+  statement: Jet widths are measured as FWHM of perpendicular intensity cuts with baseline from cut endpoints; lengths are projected along fitted curves.
+- id: A3
+  statement: A bright blob-like feature in the current sheet is interpreted as a plasmoid.
+- id: A4
+  statement: The 174 A passband response peaks near 0.9 MK, so plasma at ~3 MK is not directly visible.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E7
+  - P1
+  - A2
+  to: C1
+  note: High-resolution imaging resolves narrow jets from fan-spine bright points unresolved by previous imagers.
+- from:
+  - E3
+  - E4
+  - P3
+  - A1
+  - A3
+  to: C2
+  note: Observed blob in the current sheet matches size and imprint of simulated plasmoid after resolution degradation.
+- from:
+  - E5
+  - E6
+  - P7
+  - A4
+  to: C3
+  note: Simulated plasmoid collisions produce boomerang-like density/emission patterns resembling the observed ones.
+- from:
+  - E4
+  - E6
+  - A1
+  - P2
+  to: C4
+  note: Simulation shows granular driving stressing the null, forming current sheet and plasmoids, matching observed recurrent jets.
+- from:
+  - E2
+  - E5
+  - P5
+  to: C5
+  note: Gentle-to-enhanced transition interpreted as regime change; alternative intermittent driver not excluded.
+- from:
+  - E1
+  - E7
+  to: C6
+  note: Absence of blowout jets in the analyzed windows; only two cases possibly linked to chromospheric activity.
+- from:
+  - E1
+  - P1
+  - P6
+  to: C7
+  note: Long narrow jets plus interchange reconnection models suggest contribution to solar wind; not tested here.
+predictions:
+- id: F1
+  statement: Statistical studies and links to in situ solar wind structures (e.g., switchbacks) are needed to assess whether thin bright-point jets contribute to the solar wind.
+  discriminates:
+  - interchange_reconnection
+  - mass_energy_advection
+  observable: statistics of thin jets; connection to in situ solar wind structures
+- id: F2
+  statement: Plasmoid signatures in comparable scenarios are best studied with exposure times of 1.65-2.80 s and cadence 3-5 s.
+  discriminates:
+  - plasmoid_formation
+  observable: high-cadence EUV imaging of current sheets
+- id: F3
+  statement: Spectroscopic diagnostics with high-resolution imaging are needed to capture hot, low-contrast jet outflows invisible in single-band imaging.
+  discriminates:
+  - magnetic_reconnection
+  observable: multi-slit EUV spectroscopy
+diagnostics: []
+limitations:
+- by: author
+  statement: Only one plasmoid is clearly resolved; multiple plasmoids likely form but are not resolved.
+- by: author
+  statement: An intermittent reconnection driver rather than plasmoid ejection cannot be completely excluded for the boomerang-like patterns.
+- by: author
+  statement: No coordinated chromospheric observations; links to small filaments or rising fibrils are tentative.
+- by: author
+  statement: Single-band imaging misses hot (~3 MK) plasmoids and low-contrast outflows; simulated and observed plasmoid velocities differ (148 vs 40 km/s).
+- by: extractor
+  statement: No energy budget or heating rate is derived; contribution to coronal heating or solar wind mass/energy is not quantified.
+- by: extractor
+  statement: Simulation is 2D and from a prior study; comparison is qualitative.
+missing:
+- field: diagnostics
+  reason: not_stated
+- field: energy flux estimates
+  reason: not_stated
+overflow: []

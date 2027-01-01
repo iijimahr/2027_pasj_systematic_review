@@ -1,0 +1,290 @@
+blind_id: K39732c075d
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region edge upflow region, border with active region core
+    parameters: upper transition region / lower corona; non-flaring AR
+  quantitative: false
+  hedge: suggest
+  statement: Interchange reconnection between open field of the upflow region and closed active-region loops in the upper transition region or lower corona injects plasma upward (coronal blueshift) and downward (transition-region redshift).
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upflow region chromosphere and transition region
+    parameters: small-scale chromospheric loops
+  quantitative: false
+  hedge: suggest
+  statement: Reconnection between small-scale chromospheric loops and open field causes upflow above the reconnection site and downflow below; the expanding open field lets the plasma continue to the corona.
+- id: C3
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: upflow region, open expanding flux tubes
+    parameters: no reconnection required
+  quantitative: false
+  hedge: suggest
+  statement: Open field expanding from photosphere to corona lets chromospheric plasma escape to the corona even without reconnection, with waves in the lower atmosphere accelerating the upflow; jets and spicules may create the upflow.
+- id: C4
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: upflow region
+    parameters: logT 4.9 to 6.3
+  quantitative: true
+  hedge: assert
+  statement: The increase of blueshift with formation temperature in the upflow region is due to plasma acceleration along open field lines; at least one upflow mechanism lies between upper transition region and lower corona temperatures.
+- id: C5
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active region upflow region vs core
+    parameters: open vs closed topology
+  quantitative: true
+  hedge: suggest
+  statement: Because open field dominates the upflow region, plasma escapes more readily into space, so coronal density and temperature there are lower than in the closed-loop active region core.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  - from: magnetic_free_energy@chromosphere
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@chromosphere
+  - from: wave_unspecified@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region upflow region
+    parameters: single AR observed over 6 days
+  quantitative: false
+  hedge: suggest
+  statement: At least three parallel mechanisms together generate the active-region plasma upflow rather than a single one.
+evidence:
+- id: E1
+  kind: observation
+  statement: In the upflow region, Doppler velocities of coronal line pairs are well correlated (Fe XIII-Fe XII 0.66-0.89) while transition-region vs coronal velocities show no correlation (Fe XII-Si IV -0.30 to 0.04); Si IV mostly redshifted while Fe XII blueshifted.
+  uncertainty: Six observations; projection effects near limb lower correlations.
+- id: E2
+  kind: observation
+  statement: Core-to-upflow intensity ratio is 1.4-5.7 in coronal lines (largest in Fe XIV) and near 1 (0.4-1.4) in transition-region and chromospheric lines.
+  uncertainty: Region-averaged intensities; one AR.
+- id: E3
+  kind: analysis
+  statement: DEM peaks at logT 5.9-6.1 in the upflow region vs 6.25-6.3 in the core; upflow region has less transition-region emission; DEM increases toward the boundary with the core.
+  uncertainty: Averaging washes out hotter (logT 6.6) loop contribution in core.
+- id: E4
+  kind: observation
+  statement: 'Density from Fe XII line ratio: 1.05e9 cm-3 in the upflow region vs 1.38e10 cm-3 in the core (13 times larger).'
+  uncertainty: Not stated.
+- id: E5
+  kind: observation
+  statement: Doppler and non-thermal velocities are strongly (negatively, i.e. blueshift with broadening) correlated in coronal lines of the upflow region (down to -0.79), but weak or absent in the core; Si IV shows no dependence in the upflow region.
+  uncertainty: Pearson for upflow, Spearman for core; varies across six observations.
+- id: E6
+  kind: observation
+  statement: Coronal non-thermal velocities range from below 10 km/s in the core to almost 40 km/s in the upflow region, increasing toward the boundary; Si IV non-thermal velocity 17-22 km/s in both regions.
+  uncertainty: Fe XII 195.12 affected by a density-sensitive blend.
+- id: E7
+  kind: analysis
+  statement: 'Clustering of chromospheric Mg II spectra into 8 groups: a redshifted group dominates the upflow region near its boundary and coincides with enhanced coronal non-thermal velocity; upflow spectra show deeper central reversal; groups correspond across Mg II, C II, Si IV.'
+  uncertainty: Number of groups chosen by elbow method; single region.
+- id: E8
+  kind: observation
+  statement: Small-scale blueshifted patches appear in chromospheric (Mg II internetwork) and transition-region (Si IV) maps of the upflow region and correspond spatially; some TR blueshift patches overlie chromospheric redshift.
+  uncertainty: Qualitative map comparison.
+premises:
+- id: P1
+  statement: The fast wind originates in coronal holes; the slow wind origin is open, with active-region edge upflows a proposed source.
+  source: external
+- id: P2
+  statement: Coronal Doppler maps always show upflows at active region edges, often co-spatial with open field, though not all are outflows feeding the slow wind.
+  source: external
+- id: P3
+  statement: Reconnection at quasi-separatrix layers can transform closed loops into open or large-scale field, allowing upflow material to escape.
+  source: external
+- id: P4
+  statement: 'Three main slow-wind scenarios: expansion-factor model, interchange reconnection in the transition region, and reconnection at streamer cusps.'
+  source: external
+- id: P5
+  statement: Asymmetry of the Mg II k2/h2 peaks indicates chromospheric blueshift or redshift.
+  source: external
+- id: P6
+  statement: Correlation of Doppler shift and non-thermal width can arise from superposition of a fast upflow on a static background or of multiple upflows.
+  source: external
+- id: P7
+  statement: Turbulence related to reconnection can increase non-thermal line broadening.
+  source: external
+- id: P8
+  statement: Measured reconnection outflow and evaporation speeds are typically below the Alfven speed, possibly due to multiple unresolved components.
+  source: external
+assumptions:
+- id: A1
+  statement: Upflow region defined by coronal Doppler velocity below -5 km/s and core by above +5 km/s.
+- id: A2
+  statement: Single Gaussian fits adequately describe coronal and transition-region lines.
+- id: A3
+  statement: Line-of-sight velocities converted to radial with a direction-cosine correction.
+- id: A4
+  statement: Non-thermal velocity derived from line width after removing instrumental and thermal widths.
+- id: A5
+  statement: Intensity and DEM differences between regions are interpreted as density and temperature differences caused by open vs closed topology.
+reasoning:
+- from:
+  - P3
+  - P4
+  - P7
+  - E1
+  - E3
+  - E6
+  - E7
+  to: C1
+  note: Coronal blueshift with TR redshift and no velocity correlation, plus enhanced DEM, non-thermal width and chromospheric redshift at the open-closed border, interpreted as interchange reconnection injecting plasma both ways.
+- from:
+  - E8
+  - E1
+  to: C2
+  note: TR blueshift patches above chromospheric redshift and correlated Si IV-C II velocities interpreted as reconnection in the chromosphere with upflow above, downflow below.
+- from:
+  - E8
+  - P2
+  to: C3
+  note: Blueshift continuous from chromosphere through TR to corona taken as signature of expanding open flux tubes with wave-driven upflow.
+- from:
+  - E1
+  - E6
+  to: C4
+  note: Blueshift increasing with formation temperature attributed to acceleration along open field.
+- from:
+  - E2
+  - E3
+  - E4
+  - A5
+  to: C5
+  note: Lower coronal intensity, density and DEM temperature in the upflow region than core, with similar lower-atmosphere properties.
+- from:
+  - E7
+  - E1
+  - E8
+  to: C6
+  note: Several spatially corresponding spectral groups in the upflow region indicate more than one process.
+predictions:
+- id: F1
+  statement: A blueshift continuous from the chromosphere via the transition region to the corona is the characteristic pattern of upflow driven by expanding open flux tubes.
+  discriminates:
+  - mass_energy_advection
+  - wave_pressure
+  - interchange_reconnection
+  observable: co-spatial Doppler shifts in chromospheric, TR and coronal lines
+- id: F2
+  statement: Interchange reconnection should be most efficient at the border between core and upflow region, giving enhanced emission (DEM), coronal non-thermal width and chromospheric redshift there.
+  discriminates:
+  - interchange_reconnection
+  observable: DEM, non-thermal velocity, chromospheric Doppler near open-closed boundary
+- id: F3
+  statement: Chromospheric reconnection with open field gives upflow above and downflow below the reconnection site.
+  discriminates:
+  - interchange_reconnection
+  observable: TR blueshift over chromospheric redshift
+diagnostics:
+- id: D1
+  quantity: Doppler velocity vs line formation temperature
+  result: coronal blueshift, TR redshift, no TR-corona velocity correlation in upflow region; blueshift grows with temperature
+  discriminates:
+  - interchange_reconnection
+  - mass_energy_advection
+- id: D2
+  quantity: non-thermal line width
+  result: coronal non-thermal velocity higher in upflow region (to about 40 km/s) and toward boundary; deviates in temperature behaviour above 1 MK
+  discriminates:
+  - interchange_reconnection
+- id: D3
+  quantity: Doppler vs non-thermal velocity correlation
+  result: strong in upflow coronal lines, absent in core; interpreted as multiplicity of line-of-sight velocities or turbulence
+  discriminates:
+  - interchange_reconnection
+- id: D4
+  quantity: electron density (Fe XII ratio) and DEM
+  result: upflow region 13 times less dense and cooler (logT 5.9-6.1) than core
+  discriminates:
+  - mass_energy_advection
+- id: D5
+  quantity: Mg II k/h peak asymmetry and central reversal
+  result: redshifted chromospheric group near boundary; deeper central reversal in upflow region
+  discriminates:
+  - interchange_reconnection
+limitations:
+- by: author
+  statement: Projection effects for large inclination (near-limb observations) can lower correlations.
+- by: author
+  statement: Explaining the Mg II central reversal difference requires additional observations and simulations; other regions are needed to test the spectral-group relations.
+- by: author
+  statement: It is difficult to identify which non-thermal heating mechanism dominates; further investigation needed.
+- by: author
+  statement: Measured upflow speeds are well below the Alfven speed, which is not straightforward for a reconnection interpretation.
+- by: author
+  statement: Fe XII 195.12 is blended with a density-sensitive line, biasing its width in the dense core.
+- by: extractor
+  statement: Single active region; the link from the upflow to the in-situ slow wind is assumed from prior work, not shown; no composition data used.
+missing:
+- field: simulation or theory support for the three scenarios
+  reason: not_stated
+- field: quantitative energy or mass flux estimates
+  reason: not_stated
+overflow:
+- field: claims
+  dropped: 1
+  kinds: 'possible: similar chromospheric intensities suggest comparable chromospheric heating in upflow region and core (no process stated)'

@@ -1,0 +1,405 @@
+schema_version: '0.2'
+card_id: 2025ApJ...988..210Z
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@photosphere
+  - from: bulk_flow_ke@photosphere
+    arrow: compressional_heating
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: small-scale horizontal current sheet, photosphere to upper chromosphere (400-2000 km)
+    parameters: low initial plasma-beta (strong field)
+  quantitative: true
+  hedge: assert
+  statement: Lower plasma-beta reconnection generates more plasmoids and more frequent coalescence, enhancing turbulence and compression heating, which is the primary heating mechanism in the reconnection region at all altitudes for low beta.
+  loc:
+    sec: Abstract, 4 (conclusions 1-2)
+    fig: 1, 2
+    eq: '25'
+    page: 1, 14
+  quote_sha256: 6b89027561fc7cc7c32d4b2509e17cf8a4b18062c33b4f2f44f560a6a19794c4
+- id: C2
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere and lower chromosphere (400-800 km)
+    parameters: initial beta above critical ~8
+  quantitative: true
+  hedge: assert
+  statement: Joule heating from electron-neutral collisions dominates over compression heating when initial plasma-beta exceeds about 8 in the photosphere and lower chromosphere.
+  loc:
+    sec: 3, 4 (conclusion 2)
+    fig: 2a-c
+    eq: ''
+    page: 11, 14
+  quote_sha256: 0c71e6218713745587643f96f2e7cf715d3f8f3159c33f2dac8a0979465c3c6f
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere (2000 km)
+    parameters: initial beta > 0.5
+  quantitative: true
+  hedge: assert
+  statement: In the upper chromosphere, ambipolar diffusion heating and viscous heating become as important as compression heating for initial beta above 0.5; their sum exceeds compression heating at high beta.
+  loc:
+    sec: 3, 4 (conclusion 2)
+    fig: 2f
+    eq: ''
+    page: 11, 14
+  quote_sha256: 28ff6ae076d95193814bd7bd05e4b73cdc17da65329d013a37287431249c51b6
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: photosphere to top of chromosphere
+    parameters: beta0 0.01-15
+  quantitative: true
+  hedge: assert
+  statement: Average compression heating decreases with initial beta as a power law with index 1.9 in the photosphere decreasing to about 1.29 at the top of the chromosphere.
+  loc:
+    sec: 3, 4 (conclusion 3)
+    fig: '4'
+    eq: ''
+    page: 13-14
+  quote_sha256: 2f9ada995e54b096ebd0d9b6aeaf85ab92745809e784aec1c99e1c6cbcd928e4
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere and chromosphere
+    parameters: beta0 < 0.1 vs > 0.1
+  quantitative: true
+  hedge: assert
+  statement: Generated kinetic energy dominates over thermal energy for initial beta below 0.1, while thermal energy exceeds kinetic energy at higher beta.
+  loc:
+    sec: 3, 4 (conclusion 4)
+    fig: '5'
+    eq: ''
+    page: 13-14
+  quote_sha256: 3bf74a5b66b4a110e7cc71ce9c3bb694d37e7dc7373ffa5e71b89f078f11359f
+- id: C6
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: active-region Ellerman bombs and UV bursts vs quiet-Sun Ellerman bombs and cold surges
+    parameters: AR fields > 100 G; quiet Sun tens of G
+  quantitative: false
+  hedge: speculate
+  statement: Compression heating from turbulent plasmoid reconnection is likely the major heating for active-region Ellerman bombs and UV bursts, while electron-neutral Joule heating may dominate quiet-Sun Ellerman bombs and ambipolar/viscous heating matters for cold surges.
+  loc:
+    sec: Abstract, 4
+    fig: ''
+    eq: ''
+    page: 1, 15
+  quote_sha256: f10f77971dae89fa1e6aa18b7500654425cb458c257b70e34d1bdcb4cedb7a37
+evidence:
+- id: E1
+  kind: simulation
+  statement: 2.5D single-fluid MHD simulations with partial-ionization terms of a Harris current sheet at six heights (400-2000 km) and beta0 0.01-15; at 400 km beta0=0.5 yields more plasmoids, higher temperatures and pronounced compression with slow shocks, while beta0=10 shows no obvious compression.
+  uncertainty: Not stated; qualitative comparison of two cases
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: 6-7
+  quote_sha256: c928232345652766bb5e0c763e200209c62522fb4999e1ebfe8f1ebfdc0da1d3
+- id: E2
+  kind: simulation
+  statement: Average power densities of compression, viscous, electron-ion and electron-neutral Joule, and ambipolar heating vs beta0 at six heights; compression heating is largest at low beta; electron-neutral Joule exceeds it near beta0 ~ 8 at 400-800 km; viscous heating lowest below middle chromosphere.
+  uncertainty: Averages over reconnection region after saturation
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: '25'
+    page: 7-11
+  quote_sha256: 7ea5675890d8c85449b81a1bbed1a547c50b490f21402b2de3aa52ef78c8f0c7
+- id: E3
+  kind: simulation
+  statement: At 1000-1400 km all heating terms decrease similarly with beta0, and compression heating always dominates; viscous heating becomes important at 1400 km.
+  uncertainty: ''
+  loc:
+    sec: '3'
+    fig: 2d-e
+    eq: ''
+    page: '11'
+  quote_sha256: ce14a1e486d3373af42921e2a211a803a0ea847bd650582f43e9176f142faccc
+- id: E4
+  kind: simulation
+  statement: At 2000 km, temperatures exceed 20000 K for beta0 < 0.5, causing strong ionization so ambipolar heating is inefficient; for beta0 > 0.5 compression, viscous and ambipolar heating are of the same order.
+  uncertainty: ''
+  loc:
+    sec: '3'
+    fig: 2f
+    eq: ''
+    page: '11'
+  quote_sha256: 41808fca552a93361116ff3381ecee6f65b9db631d6c9a4c127a85f2f3f25ffd
+- id: E5
+  kind: simulation
+  statement: 'Average diffusion coefficients vs beta0: ambipolar term decreases with beta0 (except at 2000 km), electron-ion increases, electron-neutral first increases then decreases; strong heating and ionization make collisional coefficients small at low beta.'
+  uncertainty: ''
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: 13-20
+    page: '11'
+  quote_sha256: 224d4111742723ff8ecdd5bd9f897aa8e2355d6c879cfbdbcebdc615ae420f52
+- id: E6
+  kind: simulation
+  statement: Power-law fits of average compression heating vs beta0 at six heights give exponents from -1.90 to -1.29.
+  uncertainty: Fit uncertainties not stated
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: ''
+    page: '13'
+  quote_sha256: 11736dc61f370c7dd18bfd1ff55de53c6988e6b57e54d8a2ed063c593d61987d
+- id: E7
+  kind: simulation
+  statement: 'Thermal and kinetic power densities vs beta0: kinetic slightly larger at beta0 = 0.05 below middle chromosphere, thermal larger for beta0 > 0.1; the beta0 = 0.01 run at 2000 km is not saturated.'
+  uncertainty: Unsaturated run at beta0 = 0.01
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '13'
+  quote_sha256: 71b60cd27658499d512c47d2db8124171631b560275154d33af24d165769723d
+- id: E8
+  kind: simulation
+  statement: 'Time series at 800 and 2000 km with beta0 = 0.5: each sharp rise of compression heating coincides with a sharp drop of kinetic energy during plasmoid-mediated fast reconnection.'
+  uncertainty: ''
+  loc:
+    sec: '3'
+    fig: '6'
+    eq: ''
+    page: '14'
+  quote_sha256: e78b6b9f4d7781a0f879ec2a4e68805352e11adabc02beaeb7b045e4a70b38a7
+premises:
+- id: P1
+  statement: Magnetic reconnection converts stored magnetic energy into kinetic and thermal energy of the plasma.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: cbb48acb36012c1da9b092eee93ed88fc41f87228dc53c0b728aa05e30aaa222
+- id: P2
+  statement: The low atmosphere is strongly stratified and partially ionized, with hydrogen ionization from ~1e-4 near the temperature minimum to ~1 in the upper chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 886c5c143589e9710895e2b5d46ff1ae3928d91d6916d1fc94422d9e54e98aab
+- id: P3
+  statement: Earlier simulations heated plasma above 20000 K in the lower chromosphere if the reconnection field exceeds 500 G; electron-neutral diffusion accelerates reconnection for weak fields; ambipolar heating is significant at higher beta with guide field.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: ca2d4ffe064d5c48b8506b5c92d366cdaed8bcdf9c9c8df8173c49f9665c3d60
+- id: P4
+  statement: Earlier work found electron-neutral Joule heating dominates before plasmoids appear at higher beta, but compression dominates after plasmoids appear; fixed ionization overestimated Joule heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 6597b627dd8ab4b62ede122b6d0915419a70417730b6d3199f61ceef5648ead7
+- id: P5
+  statement: In fully ionized simulations Joule heating exceeds compression heating for beta ~ 5-10, comparable to the critical value found here.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 288fe8a598fd507beae9157aa7fb051cf2869428d5d77ecbf250a341ebf3fb7f
+- id: P6
+  statement: Plasma-beta in the low atmosphere varies over ~1e-3 to 1e3; active-region reconnection fields are typically above 100 G and quiet-Sun fields tens of gauss.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 14-15
+  quote_sha256: a79307fb26ef0237da68baa14911b2b3332cd29c4e23ee8ea997ace9ea70641b
+assumptions:
+- id: A1
+  statement: Single-fluid MHD with all species well coupled; partial-ionization effects through electron-ion and electron-neutral resistivity, ambipolar diffusion and viscosity with fixed collision cross-sections.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 1-24
+    page: 2-5
+  quote_sha256: fdeb32e0f17aa3913143a45d7f982049a72f9aab9e6e00c9e521a7e1fda6d1b2
+- id: A2
+  statement: Horizontal current sheet with uniform initial density and temperature from a semi-empirical atmosphere model; gravity excluded.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 2, 6
+  quote_sha256: 605402c59c0ad3d4b0024da18c80c716a9e6086fe86be26c515fe48a733f0a15
+- id: A3
+  statement: Initial force-free Harris sheet, box 200 km, small perturbation, open boundaries, adaptive mesh.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 5-6
+  quote_sha256: d73b8a48cdd8954daccb3d8f1570124454e22eb3267a93e6b6a5e33565cf2263
+- id: A4
+  statement: Ionization degrees from modified Saha-Boltzmann (photosphere) and tabulated chromospheric values; radiative cooling from simplified models.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 9b8020647edce1d7a96b9e48cf3b8c664ec58b80d036bce256dc4ecb3d5d45eb
+- id: A5
+  statement: Plasma-beta varied only by changing initial field strength at each height.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 6bb4238c62b3ed142d0191b460428ec2b77ba08f617ca7d09ec0678d5e7618d1
+reasoning:
+- from:
+  - E1
+  - E2
+  - E8
+  - A1
+  - A3
+  - P1
+  to: C1
+  note: More plasmoids and compression fronts at low beta; compression heating largest; kinetic energy converted to heat during coalescence.
+- from:
+  - E2
+  - E5
+  - P5
+  to: C2
+  note: Electron-neutral Joule heating overtakes compression near beta ~8 below middle chromosphere, explained by ionization-dependent resistivity and current density.
+- from:
+  - E4
+  - E5
+  to: C3
+  note: At 2000 km ambipolar and viscous terms reach the same order as compression at beta > 0.5.
+- from:
+  - E6
+  to: C4
+  note: Power-law fits.
+- from:
+  - E7
+  to: C5
+  note: Thermal vs kinetic power densities.
+- from:
+  - C1
+  - C2
+  - C3
+  - P6
+  - A2
+  to: C6
+  note: Typical field strengths of event types mapped onto the beta regimes.
+predictions:
+- id: F1
+  statement: Active-region Ellerman bombs and UV bursts (low beta) should be heated mainly by plasmoid-driven compression; quiet-Sun Ellerman bombs (weak field) by electron-neutral Joule heating; cold surges above middle chromosphere require ambipolar and viscous heating.
+  discriminates:
+  - compressional_heating
+  - ohmic_dissipation
+  - ion_neutral_damping
+  observable: temperature increase vs field strength / beta of reconnection events
+- id: F2
+  statement: Simulations with density and gravity stratification, inclined current sheets, convective turbulence and multi-fluid interactions are needed to verify the conclusions.
+  discriminates:
+  - compressional_heating
+  - ohmic_dissipation
+  observable: heating partition in realistic simulations
+diagnostics: []
+limitations:
+- by: author
+  statement: Idealized horizontal current sheet with uniform initial density and temperature cannot fully represent real reconnection; stratification, gravity and convective turbulence are omitted.
+- by: author
+  statement: Single-fluid treatment; more realistic multi-fluid interactions may change results.
+- by: author
+  statement: Simulation at beta0 = 0.01 at 2000 km not saturated.
+- by: author
+  statement: Fixed collision cross-sections differ from temperature-dependent ones used elsewhere.
+- by: extractor
+  statement: 2.5D geometry; results concern local heating in small-scale reconnection events, not coronal heating or wind acceleration.
+missing:
+- field: diagnostics
+  reason: not_stated
+- field: statistical uncertainty of fits
+  reason: not_stated
+overflow: []

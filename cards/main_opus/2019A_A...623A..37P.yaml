@@ -1,0 +1,425 @@
+schema_version: '0.2'
+card_id: 2019A&A...623A..37P
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: phase_mixing
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: active-region coronal loop (straight dense cylinder, 200 Mm)
+    parameters: driver reproducing observed active-region transverse velocity power spectrum, periods 1-26 min, max driver speed 10 km/s; anomalous resistivity 1e10 x Spitzer
+  quantitative: true
+  hedge: suggest
+  statement: Phase-mixing of Alfven waves driven by the observed spectrum of transverse coronal oscillations dissipates only about 1% of the boundary-shell radiative losses, so it is unlikely to heat the active-region corona.
+  loc:
+    sec: Abstract; 4; 5
+    fig: '17'
+    eq: '13'
+    page: 1; 9; 12
+  quote_sha256: 74995a101b99aa353c8146a0f2236bec7f81b06ab2e28a641130587482225325
+- id: C2
+  process:
+  - from: kink_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: active-region loop, near the driven footpoint
+    parameters: long-period, high-amplitude part of the spectrum; slow modes from compression of guide field by loop displacement
+  quantitative: true
+  hedge: suggest
+  statement: Footpoint displacement compresses the guide field and launches slow modes that induce currents near the footpoint comparable to phase-mixing currents; including their kinetic energy dissipation brings heating comparable to, but still about three times short of, radiative losses.
+  loc:
+    sec: 3.2; 4; 5
+    fig: 9; 13; 17
+    eq: ''
+    page: 5; 7-9; 12
+  quote_sha256: 475c375f78c813591695fe3476ac34332a923ff64b72e83e662dbb200eab21f9
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: phase_mixing
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: 200 Mm loop, VA = 0.75 Mm/s
+    parameters: single pulses P = 533, 178, 107, 76 s
+  quantitative: true
+  hedge: assert
+  statement: 'Currents from phase-mixing depend crucially on frequency: short-period waves develop phase-mixing and currents away from the footpoint, whereas long-period waves with wavelength comparable to the loop length do not.'
+  loc:
+    sec: 3.2; 5
+    fig: 6; 8; 9
+    eq: ''
+    page: 4-5; 12
+  quote_sha256: cb5faab18e68ee771c9882fb4a0a5a95f915ac97ade256682372ed0fdfb92cf0
+- id: C4
+  process:
+  - from: kink_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loop boundary shell
+    parameters: observed spectrum driver, one footpoint, no standing modes, enhanced resistivity; onset ~1000 s
+  quantitative: true
+  hedge: suggest
+  statement: Propagating transverse waves driven by the observed spectrum trigger Kelvin-Helmholtz instability without standing modes, fragmenting the loop; it could be common in coronal loops and affect their apparent lifetime.
+  loc:
+    sec: 4.1; 5
+    fig: 12; 18
+    eq: ''
+    page: 10; 12-13
+  quote_sha256: 7bf1e95eed443f5d21b4d76aa6e55f58f43597f9c0cae67d78d21e57cc9f9547
+- id: C5
+  process:
+  - from: vortex_flow_ke@corona
+    arrow: turbulent_cascade
+    to: wave_unspecified@corona
+  - from: wave_unspecified@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loop
+    parameters: limited resolution; cascade not resolved
+  quantitative: false
+  hedge: speculate
+  statement: Kelvin-Helmholtz development may be one step of a turbulent cascade triggered by Alfven waves that creates smaller scales and enhances faster wave dissipation.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: efe33ac7de989ad59f318b31e461b7438ccbcca5dda166867f0a7a9c02f0a062
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: loop with both footpoints driven
+    parameters: this regime and numerical resolution
+  quantitative: true
+  hedge: suggest
+  statement: Interaction of counter-propagating waves from two driven footpoints does not make dissipation more efficient; the extra dissipation tracks the extra energy input.
+  loc:
+    sec: '4.2'
+    fig: '20'
+    eq: '14'
+    page: '11'
+  quote_sha256: 22bf5192e8a57efcf2c231850d46979e7b699c0a7f9bcd32e6e5cec6cf4b06fe
+- id: C7
+  process:
+  - from: kink_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@corona
+  - from: alfven_wave@corona
+    arrow: phase_mixing
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: loop boundary shell
+    parameters: Alfven-speed gradient rises from 1 to 20 s^-1
+  quantitative: true
+  hedge: assert
+  statement: Kelvin-Helmholtz instability steepens Alfven-speed gradients but over a smaller volume, so the wave-energy conversion rate does not change significantly.
+  loc:
+    sec: '4.1'
+    fig: '18'
+    eq: ''
+    page: '10'
+  quote_sha256: c8be017eb691b207f4366294c92a7f1110392ad71bac4b653dd56d63874a43c6
+evidence:
+- id: E1
+  kind: simulation
+  statement: Integrated transverse wave-energy dissipation in the boundary shell (resistive minus ideal run) stays about two orders of magnitude below integrated radiative losses; only 60% of wave energy is dissipated within the run despite strongly enhanced resistivity.
+  uncertainty: Radiative loss estimate insensitive to density/temperature within the boundary-shell range; result depends on the input spectrum.
+  loc:
+    sec: '4'
+    fig: '17'
+    eq: '13'
+    page: '9'
+  quote_sha256: 10236715771d1bdbec20d803f9490629e37d0bb5c61db8e4ac676ba2f4216891
+- id: E2
+  kind: simulation
+  statement: Total wave plus parallel kinetic energy in the ideal run (upper bound on dissipable energy) does not match the radiative losses; parallel kinetic energy dissipation is short by a factor ~3.
+  uncertainty: Not stated.
+  loc:
+    sec: '4'
+    fig: '17'
+    eq: ''
+    page: '9'
+  quote_sha256: fb5148621dbc592db172644b3232d433d769ebd8b4ee1abf7fae72eed1a9f5ae
+- id: E3
+  kind: simulation
+  statement: Boundary-shell temperature rises and saturates at about 1.5-2e5 K above initial at mid-loop and near the top; increase near the driven footpoint is very modest.
+  uncertainty: Averaged over boundary shell at three cross sections.
+  loc:
+    sec: '4'
+    fig: '14'
+    eq: ''
+    page: '8'
+  quote_sha256: f402cf37605051ea675ad774fa0ee7b3ddd71655b736e758fa70d70dd775a7f5
+- id: E4
+  kind: simulation
+  statement: 'Ideal single-pulse runs: phase-mixing currents appear sooner (lower height) for shorter periods; slow-mode currents near the footpoint scale with driver velocity amplitude; temperature changes ~1e-4 of initial arise from pressure readjustment, not dissipation.'
+  uncertainty: Current threshold 0.22 G/s is an ad-hoc choice without general physical meaning.
+  loc:
+    sec: 3.2; 3.3
+    fig: 8; 9; 10; 11
+    eq: ''
+    page: 5-6
+  quote_sha256: 0d5786260025ce61945b8cd68a0fa408d934ca7d9e57d645e9039a1019c617a5
+- id: E5
+  kind: simulation
+  statement: Coronal transverse velocities in the model are ~1 km/s while field-aligned velocities from slow modes are ~10 km/s; the transverse values are below observed ~3-10 km/s.
+  uncertainty: Driver max 10 km/s; observed estimates vary.
+  loc:
+    sec: 4; 5
+    fig: '13'
+    eq: ''
+    page: 7-8; 12
+  quote_sha256: d2e440b0043a51d55c082f51767703f4488780d8495a62ffd7ab64eca7c5f709
+- id: E6
+  kind: simulation
+  statement: KHI appears by ~1000 s near the footpoint and later higher up; by ~5000 s the loop is deformed and fragmented, currents above threshold fill the loop and become increasingly small-scale; Alfven-speed gradient grows from ~1 to ~20 s^-1 over a shrinking region.
+  uncertainty: Resistivity is known to quench KHI; single realization.
+  loc:
+    sec: 4; 4.1
+    fig: 12; 18
+    eq: ''
+    page: 7; 10
+  quote_sha256: 5802f9c6bd9116136ba456ef67eeba566b9faa793eb25d7ccc8623f497a627ef
+- id: E7
+  kind: simulation
+  statement: With both footpoints driven, dissipated energy is larger but the ratio of dissipated energies between two- and one-footpoint runs is highly correlated with the ratio of driver energy inputs.
+  uncertainty: Ideal two-footpoint run not performed; wave energy estimated by scaling with a driver-energy factor.
+  loc:
+    sec: '4.2'
+    fig: 19; 20
+    eq: '14'
+    page: 10-11
+  quote_sha256: 3b7d19e6e0cc3caedcd5bcc3266476c00b917fc85bde71eab31a76816e6b15de
+- id: E8
+  kind: analysis
+  statement: A driver of 1000 randomly timed and directed pulses reproduces the observed active-region transverse spectrum; low-frequency pulse amplitudes are about an order of magnitude larger than high-frequency ones.
+  uncertainty: Modelling parameters a balance between requirements and observational constraints.
+  loc:
+    sec: '2'
+    fig: 1; 3; 4; 5
+    eq: 1-4
+    page: 2-3
+  quote_sha256: ea4aff29d4abcf47dd10118292af89763332469c23a5542b1ea032acdb36d3ec
+premises:
+- id: P1
+  statement: Transverse waves are ubiquitous in the corona and carry a significant amount of energy, but how it is dissipated on appropriate scales is unexplained.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 1d4f4d8676876b63cc18618912bb2e63104793687726261f2087f2ea79b3e0db
+- id: P2
+  statement: The coronal transverse velocity power spectrum (from coronal Doppler measurements) has a long-period power law, a plateau near 5 min, and a different short-period power law.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 2
+    fig: '1'
+    eq: '1'
+    page: '2'
+  quote_sha256: 4fd524f5a452486e0433a972130dafb6c911b423bc21d08fe34bfd0f71ac2fba
+- id: P3
+  statement: In a loop with a continuous boundary shell, kink waves mode-couple to azimuthal Alfven waves which phase-mix and generate currents.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 752364f499f8cfe64ed5e02a0878b147fb08355ee60a366f5bc6b10892556844
+- id: P4
+  statement: Theory predicts phase-mixing heating increases with amplitude and develops faster for short-period waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 9586805950824da225fdc2a83180be91a1a08088e571de284316b431db4e705b
+- id: P5
+  statement: Observed coronal transverse velocity amplitudes are estimated at about 3, 5 and 10 km/s in different studies.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: a07ab75dace8ef37ee8fbb046d0dd80558c60b0a4fe20cb2fa209251168a937a
+- id: P6
+  statement: Plasma responds to phase-mixing heating by shifting density gradients, making heating less efficient.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: c3984e4397cd54681d43c45d650a5da5300c37e93b88e3156068fc31fa973155
+assumptions:
+- id: A1
+  statement: The observed spectrum is a steady state fed by wave energy (probably from the chromosphere) and drained by dissipation; if wave heating sustains the corona this spectrum must supply it.
+  loc:
+    sec: 1; 5
+    fig: ''
+    eq: ''
+    page: 2; 11
+  quote_sha256: 114b2fb0126d8e0e62927c54b989984a65a40fc0908f2d1778444987c521367e
+- id: A2
+  statement: Anomalous resistivity 1e10 times Spitzer above a current threshold j0 = 0.22 G/s, justified by unresolved scales down to ~15 cm.
+  loc:
+    sec: 3.4; 5
+    fig: ''
+    eq: 12; 15
+    page: 6-7; 12
+  quote_sha256: c00f8737d1c6c4f7f736365873870b5eb9051dc6fed31d8a050aacec2f1fe710
+- id: A3
+  statement: Straight magnetised cylinder, 200 Mm long, radius 1 Mm with boundary shell, density contrast 4, uniform B = 5.6 G, beta = 0.02, no curvature, no gravity, upper boundary not line-tied.
+  loc:
+    sec: 3.1; 4.1
+    fig: '7'
+    eq: 5-6
+    page: 4-5; 10
+  quote_sha256: 27a05b4b9375c89802e3a6d05af8100506823bf69bd97e8194844d508e2fe41e
+- id: A4
+  statement: Driver max velocity rescaled to 10 km/s, periods restricted to 1-26 min, active-region spectral parameters.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: 0d5efc04ff6ce278f8ff0cdbd5629cb70a2771f03cd8cfc430172c11a0a03ef0
+- id: A5
+  statement: Radiative losses estimated from boundary-shell density and temperature; heating from wave dissipation isolated by differencing resistive and ideal runs.
+  loc:
+    sec: '4'
+    fig: '17'
+    eq: ''
+    page: 8-9
+  quote_sha256: 710b24c0ee05ecbebed09dc85dcc47519a014063e376382a97014da368e5c294
+reasoning:
+- from:
+  - P1
+  - P2
+  - P3
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - E1
+  - E8
+  to: C1
+  note: If the observed steady spectrum drives phase-mixing heating, dissipation should balance losses; simulation gives ~1%.
+- from:
+  - E2
+  - E4
+  - E5
+  - P5
+  - P6
+  to: C2
+  note: Including slow-mode kinetic energy brings heating near losses but still short; even 10x larger observed kinetic energy deemed insufficient.
+- from:
+  - P4
+  - E4
+  to: C3
+  note: Wavelengths vs loop length determine phase-mixing development.
+- from:
+  - E6
+  - A3
+  to: C4
+  note: KHI develops despite unfavourable setup (one footpoint, no standing modes, resistive), hence likely common.
+- from:
+  - E6
+  to: C5
+  note: Small-scale fragmentation interpreted as onset of cascade; not resolved.
+- from:
+  - E7
+  to: C6
+  note: Dissipation ratio follows input ratio.
+- from:
+  - E6
+  to: C7
+  note: Steeper but narrower gradients leave conversion rate unchanged.
+predictions:
+- id: F1
+  statement: KHI driven by ubiquitous transverse waves could be common in coronal loops and shorten their apparent observable lifetime (loops significantly altered after hours).
+  discriminates:
+  - kelvin_helmholtz_instability
+  observable: Coronal loop lifetimes and fine structuring
+- id: F2
+  statement: Even with transverse amplitudes an order of magnitude more energetic (as observations suggest), phase-mixing heating would remain insufficient to balance radiative losses.
+  discriminates:
+  - phase_mixing
+  - resonant_absorption
+  observable: Coronal transverse velocity amplitudes vs required heating
+diagnostics: []
+limitations:
+- by: author
+  statement: 'Explores a small region of parameter space: density contrast, Alfven speed (200 to >1000 km/s), spectra from other regions and driver amplitude not fully investigated.'
+- by: author
+  statement: Idealised straight loop; anomalous resistivity tuned to dissipate wave energy; limited resolution cannot access the full turbulent cascade.
+- by: author
+  statement: Modelled transverse velocities (~1 km/s) are below observed values (3-10 km/s).
+- by: author
+  statement: Wave energy might instead be deposited in lower layers or open-field regions, or localised heating events; sausage-mode contribution neglected.
+- by: extractor
+  statement: No reflection/standing modes because the far boundary is not line-tied; only active-region loop parameters considered.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

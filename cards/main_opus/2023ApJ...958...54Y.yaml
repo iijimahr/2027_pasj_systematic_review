@@ -1,0 +1,308 @@
+schema_version: '0.2'
+card_id: 2023ApJ...958...54Y
+variant: heavy
+paper_type:
+- observation
+- simulation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: small-scale bipolar (mixed-polarity) regions at polarity inversion lines in an emerging flux region of an active region
+    parameters: cancellation rate ~1e16 Mx/s; converging speed 0.4 km/s; reconnection height ~2-3 Mm
+  quantitative: true
+  hedge: suggest
+  statement: Converging bipolar events in an emerging flux region undergo flux cancellation that drives magnetic reconnection in the lower atmosphere (around and above the temperature minimum), heating the chromosphere.
+  loc:
+    sec: '6'
+    fig: 8, 10
+    eq: ''
+    page: '13'
+  quote_sha256: 3ad68b7121927325d4f183419f890269ba7d9ecbec4bde7f76a472f6c40da62c
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: corona above bipolar regions in an emerging flux region
+    parameters: DEM T ~2.2 MK; n_e ~0.5e9 cm^-3
+  quantitative: true
+  hedge: suggest
+  statement: The small-scale events heat not only the lower atmosphere but also the corona significantly; the energy released is estimated to be sufficient to power the local chromosphere and corona.
+  loc:
+    sec: Abstract; 4.2; 6
+    fig: 6, 7
+    eq: ''
+    page: 1, 7, 13
+  quote_sha256: e3f24907bd8f9ef4b22ed3f3fc2a1063d52a6dc125102ff8002ee056ce86efb7
+- id: C3
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: brightening site above bipolar region
+    parameters: S_z ~5e8 erg cm^-2 s^-1
+  quantitative: true
+  hedge: suggest
+  statement: The photospheric vertical Poynting flux at the brightening site (~5e8 erg cm^-2 s^-1) is sufficient to heat the local chromosphere and corona.
+  loc:
+    sec: '4.6'
+    fig: '11'
+    eq: '5'
+    page: '12'
+  quote_sha256: a746a07a9a07099001b2aa3cc6582fa47f5ea8c411c353507e7c99898f1af3b5
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: heated sites near PIL
+    parameters: upflows ~10 (up to ~20) km/s in higher layers, downflows ~10 km/s deeper
+  quantitative: true
+  hedge: suggest
+  statement: Co-located temperature enhancement and strong bidirectional flows (upflows higher, downflows deeper) are taken as evidence of reconnection in the lower atmosphere.
+  loc:
+    sec: '5'
+    fig: 8, 12-15
+    eq: ''
+    page: '13'
+  quote_sha256: b9bdcc6fa02b8283bf4d7b965feefa9036cc7e671f933172d7cea150304eefb6
+evidence:
+- id: E1
+  kind: observation
+  statement: High-resolution spectropolarimetry shows many small-scale mixed-polarity regions; Ca II K brightenings lie on or near the polarity inversion lines, with LOS flux decreasing (cancellation) in both photosphere and chromosphere; enhanced brightening also in all EUV channels.
+  uncertainty: Pixel-width slits may miss brightening locations; brightening sometimes offset from the PIL.
+  loc:
+    sec: '4.1'
+    fig: 2, 3, 4, 5
+    eq: ''
+    page: 6-7
+  quote_sha256: 94c1be99c565dda429a87f14c3d0cd833fa1afd99dd92371c5e67d8f6f0ae30a
+- id: E2
+  kind: analysis
+  statement: DEM shows temperatures above 1 MK near a bipolar region; with assumed LOS depth 1 Mm, n_e ~0.5e9 cm^-3 and thermal energy rate ~4.5e23 erg/s (4.5e7 erg cm^-2 s^-1) at T = 2.2 MK. DEM enhancement fades after ~12 min while Ca II K brightening persists.
+  uncertainty: Depends on assumed LOS length l = 1 Mm.
+  loc:
+    sec: '4.2'
+    fig: 6, 7
+    eq: '1'
+    page: 7-8
+  quote_sha256: 7220f51b1a05da9f7f185aa887eadc6fd45c20b39a880027fe4696f8986a2a62
+- id: E3
+  kind: analysis
+  statement: Multi-line non-LTE inversions give temperature enhancements up to ~8 kK at log tau500 ~ -2 to -3 near mixed-polarity regions, with strong velocity gradients and microturbulence 0-10 km/s at heated locations.
+  uncertainty: Uncertainties increase above log tau500 < -4.5 where lines are insensitive.
+  loc:
+    sec: '4.3'
+    fig: 8, 12-15
+    eq: ''
+    page: 9-10
+  quote_sha256: 591d44283bc390104c60edc665fa2aaa2b6432fec83637cd11e07dc0be365d9a
+- id: E4
+  kind: simulation
+  statement: Data-driven magnetofrictional modeling shows short loops (<3 Mm) above mixed-polarity regions, serpentine/complex connectivity, strong currents near the PIL below 3 Mm, and dipped field lines suggestive of post-reconnection rearrangement.
+  uncertainty: Grid spacing 0.5 arcsec comparable to the magnetogram resolution.
+  loc:
+    sec: '4.4'
+    fig: '9'
+    eq: ''
+    page: '10'
+  quote_sha256: a8f29039afd86893ba6db284facb22d302f63cbc4ffa03066b13d33ddb6297af
+- id: E5
+  kind: analysis
+  statement: 'Applying a cancellation-reconnection heating model to one bipolar patch: flux decreases ~1e16 Mx/s, converging speed 0.4 km/s, separation always below interaction distance d0 ~4.5 Mm, separator height 2-3 Mm, energy release 8-11e26 erg/s (~3e9 erg cm^-2 s^-1), two orders above the coronal thermal estimate.'
+  uncertainty: Model assumes equal opposite fluxes, not satisfied here; alpha and M_A0 fixed at 0.1; B0 = 50 G from model average at 10-15 Mm.
+  loc:
+    sec: '4.5'
+    fig: '10'
+    eq: 2-4
+    page: 11-12
+  quote_sha256: e59b8606f2ca0f41cfe0077f7b78a6b86339ec6325665306eec518c8ca7eeb65
+- id: E6
+  kind: analysis
+  statement: Photospheric vertical Poynting flux from inverted vector field and tracked horizontal velocities averages ~5e8 erg cm^-2 s^-1 at the brightening site, about six times lower than the model energy release; fluctuations possibly from 5-min oscillations.
+  uncertainty: Factor ~6 discrepancy with model estimate, attributed to model simplification.
+  loc:
+    sec: '4.6'
+    fig: '11'
+    eq: '5'
+    page: '12'
+  quote_sha256: fbe491f6eac860ba5b4e1de74a6b627c9ad48f6f22b4cd6858e540e9ad53c495
+premises:
+- id: P1
+  statement: A theoretical model holds that two opposite-polarity sources below a horizontal field reconnect when their separation is below the flux interaction distance, heating the chromosphere and corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4.5
+    fig: ''
+    eq: 2-4
+    page: 2, 11
+  quote_sha256: 1fc23551808329ad777698a8289d174c94a507c7e5274614565e4e6a37215dd6
+- id: P2
+  statement: Photospheric flux cancellation in quiet Sun and emerging flux regions has been associated with intense chromospheric and coronal brightenings.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: cd0f262980dd88f2c91a9ac0ebef7e9aafaa797311cd5b267f11eee3a8887528
+- id: P3
+  statement: Canonical chromospheric and coronal energy loss rates set the requirement against which sufficiency is judged; chromospheric losses typically exceed coronal losses.
+  source: external
+  card_ref: null
+  loc:
+    sec: 4.2; 4.5
+    fig: ''
+    eq: ''
+    page: 7, 12
+  quote_sha256: 3c3dad3ef8befb92d992c458b9d5ac7be34a66af305f6351d42baf9d6ae1271e
+- id: P4
+  statement: Emerging field interacting with pre-existing field leads to reconnection producing Ellerman bombs, UV bursts, brightenings, jets, or flares; simulations show heating with bidirectional flows at reconnection sites.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4.3
+    fig: ''
+    eq: ''
+    page: 1, 10
+  quote_sha256: cb1a754c6d4d57aa446a62ab8f28070f6398c832e7ddb599895b0353709ffffd
+assumptions:
+- id: A1
+  statement: Line-of-sight emission depth l = 1 Mm for density and thermal energy from DEM.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 359f4ffbcf68f207ece7e64cf252f96d0956a63b08c6f860e9a3e19aee611428
+- id: A2
+  statement: Model parameters alpha = 0.1 and M_A0 = 0.1; F taken as half the total unsigned flux of the patch; B0 = 50 G from averaged model horizontal field at 10-15 Mm.
+  loc:
+    sec: '4.5'
+    fig: ''
+    eq: '4'
+    page: '11'
+  quote_sha256: c78de09eb620569fea73e63d4f31ebe3a5e5828dd590a362de10d20de1f3b756
+- id: A3
+  statement: Co-located temperature enhancement and bidirectional flows are interpreted as signatures of reconnection.
+  loc:
+    sec: 4.3; 5
+    fig: ''
+    eq: ''
+    page: 10, 13
+  quote_sha256: 847424c4f1b753d90dde56764e10f0555442f13c4a6a3cc0a74f3866467d735c
+- id: A4
+  statement: Statistical equilibrium, plane-parallel geometry, non-LTE treatment (CRD for Ca II 8542, PRD for Ca II K) in inversions.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: fedd90f953aab976014e08ca3542ef36ec5b160c348d56172af37d7e4bddd3d2
+reasoning:
+- from:
+  - E1
+  - E3
+  - E4
+  - A3
+  - P4
+  to: C1
+  note: Cancellation at PILs co-located with heating, flows and currents interpreted as reconnection in the lower atmosphere.
+- from:
+  - E5
+  - P1
+  - A2
+  to: C1
+  note: Observed separation below interaction distance implies reconnection at a separator height of 2-3 Mm consistent with model currents.
+- from:
+  - E2
+  - E5
+  - P3
+  - A1
+  to: C2
+  note: DEM coronal heating co-temporal with Ca II K brightening; energy release exceeds coronal requirement.
+- from:
+  - E6
+  - P3
+  to: C3
+  note: Measured Poynting flux compared with canonical loss rates.
+- from:
+  - E3
+  - A3
+  - P4
+  to: C4
+  note: Bidirectional flows at heated layers read as reconnection outflows.
+predictions:
+- id: F1
+  statement: Sufficient chromospheric linear polarization from next-generation telescopes is needed to measure magnetic field changes during reconnection and confirm the heating mechanism.
+  discriminates:
+  - magnetic_reconnection
+  observable: chromospheric vector magnetic field (linear polarization in Ca II 8542)
+diagnostics:
+- id: D1
+  quantity: co-located temperature enhancement and bidirectional LOS velocity (non-LTE inversion)
+  result: T up to ~8 kK, upflows ~10-20 km/s above, downflows ~10 km/s below at heated sites
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: '5'
+    fig: '8'
+    eq: ''
+    page: '13'
+  quote_sha256: 3caf9cf1866d1a1ede193d2c89dce8335570ce90a5b891164654f1e1951b3281
+- id: D2
+  quantity: DEM temperature distribution
+  result: enhancement above 1 MK near bipolar region, T ~2.2 MK
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: '4.2'
+    fig: '6'
+    eq: ''
+    page: '7'
+  quote_sha256: c83db5c07dd4877979f2f2ae64404ad0368f85d8bf69f37bb5b4541e01139e8d
+limitations:
+- by: author
+  statement: Ca II 8542 linear polarization too weak to infer the chromospheric horizontal field.
+- by: author
+  statement: Model energy release exceeds the Poynting flux estimate by a factor ~6, possibly because the model assumes equal opposite fluxes and a single bipole whereas observed structure is more complex.
+- by: author
+  statement: Inversion uncertainties grow above log tau500 < -4.5; slits are pixel-wide and may miss brightenings.
+- by: extractor
+  statement: Sufficiency claims rest on comparison with canonical loss rates and on assumed LOS depth and model parameters; single event region, short (~26 min) observation.
+missing: []
+overflow: []

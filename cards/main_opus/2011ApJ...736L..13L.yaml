@@ -1,0 +1,341 @@
+schema_version: '0.2'
+card_id: 2011ApJ...736L..13L
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: fast_wave@corona
+    arrow: upward_propagation
+    to: fast_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active region, funnel of coronal loops and closed flare loops; 2010 Aug 1 C3.2 flare/CME
+    parameters: vph ~ 1000-2200 km/s, periods 40-181 s
+  quantitative: true
+  hedge: suggest
+  statement: Quasi-periodic arc-shaped intensity wave trains propagating outward at ~2000 km/s along a coronal-loop funnel are proposed to be fast-mode magnetosonic waves, directly imaged in EUV.
+  loc:
+    sec: 3, Abstract
+    fig: 1, 2
+    eq: ''
+    page: 1, 4
+  quote_sha256: e9e35028ed59d7186d9d8498e65776dc93143080929e8b38591311c115b26e39
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: wave_unspecified@corona
+  - from: wave_unspecified@corona
+    arrow: wave_excitation
+    to: fast_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: flare kernel where the funnel is rooted
+    parameters: common 3 min (5.5 mHz) period
+  quantitative: true
+  hedge: speculate
+  statement: The common 3 min periodicity of the waves and flare quasi-periodic pulsations suggests a common origin; quasi-periodic reconnection could excite both flare pulsations and MHD oscillations driving the waves, or oscillations could modulate reconnection.
+  loc:
+    sec: 2.3, 3
+    fig: 4h, 5
+    eq: ''
+    page: 4-5
+  quote_sha256: c37a69f9cd61eb07a9dea59f06fec7c5756f1975ae3ef0fb7ed6a6a13eea7495
+- id: C3
+  process:
+  - from: fast_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active region loops
+    parameters: energy flux (0.1-2.6)e7 erg/cm^2/s at coronal base
+  quantitative: true
+  hedge: suggest
+  statement: The instantaneous wave energy flux estimated at the coronal base is comparable to, or more than sufficient for, the steady heating requirement of local active region loops.
+  loc:
+    sec: 2.4, Abstract
+    fig: ''
+    eq: ''
+    page: 4, 1
+  quote_sha256: 6a21a08ac80954460e498e8ed797a838e5e5a297b35df8a97926ecd46639baab
+- id: C4
+  process:
+  - from: fast_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: quiescent global corona
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Because of their limited temporal and spatial extent, these waves […].
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 2f9dfc2c3c70f28da7e8345071d36bc580fde7be787e8889569838fed2518ac1
+- id: C5
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: wave_excitation
+    to: fast_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: CME wake
+    parameters: CME rise ~30 min
+  quantitative: true
+  hedge: suggest
+  statement: The accompanying CME is unlikely to trigger the waves since it evolves over ~30 min, much longer than the wave periods, and a single pulse could not sustain ~1 hr oscillations; its wake may be favorable.
+  loc:
+    sec: '3'
+    fig: 2b
+    eq: ''
+    page: '5'
+  quote_sha256: f7343962d7c10c96bd9234d7cba777bcab34f3e35e8df8df9c8b2fce369a634f
+evidence:
+- id: E1
+  kind: observation
+  statement: EUV 171 A running-difference images (12 s cadence) show arc-shaped wave trains of 1-5% intensity variation, lifetime ~200 s, travelling up to ~400 Mm along a funnel; sinusoidal fits give wavelength 133 +/- 17 Mm, vph 2200 +/- 130 km/s, period 60 +/- 8 s.
+  uncertainty: Standard deviations of fits; projected velocities are lower limits.
+  loc:
+    sec: 2.1.1
+    fig: 1, 2
+    eq: ''
+    page: 1-2
+  quote_sha256: 9955959bc779fa39984bed036135f0846cf05f25b39506bd61b562e8f4c4e1a4
+- id: E2
+  kind: observation
+  statement: Similar fast waves propagate in opposite directions in closed loops between two flare ribbons at 1000-2000 km/s; direction switches at a footpoint suggest possible reflection; no temporal correlation with funnel waves.
+  uncertainty: Not clear whether bi-directional waves are independent or reflected; general trend not established.
+  loc:
+    sec: 2.1.2
+    fig: '3'
+    eq: ''
+    page: '2'
+  quote_sha256: a1ccaf5b19fbcd811055dbb324c058b53dc501a23f6263262405b6ead9211f2a
+- id: E3
+  kind: analysis
+  statement: 'k-omega diagram shows a steep ridge fit by a straight line through the origin: phase and group speeds 1630 +/- 760 km/s, indistinguishable up to the 41.7 mHz Nyquist frequency; ridge slope varies 1000-2000 km/s over time.'
+  uncertainty: Large uncertainty on velocities; only 6 independent time windows in 1 hr.
+  loc:
+    sec: 2.2.1, 2.2.2
+    fig: 4a-f
+    eq: ''
+    page: '3'
+  quote_sha256: 54eb1c27884fb3d281d1fb4e3ae4fda033956291700fcba05fa44ccc63aace6e
+- id: E4
+  kind: analysis
+  statement: Power spectrum shows broad frequency distribution with peaks at […], power ratio 1:1/4.6:1/15.8 (proportional to nu^-1.8 +/- 0.2).
+  uncertainty: Frequency uncertainties are standard deviations within 50% contours.
+  loc:
+    sec: 2.2.3
+    fig: 4h, 4i
+    eq: ''
+    page: 3-4
+  quote_sha256: 269cf1a24d73d4e1399f6aaf82abe9c6a48584144eb789b6768a41858fdbdeca
+- id: E5
+  kind: observation
+  statement: Hard X-ray (12-25 keV) and UV 1600 A flare ribbon fluxes show bursty 3 min (5.5 mHz) pulsations whose onsets coincide with slow modulations of the waves; X-ray power matches wave power below ~10 mHz but is much lower above; background plage dominated by 5 min p-modes.
+  uncertainty: Wavelet 95% significance level shown.
+  loc:
+    sec: '2.3'
+    fig: 4h, 5
+    eq: ''
+    page: '4'
+  quote_sha256: 0e856b16f356d83823aa33ce64556765c6c57ee2d00c5057ba323d36b92d66c9
+- id: E6
+  kind: analysis
+  statement: Energy flux from perturbed kinetic energy with delta-I/I 1-5%, vph 1600 km/s, ne >= 1e8 cm^-3 gives >= (0.1-2.6)e5 erg/cm^2/s mid-funnel, scaled by ~1e2 for the 10x funnel expansion to (0.1-2.6)e7 at coronal base; field strength B >= 8 G.
+  uncertainty: Lower limits; depends on assumed density and that waves originate at base; damping on path considered qualitatively.
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: dd269a49cfe71511db34b7f64f9ed272d8233b7a51a921f35efdfa2800bf38da
+premises:
+- id: P1
+  statement: Quasi-periodic propagating fast-mode waves with vph ~ 1000 km/s in active regions are the least observed coronal MHD waves; past scarcity due to low cadence.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: ddeddfec17a9d1cbf08c688f93b73db0258755b1b799b916d565e26b545f7d1a
+- id: P2
+  statement: Wave energy flux estimated from perturbed kinetic energy E = rho (dv)^2 vph / 2.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 6c7e09d409bfdbfb3b46145cab8275fa1f684a4668876c1bd57982d79bede719
+- id: P3
+  statement: Steady-state heating requirement of active region loops (used as comparison).
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 6a21a08ac80954460e498e8ed797a838e5e5a297b35df8a97926ecd46639baab
+- id: P4
+  statement: Quasi-periodic reconnection can excite flare pulsations and MHD oscillations; 3 min chromospheric oscillations may modulate reconnection.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: aae91c23c05f90e9a07df4d553cb4b57c1b2e372306708a262c775fb6e97352c
+- id: P5
+  statement: Fast magnetosonic waves have been theoretically predicted and simulated.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: 3ff24ca3d6ed6217cfefbcc4c181d8e7e60e20fa5e11ccc3507c5dbfe7fe8966
+assumptions:
+- id: A1
+  statement: Intensity variation arises from density modulation with I proportional to rho^2, and dv/vph >= drho/rho for magnetosonic waves.
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: cbe9836fc7bd028b2ee950e173f4df526c3ed290cdedcf68135843bb5e5ce091
+- id: A2
+  statement: Waves generated at the coronal base; energy flux scaled by funnel cross-section expansion (continuity of energy flow).
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: dfec89c9f5373ff3746e2e151b9f0c5b756ba29e50e7f6eaea7359a678b5548e
+- id: A3
+  statement: Measured phase speed equals the fast-mode (Alfven) speed along field lines, giving B estimate.
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 1867aa89123a4003e0271b908dfa31bd8de421fc89376f0049df5b41c12eea0c
+- id: A4
+  statement: Density ne >= 1e8 cm^-3 from the 171 A channel response.
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 277a4383044ae2309049567257f78a130eb338f7891d602d50d642ac35445e58
+reasoning:
+- from:
+  - P1
+  - P5
+  - E1
+  - E2
+  - E3
+  to: C1
+  note: Speeds ~2000 km/s, propagation beyond limb (not surface waves), linear dispersion ridge consistent with fast magnetosonic mode.
+- from:
+  - E4
+  - E5
+  - P4
+  to: C2
+  note: Common 3 min period and coincident onsets with flare pulsations suggest common reconnection-related origin.
+- from:
+  - P2
+  - P3
+  - A1
+  - A2
+  - A4
+  - E6
+  to: C3
+  note: Base energy flux compared with AR loop heating requirement.
+- from:
+  - E1
+  - E6
+  to: C4
+  note: Waves are transient (~1 hr) and localized, so not a global heating source.
+- from:
+  - E1
+  - E5
+  to: C5
+  note: CME timescale ~30 min >> wave periods; single pulse cannot sustain 1 hr oscillations.
+predictions:
+- id: F1
+  statement: If waves are driven by a multi-periodic exciter, it should produce no detectable flare signal above ~10 mHz; future similar events will clarify the wave nature.
+  discriminates:
+  - magnetic_reconnection
+  - wave_excitation
+  observable: Flare emission power spectra vs. QFP wave power at >10 mHz
+diagnostics:
+- id: D1
+  quantity: Oscillation period / frequency spectrum (wave vs. flare QPP vs. p-mode)
+  result: Wave 5.5 mHz peak matches flare 3 min pulsations; plage dominated by 5 min p-modes; flare power deficient above 10 mHz
+  discriminates:
+  - magnetic_reconnection
+  - wave_excitation
+  loc:
+    sec: '2.3'
+    fig: 4h, 5
+    eq: ''
+    page: '4'
+  quote_sha256: bc5b17816e745a57cce349853390a79c7ff06e3f7c1777cefbcc45f8587b9f89
+- id: D2
+  quantity: Phase speed and dispersion relation (k-omega ridge)
+  result: Linear ridge through origin, vph ~ vgr ~ 1630 +/- 760 km/s, identifying fast-mode waves vs slow CME loop expansion (~50 km/s)
+  discriminates: []
+  loc:
+    sec: 2.2.1
+    fig: 4a, 4b
+    eq: ''
+    page: '3'
+  quote_sha256: 6bddb7118f7381b87cddea2ae691336af46198b83d22f06650e195b661650b21
+limitations:
+- by: author
+  statement: Projected velocities are lower limits of 3D values.
+- by: author
+  statement: Unclear whether bi-directional waves in closed loops are independent or repeatedly reflected.
+- by: author
+  statement: Deficit of flare power at higher wave frequencies (>10 mHz) is puzzling.
+- by: author
+  statement: Limited temporal and spatial extent of the waves.
+- by: extractor
+  statement: Single event; energy flux at the base is extrapolated assuming base origin and a factor ~100 area scaling; dissipation mechanism not identified or observed.
+missing:
+- field: dissipation mechanism
+  reason: not_stated
+overflow: []

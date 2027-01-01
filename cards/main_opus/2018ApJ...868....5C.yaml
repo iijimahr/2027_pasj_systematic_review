@@ -1,0 +1,271 @@
+schema_version: '0.2'
+card_id: 2018ApJ...868....5C
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: sausage_wave@photosphere
+    arrow: resonant_absorption
+    to: slow_wave@photosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photospheric pore (waveguide)
+    parameters: kR ~ 0.7-4.3 (lambda = 4400 km, R = 500-3000 km); chosen equilibrium profile
+  quantitative: true
+  hedge: suggest
+  statement: 'Damping of slow surface sausage modes by cusp resonance is weak: the minimal damping-time-to-period ratio stays above about 110, and for the observed pore (kR ~ 2) at least 180, so it is unlikely to explain the measured heavy damping (LD/lambda ~ 1/4).'
+  loc:
+    sec: 3; 4
+    fig: 4b, 5
+    eq: ''
+    page: 8-9, 11
+  quote_sha256: 52ead59b8a5ab1202fd887922244ab3b37865a50e6d4b1420c41752fb0e26cad
+- id: C2
+  process:
+  - from: sausage_wave@photosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photospheric pore
+    parameters: Rm = 3e4 to 1e7 from accepted electric conductivity; kR = 2
+  quantitative: true
+  hedge: assert
+  statement: Ohmic resistivity can be an order of magnitude more efficient than cusp resonance in damping slow surface sausage modes; at the largest allowed resistivity tau/P reaches about 29 versus 529 at Rm = 1e7 (l/R = 0.3).
+  loc:
+    sec: 3; 4
+    fig: '2'
+    eq: ''
+    page: 10-11
+  quote_sha256: b52867d5e360c8429eebb18cbe5aa70ea23aac40f1b4f5df670ecc44f8fa965e
+- id: C3
+  process:
+  - from: sausage_wave@photosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: photospheric pore
+    parameters: Ohmic plus cusp resonance with chosen equilibrium
+  quantitative: true
+  hedge: suggest
+  statement: Neither cusp resonance nor Ohmic resistivity can account for the heavy spatial damping of the measured mode, which had been proposed as a chromospheric heating source; effect of Cowling (ion-neutral) resistivity remains to be assessed.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 30d2dc5a2e34baeb975d691f866a3caa5ba153714181011040c6fdd451db0503
+- id: C4
+  process:
+  - from: sausage_wave@photosphere
+    arrow: resonant_absorption
+    to: slow_wave@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    region: photospheric pore
+    parameters: transition-layer width l/R; kR ~ 2
+  quantitative: true
+  hedge: assert
+  statement: The thin-boundary approximation overestimates cusp-resonance damping, by an order of magnitude at l/R = 0.3 (tau/P 680 vs 39); it is accurate within 30% only for l/R below about 0.05 at kR ~ 2.
+  loc:
+    sec: 3; 4
+    fig: 3b, 4
+    eq: ''
+    page: 8, 11
+  quote_sha256: eb58c97b77e12de3449546e74f6c91239ca99291e576279f534d5914210af055
+evidence:
+- id: E1
+  kind: theory
+  statement: Linear resistive MHD eigenvalue computations of sausage modes in a straight magnetic cylinder with uniform core, uniform exterior and continuous transition layer, characteristic speeds chosen compatible with a measured pore; damping rates compared with thin-boundary dispersion relation.
+  uncertainty: Saturation defined as <1.5% change of tau/P between Rm 1e9 and 1e10; some large kR or l/R cases do not saturate and are omitted.
+  loc:
+    sec: 2; 3
+    fig: '1'
+    eq: 4-14
+    page: 3-6
+  quote_sha256: 8bd548df6a46a9851007dc31b04c7ba6000f24062755b2ad4d18f2c536a296e1
+- id: E2
+  kind: theory
+  statement: Minimal tau/P from cusp resonance versus kR in [0.7, 4.3] is consistently larger than 110; for kR = 2 tau/P is no smaller than 180; LD/lambda is nearly identical to tau/P due to extremely weak dispersion.
+  uncertainty: For the adopted equilibrium parameters and profile only.
+  loc:
+    sec: '3'
+    fig: 4b, 5
+    eq: ''
+    page: '9'
+  quote_sha256: cc8d881af7e02af0e23a42badf08f807aed5bb99c23f6f43c09c81a93a71cf08
+- id: E3
+  kind: theory
+  statement: 'tau/P versus Rm shows three regimes: resonance-only at large Rm, intermediate, and resistive (tau/P proportional to Rm) below a knee near Rm ~ 1e5; the accepted Rm range (3e4-1e7) lies mostly in the intermediate regime. For l/R = 0.3, tau/P = 28.9 at Rm = 3e4 and 529 at 1e7.'
+  uncertainty: Behaviour checked against grid spacing and parameter-space trajectories; not a numerical artifact per the authors.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: 9-10
+  quote_sha256: 76ea38e090054e8fa4d1eab699a59b98d4988816aa41cb6dd85e2a86017263b9
+- id: E4
+  kind: theory
+  statement: 'Resistive vs thin-boundary comparison: for [l/R, kR] = [0.3, 2] resistive tau/P = 680 vs TB 39; (l/R)_TB beyond which deviation exceeds 30% is 0.14 for kR = 0.3 and 0.05 for kR = 2.'
+  uncertainty: ''
+  loc:
+    sec: '3'
+    fig: 3b, 4
+    eq: ''
+    page: '8'
+  quote_sha256: a84f2e5c0993a6cff5903fae320f10efcb80c5754ad7bda3435258c1e9b2aab5
+premises:
+- id: P1
+  statement: Propagating slow surface sausage modes in a photospheric pore were observed to damp over about a quarter wavelength, suggested to be important for chromospheric heating; measured wavelength 4400 km, pore radius about 1500 km.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 3
+    fig: ''
+    eq: ''
+    page: 2, 8
+  quote_sha256: 6cc51fa9ff3ddb6f022e7d3e59f884c4ca6ff09054ebe205ef931137bf0928c8
+- id: P2
+  statement: Thin-boundary theory found cusp resonance damping of slow surface sausage modes with tau/P down to about 10, still insufficient for the measured damping.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 0948f3c580734e755e6a3aa3b8a6865dcd5594355b5c21ce90271fd4908e8fc8
+- id: P3
+  statement: Electric conductivity in a model sunspot umbra (3500-6400 K) is 1.3-420 S/m, giving Rm of 3e4 to 1e7 for the pore.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 4e39ba90ba778c80f8f7caa26214f8101d2edbd2885207a147a98d4ca0547d44
+- id: P4
+  statement: Resonant absorption is an ideal process transferring collective-mode energy to localized waves that are eventually dissipated.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: f7b37422924effc3d5ca2390b1ed6156f7cbbcc2ce08c6a1bbdb6a8816ba4950
+assumptions:
+- id: A1
+  statement: Static straight cylinder, gravity neglected, uniform resistivity; equilibrium flow needed to balance diffusion is neglected (estimated below 180 m/s).
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '7'
+    page: 3, 5
+  quote_sha256: d1338403ed24390fc168b9661aadfac097db13e934b1cc20c533ae017bf335b4
+- id: A2
+  statement: Characteristic speeds [cs_i, cs_e, vA_e] = [0.5, 0.75, 0.25] vA_i with vA_i = 12 km/s; sinusoidal transition-layer profile of cT^2 and cs^2 chosen to avoid multiple resonances.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: '2'
+    page: '4'
+  quote_sha256: bea9d5230ec17abfc433777c345d9d9512be26ef9efdaaca9627a286c4ba2ae2
+- id: A3
+  statement: Same wavelength as the observed mode is assumed for pores in general; standing-mode tau/P translated to propagating LD/lambda via group/phase speed ratio, justified by weak damping.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 257f50af22c9673cfc2f54b36bc3097ec5fb4c1d1519d1fd4adf1eee0cb1d1d7
+- id: A4
+  statement: Only Ohmic resistivity (electron-ion and electron-neutral collisions) considered; Cowling resistivity from ion-neutral collisions not included.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: d807a256d4cb82338603158c7885fbaae193585e0db551978bb2cd518885b537
+reasoning:
+- from:
+  - P1
+  - P2
+  - P4
+  - E1
+  - E2
+  - A2
+  - A3
+  to: C1
+  note: Saturated (large Rm) eigenfrequencies give resonance-only damping, far weaker than observed.
+- from:
+  - P3
+  - E3
+  - A4
+  to: C2
+  note: Within accepted Rm range, resistive damping lowers tau/P by over an order of magnitude.
+- from:
+  - P1
+  - E2
+  - E3
+  - A4
+  to: C3
+  note: Even the strongest damping (~30) is far from LD/lambda ~ 1/4.
+- from:
+  - E4
+  to: C4
+  note: Direct comparison of resistive eigenvalues with TB dispersion relation.
+predictions:
+- id: F1
+  statement: Cowling (ion-neutral) resistivity in low-ionization pores may be substantially stronger than Ohmic and could damp the modes more; to be assessed.
+  discriminates:
+  - ion_neutral_damping
+  - ohmic_dissipation
+  - resonant_absorption
+  observable: Spatial damping length of slow surface sausage modes in pores vs ionization/temperature
+diagnostics:
+- id: D1
+  quantity: damping-length-to-wavelength ratio of slow surface sausage modes
+  result: Observed ~1/4 vs model >= 180 (resonance) and ~30 (with resistivity)
+  discriminates:
+  - resonant_absorption
+  - ohmic_dissipation
+  loc:
+    sec: '3'
+    fig: 4b
+    eq: ''
+    page: '9'
+  quote_sha256: 9ad8a4b11312b3ccd7fb022d86c9c8cdeb1a98f6209fae540b2eaa9dd1af63e4
+limitations:
+- by: author
+  statement: Only one transverse profile and one set of equilibrium parameters examined; cusp-resonance damping may be sensitive to both.
+- by: author
+  statement: Cowling resistivity from ion-neutral collisions, likely important at ~3500 K low ionization, not included.
+- by: author
+  statement: Some large kR or l/R cases do not saturate even at Rm = 1e10 and are not presented.
+- by: author
+  statement: Origin of the qualitative change of tau/P dependence across the Rm knee remains open.
+- by: extractor
+  statement: Linear, gravity-free, static cylinder; no direct heating rate or chromospheric energy budget computed.
+missing: []
+overflow: []

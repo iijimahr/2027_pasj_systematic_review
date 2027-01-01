@@ -1,0 +1,527 @@
+schema_version: '0.2'
+card_id: 2023ApJ...958..110G
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_emergence
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal hole / base of coronal plume, bipole emerging into open radial field
+    parameters: 2.5D resistive MHD, emergence rates 3.61-9 G/h, bipole 20 G, background 2 G, eta = 1e12 cm2/s
+  quantitative: true
+  hedge: assert
+  statement: Emergence of a bipole into open coronal-hole field forms a current sheet that lengthens and thins, and leads naturally to interchange reconnection that produces jets (velocity spikes) propagating into the solar wind.
+  loc:
+    sec: '4'
+    fig: '2'
+    eq: ''
+    page: '13'
+  quote_sha256: b998bd1f94e0e9061ca10af0bb30b89e7f304ed17b573a23191192f5aaf71ffa
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: current sheet above emerging bipole
+    parameters: Lundquist number S ~ 1e4 (explicit and numerical)
+  quantitative: true
+  hedge: suggest
+  statement: Fast reconnection proceeds through tearing in the 'ideal' regime once the sheet aspect ratio reaches S^-1/3, releasing plasmoids on both sides; the reconnection rate should therefore be close to realistic, Lundquist-number-independent values.
+  loc:
+    sec: '3.1'
+    fig: '3'
+    eq: ''
+    page: '5'
+  quote_sha256: d9488d6300343ae34878eb699b2e2d77fa85209f8b34cbd5cd98045ee833bea4
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: current sheet of emerging bipole
+    parameters: compared ohmic eta J^2 term with -p div v term
+  quantitative: false
+  hedge: assert
+  statement: EUV brightenings at the emerging bipole are driven mainly by Ohmic heating in the current sheet plus density increase in the jets; adiabatic compression cools the sheet rather than heating it.
+  loc:
+    sec: 3.2.2
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 65c5374759b2b17521e2268775ea818108b978d6f99789f4a7c06becf4fb4710
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: plume above current sheet, ~1.5 Rsun
+    parameters: emergence rate 3.61-9 G/h
+  quantitative: true
+  hedge: assert
+  statement: Higher flux emergence rate gives faster jets (50-200 km/s) and larger EUV 193 brightening amplitude (about tenfold between 3.61 and 9 G/h).
+  loc:
+    sec: 3.2, 3.2.1
+    fig: 5, 7
+    eq: ''
+    page: '6'
+  quote_sha256: 427449c939e21a80683cef31779ba60edb3ce6dd2573b506bbdeab2494981be2
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: reconnecting current sheet and plume
+    parameters: tA ~ 3 min, all emergence rates and eta = 1e11-1e13 cm2/s
+  quantitative: true
+  hedge: suggest
+  statement: Jet and EUV brightening periodicity (~19 min) is nearly independent of emergence rate and diffusivity, being set by a few local Alfven times (tA ~ 3 min) for current sheet disruption.
+  loc:
+    sec: 3.2.2, 4
+    fig: '9'
+    eq: ''
+    page: 7-8
+  quote_sha256: cab1117b94e8f85ab1d701e23400605b233aedce467f357b690dd6fd164567ce
+- id: C6
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: wave_excitation
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: upward_propagation
+    to: slow_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: pseudo-streamer stalk / plume
+    parameters: 1.15 Rsun analysis, |drho/rho| > 0.1, |dB| ~ 1e-5
+  quantitative: true
+  hedge: assert
+  statement: Outward plasmoids hit the pseudo-streamer stalk, are eroded and trigger compressive disturbances whose density-velocity relation matches slow magnetoacoustic waves, with jets up to 200 km/s.
+  loc:
+    sec: 3.3, 4
+    fig: 10, 11
+    eq: '13'
+    page: 9, 13
+  quote_sha256: e1781c9fe08d8f0ec9f1b2a1db905d93fdbec7fc9eda83f128c76c7b618411e7
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: plume / nascent solar wind, 1.5-12 Rsun
+    parameters: emergence rate 9 G/h
+  quantitative: true
+  hedge: possible
+  statement: Outward-propagating Alfvenic perturbations (negative cross helicity) are generated by the reconnection and could potentially evolve into switchbacks, though magnetic reversals are not directly demonstrated.
+  loc:
+    sec: 3.3, 4
+    fig: '12'
+    eq: '14'
+    page: 11-13
+  quote_sha256: 7b87e1f8c354fabdc26279ff7874c8c2947431e92d405a252fe916c1afd90bb7
+- id: C8
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: coronal hole wind, out to 20 Rsun
+    parameters: hours-long perturbed flows
+  quantitative: true
+  hedge: assert
+  statement: 'Reconnection jets become microstreams: perturbed wind flows lasting hours with a speed increase of ~100 km/s and superposed ~100 km/s velocity spikes, matching properties measured in situ near the Sun.'
+  loc:
+    sec: Abstract
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: a3c397d5c2cd3de2b0051ac8c81ac3703fb8a8eb7c14a7b1c0e66e46f091783a
+- id: C9
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: kink_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: jet / pseudo-streamer stalk
+    parameters: v_theta ~ 20 km/s
+  quantitative: true
+  hedge: assert
+  statement: Jets show whip-like, long-lasting transverse motions (~20 km/s) driven by ideal tearing reconnection and by expansion due to flux emergence.
+  loc:
+    sec: '3.4'
+    fig: 13, 14
+    eq: ''
+    page: '12'
+  quote_sha256: 9adcdadf5d4d8f269641ac16598359e039535504e1488d3bbe71e821e464bfd3
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Time series of current sheet length L, tearing index alpha and Alfven time: alpha rises to ~1/3 during emergence when reconnection begins; L doubles while tA stays ~3 min; L and alpha decrease after emergence ends.'
+  uncertainty: S ~ 1e4 so constant normalized growth rate may not be fully reached; L measured by threshold on |B|/|curl B|.
+  loc:
+    sec: '3.1'
+    fig: '3'
+    eq: ''
+    page: '5'
+  quote_sha256: ba91f5b921f616e866f09fc15db03ee659f32c377a896127ede0cacff098bfa8
+- id: E2
+  kind: simulation
+  statement: Current sheet length shows a linear relation with emergence rate; sheet decay is linear with slope depending on eta.
+  uncertainty: four emergence-rate setups.
+  loc:
+    sec: '3.1'
+    fig: '4'
+    eq: ''
+    page: '5'
+  quote_sha256: bde4508740b94986a7020124da54ad31d2be674885a9798e2828d89ae08131ef
+- id: E3
+  kind: simulation
+  statement: Maximum radial jet velocity at ~1.5 Rsun ranges 50-200 km/s, increasing with emergence rate; synthetic EUV 193 intensity reaches 3e4 DN/s at 9 G/h, ten times smaller at 3.61 G/h.
+  uncertainty: synthetic emission assumes line-of-sight depth, ionization equilibrium and coronal composition.
+  loc:
+    sec: 3.2, 3.2.1
+    fig: 5, 6, 7
+    eq: '9'
+    page: '6'
+  quote_sha256: 756b37ed22fbccddbcdf7c345fe512ac7b2c2a4360ffaec9d7218c99bd2687c4
+- id: E4
+  kind: analysis
+  statement: Wavelet analysis of radial velocity and EUV 193 emission gives matching periodicities (~19 min) essentially unchanged across emergence rates and eta = 1e11-1e13 cm2/s.
+  uncertainty: signals detrended and normalized; authors note surprise that periodicity does not change.
+  loc:
+    sec: 3.2.2
+    fig: 8, 9
+    eq: ''
+    page: '7'
+  quote_sha256: d2e0acc40a8dc5308bc2a14bf362e55b0f4b8ee679dd320be13e5bcab2f5031a
+- id: E5
+  kind: simulation
+  statement: At 1.15 Rsun in the jet stalk, relative density and velocity fluctuations are comparable and exceed 0.1, with |dB| ~ 1e-5, consistent with slow-mode waves; density-fluctuation maps show compressions propagating along the plume.
+  uncertainty: not stated.
+  loc:
+    sec: '3.3'
+    fig: 10, 11
+    eq: '13'
+    page: '9'
+  quote_sha256: 4dae71c711c5fb60a9d206254740a43b435243621a8051cff30c5c87c852101c
+- id: E6
+  kind: simulation
+  statement: Cross helicity is negative (outward) during wave packet passage at 1.5-12 Rsun; tangential perturbation drops from 0.6 to 0.08 km/s and radial from 2 to 0.6 km/s; 3 and 17 min modes at 1.5 Rsun, only 17.5 min left at 12 Rsun.
+  uncertainty: decrease attributed partly to slow-wave damping and partly to coarser resolution at higher altitude.
+  loc:
+    sec: '3.3'
+    fig: '12'
+    eq: '14'
+    page: '12'
+  quote_sha256: 43feff947f567e1b770dfb1aaa875e0378e92591ab34aa0edf9f7d88579d0be6
+- id: E7
+  kind: simulation
+  statement: 'Temperature-rise budget in the current sheet: the -p div v term predominantly cools the local plasma, so Ohmic heating dominates the temperature rise.'
+  uncertainty: not stated.
+  loc:
+    sec: 3.2.2
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: f60e6c4209435416230ae5533eed20ab507a03bf3ca274b28e0a527d2730ac35
+- id: E8
+  kind: simulation
+  statement: Jet displaced to higher latitudes with v_theta ~ 20 km/s, with whip-like wisps aligned on one side of the stalk.
+  uncertainty: not stated.
+  loc:
+    sec: '3.4'
+    fig: 13, 14
+    eq: ''
+    page: '12'
+  quote_sha256: 5b43895959be0f1c7630721a1fda8cdaa2a32ae75503df1f3a76cc95a645f144
+premises:
+- id: P1
+  statement: Tearing mode yields fast reconnection when Lundquist number exceeds ~1e4 in 2D.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 0b851e123ce1d9972c2231ee3a2e3dc7a99603a65d9c5c57dccf166143101d27
+- id: P2
+  statement: In a thinning sheet, ideal tearing is triggered when aspect ratio reaches ~S^-1/3, giving a growth rate independent of S.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.1, 3.1
+    fig: ''
+    eq: ''
+    page: 3, 5
+  quote_sha256: 2f331aa45545162da752eb32e28dcdd2ee5abcb3d3c881e74dd3938e20ef1751
+- id: P3
+  statement: X-ray jets precede polar plumes; plume formation is preceded by recurrent jets from random flux emergence and cancellation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 5dddd287341fbb3332ae993521c27bef3f0f2efbe96044a19be1103e68791a53
+- id: P4
+  statement: Microstreams are fast-wind velocity fluctuations of about ±40 km/s with higher kinetic temperatures and slightly higher proton fluxes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 22d1fb1df31cceaac03abe2b66d7d2c5a7f4f63ae81af0cac3871c5fb050bd1b
+- id: P5
+  statement: Switchback patches have scales comparable to microstreams; their statistics and solar wind composition point to sudden energy releases at supergranule boundaries.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 1fdf508516be5671d9b9f5d1107909e74aa4d66b47a19ebb7e85974289c78c1a
+- id: P6
+  statement: Plume oscillations show periods similar to jets (10-20 min).
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.2.2
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: a21baaf4178bf2bebb20195eef261d269cadce816836abf9bc6830c1063bda78
+- id: P7
+  statement: Linear MHD mode relations distinguish Alfven, fast and slow waves by density and field-magnitude perturbations.
+  source: general
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: 10-13
+    page: '9'
+  quote_sha256: 92b5477063c073b012ecc848b36d42a91a5865b5ea65aade8654ac727212368d
+assumptions:
+- id: A1
+  statement: 2.5D geometry (axisymmetric plane) chosen to resolve tearing; 3D torsional dynamics excluded.
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 73d0fea1a374ca3e2695249e5849600e4d8bea2a3f9210d08e62b7a974c55376
+- id: A2
+  statement: No chromosphere or transition region; inner boundary at 1 Rsun fixed at n = 2e8 cm^-3, T = 1 MK.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: dfd203d02911d15b268e2c72ae7df95d351e0397a83746f4baa443d20656843e
+- id: A3
+  statement: Background heating is a prescribed exponential with photospheric energy flux 1.5e5 erg cm^-2 s^-1 and scale height ~1 Rsun.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '6'
+    page: '3'
+  quote_sha256: 8dc9f3165d02be980b4d4d894f932c901854cafb1788b6f038412dd129471e77
+- id: A4
+  statement: Flux emergence imposed as a time-dependent boundary condition on Br, B_theta, increasing linearly a 20 G bipole of ~10 deg extent.
+  loc:
+    sec: '2.1'
+    fig: '1'
+    eq: ''
+    page: '4'
+  quote_sha256: 53e6f998ee9f10550647344c73c291e304ed0f340a757ebae8d7295073d4685c
+- id: A5
+  statement: Explicit diffusivity 1e12 cm2/s with numerical resistivity no larger, giving S ~ 1e4; results assumed to extrapolate to low-corona S ~ 1e14 via ideal tearing.
+  loc:
+    sec: 2.1, 4
+    fig: ''
+    eq: ''
+    page: 5, 13
+  quote_sha256: 0fa7e30ebd096d9b365fed165086aaf7963328b67d9d42ff5059f30d4911444d
+- id: A6
+  statement: Synthetic EUV images assume ionization equilibrium, coronal composition and a line-of-sight depth extrusion of the 2D plane.
+  loc:
+    sec: 3.2.1
+    fig: ''
+    eq: '9'
+    page: '6'
+  quote_sha256: fcbc59958f6ae2ccf256d2cecabe59ad39c98e5ec12ece16c4a0b0671549db47
+reasoning:
+- from:
+  - A4
+  - E1
+  - E2
+  to: C1
+  note: Imposed emergence creates and lengthens a current sheet; reconnection with open field produces jets.
+- from:
+  - P1
+  - P2
+  - E1
+  - A5
+  to: C2
+  note: alpha reaching 1/3 at reconnection onset is read as ideal tearing, implying realistic rates.
+- from:
+  - E7
+  to: C3
+  note: Energy-term comparison excludes adiabatic compression as the main heating.
+- from:
+  - E3
+  - E2
+  to: C4
+  note: Scan over emergence rates gives monotonic jet speed and EUV amplitude.
+- from:
+  - E4
+  - E1
+  - P2
+  - P6
+  to: C5
+  note: Constant tA plus ideal tearing growth rate ~1/tA explains rate-independent ~19 min period; consistent with observed plume periods.
+- from:
+  - E5
+  - P7
+  to: C6
+  note: Mode relations applied to fluctuations identify slow waves.
+- from:
+  - E6
+  - P5
+  to: C7
+  note: Negative cross helicity means outward Alfvenic fluctuations; possible seeds of switchbacks.
+- from:
+  - E3
+  - E4
+  - P4
+  to: C8
+  note: Hours-long perturbed flows with spikes compared to in situ microstream properties.
+- from:
+  - E8
+  to: C9
+  note: Lateral jet displacement and wisps attributed to tearing and emergence expansion.
+predictions:
+- id: F1
+  statement: Periodicity of EUV brightenings and outflow velocity spikes at plume bases should be ~a few local Alfven times (~19 min) and roughly independent of emergence rate.
+  discriminates:
+  - interchange_reconnection
+  - plasmoid_formation
+  observable: EUV 193 brightening and in situ velocity spike periodicity
+- id: F2
+  statement: Faster flux emergence should produce larger EUV brightening amplitudes and larger velocity spikes.
+  discriminates:
+  - flux_emergence
+  - interchange_reconnection
+  observable: EUV intensity amplitude vs emergence rate; spike amplitude
+diagnostics:
+- id: D1
+  quantity: cross helicity Hc of velocity and Alfven-velocity perturbations
+  result: negative during wave-packet passage at 1.5-12 Rsun, indicating outward Alfvenic fluctuations
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '3.3'
+    fig: '12'
+    eq: '14'
+    page: 10-12
+  quote_sha256: 444fbcfd4e365fabbed8c3edf73b8c4b9066fd03423d80a1807b009870655564
+- id: D2
+  quantity: relative density vs velocity fluctuation and |dB|
+  result: '|drho/rho| ~ |dv/vs| > 0.1, |dB| ~ 1e-5: slow-mode character'
+  discriminates:
+  - wave_excitation
+  loc:
+    sec: '3.3'
+    fig: '10'
+    eq: '13'
+    page: '9'
+  quote_sha256: e1781c9fe08d8f0ec9f1b2a1db905d93fdbec7fc9eda83f128c76c7b618411e7
+- id: D3
+  quantity: periodicity of jets and EUV brightenings
+  result: ~19 min, matching both, independent of emergence rate and eta
+  discriminates:
+  - plasmoid_formation
+  loc:
+    sec: '4'
+    fig: '9'
+    eq: ''
+    page: '13'
+  quote_sha256: faa8e0403087c93a8fce681a7e64549420b140a05c68a1a5cdb8c64483ccb955
+limitations:
+- by: author
+  statement: Results do not directly demonstrate magnetic reversals (switchbacks) from bipole emergence.
+- by: author
+  statement: Damping of perturbations with height is partly due to decreasing resolution; frequency filtering also attributed to coarser grid.
+- by: author
+  statement: With S ~ 1e4 the constant normalized growth rate may not be fully reached.
+- by: author
+  statement: 3D simulations show torsional Alfven waves rather than 2.5D structure; further observations and simulations needed including chromosphere/TR beneath plumes.
+- by: extractor
+  statement: No chromosphere/TR, prescribed background heating; the paper does not quantify the energy budget of reconnection relative to wind heating/acceleration.
+missing: []
+overflow: []

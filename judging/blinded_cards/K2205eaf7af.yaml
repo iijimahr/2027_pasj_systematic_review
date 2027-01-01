@@ -1,0 +1,184 @@
+blind_id: K2205eaf7af
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: coronal-hole-like open field, 4 Rsun and scaled to 1 AU
+    parameters: one parameter set; jet frequency 60-240 per day
+  quantitative: true
+  hedge: suggest
+  statement: Coronal jets supply only about 0.3-1.0% of the solar-wind energy and 0.4-3.0% of its mass, supporting the conjecture that their contribution to the wind is small.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open field to 4 Rsun
+    parameters: blowout jet with flux-rope eruption
+  quantitative: true
+  hedge: assert
+  statement: The blowout jet and its flux-rope eruption trigger a strong Alfven wave that dominates the Poynting flux at 4 Rsun, arriving over an hour before the ejecta; standard-jet waves are relatively small.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: corona to 4 Rsun
+    parameters: blowout vs standard jet
+  quantitative: true
+  hedge: assert
+  statement: The blowout jet perturbs the wind much more strongly than the standard jet, with peak kinetic energy differing by almost two orders of magnitude (3.6e28 vs 5.2e26 erg); it dominates kinetic, potential and enthalpy fluxes.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: jet region
+    parameters: runs with and without ohmic heating
+  quantitative: false
+  hedge: suggest
+  statement: Ohmic heating has negligible influence on the strength of reconnection-generated Alfven waves, but its absence produces weaker plasma upflows.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Integrated at 4 Rsun, the main run's jet injected mass 1.01e13 g and total energy 1.57e28 erg, about 1% of the magnetic energy released in the blowout jet.
+  uncertainty: Integrands extrapolated to infinity after 12 h with exponential fits; one parameter set.
+- id: E2
+  kind: analysis
+  statement: 'With 60-240 jets per day and fully open field at 4 Rsun, scaled to 1 AU: energy flux (0.4-1.6)e-2 erg/cm2/s and proton flux (1.5-6.0)e6 /cm2/s, compared with in-situ wind values ~1.5 erg/cm2/s and (2-4)e8 /cm2/s.'
+  uncertainty: Assumes the run represents an average jet, spherical expansion at constant speed.
+- id: E3
+  kind: simulation
+  statement: Computed low-corona jet energy flux at 1.025 Rsun is 0.21e4 erg/cm2/s, agreeing with an observational estimate of 0.18e4 erg/cm2/s.
+  uncertainty: Same jet frequency and coronal-hole area assumptions as the observational estimate.
+- id: E4
+  kind: simulation
+  statement: Wave-energy flux from the equipartition formula is always smaller than the radial Poynting flux; peak Poynting flux at 4 Rsun is about an order of magnitude above the bulk kinetic/potential/enthalpy flux maxima.
+  uncertainty: Ratios depend on analysis radius.
+- id: E5
+  kind: simulation
+  statement: During Alfven wave passage, transverse velocity reaches 210 km/s, comparable to background wind speed 246 km/s, while radial velocity and density rise by at most 10% and 30%.
+  uncertainty: Not stated.
+- id: E6
+  kind: simulation
+  statement: Standard jet occurs at ~1.7 h via reconnection between emerging flux and open field; blowout jet at ~4.2 h with flux-rope eruption; peak kinetic energies 3.6e28 and 5.2e26 erg.
+  uncertainty: Coronal Alfven speed in model of several 1000 km/s, larger than realistic.
+premises:
+- id: P1
+  statement: Coronal jets are driven by flux emergence or cancellation; standard jets come from reconnection between open and expanding closed field, blowout jets additionally involve eruption of closed fields.
+  source: external
+- id: P2
+  statement: 'Prior observational estimates of jet contributions range widely: energy ~1e4 times smaller than needed, mass ~10% (or 2.5 times smaller), 3.2% mass and 1.6% energy, and <1% of coronal-hole heating requirement.'
+  source: external
+- id: P3
+  statement: Observed jet occurrence frequency is 60-240 per day.
+  source: external
+- id: P4
+  statement: Total solar-wind energy flux at 1 AU is ~1.5 erg/cm2/s for both slow and fast wind; proton flux (2-4)e8 /cm2/s.
+  source: external
+- id: P5
+  statement: Smaller, more numerous jet-like events may contribute more to the wind than coronal jets.
+  source: external
+assumptions:
+- id: A1
+  statement: 3D resistive viscous MHD with thermal conduction, radiative losses and parametric coronal heating, on a 1-20 Rsun domain with purely radial initial field from a monopole, relaxed to steady wind.
+- id: A2
+  statement: Flux emergence driven by boundary conditions from a separate flux-emergence simulation of a flux rope.
+- id: A3
+  statement: The simulated jet represents an average coronal jet; field is fully open at 4 Rsun; wind expands spherically at constant speed to 1 AU.
+- id: A4
+  statement: Radiative and conductive fluxes are neglected in the energy budget at 4 Rsun; background steady-wind fluxes are subtracted.
+reasoning:
+- from:
+  - E1
+  - E2
+  - P3
+  - P4
+  - A3
+  to: C1
+  note: Jet mass and energy scaled by occurrence rate and compared with in-situ wind fluxes give percent-level contributions; consistent with prior estimates (P2).
+- from:
+  - E4
+  - E5
+  - E6
+  to: C2
+  note: Poynting flux peaks when the blowout-triggered Alfven wave crosses 4 Rsun, with transverse velocity increase only.
+- from:
+  - E6
+  - E1
+  to: C3
+  note: Peak kinetic energies and flux time series dominated by blowout jet.
+- from:
+  - E4
+  - A1
+  to: C4
+  note: Comparison of runs with/without ohmic heating shows similar Poynting flux evolution but weaker upflows.
+predictions:
+- id: F1
+  statement: The lag between the Alfven wave and ejecta arrival is expected to decrease with more realistic coronal-hole Alfven speeds.
+  discriminates: []
+  observable: timing of wave and ejecta signatures in outer corona
+- id: F2
+  statement: More advanced observations from upcoming near-Sun missions and simulations are needed to pin down jets' contribution to the wind.
+  discriminates:
+  - interchange_reconnection
+  - eruption
+  observable: mass and energy fluxes associated with jets in the outer corona and inner heliosphere
+diagnostics:
+- id: D1
+  quantity: Synthetic polarization brightness and outward Elsasser variable z+
+  result: elongated brightness enhancement from standard-jet ejecta and wave signature from blowout jet; later density enhancements/rarefactions resembling narrow CMEs and streamer blobs
+  discriminates: []
+limitations:
+- by: author
+  statement: Estimates require simplifying assumptions and measurement uncertainties are large.
+- by: author
+  statement: Simulation is idealized and only one parameter set (assumed representative) was considered.
+- by: author
+  statement: Model coronal Alfven speed (several 1000 km/s) is relatively large, affecting wave-ejecta lag.
+- by: author
+  statement: Flux magnitude similarity holds only at 4 Rsun; ratios change at other radii.
+- by: extractor
+  statement: Smaller-scale jet-like events are not modelled, so the result constrains only coronal (X-ray) jets.
+missing:
+- field: observational evidence
+  reason: not_stated
+overflow: []

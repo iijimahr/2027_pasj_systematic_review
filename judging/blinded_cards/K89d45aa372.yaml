@@ -1,0 +1,239 @@
+blind_id: K89d45aa372
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@transition_region
+    arrow: parametric_decay_instability
+    to: acoustic_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: off-limb transition region at base of a polar coronal hole, 0.977-1.110 Rsun (analysis 972-993 arcsec)
+    parameters: Si IV 1394/1403, beta ~ 0.02-0.18, dB/B0 ~ 0.01-0.1
+  quantitative: true
+  hedge: suggest
+  statement: Density fluctuations and velocity fluctuations in the coronal-hole transition region have power spectra related by a frequency scaling of ~2, which the paper interprets as evidence of an Alfven wave decaying into sound waves via the parametric decay instability.
+- id: C2
+  process:
+  - from: alfven_wave@transition_region
+    arrow: parametric_decay_instability
+    to: acoustic_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coronal-hole transition region
+    parameters: linear MHD PDI dispersion relation, beta 0-0.2, dB/B0 0.01-0.1
+  quantitative: true
+  hedge: assert
+  statement: The observed pump-to-daughter frequency ratio 2.01 +/- 0.12 corresponds in PDI theory to beta ~ 0.1, in the middle of the independently estimated beta range 0.02-0.18.
+- id: C3
+  process:
+  - from: alfven_wave@transition_region
+    arrow: parametric_decay_instability
+    to: acoustic_wave@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region / low corona
+    parameters: growth rate ~2e-4 s^-1 for pump frequency 1e-3 s^-1, VA = 250 km/s
+  quantitative: true
+  hedge: suggest
+  statement: The linear PDI growth rate (~0.035 of the pump frequency) implies a growth length of ~1e3 Mm, longer than coronal gradient scales, which challenges the interpretation and implies modified PDI in inhomogeneous plasma.
+- id: C4
+  process:
+  - from: alfven_wave@transition_region
+    arrow: parametric_decay_instability
+    to: acoustic_wave@transition_region
+  - from: acoustic_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: base of coronal holes generally
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Because the observed region is generic, PDI is likely ubiquitous at coronal-hole bases, supporting models in which PDI promotes turbulence and heating; PDI may mediate energy transfer into the corona.
+- id: C5
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: wave_excitation
+    to: alfven_wave@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: 'Alternatives: a single wave mode with harmonic velocity fluctuation is unlikely because the two fluctuations travel at very different speeds; a common unknown excitation process at lower heights cannot be ruled out.'
+evidence:
+- id: E1
+  kind: observation
+  statement: Intensity fluctuations (RMS ~16%, i.e. density fluctuation ~8%) show power-spectrum peaks below 10 mHz significant at 95% or better versus 200 random permutations.
+  uncertainty: peak magnitude uncertainty reduced to ~13% by averaging 64 height pixels; assumes no systematic trend with height.
+- id: E2
+  kind: analysis
+  statement: Correlation between density and velocity power spectra as a function of frequency scaling peaks at alpha = 2.01 +/- 0.12, consistent for both Si IV lines and for significance-weighted averaging.
+  uncertainty: +/- 0.12 from average peak location across c(alpha) analyses.
+- id: E3
+  kind: observation
+  statement: Density fluctuations propagate at ~75 km/s (cross-correlation 75 +/- 10; cross-spectrum 75.4 +/- 6.3 at 5.9 mHz), compared with an expected sound speed of 44 km/s.
+  uncertainty: coherence lost after ~5 Mm; dispersion not determinable; excess over sound speed possibly due to multithermal or non-equilibrium TR.
+- id: E4
+  kind: observation
+  statement: Velocity (Doppler) fluctuations, RMS ~2.6 km/s, propagate at ~250 +/- 20 km/s from 8 tracked features, similar to an estimated Alfven speed ~220 km/s.
+  uncertainty: possible systematic bias in by-eye feature identification; near-vertical features in height-time plot.
+- id: E5
+  kind: observation
+  statement: Median nonthermal line width 24.2 km/s; line-width fluctuations have spectra like Doppler fluctuations (scaling 0.81) and like density with scaling 1.8; giving dB/B0 ~ 0.01-0.1.
+  uncertainty: Doppler amplitude is a lower bound (LOS integration), line width an upper bound (other flows).
+- id: E6
+  kind: observation
+  statement: O IV density diagnostic gives ne = 2.6 +/- 0.3 e9 cm^-3; with B = 2-6 G from literature, beta ~ 0.02-0.18.
+  uncertainty: O IV formation temperature higher than Si IV; TR likely multithermal; B not directly measured.
+- id: E7
+  kind: theory
+  statement: 'Numerical solutions of the MHD PDI dispersion relation: max growth rate 0.005-0.10 omega0, increasing with amplitude and decreasing beta; omega_max/omega0 depends almost only on beta; ratio 2 gives beta ~ 0.1; growth ~0.035 omega0 for beta 0.1, dB/B0 0.06.'
+  uncertainty: linear theory for uniform background.
+premises:
+- id: P1
+  statement: Coronal hole heating may occur through Alfven wave turbulence driven by interaction of outward and reflected waves.
+  source: external
+- id: P2
+  statement: Background gradients in coronal holes may be too weak for sufficient reflection; observed density fluctuations can provide enough reflection and turbulence to heat coronal holes.
+  source: external
+- id: P3
+  statement: Large-amplitude density fluctuations in the corona are expected to be efficiently damped, so their origin is an open question.
+  source: external
+- id: P4
+  statement: In low-beta plasma a forward Alfven wave can decay into a backward Alfven wave and a forward ion acoustic wave, generating density fluctuations, turbulence and heating.
+  source: external
+- id: P5
+  statement: Doppler-shift velocities underestimate wave amplitude due to line-of-sight integration; nonthermal widths are less washed out.
+  source: external
+- id: P6
+  statement: Polar magnetic field strength estimates are 2-6 G.
+  source: external
+- id: P7
+  statement: Solar wind expansion tends to reduce PDI growth rate.
+  source: external
+assumptions:
+- id: A1
+  statement: Intensity fluctuations trace density via I proportional to ne^2 (collisional excitation).
+- id: A2
+  statement: Doppler shift fluctuations are interpreted as Alfvenic waves and intensity fluctuations as acoustic waves.
+- id: A3
+  statement: Ion temperature equals electron temperature at Si IV formation temperature 8e4 K.
+- id: A4
+  statement: Power spectra do not vary systematically with height, permitting height averaging.
+- id: A5
+  statement: PDI compared using linear MHD theory with uniform background field and circularly polarized parallel pump wave; sound waves excited most strongly at omega_max.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - A1
+  - A2
+  to: C1
+  note: Similar spectra with factor-2 frequency scaling and speeds matching sound and Alfven speeds identify a coupled pump Alfven wave and daughter sound wave.
+- from:
+  - E2
+  - E6
+  - E7
+  - A5
+  - P6
+  to: C2
+  note: Theoretical omega_max/omega0 vs beta curve applied to measured ratio gives beta consistent with independent estimate.
+- from:
+  - E5
+  - E7
+  - P7
+  to: C3
+  note: Estimated growth rate times VA gives growth length ~Rsun, exceeding gradient scales.
+- from:
+  - C1
+  - P1
+  - P2
+  - P3
+  - P4
+  to: C4
+  note: Generic region implies ubiquity; PDI-generated density fluctuations support turbulence-heating models.
+- from:
+  - E3
+  - E4
+  to: C5
+  note: Different propagation speeds argue against a single mode; upward/downward wave power not resolved so common excitation not excluded.
+predictions:
+- id: F1
+  statement: PDI predicts both upward and downward Alfven waves; without PDI (and no other reflection) only upward waves are expected.
+  discriminates:
+  - parametric_decay_instability
+  - wave_excitation
+  - wave_reflection
+  observable: ratio of upward vs downward Alfven wave power from k-omega analysis of height-time diagrams
+- id: F2
+  statement: If PDI operates, the density-to-velocity frequency ratio should match the plasma beta via the PDI dispersion relation.
+  discriminates:
+  - parametric_decay_instability
+  observable: frequency scaling of density vs Doppler power spectra and independently measured beta
+- id: F3
+  statement: PDI should be found in other structures if it is a fundamental energy-transfer process.
+  discriminates:
+  - parametric_decay_instability
+  observable: same spectral analysis in other regions
+diagnostics:
+- id: D1
+  quantity: frequency scaling between density (intensity) and Doppler velocity power spectra
+  result: 2.01 +/- 0.12, matching PDI at beta ~ 0.1
+  discriminates:
+  - parametric_decay_instability
+- id: D2
+  quantity: propagation speeds of density vs velocity fluctuations
+  result: ~75 km/s vs ~250 km/s, sound vs Alfven speed
+  discriminates:
+  - parametric_decay_instability
+- id: D3
+  quantity: nonthermal line width
+  result: median 24.2 km/s, upper bound on Alfvenic amplitude
+  discriminates: []
+limitations:
+- by: author
+  statement: Backward-propagating daughter Alfven wave is not clearly seen; upward vs downward power could not be measured due to noise and limited height range.
+- by: author
+  statement: Velocity-fluctuation speed is less precise, relying on by-eye feature identification.
+- by: author
+  statement: Linear PDI growth length (~Rsun) exceeds expected gradient scales; theory for inhomogeneous plasma is needed.
+- by: author
+  statement: Measured density-fluctuation speed exceeds expected sound speed, possibly due to multithermal or non-equilibrium plasma.
+- by: author
+  statement: Possible unresolved multiple flow components in single-Gaussian fits; magnetic field not directly measured.
+- by: extractor
+  statement: Single sit-and-stare observation of one region; ubiquity is inferred, not demonstrated. No heating rate is quantified.
+missing: []
+overflow: []

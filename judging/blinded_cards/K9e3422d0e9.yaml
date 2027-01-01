@@ -1,0 +1,289 @@
+blind_id: K9e3422d0e9
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: closed-field corona, both hemispheres
+    parameters: random fixed-scale photospheric rotations of size d, hemispheric preferred sense
+  quantitative: false
+  hedge: assert
+  statement: Quasi-random photospheric motions inject net magnetic helicity, mainly as twist, into the closed corona with a hemispheric preferred sign, and coronal reconnection conserves this helicity.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed flux system bounded by a polarity inversion line
+    parameters: same-sign twisted flux tubes with parallel axial fields
+  quantitative: false
+  hedge: assert
+  statement: Reconnection between neighbouring flux tubes of the same helicity merges their twist into larger flux scales, so helicity cascades upward and condenses at the largest scale, the polarity inversion line, as a coherent shear.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: filament channels at PILs, quiet and active regions, regions without strong flux emergence
+    parameters: supergranular injection, Vd ~0.25 km/s, d ~30,000 km, L/d ~10-100
+  quantitative: true
+  hedge: suggest
+  statement: Helicity condensation forms sheared, untwisted, laminar filament channels; with supergranular injection a shear of 1,000-10,000 km builds in about 1e5 s and a 100,000 km channel forms in several days, with width about 15,000 km.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed coronal loops
+    parameters: twist angle spectrum Theta ~ lambda^-2; driving ~0.1% of Alfven speed
+  quantitative: true
+  hedge: suggest
+  statement: Because twist is removed from intermediate scales, coronal loops stay smooth and laminar, with structure only at the injection scale and at the PIL scale, consistent with observed coronal cells.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: coronal hole boundary, outer shell of streamer belt
+    parameters: coronal hole scale H << L
+  quantitative: false
+  hedge: possible
+  statement: Shear also condenses at coronal hole boundaries with handedness opposite to the PIL, likely driving continual small bursts of flux opening and closing there that slow-wind models require.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: whole Sun
+    parameters: L ~ 1e11 cm, photospheric field ~10 G
+  quantitative: true
+  hedge: suggest
+  statement: Shear accumulated at PILs is eventually ejected in eruptions; the estimated helicity injection of about 1e38 Mx/s gives about 3e46 Mx per cycle, consistent with losses inferred from CMEs and the wind.
+- id: C7
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: filament channels
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: 'Flux cancellation (and flux emergence alone) cannot generally explain filament channels: cancellation reconnection yields twisted flux ropes contrary to observed untwisted threads, and channels form where no emergence occurs.'
+- id: C8
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere / transition region / closed corona
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Neither cancellation of equal and opposite injected helicity nor a high-resistivity diffusive chromospheric layer can explain the lack of helicity build-up; filament shear shows no diffusive decay.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Analytic model: each solid-body rotation of size d and angle Theta on flux Phi_d produces coronal twist flux Phi_t = Theta Phi_d / pi; helicity injection rate per tube approx Phi_d^2 Vd/d.'
+  uncertainty: Idealised fixed-scale rotations; true flows more complex.
+- id: E2
+  kind: theory
+  statement: 'Qualitative topology argument: same-sense twisted tubes with parallel axial fields reconnect and merge their twist; opposite-sense tubes bounce without reconnection.'
+  uncertainty: Not computed; based on cartoon and cited simulations.
+- id: E3
+  kind: analysis
+  statement: Constant helicity transfer rate across scales gives V_lambda = Vd d/lambda; with supergranules dominating (largest Vd d), shear of 1,000-10,000 km builds in ~1e5 s.
+  uncertainty: Order-of-magnitude; d/L ~10-100 assumed.
+- id: E4
+  kind: analysis
+  statement: Whole-Sun helicity injection estimate of ~1e38 Mx/s, ~3e46 Mx per solar cycle.
+  uncertainty: Order-of-magnitude; L ~ solar radius, B ~10 G.
+- id: E5
+  kind: analysis
+  statement: Twist angle scaling Theta_lambda ~ lambda^-2 for fixed steady-state time, so structure appears only at injection scale and at the PIL.
+  uncertainty: Depends on assumed steady-state time set by twist needed for current sheets.
+- id: E6
+  kind: theory
+  statement: 'Helicity bookkeeping with a coronal hole: shear flux at the CH boundary must be equal and opposite to that at the PIL to cancel the PIL-CH linkage helicity.'
+  uncertainty: Coronal hole modelled as untwisted closed region.
+premises:
+- id: P1
+  statement: High-resolution EUV/X-ray images show closed-field coronal loops smooth and untwisted, near potential.
+  source: external
+- id: P2
+  statement: Reconnection in a high-Lundquist-number plasma conserves magnetic helicity; diffusion does not.
+  source: general
+- id: P3
+  statement: Coronal heating is commonly attributed to footpoint stressing that braids field lines into small current sheets releasing energy by reconnection.
+  source: external
+- id: P4
+  statement: Observations show a hemispheric helicity preference (negative north, positive south) across scales, including the heliospheric field.
+  source: external
+- id: P5
+  statement: Flux tubes with parallel axial fields reconnect only if they have the same sign of helicity; opposite-helicity tubes bounce.
+  source: external
+- id: P6
+  statement: Filament channels are ubiquitous, narrow (~10 Mm), sheared with field parallel to the PIL, show long untwisted strands, and form over days often without flux emergence.
+  source: external
+- id: P7
+  statement: Most helicity injected into active regions comes from photospheric motions rather than flux emergence.
+  source: external
+- id: P8
+  statement: Magnetic helicity tends to cascade upward in scale in MHD turbulence.
+  source: general
+assumptions:
+- id: A1
+  statement: Helicity-injecting part of photospheric flow modelled as random solid-body rotations of fixed scale with a hemispheric preferred sense.
+- id: A2
+  statement: Constant helicity transfer rate at every scale, by analogy with Kolmogorov turbulence.
+- id: A3
+  statement: Coronal hole treated as closed region with no twist injection, since its twist propagates away at the Alfven speed.
+- id: A4
+  statement: Steady-state time set by twist needed for intense current sheets (about one rotation), not by reconnection rate.
+- id: A5
+  statement: Equal helicity injected at both ends of a flux tube; flux system mostly in one hemisphere.
+reasoning:
+- from:
+  - P2
+  - P4
+  - P5
+  - P7
+  - A1
+  to: C1
+  note: Net hemispheric helicity is observed and reconnection cannot cancel opposite helicity; hence net helicity enters and survives.
+- from:
+  - E2
+  - P5
+  - P8
+  to: C2
+  note: Same-sign reconnection merges twist into ever larger flux, ending at the PIL boundary.
+- from:
+  - E1
+  - E3
+  - A2
+  - A5
+  - P6
+  to: C3
+  note: Cascade rate estimate gives formation time and width matching observed filament channels.
+- from:
+  - E5
+  - A4
+  - P1
+  to: C4
+  note: Twist spectrum falling with scale explains smooth loops.
+- from:
+  - E6
+  - A3
+  to: C5
+  note: Helicity conservation forces opposite shear at CH boundary; low free energy needed to open long streamer loops implies small frequent openings feeding the slow wind.
+- from:
+  - E4
+  to: C6
+  note: Injection rate matched to inferred CME and wind helicity loss.
+- from:
+  - P6
+  to: C7
+  note: Observed laminar threads and channel formation without emergence contradict cancellation and emergence models.
+- from:
+  - P2
+  - P6
+  - P4
+  to: C8
+  note: Observed net helicity and absence of shear slippage contradict cancellation-of-helicity and diffusive-layer explanations.
+predictions:
+- id: F1
+  statement: Filament channels form at coronal hole boundaries at the same rate as at PILs but with opposite handedness.
+  discriminates:
+  - magnetic_relaxation
+  - flux_cancellation
+  observable: chirality of sheared field at coronal hole boundaries
+- id: F2
+  statement: Helicity of closed flux opening at coronal hole boundaries (slow wind) is opposite to that injected into the coronal hole open field (fast wind); testable in situ.
+  discriminates:
+  - magnetic_relaxation
+  - interchange_reconnection
+  observable: in situ magnetic helicity of slow vs fast wind
+- id: F3
+  statement: Hemispheric helicity rule holds independent of solar cycle phase, and chirality is uniform along a PIL including zigzags.
+  discriminates:
+  - magnetic_relaxation
+  - flux_cancellation
+  observable: filament chirality vs cycle phase and along PIL
+- id: F4
+  statement: Corona shows structure mainly at the supergranular injection scale and the full PIL scale.
+  discriminates:
+  - magnetic_relaxation
+  observable: coronal cell sizes and filament channel lengths
+diagnostics:
+- id: D1
+  quantity: magnetic helicity sign / filament chirality
+  result: predicted uniform hemispheric sign, opposite at CH boundaries
+  discriminates:
+  - magnetic_relaxation
+  - flux_cancellation
+limitations:
+- by: author
+  statement: True photospheric motions are more complex than fixed-scale rotations.
+- by: author
+  statement: The derived velocity spectrum V_lambda is not a true plasma velocity and may not be directly observable.
+- by: author
+  statement: The simple flux system is topologically incomplete; real regions contain null points and open-field corridors.
+- by: extractor
+  statement: No simulation or quantitative observation test is presented; all estimates are order-of-magnitude.
+- by: extractor
+  statement: Energy (heating) budget of the process is not quantified; the paper treats helicity, not heating rates.
+missing: []
+overflow: []

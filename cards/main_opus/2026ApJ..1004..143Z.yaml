@@ -1,0 +1,569 @@
+schema_version: '0.2'
+card_id: 2026ApJ..1004..143Z
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_emergence
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: wave_unspecified@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun and coronal hole (or large-loop base) chromosphere, ~0.3-1 Mm
+    parameters: guide-to-reconnecting field ratio 1 (imbalanced) and 0.2 (balanced); plasma beta 0.02
+  quantitative: true
+  hedge: assert
+  statement: Reconnection of emerging mixed-polarity small-scale loops, via tearing break-up of the current sheet into multi-scale flux ropes, rapidly annihilates the initial field and produces fully developed turbulence dominated by non-propagating small-scale magnetic flux ropes / islands.
+  loc:
+    sec: 3, 4.1, 5
+    fig: 2, 3, 9
+    eq: ''
+    page: 7-16, 37
+  quote_sha256: 656b45e74cba0c16ddd2e3f9e4bfd4dad336601e2be6720bd99ce37f6d4d3fea
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: wave_unspecified@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: coronal hole / large-loop base vs quiet Sun chromosphere
+    parameters: guide field ratio 1 vs 0.2
+  quantitative: true
+  hedge: assert
+  statement: With a moderately strong guide field the reconnection-driven turbulence is anisotropic, quasi-2D dominant with a minority slab component; with a weak guide field it is essentially isotropic, randomly oriented flux ropes. The two regions differ in geometry rather than fluctuation character.
+  loc:
+    sec: '4.1'
+    fig: 5, 7, 10
+    eq: ''
+    page: 15-16
+  quote_sha256: 91d199b0e3f158af49363be69e691a2ff49638966e7fb018086fce52732abc96
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: interchange_reconnection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@transition_region
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_cascade
+    to: wave_unspecified@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere in coronal holes / large loops (open field present)
+    parameters: estimated nonlinear time <~32 s vs Alfven crossing ~50 s at 1 Mm, B ~100 G
+  quantitative: true
+  hedge: suggest
+  statement: Interchange reconnection between carpet loops and open field launches bidirectional Alfvenic fluctuations (balanced slab component); strong reflection at the transition region traps most of them, and counter-propagating waves cascade into 2D non-propagating modes that augment the flux-rope population.
+  loc:
+    sec: 4.1, 5
+    fig: '12'
+    eq: ''
+    page: 16, 38
+  quote_sha256: 73a4ac22bf74fd986410d184fd3f021923819abfb7d38a41ca10e44a192d8af3
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: wave_unspecified@photosphere
+  - from: wave_unspecified@photosphere
+    arrow: mass_energy_advection
+    to: wave_unspecified@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere to chromosphere, quiet and open regions
+    parameters: photospheric transverse velocity ~1.21 km/s; entraining flow speeds 6-60 km/s; area fractions 1-20%
+  quantitative: true
+  hedge: suggest
+  statement: Besides carpet-generated turbulence, photospheric transverse turbulent fluctuations from granular footpoint motions are entrained by post-emergence flows, shocks and type I/II spicules and carried into the chromosphere; each estimated injection rate exceeds the chromospheric radiative loss.
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: 20-22
+  quote_sha256: c8e2a9076babcf18680d7fcc6548cd12dabfadd91f7225c382b9f60b52db67c6
+- id: C5
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: turbulent_cascade
+    to: wave_unspecified@chromosphere
+  - from: wave_unspecified@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere 0-2 Mm
+    parameters: Kolmogorov constant 1, 0.1 (0.01 gives insufficient heating); log-normal flow statistics
+  quantitative: true
+  hedge: suggest
+  statement: Quasi-2D turbulence advected by a random patchwork of chromospheric flows cascades and dissipates, heating the chromosphere; slow flows are critical for chromospheric heating, and too weak dissipation (Kolmogorov constant 0.01) leaves the chromosphere insufficiently heated.
+  loc:
+    sec: 4.4, 5
+    fig: 13, 14, 15
+    eq: 1, 2, 8
+    page: 24-32, 38
+  quote_sha256: 250c9febd458b1508b11495424f80e7ca604fb35b5bd855b4aaf6b1a8d980036
+- id: C6
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: mass_energy_advection
+    to: wave_unspecified@corona
+  - from: wave_unspecified@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region / coronal base, quiet Sun and coronal holes
+    parameters: expected injection ~3.6e3-9.6e4 J m^-2 s^-1 at h = 2 Mm depending on model and Kolmogorov constant
+  quantitative: true
+  hedge: suggest
+  statement: The turbulent energy not dissipated in the chromosphere is injected into the low corona as a random patchwork across the transition region at expected rates exceeding the chromospheric and coronal energy requirements, so low-frequency turbulence appears able to heat both.
+  loc:
+    sec: '5'
+    fig: 13-15
+    eq: 27, 30, 40, 43
+    page: 38-39
+  quote_sha256: e8f55bb432435e384d1431fa059777ffa79ff9618f5fbde2311fe0a34a0d7a74
+- id: C7
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere to corona
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: The heating is attributed to generation, transport and cascade-dissipation of turbulence, not to direct reconnection heating during carpet annihilation followed by flows of hot plasma into the corona (furnace-type or nanoflare-type pictures).
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: 38-39
+  quote_sha256: a90c2eba29a8b1fc29a5419fca98e1994c9143ce7b77b92b86c9d02784c2fcff
+- id: C8
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  - from: wave_unspecified@transition_region
+    arrow: turbulent_dissipation
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: type I and II spicules in expanding flux tubes, up to ~12 Mm
+    parameters: spicule speeds 10-100 km/s; expansion factor ~200 at transition region; Kolmogorov constant 1, 0.1, 0.01
+  quantitative: true
+  hedge: suggest
+  statement: Dissipation of turbulence entrained in spicules heats them gradually with height; faster spicules carry turbulence higher before dissipating, so their heating appears at greater heights, which may explain the observed height-increasing heating of spicules.
+  loc:
+    sec: 4.5, 5
+    fig: 16, 17
+    eq: 44-48
+    page: 32-35, 39
+  quote_sha256: a497386b9c9398e3322c36a676bcd41b693b3500a8dc0ef74139090c94328f36
+evidence:
+- id: E1
+  kind: simulation
+  statement: '3D particle-in-cell run of a force-free current sheet: the drop in reconnecting-field magnetic energy is matched by an almost equal rise in ion and electron energy; turbulent energies plateau after ~250 ion gyro-times and are dominated by magnetic energy; the weak-guide-field case converts magnetic energy faster.'
+  uncertainty: Artificial parameters (Alfven speed 0.2c, mass ratio 25, beta 0.02); box 150 x 75 x 62.5 ion inertial lengths; onset time not realistic.
+  loc:
+    sec: 3.1, 3.2
+    fig: '2'
+    eq: ''
+    page: 8, 12
+  quote_sha256: 0c0e87503ab6f55c8cbf228f33c9d149e38d462977b6b53e76945583e2ef8fa8
+- id: E2
+  kind: simulation
+  statement: 'Guide field ratio 1: quasi-2D fluctuating magnetic spectrum ~k_perp^-3/2 with larger amplitude than slab spectrum ~k_par^-2; integrated quasi-2D vs slab power 6e-5 vs 4.4e-5 T^2 (ratio 1.36); Elsasser energy ratio ~1.25; cross helicity ~0; kinetic spectra flatter and weaker than magnetic.'
+  uncertainty: k_z spectra of some components ill-defined owing to thin current sheets; transverse k_perp spectrum built by assuming symmetry of components; ratio may change with more scale separation.
+  loc:
+    sec: '3.1'
+    fig: 4, 5, 6, 7, 8
+    eq: ''
+    page: 9-11
+  quote_sha256: b5a76b39b9ab69c8a9f62c3d08ca16d78f0c9fce153de698e5f698b50f78b3e1
+- id: E3
+  kind: simulation
+  statement: 'Guide field ratio 0.2: no global mean field definable; fluctuating magnetic and kinetic spectra almost identical in k_x and k_y, Kolmogorov-like ~k^-5/3, mean-field spectrum ~k_x^-11/3; turbulence essentially isotropic and composed of randomly oriented flux ropes.'
+  uncertainty: Analysis at t = 200 ion gyro-times because turbulent energy rises after 250; parallel/perpendicular directions cannot be defined.
+  loc:
+    sec: '3.2'
+    fig: 9, 10, 11
+    eq: ''
+    page: 12-14
+  quote_sha256: 5063da41f1284fee8a02fdddd58f00c65c0e3a79d4fbfb831e234121a3501140
+- id: E4
+  kind: analysis
+  statement: 'Order-of-magnitude injection rates at the chromospheric base: carpet magnetic energy 1.44e3-2.2e4 J m^-2 s^-1; entrained photospheric turbulence by emerging loops 1.73e4-3.46e5, by shocks ~1.73e4, by type I spicules ~5.76e4, by type II spicules ~1.72e5 J m^-2 s^-1, versus chromospheric loss 1.4e4.'
+  uncertainty: Depend on assumed area fractions (1-20%), entrainment speeds, equipartition of photospheric energy.
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: 20-22
+  quote_sha256: c8e2a9076babcf18680d7fcc6548cd12dabfadd91f7225c382b9f60b52db67c6
+- id: E5
+  kind: theory
+  statement: 'Uni-flow log-normal transport model (carpet + post-emergence entrainment): at h = 2 Mm expected injection 3.63e3 (constant 1) and 3.63e4 J m^-2 s^-1 (0.1), correlation length 9.5 and 3 Mm; heating-rate peak value nearly independent of the constant; for 0.01 the energy density falls only from 30 to ~20 J m^-3.'
+  uncertainty: Numerical and analytic expectations agree reasonably; assumed ~10% carpet coverage; heating profile compared only qualitatively with semi-empirical loss function.
+  loc:
+    sec: 4.4.1
+    fig: '13'
+    eq: 10-17
+    page: 24-26
+  quote_sha256: ca6664fa9ef6019ea88fb3e7d706a64cb63b9c3bf5aec9208c80e41e81300410
+- id: E6
+  kind: theory
+  statement: 'Multi-flow model, carpet turbulence only (four flow families, weights 0.7/0.1/0.1/0.1): expected injection at 2 Mm 6.39e3 (constant 1), 5.6e4 (0.1, ~5x requirement) and 2.22e5 J m^-2 s^-1 (0.01, judged unreasonably large with insufficient chromospheric heating).'
+  uncertainty: Analytic and numerical estimates agree above ~1.5 Mm; correlation length ~2x larger than observed for constant 1.
+  loc:
+    sec: 4.4.2
+    fig: '14'
+    eq: 27, 30, 32
+    page: 28-30
+  quote_sha256: 01b397a06bc2d6fb2a2794313c09ceeb2eed83263efc586600dd83c3f9a71b8e
+- id: E7
+  kind: theory
+  statement: 'Multi-flow model with carpet plus entrained photospheric turbulence: expected injection at 2 Mm 1.32e4 J m^-2 s^-1 (constant 1, correlation length 8.1 Mm) and 9.63e4 J m^-2 s^-1 (0.1, 2.6 Mm); turbulence in fast type II spicules has little time to dissipate below the transition region.'
+  uncertainty: Simplifying assumptions on flow statistics; parameters as listed in text.
+  loc:
+    sec: 4.4.2
+    fig: '15'
+    eq: 40, 43
+    page: 31-32
+  quote_sha256: be7503792c69409f8a9dd91b6d0f7998798485658cd89b597a9a108e5979ebac
+- id: E8
+  kind: theory
+  statement: 'Steady spicule flux-tube model: heating rate for a 10 km/s spicule peaks just above the transition region (~3 Mm), for 100 km/s at ~6 Mm (strong expansion); in funnel geometry peaks lie at the transition region or at most 4-5 Mm; weaker dissipation constant shifts heating higher.'
+  uncertainty: Strong-expansion case described as more illustrative than realistic; solutions not smooth across the transition region.
+  loc:
+    sec: '4.5'
+    fig: 16, 17
+    eq: 44-48
+    page: 32-35
+  quote_sha256: 5119d67abb8109d7bc73362779d93eb0435588229f3dea4167f67401c5530447
+premises:
+- id: P1
+  statement: 'Energy needed: ~4e3 J m^-2 s^-1 (revised to 1.4e4) for the chromosphere and ~3e2 J m^-2 s^-1 for the corona beyond ~1.03 Rsun.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 64afbb820a707dc7b4faa5a23de39d27486ee019186c7f3868d8b36516338908
+- id: P2
+  statement: The small-scale mixed-polarity magnetic carpet covers ~99% of the surface, is replaced every 1-2 hours, and ~50% of its loops lie below ~1 Mm.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 3-4
+  quote_sha256: 7ba13aa00d8fc6124be8e2d9a18d223021ccf565a9985c474df56010b2396da7
+- id: P3
+  statement: Emerging small-scale loops have ~55 G fields and rise at ~12 km/s, giving a magnetic energy injection of ~1e6-2.2e7 erg cm^-2 s^-1, comparable to the chromospheric requirement.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 4.3
+    fig: ''
+    eq: ''
+    page: 3, 20
+  quote_sha256: 64f8bfe00a45e8e3a825c55ee2595c36445633a2a500a11013af78170fcc1ff0
+- id: P4
+  statement: Photospheric transverse velocity fluctuations from footpoint displacement are ~1.21 km/s with correlation length ~1300 km; the correlation length rises to perhaps ~5 Mm at the transition region.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '21'
+  quote_sha256: ef02bde5869cbe57dd1e1e6fb2d27d76d03e9874dab8df5daf99195812ba0f25
+- id: P5
+  statement: Alfvenic fluctuations incident on the transition region are strongly reflected (more than ~95% of the incident flux).
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '16'
+  quote_sha256: 78056e6dedd90baab90f284f60441263e4a58615273cd99a1bf6d6ce56bf9ce2
+- id: P6
+  statement: Kinetic reconnection rates are insensitive to the artificial parameters used in particle-in-cell codes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 4635c8d0160964572e032b5ce90af0500b1b194f4ffef51dd380431a95ef119d
+- id: P7
+  statement: Spicule upward mass flux is ~100 times the solar wind, most material falls back, and hot plasma from type II spicules can supply only a small fraction of coronal hot plasma.
+  source: external
+  card_ref: null
+  loc:
+    sec: 4.2, 4.5
+    fig: ''
+    eq: ''
+    page: 18, 32
+  quote_sha256: 1eafed849426bdd31592b9888542f974e42ff0c53d39d668831a1c01cda598d0
+- id: P8
+  statement: Near-Sun in situ data show a dominant magnetic-island component in sub-Alfvenic wind turbulence with a minority outward Alfvenic component; high cross helicity of outward waves weakens the counter-propagating cascade.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 243768f3ac53dcd052fee2b44580843d88913a58f7e26edf6ece869455e51cb1
+assumptions:
+- id: A1
+  statement: Fully kinetic run with unphysical parameters (Alfven speed 0.2c, mass ratio 25, beta 0.02, electron plasma-to-gyro frequency ratio 1) and no neutrals, ionization or recombination is taken to describe chromospheric reconnection.
+  loc:
+    sec: 1, 2
+    fig: ''
+    eq: ''
+    page: 4, 6
+  quote_sha256: 672356088e48db55fc483e1a5dd7835b97f890e45dbec56ec880b56681fd472d
+- id: A2
+  statement: Guide-to-reconnecting field ratio 1 represents coronal holes (or large-loop bases) and 0.2 represents the quiet Sun.
+  loc:
+    sec: 2, 3
+    fig: '1'
+    eq: ''
+    page: '7'
+  quote_sha256: 6cdb66c4cb91865bfb2bcabb9022bf1efbcb2e5ab6ccd0e5a760dcd91c3cf3ce
+- id: A3
+  statement: Chromosphere has no steady mean upflow and an exponential density profile (scale height 0.12 Mm), with the transition region at 2 Mm.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: 17-19
+  quote_sha256: b242149b75377767c6c5cd04e4f63b879255e0fb42d517de670a2de2b74123a2
+- id: A4
+  statement: Advected incompressible quasi-2D turbulence obeys a Kolmogorov / von Karman-type 1D transport with dissipation constant 1, 0.1 or 0.01 and a correlation-length equation.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: 1-5
+    page: 18-19
+  quote_sha256: 826374f27ea03a07814a1f4532152b099fa99a13f458f11b4489a6e7474f2cef
+- id: A5
+  statement: Flow speeds of each flow family (post-emergence, shock, type I, type II spicules) follow independent log-normal distributions; carpet events dominate by number; area coverages of ~1-20% are assumed.
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: '10'
+    page: '23'
+  quote_sha256: 659145fb80db012751d047a8582f801f4de0cf85d03268588bd567ab001cd3e2
+- id: A6
+  statement: Photospheric turbulence is in kinetic-magnetic equipartition; spicule flux tubes expand by ~200 up to the transition region with steady constant flow.
+  loc:
+    sec: 4.3, 4.5
+    fig: ''
+    eq: '44'
+    page: 21, 32
+  quote_sha256: 1718a67b4cdb16fadb0c2b862144ae48dd7d88fe30016923c67a72d766943d85
+reasoning:
+- from:
+  - P2
+  - P6
+  - A1
+  - A2
+  - E1
+  - E2
+  - E3
+  to: C1
+  note: Kinetic simulations of mixed-polarity fields representing the carpet show reconnection turning the field into flux-rope-dominated turbulence.
+- from:
+  - A2
+  - E2
+  - E3
+  to: C2
+  note: Spectral comparison of the two guide-field cases gives anisotropic quasi-2D vs isotropic turbulence.
+- from:
+  - P5
+  - P8
+  - E2
+  to: C3
+  note: Interchange reconnection with open field is argued to supply the slab component; reflection estimate plus timescale comparison argues trapped waves cascade into 2D modes.
+- from:
+  - P1
+  - P3
+  - P4
+  - A6
+  - E4
+  to: C4
+  note: Entrainment estimates multiply photospheric energy density by entraining speed and area fraction and compare with the chromospheric loss.
+- from:
+  - P1
+  - A3
+  - A4
+  - A5
+  - E5
+  - E6
+  - E7
+  to: C5
+  note: Transport model expectations give height-dependent heating rates; dependence on the dissipation constant and flow speed sets how much heats the chromosphere.
+- from:
+  - P1
+  - P4
+  - A4
+  - A5
+  - E5
+  - E6
+  - E7
+  to: C6
+  note: Residual energy flux at 2 Mm is compared with the energy requirements and observed correlation lengths.
+- from:
+  - P7
+  - C1
+  - C6
+  to: C7
+  note: Since turbulence transport suffices and hot spicule plasma supplies little, the authors attribute heating to turbulence rather than direct reconnection heating plus hot outflows.
+- from:
+  - A6
+  - E7
+  - E8
+  to: C8
+  note: Steady spicule flux-tube solutions show heating location ordered by spicule speed.
+predictions:
+- id: F1
+  statement: Chromospheric slab (Alfvenic) turbulence produced by interchange reconnection should be approximately balanced (normalized cross helicity ~0).
+  discriminates:
+  - interchange_reconnection
+  - wave_reflection
+  observable: normalized cross helicity of chromospheric Alfvenic fluctuations
+- id: F2
+  statement: Spicules should heat gradually with increasing height, faster spicules showing heating at greater heights.
+  discriminates:
+  - turbulent_dissipation
+  - mass_energy_advection
+  observable: temperature evolution vs height and speed of type I/II spicules
+- id: F3
+  statement: Turbulent energy enters the low corona non-uniformly, as a random patchwork of injection sites across the transition region.
+  discriminates:
+  - mass_energy_advection
+  observable: spatial distribution of turbulent energy injection at the transition region
+- id: F4
+  statement: The turbulence correlation length should grow with height to a few Mm near the transition region for a dissipation constant ~0.1.
+  discriminates:
+  - turbulent_dissipation
+  observable: correlation length profile from photosphere to coronal base
+diagnostics:
+- id: D1
+  quantity: turbulence correlation length vs height
+  result: Model value ~3 Mm at the transition region for constant 0.1 is close to an observed value; profile shape resembles measured data.
+  discriminates:
+  - turbulent_dissipation
+  loc:
+    sec: 4.4.1
+    fig: '13'
+    eq: ''
+    page: '25'
+  quote_sha256: d9e31ed795b604aa93820a5f56a3725e7b5277bf07b574997e3e24bc0856f898
+- id: D2
+  quantity: normalized cross helicity
+  result: Approximately zero for both quasi-2D and slab fluctuations in the guide-field-1 simulation.
+  discriminates:
+  - interchange_reconnection
+  - turbulent_cascade
+  loc:
+    sec: '3.1'
+    fig: '8'
+    eq: ''
+    page: '11'
+  quote_sha256: 978acd33d4b5103806b153697646fd9da98c302f6f3b143a5fa2063d8249e635
+- id: D3
+  quantity: spectral and variance anisotropy (quasi-2D vs slab)
+  result: Quasi-2D:slab variance ratio ~1.25 for guide ratio 1; isotropic for 0.2.
+  discriminates:
+  - magnetic_reconnection
+  - interchange_reconnection
+  loc:
+    sec: '4.1'
+    fig: 5, 7
+    eq: ''
+    page: '15'
+  quote_sha256: 2082c246218ff6298af571b8d0ec085e1ae0b666a30934f0fdc17701b9530124
+limitations:
+- by: author
+  statement: Particle-in-cell parameters are far from chromospheric values; the computed time to fully developed turbulence cannot be regarded as realistic.
+- by: author
+  statement: Neutral gas, plasma-neutral coupling, ionization and recombination are not included.
+- by: author
+  statement: Some k_z spectra are ill-defined because of thin current sheets; the quasi-2D/slab ratio may change in larger simulations with more scale separation.
+- by: author
+  statement: The heating function is compared only qualitatively with semi-empirical radiative loss profiles; the next step is to couple the heating model to a temperature description of chromosphere and corona.
+- by: author
+  statement: Results for fast spicules are sensitive to the assumed dissipation constant; the strongly expanding flux tube case is illustrative rather than realistic.
+- by: extractor
+  statement: The kinetic simulation spans ~150 ion inertial lengths, whereas the transport model works at Mm scales; the link between them is by assumption (turbulence character), not by a scaled simulation.
+- by: extractor
+  statement: Coronal heating is inferred from the injected energy flux exceeding requirements; dissipation in the corona itself is not modeled.
+- by: extractor
+  statement: The simulation shows magnetic energy going directly into ion and electron energy, while the paper's conclusion rejects direct reconnection heating in favour of cascade dissipation; the card records both as stated.
+missing: []
+overflow:
+- field: evidence
+  dropped: 2
+  kinds: theory (nonlinear time <~32 s vs Alfven crossing ~50 s estimate); theory (Figure 17 dependence of spicule heating on dissipation constant, partly folded into E8)
+- field: premises
+  dropped: 3
+  kinds: spicule speed/size statistics; log-normal statistics of solar wind density; quasi-2D turbulence not damped by neutrals in partially ionized medium
+- field: claims
+  dropped: 1
+  kinds: possible localized role of prominences / mini-filaments in generating and transporting chromospheric turbulence (speculative)

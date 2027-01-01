@@ -1,0 +1,308 @@
+schema_version: '0.2'
+card_id: 2024ApJ...966L..29C
+variant: heavy
+paper_type:
+- observation
+- simulation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region, small-scale flare in partially ionized low atmosphere
+    parameters: current sheet length ~2 Mm, plasmoid size ~150 km
+  quantitative: true
+  hedge: assert
+  statement: A small-scale flare in the partially ionized low atmosphere proceeds by plasmoid-mediated (fast) reconnection in a current sheet about 2 Mm long.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '8'
+  quote_sha256: 492e911b2c3f822f393f7ad849ab4f92183a43c6705427d0d0e12a9c4b03fea0
+- id: C2
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: post-reconnection loop below the current sheet
+    parameters: plasmoid speed 24 to 2.4 km/s
+  quantitative: true
+  hedge: assert
+  statement: Downward-ejected plasmoids collide and merge with the post-reconnection loop, compressing and heating it, which brightens H-alpha wing and EUV emission.
+  loc:
+    sec: '3'
+    fig: 4i
+    eq: ''
+    page: '8'
+  quote_sha256: 6a7512fa23682d608a0d3113431d1a96095f25e78e7787da331d13e13db00bfb
+- id: C3
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: upward_propagation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: reconnection site extending to lower corona
+    parameters: log T = 6.3-6.8
+  quantitative: true
+  hedge: suggest
+  statement: The event likely extends from the chromosphere through the transition region into the lower corona, heating plasma to log T 6.3-6.8.
+  loc:
+    sec: '2.1'
+    fig: '3'
+    eq: ''
+    page: '5'
+  quote_sha256: 2c153f14bcc5fab224f45f42f6ac2d08962b3cc793e63961846bc98430a70b7e
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: flares of all scales
+    parameters: length scales differing by over an order of magnitude
+  quantitative: false
+  hedge: suggest
+  statement: Results are consistent with a unified reconnection model for flares at different length scales from the lower chromosphere to the corona.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: b36a9068c369d51747c2d0709cd9c24635571f1869b8de23550db7efb3633827
+evidence:
+- id: E1
+  kind: observation
+  statement: High-resolution H-alpha wing images show an X-shaped region with upper absorbing cusp, lower bright cusp and an elongated current sheet about 2 Mm long.
+  uncertainty: pixel 0.0289 arcsec, cadence 25 s; seen only in H-alpha wing
+  loc:
+    sec: '2.1'
+    fig: 1, 2
+    eq: ''
+    page: 3-4
+  quote_sha256: fad7d710465c8061ef12ce5319a7bd556f9efdc54fb5b09301ea30c6776a40f3
+- id: E2
+  kind: observation
+  statement: Two plasmoids of ~150 km appear in the current sheet and move downward at 24 km/s, slowing to 2.4 km/s on contact with the lower loop.
+  uncertainty: speeds from time-difference plots; no error bars stated
+  loc:
+    sec: '2.1'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 4f7e6439de121efb3506c7d3d864ec36c8efa6ad547840abcb692f7e986c0012
+- id: E3
+  kind: observation
+  statement: Coincident with plasmoid-loop collision, H-alpha wing and 171 A EUV emission brighten at the loop, with lower-temperature bands also enhanced.
+  uncertainty: correlation in space and time; EUV pixel 0.6 arcsec
+  loc:
+    sec: '2.1'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 8de41aa26160e5e0ed3f11c17fb3e8ace7aa62186ea1412171a17099a16094e1
+- id: E4
+  kind: analysis
+  statement: DEM from six EUV bands in the loop region shows enhanced emission at log T 6.3-6.8 after the plasmoid contact.
+  uncertainty: area-averaged; attribution stated as possible
+  loc:
+    sec: '2.1'
+    fig: '3'
+    eq: ''
+    page: '5'
+  quote_sha256: 38129a4ca797593957ec38e0f8b04e4b735d3f8022914088ab83478e65298029
+- id: E5
+  kind: analysis
+  statement: Nonlinear force-free extrapolation from photospheric magnetograms shows four loops connecting four polarities at the reconnection region.
+  uncertainty: extrapolation gives approximate connectivity
+  loc:
+    sec: '2.1'
+    fig: 1c, 1d
+    eq: ''
+    page: '3'
+  quote_sha256: be0df89f05ab3bc124eb92e98c88b1a77266787a2543fb9f047f4cb2600b2dbb
+- id: E6
+  kind: simulation
+  statement: 2.5D MHD simulation with radiative cooling and partial ionization reproduces an inclined current sheet with multiple plasmoids; their merging with outflows and the loop raises the loop temperature.
+  uncertainty: 2.5D, corona excluded, smallest grid ~2.6 x 0.7 km
+  loc:
+    sec: '2.2'
+    fig: '4'
+    eq: ''
+    page: 6-7
+  quote_sha256: f4d0a8c4b083c4243539fbc8ffede62f1a5cdeaf087b43e3026d82c0b62c92e6
+- id: E7
+  kind: simulation
+  statement: Interaction between two plasmoids inside the current sheet also produces local temperature increases; sheet and plasmoid sizes are similar to observed.
+  uncertainty: qualitative comparison
+  loc:
+    sec: '2.2'
+    fig: '4'
+    eq: ''
+    page: '7'
+  quote_sha256: 4b7a8609d3b55d6ea3174716d39c7bf5e1a95a0864bdda3bb295b343d5842ace
+premises:
+- id: P1
+  statement: Plasmoid instability in high-Lundquist-number current sheets gives fast reconnection rate ~0.01 weakly dependent on Lundquist number.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: d9ac755fc6ae46d60fe9edc7f50665157997fbc1db6938bca337f4a3f5bc2b77
+- id: P2
+  statement: Plasmoid instability can cascade from MHD scale down to kinetic scale, linking macroscopic sheets to microscopic dissipation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: e1429a65387e8955f5f803348e724577b57e64581252ca0d6e4924b6be15548e
+- id: P3
+  statement: Single- and multi-fluid simulations show plasmoid instability also occurs in partially ionized plasma, giving fast reconnection in the low atmosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: f51a86371d0b64a1b603ba3bdfbd8c9110b8469677014d3ab237fc0ac7f2041f
+- id: P4
+  statement: Plasmoid-like blobs and their collisions with post-flare loops have been observed in the corona at larger scales.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: fbac9146ff8e4fec7b7402bdf56d57b5d1931d0d1e161f49849d218bdd3c7e67
+assumptions:
+- id: A1
+  statement: Blobs in the H-alpha wing current sheet are identified as plasmoids.
+  loc:
+    sec: '2.1'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 9be7f22e2610f635d16cc299600ae981578ee7bb07cc735408b971a5f486f8ed
+- id: A2
+  statement: Enhanced emission is taken as indicating local plasma heating.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 32d77886cb60d500e5400fccae9efdce837c9b4a49a2cb36696fec215f875195
+- id: A3
+  statement: Simulation uses emerging arch reconnecting with inclined background field, C7-type initial atmosphere, approximate radiative cooling and ionization models, no corona.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: 6-7
+  quote_sha256: 09152d98fa1a6f9448c22ca3f8bc22d0e833ac51629a8a35c357b6100c53efd5
+- id: A4
+  statement: The 2.5D simulation is treated as a slice of the lower part of the 3D event.
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '8'
+  quote_sha256: fb36a4448f514e3c68f21b83b047a52f7584f7dde3e1b1875fb4ca760b713c5b
+reasoning:
+- from:
+  - P1
+  - P3
+  - E1
+  - E2
+  - E5
+  - E6
+  - A1
+  to: C1
+  note: Current sheet morphology, connectivity, and moving blobs, reproduced by simulation, are read as plasmoid-mediated reconnection.
+- from:
+  - E2
+  - E3
+  - E6
+  - E7
+  - A2
+  to: C2
+  note: Timing of collision with brightening plus simulated temperature rise at loop imply plasmoid collision heats the loop.
+- from:
+  - E4
+  to: C3
+  note: DEM enhancement at coronal temperatures implies the event reaches the lower corona.
+- from:
+  - P4
+  - C1
+  - C2
+  to: C4
+  note: Similarity with larger coronal flares supports a scale-independent reconnection picture.
+predictions:
+- id: F1
+  statement: Plasmoid-like structures seen in H-alpha wing may have lower-coronal counterparts, unresolved at current resolution.
+  discriminates:
+  - plasmoid_formation
+  observable: high-resolution EUV imaging of the sheet
+- id: F2
+  statement: Higher-resolution future telescopes should resolve smaller nanoflares relevant to atmospheric heating.
+  discriminates:
+  - magnetic_reconnection
+  observable: smaller-scale reconnection events
+diagnostics:
+- id: D1
+  quantity: DEM temperature distribution
+  result: enhancement at log T 6.3-6.8 after plasmoid-loop contact
+  discriminates:
+  - compressional_heating
+  loc:
+    sec: '2.1'
+    fig: '3'
+    eq: ''
+    page: '5'
+  quote_sha256: 916ed4a60c6ea5269a23e507c8cbded27f0a8d0d844552ec1a238e87a4592d6a
+limitations:
+- by: author
+  statement: Plasmoids and their interaction with the loop are only observed in H-alpha wing images; coronal counterparts unresolved.
+- by: author
+  statement: Simulation is 2.5D and excludes the corona; full 3D comparison not performed.
+- by: extractor
+  statement: Single event; heating attribution rests on spatio-temporal correlation; no energy budget or quantitative heating rate given.
+- by: extractor
+  statement: Relevance to global coronal heating is only mentioned via future nanoflare observations.
+missing:
+- field: energy budget / heating rate
+  reason: not_stated
+overflow: []

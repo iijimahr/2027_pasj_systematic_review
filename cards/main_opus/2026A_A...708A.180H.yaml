@@ -1,0 +1,361 @@
+schema_version: '0.2'
+card_id: 2026A&A...708A.180H
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: equatorial coronal hole plumes
+    parameters: PD speeds 80-160 km/s, up to ~40 Mm above base
+  quantitative: true
+  hedge: suggest
+  statement: Propagating disturbances in plumes are more consistent with high-speed mass flows (material injected at the plume base) than with slow-mode waves.
+  loc:
+    sec: 6.1.1
+    fig: '8'
+    eq: ''
+    page: 9-10
+  quote_sha256: 4da9ddd848a63892296d38ed51c7aede28f52ba3bc909e307d8e7e67672f731e
+- id: C2
+  process:
+  - from: slow_wave@corona
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: coronal hole plumes
+    parameters: PD speeds 80-160 km/s vs sound speed ~150 km/s at 1e6 K
+  quantitative: true
+  hedge: suggest
+  statement: Slow-mode waves could explain the PDs only if their propagation directions differ by large angles from the plane of sky; the intensity profile along PDs disfavors a hydrostatic plume with waves.
+  loc:
+    sec: 6.1.1
+    fig: '8'
+    eq: ''
+    page: 9-10
+  quote_sha256: 9ca620cad046a0b3756aa3f3e61b94cb36eba4171e4e8f965d0541b13ca570e1
+- id: C3
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: plume base to 20-40 Mm
+    parameters: velocity x3, area x9, density decrease x27 required
+  quantitative: true
+  hedge: suggest
+  statement: Mass-flux conservation does not support base brightenings being the initial outflows that evolve into high-speed PDs, though a direct link is not conclusively ruled out.
+  loc:
+    sec: 6.1.2; 7
+    fig: '8'
+    eq: ''
+    page: 10-12
+  quote_sha256: 0cbe45087c8c74507f43205fa07077b65239bf0abeccafa6ba65557ae1ceed3e
+- id: C4
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: coronal hole plume bases
+    parameters: base brightenings PoS speed < 10 km/s, lifetime < 5 min
+  quantitative: false
+  hedge: possible
+  statement: Base brightenings may be related to wave-driven Type I spicules, i.e. shocks powered by p-mode leakage; in coronal holes this would yield shorter, less elongated structures.
+  loc:
+    sec: 6.2.2; 7
+    fig: ''
+    eq: ''
+    page: 11-12
+  quote_sha256: f09c166d65b1470ec5ba33275c71264124043c0fd2a390be9769070e499fed08
+- id: C5
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: interchange_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: coronal hole plume bases
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Alternatively, base brightenings may originate from frequent, impulsive interchange reconnection; the paper cannot corroborate whether reconnection occurred.
+  loc:
+    sec: 6.2.1; 7
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: de7c68b9ab893162e0b066622794068a93e22d8832794874419751ed6392cb59
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Visual identification (50) and automatic detection (451) of base brightenings in three plume bases over 30 min: mostly area < 1.3 Mm^2, lifetime < 5 min, length/width ratio peaking near 2.'
+  uncertainty: Lifetime accuracy 20 s; brightenings seen in only one frame ignored; 48 of 50 visual events recovered automatically; area depends on threshold.
+  loc:
+    sec: 4.1; 4.2
+    fig: 4; 5
+    eq: ''
+    page: 5-6
+  quote_sha256: 972fa49257a99249159728690249d64cf7e5a46a9fa0afb0889b24f40d772580
+- id: E2
+  kind: observation
+  statement: About 70% of visually selected brightenings have PoS speed < 10 km/s (peak ~6 km/s); automatic detection peaks at 3-5 km/s. Only 38 of 260 directional-defined events move in a fixed direction (mean 9.6 km/s, peaks 7 and 13 km/s); 222 move random-like.
+  uncertainty: Speed from first and last positions only; random direction changes lower the average speed.
+  loc:
+    sec: 4.1; 4.2
+    fig: 4; 5
+    eq: ''
+    page: 6-7
+  quote_sha256: b2792b93fe3186b084fde8f951c473bd85bf6ac447b1198373f0447a6d03ef7b
+- id: E3
+  kind: observation
+  statement: Time-slice along a plume thread shows recurrent base brightenings and PDs with speeds 80-160 km/s (average 112 km/s); one case of a ~10 km/s base brightening possibly transitioning to an ~80 km/s PD.
+  uncertainty: Errors from readout noise and dark current propagated to timing; single coincident case may be chance.
+  loc:
+    sec: '4.3'
+    fig: '6'
+    eq: ''
+    page: 7-8
+  quote_sha256: 3c710f16a8cb31e58c6291f2b282f0eda2e478615e6262d9b8edcf9d3310e03a
+- id: E4
+  kind: analysis
+  statement: Potential-field extrapolation from a photospheric vector magnetogram gives field-LoS angles peaking at 20-30 deg at 2000-4000 km, so de-projection enlarges speeds by at most a factor of 3; most 3D speeds remain < 30 km/s.
+  uncertainty: Assumes brightenings move along field and form at 2000-4000 km; magnetogram FoV excludes adjacent active regions, whose influence is hard to quantify.
+  loc:
+    sec: '5'
+    fig: '7'
+    eq: ''
+    page: '8'
+  quote_sha256: 7e086cba91fcedd0606176aa18b5738de0d377e61eb7d5a7c5c5ddcc089e2174
+- id: E5
+  kind: observation
+  statement: Along a PD, EUV intensity first increases up to several Mm above the base and then decreases, with the peak shifting outward in time, inconsistent with hydrostatic equilibrium.
+  uncertainty: Single PD example; intensity errors from detector noise; temperature gradient alternative not testable in single bandpass.
+  loc:
+    sec: 6.1.1
+    fig: 8b
+    eq: ''
+    page: '9'
+  quote_sha256: b37395a2902236c067d0804999b0955a8e9dbfc45b625039fdadeb78f19d9d04
+- id: E6
+  kind: analysis
+  statement: PD stream width grows at least threefold over 20 Mm (area factor 9); with speed increasing threefold, a 27-fold density drop would be needed for constant mass flux, not seen in EUV emission.
+  uncertainty: Expansion rate is a rough estimate because streams have diffuse edges; constant temperature assumed.
+  loc:
+    sec: 6.1.2
+    fig: 8c
+    eq: ''
+    page: '10'
+  quote_sha256: 52aaed656a51a3c2971dff339ffcd5091584fe10f517738b3351598e2ea9609c
+premises:
+- id: P1
+  statement: PDs in plumes have been interpreted both as mass flows and as slow magnetoacoustic waves; slow waves have been invoked as contributors to coronal heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 6.1.1
+    fig: ''
+    eq: ''
+    page: 2; 9
+  quote_sha256: 4364199dd5e8a13d3f4b719e47ae0daea5fda8255e3029ce4f09b66bf17388f7
+- id: P2
+  statement: Earlier work linked plume-base jetlets to (impulsive interchange) reconnection, possibly a primary mass and energy source of the fast wind; simulations suggest interchange reconnection is not required for plume jetlets.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 6.2.1
+    fig: ''
+    eq: ''
+    page: 2; 11
+  quote_sha256: 2829797d011f073cc2cb25f22dc99c6151e2c29cccc1147380ce1292854321cb
+- id: P3
+  statement: Type I spicules (lifetimes 3-7 min, speeds 20-50 km/s, up and down motions) are driven by chromospheric shocks powered by p-mode oscillations.
+  source: external
+  card_ref: null
+  loc:
+    sec: 6.2.2
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 8125da49034f744253a3fce4b6c98c3ff52c9825cb27b1b9f586fd23ca5fb6a1
+- id: P4
+  statement: Below 2 Rsun electron density falls roughly as (Rsun/R)^8, so plume base density is ~1.3 times that at 20-40 Mm.
+  source: external
+  card_ref: null
+  loc:
+    sec: 6.1.2
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 9545c8783dc514f0cc426b354895674cd41af63b8b73aebf794f00a525002a45
+- id: P5
+  statement: Quiet-Sun small-scale EUV brightenings occur at heights of around 2000-4000 km.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 5268449b2f206ef094a8af1dec84702731200663b16dc7de152136c4acae8f7e
+- id: P6
+  statement: Local sound speed at 1e6 K is about 150 km/s.
+  source: general
+  card_ref: null
+  loc:
+    sec: 6.1.1
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: f6bd1ded5597e47a9a425e43cb8fcd178f7e18460919f04036ef16e48a13dcce
+assumptions:
+- id: A1
+  statement: Base brightenings move along magnetic field lines from a potential extrapolation.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: c946ac0aba49edebb1bcaa02e71e0d338e0c2de10e22114b73b1e471e4a1d299
+- id: A2
+  statement: Constant temperature along the plume, so EUV emission scales with density squared.
+  loc:
+    sec: 6.1.2; 7
+    fig: ''
+    eq: ''
+    page: 10; 12
+  quote_sha256: 252d7c5b53f4abd2450af6282c71dc8eb0f33e45d77f59f61bb26e9917a2492c
+- id: A3
+  statement: Mass flux is conserved if base brightenings evolve into PDs.
+  loc:
+    sec: 6.1.2
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: c4c34da768e6178012eab6f3f9c1defaa67793c816a025faf503d56d60066765
+- id: A4
+  statement: Field lines reaching the extrapolation top boundary (25 Mm) are open.
+  loc:
+    sec: '5'
+    fig: '7'
+    eq: ''
+    page: '8'
+  quote_sha256: 0fb276d12db5141721e401a42a95d086fc630a441dc7ba8a91d0ae440c84c620
+reasoning:
+- from:
+  - E5
+  - E3
+  - P6
+  - A2
+  to: C1
+  note: Non-hydrostatic, outward-moving intensity peak and sub-sonic speeds favor injected mass flows over slow waves.
+- from:
+  - E3
+  - P6
+  - P1
+  to: C2
+  note: Slowest PDs at half the sound speed would need ~60 deg inclination to be slow waves.
+- from:
+  - E2
+  - E4
+  - E6
+  - P4
+  - A1
+  - A2
+  - A3
+  to: C3
+  note: Even after de-projection, speed, expansion and density cannot satisfy constant mass flux from base brightenings to PDs.
+- from:
+  - E1
+  - E2
+  - P3
+  to: C4
+  note: Similar complex motions, speeds and periodicity to Type I spicules; differences attributed to coronal hole environment.
+- from:
+  - P2
+  - E2
+  to: C5
+  note: Repetitive impulsive reconnection could mimic slow apparent motion; magnetic evolution not observed.
+predictions:
+- id: F1
+  statement: If base brightenings are reconnection-driven, mixed-polarity photospheric flux and its evolution should be found beneath plumes with sufficient magnetic sensitivity and resolution.
+  discriminates:
+  - interchange_reconnection
+  - shock_dissipation
+  observable: photospheric magnetic field evolution under plume bases
+- id: F2
+  statement: A temperature gradient along PDs could alternatively explain the intensity variation; multi-temperature observations could test PDs as waves vs flows.
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+  observable: multi-bandpass EUV intensity and temperature along PDs
+diagnostics:
+- id: D1
+  quantity: PD propagation speed vs local sound speed
+  result: 80-160 km/s, mostly below ~150 km/s sound speed
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+  loc:
+    sec: 6.1.1
+    fig: '6'
+    eq: ''
+    page: 9-10
+  quote_sha256: d514e33fb40ef5985ae5afa8bbbcaedf729bd4255b75ecbb7f04894051b5e985
+- id: D2
+  quantity: EUV intensity profile along PD
+  result: increases then decreases with height, peak moves outward
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+  loc:
+    sec: 6.1.1
+    fig: 8b
+    eq: ''
+    page: '9'
+  quote_sha256: cbf93fb20e6e8029b95be16ed71877592ac8ceef7924973f1772a2ec389fa1be
+limitations:
+- by: author
+  statement: Single EUV bandpass gives limited temperature coverage.
+- by: author
+  statement: Cannot corroborate whether reconnection occurred; more magnetic field data required.
+- by: author
+  statement: Expansion rate and density estimates are rough; mass-conservation argument does not conclusively rule out a link.
+- by: author
+  statement: Magnetogram field of view excludes adjacent active regions, so projection correction at greater heights is not quantified.
+- by: extractor
+  statement: Only 30 min of observation of three plumes in one coronal hole.
+missing: []
+overflow: []

@@ -1,0 +1,76 @@
+bibcode: 2021ApJ...921...39A
+question: Which proposed chromospheric heating mechanisms in plage (shock waves, Ohmic/viscous heating by vortices, Alfvén wave turbulence, ion-neutral collisions, magnetic reconnection) operate, judged by heating location and correlation of Mg II radiative flux with magnetic field and currents.
+context:
+  phenomenon: plage region and its periphery chromosphere (NOAA AR 12723)
+  conditions: GRIS/GREGOR He I 1083.0 nm and Si I 1082.7 nm IFU spectropolarimetry with IRIS Mg II h&k, ~0.3 arcsec pixels, 26 s cadence, mu ~0.65; heating assumed balanced by radiative cooling
+alternatives:
+- label: Shock wave (Cranmer & Woolsey 2015; Hasan & van Ballegooijen 2008)
+  arrows:
+  - wave_excitation
+  - upward_propagation
+  - shock_dissipation
+  predicted_signature: R < 0 with Bch, inside flux tube / near flux tube axis
+- label: Shock wave between flux tubes (Snow et al. 2018)
+  arrows:
+  - flux_tube_interaction
+  - shock_dissipation
+  predicted_signature: heating between flux tubes; upward flows ~50 km/s
+- label: Ohmic & viscous heating (vortex, Yadav et al. 2021)
+  arrows:
+  - ohmic_dissipation
+  predicted_signature: R ~ 0 with Bch, inside flux tube
+- label: Alfvén wave turbulence (van Ballegooijen et al. 2011)
+  arrows:
+  - wave_excitation
+  - upward_propagation
+  - wave_reflection
+  - turbulent_cascade
+  - turbulent_dissipation
+  predicted_signature: R > 0 with Bcorona, inside flux tube
+- label: Ohmic heating by steady currents (de la Cruz Rodríguez et al. 2013)
+  arrows:
+  - ohmic_dissipation
+  predicted_signature: R > 0 with curl Bch
+- label: Ion - neutral collision (Soler et al. 2017; Kuridze et al. 2016; Shelyag et al. 2016; Khomenko et al. 2018)
+  arrows:
+  - ion_neutral_damping
+  - kelvin_helmholtz_instability
+  - resonant_absorption
+  predicted_signature: R > 0 with Bch (torsional Alfvén waves) or with (curl Bch)perp; edges of flux tubes, inside flux tube, or fibrils
+- label: Magnetic reconnection (Priest et al. 2018)
+  arrows:
+  - flux_cancellation
+  - magnetic_reconnection
+  predicted_signature: R > 0 with Bch, above opposite Bph polarities
+discriminants:
+- quantity: correlation of Mg II h&k radiative cooling flux with Bph and Bch
+  kind: observation
+  how_measured: HAZEL2 inversions of Si I and He I Stokes spectra; IRIS Mg II h&k integrated flux; 2D histograms and Pearson r for plage interior vs periphery
+  why_it_discriminates: Table 1 mechanisms predict different signs of correlation between local heating rate and chromospheric/coronal field strength.
+- quantity: location of enhanced heating relative to photospheric flux concentrations (axis, edges, between patches)
+  kind: observation
+  how_measured: Mg II flux maps co-aligned with Bph after apparent displacement correction
+  why_it_discriminates: Mechanisms predict heating inside tubes, near axes, at edges, or between tubes.
+- quantity: correlation with electric current density (JZ,ch, JH) and with temporal fluctuations of B and VLOS
+  kind: observation
+  how_measured: curl of inferred B between photosphere and chromosphere; standard deviation over 104 s
+  why_it_discriminates: Current-dissipation and ion-neutral mechanisms predict R > 0 with currents; wave mechanisms predict correlation with fluctuations.
+result:
+  favored: 'Periphery: Alfvén wave turbulence or ion-neutral collisions relating to Alfvén waves; plage interior: additional mechanisms from flux tube interactions (shock waves between tubes, ion-neutral collisions at vortices/currents at tube edges)'
+  disfavored:
+  - Magnetic reconnection (only possible in strong-guide-field regime)
+  strength: inconclusive
+  caveats: Limited field of view; current sheets (tens of km) unresolved; wave B fluctuations (<5 G) below sensitivity; 26 s cadence may miss shocks; alignment degeneracy between thermal, magnetic structure and projection; location is necessary but not sufficient to distinguish mechanisms; hidden small opposite-polarity patches possible.
+  what_would_settle_it: DKIST observations to search for and resolve electric current sheets or magnetic field fluctuations.
+evidence:
+- loc: Abstract
+  quote_sha256: f74941b5e318962823be0e85149e5c8f3cb2dfed06e86b783b92b9b327663f56
+- loc: Abstract
+  quote_sha256: 1694624d5b415a19dc12cf953792448c0d2fded7e97d0e7580955b84f8ba161e
+- loc: Sect. 5
+  quote_sha256: 08d356bc2e60b0ee3f6d03fcdd7f9a67a9762bb34b2eafe05ace1a9c50a46578
+- loc: Sect. 5
+  quote_sha256: 51263b4172500d34e76fc3bbdc9deb62f5e72ee139de6856086fb35e98dc78f5
+- loc: Sect. 1
+  quote_sha256: e0aa5f6445b4d643d4b6f2201d45b432d71ff466be5122d00e26ebe9da4e27cb
+note: 'Phenomenon is chromospheric (not coronal) heating. Authors propose a combined scenario: granule-driven perturbations propagate up, form vortices (possibly via resonant absorption or KHI), interacting flux tubes create substructures with perpendicular currents dissipated by ion-neutral collisions. Snow et al. shock alternative not confirmed (no high-speed upflow seen, possibly cadence). Table 1 alternatives are taken from the literature; the paper tests them only via correlation/location, and does not explicitly rule out the R < 0 shock-wave variant.'

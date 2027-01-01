@@ -1,0 +1,401 @@
+schema_version: '0.2'
+card_id: 2022A&A...660A.116G
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@transition_region
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coronal hole boundary network jet
+    parameters: single jet, lifetime ~4 min, length 4.5-5.2 Mm
+  quantitative: true
+  hedge: suggest
+  statement: The energy driving the network jet is released at the top of the chromosphere, between chromospheric downflows and transition-region upflows; the heated plug expands up into the transition region and down into the chromosphere.
+  loc:
+    sec: 4.4; 5
+    fig: 3, 4, 5
+    eq: ''
+    page: 7-8
+  quote_sha256: a84b308ea000a60244cd78fba77c87ccfa9042ace97dddecd9d1b71315c77ab3
+- id: C2
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: unipolar network footpoint in coronal hole
+    parameters: positive flux +9% over 3 h; sharp rise then decrease around jet
+  quantitative: true
+  hedge: possible
+  statement: 'No definitive magnetic driver is found: no systematic flux cancellation is seen, but flux fluctuations and merging/separating clumps might indicate small-scale reconnection with unresolved opposite polarity.'
+  loc:
+    sec: '4.3'
+    fig: '6'
+    eq: ''
+    page: 6-7
+  quote_sha256: d53c4c3aad8a31e4e1ef3911727c3bd27a80ce93c4fc0111b778fed2449addb1
+- id: C3
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - '4'
+    region: coronal hole
+    parameters: upflow speeds 20-80 km/s, supersonic relative to ~43 km/s
+  quantitative: true
+  hedge: possible
+  statement: Supersonic jet upflows could escape into the solar wind if connected to open field, but must accelerate by at least a factor of six, so further acceleration is required.
+  loc:
+    sec: '4.2'
+    fig: '4'
+    eq: ''
+    page: 6-7
+  quote_sha256: 7a634c4e72f65ac60ee93ccffe82b46f3ff74437437ef1bd96d6f1dbfe3bcc5d
+- id: C4
+  process:
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole network jet
+    parameters: nonthermal velocity 34 km/s average, density 1e10 cm-3, energy flux 1.2 kW/m2
+  quantitative: true
+  hedge: possible
+  statement: If the jet's non-thermal broadening is Alfvenic, its energy flux (1.2 kW/m2) exceeds the 100-200 W/m2 needed to drive the solar wind and could power the jet plasma into the wind, unless dissipated too low.
+  loc:
+    sec: 4.2; Abstract
+    fig: '4'
+    eq: '1'
+    page: '7'
+  quote_sha256: 0c9e962ae8899eb931e96e207be3d9bdef93964e522bcd1dae3ee744e1dedb87
+- id: C5
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: network jet
+    parameters: secondary component -13 to -80 km/s, average -51 km/s
+  quantitative: true
+  hedge: assert
+  statement: The blueshifted secondary transition-region component persistent along the spire confirms real upward mass motion, not only propagating thermal fronts or waves.
+  loc:
+    sec: '4.2'
+    fig: 4, A.1
+    eq: ''
+    page: '5'
+  quote_sha256: 511fb7c99275cb4a310a17aec2c21fcf01090cbaa2d8f47ab791a341f430433a
+- id: C6
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: ''
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: The ultimate driver might be photospheric stretching of the magnetic field, with the actual energy release at the top of the chromosphere.
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: a0a87e59d80f6cb85b090063e696c64f9f750123ee9c654e052869692f8cc3b5
+evidence:
+- id: E1
+  kind: observation
+  statement: Single-Gaussian Si IV Dopplergram shows a strip of upflow with blueshift rising from 5-10 km/s at base to ~30 km/s near the top; below the spire there are redshifted downflows.
+  uncertainty: Line-of-sight only; jet inclination unknown.
+  loc:
+    sec: '3.1'
+    fig: 3b, 4
+    eq: ''
+    page: 2-3
+  quote_sha256: 6855c5e8c4aeaec3563d5048b334efa3e46f7f6f851de7972ea5f1bab23af9f3
+- id: E2
+  kind: observation
+  statement: Most jet profiles are better fit by two Gaussians (reduced chi-square ~4x better); secondary component blueshift -13 to ~-80 km/s, average -51 km/s, with non-thermal widths often exceeding typical 20 km/s by up to 2x.
+  uncertainty: Fit-based decomposition; single event.
+  loc:
+    sec: '3.1'
+    fig: 4, A.1
+    eq: ''
+    page: '3'
+  quote_sha256: 3b0b4b4efdef2bbd9a127aaf129e293a4bc21cf3b65822eb24ff12c22c8a0ae1
+- id: E3
+  kind: observation
+  statement: Mg II k3 redshifts and k2v>k2r asymmetry at jet base indicate upper chromospheric downflows of ~5-10 km/s; Mg II intensity at base up to ~4x quiet Sun.
+  uncertainty: Diagnostic relies on prior radiative-transfer calibration.
+  loc:
+    sec: '3.2'
+    fig: '5'
+    eq: ''
+    page: 3-4
+  quote_sha256: bfee04754824248927e5f959bba84caef8becb3648376ff1cfdd63f6d1ea598e
+- id: E4
+  kind: observation
+  statement: Footpoint is predominantly positive (negative flux two orders weaker); positive flux rises ~9% over 3 h, rises sharply in 10 min before the jet and drops after; clumps merge and separate.
+  uncertainty: Magnetogram resolution ~0.5 arcsec; threshold 5-20 G tested; RMSE from linear trend.
+  loc:
+    sec: 3.3; 4.3
+    fig: '6'
+    eq: ''
+    page: 4, 7
+  quote_sha256: 4046fedc13460a9fae828b236cededc26694ef1c6393edb821f5162a1a443d04
+- id: E5
+  kind: analysis
+  statement: Estimated jet propagation speed ~55 km/s (plane-of-sky lower bound 22 km/s), lifetime ~3.75-4 min, projected length 4.5-5.2 Mm.
+  uncertainty: Seen in only one slit-jaw frame (127 s cadence); triangular geometry assumed.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: 3328270cde3f526cf94f8c037cb70aaed7c163558b22b25f041a90a29d698986
+- id: E6
+  kind: analysis
+  statement: Alfven wave energy flux from non-thermal velocity 34 km/s, density 1.8e-14 g/cm3 and speed 55 km/s is ~1.2 kW/m2, an order of magnitude above 100-200 W/m2 needed for the solar wind.
+  uncertainty: Assumes broadening is Alfvenic and a typical transition-region density.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: '1'
+    page: '7'
+  quote_sha256: 573f21688ae16bf28d276deabe4586a57f1843cb00d92beea657eca42e71e846
+premises:
+- id: P1
+  statement: Transition-region network jets are ubiquitous, rooted at network boundaries, with apparent speeds 80-250 km/s, lifetimes 20-80 s, temperatures up to 1e5 K; coronal-hole jets are longer and faster, attributed to interchange reconnection with open field.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: b25dace845cb6643f23943a60f3cfca50b6869295c2fbb57d5cd08d8783e7f7b
+- id: P2
+  statement: Coronal jets in quiet Sun are driven by flux cancellation leading to mini-filament eruption; simulations show flux emergence can trigger network jets via reconnection.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 94e5d1bbedf682ff6733fb651a6cc392d05e871dcfdcd5fc65e1443124dbc356
+- id: P3
+  statement: It is debated whether jet intensity motions are real mass flows, thermal fronts or waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 9c3ec5a53cff6f1846314a8d2e74340fd0adf41390add8b8de5071ac06c98d6e
+- id: P4
+  statement: Mg II k3 shift and k2 peak asymmetry diagnose chromospheric up/downflows.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 6d05b57ff3d9870a15b35a32ec0834e3aca4f2a7579fa97c80c4f5d8f181e8b8
+- id: P5
+  statement: Bi-directional flows from an energy release site are the setup of explosive events; episodic heating in the middle transition region causes expansion producing transition-region redshifts and coronal blueshifts.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: ''
+    page: 7-8
+  quote_sha256: 75454e4ee9bf0815e9dcc36a30667dbdd2eebca048e4369f131ec66bec710bcb
+- id: P6
+  statement: Small jets can be driven by cancellation of small unresolved opposite-polarity elements against a dominant unipolar field, seen at higher resolution.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: d9842afcd341cd64f6c8ff84d6ed391b1f30d8654fe5f6103329d2b4d3bd3b9d
+- id: P7
+  statement: About 100-200 W/m2 is needed on average to drive the solar wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 9d38199274d93b917bca61bb3c2aa65bfe4c23524d559a5d03485d2203b5b786
+assumptions:
+- id: A1
+  statement: Unresolved non-thermal motions are wavelike (Alfven waves) for the energy flux estimate, with typical TR density 1e10 cm-3.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: '1'
+    page: '7'
+  quote_sha256: d9a7d5ff5396873e80b5773c4ad09f1273ed704d16d443875fa30c4dbcb67b20
+- id: A2
+  statement: Double-Gaussian primary component is background emission and secondary component is the high-speed jet flow.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 9fd2fcbc25bf4d5bd99e5f91287bcd083e3caa2e548776123608e6d84aafe2c2
+- id: A3
+  statement: Energy release site lies between observed up- and downflows, with gas channeled by the magnetic field.
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: fbfc385e9b59c59330c2e96b1a6b758f3ac2ee3a3ea8b041e847d29cc82d7f0b
+- id: A4
+  statement: Triangular geometry combining plane-of-sky and line-of-sight speeds for propagation speed.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: d156baa73a535fb14c7c1d5b99ed81ab23f6640eae4784873248257b65987888
+reasoning:
+- from:
+  - E1
+  - E3
+  - A3
+  - P5
+  to: C1
+  note: Up-flows in TR and down-flows in upper chromosphere bracket the release height at the top of the chromosphere, analogous to explosive events.
+- from:
+  - E4
+  - P2
+  - P6
+  to: C2
+  note: Flux fluctuations and clump merging are suggestive, but no cancellation seen at available resolution, so driver undetermined.
+- from:
+  - E2
+  - E5
+  - P7
+  to: C3
+  note: Supersonic upflows could reach the wind on open field but are too slow by >6x.
+- from:
+  - E2
+  - E6
+  - A1
+  - P7
+  to: C4
+  note: Alfvenic energy flux from broadening exceeds wind requirement; could supply extra acceleration if not dissipated low.
+- from:
+  - E1
+  - E2
+  - A2
+  - P3
+  to: C5
+  note: Persistent spectroscopic blueshifts along spire show real mass flow.
+- from:
+  - C1
+  to: C6
+  note: Speculative link to photospheric field stretching; not observed.
+predictions:
+- id: F1
+  statement: Higher-resolution magnetograms should reveal small opposite-polarity elements cancelling at the footpoint if reconnection drives the jet.
+  discriminates:
+  - magnetic_reconnection
+  - flux_cancellation
+  - flux_emergence
+  observable: high-resolution photospheric magnetic field at jet footpoints
+- id: F2
+  statement: Jet plasma joins the solar wind only if further accelerated (by >= 6x) on open field, e.g. by the Alfvenic energy flux.
+  discriminates:
+  - wave_pressure
+  - mass_energy_advection
+  observable: outflow speeds of jet plasma at higher altitudes
+diagnostics:
+- id: D1
+  quantity: Doppler shift of TR line secondary component vs chromospheric line shift
+  result: TR -13 to -80 km/s upflow, upper chromosphere 5-10 km/s downflow
+  discriminates:
+  - magnetic_reconnection
+  - mass_energy_advection
+  loc:
+    sec: '4.4'
+    fig: 4, 5
+    eq: ''
+    page: '7'
+  quote_sha256: 5832b2622fddf95f4c79b0dc518bf46d8ef15b2018df757a38dc1b6a4895adbf
+- id: D2
+  quantity: non-thermal line width (Si IV)
+  result: up to 45 km/s, average 34 km/s, exceeding typical 20 km/s
+  discriminates:
+  - wave_pressure
+  loc:
+    sec: 3.1; 4.2
+    fig: '4'
+    eq: ''
+    page: 3, 7
+  quote_sha256: 5b74173cdcc0fc9f7086d9029080e0796b94fd1c1956fcb385efab83e0d19f03
+limitations:
+- by: author
+  statement: Single jet seen in only one slit-jaw frame; lifetime and speed poorly constrained.
+- by: author
+  statement: Magnetogram resolution insufficient to identify the driver; non-dominant polarity not seen.
+- by: author
+  statement: Alfvenic energy might dissipate before reaching heights favorable for wind acceleration.
+- by: author
+  statement: Jet inclination unknown, so true speeds cannot be calculated precisely.
+- by: extractor
+  statement: Wave energy flux uses an assumed density and treats propagation speed of the jet as Alfven speed.
+missing:
+- field: simulation
+  reason: not_stated
+overflow: []

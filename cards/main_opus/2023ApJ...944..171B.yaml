@@ -1,0 +1,342 @@
+schema_version: '0.2'
+card_id: 2023ApJ...944..171B
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: footpoints of a coronal bright point (quiet Sun)
+    parameters: ~11 min sequence, >6000 detected on-disk spicules
+  quantitative: false
+  hedge: suggest
+  statement: Spicules at the bright-point footpoints are the chromospheric components of its loops; […] contribute to transient intensity perturbations of the existing bright-point loops.
+  loc:
+    sec: 4.1; 5
+    fig: 5, 6
+    eq: ''
+    page: 8, 15
+  quote_sha256: 4bd46e60ebba41970b1086f500941d19737620460239544127e25c7ff17fdc78
+- id: C2
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: upward_propagation
+    to: wave_unspecified@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coronal bright point loops
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Disturbances propagating along the bright-point loops in coronal channels are linked to rapid spicular dynamics in the chromosphere, likely as propagating coronal disturbances.
+  loc:
+    sec: 4.1; 4.2; 5
+    fig: '6'
+    eq: ''
+    page: 8, 10, 15
+  quote_sha256: 2aec5bf4879d5d5f1ff15f0a6123ba94b869c5c3e7b65af629f492111bdf1bfc
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spicule at bright-point footpoint
+    parameters: propagation speed ~35 km/s; heated to at least 1-2 MK
+  quantitative: true
+  hedge: suggest
+  statement: A twisting spicule at the footpoint is directly correlated with a twist propagating in the overlying loop, with plasma heated to at least 1-2 MK; Alfvenic waves have potential to heat loops but energy flux is not measured.
+  loc:
+    sec: '4.3'
+    fig: '7'
+    eq: ''
+    page: 10-11
+  quote_sha256: 6acb5b426671b699d34295696a274db4ba716a6bdf8ca07d3236b8b127425985
+- id: C4
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: bright-point footpoint
+    parameters: emergence episode with negative flux up to ~4e21 Mx (~300% increase)
+  quantitative: true
+  hedge: suggest
+  statement: The stronger small-scale flux emergence episode reconnected with the dominant polarity, producing quiet-Sun Ellerman bombs and likely enhancing (not generating) nearby spicular activity.
+  loc:
+    sec: 4.4.1; 4.4.2
+    fig: 8, 9, 10
+    eq: ''
+    page: 11-13
+  quote_sha256: 790ed8547be651f298b845eafcd22ead7b9498c2c4a8a3d0f8d24ac8689cc765
+- id: C5
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: bright-point corona above emergence sites
+    parameters: two emergence episodes, second at least 3x weaker
+  quantitative: true
+  hedge: possible
+  statement: 'Coronal response to small-scale emergence is unclear: the stronger episode shows a 17.1 nm increase but ~3% decrease in 19.3/21.1 nm; the weaker episode had no chromospheric or coronal impact.'
+  loc:
+    sec: 4.4.1; 4.4.3; 5
+    fig: 8, 11
+    eq: ''
+    page: 11, 14, 16
+  quote_sha256: ed217b0a98916d9f9504ab9c796b2607d091fd5164221b89c74b6bb8695acaa2
+evidence:
+- id: E1
+  kind: observation
+  statement: Automated detection found 6457 on-disk spicule events (3623 red-shifted, 2834 blue-shifted excursions) in 11 min; their 2D density map matches the orientation and morphology of the bright-point loops and concentrates near the loop footpoints.
+  uncertainty: Dopplergram difference maps not absolute velocities; threshold-based detection with lower length cutoff ~200 km; only part of the bright point (one polarity) in field of view.
+  loc:
+    sec: 3.1; 4.1
+    fig: 2, 5
+    eq: ''
+    page: 4, 8
+  quote_sha256: 3ab376adf8d39add505f31bdea424d129320c2b97de34d05a2426a864d484f49
+- id: E2
+  kind: observation
+  statement: Two example spicules show EUV intensity disturbances propagating in tandem in coronal channels, with TR and coronal emission spatially offset above the cooler chromospheric plasma, indicating multi-thermal plasma reaching at least 1 MK.
+  uncertainty: Representative examples only; visual x-t map correlation; enhanced (unsharp masked, normalised) images do not preserve photometry.
+  loc:
+    sec: '4.2'
+    fig: '6'
+    eq: ''
+    page: 8-10
+  quote_sha256: 148a1288b32bc7af790deb0b1d22634d03f25e92042c51d73502a6f82862fcb9
+- id: E3
+  kind: observation
+  statement: A twisting spicule (Doppler sign changes over ~30 s and ~180 s) propagates at ~35 km/s, consistent with chromospheric Alfven speeds, with co-temporal strong emission in coronal channels.
+  uncertainty: Speed uncertain due to viewing angle; no coronal spectroscopy available.
+  loc:
+    sec: '4.3'
+    fig: '7'
+    eq: ''
+    page: 10-11
+  quote_sha256: a70e8acc65a7e9fdbf06afb000a0d409c408eb4a877983efd97f762b1fe86b84
+- id: E4
+  kind: observation
+  statement: 'Emergence episode 1: negative flux rose ~300% to ~4e21 Mx; chromospheric line-core width light curve rose in tandem; 17.1 nm rose while 19.3 and 21.1 nm decreased by ~3%.'
+  uncertainty: Coronal light curves from a displaced region; repeated with other displaced boxes with similar results.
+  loc:
+    sec: 4.4.1
+    fig: '8'
+    eq: ''
+    page: 11-12
+  quote_sha256: ec221ba75693312b77794d571108a0c54c20c2790e7b70cb0dfb277cd7f16c5d
+- id: E5
+  kind: observation
+  statement: Two quiet-Sun Ellerman bombs (~40 s and ~25 s) with characteristic wing-enhanced spectra occurred at opposite-polarity interfaces during emergence episode 1.
+  uncertainty: Two events.
+  loc:
+    sec: 4.4.2
+    fig: 9, 10
+    eq: ''
+    page: 12-13
+  quote_sha256: 2ef9197b61ee9b6a09da01c386e7d21a0f543da3ce2fc31b60bd91905861c830
+- id: E6
+  kind: observation
+  statement: Emergence episode 2 (~180% flux increase, at least 3x weaker) produced no significant change in spicular activity or coronal light curves and no Ellerman bombs.
+  uncertainty: Single event; checked with several coronal boxes.
+  loc:
+    sec: 4.4.3
+    fig: '11'
+    eq: ''
+    page: '14'
+  quote_sha256: 3f81ff8a3dce6d88d8694a20b32884dcd6fa4111aeb4ea446273c1aa3dba5303
+premises:
+- id: P1
+  statement: Type-II spicules show signatures in TR and coronal passbands, relevant to heating and mass-loading of the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 82167d68e29b20b379ba4e82d146d134934b05301c9609d0d555f201b1d2bf67
+- id: P2
+  statement: Spicules have been found to trigger propagating coronal disturbances (~100 km/s) along coronal strands whose nature (flows or waves) is debated.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 5815c8e99a6e350be7e44c558b5e61a20d94af44e546eba49fecd6e5b4d4f108
+- id: P3
+  statement: Twisting motions of spicules are interpreted as Alfvenic waves that can drive the fast wind and balance coronal energy losses.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 8342e74852132ba68d283969cf1a200e0d6e5778922e0f6742698819e6a62033
+- id: P4
+  statement: Ellerman bombs (including quiet-Sun ones) are markers of small-scale photospheric magnetic reconnection.
+  source: external
+  card_ref: null
+  loc:
+    sec: 4.4.2
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 446f75640e2cc2fd6b13092f8ab24d35ef3708ed0714e6713c15ffdc92fabd7b
+- id: P5
+  statement: Simulations suggest spicule-related processes may supply the mass and energy flux needed to sustain coronal radiative and conductive losses.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: d7d0a8581ad65a2f11582b8c60e69e61af28498ef43bad86c25dcac15c1d5411
+- id: P6
+  statement: Earlier bright-point studies found coronal enhancements preceding chromospheric/TR ones, implying heating in the corona then conduction downward.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 7948c096e3102712b94eef91c721407911f1ffc26fb1e8376676bed428003b7d
+assumptions:
+- id: A1
+  statement: Spatial offsets between […] imply coronal-channel emission is from hot ions, not cool O V contributions.
+  loc:
+    sec: '4.2'
+    fig: '6'
+    eq: ''
+    page: '10'
+  quote_sha256: 5e74bbefedb1956c832cc434081e4f443e16304a2811b60ea5746beb2efc7f3f
+- id: A2
+  statement: Morphological similarity between spicule density and coronal loops implies spicules trace coronal field lines and are the chromospheric part of the loops.
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: ''
+    page: '8'
+  quote_sha256: 3b8a350a4a16ec92d5f9bde40a5c3b97ba111cee074b48d21dcda24adc62f41e
+- id: A3
+  statement: Line-core width enhancement is used as a proxy for spicular activity.
+  loc:
+    sec: 4.4.1
+    fig: '8'
+    eq: ''
+    page: '11'
+  quote_sha256: 88b988673c20356c92f3f23bb0c9c2ec25815f5353e385ffd64ce999aab0eabf
+reasoning:
+- from:
+  - E1
+  - A2
+  - P1
+  to: C1
+  note: Spatial and orientational match of spicules with loops plus known TR/coronal signatures of spicules imply they feed heated plasma into loops.
+- from:
+  - E2
+  - A1
+  - P2
+  to: C2
+  note: Co-temporal propagating EUV disturbances above spicules with multi-thermal offsets interpreted as spicule-driven coronal disturbances.
+- from:
+  - E3
+  - P3
+  to: C3
+  note: Twist propagation speed matching Alfven speed and co-temporal coronal emission interpreted as Alfvenic twist propagating into loop.
+- from:
+  - E4
+  - E5
+  - P4
+  to: C4
+  note: Ellerman bombs mark reconnection of emerging flux; line-core width rises with emergence, read as enhanced spicular activity.
+- from:
+  - E4
+  - E6
+  to: C5
+  note: Mixed and absent coronal responses leave the coronal effect of small-scale emergence undetermined; weak emergence has no impact.
+predictions:
+- id: F1
+  statement: Statistical coordinated chromospheric and higher-resolution coronal observations are needed to determine whether the coronal contribution of spicules depends on photospheric field strength.
+  discriminates:
+  - mass_energy_advection
+  observable: spicule coronal contribution vs photospheric field strength
+diagnostics:
+- id: D1
+  quantity: Doppler shift sign reversal (twist) and propagation speed
+  result: ~35 km/s, consistent with chromospheric Alfven speed
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '4.3'
+    fig: '7'
+    eq: ''
+    page: '11'
+  quote_sha256: dfffb5a5950e37324783030bb0dcb33b4db2498fc4395e5b659459ae6897430e
+- id: D2
+  quantity: spatial offset of emission between chromospheric, TR and coronal channels
+  result: TR and coronal emission lie above cooler chromospheric plasma; multi-thermal spicules up to >=1 MK
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: '4.2'
+    fig: '6'
+    eq: ''
+    page: '9'
+  quote_sha256: d48ae1c29068ac8c5fd6d5e0f8c0fbd7795582aa44918432028300a5d87e3a53
+limitations:
+- by: author
+  statement: A direct spicule-heating connection requires high-resolution simulations combined with spectroscopy of the bright point.
+- by: author
+  statement: Coronal twist propagation analysis needs coronal spectroscopy not available here; Alfvenic wave energy flux and modes poorly captured.
+- by: author
+  statement: Only one polarity of the bright point was in the field of view.
+- by: author
+  statement: Small-scale emergence identification is difficult; polarimetry at 0.2 arcsec or better is needed.
+- by: author
+  statement: Image enhancement (MGN) does not preserve photometric accuracy.
+- by: extractor
+  statement: No energy flux or mass flux estimates; ~11 min sequence and a few representative examples.
+missing: []
+overflow: []

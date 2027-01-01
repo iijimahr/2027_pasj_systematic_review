@@ -1,0 +1,231 @@
+blind_id: Kf085efefd5
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: polar coronal hole, super-radially open flux tube
+    parameters: transverse footpoint rms 0.7 km/s, periods 20 s - 30 min, P ~ nu^-1
+  quantitative: true
+  hedge: assert
+  statement: Transverse granular footpoint motions generate outgoing low-frequency Alfven waves; about 85% of the energy flux is lost (largely reflected) in the chromosphere, and ~15% (~5e5 erg cm^-2 s^-1) enters the corona, satisfying the coronal hole energy budget.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal hole corona and inner wind
+    parameters: <dvA+>/cS >= 1 at r >= 2 Rs; slow waves nonlinear at r ~ 3 Rs
+  quantitative: true
+  hedge: assert
+  statement: Amplified Alfven waves whose magnetic pressure exceeds gas pressure nonlinearly excite longitudinal slow waves, which steepen and dissipate in shocks; this is the key mechanism heating the plasma.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: fast solar wind from coronal holes, to 0.3 AU
+    parameters: 1-D MHD, quasi-steady after ~1800 min
+  quantitative: true
+  hedge: assert
+  statement: Transfer of energy and momentum flux of outgoing Alfven waves heats an initially cool static atmosphere to 1e6 K and drives a transonic wind reaching ~800 km/s at 0.3 AU.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Incoming Alfven waves are generated in the corona by reflection off density fluctuations from slow waves, and contribute to dissipation by nonlinear wave-wave interaction.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: corona
+    parameters: weak nonlinearity <dvA+>/vA ~ 0.1
+  quantitative: false
+  hedge: assert
+  statement: Fast MHD shocks from direct steepening of linearly polarized Alfven waves also contribute but are less efficient than slow-wave shocks because of weak nonlinearity.
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region / coronal base
+    parameters: TR settles at ~4000 km
+  quantitative: true
+  hedge: assert
+  statement: Once heated, mass is supplied to the corona mainly by chromospheric evaporation driven by downward thermal conduction, raising coronal density by two orders of magnitude.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Starting from static 1e4 K atmosphere, the plasma is steadily heated to 1e6 K and flows out as a transonic wind with vr ~ 800 km/s at 0.3 AU after ~1800 min; sonic point ~2.5 Rs, Alfven point ~24 Rs.
+  uncertainty: 1-D MHD; results averaged over 3 min
+- id: E2
+  kind: simulation
+  statement: Proton flux at 0.3 AU (2 +/- 0.5)e9 cm^-2 s^-1, i.e. (1.8 +/- 0.5)e8 at 1 AU, consistent with observed high-speed streams.
+  uncertainty: ±0.5 quoted; scaled with r^-2
+- id: E3
+  kind: simulation
+  statement: Outflow speed, electron temperature, density and transverse velocity amplitude profiles compared with multiple remote-sensing and interplanetary scintillation observations of polar fast wind show agreement; observed speed near 10 Rs exceeds model.
+  uncertainty: discrepancy near 10 Rs possibly reflects wave phenomena rather than outflow
+- id: E4
+  kind: simulation
+  statement: Wave action constant Sc of outgoing Alfven waves drops to ~1e-3 of initial value at outer boundary; sizable reflection below coronal base where Alfven speed scale (<1e5 km) is comparable to wavelength (1e4-1e6 km).
+  uncertainty: time-averaged over 30 min
+- id: E5
+  kind: simulation
+  statement: 'Normalized amplitudes: <dvA+>/cS >= 1 beyond 2 Rs while <dvA+>/vA ~ 0.1; slow wave amplitude <dvS+>/cS ~ 1 at r ~ 3 Rs.'
+  uncertainty: ''
+premises:
+- id: P1
+  statement: Energy source for heating and wind acceleration is believed to be surface convection, lifted through magnetic fields.
+  source: external
+- id: P2
+  statement: High-frequency ion cyclotron waves from reconnection may heat heavy ions but have difficulty heating protons.
+  source: external
+- id: P3
+  statement: Coronal hole energy budget requirement (~5e5 erg cm^-2 s^-1).
+  source: external
+- id: P4
+  statement: Alfven waves whose pressure exceeds gas pressure excite longitudinal slow waves (nonlinear coupling).
+  source: external
+- id: P5
+  statement: Observed photospheric transverse velocity amplitude ~1 km/s.
+  source: external
+assumptions:
+- id: A1
+  statement: 1-D super-radially open flux tube from photosphere to 65 Rs with two-step expansion (factor 30 at 1.01 Rs, 2.5 at 1.2 Rs); photospheric Br = 161 G.
+- id: A2
+  statement: Transverse footpoint fluctuations with P(nu) ~ nu^-1 between 6e-4 and 0.05 Hz, rms 0.7 km/s.
+- id: A3
+  statement: Ideal MHD with radiative cooling and thermal conduction, no ad hoc heating; outgoing boundary condition at outer edge.
+- id: A4
+  statement: Initial atmosphere static and cool at 1e4 K (no corona or wind initially).
+- id: A5
+  statement: Single-fluid MHD; only low-frequency (<~0.1 Hz) waves considered, not ion cyclotron waves.
+reasoning:
+- from:
+  - P1
+  - P5
+  - A1
+  - A2
+  - E4
+  - P3
+  to: C1
+  note: Driven waves partly reflected by steep density gradient; transmitted ~15% compared with coronal hole budget.
+- from:
+  - P4
+  - E5
+  - A3
+  to: C2
+  note: Alfven amplitude growth makes wave pressure exceed gas pressure, slow waves become nonlinear ~3 Rs and dissipate as shocks.
+- from:
+  - A4
+  - E1
+  - E2
+  - E3
+  to: C3
+  note: Self-consistent forward simulation from cool static state yields corona and fast wind matching observations.
+- from:
+  - E4
+  to: C4
+  note: Decomposition into outgoing/incoming Alfven waves shows incoming component in corona.
+- from:
+  - E5
+  to: C5
+  note: Weak nonlinearity dvA/vA ~ 0.1 limits fast-shock heating.
+- from:
+  - E1
+  - A3
+  to: C6
+  note: Inward shift of TR and density increase attributed to conduction-driven evaporation.
+predictions:
+- id: F1
+  statement: Longitudinal (compressive) fluctuations should exist in the solar wind plasma, testable by in situ measurements inside ~45 and ~4 Rs.
+  discriminates:
+  - shock_dissipation
+  - wave_pressure
+  observable: longitudinal density/velocity fluctuations in situ near the Sun
+diagnostics:
+- id: D1
+  quantity: nonthermal line broadening / transverse velocity amplitude vs height
+  result: simulated <dv_perp> compared with spectroscopic nonthermal broadening and IPS transverse fluctuations
+  discriminates:
+  - upward_propagation
+- id: D2
+  quantity: proton flux at 1 AU
+  result: (1.8 +/- 0.5)e8 cm^-2 s^-1 consistent with high-speed streams
+  discriminates:
+  - chromospheric_evaporation
+  - thermal_pressure_acceleration
+limitations:
+- by: author
+  statement: 1-D MHD approximation; shock dissipation tends to be overestimated because shocks are not diluted by geometrical expansion.
+- by: author
+  statement: Multidimensional dissipation (turbulent cascade, phase mixing) not included; waves may dissipate through other paths.
+- by: author
+  statement: Observed wind speed near 10 Rs exceeds the model result.
+- by: extractor
+  statement: Ion cyclotron and kinetic processes excluded by construction; heavy-ion heating not addressed.
+missing:
+- field: evidence (new observation)
+  reason: not_stated
+overflow: []

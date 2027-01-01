@@ -1,0 +1,207 @@
+blind_id: Kc7ed1596ed
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: quiet Sun emerging flux region (later an active region), solar minimum
+    parameters: T ~2.5 MK; heating requirement 1.37e25 erg/s; 246 s observation
+  quantitative: true
+  hedge: assert
+  statement: For the emerging flux region, all upper limits on non-thermal electron power lie below the heating requirement, so any non-thermal component cannot account for the observed heating.
+- id: C2
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: quiet Sun X-ray bright point (BP1)
+    parameters: heating requirement 5.02e24 erg/s; 540 s
+  quantitative: true
+  hedge: suggest
+  statement: For the brighter bright point, the largest non-thermal upper limits are about an order of magnitude below the heating requirement; even with a filling factor below 1 it is at best at the limit of non-thermal heating.
+- id: C3
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: compact quiet Sun bright point (BP2)
+    parameters: heating requirement 1.52e24 erg/s; near mono-energetic spectrum, Ec ~3 keV
+  quantitative: true
+  hedge: possible
+  statement: For a compact bright point, non-thermal upper limits are only slightly below the heating requirement for a nearly mono-energetic spectrum near 3 keV, so non-thermal heating is marginally possible.
+- id: C4
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: short-lived quiet Sun jet
+    parameters: heating requirement 6.18e22 erg/s; delta = 5,7,9 and mono-energetic; Ec 3-6 keV
+  quantitative: true
+  hedge: possible
+  statement: The jet could be powered by accelerated electrons only if their distribution were very steep, almost mono-energetic, with a low-energy cutoff between 3 and 4 keV.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: quiet Sun features (EFR, bright points, QS loops, jet, decayed AR loop)
+    parameters: T 2.0-3.2 MK from isothermal fits; DEM peaks log T ~5.7 and 6.1-6.2
+  quantitative: true
+  hedge: assert
+  statement: Quiet Sun features show no evidence of high-temperature (>4-5 MK) or non-thermal components; their emission is effectively isothermal at 2-3 MK, constraining weak flare-like heating events.
+evidence:
+- id: E1
+  kind: observation
+  statement: Hard X-ray isothermal fits of seven quiet Sun features give temperatures 2.0-3.2 MK and emission measures ~1e43-1e45 cm^-3, with no higher-temperature or non-thermal component required.
+  uncertainty: Temperature errors ~0.01-0.4 MK; low counts, ~100 s pointings; Cash statistics; fitted 2.2-~4 keV
+- id: E2
+  kind: analysis
+  statement: Combined hard X-ray, soft X-ray and EUV DEMs show two peaks (log T ~5.7 and 6.1-6.2) and fall off rapidly, with virtually no emission above 4 MK; EUV-only DEMs are less constrained at high T.
+  uncertainty: 20% systematic error on all fluxes plus NuSTAR shot noise; soft X-ray response multiplied by 2
+- id: E3
+  kind: analysis
+  statement: 'Emerging flux region: thermal energy 3.37e27 erg, heating power 1.37e25 erg/s; all non-thermal upper limits are smaller, by about an order of magnitude even with reduced area.'
+  uncertainty: Volume from A^(3/2) without filling factor (upper limit on thermal energy)
+- id: E4
+  kind: analysis
+  statement: 'Bright points: BP1 thermal energy 2.71e27 erg, heating power 5.02e24 erg/s; BP2 thermal energy 3.71e26 erg, heating power 1.52e24 erg/s, with upper limits only slightly lower for a near mono-energetic spectrum.'
+  uncertainty: Filling factor < 1 or smaller area would lower the requirement
+- id: E5
+  kind: analysis
+  statement: 'Jet: T 2.60 MK, EM 8.86e43 cm^-3, thermal energy 3.26e25 erg, heating requirement 6.18e22 erg/s; non-thermal upper limits exceed this only for mono-energetic or very steep spectra with Ec 3-4 keV.'
+  uncertainty: Upper limits shown with ±1 sigma from 1000 Monte Carlo realisations; requirement range from T and EM errors
+- id: E6
+  kind: observation
+  statement: Hard X-ray emission measures track soft X-ray lightcurves (e.g., BP1 EM rises by ~4x between orbits while EUV brightens ~1.2x and soft X-rays ~2x); an EFR sub-region shows a soft X-ray peak followed by an EUV peak.
+  uncertainty: Only two orbits; sparse ~100 s sampling
+premises:
+- id: P1
+  statement: Coronal heating may be due to many small-scale energy release events; if these are weaker versions of flares, they should produce a hard X-ray signature.
+  source: external
+- id: P2
+  statement: Coronal bright points can result from bipolar flux emergence and are linked to coronal heating; earlier EUV/soft X-ray studies found temperatures of ~1-3.4 MK.
+  source: external
+- id: P3
+  statement: Earlier full-disk hard X-ray instruments gave only upper limits for quiet Sun emission.
+  source: external
+- id: P4
+  statement: Thick-target non-thermal power above a low-energy cutoff follows from the power-law index, cutoff energy and total electron flux.
+  source: external
+- id: P5
+  statement: EUV-only DEMs can produce erroneous high-temperature components that are removed when hard X-ray data are included.
+  source: external
+assumptions:
+- id: A1
+  statement: Thermal energy estimated with volume = area^(3/2) and no filling factor, making it an upper limit; heating requirement = thermal energy divided by observation time.
+- id: A2
+  statement: 'Non-thermal component consistent with null detection: synthetic spectra within Poisson errors 2-4 keV and fewer than 4 counts above 4 keV (2 sigma).'
+- id: A3
+  statement: Coronal abundances are assumed in the thermal spectral model.
+- id: A4
+  statement: Soft X-ray temperature responses multiplied by 2 to reduce DEM residuals, following earlier practice.
+reasoning:
+- from:
+  - P1
+  - P4
+  - E3
+  - A1
+  - A2
+  to: C1
+  note: Non-thermal upper limits below heating requirement imply beam heating cannot supply the EFR.
+- from:
+  - P4
+  - E4
+  - A1
+  - A2
+  to: C2
+  note: Upper limits an order of magnitude below the requirement for BP1.
+- from:
+  - P4
+  - E4
+  - A1
+  - A2
+  to: C3
+  note: Upper limits only slightly below requirement for BP2; filling factor could close the gap.
+- from:
+  - P4
+  - E5
+  - A1
+  - A2
+  to: C4
+  note: Only steep / mono-energetic spectra with Ec 3-4 keV reach the requirement.
+- from:
+  - P1
+  - P2
+  - P3
+  - P5
+  - E1
+  - E2
+  to: C5
+  note: Isothermal 2-3 MK fits and DEM fall-off show no hot or non-thermal component expected from flare-like events.
+predictions:
+- id: F1
+  statement: Hot or non-thermal components would be detectable only if relatively strong, or in longer-duration observations of non-transient features (dwell observations).
+  discriminates:
+  - beam_heating
+  - magnetic_reconnection
+  observable: hard X-ray spectra above ~4 keV from long dwell observations
+diagnostics:
+- id: D1
+  quantity: hard X-ray non-thermal upper limit vs thermal heating requirement
+  result: below requirement for EFR and BP1; marginal for BP2; only mono-energetic Ec 3-4 keV for jet
+  discriminates:
+  - beam_heating
+- id: D2
+  quantity: DEM high-temperature tail (>4 MK)
+  result: virtually no emission above 4 MK in all features
+  discriminates:
+  - magnetic_reconnection
+  - beam_heating
+limitations:
+- by: author
+  statement: Faint hot or non-thermal components could be missed due to the short ~100 s pointings and limited detector throughput.
+- by: author
+  statement: Area/volume may be overestimated and no filling factor is used, which affects the heating requirement.
+- by: author
+  statement: EUV channels lack peak sensitivity at 2-3 MK, so EUV lightcurves can disagree with X-ray behaviour.
+- by: author
+  statement: The decayed active region loop could be fit at only one time; NuSTAR fits restricted to ~2.2-4 keV.
+- by: extractor
+  statement: Only beam heating by accelerated electrons is tested; other heating mechanisms (waves, direct dissipation) are not constrained by this analysis.
+missing:
+- field: predictions (quantitative)
+  reason: not_stated
+overflow: []

@@ -1,0 +1,195 @@
+blind_id: K86e5752eee
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: upper corona, sub-Alfvenic wind at ~9.9 Rsun, connected to low-latitude coronal hole
+    parameters: 3.1-3.2 mHz peaks, ~35 min wave trains, two events
+  quantitative: true
+  hedge: assert
+  statement: 'In situ magnetic-field spectra at ~9.9 solar radii show statistically significant (~6 sigma) 3.1-3.2 mHz peaks, appearing as large-amplitude, outward-propagating, spherically polarized Alfvenic wave trains of ~35 min: […] corona.'
+- id: C2
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: photosphere to primordial solar wind, coronal hole
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Global solar (p-mode) oscillations can survive passage through the corona and reach the primordial solar wind, where they may potentially influence it.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: lower corona to near the Alfven surface
+    parameters: propagation time <~2 h; spacecraft radial speed ~8.4 km/s vs Vr+VA ~915 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Propagation time from the lower corona to the spacecraft is likely too short for nonlinear effects to shift wave frequencies, so the spectrum measured near the Alfven surface maps directly to the lower-corona spectrum.
+- id: C4
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: photosphere vs spacecraft at ~9.9 Rsun
+    parameters: wave-train duration ~35 min; 3.5 deg Carrington longitude; expansion factor ~3
+  quantitative: true
+  hedge: suggest
+  statement: Wave-train duration (~35 min) and spatial extent (~3.5 deg longitude) are consistent with photospheric 5-minute wave packets (~30 min, ~1.8 deg coherence) after a typical super-radial expansion, supporting a p-mode origin.
+evidence:
+- id: E1
+  kind: observation
+  statement: Survey of all perihelion passes (+/- 7 days) of encounters 1-24 yields two prominent events, both near ~9.9 Rsun in the final orbits, with rectified trace magnetic PSD peaks at 3.2 and 3.1 mHz at 5.8 and 6.2 sigma.
+  uncertainty: Significance relative to mean and std of P(f)f in band holding central 50% of energy; two events only.
+- id: E2
+  kind: observation
+  statement: During the event the wind was deeply sub-Alfvenic (MA <~ 0.5), |B| nearly constant, cross helicity near unity and plasma beta very low, indicating outward-propagating Alfven waves sampled inside the corona.
+  uncertainty: Mass density underestimated ~6-8% by neglecting alphas; stated to have minimal impact.
+- id: E3
+  kind: analysis
+  statement: The 5-minute peak sits at the low-frequency end of a 1/f plateau extending to ~20 mHz; the midpoint of the central 50% energy band is 105 s, consistent with a ~2-minute energy concentration near the Alfven surface.
+  uncertainty: Not stated.
+- id: E4
+  kind: observation
+  statement: 5-minute energy concentrated in three wave packets, mostly in the normal (out-of-ecliptic) component; a quasi-monochromatic train during 11:20-11:55 resembles photospheric line-of-sight velocity oscillations; B and V components strongly correlated with constant |B| (spherical polarization).
+  uncertainty: Most total fluctuation energy is in a large switchback near 10:30 at ~1e-2 Hz, not in the 5-minute band.
+- id: E5
+  kind: analysis
+  statement: Frequency-dependent cross helicity confirms high Alfvenicity at frequencies holding most fluctuation energy, including the 5-minute band.
+  uncertainty: Not stated.
+- id: E6
+  kind: analysis
+  statement: Both wave trains last ~35 min while the spacecraft crosses ~3.5 deg Carrington longitude; photospheric 5-minute packets stay in phase over ~0.5 arcmin (~1.8 deg); with expansion factor ~3, the extent falls within the coherence range.
+  uncertainty: Order-of-magnitude comparison; expansion factor taken as typical.
+- id: E7
+  kind: analysis
+  statement: Potential-field source-surface mapping connects the spacecraft in both events to a low-latitude coronal hole in the southern hemisphere.
+  uncertainty: Source surface 2.5 Rsun, wind speed +/- 80 km/s.
+premises:
+- id: P1
+  statement: 'Photospheric 5-minute oscillations are p-modes: sound waves trapped in the convection zone; packets with ~296 s period, ~30 min lifetime, in phase over ~0.5 arcmin.'
+  source: external
+- id: P2
+  statement: 'Double-mode conversion: sound waves convert to fast modes at the chromospheric canopy, then couple to Alfven modes higher up, possibly transferring up to 30% of p-mode energy flux into the lower corona.'
+  source: external
+- id: P3
+  statement: Dominant fluctuations in the fast wind are incompressible Alfven waves; 5-minute oscillations are observed in chromosphere and corona, but solar-wind evidence was inconclusive.
+  source: external
+- id: P4
+  statement: Near the Alfven surface the 1/f range is usually absent and Alfven-wave energy concentrates around a 2-minute period, thought to reflect the lower-corona spectrum; remote sensing below 1.2 Rsun shows 5- and 2-minute peaks.
+  source: external
+- id: P5
+  statement: Wave energy at 1 AU is spread evenly in log frequency (1/f range) and shifts to higher frequency closer to the Sun, i.e. nonlinear evolution can hide 5-minute signals.
+  source: external
+- id: P6
+  statement: Sub-Alfvenic wind (MA < 1) means the spacecraft samples the solar corona.
+  source: external
+assumptions:
+- id: A1
+  statement: Spacecraft radial speed negligible vs Alfven group speed, so observed frequency equals launch frequency in the static solar frame if nonlinear effects are insignificant.
+- id: A2
+  statement: Observed temporal signal is not a perpendicular Doppler-shifted spatial structure, because it is highly Alfvenic and concentrated in one component.
+- id: A3
+  statement: Typical super-radial expansion factor ~3 from photosphere to coronal base.
+- id: A4
+  statement: Electron density used as proxy for proton density (alphas neglected); only affects cross helicity and beta.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E4
+  - E5
+  - P6
+  - A2
+  to: C1
+  note: Significant spectral peak in a sub-Alfvenic, highly Alfvenic interval, polarized in one component, identifies 5-min Alfven wave trains in the corona.
+- from:
+  - C1
+  - C4
+  - P1
+  - P2
+  - P3
+  to: C2
+  note: Detection plus p-mode-like duration/coherence implies global oscillations reach the wind; conversion route is cited, not tested.
+- from:
+  - A1
+  - P4
+  - P5
+  - E3
+  to: C3
+  note: Short propagation time and consistency with 2-min concentration argue spectra preserved from lower corona.
+- from:
+  - E6
+  - P1
+  - A3
+  - E7
+  to: C4
+  note: Duration and angular extent compared with photospheric packet properties.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: Cross helicity (Alfvenicity), time- and frequency-resolved
+  result: '|sigma_c| ~ 1, highly Alfvenic in the 5-minute band'
+  discriminates: []
+- id: D2
+  quantity: Spectral peak frequency and significance in rectified magnetic PSD
+  result: 3.2 mHz (5.8 sigma) and 3.1 mHz (6.2 sigma), matching photospheric ~3.3 mHz p-mode period
+  discriminates: []
+- id: D3
+  quantity: Component distribution of fluctuation power (Br, Bt, Bn) and |B| constancy
+  result: Power concentrated in Bn with constant |B| (spherical polarization), argued against perpendicular Doppler-shifted structures
+  discriminates: []
+- id: D4
+  quantity: Alfven Mach number and plasma beta
+  result: 'MA <~ 0.5, very low beta: spacecraft inside the corona'
+  discriminates: []
+limitations:
+- by: author
+  statement: Most fluctuation energy in the interval resides in a large switchback near 1e-2 Hz, not in the 5-minute band.
+- by: author
+  statement: Mass density underestimated by ~6-8% by neglecting alphas (minimal impact on cross helicity).
+- by: extractor
+  statement: Only two events from 24 encounters; energy flux of the 5-minute waves and their contribution to heating or acceleration are not quantified, so 'potentially influence' is untested.
+- by: extractor
+  statement: The photosphere-to-corona conversion route (double-mode conversion) is cited, not tested; direct footpoint link is not established beyond duration and coherence-scale consistency.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

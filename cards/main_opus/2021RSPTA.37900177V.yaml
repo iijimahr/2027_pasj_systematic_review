@@ -1,0 +1,379 @@
+schema_version: '0.2'
+card_id: 2021RSPTA.37900177V
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun near-surface layers (network-like and internetwork-like)
+    parameters: kh ~4 rad/Mm, nu ~2 mHz; 100 G vertical or horizontal initial field, or no field
+  quantitative: true
+  hedge: assert
+  statement: '[…] internal gravity waves, independent of the magnetic properties of the model.'
+  loc:
+    sec: '4'
+    fig: 5, 6, 7
+    eq: ''
+    page: 11-12
+  quote_sha256: 878c4aec5674523a3bed8849781b23b3384162d2dfa8146705a00d3d31bac7c3
+- id: C2
+  process:
+  - from: gravity_wave@photosphere
+    arrow: wave_reflection
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: network-like region, predominantly vertical field
+    parameters: above z ~0.4-0.5 Mm (beta=1 layer)
+  quantitative: true
+  hedge: assert
+  statement: Above about 0.4-0.5 Mm, internal gravity waves in a predominantly vertical field are reflected downward and their energy transport becomes downward.
+  loc:
+    sec: 3(a); 3(b); 4
+    fig: 6, 7
+    eq: ''
+    page: 8-9, 12
+  quote_sha256: b0606a1d2a31cb7e903a437c2ab321afc88587e85bcea8e0cbf5dba9dcf1baff
+- id: C3
+  process:
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: internetwork-like region, predominantly horizontal field; also field-free
+    parameters: upward energy flux up to ~0.9 Mm
+  quantitative: true
+  hedge: suggest
+  statement: In predominantly horizontal fields (as in the field-free case) internal gravity waves propagate upward and may transport energy to higher layers up to ~0.9 Mm.
+  loc:
+    sec: 3(b); 4
+    fig: '7'
+    eq: ''
+    page: '9'
+  quote_sha256: 4913e0fc17ae61a18826c9023648da63f672570f2ee0e6960017873e2c14429a
+- id: C4
+  process:
+  - from: gravity_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: internetwork-like region with horizontal fields
+    parameters: nonlinearity parameter zeta/N larger at higher layers in horizontal-field model
+  quantitative: false
+  hedge: possible
+  statement: Wave breaking may be a possible way for internal gravity waves to dissipate energy where fields are predominantly horizontal, so they may contribute significantly to heating internetwork chromospheric layers and relate to UV brightness fluctuations.
+  loc:
+    sec: Abstract; 3(c); 4
+    fig: '8'
+    eq: '3.1'
+    page: 1, 11-12
+  quote_sha256: 1607539c4d075ff459ca81e9ba6fb4b04542856d096e2de20812d5df06cc7cd3
+- id: C5
+  process:
+  - from: gravity_wave@photosphere
+    arrow: wave_reflection
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: network-like regions with vertical fields
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Where vertical fields dominate, internal gravity waves reflect before reaching wave-breaking heights and may play only a minor role in heating the upper layers.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 4e03c8ea36047280299bfd0a96aac8aaf770178e8e84d325564209eb7a230062
+- id: C6
+  process:
+  - from: gravity_wave@photosphere
+    arrow: mode_conversion
+    to: wave_unspecified@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: low plasma-beta layers above beta=1
+    parameters: field inclination
+  quantitative: false
+  hedge: suggest
+  statement: The divergence between magnetic models above the beta=1 layer indicates mode coupling that depends on field inclination; below it wave dynamics are governed by thermodynamics.
+  loc:
+    sec: 3(a)
+    fig: 3, 6
+    eq: ''
+    page: '9'
+  quote_sha256: 3cfa6bbd6e3fc67123e667c159b891db47545ea76ac25e83167f6597c420648f
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Three 3D radiation-MHD simulations of near-surface convection and atmosphere (38.4x38.4x2.8 Mm, 480x480x120, ~1.3 Mm above tau=1): field-free, 100 G vertical, 100 G horizontal; 4 h at 30 s cadence; stable radiative output.'
+  uncertainty: Horizontal resolution 80 km; top boundary ~1.3 Mm.
+  loc:
+    sec: 2(a)
+    fig: 1, 2, 3
+    eq: ''
+    page: 3-4
+  quote_sha256: 4ac50339e85796f1c61ae6ec1d51ba4c17b56eeb57401461162e3b749b2026e4
+- id: E2
+  kind: simulation
+  statement: Vertical-field model has >0.75 of flux vertical above z=0 and 10-20% area with >1 kG at 0-0.5 Mm; horizontal-field model has <40% vertical flux and <6% area with >1 kG.
+  uncertainty: Top/bottom boundary conditions force field orientation near boundaries.
+  loc:
+    sec: 2(a)
+    fig: '4'
+    eq: ''
+    page: 5-6
+  quote_sha256: f4e16696608842de3b62d7b5940a9cb0342d371941c3e14c2386647a61b66205
+- id: E3
+  kind: analysis
+  statement: Near the surface (100-120 km), all models show downward phase propagation below the gravity-wave propagation boundary with upward energy transport, i.e., similar internal gravity wave emission.
+  uncertainty: Coherence shading shown; no numeric error.
+  loc:
+    sec: 3(a)
+    fig: '5'
+    eq: ''
+    page: '7'
+  quote_sha256: ccc52a185bca602c87e5b5ab9cf4e52a742bf4d288eba878449983bf6791c2a3
+- id: E4
+  kind: analysis
+  statement: 'Velocity phase differences at kh~4 rad/Mm, 2 mHz: negative up to 0.4 Mm in all models; from 0.4 Mm reference, field-free and horizontal stay negative (upward) while vertical becomes positive (downward).'
+  uncertainty: 90% confidence bounds; from z=0 reference, magnetic-model phases unreliable beyond 0.4 Mm and coherence below zero-coherence threshold above 0.4 Mm.
+  loc:
+    sec: 3(a)
+    fig: '6'
+    eq: ''
+    page: '8'
+  quote_sha256: 47d29c7132b3ceaa96eabdbd2bac5a93355f7ef7734a6c5049199cb5741ed35c
+- id: E5
+  kind: analysis
+  statement: Mechanical (pressure-velocity) energy flux at 2 mHz is upward to ~0.5 Mm in all models; field-free and horizontal stay upward to ~0.9 Mm; vertical becomes downward above 0.5 Mm. Behavior above ~0.8 Mm unexplained in all models.
+  uncertainty: Results above 1 Mm not interpreted (coherence below 95% threshold); linear analysis may break down.
+  loc:
+    sec: 3(b)
+    fig: '7'
+    eq: ''
+    page: 9-10
+  quote_sha256: 4df34bea78ebee9abacdacc5c1200cdad28951e8a7e81747d9c47a933e3e4cb7
+- id: E6
+  kind: analysis
+  statement: Nonlinearity parameter (vorticity over Brunt-Vaisala frequency) is below unity for most of the atmosphere but larger at higher layers in the horizontal-field model, which also has lower Brunt-Vaisala frequency.
+  uncertainty: Mean fluid vorticity used as proxy for wave vorticity; coarse resolution underestimates vorticity; no temperature difference found.
+  loc:
+    sec: 3(c)
+    fig: '8'
+    eq: '3.1'
+    page: 10-11
+  quote_sha256: 825cc1d8d25d263e625319c87bea34d4e03e81fd580fdad85c17b1fa3bd4c17a
+premises:
+- id: P1
+  statement: Internal gravity waves are mainly driven by convective updrafts penetrating into the stably stratified atmosphere and contribute significantly to the lower-atmosphere wave energy flux.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 765e88d2d7041b169728c5eac197684cc25d6a16f09507acac7faf11ebe2fcdf
+- id: P2
+  statement: Low-frequency UV brightness fluctuations in the internetwork low chromosphere are believed to be caused by dissipating internal gravity waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: a4f583a7e4cfe18af27e31e7257b5dce81c78aac9841237bc8c90bb5511f2f27
+- id: P3
+  statement: In highly inclined fields gravity waves convert to upward acoustic or Alfvenic waves; in vertical fields they are reflected.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 951c91ad2e91155df6a77b13045ac4d128d2f3e4ba47ed421aa7a1a7b7c91ac8
+- id: P4
+  statement: Network fields are predominantly vertical flux concentrations; internetwork fields are weaker and predominantly horizontal, with flattened low-lying loops.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 2(a)
+    fig: ''
+    eq: ''
+    page: 2, 6
+  quote_sha256: 1d65b3946969124783c03ed2621e77351885d587287c99ba07c969aedea38535
+- id: P5
+  statement: Strong background flow can cause nonlinear breaking of gravity waves; stability judged by wave vorticity relative to the Brunt-Vaisala frequency.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3(c)
+    fig: ''
+    eq: '3.1'
+    page: '10'
+  quote_sha256: 79ca716d304dfb2686e11f5cdf01bb30e5a1664daa11d3c219340bba9b1990ee
+- id: P6
+  statement: For gravity waves, energy transport is opposite to the vertical phase propagation.
+  source: general
+  card_ref: null
+  loc:
+    sec: 3(a)
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 9b5e50442e1de4ff353ede1d4325f8a53dd41f9ff18cace38435f7c3df9d2f5b
+assumptions:
+- id: A1
+  statement: Homogeneous 100 G vertical and horizontal initial fields represent network-like and internetwork-like regions.
+  loc:
+    sec: 2(a)
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: f302b149e6936ff3bc8f6a8ec9e3450988f03d58e73d34c1aa2590566ab6b29f
+- id: A2
+  statement: Mean fluid vorticity is used as a proxy for wave vorticity in the breaking criterion.
+  loc:
+    sec: 3(c)
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: c658244f02d61241b414dbc91149c172a4119f7c42cc4f46aa4822d79480b610
+- id: A3
+  statement: A single Fourier component (kh~4 rad/Mm, 2 mHz) represents the bulk of gravity waves.
+  loc:
+    sec: 3(a)
+    fig: 5, 6
+    eq: ''
+    page: '8'
+  quote_sha256: 9c7022fe162c6e00764d4f58f7acfbbb02518783e0a7e4df5fa943c492a85ea1
+- id: A4
+  statement: Linear phase/coherence and pressure-velocity flux analysis characterise wave propagation and energy transport.
+  loc:
+    sec: 2(b)
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 290de219296d5dfc4c02a63af9e5b7fb5090c0363531c52610261cacb6e07afa
+reasoning:
+- from:
+  - P1
+  - E3
+  - E5
+  - P6
+  to: C1
+  note: Similar near-surface phase/flux signatures across models show field-independent upward gravity waves.
+- from:
+  - E4
+  - E5
+  - E2
+  - P3
+  to: C2
+  note: Positive phase difference and downward flux above 0.4-0.5 Mm in the vertical model indicate reflection.
+- from:
+  - E4
+  - E5
+  - A1
+  to: C3
+  note: Horizontal-field model behaves like field-free case with upward flux to ~0.9 Mm.
+- from:
+  - C3
+  - E6
+  - P5
+  - P2
+  - A2
+  to: C4
+  note: Upward propagation plus larger nonlinearity parameter suggests breaking and possible chromospheric heating, consistent with UV fluctuations.
+- from:
+  - C2
+  - P4
+  to: C5
+  note: Reflection prevents reaching breaking heights in network regions.
+- from:
+  - E2
+  - E4
+  - P3
+  to: C6
+  note: Models similar below beta=1, divergent above, interpreted as inclination-dependent mode coupling.
+predictions:
+- id: F1
+  statement: Internal gravity wave propagation should differ between internetwork (upward) and network (downward/reflected) regions, testable by comparing with observations.
+  discriminates:
+  - wave_reflection
+  - upward_propagation
+  observable: Multi-height Doppler phase-difference spectra in kh-omega diagrams for network vs internetwork
+- id: F2
+  statement: Low-frequency UV brightness fluctuations should be associated with internetwork regions where gravity waves propagate upward and break.
+  discriminates:
+  - shock_dissipation
+  - wave_reflection
+  observable: UV brightness fluctuations vs magnetic topology
+diagnostics:
+- id: D1
+  quantity: velocity phase difference and coherence between heights (kh-omega diagram)
+  result: negative (upward energy) in field-free and horizontal models; positive above 0.4 Mm in vertical model
+  discriminates:
+  - wave_reflection
+  - upward_propagation
+  loc:
+    sec: 3(a)
+    fig: '6'
+    eq: ''
+    page: '8'
+  quote_sha256: 305f9c62a630251ca57546888d8905faafc67e123ef533e5e9f344d90c885517
+- id: D2
+  quantity: nonlinearity parameter zeta/N
+  result: below unity mostly; larger at higher layers in horizontal-field model
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: 3(c)
+    fig: '8'
+    eq: '3.1'
+    page: '11'
+  quote_sha256: 3e8fa2b4b910b935ead11de4a8e240db4ff799ec0bcfad45716258d3b7124b37
+limitations:
+- by: author
+  statement: Behaviour above ~0.8 Mm is not understood in all models; possibly nonlinear effects or not gravity waves.
+- by: author
+  statement: Coarse resolution (80 km) does not capture strong vorticity; no clear evidence of wave breaking or temperature enhancement.
+- by: author
+  statement: Results near the upper boundary (above ~1 Mm) not interpreted; coherence below threshold.
+- by: extractor
+  statement: Domain only ~1.3 Mm above the surface, so chromospheric heating relevance is extrapolated; no heating rate quantified.
+missing: []
+overflow: []

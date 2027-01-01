@@ -1,0 +1,445 @@
+schema_version: '0.2'
+card_id: 2018ApJ...853..190S
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - 3b
+    region: open flux tube (coronal hole / solar wind), 1D model
+    parameters: photospheric correlation length lambda0 <~ 1 Mm, dv0 = 0.5 km/s, cd = 0.1
+  quantitative: true
+  hedge: assert
+  statement: Alfven-wave turbulence heating driven by reflection is the dominant heating process in the corona and solar wind when the photospheric correlation length is about 1 Mm or smaller; for about 0.1 Mm or smaller, shock heating is nearly negligible.
+  loc:
+    sec: '3.2'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: 3ab143b7efc0582f6d4749b659cad4084f2411f5f4abebfc3f2d82ef83f0cb6a
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: extended corona and solar wind
+    parameters: lambda0 >~ 1 Mm
+  quantitative: true
+  hedge: assert
+  statement: For correlation lengths of about 1 Mm or larger, shock heating from compressive waves is comparable to or more important than turbulence heating in the extended corona and solar wind.
+  loc:
+    sec: '3.2'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: 20142eaf844aad7902a485910895d5e5c6f2bf8cf085dfa91ad564e9e67d7e82
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: corona and solar wind
+    parameters: lambda0 = 1 Mm, cd = 0.1
+  quantitative: true
+  hedge: suggest
+  statement: Compressibility enhances Alfven-wave reflection, and therefore turbulence heating, via parametric decay or density-fluctuation-driven reflection; compressibility cannot be ignored even where turbulence heating dominates.
+  loc:
+    sec: 3.2; 4
+    fig: '3'
+    eq: ''
+    page: 7-8
+  quote_sha256: 2edfc24a85bb9ea78abd9a4351f8cc27438b46c08707f51a64ea60ad3af81de6
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere and transition region
+    parameters: all lambda0
+  quantitative: false
+  hedge: assert
+  statement: Sound waves nonlinearly generated from Alfven waves by wave-pressure gradients steepen into shocks in the chromosphere; on hitting the transition region their energy goes to coronal shocks, transition-region upward motion and a rarefaction wave.
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: 19ba0a6c5037c8805922b251e6559fe7fcf4bbeef479b74f71eb2672cc71d2c4
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: solar wind
+    parameters: small lambda0
+  quantitative: true
+  hedge: suggest
+  statement: For small correlation lengths, the wind speed is nearly constant around 400 km/s, indicating a purely thermally driven wind; larger correlation lengths move heating into the supersonic region and give faster wind.
+  loc:
+    sec: 3.1; 3.3
+    fig: 1c; 4a
+    eq: ''
+    page: 6, 8
+  quote_sha256: f5352083a4ca0c9dbcd0ff3b2ab4fbf1abd9e93fdc259ca0f5ca895771eb5770
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere and corona
+    parameters: dv0 = 0.4-0.7 km/s
+  quantitative: true
+  hedge: assert
+  statement: Mass-loss rate is sensitive to photospheric wave amplitude (about 10x for 3x energy input) because a denser, hotter corona suppresses wave reflection and transmits more input energy; it is nearly independent of correlation length.
+  loc:
+    sec: '3.3'
+    fig: 4c
+    eq: ''
+    page: '8'
+  quote_sha256: 5f8c107b4a1d5917777bfdf72c2cb82c2187933d6ed085fbd7de2b019b962b12
+evidence:
+- id: E1
+  kind: simulation
+  statement: 1D compressible MHD runs from photosphere to 0.5 au with a one-point turbulence closure produce a cool chromosphere, hot corona with sharp transition region, and wind faster than about 400 km/s for lambda0 = 0.01-10 Mm.
+  uncertainty: 1D, single flux-tube geometry; quasi-steady snapshots
+  loc:
+    sec: '3.1'
+    fig: '1'
+    eq: ''
+    page: '6'
+  quote_sha256: 6aec75aec7d53eedf4001d0c70684f7ca6fb84207c2c641d8a9d67c2f3a66cba
+- id: E2
+  kind: simulation
+  statement: Time-averaged total heating per unit mass reaches about 1e11 erg/g/s in every case; turbulence heating dominates for lambda0 <~ 0.1 Mm and is comparable to shock heating for lambda0 >~ 1 Mm.
+  uncertainty: Total heating derived as residual of energy equation (Eq. 36); time average over 1000 min
+  loc:
+    sec: '3.2'
+    fig: '3'
+    eq: 36, 37
+    page: '7'
+  quote_sha256: afd667cbe9c8f63942494256fe214c6dd3d2b7e41f08b5d318c8a8c2fe2ca3fa
+- id: E3
+  kind: simulation
+  statement: Turbulent heating alone supplies sufficient energy at lambda0 = 1 Mm despite cd = 0.1, versus at most about 1e10 erg/g/s from a reduced MHD calculation in prior work.
+  uncertainty: comparison across different models
+  loc:
+    sec: '3.2'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: 404a88782f11c562fd17d8c0a0364a5a05677a852ee5b67c60f64665488229c3
+- id: E4
+  kind: simulation
+  statement: Fractional density fluctuation peaks near r/Rsun - 1 = 1e-2 (chromosphere/TR) and near r/Rsun = 10; increasing density fluctuation is associated with decreasing normalized cross helicity, consistent with parametric decay.
+  uncertainty: qualitative association; time-averaged profiles
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: 33, 34
+    page: '6'
+  quote_sha256: 05c2540e25539f52b7d30fe7a609cc4f160af9ba0dc4a377316cf68cfcc775e8
+- id: E5
+  kind: simulation
+  statement: Transverse velocity of 10-30 km/s near the transition region and low corona, increasing up to r/Rsun - 1 ~ 3 in all cases, consistent with observed nonthermal line broadening.
+  uncertainty: comparison with prior observations
+  loc:
+    sec: '3.1'
+    fig: 1d
+    eq: ''
+    page: '6'
+  quote_sha256: 0bf5d3cf2320616309890d525b7693fca15947b94736ec0e73626d172d2a9c79
+- id: E6
+  kind: simulation
+  statement: Simulated density fluctuation increases with r in 0.1 < r/Rsun - 1 <~ 10, consistent with radio-scintillation observations though exceeding most data points.
+  uncertainty: observations may underestimate due to line-of-sight cancellation
+  loc:
+    sec: '3.1'
+    fig: 2a
+    eq: ''
+    page: '6'
+  quote_sha256: 98324ee0d45ca3e7c5b2a2f1f560d84f6645e847ea2fd8c427c77e2b63f2dda8
+- id: E7
+  kind: simulation
+  statement: Wind speed at 0.5 au increases with lambda0; maximum temperature and mass-loss rate are nearly independent of lambda0; mass-loss rate increases about an order of magnitude from dv0 = 0.4 to 0.7 km/s.
+  uncertainty: three amplitudes and four correlation lengths surveyed
+  loc:
+    sec: '3.3'
+    fig: '4'
+    eq: ''
+    page: '8'
+  quote_sha256: 989dd483260336a4aef5e69098ebc199aae1cc24a0e614a255217575ed60a801
+- id: E8
+  kind: simulation
+  statement: Normalized cross helicity in the corona and wind decreases with increasing lambda0; observed E-/E+ of 0.5-1.0 in the low corona (cross helicity 0-0.3) favours lambda0 >~ 1 Mm.
+  uncertainty: comparison with one prior observation
+  loc:
+    sec: '3.1'
+    fig: 2b
+    eq: ''
+    page: '6'
+  quote_sha256: 7bf809e745cdae9a602f1a0bd2e0bcc3a4d2581e85b8975d95c2a1ce53a3fd93
+premises:
+- id: P1
+  statement: The original energy source lies in photospheric convective motion interacting with magnetic fields; Alfven waves are indicated by in-situ and remote-sensing observations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: cd9e7506fd0acbad295e9d1947cc367e2e21e5b65756a6e2e2ca23c827c615d4
+- id: P2
+  statement: 3D models […], so plasma compressibility must be considered.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 80458a1eae521ae1148c482624af91fe6d6ca2e71c831e7e0aea1d51ed1e6852
+- id: P3
+  statement: Compressible MHD models without Alfven-wave turbulence also produce the corona and wind via shock heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 3fe31695e72f14343f4e63f48baa19d4916cf0385f3ccf024eaf2cebd47ec001
+- id: P4
+  statement: The standard one-point turbulence formulation overestimates turbulent dissipation compared with 3D calculations; cd = 0.1 is a better approximation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '13'
+    page: '3'
+  quote_sha256: 92ae08fd0ad00e509312311e3e88999ebabe08f847459d28ebc354907813987c
+- id: P5
+  statement: '[…].'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 114e26f4f6bafcbcf31937b26e14a7909d0fa62cc901c9f35572f3afa212d49a
+- id: P6
+  statement: Turbulence dissipation requires counter-propagating Alfven waves.
+  source: general
+  card_ref: null
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '11'
+    page: '3'
+  quote_sha256: f5c14b21554d576421cf6fdd55847283931f5566abe0b5dbcc7ceeaf087746e8
+assumptions:
+- id: A1
+  statement: 1D geometry along a flux tube with a two-step super-radial expansion (factors 120 and 4); hydrogen-only atmosphere.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: '21'
+    page: '4'
+  quote_sha256: 12aece5197da97cda344ab573882b5d8bd0dad2e6e853df2329f183b987b1f9a
+- id: A2
+  statement: Turbulent dissipation is modelled by a one-point closure derived from reduced MHD with cd = 0.1; this may not apply to a compressible system.
+  loc:
+    sec: 2.1; 4
+    fig: ''
+    eq: 6, 7
+    page: 3, 9
+  quote_sha256: a7013830cc6a06f4b029822507543c1899a1ec880b66f1ed3046a943837bd700
+- id: A3
+  statement: Correlation length increases with flux-tube expansion and is made large in dense layers, so turbulence is effectively excluded from the chromosphere, without physical justification.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: '23'
+    page: '4'
+  quote_sha256: ef3ce596b0ac74c48f9986e45893cb6865be57283211ec4881da42a901897044
+- id: A4
+  statement: Waves are driven at the photosphere by transverse velocity with a pink-noise spectrum between 1e-3 and 1e-2 Hz; lambda0 and dv0 are free parameters.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: 31, 32
+    page: '4'
+  quote_sha256: efca6b90ca5c9d14c6296c672380293a14acf92eea29b2f09830040b8bab93bb
+- id: A5
+  statement: Optically thick cooling approximated by Newtonian cooling; conduction transitions from Spitzer to quenched free-streaming form in the wind.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: 26, 29, 30
+    page: '4'
+  quote_sha256: 7b1019aea60f36d826b830c36b53bf3e1efbd1566af84b230572f6acd51dc01d
+reasoning:
+- from:
+  - E2
+  - A2
+  - P6
+  to: C1
+  note: Comparing total heating (energy-equation residual) with analytic turbulent heating shows turbulence share as function of lambda0.
+- from:
+  - E2
+  to: C2
+  note: Remainder of total heating beyond turbulent heating attributed to shock heating, larger for large lambda0.
+- from:
+  - E3
+  - E4
+  - P2
+  - P4
+  to: C3
+  note: Sufficient turbulence heating despite reduced cd, contrasted with incompressible 3D results, is attributed to compressibility-enhanced reflection via decay instability.
+- from:
+  - E4
+  - P3
+  to: C4
+  note: First density-fluctuation peak explained by nonlinearly generated sound waves that shock in the chromosphere.
+- from:
+  - E7
+  - P5
+  to: C5
+  note: Constant ~400 km/s wind for small lambda0 interpreted as thermal driving; heating location sets wind speed.
+- from:
+  - E7
+  to: C6
+  note: Mass-loss rate response to dv0 explained by suppression of reflection in denser/hotter atmosphere.
+predictions:
+- id: F1
+  statement: Large-scale (~0.1 Rsun) density and radial-velocity fluctuations in the solar wind should be detectable only in situ, e.g. by a near-Sun probe.
+  discriminates:
+  - parametric_decay_instability
+  observable: in-situ density and radial velocity fluctuations near the Sun
+- id: F2
+  statement: Low-corona cross helicity (reflected wave fraction) constrains the photospheric correlation length; observed values favour lambda0 >~ 1 Mm.
+  discriminates:
+  - wave_reflection
+  - turbulent_dissipation
+  observable: ratio of inward to outward Alfven wave energy in the low corona
+diagnostics:
+- id: D1
+  quantity: normalized cross helicity
+  result: decreases with lambda0; anticorrelated with density fluctuation; observed 0-0.3 in low corona favours lambda0 >~ 1 Mm
+  discriminates:
+  - parametric_decay_instability
+  - wave_reflection
+  loc:
+    sec: '3.1'
+    fig: 2b
+    eq: '34'
+    page: '6'
+  quote_sha256: 74b64424fd0848676d25bd0e5a59c2813d0c3f004efe3597b1e892560f8d3b08
+- id: D2
+  quantity: fractional density fluctuation
+  result: peaks at chromosphere/TR and near 10 Rsun; consistent increasing trend with radio scintillation
+  discriminates:
+  - parametric_decay_instability
+  - shock_dissipation
+  loc:
+    sec: '3.1'
+    fig: 2a
+    eq: '33'
+    page: '6'
+  quote_sha256: 7281b49e8da6b01e9426abe463927797222c7c7e776b6c92619784caf9b2fc45
+- id: D3
+  quantity: nonthermal line width (transverse velocity amplitude)
+  result: 10-30 km/s near TR/low corona, increasing to ~3 Rsun, consistent with observations
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '3.1'
+    fig: 1d
+    eq: ''
+    page: '6'
+  quote_sha256: 48b0836629e7c2c3845e0624e3ccc5392d9934ffdbd7e27f640b44747b705eab
+limitations:
+- by: author
+  statement: The turbulence term is derived from reduced MHD and may not apply to compressible MHD; direct compressible turbulence or shell models would be better.
+- by: author
+  statement: Chromospheric Alfven-wave turbulence is excluded by construction without physical justification.
+- by: author
+  statement: cd is a free parameter fixed at 0.1; increasing cd is equivalent to decreasing lambda.
+- by: author
+  statement: Explaining the cross-helicity profile up to 1 au is beyond scope; best choice of lambda0 needs further work.
+- by: extractor
+  statement: 1D model cannot capture 3D phase mixing, resonant absorption or DC heating; conclusions are conditional on wave-driven scenario.
+missing:
+- field: observation by this paper
+  reason: not_stated
+overflow: []

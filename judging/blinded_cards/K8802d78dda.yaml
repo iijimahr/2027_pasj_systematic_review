@@ -1,0 +1,269 @@
+blind_id: K8802d78dda
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: active-region coronal loop (length ~100 Mm, mean field 60 G)
+    parameters: footpoint vrms 1.5 km/s, correlation time ~72 s, 4x4 kG flux tubes
+  quantitative: true
+  hedge: assert
+  statement: Alfven wave turbulence driven by short-period footpoint motions inside kilogauss flux tubes heats the loop enough to maintain coronal pressure 1.8 dyne/cm2 and peak temperature about 2.5 MK.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: active-region core loops
+    parameters: same model
+  quantitative: true
+  hedge: assert
+  statement: 'The AWT model does not satisfy observational constraints: peak temperature is below the observed 3-4 MK, heating events are too brief/weak to give broad DEMs, and predicted nonthermal widths (~27 km/s) exceed observations.'
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: active-region coronal loop
+    parameters: footpoint vrms 1 km/s, correlation time ~400 s, diffusion constant ~200 km2/s
+  quantitative: true
+  hedge: assert
+  statement: Slow random footpoint motions (braiding) produce coronal heating ~1e-6 erg/cm3/s versus ~1e-3 for AWT, so observed motions on time scales longer than a few minutes are not the main energy source for active-region heating.
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: braiding_thinning
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere just above flux-tube merging height (~520 km)
+    parameters: uncorrelated waves from neighbouring flux tubes
+  quantitative: true
+  hedge: assert
+  statement: Current sheets at boundaries between merging flux tubes enhance time-averaged heating by about a factor 2 just above the merging height, but this boundary heating does not extend into the corona.
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere, base of TR
+    parameters: events lasting 20-80 s
+  quantitative: true
+  hedge: possible
+  statement: Intermittent turbulent heating events in the chromosphere deposit energy comparable to the local thermal energy, which may be important for type II spicules; in the corona events are small relative to thermal energy.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: active-region loops
+    parameters: both AWT and braiding models
+  quantitative: true
+  hedge: suggest
+  statement: 'Neither model builds up magnetic free energy over hours as nanoflare models require: AWT dissipates on ~100 s, while braiding dissipates slowly but releases too little energy.'
+evidence:
+- id: E1
+  kind: simulation
+  statement: '3D reduced-MHD AWT run for 3000 s: thermal equilibrium (wave heating = losses) found for coronal heating ~1e-3 erg/cm3/s, pressure 1.8 dyne/cm2, peak temperature 2.496 MK; heating rates much larger in photosphere/chromosphere.'
+  uncertainty: single parameter set; equilibrium found by iterating pressure and exponent n ≈ 1
+- id: E2
+  kind: simulation
+  statement: Wave velocity amplitude peaks ~30 km/s at loop top; field-line tilt angles only a few degrees; coronal twist parameter ~2e-4 /km, nearly force-free.
+  uncertainty: maximum vorticity likely resolution dependent
+- id: E3
+  kind: simulation
+  statement: Heating at co-moving points is intermittent; at loop top ~13 events of ~20 s each deposit ~0.08 erg/cm3, small relative to thermal energy ~2.7; at merging height events deposit 400-4000 erg/cm3, comparable to thermal ~823.
+  uncertainty: sample of four tracked points
+- id: E4
+  kind: simulation
+  statement: 'Synthetic line profiles: nonthermal velocity ~27 km/s nearly independent of resolution; line-of-sight Doppler rms 5.8 km/s at full resolution, 5.1 at 290 km, 2.7 at 1450 km resolution.'
+  uncertainty: assumes constant emissivity and thermal width across loop; side view
+- id: E5
+  kind: simulation
+  statement: 'Braiding model run 8000 s with footpoint motions at merging height: coronal heating ~1e-6 erg/cm3/s, coronal rms velocity 1.1-1.8 km/s, most injected energy dissipated in corona but far below losses.'
+  uncertainty: diffusion constant ~200 km2/s at high end of observed range; velocities assumed spatially continuous to maximise build-up
+- id: E6
+  kind: simulation
+  statement: Time-averaged heating shows grid pattern at merging height, weaker at TR, absent at loop top; average heating jumps by ~2 just above merging height.
+  uncertainty: not stated
+- id: E7
+  kind: simulation
+  statement: 'Preliminary runs: reducing thermal conductivity by a factor 3-5 lets the AWT model reach observed 3-4 MK.'
+  uncertainty: preliminary
+premises:
+- id: P1
+  statement: Active regions show broad DEM distributions peaking at 3-4 MK, with temperatures 1-6 MK.
+  source: external
+- id: P2
+  statement: Observed nonthermal velocities in active regions are ~15-26 km/s (mean 17.6 ± 5.3 km/s in one survey).
+  source: external
+- id: P3
+  statement: Photospheric field in plage is concentrated in ~1500 G flux tubes of a few hundred km width that merge in the upper photosphere/low chromosphere.
+  source: external
+- id: P4
+  statement: Observed photospheric diffusion constants of flux elements (60-250 km2/s) constrain energy injection by random footpoint motions.
+  source: external
+- id: P5
+  statement: Counter-propagating Alfven waves interact nonlinearly to produce an anisotropic turbulent cascade, believed important for coronal heating.
+  source: external
+- id: P6
+  statement: Earlier single-tube AWT models gave peak temperatures 2.1-2.9 MK; higher temperatures need footpoint velocities 5-6 km/s.
+  source: external
+assumptions:
+- id: A1
+  statement: 'Reduced MHD: no flows along the field and no density variation across field lines; damping as ordinary diffusion with wave dissipation equal to plasma heating.'
+- id: A2
+  statement: Static background atmosphere from energy balance with heating rate proportional to B^n; chromosphere scale height increased 20% for wave pressure.
+- id: A3
+  statement: 4x4 square flux tubes on a lattice with fixed positions, thin-tube approximation, field-free gaps; tube arrays at the two ends shifted by half a tube width.
+- id: A4
+  statement: Dipole potential field loop of length ~103 Mm with mean coronal field 60 G.
+- id: A5
+  statement: Random rotational footpoint drivers (three modes) with vrms 1.5 km/s and correlation ~72 s for AWT; for braiding, spatially continuous motions with vrms 1 km/s and ~400 s correlation.
+- id: A6
+  statement: Spitzer thermal conductivity in the loop energy balance.
+reasoning:
+- from:
+  - E1
+  - A1
+  - A2
+  - P5
+  to: C1
+  note: Iterating background pressure until simulated wave heating equals assumed heating gives equilibrium loop.
+- from:
+  - E1
+  - E3
+  - E4
+  - P1
+  - P2
+  to: C2
+  note: Temperature too low, events too weak for broad DEM, and nonthermal width already too high, so increasing driving would conflict.
+- from:
+  - E5
+  - E1
+  - P4
+  - A5
+  to: C3
+  note: Same background, braiding heating three orders lower; long correlation time gives no wave amplification through chromosphere.
+- from:
+  - E6
+  - A3
+  to: C4
+  note: Grid-patterned heating at tube boundaries quickly decays as turbulence displaces separatrices.
+- from:
+  - E3
+  to: C5
+  note: Event energy compared with local thermal energy density.
+- from:
+  - E1
+  - E5
+  to: C6
+  note: AWT dissipation time ~100 s too short; braiding releases too little.
+predictions:
+- id: F1
+  statement: Alfven waves should be detectable as Doppler-shift variations (rms ~5 km/s) with spatial resolution better than ~0.5 arcsec, but not with ~2 arcsec instruments.
+  discriminates:
+  - turbulent_dissipation
+  observable: line-of-sight Doppler velocity maps of loops at high resolution
+- id: F2
+  statement: AWT predicts coronal nonthermal velocities ~27 km/s nearly independent of resolution, and small temperature/density variations across loops.
+  discriminates:
+  - turbulent_dissipation
+  - braiding_thinning
+  observable: nonthermal line widths, DEM breadth
+- id: F3
+  statement: Coronal field-line tilt angles of only a few degrees, smaller than nanoflare braiding predicts.
+  discriminates:
+  - braiding_thinning
+  - magnetic_reconnection
+  observable: fine-structure alignment of coronal loops
+diagnostics:
+- id: D1
+  quantity: nonthermal line width
+  result: model ~27 km/s vs observed ~15-26 km/s; model only marginally consistent
+  discriminates:
+  - turbulent_dissipation
+- id: D2
+  quantity: DEM / peak temperature
+  result: model Tmax 2.5 MK and narrow temperature distribution vs observed broad DEM peaking 3-4 MK
+  discriminates:
+  - turbulent_dissipation
+  - magnetic_reconnection
+- id: D3
+  quantity: Doppler shift (line-of-sight velocity) fluctuations
+  result: rms 5.8 km/s full resolution, 2.7 km/s at 2 arcsec, below that instrument's sensitivity
+  discriminates:
+  - turbulent_dissipation
+limitations:
+- by: author
+  statement: Thin-tube approximation and simple flux-tube merging geometry may underestimate energy injected; magnetic nulls at merging height not included.
+- by: author
+  statement: Reduced MHD omits parallel flows (spicules, jets) and cross-field density variations; TR reflection may be overestimated and transmission underestimated.
+- by: author
+  statement: Flux tubes have fixed positions in the AWT model; braiding model omits flux tubes and short-period waves.
+- by: author
+  statement: Flux emergence and misaligned new flux, and penumbral fields, not modelled; these may supply hot-loop energy.
+- by: author
+  statement: Spitzer conductivity may overestimate cooling; turbulence-reduced conductivity could raise temperatures.
+- by: author
+  statement: Results for a single parameter set (field 60 G, vrms 1.5 km/s, loop length ~98 Mm).
+missing: []
+overflow:
+- field: evidence
+  dropped: 1
+  kinds: 'simulation: energy density partition (kinetic dominates chromosphere, magnetic in low corona)'

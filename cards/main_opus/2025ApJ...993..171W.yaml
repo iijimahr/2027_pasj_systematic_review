@@ -1,0 +1,398 @@
+schema_version: '0.2'
+card_id: 2025ApJ...993..171W
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot penumbra of an active region
+    parameters: 50 inside jets, 4-14 km/s, 1-4 Mm
+  quantitative: true
+  hedge: suggest
+  statement: Jets originating within the penumbra are likely driven by component reconnection between intersecting penumbral filaments (more horizontal and more vertical fields).
+  loc:
+    sec: 3.1; 3.3; 4
+    fig: '5'
+    eq: ''
+    page: 3-5
+  quote_sha256: a8ba4c4e83e55d2a80da8009018283025727e587c0aaf2dedc3a00943ec7d4a1
+- id: C2
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: outside the penumbra, opposite-polarity regions around a sunspot
+    parameters: 50 outside jets, 8-50 km/s, up to 27 Mm
+  quantitative: true
+  hedge: suggest
+  statement: Jets outside the penumbra originate from opposite-polarity regions and are possibly driven by reconnection between emerging flux and ambient field, related to flux emergence and cancellation.
+  loc:
+    sec: 3.2; 3.3; 4
+    fig: 8, 9
+    eq: ''
+    page: 4-5
+  quote_sha256: bcf68e7a1f389c0a8da32764a8f0190f5a2103ce25743d5629f94e09aee79eb5
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: outside the penumbra
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Formation of outside jets is speculated to relate to flux emergence and cancellation.
+  loc:
+    sec: '3.2'
+    fig: '9'
+    eq: ''
+    page: '4'
+  quote_sha256: 12fcb0e9206e0ccead7067459dd1e7d747089e2603f34598f3f72c7d77859740
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: outside jets with coronal counterparts
+    parameters: log T = 6.0-6.3
+  quantitative: true
+  hedge: assert
+  statement: Some outside jets have coronal counterparts with inverted-Y shapes and temperatures above 1 MK; the hot coronal jet and the cool H-alpha jet are components of the same reconnection in the upper chromosphere or lower corona.
+  loc:
+    sec: '3.2'
+    fig: '10'
+    eq: ''
+    page: '4'
+  quote_sha256: f6b82ed9bbd6b4236f70c065547ea798219392f805992d970c5c621524d294b7
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region around a sunspot
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Both inside and outside jets show high-temperature EUV signatures and are suggested to contribute to chromospheric and coronal heating.
+  loc:
+    sec: Abstract; 3.3
+    fig: 5, 10
+    eq: ''
+    page: 1, 5
+  quote_sha256: c67d039fc3f15a87f3cfc6610f8b2820b5a1301bfe110a4d3b009d7956edb399
+- id: C6
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region
+    parameters: thermal energy ~1e26 erg per event
+  quantitative: true
+  hedge: suggest
+  statement: Individual active-region chromospheric jets (~1e26 erg thermal energy each) are unlikely to supply enough energy for chromospheric and coronal heating, though small-scale energy release throughout the chromosphere likely matters.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: b33d4cad9bfed672e8c43fa9695654b548defd2427bdaf798a84cc875ad2149e
+evidence:
+- id: E1
+  kind: observation
+  statement: '50 inside jets: projected velocity 4-14 km/s (mean 7.90), length 1-4 Mm (2.61), width 0.2-0.6 Mm (0.41), lifetime 135-450 s (260), with narrow symmetric distributions.'
+  uncertainty: 45 s cadence; lifetime >= 135 s by selection; small/short events may be missed; projection effects
+  loc:
+    sec: '3.1'
+    fig: '3'
+    eq: ''
+    page: '3'
+  quote_sha256: 9a662c626f122012eaf6602d677a0ba661a7682858a3ae4242d672bc41a22b2d
+- id: E2
+  kind: observation
+  statement: 26 of 50 inside jets (52%) are associated with H-alpha blue-wing brightenings at their footpoints; properties do not differ between associated and non-associated jets.
+  uncertainty: threshold 140% of mean intensity; resolution may hide weak releases
+  loc:
+    sec: '3.1'
+    fig: '4'
+    eq: ''
+    page: '3'
+  quote_sha256: 2209c18b3a25fea957bb1231c36920bfa662043ec2f0e6b4b46b04b33513045d
+- id: E3
+  kind: observation
+  statement: An inside jet from the intersection of two filaments shows pre-ejection blue-wing brightening, EUV brightenings, and strong emission measure at log T = 6.0-6.3.
+  uncertainty: single event
+  loc:
+    sec: '3.1'
+    fig: '5'
+    eq: ''
+    page: 3-4
+  quote_sha256: 25f65e5239a9b307547306dd8a057b51a7a3bba218c04b1d48b92efb3abff20c
+- id: E4
+  kind: observation
+  statement: '50 outside jets: velocity 8-50 km/s (mean 19.04, max 49.30), length mean 6.26 Mm (max 27.27), width mean 0.46 Mm, lifetime 135-630 s (mean 327), broad distributions.'
+  uncertainty: large sample standard deviations; projection effects
+  loc:
+    sec: '3.2'
+    fig: '7'
+    eq: ''
+    page: '4'
+  quote_sha256: 1a673e99788a45d9ee054c1b89d826479b0588e33fa6357a10ad5088eb773751
+- id: E5
+  kind: observation
+  statement: Outside-jet footpoints lie at opposite polarities co-located with blue-wing brightenings; both positive and negative flux increased in one region during jet activity.
+  uncertainty: line-of-sight magnetograms; one flux curve shown; some examples excluded from statistics
+  loc:
+    sec: '3.2'
+    fig: 8, 9
+    eq: ''
+    page: '4'
+  quote_sha256: 1dc3ff39b16118e800ed5419c30acca7e4f625bf4afd600f8c5cda013961246f
+- id: E6
+  kind: observation
+  statement: An outside jet has a coronal counterpart in EUV with an inverted-Y shape and footpoint brightening; DEM gives temperatures above 1 MK.
+  uncertainty: example event
+  loc:
+    sec: 3.2; 3.3
+    fig: '10'
+    eq: ''
+    page: 4-5
+  quote_sha256: 12b36eb8a0d6ef4601c75ff139084cf98c6a55135492a50cfd7c679b22a6da15
+- id: E7
+  kind: analysis
+  statement: Thermal energy of a typical jet estimated as ~1e26 erg, between nanoflare and microflare energies.
+  uncertainty: assumed density 1e15 cm^-3, T 5000 K, cylinder 5 Mm x 0.4 Mm
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: c6b83a5c92971658956e4906e91966e97a92bce274d1e552089a40646f1c1ada
+- id: E8
+  kind: analysis
+  statement: After correcting for projection with inferred inclinations, inside jets remain slower and shorter than outside jets.
+  uncertainty: inclinations taken from prior penumbral microjet results
+  loc:
+    sec: '4'
+    fig: '11'
+    eq: ''
+    page: '5'
+  quote_sha256: f2b5bba38a8c96044e55ab1bba1c1982f0dcf6fb26e66a34e4c920baed3111ac
+premises:
+- id: P1
+  statement: Surges occur at sites of flux emergence and cancellation, consistent with reconnection between emerging flux and pre-existing field.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 5c6bd5b15b59dcde4ec45950925912fbeea4fa72d86203797874df70403bfd1b
+- id: P2
+  statement: Penumbral microjets are tiny (<400 km, <1 min) with nanoflare-level energy, produced by reconnection between more horizontal and more vertical fields in the penumbra.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 3.1
+    fig: ''
+    eq: ''
+    page: 2, 4
+  quote_sha256: 1d1f1be786dfbc9f7d9699c21869f75b4c5b80fcc1d3dc831c004b9c9d25c715
+- id: P3
+  statement: Penumbral microjets show transition-region signatures but no significant response in coronal passbands.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 4024a44d449e96f7f91ed267953bf4e3c585651ce5a082ff07f720977e4e8d0e
+- id: P4
+  statement: Surges coexist with EUV/X-ray jets, cool components lagging hot ones.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: c306d70b11813f6e849284eeb82a97f1d6c8cf97a16c3ebf564b3b251872befa
+- id: P5
+  statement: Penumbral microjet inclination increases from ~35 deg at the umbra boundary to ~70 deg at the outer penumbra.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 624d513f99d585224cd2903bfd751886dbf67206ca0f38abb5d64de164d4b391
+- id: P6
+  statement: Chromospheric jet energies lie between nanoflares and microflares; anti-parallel reconnection drives large-scale jets while reconnection of twisted tubes at an angle relates to small-scale events.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 5-6
+  quote_sha256: 9a82a1d38f8bdcf8de9f605d7b16c0eef2f18253ac9ffd74755d9fcba168bdee
+assumptions:
+- id: A1
+  statement: H-alpha blue-wing brightenings (above 140% or 150% of mean) indicate localized energy release like Ellerman bombs.
+  loc:
+    sec: 2.2; 4
+    fig: ''
+    eq: ''
+    page: 3, 5
+  quote_sha256: 392af713c1ef04e546d9fbfc4261e319e6a363be7ed5eb19926c1308ebc77696
+- id: A2
+  statement: Emission measure integrated over log T = 6.0-6.3 identifies plasma above 1 MK associated with jets.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 5004dc4bc5189aa68d15f0688e7d22731580245e0a9d0456a00e8c1d36476fc2
+- id: A3
+  statement: Thermal energy estimate uses n = 1e15 cm^-3, T = 5000 K and a cylinder of 5 Mm by 0.4 Mm.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: b6856855db332bbdaadfc9c6a6043cf74c02775c74fd8189101e77d7ba759063
+- id: A4
+  statement: Jets identified by visual inspection, requiring visibility in at least three consecutive frames.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 3bfbcd2da691d5900cbf362c3b9244965e4f58c98162b2b19bcd370e75a946c1
+reasoning:
+- from:
+  - P2
+  - E2
+  - E3
+  - A1
+  to: C1
+  note: Footpoint brightenings, EUV response and filament intersection point to reconnection inside penumbra.
+- from:
+  - P1
+  - E5
+  to: C2
+  note: Opposite polarities and increasing flux at footpoints suggest emergence-driven reconnection.
+- from:
+  - P1
+  - E5
+  to: C3
+  note: Opposite polarities at footpoints.
+- from:
+  - P4
+  - E6
+  - A2
+  to: C4
+  note: Inverted-Y coronal counterpart and >1 MK DEM indicate hot and cool components of one reconnection event.
+- from:
+  - E3
+  - E6
+  - A2
+  to: C5
+  note: High-temperature EUV signatures interpreted as heating to coronal temperatures.
+- from:
+  - P6
+  - E7
+  - A3
+  to: C6
+  note: Per-event energy ~1e26 erg judged insufficient.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: DEM emission measure at log T = 6.0-6.3
+  result: Strong EM at jet footpoints for an inside jet and above 1 MK for an outside jet
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: 3.1; 3.2
+    fig: 5, 10
+    eq: ''
+    page: '4'
+  quote_sha256: ae952f798379e2f4804da6ea1b33b06a15aa972445edd2e3ba466d4831143403
+- id: D2
+  quantity: H-alpha blue-wing footpoint brightenings
+  result: 52% of inside jets associated; outside jets consistently associated
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: 3.1; 3.2
+    fig: 4, 9
+    eq: ''
+    page: 3-4
+  quote_sha256: 3253bb6779936f1b8d9812dad3c465429dd6628c90227afe54ee62a2d638a21e
+limitations:
+- by: author
+  statement: Spatial and temporal resolution (45 s cadence) may miss smaller and shorter-lived events; weak energy release may be undetected.
+- by: author
+  statement: Velocity and size differences may be partly affected by projection effects.
+- by: author
+  statement: Some outside jets excluded due to limited visibility or tracking uncertainty.
+- by: extractor
+  statement: Magnetic environment inside the penumbra is not analyzed with magnetograms; reconnection for inside jets is inferred from morphology and brightenings.
+- by: extractor
+  statement: Heating contribution is not quantified as energy flux; the energy estimate uses assumed parameters and per-event energy only.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

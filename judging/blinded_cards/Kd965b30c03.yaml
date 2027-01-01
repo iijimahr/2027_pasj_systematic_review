@@ -1,0 +1,255 @@
+blind_id: Kd965b30c03
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@subsurface
+    arrow: magnetic_reconnection
+    to: acoustic_wave@subsurface
+  - from: acoustic_wave@subsurface
+    arrow: mode_conversion
+    to: fast_wave@photosphere
+  - from: fast_wave@photosphere
+    arrow: upward_propagation
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: wave_reflection
+    to: fast_wave@photosphere
+  - from: fast_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: complex flaring active region, light bridges of coalescing/merging sunspot umbrae
+    parameters: field >2700 G; plasma beta = 1 layer low in strong field
+  quantitative: false
+  hedge: suggest
+  statement: Localized inverse-FIP coronal plasma above light bridges is consistent with fast-mode waves generated below the chromospheric fractionation layer, reflected in the low chromosphere and exerting a downward ponderomotive force; subchromospheric reconnection is the likely wave source.
+- id: C2
+  process:
+  - from: magnetic_free_energy@subsurface
+    arrow: magnetic_reconnection
+    to: wave_unspecified@subsurface
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: leading sunspot light bridge
+    parameters: 1500 G field, density 1e17 cm-3
+  quantitative: true
+  hedge: suggest
+  statement: If magnetic energy at 1500 G is converted into waves at density 1e17 cm-3, the wave amplitude is ~10 km/s, the right order for inverse-FIP fractionation; the numbers support reconnection generating the fractionation.
+- id: C3
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  - from: magnetic_energy@photosphere
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: active region with large-scale flux emergence (~7e21 Mx) and coalescing umbrae
+    parameters: rotation of new flux ~2.6 deg/hour
+  quantitative: false
+  hedge: suggest
+  statement: During flux emergence, new flux wrapped around and merged with pre-existing same-polarity flux, so non-parallel flux tubes were pushed together and conditions for subchromospheric component reconnection were met.
+- id: C4
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: newly formed light bridge in the leading sunspot
+    parameters: one upflow event ~2 h; weak heating waning with height
+  quantitative: false
+  hedge: possible
+  statement: Subtle photospheric heating along the light bridge and one weak short-lived upflow may be signatures of high-beta reconnection outflow and energy release, but are at the detectability limit and not cotemporal with composition data.
+- id: C5
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: flare loops crossing sunspot umbrae
+    parameters: upflows -100 to -20 km/s, mean -47 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Fractionated inverse-FIP plasma is transported to the corona by chromospheric evaporation during flaring; it is plausibly evaporated into loops during a small flare and observed before fully mixing with coronal-composition plasma.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'EUV spectroscopic composition maps: 3 of 26 rasters contain inverse-FIP patches (~10x10 and ~30x20 arcsec) at ~4 MK and ~2 MK above light bridges of coalescing umbrae in both polarities, surrounded by rings of weak inverse-FIP/photospheric plasma.'
+  uncertainty: Line ratio maps not fully DEM-corrected; thresholds set 50% above maximum photospheric theoretical ratios; limited field of view may miss other patches.
+- id: E2
+  kind: observation
+  statement: On one day inverse-FIP plasma extends at least 50 arcsec along loops rooted near the leading-spot light bridge, the first known observation away from flare loop footpoints; background-subtracted cross-loop profiles exceeded the threshold in all cases.
+  uncertainty: Field of view does not fully cover loop footpoints.
+- id: E3
+  kind: observation
+  statement: Sulfur behaves like a low-FIP element (depleted) at ~4 MK and is only partially depleted at ~2 MK, taken as indicating fractionation low in the chromosphere.
+  uncertainty: Intensity/calibration errors and cross-detector sensitivity not accounted.
+- id: E4
+  kind: analysis
+  statement: Image-stacking 3D visualization of vector magnetograms (1500 and 2500 G contours) shows flux tubes rotating around the leading spot core and coalescing strands in the following polarity, locating potential reconnection sites at light bridges.
+  uncertainty: Assumes solid-body (kinematic) emergence; gives potential locations but no information on whether reconnection occurred.
+- id: E5
+  kind: observation
+  statement: Horizontal field shows small antiparallel components on either side of the light bridge on one day, parallel the next; horizontal field ~200 G in the light bridge vs ~1500 G around.
+  uncertainty: Antiparallel components small and not cotemporal with inverse-FIP observation.
+- id: E6
+  kind: observation
+  statement: Photospheric Dopplergrams show only one clear upflow event along the light bridge, lasting ~2 h; running-difference continuum shows the light bridge clearly, 1700 A faintly and 1600 A not at all.
+  uncertainty: No cotemporal composition observation; at limit of detectability.
+- id: E7
+  kind: observation
+  statement: Inverse-FIP region on one day dominated by upflows of -100 to -20 km/s (mean -47 km/s), much greater than quiescent active region upflows.
+  uncertainty: Not stated.
+premises:
+- id: P1
+  statement: Ponderomotive force of Alfvenic waves fractionates ions from neutrals in the chromosphere; a positive upward gradient gives FIP effect, a negative gradient from totally internally reflected fast-mode waves gives inverse-FIP.
+  source: external
+- id: P2
+  statement: Simulations of the fractionation model show inverse-FIP degree depends on field expansion and lower-chromosphere ionization balance; low-FIP Fe, Ca and intermediate S are depleted just above the beta = 1 layer while Ar is unaffected.
+  source: external
+- id: P3
+  statement: Component reconnection between nearly parallel flux tubes in high-beta plasma generates Alfven and sound waves, with Alfven waves carrying ~30% of the released magnetic energy.
+  source: external
+- id: P4
+  statement: In high-beta plasma, reconnection produces little temperature increase (peak temperature ~ beta^-0.3) and outflows comparable to convective speeds.
+  source: external
+- id: P5
+  statement: Acoustic waves from reconnection mode-convert at the beta = 1 layer to fast-mode waves.
+  source: external
+- id: P6
+  statement: Inverse-FIP is due to depletion of low-FIP elements; earlier inverse-FIP patches were located above merging umbrae and evaporated into the corona when flare ribbons crossed them.
+  source: external
+- id: P7
+  statement: Light bridges commonly have heating and upflows (0.1-1.5 km/s) attributable to magnetoconvection-driven reconnection.
+  source: external
+- id: P8
+  statement: Convectively excited acoustic waves present everywhere have much lower amplitude than localized reconnection-generated waves.
+  source: external
+assumptions:
+- id: A1
+  statement: Inverse-FIP thresholds of line ratios (50% above maximum photospheric theoretical ratio) safely identify inverse-FIP plasma despite density/temperature effects.
+- id: A2
+  statement: Subsurface flux structure approximated by rigid (kinematic) emergence of observed photospheric field.
+- id: A3
+  statement: Observed surviving field strength (1500 G) is taken as representative of field destroyed by reconnection for the energy estimate.
+- id: A4
+  statement: Inverse-FIP plasma requires locally (not globally) generated strong fast-mode wave trains, since it is not seen under all flaring conditions.
+reasoning:
+- from:
+  - E1
+  - E3
+  - P1
+  - P2
+  - P5
+  - P8
+  - A1
+  - A4
+  to: C1
+  note: Composition pattern matches ponderomotive model predictions; strong localized wave source required; reconnection in strong sunspots proposed as source.
+- from:
+  - P3
+  - A3
+  - E4
+  to: C2
+  note: Order-of-magnitude energy conversion estimate gives wave amplitude adequate for fractionation.
+- from:
+  - E4
+  - E5
+  to: C3
+  note: 3D stacking and horizontal field show non-parallel flux pushed together at light bridges.
+- from:
+  - E6
+  - P4
+  - P7
+  to: C4
+  note: Weak heating and upflow consistent with expected subtle high-beta reconnection signatures, though also attributable to magnetoconvection.
+- from:
+  - E2
+  - E7
+  - P6
+  to: C5
+  note: Strong upflows in inverse-FIP regions and loop distribution imply evaporation of fractionated plasma.
+predictions:
+- id: F1
+  statement: Inverse-FIP plasma in the corona marks locations of low-lying (sub)chromospheric reconnection; it should appear above coalescing strong sunspots/light bridges in complex regions.
+  discriminates:
+  - magnetic_reconnection
+  - wave_pressure
+  observable: coronal composition maps vs. light bridge locations
+- id: F2
+  statement: Changes in sunspot motions and morphology and other high-beta reconnection signatures should become evident with higher-resolution observations.
+  discriminates:
+  - magnetic_reconnection
+  observable: high-resolution photospheric flows, heating and sunspot morphology
+- id: F3
+  statement: Reconnection upflows and heating should be cotemporal with inverse-FIP plasma at light bridges.
+  discriminates:
+  - magnetic_reconnection
+  observable: cotemporal photospheric Doppler upflows and coronal composition
+diagnostics:
+- id: D1
+  quantity: Ar/Ca and Ar/Fe line intensity ratios (FIP bias)
+  result: inverse-FIP (low-FIP depleted) patches at ~2 and ~4 MK above light bridges
+  discriminates:
+  - wave_pressure
+  - wave_reflection
+- id: D2
+  quantity: Sulfur behaviour in Ar/S ratios
+  result: S depleted like low-FIP at ~4 MK, partially at ~2 MK; indicates fractionation low in chromosphere with waves from below
+  discriminates:
+  - wave_pressure
+- id: D3
+  quantity: Doppler shift of coronal lines in inverse-FIP region
+  result: upflows -20 to -100 km/s (mean -47 km/s), characteristic of evaporation
+  discriminates:
+  - chromospheric_evaporation
+- id: D4
+  quantity: Photospheric Doppler upflow along light bridge
+  result: one clear upflow event ~2 h
+  discriminates:
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: Direct observational evidence of subchromospheric reconnection remains elusive; evidence is indirect.
+- by: author
+  statement: Upflow and heating signatures are not cotemporal with inverse-FIP observations and are at the limit of detectability; they may be attributable to magnetoconvection.
+- by: author
+  statement: Fully calibrated FIP bias maps were not possible; ratio maps subject to density/temperature effects, calibration and cross-detector errors.
+- by: author
+  statement: 3D visualization assumes rigid emergence and shows surviving rather than reconnected field.
+- by: author
+  statement: Inverse-FIP plasma may have occurred elsewhere but undetected due to limited field of view and telemetry.
+- by: extractor
+  statement: Single active region; energy estimate is order-of-magnitude only.
+missing: []
+overflow: []

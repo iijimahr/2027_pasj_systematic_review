@@ -1,0 +1,286 @@
+blind_id: Kccf52ade1d
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open coronal flux tube (plume / coronal hole), 0-100 Mm above coronal base
+    parameters: density contrast 3, driver period 300 s, amplitude 8 km/s, B = 10 G, T = 1 MK
+  quantitative: true
+  hedge: assert
+  statement: 'Resonant absorption and gravitational stratification jointly set the height variation of kink-wave amplitude: stratification dominates at lower heights, resonant damping at higher heights, with amplitude peaking near 45 Mm.'
+- id: C2
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: phase_mixing
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open coronal flux tube boundary layer
+    parameters: ideal MHD with numerical dissipation; heating mainly above 25 Mm
+  quantitative: true
+  hedge: suggest
+  statement: Even without fully developed KHI, phase mixing of resonantly generated azimuthal Alfven motions creates small scales in the boundary layer that partially dissipate wave energy and raise temperature, more at higher altitudes.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: open coronal flux tube
+    parameters: propagating (not standing) kink waves, monoperiodic driver
+  quantitative: false
+  hedge: suggest
+  statement: For propagating kink waves, KHI development after resonant absorption and phase mixing appears suppressed, unlike standing modes, which limits dissipation efficiency.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: open coronal flux tube
+    parameters: comparison of vorticity and current density with temperature change, 0-1200 s
+  quantitative: true
+  hedge: possible
+  statement: Heating is more pronounced where vorticity is larger and current density lower, so viscous dissipation might be more efficient than resistive dissipation for propagating kink waves.
+- id: C5
+  process:
+  - from: kink_wave@corona
+    arrow: upward_propagation
+    to: kink_wave@solar_wind
+  - from: kink_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal hole / open field
+    parameters: energy budget within [-2,2]x[-2,2]x[5,100] Mm volume
+  quantitative: true
+  hedge: possible
+  statement: Most input wave energy exits through the upper boundary, while a trapped portion partially converts to internal energy, potentially contributing to balancing radiative losses in coronal holes and driving the solar wind.
+- id: C6
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: open coronal flux tube, below amplitude peak (z < 45 Mm)
+    parameters: seismology relation v_amp proportional to rho^-1/4
+  quantitative: true
+  hedge: assert
+  statement: Neglecting resonant damping when inferring relative density from amplitude growth underestimates density and exaggerates its gradient, possibly overestimating transition-region height.
+- id: C7
+  process:
+  - from: kink_wave@corona
+    arrow: phase_mixing
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: multiple open flux tubes along line of sight
+    parameters: single tube gives v_nth ~ 10.5 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Line-of-sight […] nonthermal line broadening, which is usually attributed to torsional Alfven waves or Alfven-wave turbulence.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Velocity amplitude at tube centre first increases from 0 to ~45 Mm, then decreases to 80-100 Mm; fine structures form at the boundary layer by t = 996 s.
+  uncertainty: Monoperiodic driver; numerical resistivity ~1e-7 s (CGS), magnetic Reynolds number ~2.8e3; analysis restricted to z <= 100 Mm due to absorbing layer.
+- id: E2
+  kind: simulation
+  statement: Volume-averaged temperature (5-100 Mm) rises by ~6000 K within 20 min; temperature decreases below 25 Mm and increases above, with temperature change growing with height.
+  uncertainty: Local increases and decreases may partly reflect adiabatic heating/cooling; convergence test with doubled horizontal resolution shows only mild changes.
+- id: E3
+  kind: simulation
+  statement: Height profile of temperature increase correlates with vorticity squared but barely with current density squared.
+  uncertainty: Described as rough comparison; large numerical resistivity.
+- id: E4
+  kind: simulation
+  statement: 'Energy analysis vs a no-driver run: kinetic energy increases with driver, internal energy increases slightly; trapped input energy saturates at ~2e-5 J m^-3 while most input energy exits through the upper boundary.'
+  uncertainty: Energy also leaks through lateral boundaries; open upper boundary with artificial absorption.
+- id: E5
+  kind: simulation
+  statement: Finger-like density structures suggest KHI initiation, but its development is suppressed to a limited level; KHI vortices typical of standing waves are not generated.
+  uncertainty: Qualitative, from animations.
+- id: E6
+  kind: analysis
+  statement: 'Forward-modelled Fe IX 17.1 nm line: intensity and line width vary with half the wave period; maximum line width ~20 km/s gives v_nth ~10.5 km/s for a single tube; boundary signatures resolvable at a proposed spectrometer''s resolution; periodic intensity variations survive degradation to current EUV imager resolution.'
+  uncertainty: POS-view total width ~18.5 km/s only slightly above thermal width ~17 km/s, likely masked by instrumental broadening and noise.
+- id: E7
+  kind: analysis
+  statement: d log v_amp / d log rho falls below the theoretical -1/4 except at very low altitudes, with deviation growing with height; a 15% amplitude increase implies ~60% density decrease without damping vs ~10% with damping. Deviation persists for density contrast 2 and period 900 s runs.
+  uncertainty: Only samples below 45 Mm used; no flux-tube expansion in model.
+- id: E8
+  kind: analysis
+  statement: Wave period inferred from forward-modelled intensity time-distance maps decreases from 300 s at 0 Mm to 283 s at 100 Mm, attributed to fitting errors from the non-oscillatory stage; imaging-derived velocity amplitude underestimates the simulation value.
+  uncertainty: Fitting over ~2.5 cycles; period returns to ~300 s with longer series.
+premises:
+- id: P1
+  statement: Transverse waves interpreted as kink waves are ubiquitous in the corona and carry substantial energy flux potentially contributing to coronal heating and solar wind acceleration.
+  source: external
+- id: P2
+  statement: With weak damping, kink-wave energy flux rho v^2 c_k is nearly constant, so decreasing density with height amplifies the amplitude.
+  source: external
+- id: P3
+  statement: Transverse inhomogeneity causes resonant damping, transferring energy from bulk transverse oscillations to azimuthal motions in the boundary layer, then dissipated by phase mixing and KHI.
+  source: external
+- id: P4
+  statement: Propagating Alfven […], because magnetic and velocity perturbations are out of phase for propagating waves.
+  source: external
+- id: P5
+  statement: Observed velocity power spectra peak at ~3.5 mHz, suggesting a connection with photospheric p-mode leakage.
+  source: external
+- id: P6
+  statement: In coronal holes the solar wind flux dominates energy loss, much larger than conduction and radiative losses.
+  source: external
+- id: P7
+  statement: For standing kink modes in closed loops, KHI develops fully and its heating can counterbalance radiative losses.
+  source: external
+assumptions:
+- id: A1
+  statement: Plume modelled as straight vertical open flux tube, 150 Mm long, radius 1 Mm, density contrast 3, uniform 1 MK temperature, B ~10 G, gravitational stratification; lower atmosphere excluded.
+- id: A2
+  statement: Monoperiodic dipole-like velocity driver at the lower boundary, period 300 s, amplitude 8 km/s.
+- id: A3
+  statement: Ideal MHD without radiative cooling, thermal conduction, explicit resistivity or viscosity; dissipation is numerical.
+- id: A4
+  statement: Upper 50 Mm treated as velocity-absorbing layer; only z <= 100 Mm analysed.
+- id: A5
+  statement: No cross-sectional expansion or magnetic-field weakening with height; argued that the amplitude-density relation holds under flux conservation.
+- id: A6
+  statement: Observed transverse waves in open regions are restricted to kink-wave interpretation.
+reasoning:
+- from:
+  - P2
+  - P3
+  - E1
+  - A1
+  - A2
+  to: C1
+  note: Amplitude rise then fall with height interpreted as product of stratification amplification and resonant damping.
+- from:
+  - P3
+  - E1
+  - E2
+  - A3
+  to: C2
+  note: Boundary-layer fine structures and temperature increase in boundary layer attributed to resonant absorption plus phase mixing.
+- from:
+  - P4
+  - P7
+  - E5
+  to: C3
+  note: Suppressed KHI explained by out-of-phase magnetic and velocity perturbations for propagating waves.
+- from:
+  - E3
+  - A3
+  to: C4
+  note: Spatial correlation of heating with vorticity rather than current density.
+- from:
+  - P6
+  - E4
+  - A4
+  to: C5
+  note: 'Energy budget: most input flux leaves upper boundary (analogue of solar wind flux), trapped part heats.'
+- from:
+  - P2
+  - E7
+  - A5
+  to: C6
+  note: Simulated amplitude-density slope deviates from -1/4 due to resonant damping.
+- from:
+  - E6
+  to: C7
+  note: Single-tube v_nth from phase mixing small; superposition of many tubes argued to reach observed values.
+predictions:
+- id: F1
+  statement: Future high-resolution coronal imaging spectrometers should directly detect Doppler and line-width signatures of resonant absorption and phase mixing at tube boundaries.
+  discriminates:
+  - resonant_absorption
+  - phase_mixing
+  observable: Doppler velocity and line-width time-distance maps at ~0.4 arcsec resolution
+- id: F2
+  statement: Current EUV imagers can detect periodic intensity variations at half the wave period from LOS-polarized propagating kink waves, propagating one to two orders of magnitude faster than longitudinal waves.
+  discriminates: []
+  observable: EUV intensity time-distance maps; propagation speed
+- id: F3
+  statement: Line width fluctuates at tube centre with half the wave period (~150 s).
+  discriminates:
+  - phase_mixing
+  observable: line-width periodicity
+diagnostics:
+- id: D1
+  quantity: nonthermal line broadening (v_nth)
+  result: Phase-mixing small scales enhance v_nth (~10.5 km/s single tube); LOS superposition of many kink-wave tubes may reach observed 20-50 km/s, alternative to torsional Alfven / turbulence interpretation.
+  discriminates:
+  - phase_mixing
+  - turbulent_cascade
+- id: D2
+  quantity: Doppler shift time-distance pattern
+  result: Alternating red/blue shifts plus boundary-layer phase-mixing pattern resolvable at proposed spectrometer resolution.
+  discriminates:
+  - resonant_absorption
+  - phase_mixing
+- id: D3
+  quantity: amplitude vs density slope d log v_amp / d log rho
+  result: Below -1/4 when resonant damping is active; seismic density inference biased.
+  discriminates:
+  - resonant_absorption
+limitations:
+- by: author
+  statement: Monoperiodic driver; broadband driver left for future study.
+- by: author
+  statement: No flux-tube expansion or field weakening with height; single tube; lower atmosphere excluded.
+- by: author
+  statement: Large numerical resistivity (Reynolds number ~2.8e3) and low horizontal resolution; convergence test shows only mild changes.
+- by: author
+  statement: Relative contributions of viscous vs resistive dissipation beyond scope.
+- by: author
+  statement: Heating efficiency insufficient without more input energy or enhanced KHI/turbulence; parameter survey beyond scope.
+- by: author
+  statement: Whether KHI develops for propagating kink waves is under debate (another study found KHI with turbulent driver).
+- by: extractor
+  statement: No thermal conduction or radiative cooling, so the energy-balance claim for coronal holes is not tested directly; no explicit solar wind flow in the model.
+missing:
+- field: quantitative heating rate vs coronal hole loss requirement
+  reason: not_stated
+overflow: []

@@ -1,0 +1,633 @@
+schema_version: '0.2'
+card_id: 2015LRSP...12....2L
+variant: heavy
+paper_type:
+- review
+- theory
+origin_type:
+- review
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: closed loops and open field (Sun); solar-like stars
+    parameters: upper chromosphere near steep density gradient (~2150 km), coronal Alfven wave amplitude ~100 km/s
+  quantitative: true
+  hedge: assert
+  statement: The ponderomotive force of Alfven waves reflecting at or propagating through the chromosphere acts on ions but not neutrals, producing the coronal FIP effect; fractionated ions are carried up by an evaporative upflow.
+  loc:
+    sec: Abstract; 6.1
+    fig: '5'
+    eq: 4, 5, 22
+    page: 1, 20
+  quote_sha256: eaf311ace3dd66e64e6647fc4b424f41e268382c18b3d2d53582911df757355b
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: bulk_flow_ke@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed coronal loops as source of slow solar wind
+    parameters: wave frequency at loop resonance
+  quantitative: false
+  hedge: suggest
+  statement: Because He/O depletion is strongest for waves at the loop resonance, the fractionating Alfven waves must be generated in the coronal loops themselves, and slow-wind plasma must originate in closed loops where it is fractionated.
+  loc:
+    sec: '7.3'
+    fig: '11'
+    eq: ''
+    page: '41'
+  quote_sha256: df7eec206bd2933b0ce3f78d07e08e40c9789d91a982d4dc652897a0d609b814
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loops
+    parameters: reconnection at small field-line angle (~8 deg) giving ~100 km/s
+  quantitative: true
+  hedge: possible
+  statement: Nanoflare reconnection may release most energy as Alfven waves rather than local heat, dissipated gradually throughout the corona; this could explain why localized hot plasma from nanoflares is generally not found.
+  loc:
+    sec: '7.4'
+    fig: ''
+    eq: ''
+    page: '43'
+  quote_sha256: a1a75bd0d9c9517e27178d3a249823f8d3b7778f4143fe5fb2e20a7b81f8bbc7
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal loops
+    parameters: footpoint motion timescale longer than loop resonance
+  quantitative: false
+  hedge: assert
+  statement: Contrary to the view that nanoflare heating is insufficient, simulations indicate a million-degree corona can be heated and maintained by slow random footpoint motions releasing stored magnetic energy in small-scale reconnection.
+  loc:
+    sec: '7.4'
+    fig: '12'
+    eq: ''
+    page: 42, 44
+  quote_sha256: 18db16e776a3fdb75de62ec0749551d8144dd1f2102ae7f05e48ef53792793d3
+- id: C5
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: closed loops
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: A traditional picture of Alfven waves injected from below and extended through the chromosphere is unlikely to reproduce the observed coronal helium depletion.
+  loc:
+    sec: '7.4'
+    fig: ''
+    eq: ''
+    page: '44'
+  quote_sha256: f97794397f4f79d2887c30a3854ecb0409a5d48e3f8d675f8dab7efb5df978f4
+- id: C6
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: wave_reflection
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: M dwarf chromospheres (later-type stars); stronger field, little expansion
+    parameters: beta = 1 layer; fast-mode amplitude 5-10 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Upcoming acoustic waves mode-converted to fast waves at the beta=1 layer reflect back down, giving a downward ponderomotive force and an inverse FIP effect, favored in later-type stars with little field expansion.
+  loc:
+    sec: '7.5'
+    fig: 13, 14
+    eq: '35'
+    page: 44-46
+  quote_sha256: 7dd71938c4263754714211e7165115987f702617e1846884cd276aff00cd97b4
+- id: C7
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: Type II spicules as supply of corona and wind
+    parameters: T > ~1e6 K plasma
+  quantitative: false
+  hedge: suggest
+  statement: If the corona and wind were supplied directly by Type II spicules, it is difficult to see how a FIP effect could arise; spicules more likely account for unfractionated plasma below about 1e6 K.
+  loc:
+    sec: '8'
+    fig: '1'
+    eq: '22'
+    page: '52'
+  quote_sha256: ebcfce3d754e1189028f7000570f18410d4064fb49440d300342269f2f072439
+- id: C8
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loops, T > 1e6 K
+    parameters: upflow ~1-few km/s in chromosphere
+  quantitative: false
+  hedge: suggest
+  statement: High-temperature FIP-fractionated plasma likely resides in coronal loops fed by chromospheric evaporation driven by downward-conducted coronal heat, distinct from lower-temperature structures.
+  loc:
+    sec: 3; 6.1
+    fig: '1'
+    eq: ''
+    page: 6, 20
+  quote_sha256: 8ac55f3a5bc016e48f789f687c2fcd2d19b544da09ec8c9059257882814a0090
+- id: C9
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: B ~ 10 G, n ~ 1e10 cm^-3
+  quantitative: true
+  hedge: assert
+  statement: Fractionation by downward coronal ion cyclotron waves heating chromospheric ions requires implausible wave energy, worsened by rapid charge-exchange damping within a few km.
+  loc:
+    sec: '5.4'
+    fig: ''
+    eq: ''
+    page: 18-19
+  quote_sha256: c8d78a715cab75243a1ea8543703aa04efaf3e95a15af27f5297b0046ca402da
+- id: C10
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: open field / coronal hole
+    parameters: five wave frequencies 0.010-0.124 s^-1
+  quantitative: true
+  hedge: assert
+  statement: In open field most upgoing Alfven wave energy is reflected at the steep chromospheric density gradient, with order 10% escaping; low frequencies reflect more. Resulting fractionation is weaker than in closed loops, matching coronal holes and fast wind.
+  loc:
+    sec: '7.2'
+    fig: 9, 10
+    eq: ''
+    page: 36, 39
+  quote_sha256: 0c09abb2b25ffb6f145a79277326d0d761394df1f6b268951e47dd9018b50be4
+evidence:
+- id: E1
+  kind: observation
+  statement: In quiet corona and slow wind, low-FIP elements are enhanced by about 3 (range 2-5); coronal holes and fast wind are much less fractionated. He is depleted in slow wind, more so and more variably at slower speeds; fast-wind He depleted less.
+  uncertainty: mostly relative abundances (to O), H hard to observe; cross-calibration issues
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: 6, 10
+  quote_sha256: c985f09be3cdff8e7772a54f947b47f3902673662ff25b8a37f5f4e8913d3fea
+- id: E2
+  kind: observation
+  statement: Full-disk emission measure from low- and high-FIP lines coincide up to log T ~ 6 and diverge above, so FIP effect appears only above ~1e6 K.
+  uncertainty: Sun-as-a-star; individual TR features may differ
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: 6, 8
+  quote_sha256: 25f77588dae2a1d40e91f33ba1e539386465bc8461991d84c47d10a485d644cb
+- id: E3
+  kind: observation
+  statement: In an active region, strongest FIP bias is at loop footpoints coincident with strong nonthermal velocities, weaker along loops; newly emerged loops start photospheric and develop FIP effect over a few days.
+  uncertainty: single region map; qualitative
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: 9-10
+  quote_sha256: 86b8f753b36db8d0978ee14fb2ae542d797947d0bd76660a9f23687732e17238
+- id: E4
+  kind: observation
+  statement: 'In dwarf stars with LX < 1e29 erg/s, FIP bias decreases with later spectral type: Sun about -0.6 (factor ~4), zero near K5, inverse FIP in M dwarfs; F star suggests saturation near solar value.'
+  uncertainty: M-dwarf photospheric abundances unknown, solar assumed; most active stars excluded
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: 12-14
+  quote_sha256: ed3ba2868c7a969632e3e797ec3437e8db5dd11f17331ee2d7415772c3c79969
+- id: E5
+  kind: analysis
+  statement: 'Closed-loop model (100 Mm loop, resonant wave, 98% transmission): ponderomotive acceleration spikes at 2150 km; with 95 km/s coronal wave Fe/O and Mg/O ~4, Si/O 2.6, S/O 1.6, He/O 0.4. Slow-wind data fit 75-95 km/s, quiet-corona spectroscopy 110 km/s.'
+  uncertainty: sensitive to assumed slow-mode amplitude (6.25 km/s) and chromospheric model
+  loc:
+    sec: '7.1'
+    fig: 7, 8
+    eq: ''
+    page: 32, 35-36
+  quote_sha256: 532d02213e78f8e6858fa2f3074b0083a698d9a8edf676b0ba2006e3bf3354af
+- id: E6
+  kind: analysis
+  statement: 'Open-field model: ~10% of wave energy escapes chromosphere; Fe/O 1.60 with slow-mode amplitude 6.25 km/s but 7.80 at 6.15 km/s, i.e. fractionation very sensitive to slow-mode amplitude below ~6.25 km/s.'
+  uncertainty: wave spectrum taken from another model; no plasma motion included
+  loc:
+    sec: '7.2'
+    fig: '10'
+    eq: ''
+    page: 36, 39
+  quote_sha256: f26c424d0fb642358b019ac08a5bcbc0e8dfc31888c8791e2a491a66bd54eaa3
+- id: E7
+  kind: analysis
+  statement: With Fe/O fixed at 4, He/O depletion is strong when wave frequency matches loop resonance and increases with weaker coronal field and possibly longer loops; off resonance He/O is unaffected.
+  uncertainty: some 10 G cases could not reach Fe/O = 4 and are not plotted
+  loc:
+    sec: '7.3'
+    fig: '11'
+    eq: ''
+    page: 40-41
+  quote_sha256: c108e16c6ffaa046e3adabc56d047c5771ce53dcdc1439cc060681930e0e5077
+- id: E8
+  kind: analysis
+  statement: 'Inverse-FIP model (80 G loop): fast-mode amplitude at beta=1 of 5, 7.5, 10 km/s gives Fe/O 1.55, 0.47, 0.09; broad systematics of M-dwarf inverse FIP reproduced, He/O unchanged.'
+  uncertainty: solar chromospheric model used for stars; simple isotropic fast-mode reflection
+  loc:
+    sec: '7.5'
+    fig: '14'
+    eq: ''
+    page: 47-49
+  quote_sha256: af551f58140fd4ab5bed1a5b8ea444fe81bf5f93f9901a24333d60d518771a89
+premises:
+- id: P1
+  statement: For wave frequency much below ion gyrofrequency, the ponderomotive acceleration is independent of ion mass and charge, and acts only on ions.
+  source: general
+  card_ref: null
+  loc:
+    sec: '6.2'
+    fig: ''
+    eq: '4'
+    page: '21'
+  quote_sha256: 3b6a75c182c96e563dcd7d361d446de1af5a826eeecfff032bbdce4e1a11a625
+- id: P2
+  statement: In the empirical chromosphere, where H becomes ionized radiative cooling is inhibited, producing a steep density gradient where the ponderomotive force is strongest.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6.3'
+    fig: '6'
+    eq: ''
+    page: '23'
+  quote_sha256: 0877c79c170b4f6fbd6621d2d728a8212bc032fdf326e7734b4b6bd2cff98a6d
+- id: P3
+  statement: Chromospheric response to coronal heating gives evaporative upflows of order one to a few km/s in the chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6.1'
+    fig: ''
+    eq: ''
+    page: '20'
+  quote_sha256: bd663637140498def19e623cb96d874eb34419aaadcd698721f213d3d92d28d0
+- id: P4
+  statement: Without mass supply from below the solar wind would empty the corona in 1-2 days, so slow diffusive fractionation cannot be right.
+  source: general
+  card_ref: null
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: ''
+    page: '16'
+  quote_sha256: 1123c9d599af43388346317f2b854b81e30976b86aa29378598afb0bc4cc18cd
+- id: P5
+  statement: Acoustic waves reaching the beta=1 layer can be transmitted as slow waves or mode-converted to fast waves, which refract back down where Alfven speed rises.
+  source: external
+  card_ref: null
+  loc:
+    sec: '7.5'
+    fig: '13'
+    eq: '30'
+    page: '45'
+  quote_sha256: f202611b1294131556b000f64ac783ff43704422d8744404979630d3c7f0739c
+- id: P6
+  statement: 3D MHD simulations of loops forced by footpoint motions show filamentary heating hotspots from stressed field releasing energy by small-scale reconnection; high-resolution EUV images show filamentary, variable footpoint emission.
+  source: external
+  card_ref: null
+  loc:
+    sec: '7.4'
+    fig: '12'
+    eq: ''
+    page: '42'
+  quote_sha256: 20b946f3d975bc40017cb6341d44fee7b0d0f33fb26b9ebe811be95d75ea66dc
+- id: P7
+  statement: Reconnection can put a significant fraction (several tens of percent) of released magnetic energy into Alfven or magnetoacoustic waves, Alfven waves dominating for beta < 1.
+  source: external
+  card_ref: null
+  loc:
+    sec: '7.4'
+    fig: ''
+    eq: ''
+    page: '43'
+  quote_sha256: 0f416264850f917196f618b832dede42d17f7c7fbe0fff68a15b245b6c5db848
+- id: P8
+  statement: Chromospheric slow-mode wave amplitude is roughly constant with height, about 6.25 km/s, per simulations and observations.
+  source: external
+  card_ref: null
+  loc:
+    sec: 6.6.4
+    fig: ''
+    eq: ''
+    page: 30-31
+  quote_sha256: 3cf48c1bc1be6a1ccda8604cd6f5a03d85d004bfeda9f48a6dcc249881cb9b4d
+assumptions:
+- id: A1
+  statement: Without the ponderomotive force the chromosphere is fully mixed (unfractionated) by turbulence; diffusion and thermal force neglected.
+  loc:
+    sec: '6.1'
+    fig: ''
+    eq: ''
+    page: 20-21
+  quote_sha256: efb86d08188b644e6e173b17c7f5582dcd61fd7723c2e660eb6d3047e74683dd
+- id: A2
+  statement: Steady state; undamped parallel-propagating shear Alfven waves; loop curvature ignored; cylindrically symmetric field expanding by factor 5 through the chromosphere.
+  loc:
+    sec: '7.1'
+    fig: '6'
+    eq: '11'
+    page: '32'
+  quote_sha256: 1ac66900d8d5ea3981655d2c916e731931488d88be47442f5adbf083a023e8aa
+- id: A3
+  statement: Fractionation is neglected where slow-mode amplitudes exceed the local sound speed, since shocks and turbulence mix the plasma.
+  loc:
+    sec: 6.6.4
+    fig: ''
+    eq: ''
+    page: '31'
+  quote_sha256: 8110394dff5dd6bcc6214264ff4a4f7aff2ce3fdb3ea19400278bbd31ad966da
+- id: A4
+  statement: Coronal Alfven wave amplitude is a free parameter chosen to match observed fractionation (e.g. Fe/O = 4).
+  loc:
+    sec: '7.3'
+    fig: '11'
+    eq: ''
+    page: '40'
+  quote_sha256: e4e387835406cd6ee32efdf12966cc794e64e6609f864b1568600f0ab578ef5f
+- id: A5
+  statement: Fast-mode waves treated as isotropic in the upward hemisphere with a simple reflected fraction; solar chromospheric model used for stars.
+  loc:
+    sec: '7.5'
+    fig: ''
+    eq: '31'
+    page: 46, 48
+  quote_sha256: 2ba57e62f4e995c3efe36b47f87fd58370d730635fd5b7a8582b3fdbf88c1ce1
+- id: A6
+  statement: Abundances are treated relative to O; H and O behave similarly due to strong charge-exchange coupling.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 83bc3439f1f5e5d9b6ebef937a6cb515c6c77dfbfdb5fdab7248676d42be7a77
+reasoning:
+- from:
+  - P1
+  - P2
+  - P3
+  - A1
+  - A2
+  - A3
+  - E1
+  - E5
+  to: C1
+  note: Ponderomotive acceleration computed from non-WKB wave transport in an empirical chromosphere reproduces observed closed-field fractionation pattern.
+- from:
+  - E1
+  - E7
+  - A4
+  to: C2
+  note: He/O depletion requires resonance; fast and slow wind differ in He, so slow wind source must be resonant closed loops with internally generated waves.
+- from:
+  - P7
+  - E3
+  to: C3
+  note: Reconnection energetics estimate (v = vA sin theta/2) gives ~100 km/s waves at small angles; footpoint nonthermal widths support required wave levels.
+- from:
+  - P6
+  to: C4
+  note: Cited simulations of footpoint-driven loops are taken to contradict the claim that nanoflare heating is insufficient.
+- from:
+  - E7
+  to: C5
+  note: Off-resonance, deeply penetrating waves leave He/O unchanged, so waves from below do not give observed He depletion.
+- from:
+  - P5
+  - A5
+  - E4
+  - E8
+  to: C6
+  note: Reflected fast modes give negative gradient of wave energy and downward force; model reproduces M-dwarf inverse FIP trend.
+- from:
+  - E2
+  - A3
+  to: C7
+  note: Spicule flow speeds increase v_s^2 in Eq. 22 so the integral vanishes; spicule material reaches only ~1e6 K, matching unfractionated temperature range.
+- from:
+  - E2
+  - P3
+  to: C8
+  note: Fractionated plasma only above 1e6 K, attributed to evaporation-fed loops.
+- from:
+  - P4
+  to: C9
+  note: Quasi-linear estimate gives dB/B ~ 10 and ~2000 km/s velocity amplitude; charge exchange damps waves after a few km.
+- from:
+  - E6
+  - P8
+  - A3
+  to: C10
+  note: Open-field integration with outgoing waves shows strong reflection and weaker fractionation consistent with coronal hole observations.
+predictions:
+- id: F1
+  statement: Coronal Alfven waves of ~100 km/s peak amplitude should give nonthermal broadening ~70 km/s; if filamentary, a two-component line profile (narrow ~25 km/s, broad ~100 km/s) is expected.
+  discriminates:
+  - wave_pressure
+  - magnetic_reconnection
+  observable: coronal nonthermal line widths and profiles
+- id: F2
+  statement: Fractionation high in the chromosphere gives Fe, Mg > Si, S behaving as high-FIP and He depleted; low in the chromosphere gives equal low-FIP enhancement, S low-FIP-like, He/O unchanged.
+  discriminates:
+  - wave_reflection
+  - mode_conversion
+  - upward_propagation
+  observable: simultaneous multi-element abundances incl. S, C, He/O
+- id: F3
+  statement: More F dwarfs should show FIP effect saturating near the solar level (~4), interpreted as coronal Alfven waves alone without upcoming fast modes.
+  discriminates:
+  - mode_conversion
+  observable: stellar coronal FIP bias vs spectral type
+- id: F4
+  statement: Filamentary heating should give filamentary fractionation, visible as variation of FIP effect across a loop cross-section.
+  discriminates:
+  - magnetic_reconnection
+  - resonant_absorption
+  observable: spatially resolved FIP bias across loops
+diagnostics:
+- id: D1
+  quantity: FIP bias (low-FIP/high-FIP, e.g. Fe/O)
+  result: ~3-4 in closed corona and slow wind, smaller in coronal holes and fast wind, inverse in M dwarfs
+  discriminates:
+  - wave_reflection
+  - wave_pressure
+  - mode_conversion
+  loc:
+    sec: 3, 4
+    fig: '4'
+    eq: ''
+    page: 6, 12
+  quote_sha256: 4cc13b8df7fc520723d2af9ef43b57727113add3c25085037e12834278f92c50
+- id: D2
+  quantity: He/O (He/H) abundance
+  result: depleted 0.4-0.8 in slow wind, more at slower speed; model ties depletion to resonant coronal waves and fractionation at top of chromosphere
+  discriminates:
+  - wave_reflection
+  - upward_propagation
+  loc:
+    sec: '7.3'
+    fig: '11'
+    eq: ''
+    page: '40'
+  quote_sha256: 6fa9db3c09cf8ea7c91396594e56f623341528d13a65a1b7d01a915e7455bcd9
+- id: D3
+  quantity: S/O and C/O behavior
+  result: S acts high-FIP-like for fractionation high in chromosphere, low-FIP-like low down; in situ S often higher than spectroscopic; quiet-corona spectroscopy favors top-of-chromosphere fractionation
+  discriminates:
+  - wave_reflection
+  - mode_conversion
+  loc:
+    sec: '8'
+    fig: ''
+    eq: ''
+    page: '51'
+  quote_sha256: bbe7c4ec19ffb33f693680b6f3ec17030bbd5913f71ee43db22a05cac4e384ec
+- id: D4
+  quantity: nonthermal line width
+  result: strong at AR loop footpoints coincident with strongest FIP bias; predicted slow-mode amplitudes match it
+  discriminates:
+  - wave_pressure
+  loc:
+    sec: '7.4'
+    fig: '3'
+    eq: ''
+    page: '41'
+  quote_sha256: 704b19132679dde231bc034b0918ecc08673ad18517a6eecad0be33cc92807a9
+- id: D5
+  quantity: FIP bias vs emission temperature
+  result: photospheric composition below ~1e6 K, fractionated above; attributed to spicules vs evaporation-fed loops
+  discriminates:
+  - mass_energy_advection
+  - chromospheric_evaporation
+  loc:
+    sec: 3; 8
+    fig: '1'
+    eq: ''
+    page: 6, 52
+  quote_sha256: e97aaa9f0f8337a6d86edd75eb77d3485b967211695e90dc415d6ca00b670e80
+limitations:
+- by: author
+  statement: Required coronal Alfven wave amplitudes (~100 km/s) exceed those usually observed; reconciled only if waves are filamentary.
+- by: author
+  statement: Inverse FIP model is highly simplified; uses solar chromosphere, isotropic fast modes; M-dwarf chromospheres and photospheric abundances poorly known.
+- by: author
+  statement: Uncertain chromospheric magnetic field expansion makes it hard to know where mode conversion occurs and whether upcoming fast modes give FIP or inverse FIP.
+- by: author
+  statement: Steady-state treatment; transient effects of episodic heating (timing of waves vs conduction front) ignored.
+- by: author
+  statement: Origin of the coronal wave amplitude not quantitatively understood (nanoflare reconnection or Alfven resonance only sketched).
+- by: extractor
+  statement: Wave amplitude and slow-mode amplitude are tuned to match data, and open-field fractionation is extremely sensitive to the slow-mode amplitude near 6.25 km/s.
+- by: extractor
+  statement: Heating claims (C3, C4) rest on cited simulations and estimates, not on the paper's own calculations.
+missing: []
+overflow:
+- field: claims
+  dropped: 4
+  kinds: resonant absorption of kink modes as possible coronal Alfven wave source (possible); thermal/ambipolar diffusion and gravitational settling too slow (refute); thermoelectric cross-field diffusion unlikely to reach structured chromosphere (refute); chromospheric reconnection model gives mass-dependent not FIP fractionation (refute)
+- field: evidence
+  dropped: 4
+  kinds: flare and CME composition observations (He enhanced in CMEs, reduced FIP in flares); quasi-linear ion cyclotron amplitude estimate; fractionation timescale estimates (hours-days); saturation estimate of ponderomotive acceleration
+- field: premises
+  dropped: 3
+  kinds: revised solar photospheric abundances; spicule simulations reaching only ~1e6 K; higher magnetic filling factor in M dwarfs
+- field: assumptions
+  dropped: 1
+  kinds: thermal force negligible (1-10% of ponderomotive acceleration)

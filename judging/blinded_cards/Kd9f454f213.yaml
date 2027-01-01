@@ -1,0 +1,342 @@
+blind_id: Kd9f454f213
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, supergranule (network and internetwork)
+    parameters: horizontal photospheric perturbations; horizontal/vertical velocity ratio ~7.5-30
+  quantitative: false
+  hedge: suggest
+  statement: Turbulent horizontal photospheric motions drive broadband Alfven waves, which carry much more upward energy flux than the compressible fast mode because horizontal velocity perturbations dominate over vertical ones.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: internetwork (weak field ~4.5-5 G), lower chromosphere 220-700 km
+    parameters: S0 = 1e7 erg cm-2 s-1, power-law source spectrum
+  quantitative: true
+  hedge: assert
+  statement: In weak-field internetwork areas practically all Alfven wave energy is dissipated by collisional Joule/Ohmic heating below ~700 km, supporting the radiative cooling of the lower chromosphere.
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: network (strong field ~750 G at 220 km) and expanded canopy in upper chromosphere
+    parameters: network Poynting flux 60 S0; expansion factor ~50
+  quantitative: true
+  hedge: assert
+  statement: Network Alfven waves are only weakly damped (~6% in the lower region) by ion-neutral frictional heating; after field expansion into the canopy their continued weak frictional damping supports radiation of the whole upper chromosphere.
+- id: C4
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: radiative_cooling
+    to: radiation@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: whole supergranule, quiet Sun
+    parameters: total input 2.2e7 erg cm-2 s-1
+  quantitative: true
+  hedge: assert
+  statement: Collisional Alfven wave damping dissipates about 50% of the total wave energy over a supergranule, which is of the order needed to support the chromospheric radiative loss without anomalous processes.
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@transition_region
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: network / canopy, quiet Sun
+    parameters: ~90% of network wave flux survives chromospheric damping
+  quantitative: true
+  hedge: suggest
+  statement: About 90% of the network wave energy flux reaches the transition region; part may be reflected, and the penetrating flux provides the energy source for further coronal heating and solar wind launching.
+- id: C6
+  process:
+  - from: alfven_wave@transition_region
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: transition region above network
+    parameters: reflection coefficient not specified
+  quantitative: false
+  hedge: possible
+  statement: Remaining wave flux may be partially reflected at the transition region; reflected waves are only weakly damped and add a fraction of heating to the upper region.
+- id: C7
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: quiet-Sun chromosphere
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Shock heating need not play an important role in the chromosphere and might be secondary; horizontal perturbations rarely produce shocks under quiet conditions.
+- id: C8
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: chromosphere below ~2000 km
+    parameters: Spitzer conductivity
+  quantitative: true
+  hedge: assert
+  statement: Conductive heating inside the chromosphere (z < 2000 km) is small (~1e-7 erg cm-3 s-1) compared with the required heating rate, though it rises rapidly in the transition region.
+- id: C9
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: thermal_pressure_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: supergranule; lower and upper chromospheric circulation cells
+    parameters: flow speeds ~1e-4 to 1e-1 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Horizontally nonuniform heating and ion-neutral differential motion form one neutral circulation cell in each of the lower and upper chromosphere; the upper cell is driven by thermal expansion of the overheated network area.
+- id: C10
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: network center, quiet Sun
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Chromosphere-corona energy and mass exchange is mostly by heat flux, ionization and recombination plus sporadic spicules, formed when heating along the strong-field center lets upflowing gas pierce the transition region.
+evidence:
+- id: E1
+  kind: analysis
+  statement: Optically thin radiative cooling rate computed from a semi-empirical temperature/density model and a fitted radiation function; integrated radiation above 1000 km is ~4e5 erg cm-2 s-1 (net loss ~2e5), and 1e7 erg cm-2 s-1 can support radiation only above ~220 km.
+  uncertainty: Fit valid for 4500-8000 K; optically thin formula may not apply below 220 km; half-up/half-down split of radiation assumed.
+- id: E2
+  kind: theory
+  statement: Analytic wave heating rate vs height for B0 = 4.5 G (S0 = 1e7) matches the radiative cooling from 220 to 700 km, with practically all wave energy dissipated above 700 km; peak amplitude 9 km/s.
+  uncertainty: Semi-quantitative; power-law spectrum and cutoff 2pi/300 s assumed.
+- id: E3
+  kind: theory
+  statement: For B0 = 750 G (Poynting flux 60 S0, amplitude 5.4 km/s) damping is ~6% through the lower region, yet net heating is a few times higher than in the internetwork; 94% propagates upward; reduced by expansion factor 50 the heating matches radiation at 2000 km.
+  uncertainty: Network amplitude assumed 60% of the weak-field case; expansion factor estimated.
+- id: E4
+  kind: theory
+  statement: Horizontally averaged heating rate and integrated heating flux resemble the semi-empirical radiation rate and flux at both chromospheric boundaries; total input 2.2e7, total dissipation 1.1e7 erg cm-2 s-1 (efficiency 50%).
+  uncertainty: Coverage-weighted average; weighting may differ from semi-empirical model.
+- id: E5
+  kind: theory
+  statement: Heating rate and radiative cooling rate differ by about two orders of magnitude near 700 and 1100 km (about 26% in temperature), attributed partly to horizontal convection and weighting.
+  uncertainty: Interpretation of the mismatch is tentative.
+- id: E6
+  kind: theory
+  statement: Upper-limit estimate of conductive heating in the chromosphere gives ~1e-7 erg cm-3 s-1.
+  uncertainty: Order-of-magnitude estimate from temperature rise 6670-8000 K in last 200 km.
+- id: E7
+  kind: theory
+  statement: Two-fluid momentum analysis gives a downdraft at the network lower boundary of ~1e-1 km/s, consistent with observed downdraft 1e-1 to 1e-2 km/s; upper-cell horizontal flow ~2e-3 km/s and internetwork downflow ~2e-4 km/s.
+  uncertainty: Order-of-magnitude; Maxwell's equations not solved quantitatively.
+- id: E8
+  kind: theory
+  statement: Estimated horizontal-to-vertical perturbation ratio ~7.5 (or 15 per cell) from supergranule geometry, used to argue horizontal perturbations (Alfven mode) dominate.
+  uncertainty: Scale-ratio argument; prior analyses give ~30.
+premises:
+- id: P1
+  statement: A mechanical energy flux of ~1e7 erg cm-2 s-1 is dissipated within the ~2000 km thick chromosphere.
+  source: external
+- id: P2
+  statement: Coronal heating requirement is only a few percent of the total required atmospheric heating in the quiet Sun.
+  source: external
+- id: P3
+  statement: Collisional damping of Alfven waves in partially ionized plasma consists of Ohmic and frictional heating; Ohmic is most effective in weak field and frictional in strong field; it can damp up to 90% and was confirmed by multifluid simulations.
+  source: external
+- id: P4
+  statement: Conventional Alfven-wave (5-min) and acoustic/shock heating models provide only a few percent of the required heating or act only at high altitudes.
+  source: external
+- id: P5
+  statement: Semi-empirical chromospheric model provides temperature, hydrogen and electron density profiles and ionization fraction; transition region at 2140 km.
+  source: external
+- id: P6
+  statement: Network field ~1 kG at z = 0 with ~500 km width; network field expansion into a canopy has been confirmed observationally.
+  source: external
+- id: P7
+  statement: Converging horizontal flow toward the network has been consistently observed.
+  source: external
+- id: P8
+  statement: Below the neutral-ion collision frequency the plasma plus neutrals act as a single fluid and Alfven waves propagate at the total-density Alfven speed.
+  source: general
+assumptions:
+- id: A1
+  statement: Wave source at z = 220 km with a power-law spectrum, lower cutoff 2pi/300 s, index 5/3, S0 = 1e7 erg cm-2 s-1 in weak field.
+- id: A2
+  statement: Velocity amplitude in network field (750 G) is 60% of the weak-field case, giving Poynting flux 60 S0.
+- id: A3
+  statement: Weak internetwork field lines are predominantly closed within the chromosphere.
+- id: A4
+  statement: 'Supergranule represented as a 2D slab: network half-width ~300 km, internetwork half-width ~15000 km, expansion factor ~50.'
+- id: A5
+  statement: Single temperature for all species, singly ionized ions; ionization fraction taken from the semi-empirical model as an independent variable.
+- id: A6
+  statement: Heating treated as decoupled from large-scale force balance; Maxwell's equations included only qualitatively (semi-quantitative).
+reasoning:
+- from:
+  - E8
+  - P8
+  - A1
+  to: C1
+  note: Scale ratio of supergranule implies horizontal perturbations dominate, so energy is carried by Alfven mode coupled via collisions.
+- from:
+  - P3
+  - E2
+  - A1
+  - A3
+  - P5
+  to: C2
+  note: Analytic collisional damping formula with semi-empirical densities shows Ohmic heating matches lower-region radiation in weak field.
+- from:
+  - P3
+  - E3
+  - A2
+  - A4
+  - P6
+  to: C3
+  note: Strong-field waves weakly damped by friction; expansion spreads heat; matches radiation at 2000 km after dividing by expansion factor.
+- from:
+  - E1
+  - E4
+  - P1
+  to: C4
+  note: Comparison of integrated heating with integrated radiation gives 50% efficiency and sufficient heating.
+- from:
+  - E3
+  - E4
+  - P2
+  to: C5
+  note: ~90% of network flux survives; leftover flux enters corona, which needs only a few percent.
+- from:
+  - E4
+  to: C6
+  note: Qualitative statement on remaining flux at transition region.
+- from:
+  - P4
+  - E8
+  - C4
+  to: C7
+  note: Horizontal perturbations rarely shock; Alfven damping suffices, so shocks not required.
+- from:
+  - E6
+  to: C8
+  note: Order-of-magnitude estimate of conductive heating compared with required rate.
+- from:
+  - E5
+  - E7
+  - A6
+  - P7
+  to: C9
+  note: Two-fluid momentum equations with nonuniform heating yield circulation; mismatch Q vs R and observed downdraft/convergence offered as support.
+- from:
+  - P5
+  to: C10
+  note: Qualitative argument about stability of transition region and spicules.
+predictions:
+- id: F1
+  statement: If convection cells exist, Doppler shifts depend strongly on the height of measurement; flow converges toward the network below ~900-1000 km and diverges away above, visible in long-time (~1 day) averages.
+  discriminates:
+  - ion_neutral_damping
+  - ohmic_dissipation
+  observable: height-resolved Doppler shifts / horizontal flows in quiet chromosphere
+- id: F2
+  statement: Temperature is slightly higher on the network side than at the internetwork center in the lower chromosphere.
+  discriminates:
+  - ohmic_dissipation
+  - ion_neutral_damping
+  observable: horizontal temperature variation across supergranule
+- id: F3
+  statement: Downdraft along network field of ~0.1 km/s at the chromospheric base.
+  discriminates: []
+  observable: network downflow speed
+- id: F4
+  statement: Classical-theory MHD simulations that deviate substantially from the identified processes, especially using excessive dissipation, need re-examination.
+  discriminates:
+  - ion_neutral_damping
+  - turbulent_dissipation
+  observable: dissipation coefficients used in simulations
+diagnostics:
+- id: D1
+  quantity: network downdraft speed (Doppler)
+  result: model ~1e-1 km/s, consistent with observed 1e-1 to 1e-2 km/s
+  discriminates: []
+limitations:
+- by: author
+  statement: Model is semi-quantitative; magnetic field, density and temperature not solved self-consistently; Maxwell's equations not solved quantitatively.
+- by: author
+  statement: Lacks a realistic magnetic field model, sophisticated radiation model and quantitative horizontal force balance; a model of field expansion is critical for further comparison.
+- by: author
+  statement: Region below 220 km is outside scope; radiation below 220 km cannot be supported by 1e7 erg cm-2 s-1.
+- by: author
+  statement: Application to the chromosphere, in particular the wave source height and spectral strength, remains to be tested.
+- by: author
+  statement: Additional heating processes not involving ion-neutral collisions are required near the coronal temperature maximum.
+- by: extractor
+  statement: Network wave amplitude (60%) and expansion factor are assumed rather than derived; the 50% efficiency depends on these choices.
+missing:
+- field: observational test of heating rate profile
+  reason: not_stated
+overflow: []

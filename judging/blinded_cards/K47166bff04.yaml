@@ -1,0 +1,352 @@
+blind_id: K47166bff04
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: open coronal holes
+    parameters: transverse footpoint fluctuations, frequency <~0.05 Hz, rms amplitude 0.3-1.4 km/s
+  quantitative: true
+  hedge: assert
+  statement: Low-frequency transverse footpoint fluctuations at the photosphere excite Alfven waves, and enough of their energy passes the chromosphere and transition region to heat the corona and drive transonic winds.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open coronal holes
+    parameters: stratified atmosphere, long-wavelength (non-WKB) regime
+  quantitative: false
+  hedge: assert
+  statement: Low-frequency Alfven waves dissipate in the corona through generation of compressive slow waves that steepen into shocks and through partial reflection, both greatly enhanced by density stratification.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open coronal holes
+    parameters: three-wave interaction; circular polarization dissipates only by decay instability
+  quantitative: false
+  hedge: assert
+  statement: Contrary to common belief, the parametric decay instability of Alfven waves is important for coronal heating because the long-wavelength effect in the stratified corona greatly enhances three-wave interactions.
+- id: C4
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: fast wind from polar coronal hole (fiducial run)
+    parameters: 1.5-10 Rsun
+  quantitative: true
+  hedge: assert
+  statement: In the acceleration region of the fast wind the Alfven wave pressure dominates the gas pressure, so the fast wind is driven by wave pressure rather than thermal pressure.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  - from: thermal_energy@transition_region
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open coronal holes
+    parameters: photospheric amplitude 0.3-1.4 km/s
+  quantitative: true
+  hedge: assert
+  statement: Coronal temperature and wind density/mass flux are set mainly by photospheric amplitude; ~0.7 km/s gives a 1 MK corona, while lower amplitude weakens wave nonlinearity and suppresses evaporation, a positive feedback making mass flux drop steeply.
+- id: C6
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '4'
+    region: solar wind disappearance event (May 1999)
+    parameters: photospheric amplitude halved for ~a day
+  quantitative: true
+  hedge: possible
+  statement: Halving the photospheric fluctuation amplitude for about a day could make the wind virtually disappear, possibly explaining an observed low-density wind event; the event's lower speed is not reproduced.
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: polar vs equatorial/mid-latitude coronal holes
+    parameters: Br0/fmax = 161 G/75 vs 322 G/450
+  quantitative: true
+  hedge: assert
+  statement: Wind speed is controlled mainly by photospheric field strength over super-radial expansion; smaller values raise wave nonlinearity, so more energy dissipates in the subsonic region, giving slower, denser wind.
+- id: C8
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    - 3b
+    - '4'
+    region: fast wind (polar coronal holes) and slow wind (low/mid-latitude open flux tubes)
+    parameters: 'slow wind: larger photospheric amplitude and smaller Br0/fmax'
+  quantitative: true
+  hedge: suggest
+  statement: Both fast and slow winds can be explained by the single process of low-frequency Alfven wave dissipation with different footpoint amplitudes and Br0/fmax, without excluding other possibilities.
+evidence:
+- id: E1
+  kind: simulation
+  statement: In the fiducial fast-wind run an initially cool static atmosphere is heated to ~1e6 K with a sharp transition region and accelerated to a transonic wind; profiles of speed, temperature, density and transverse amplitude follow fast-wind observations.
+  uncertainty: Variables averaged over 3 min; comparison is qualitative ('explains the observed trend quite well').
+- id: E2
+  kind: simulation
+  statement: 'Energy-flux budget: most injected wave energy is lost by radiation in the chromosphere and low corona; about 10% of the input ends up as wind kinetic energy; Alfven wave pressure exceeds gas pressure over 1.5-10 Rsun.'
+  uncertainty: Fluxes normalized at 1.02 Rsun; time averages over quasi-steady state.
+- id: E3
+  kind: simulation
+  statement: Radius-time diagrams show outgoing slow modes generated by Alfven wave pressure fluctuations and incoming Alfven waves produced by reflection at density fluctuations of slow modes.
+  uncertainty: Pattern identification is visual ('it might be difficult to distinguish').
+- id: E4
+  kind: simulation
+  statement: Coronal heating to coronal temperatures and acceleration to 400-600 km/s at 0.1 AU occur for 1/f, white-noise and sinusoidal spectra; circularly polarized waves dissipate less, giving lower coronal density/temperature but wind up to 700 km/s at 0.1 AU.
+  uncertainty: Parameter runs use smaller box (20 Rsun); results shown at t = 48.3 hr.
+- id: E5
+  kind: simulation
+  statement: 'Amplitude scan: 0.4 km/s gives max temperature ~5e5 K and density 1-2 orders lower (mass flux ~50 times smaller than 0.7 km/s); 0.3 km/s gives ~2e5 K and 3 orders lower density with no steady state; 1.4 km/s gives 10 times higher density. No subsonic breeze solution appears.'
+  uncertainty: 0.3 km/s run not steady; upper limits and dashed error bar used.
+- id: E6
+  kind: simulation
+  statement: A flux tube with smaller Br0/fmax (322 G/450 vs 161 G/75) gives much slower wind with slightly hotter, denser corona; outgoing Alfven waves dissipate faster there because nonlinearity is larger.
+  uncertainty: Two cases compared.
+- id: E7
+  kind: simulation
+  statement: 'Slow-wind run (larger amplitude 1.0 km/s, smaller Br0/fmax) vs fast-wind run: slow wind has higher temperature and density and lower speed; fast wind has larger transverse amplitude; longitudinal fluctuations reach ~100 km/s (3-10 Rsun) in fast wind and ~20 km/s (2-10 Rsun) in slow wind.'
+  uncertainty: Amplitudes averaged over 28 min; longitudinal values may change with multi-dimensional effects.
+premises:
+- id: P1
+  statement: Low-frequency Alfven waves are generated by photospheric fluctuations such as granulation, and observed photospheric velocity amplitudes are ~1 km/s.
+  source: external
+- id: P2
+  statement: Protons are thought to be heated mainly by low-frequency MHD waves, since high-frequency ion-cyclotron wave energy is absorbed first by heavy ions.
+  source: external
+- id: P3
+  statement: Observed wind speed is anti-correlated with super-radial expansion and best correlated with photospheric field strength over expansion factor.
+  source: external
+- id: P4
+  statement: Energy and momentum input in the supersonic region raises wind speed, while input in the subsonic region raises mass flux through higher density.
+  source: general
+- id: P5
+  statement: Slow wind origin is debated between break-ups of closed cusp fields and acceleration in open flux tubes with large expansion; some slow wind comes from open regions near active regions.
+  source: external
+- id: P6
+  statement: Observed wind density and heavy-ion freezing-in temperatures are anti-correlated with wind speed, and fast wind contains more Alfvenic fluctuations.
+  source: external
+- id: P7
+  statement: A wind disappearance event was observed with density below 1 cm-3 for about a day, versus typical ~5 cm-3.
+  source: external
+- id: P8
+  statement: Conductive flux depends steeply on temperature, so chromospheric evaporation is drastically suppressed when coronal temperature drops.
+  source: general
+assumptions:
+- id: A1
+  statement: One-fluid ideal MHD in a 1D super-radially expanding open flux tube (two-step expansion) from the photosphere to 0.1 or 0.3 AU, with thermal conduction and radiative cooling.
+- id: A2
+  statement: Wave source is steady photospheric transverse motion of constant rms amplitude with frequencies up to 0.05 Hz; transient sources are not included.
+- id: A3
+  statement: Other chromospheric heating (e.g. sound waves) is omitted; radiative cooling is switched off below 5000 K in dense layers to avoid unrealistically low temperature.
+- id: A4
+  statement: Heating arises only from shock jump conditions in a Godunov scheme without artificial viscosity; collisionless shocks are assumed to satisfy MHD conditions globally.
+- id: A5
+  statement: Non-reflecting outgoing boundary conditions for all MHD waves at the outer boundary.
+- id: A6
+  statement: Simulated temperature represents electron temperature; proton-electron temperature difference is not modelled.
+reasoning:
+- from:
+  - P1
+  - A1
+  - A2
+  - A3
+  - E1
+  - E2
+  to: C1
+  note: Injected footpoint fluctuations reach the corona with enough energy to form a 1 MK corona and transonic wind.
+- from:
+  - E3
+  - A4
+  - E4
+  to: C2
+  note: Radius-time diagrams identify slow-mode generation, shock steepening and reflection as dissipation channels.
+- from:
+  - E4
+  - E3
+  to: C3
+  note: Circularly polarized waves that cannot steepen still heat the corona, implying decay-instability dissipation is effective.
+- from:
+  - E2
+  to: C4
+  note: Comparison of wave pressure and gas pressure terms in the momentum/energy flux.
+- from:
+  - E5
+  - P8
+  to: C5
+  note: Amplitude scan shows steep mass-flux dependence; explained by nonlinearity decrease and evaporation suppression feedback.
+- from:
+  - E5
+  - P7
+  to: C6
+  note: Mass flux drop for halved amplitude compared with observed disappearance density.
+- from:
+  - E6
+  - P3
+  - P4
+  to: C7
+  note: Dissipation location (subsonic vs supersonic) set by nonlinearity, which depends on Br0/fmax.
+- from:
+  - E7
+  - E6
+  - E5
+  - P5
+  - P6
+  to: C8
+  note: Slow-wind run with larger amplitude and smaller Br0/fmax reproduces higher coronal temperature, slower speed, smaller Alfvenic amplitude than fast wind.
+predictions:
+- id: F1
+  statement: Longitudinal (slow-mode) velocity fluctuations of ~100 km/s in fast wind and ~20 km/s in slow wind within 2-10 Rsun, testable by in situ probes approaching 4-45 Rsun.
+  discriminates:
+  - mode_conversion
+  - parametric_decay_instability
+  - shock_dissipation
+  observable: in situ longitudinal velocity fluctuation amplitude
+- id: F2
+  statement: Small temporal variations of photospheric amplitude should produce large variations of wind density/mass flux; halving for ~a day causes wind disappearance.
+  discriminates:
+  - shock_dissipation
+  - chromospheric_evaporation
+  observable: correlation of photospheric transverse amplitude with wind density
+- id: F3
+  statement: Fast wind should retain larger Alfvenic transverse amplitude out to ~1 AU than slow wind.
+  discriminates:
+  - shock_dissipation
+  - wave_pressure
+  observable: Alfvenic fluctuation amplitude in fast vs slow wind
+- id: F4
+  statement: Slow-wind source coronal holes should show larger photospheric transverse amplitudes and smaller Br0/fmax than fast-wind sources.
+  discriminates:
+  - wave_excitation
+  observable: high-cadence fine-scale photospheric magnetic/velocity observations
+diagnostics:
+- id: D1
+  quantity: Alfvenicity / transverse fluctuation amplitude in fast vs slow wind
+  result: Simulated transverse amplitude is larger in fast wind because waves are less dissipative there, explaining the observed larger Alfvenic components in fast wind.
+  discriminates:
+  - shock_dissipation
+  - parametric_decay_instability
+- id: D2
+  quantity: longitudinal velocity amplitude of slow waves at ~1.2 Rsun
+  result: Observed small amplitudes (~7.5 km/s polar, ~0.3 km/s low latitude) are consistent with simulations due to high density there.
+  discriminates:
+  - mode_conversion
+  - parametric_decay_instability
+- id: D3
+  quantity: coronal (freezing-in) temperature vs wind speed
+  result: Simulated slow wind with larger amplitude has higher coronal temperature, reproducing the observed anti-correlation of speed and coronal temperature.
+  discriminates:
+  - shock_dissipation
+  - wave_pressure
+- id: D4
+  quantity: wind speed vs photospheric field strength over expansion factor (interplanetary scintillation)
+  result: Simulations confirm a positive correlation of wind speed with Br0/fmax.
+  discriminates:
+  - wave_pressure
+  - shock_dissipation
+limitations:
+- by: author
+  statement: 1D geometry tends to overestimate shock dissipation; multi-dimensional damping (phase mixing, refraction) and transverse turbulent cascade are not included.
+- by: author
+  statement: Shocks are collisionless; non-thermal particles and multi-component (proton vs electron temperature) effects may modify heating and acceleration.
+- by: author
+  statement: Ion-neutral friction in the partially ionized chromosphere and collisionless wave damping are not included.
+- by: author
+  statement: Transient wave sources (reconnection, flux emergence) are not modelled; their energetics remain to be determined.
+- by: author
+  statement: The wind disappearance case predicts faster sparse wind, inconsistent with the observed slower speed; stream interaction is speculated and 2D modelling is needed.
+- by: author
+  statement: Photospheric amplitudes in different coronal holes need high-cadence observations to constrain.
+- by: extractor
+  statement: Slow wind is modelled only as open-flux-tube wind; closed-field origins are not tested.
+missing: []
+overflow:
+- field: claims
+  dropped: 1
+  kinds: circular vs linear polarization effect (folded into C3 and E4)

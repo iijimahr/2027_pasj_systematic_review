@@ -1,0 +1,263 @@
+blind_id: Kea681fa5f7
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open flux tube, sub-Alfvenic slow wind, 1.004-19 Rsun
+    parameters: input amplitude 10 km/s, forcing period 600 s, B_base 10 G
+  quantitative: false
+  hedge: assert
+  statement: Alfven waves injected at the chromospheric base penetrate into the corona and are partially reflected, triggering a turbulent cascade that is strong for the reflected wave and weak for the outward wave.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@transition_region
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region and low corona (r < ~3 Rsun for f < 5e-3 Hz)
+    parameters: f below ~2 Hz
+  quantitative: false
+  hedge: assert
+  statement: Reflection at the transition region recycles the strong inward […] Alfvenic critical point without substantial evolution.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: at 19 Rsun, just beyond Alfvenic critical point (~17 Rsun)
+    parameters: radial mean field assumed
+  quantitative: true
+  hedge: assert
+  statement: At the top boundary the magnetic field has a perpendicular spectrum of slope near -5/3 and a parallel (frequency) spectrum with slopes about -1 and -2, the break near 1e-3 Hz set by the injected spectrum.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: sub-Alfvenic corona
+    parameters: large perpendicular scales, f from ~1e-5 Hz
+  quantitative: true
+  hedge: assert
+  statement: 'The 1/f magnetic spectrum has two parts of about one decade each: linear coupling (reflection) with inward waves at low frequencies and weak cascade over-excitation at intermediate frequencies; linear propagation alone gives f^-1/2.'
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: sub-Alfvenic corona
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: The 1/f spectrum comes from the different nature of the two direct cascades of inward and outward waves, not from an inverse cascade; including non-local interactions is expected not to change this.
+- id: C6
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3b
+    - '4'
+    region: fast wind at 0.3 AU
+    parameters: mean field not radial
+  quantitative: true
+  hedge: suggest
+  statement: The double power-law measured at 0.3 AU may result from combining the parallel spectrum (slope -1 dominating at low frequency) with the more energetic perpendicular spectrum (-5/3) masking the parallel -2 slope, assuming no further evolution.
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: corona
+    parameters: input nonlinear time, forcing correlation time, base field strength
+  quantitative: false
+  hedge: suggest
+  statement: Shorter input nonlinear time (or weaker base field) erodes the low-frequency tail of the 1/f spectrum; longer forcing correlation time increases reflection and outward cascade, eroding the high-frequency tail.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Shell reduced-MHD simulation along a radial flux tube from 1.004 to 19 Rsun with slow-wind background profiles; outward wave amplitude is much larger than reflected wave, z+ about 1.5 b and b about 1.5 u in the corona; z+ shows small-scale parallel structure.
+  uncertainty: Single parameter set shown; slow-wind solution only
+- id: E2
+  kind: simulation
+  statement: Perpendicular spectra of both species at 19 Rsun show a power law over about two decades with slope -5/3 and roughly constant ratio; expansion has enlarged perpendicular scales by a factor 100.
+  uncertainty: Time-averaged spectra
+- id: E3
+  kind: simulation
+  statement: Inward-wave frequency spectra are bounded by the critical-balance width; outward spectra show high-frequency over-excitation with approximate 1/f slope from the critical-balance boundary up to ~2e-3 Hz.
+  uncertainty: A posteriori turbulence strength estimate t_cor/t_NL < 1 for outward wave
+- id: E4
+  kind: simulation
+  statement: 'Correlation time vs nonlinear time from 2 to 19 Rsun: the inward wave follows critical balance (strong), the outward wave''s correlation time is almost constant and lies in the weak regime.'
+  uncertainty: Three wavenumbers shown
+- id: E5
+  kind: simulation
+  statement: Reduced magnetic frequency spectrum at 19 Rsun shows 1/f slope with a break near 1e-3 Hz to slope -2; the kinetic spectrum is flatter (about -1/2) below 1e-4 Hz.
+  uncertainty: ''
+- id: E6
+  kind: theory
+  statement: At the transition region for f below ~2 Hz, z- = -(1-eps) z+ with small Alfven speed contrast eps, and b dominates over u, so reflection transfers the large-eddy inward spectrum to the magnetic but not kinetic spectrum.
+  uncertainty: ''
+premises:
+- id: P1
+  statement: At ~0.3 AU fast-wind magnetic spectra are a double power law with break near 5e-3 Hz and slopes about -1 and -5/3; the break shifts to lower frequency with distance.
+  source: external
+- id: P2
+  statement: Proposed origins of 1/f include photospheric magnetic reconnection/emergence, coronal reconnection, inverse cascade in long homogeneous MHD runs, reflection of isotropic cascade, and ringing of the corona.
+  source: external
+- id: P3
+  statement: In homogeneous turbulence the forcing controls weak vs strong cascade depending on parallel Alfven time vs nonlinear time; critical balance constrains the frequency spectrum width.
+  source: external
+- id: P4
+  statement: Reflected waves have a classical backward component and an anomalous component propagating outward with the mother wave.
+  source: external
+- id: P5
+  statement: Expanding-wind simulations suggest decay and instability rates are delayed beyond the Alfven point, so freezing of advected spectra may be a good approximation.
+  source: external
+assumptions:
+- id: A1
+  statement: Reduced MHD with nonlinear terms replaced by a local 2D shell model; incompressible fluctuations perpendicular to a radial mean field.
+- id: A2
+  statement: Background wind speed and density from a steady 1D hydrodynamic slow-wind solution with prescribed heating and flux-tube expansion; base field 10 G gives Alfven point ~17 Rsun.
+- id: A3
+  statement: 'Strong forcing at the base: amplitude 10 km/s, injection scale 34000 km, correlation time 600 s.'
+- id: A4
+  statement: Spectra assumed to freeze beyond the Alfven point to compare with 0.3 AU.
+reasoning:
+- from:
+  - E1
+  - E4
+  - A1
+  - A2
+  - A3
+  - P3
+  to: C1
+  note: Simulation shows reflected wave strong and outward wave weak via correlation vs nonlinear times.
+- from:
+  - E4
+  - E6
+  - P4
+  to: C2
+  note: Inward spectrum widens toward TR and is reflected into the outward spectrum, which barely evolves.
+- from:
+  - E2
+  - E3
+  - E5
+  to: C3
+  note: Spectra at top boundary.
+- from:
+  - E3
+  - E5
+  - E6
+  to: C4
+  note: Decomposition of 1/f into linear-coupling and weak-cascade parts; comparison run without nonlinearity.
+- from:
+  - E4
+  - A1
+  to: C5
+  note: Interpretation of two direct cascades; non-local terms argued not to matter.
+- from:
+  - C3
+  - P1
+  - P5
+  - A4
+  to: C6
+  note: Combination of parallel and perpendicular reduced spectra if frozen to 0.3 AU.
+- from:
+  - P3
+  - A3
+  to: C7
+  note: Qualitative parameter dependence discussed.
+predictions:
+- id: F1
+  statement: The theory might be tested by near-Sun measurements of the magnetic spectrum (1/f with -2 parallel and -5/3 perpendicular components).
+  discriminates:
+  - turbulent_cascade
+  - wave_reflection
+  observable: magnetic frequency spectra and anisotropy in the sub-Alfvenic wind
+- id: F2
+  statement: '1/f range should depend on injection correlation time, nonlinear time and base field: shorter nonlinear time removes the low-frequency tail, longer correlation time removes the high-frequency tail.'
+  discriminates:
+  - turbulent_cascade
+  - wave_reflection
+  observable: extent and break of the 1/f range
+diagnostics:
+- id: D1
+  quantity: magnetic vs kinetic frequency spectral slope (Alfvenicity of low-frequency fluctuations)
+  result: magnetic 1/f extends to low frequency while kinetic slope is ~ -1/2 below 1e-4 Hz
+  discriminates:
+  - wave_reflection
+- id: D2
+  quantity: magnetic spectral slope and break
+  result: -1 at low and -2 at high frequency (parallel); -5/3 perpendicular
+  discriminates:
+  - turbulent_cascade
+limitations:
+- by: author
+  statement: Mean field assumed radial, unlike at 0.3 AU; relation to interplanetary spectrum is not straightforward (field rotation may cause instabilities and wave decay).
+- by: author
+  statement: Only slow-wind solutions; fast wind left for future work.
+- by: author
+  statement: Non-local couplings in Fourier space are neglected by the shell model.
+- by: author
+  statement: Base field can only be varied slightly since halving it moves the Alfven point to 8 Rsun.
+- by: extractor
+  statement: Heating and acceleration are not treated self-consistently; background is prescribed and the paper concerns spectra, not energy budget.
+missing:
+- field: uncertainty (statistical)
+  reason: not_stated
+overflow: []

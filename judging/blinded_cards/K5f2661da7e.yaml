@@ -1,0 +1,179 @@
+blind_id: K5f2661da7e
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: quiet Sun, inter-granular lanes near disk center
+    parameters: intensity vortices from continuum LCT
+  quantitative: true
+  hedge: assert
+  statement: 'Small-scale intensity vortices are prevalent in the quiet-Sun photosphere: about 1.5e6 exist at any time, covering about 2.8% of the surface, an order of magnitude more than earlier manual estimates.'
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: quiet Sun photosphere
+    parameters: lifetime ~17 s; ~85% live <= 24.75 s
+  quantitative: true
+  hedge: suggest
+  statement: Most photospheric intensity vortices are much shorter lived (expected lifetime about 17 s) than previously reported swirls, suggesting highly dynamic flows; formation by relative motion of granule edges with counter-streaming flows is proposed.
+- id: C3
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: wave_unspecified@photosphere
+  - from: wave_unspecified@photosphere
+    arrow: upward_propagation
+    to: wave_unspecified@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: magnetic concentrations in inter-granular lanes
+    parameters: broadband torsional and radial impulses
+  quantitative: false
+  hedge: suggest
+  statement: Because vortices form episodically, magnetic field threading them receives a broadband impulse with torsional and radial components that generates propagating MHD waves of a broad frequency range, a feasible channel for energy transport upward.
+- id: C4
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: upward_propagation
+    to: vortex_flow_ke@corona
+  - from: vortex_flow_ke@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: quiet Sun lower corona
+    parameters: 10% of vortices reaching corona, radius 1.5 Mm, 440 W m^-2 each
+  quantitative: true
+  hedge: speculate
+  statement: If about 10% of photospheric vortices reach the lower corona as magnetic tornadoes, at least 17% of the lower-corona area would be constantly supplied with a positive Poynting flux of 440 W m^-2, relevant to the quiet-Sun heating problem.
+evidence:
+- id: E1
+  kind: observation
+  statement: About 58 minutes of high-resolution quiet-Sun continuum imaging near disk center (55x55 arcsec, 0.059 arcsec/pixel, cadence 8.25 s) with a ground-based imaging spectropolarimeter.
+  uncertainty: seeing corrected with Gaussian filter; LOS integration over line formation height
+- id: E2
+  kind: analysis
+  statement: Automated vortex identification (correlation tracking plus a turbulence vortex-center/boundary criterion) yields 26,988 vortices.
+  uncertainty: centre threshold 0.9; vortices within 4 pixels in consecutive frames assumed identical
+- id: E3
+  kind: analysis
+  statement: Expected lifetime 0.29 min and space-time density 0.84 Mm^-2 min^-1, giving 0.244 Mm^-2 and about 1.48e6 vortices over the photosphere; earlier manual studies gave 1e-2 to 2e-2 Mm^-2 from 42-144 events.
+  uncertainty: assumes other regions similar to observed field
+- id: E4
+  kind: analysis
+  statement: About 85% of vortices have lifetimes at most three cadences (24.75 s); no statistically significant difference between clockwise and counter-clockwise vortices in any measured parameter.
+  uncertainty: short lifetimes could partly be LCT errors
+- id: E5
+  kind: analysis
+  statement: Distributions of vortex diameter, area, mean perpendicular speed and photospheric area fraction (about 2.8%) are given.
+  uncertainty: parametric fits to empirical PDFs; values in figures
+premises:
+- id: P1
+  statement: Small-scale quiet-Sun vortices form due to turbulent convection and the bathtub effect.
+  source: external
+- id: P2
+  statement: Photospheric vortices can excite slow, fast and Alfven MHD waves (AC models) and twist flux strands so current sheets and reconnection develop (DC models).
+  source: external
+- id: P3
+  statement: Magnetic tornadoes carry a net positive Poynting flux of about 440 W m^-2, exceeding the ~300 W m^-2 needed to heat the quiet atmosphere.
+  source: external
+- id: P4
+  statement: Correlation-tracking velocity maps are a reasonable first-order approximation to the true surface velocity field.
+  source: external
+- id: P5
+  statement: Localization in time implies broadening in frequency, so rapid vortex formation gives a broadband wave driver.
+  source: general
+- id: P6
+  statement: Numerical simulations suggest vortex-driven MHD waves are feasible for upward energy transport.
+  source: external
+assumptions:
+- id: A1
+  statement: Vortex centres move at up to about the photospheric sound speed or faster; detections within 4 pixels in consecutive frames are the same vortex.
+- id: A2
+  statement: Lifetime and density statistics in the observed field are representative of the whole photosphere.
+- id: A3
+  statement: 'For the coronal estimate: 10% of vortices reach the lower corona with mean radius 1.5 Mm and each carries 440 W m^-2 net Poynting flux.'
+- id: A4
+  statement: Magnetic field is present in the vortices because they lie in inter-granular lanes where field concentrations are highest.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - A1
+  - A2
+  to: C1
+  note: Automated detection over a large sample gives number density and coverage extrapolated to the whole photosphere, compared with earlier manual counts.
+- from:
+  - E4
+  - A1
+  - P1
+  to: C2
+  note: Lifetime statistics show short lifetimes; a granule-edge mechanism is proposed to explain fast-moving centres.
+- from:
+  - P2
+  - P5
+  - P6
+  - A4
+  to: C3
+  note: Episodic, non-axisymmetric vortex formation in magnetized lanes acts as a broadband wave driver.
+- from:
+  - E3
+  - P3
+  - A3
+  to: C4
+  note: Scaling the vortex count by 10% and assigning tornado Poynting flux gives the coronal area fraction.
+predictions:
+- id: F1
+  statement: Expected vortex size will decrease with higher spatial resolution observations.
+  discriminates: []
+  observable: vortex diameter distribution at 16-25 km resolution and 3.2 s cadence
+- id: F2
+  statement: If intensity vortices cause magnetic tornadoes, tornadoes should be an order of magnitude more numerous than earlier estimates.
+  discriminates:
+  - upward_propagation
+  observable: number density of chromospheric/coronal swirls
+diagnostics: []
+limitations:
+- by: author
+  statement: Very short lifetimes may partly result from errors in correlation tracking of the velocity field.
+- by: author
+  statement: Velocities are intensity-based and a weighted average over line formation heights.
+- by: author
+  statement: A link between intensity vortices and magnetic tornadoes is far from established; the coronal estimate is conjectural.
+- by: extractor
+  statement: No magnetic field data or energy flux measurement is used; heating relevance rests entirely on cited values.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

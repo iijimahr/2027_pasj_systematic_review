@@ -1,0 +1,152 @@
+blind_id: Kdbeae241ef
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: solar spicules
+    parameters: 2D linear, H = 500 km, B0 = 10 G, T = 8000 K, nu = eta = 1e3 m2/s
+  quantitative: true
+  hedge: assert
+  statement: In a gravitationally stratified spicule, upward-propagating Alfven waves damp by phase mixing in space rather than in time, transferring energy to the medium within ordinary spicule heights.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: solar spicules
+    parameters: packet width d = 0.3a
+  quantitative: true
+  hedge: assert
+  statement: Total wave energy follows exp(-A t^B) with B ~2.85, but the damping time (~1050 s) is much longer than reported spicule lifetimes.
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: solar spicules
+    parameters: z/H >> 1
+  quantitative: true
+  hedge: assert
+  statement: With height, velocity amplitude grows due to decreasing density while magnetic perturbation does not; the main evolution occurs in the lowest third of the spicule height.
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: solar spicules
+    parameters: v0 = 25 km/s vs 0
+  quantitative: true
+  hedge: assert
+  statement: A steady field-aligned flow of 25 km/s does not significantly change the phase mixing results; scaling shows the stratification (Lorentz) term dominates the flow term when z/H >> 1.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Linearized 2D incompressible-transverse MHD equations for vy, by with steady flow and exponentially stratified Alfven speed solved on 256 x 256 grid over 2000 km x 6000 km.
+  uncertainty: Not stated.
+- id: E2
+  kind: simulation
+  statement: Velocity and magnetic perturbation time series at heights 1000, 3000, 5000 km show damping; velocity amplitude increases with height, magnetic amplitude decreases.
+  uncertainty: Not stated.
+- id: E3
+  kind: simulation
+  statement: Total energy fitted by exp(-A t^B) with A = 1e-9, B = 2.85; damping time 1050 s; similar for packet widths 0.1a, 0.3a, 0.8a.
+  uncertainty: Described by authors as an uncertain rule of thumb.
+- id: E4
+  kind: simulation
+  statement: Repeat run with zero steady flow shows no significant difference.
+  uncertainty: Not quantified.
+premises:
+- id: P1
+  statement: Acoustic wave energy flux is too small to heat the corona; Alfven waves must carry enough flux and dissipate efficiently at the right place.
+  source: external
+- id: P2
+  statement: Phase mixing in the strong limit gives amplitude decay as exp(-t^3); vertical stratification lengthens wavelengths and raises heat deposition height.
+  source: external
+- id: P3
+  statement: Spicules show transverse oscillations interpreted as Alfven/kink waves, mostly upward propagating (~60%), with periods ~45 s and velocity amplitude ~7 km/s.
+  source: external
+- id: P4
+  statement: Energy flux in spicule axis oscillations is of order the quiet-Sun coronal energy loss.
+  source: external
+- id: P5
+  statement: Spicules are jets of 20-25 km/s, 5000-9000 km long, lifetime 5-15 min, temperature 5000-8000 K.
+  source: external
+assumptions:
+- id: A1
+  statement: Uniform magnetic field and uniform temperature; transition region neglected.
+- id: A2
+  statement: Alfven speed varies as exp(z/2H) with tanh profile across the field.
+- id: A3
+  statement: Linear perturbations polarized in y, independent of y; Gaussian initial packet.
+- id: A4
+  statement: Viscosity and resistivity set to 1e3 m2/s.
+reasoning:
+- from:
+  - P2
+  - E1
+  - E2
+  - A2
+  to: C1
+  note: Stratified Alfven speed causes spatial phase mixing visible in x-z maps.
+- from:
+  - E3
+  - P5
+  to: C2
+  note: Fitted damping time compared with observed lifetimes.
+- from:
+  - E2
+  to: C3
+  note: Amplitude change with height from density decrease.
+- from:
+  - E4
+  - A2
+  to: C4
+  note: Scaling of convective vs Lorentz term.
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: Damping time much longer than spicule lifetimes.
+- by: author
+  statement: Uniform temperature and field; transition region neglected; damping law described as uncertain rule of thumb.
+- by: extractor
+  statement: No heating rate or energy flux compared with chromospheric/coronal losses is computed.
+- by: extractor
+  statement: Spatial damping is asserted while the reported damping is a temporal fit, which appears inconsistent with the stated conclusion.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

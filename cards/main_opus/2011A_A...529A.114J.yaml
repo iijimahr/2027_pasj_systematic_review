@@ -1,0 +1,371 @@
+schema_version: '0.2'
+card_id: 2011A&A...529A.114J
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: compressional_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal X-ray bright point above two opposite-polarity flux concentrations
+    parameters: 3D resistive MHD, observed magnetogram-driven, three resistivity models, first 160 s
+  quantitative: true
+  hedge: assert
+  statement: Magnetic energy is converted to kinetic energy by Lorentz-force work, then to thermal energy by work against the pressure gradient (adiabatic compression); this determines the bright point heating.
+  loc:
+    sec: '6'
+    fig: '9'
+    eq: 13-15
+    page: '10'
+  quote_sha256: 3af752b55cc45518e7c1214b58e24603e2c59da614bef802f6a995e5daf4399f
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal X-ray bright point
+    parameters: anomalous (current-carrier-velocity or current-density threshold) and constant resistivity
+  quantitative: true
+  hedge: assert
+  statement: Joule (Ohmic) heating is about two orders of magnitude smaller than compressional heating, independent of resistivity model, and is negligible for the bright point.
+  loc:
+    sec: '5.2'
+    fig: '11'
+    eq: ''
+    page: '8'
+  quote_sha256: 1ee02ae124193e0a601724bcbfcccb1fe36afd404faa34e1e60cf3498b0677c8
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: footpoints of bright-point flux tubes
+    parameters: sub-Alfvenic vortical footpoint flows of 2-5.5 km/s
+  quantitative: false
+  hedge: assert
+  statement: Plasma motion at flux-tube footpoints carries the energy upward (upward Poynting flux) and supplies the magnetic energy that is converted to thermal energy.
+  loc:
+    sec: '6'
+    fig: 13, 14
+    eq: ''
+    page: '10'
+  quote_sha256: 02d9ca5cec166ad61b20bace378d49f9c30ceab44840211f234bbbf940fa4004
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: corona in general
+    parameters: MHD grid-scale resistivity vs unresolved ion-inertial-scale current sheets
+  quantitative: false
+  hedge: assert
+  statement: Joule heating cannot be considered viable unless dissipation regions are far more volume-filling than in the model; up-scaled resistivity already overestimates it.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: e5ab179f5f799914f5da7335e2c302f23f0b113567f4b090ef55ad2baaf8f5a8
+- id: C5
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: compressional_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: overall corona (beyond bright points)
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Compression is important for local bright-point heating; its contribution to overall coronal heating is unclear but it can play an important role.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 84677c4ac709bafee1c615a2941b1c4c4237f3b355c149ff092370468a74ac9c
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: bright-point flux tubes
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Adiabatic compression is reversible in ideal MHD, but the resulting flux-tube heating becomes irreversible through reconnection (changing connectivity) and transport such as conduction and radiation; to be investigated later.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: e1c03c68b349d6c98c07f26e2cf8b4da3b5d456cfd078aa4203eb7694e9cdd3b
+evidence:
+- id: E1
+  kind: simulation
+  statement: An arc of hot plasma forms above the two main opposite polarities; temperature rise about 0.5 normalized units (~36000 K) at 80 s; 2-4 times hotter than background; it leaves the box by 160 s.
+  uncertainty: Single run per resistivity model; no radiation, conduction, gravity.
+  loc:
+    sec: 4, 6
+    fig: '4'
+    eq: ''
+    page: 4-5, 9
+  quote_sha256: 18ce96b03ae74876e2c25a3421c5fdeff355d97b199e38696ebbae0533b03706
+- id: E2
+  kind: simulation
+  statement: Enhanced (perpendicular) currents coincide with the temperature maximum, which alone would suggest current-dissipation heating.
+  uncertainty: Spatial coincidence only.
+  loc:
+    sec: '4'
+    fig: '5'
+    eq: ''
+    page: '5'
+  quote_sha256: bd3edcb872f0f6dc973eb7f3606e41ea0af9f54a6862fbea890db4b5dd3d6f0f
+- id: E3
+  kind: simulation
+  statement: Maps of the adiabatic term -(gamma-1)T div u show compression forming the hot arc and expansion cooling below it; the Joule term (gamma-1)eta j^2/rho appears negligible in the same plane.
+  uncertainty: Snapshots at 80 s and 160 s in one vertical and one horizontal plane.
+  loc:
+    sec: '5.1'
+    fig: 6, 7, 8
+    eq: '12'
+    page: 5-6
+  quote_sha256: 7412b382c9e54cae0dcce467d80e0f43ef75ce42675f74e1b69af89e95f4356d
+- id: E4
+  kind: simulation
+  statement: 'Volume-integrated energy conversion rates: Lorentz-force work transfers magnetic to kinetic energy almost completely; pressure-gradient work converts kinetic to thermal; Joule dissipation is orders of magnitude smaller.'
+  uncertainty: Initial spike in Lorentz force partly numerical; oscillations damp in about two Alfven times. Boundary surface fluxes found insignificant.
+  loc:
+    sec: '5.1'
+    fig: 9, 10
+    eq: 13-15
+    page: 6-7
+  quote_sha256: db1b5a1724272ab9d01d9af6bfcc68132746c030195215323e0c6a7388a55978
+- id: E5
+  kind: simulation
+  statement: Three resistivity models (current-carrier-velocity threshold, current-density threshold, constant enhanced) change the thermal energy rate mainly via the pressure-gradient force; in all, heating is dominated by pressure-gradient work and Joule heating is ~2 orders smaller.
+  uncertainty: Magnetic and kinetic energy rates depend only weakly on resistivity model.
+  loc:
+    sec: '5.2'
+    fig: '11'
+    eq: 9, 11
+    page: '8'
+  quote_sha256: 49ff5db6391ab1baf9cf61d24f436e55bae715a459abed6a3603e94cdf73e0c5
+- id: E6
+  kind: analysis
+  statement: Flux-tube integrated (differential flux tube volume) energy rates, forces, total energy and temperature peak at the same footpoints, those of field lines reaching high altitude or weak-field regions.
+  uncertainty: Evaluated at t = 160 s in one horizontal plane above the transition region.
+  loc:
+    sec: '5.3'
+    fig: 12, 13, 14
+    eq: ''
+    page: '8'
+  quote_sha256: 3e4dc99685a7fc08cac496a1df01abd4f36d0019880d742c785d4316446b4af9
+premises:
+- id: P1
+  statement: Bright points are associated with small bipolar photospheric magnetic features; about one third lie over emerging flux, the rest over moving magnetic features.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 7937d9446c17e424aa92a3295781e67d169168567a01dca21dd9541b5890e269
+- id: P2
+  statement: Earlier models of the same approach showed localized current sheets in and above the transition region at bright-point positions as a result of photospheric plasma motion.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 1ec925c184030dc695bd38f56e9ba4b2a1718d78cc9c320d97fb0cf3c931cf0e
+- id: P3
+  statement: Other 2D bright-point models needed resistivity above theoretically justifiable values to obtain the desired heating rate.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 5c71c731d7935174d99b39b48d47d6aa9be7630ff71f41877f5723ca5197312b
+- id: P4
+  statement: Actual current sheets where turbulence operates have widths of the ion inertial scale, unresolvable in realistic 3D MHD; anomalous resistivity thresholds must be up-scaled to grid resolution.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: cef9f7318edaf738bb673ceeef35c55e44f2f6293b525383a05db382c2ee1239
+- id: P5
+  statement: In a flare study, Joule heating was likewise minor compared to compressional heating, which occurs via Lorentz-force acceleration followed by pressure-gradient deceleration.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: f1da6536d2343fa25826c071df480c7d9230f1fae260dd395bf3d546e26f3bcb
+- id: P6
+  statement: Dissipation of currents generated by photospheric motions on time scales longer than the Alfven time is one coronal heating process.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 23219402d9df214021e8fb352c1132ab4339e89694d9192411cb6ebcf6e403d6
+assumptions:
+- id: A1
+  statement: Initial field is a potential extrapolation of the line-of-sight magnetogram (Fourier-filtered to first eight modes, structures < 6 Mm neglected).
+  loc:
+    sec: 2.4, 3
+    fig: '2'
+    eq: ''
+    page: '3'
+  quote_sha256: e7ab55987baca2bb71f84234c6799b695f89d7feaeb9b91e88dd4d203d94d533
+- id: A2
+  statement: Photospheric driving by three incompressible vortices mimicking observed horizontal flows, coupled through a neutral-gas collision term active only below the transition region.
+  loc:
+    sec: '2.1'
+    fig: '3'
+    eq: 2, 5
+    page: '2'
+  quote_sha256: 7b78b8c3c9db2821b061b917b1b30c41192de64fbba906738f8af1d27adcd50d
+- id: A3
+  statement: Radiation, heat conduction and gravity are excluded.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: d5dfeda70ec99559e7b4cb94a64d3bbf8d421d0b9e294dc3389f91901df006b6
+- id: A4
+  statement: Initial density and temperature follow a hydrostatic chromosphere-corona equilibrium model.
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 67d7589d349ce2d3fcf9db4953c156c3e383b7b5082edf98c972a20aab7cb939
+- id: A5
+  statement: Anomalous resistivity switched on above thresholds of micro-instabilities, up-scaled to grid; also compared with constant enhanced resistivity.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: 9-11
+    page: '3'
+  quote_sha256: 4e8e3eea201ad27fd25f1bf28ceb47c257e59fa0894f3cab480403e9a98d686c
+- id: A6
+  statement: Surface energy fluxes through the top boundary are insignificant, so only volume integrals are used for energy rates.
+  loc:
+    sec: '5.1'
+    fig: '10'
+    eq: ''
+    page: '7'
+  quote_sha256: 8fb0e194317976315187bc5a419d9e20cdf81aba8d16d7221f6c0c2d5e277664
+reasoning:
+- from:
+  - E3
+  - E4
+  - E5
+  - A6
+  to: C1
+  note: Decomposing the energy equation shows Lorentz work then pressure-gradient work dominate thermal energy gain.
+- from:
+  - E2
+  - E3
+  - E4
+  - E5
+  - P3
+  to: C2
+  note: Despite current-temperature co-location, the Joule term is two orders smaller in all resistivity models.
+- from:
+  - E6
+  - A2
+  - P6
+  to: C3
+  note: Flux-tube integrated quantities coincide with heated footpoints, implying footpoint motion supplies energy.
+- from:
+  - P4
+  - E5
+  - A5
+  to: C4
+  note: Up-scaled resistivity already overestimates Joule heating, yet it remains negligible.
+- from:
+  - E1
+  - E4
+  - P5
+  to: C5
+  note: Compression dominates locally; extension to global corona left open.
+- from:
+  - A3
+  to: C6
+  note: Irreversibility argued qualitatively; not simulated.
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: No radiation, heat conduction or gravity; irreversibility of compressional heating deferred to a later paper.
+- by: author
+  statement: MHD cannot resolve diffusion regions; resistivity must be up-scaled, which overestimates Joule heating.
+- by: author
+  statement: Contribution of compression to overall coronal heating is not clear.
+- by: extractor
+  statement: Only ~160 s simulated, during a phase with negligible shear of the main polarities; the hot arc leaves the box, so steady-state heating is not addressed.
+- by: extractor
+  statement: Reversible adiabatic compression is counted as heating without net dissipation channel in the model.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

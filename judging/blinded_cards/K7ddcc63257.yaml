@@ -1,0 +1,259 @@
+blind_id: K7ddcc63257
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- observation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole / open-field source region, 5-27 Mm
+    parameters: quiet-Sun small-scale dynamo field plus 5 G vertical field
+  quantitative: true
+  hedge: assert
+  statement: Interchange reconnection between closed and open fields at coronal heights injects mass into open fields at about 3.6 times the rate required to sustain the solar wind, and is the dominant mechanism of mass loading of open field lines.
+- id: C2
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_emergence
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: open-closed boundaries at 5-15 Mm
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Y-shaped coronal jets originate from reconnection of nearly anti-parallel fields driven by flux emergence; Y-shaped and linear (small-angle, component) jets both arise from interchange reconnection at open-closed boundaries at 5-15 Mm.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open field above 5 Mm
+    parameters: ''
+  quantitative: true
+  hedge: suggest
+  statement: Magnetic energy released by interchange reconnection is transported upward along newly opened field lines, likely as transverse motions; about one third of the Poynting flux in open fields above 5 Mm originates from interchange reconnection.
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: open field region
+    parameters: ''
+  quantitative: true
+  hedge: suggest
+  statement: About two thirds of the open-field Poynting flux above 5 Mm is injected from below, likely as Alfvenic waves; wave propagation from below and interchange reconnection supply comparable coronal magnetic energy.
+- id: C5
+  process:
+  - from: magnetic_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open field 5-27 Mm
+    parameters: ''
+  quantitative: true
+  hedge: suggest
+  statement: Most of the magnetic energy dissipates within the domain through Lorentz-force work and Joule heating, which may sustain a 1 MK corona and drive continuous outflow.
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: coronal hole
+    parameters: rms horizontal velocity ~60 km/s, ne ~3.3e8 cm^-3
+  quantitative: true
+  hedge: suggest
+  statement: The modeled Alfvenic wave energy flux would easily account for the energy requirements of wind acceleration including super-radial expansion, and will ultimately drive plasma acceleration supporting upward mass transport.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D radiative MHD from ~20 Mm below to ~30 Mm above the surface maintains a 1 MK corona and continuous outflow with mass flux 2.7e-10 g/cm2/s at 27 Mm, matching required solar wind mass-loss values.
+  uncertainty: (2.7 +- 0.1)e-10; uncertainty from temporal variation (std / sqrt N)
+- id: E2
+  kind: analysis
+  statement: Mass flux from closed to open regions via interchange reconnection between 5 and 27 Mm averages 7.3e-10 g/cm2/s, about 2.7 times the flux at 27 Mm and 3.6 times the required value.
+  uncertainty: (7.3 +- 1.1)e-10; field-line tracing with 9x oversampling; net imbalance from limited cadence
+- id: E3
+  kind: simulation
+  statement: Horizontally and time averaged mass flux in open regions is downward below ~5-7 Mm and upward above ~20 Mm.
+  uncertainty: ~8 h average; M0 at 5 Mm = (5.0 +- 2.1)e-10 with large variability
+- id: E4
+  kind: observation
+  statement: Synthesized 174 A images and high-resolution EUV imager observations of a polar coronal hole both show Y-shaped and linear jets; model jets have >100 km/s speeds, few Mm lengths, few hundred km widths and lifetimes of several hundred s.
+  uncertainty: single observed image; synthesis ignores instrument resolution and H/He absorption
+- id: E5
+  kind: analysis
+  statement: Field-line tracing around jets shows Y-shaped jets from nearly anti-parallel reconnection driven by flux emergence and linear jets from small-angle reconnection; both originate at open-closed boundaries at 5-15 Mm, with upward mass and Poynting flux.
+  uncertainty: two example jets; 40 traced field lines
+- id: E6
+  kind: analysis
+  statement: 'Poynting flux budget: 4.3e5 erg/cm2/s enters open regions at 5 Mm, 2.1e5 from interchange reconnection, -5.0e5 dissipated, 0.9e5 leaves at 27 Mm (comparable to in-situ requirement).'
+  uncertainty: (4.3 +- 0.1), (2.1 +- 0.2), (-5.0 +- 0.1), (0.9 +- 0.03) x1e5
+- id: E7
+  kind: simulation
+  statement: Jet speeds reach only ~200 km/s, below escape speed; jet kinetic energy is >=3e24 erg (linear) and >=2e25 erg (Y-shaped).
+  uncertainty: kinetic energy is a lower limit
+- id: E8
+  kind: simulation
+  statement: Alfvenic wave energy flux from rms horizontal velocity ~60 km/s and electron density ~3.3e8 cm^-3 is consistent with spectroscopic estimates in polar coronal holes.
+  uncertainty: ''
+premises:
+- id: P1
+  statement: Two most accepted hypotheses for the wind are MHD wave dissipation on open fields and interchange reconnection between closed and open fields.
+  source: external
+- id: P2
+  statement: Spectroscopic observations show cool downflows below hot upflows, leading to the proposal that interchange reconnection drives upflows above ~5 Mm and downflows below.
+  source: external
+- id: P3
+  statement: A well-established mass flux is required to sustain solar wind mass from coronal holes.
+  source: external
+- id: P4
+  statement: Component (small-angle) reconnection releases less magnetic energy than anti-parallel reconnection and is expected in open-field configurations.
+  source: external
+- id: P5
+  statement: Open-closed boundaries are complex and fractal, driven by turbulent photospheric convection, so continuous reconnection there can inject mass into open fields.
+  source: external
+- id: P6
+  statement: Waves are thought to be driven by photospheric motions and/or twist transport from closed to open field during reconnection.
+  source: external
+assumptions:
+- id: A1
+  statement: Domain 54 x 54 Mm, ~20 Mm below to ~30 Mm above surface; periodic sides; small-scale dynamo field plus 5 G uniform vertical field to represent open field; does not reach solar wind.
+- id: A2
+  statement: Grid cells are labeled open when more than half of field lines from them reach the top boundary; mass and energy transfer computed from filling-factor-weighted conservation equations between 5 and 27 Mm.
+- id: A3
+  statement: Lower integration height set to 5 Mm to reduce field-line tracing uncertainty; time-derivative term assumed negligible after averaging.
+- id: A4
+  statement: Non-equilibrium ionization and ion-neutral interactions are not included, assumed not to change the overall picture.
+- id: A5
+  statement: Upward mass flux at 27 Mm in open fields is assumed to escape as solar wind; extending the model to tens of solar radii is expected to give realistic wind.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - P2
+  - P3
+  - A2
+  - A5
+  to: C1
+  note: Mass budget shows closed-to-open transfer exceeds outflow and requirement; with mass conservation implies interchange reconnection dominates mass loading.
+- from:
+  - E4
+  - E5
+  - P4
+  to: C2
+  note: Field-line topology of model jets plus morphological match with observations identifies interchange reconnection as jet driver.
+- from:
+  - E5
+  - E6
+  - P6
+  to: C3
+  note: Poynting flux rising with jets and energy budget term SR attribute a third of open-field Poynting flux to reconnection.
+- from:
+  - E6
+  - P6
+  to: C4
+  note: Remaining two thirds of open-field Poynting flux enters from below, interpreted as Alfvenic waves.
+- from:
+  - E6
+  to: C5
+  note: Dissipation term SD is the largest sink in the energy budget.
+- from:
+  - E8
+  - E7
+  to: C6
+  note: Jets too slow to escape; wave energy flux compared with requirements to argue waves drive further acceleration.
+predictions:
+- id: F1
+  statement: Area fraction and connectivity of open fields versus height can be compared with future extrapolations from observations.
+  discriminates:
+  - interchange_reconnection
+  observable: open-field filling factor versus height
+- id: F2
+  statement: Extending the model to tens of solar radii should yield realistic solar wind parameters.
+  discriminates:
+  - interchange_reconnection
+  - mass_energy_advection
+  observable: solar wind speed and mass flux in extended model
+diagnostics:
+- id: D1
+  quantity: 'Doppler shift (bidirectional flows: downflows below ~5 Mm, upflows above)'
+  result: model reproduces net downflow below ~5-7 Mm and upflow above, comparable to spectroscopic observations
+  discriminates:
+  - interchange_reconnection
+- id: D2
+  quantity: jet morphology, speed, size and lifetime in EUV
+  result: model Y-shaped and linear jets match observed coronal-hole jets
+  discriminates:
+  - interchange_reconnection
+- id: D3
+  quantity: nonthermal velocity (rms horizontal velocity) and Alfvenic energy flux
+  result: ~60 km/s, consistent with spectroscopic estimates in polar coronal holes
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Domain does not extend into the solar wind (top ~30 Mm).
+- by: author
+  statement: Non-equilibrium ionization and ion-neutral interactions omitted; may affect chromospheric phenomena and the flux terms.
+- by: author
+  statement: Without passive tracers it is hard to determine how much chromospheric plasma ultimately escapes; net mass flux at 5 Mm remains negative and budget imbalance comes from limited cadence.
+- by: author
+  statement: Synthesized images ignore instrument resolution and H/He absorption.
+- by: extractor
+  statement: Single simulation setup with an imposed 5 G open field; dependence on field strength or region not explored.
+missing:
+- field: parameter survey
+  reason: not_stated
+overflow: []

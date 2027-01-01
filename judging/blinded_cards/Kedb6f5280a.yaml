@@ -1,0 +1,238 @@
+blind_id: Kedb6f5280a
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: gravity_wave@photosphere
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, internetwork-like regions (0-100 G average vertical field)
+    parameters: kh ~1-4 rad/Mm, nu up to ~2-3 mHz
+  quantitative: false
+  hedge: assert
+  statement: Upward-propagating internal gravity waves (downward phase) are present in the simulated low atmosphere and their signature is recoverable from synthetic Doppler and intensity observations, consistent with real observations.
+- id: C2
+  process:
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: quiet Sun simulations, photosphere to low chromosphere
+    parameters: phase-difference method with Fe I 5434/5576 line-minima velocities
+  quantitative: true
+  hedge: suggest
+  statement: The IGW energy flux derived from phase differences of spectral-line Doppler velocities may be overestimated by about an order of magnitude, because smeared velocities give too-small phase differences and too-high group speeds.
+- id: C3
+  process:
+  - from: gravity_wave@chromosphere
+    arrow: wave_reflection
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: magnetic quiet-Sun models (vertical field), above ~400 km
+    parameters: kh ~4 rad/Mm, nu ~2 mHz; 10-100 G
+  quantitative: true
+  hedge: suggest
+  statement: In magnetic models the phase difference relative to reference heights above ~400 km is positive, suggesting downward-propagating IGWs, which the paper attributes to reflection by magnetic fields; the non-magnetic model stays upward.
+- id: C4
+  process:
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: quiet Sun, synthetic observations
+    parameters: Fe I 5434 and 5576 lines, LTE synthesis
+  quantitative: false
+  hedge: assert
+  statement: The magnetic-field effect on IGW propagation that is clear in the simulation volume is not clearly discernible in synthetic spectral-line observations unless velocities from very closely spaced layers are used.
+- id: C5
+  process:
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: quiet Sun photosphere and low chromosphere
+    parameters: kh = 4 rad/Mm, nu = 2 mHz
+  quantitative: true
+  hedge: assert
+  statement: Reliable IGW phase measurements require a height separation of up to ~400 km in near-surface layers but only ~100-200 km in the chromosphere, making chromospheric IGW flux measurement difficult.
+- id: C6
+  process:
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: regions with predominantly horizontal fields, low plasma-beta
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Ongoing work with predominantly horizontal fields shows upward IGW propagation even at low plasma-beta, so the waves may still be important for chromospheric layers.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Four 3D radiative MHD quiet-Sun runs (0, 10, 50, 100 G initial uniform vertical field), 38.4x38.4x2.8 Mm box extending ~1.3 Mm above tau=1, 3-hour series at 30 s cadence; LTE synthesis of two Landé g=0 Fe I lines.
+  uncertainty: Frequency resolution 92.6 microHz, wavenumber resolution 0.164 rad/Mm; no chromospheric temperature rise; LTE.
+- id: E2
+  kind: analysis
+  statement: Intensity power in the IGW region is dominated by convective signal; the coherent IGW signature (kh ~1-4 rad/Mm, negative phases) appears only in phase and coherence spectra between two lines.
+  uncertainty: Coherence contours > 0.5 used to mark reliable regions.
+- id: E3
+  kind: simulation
+  statement: 'Phase difference vs height at kh ~4 rad/Mm, nu ~2 mHz: negative (upward) up to ~300 km in both models; for magnetic model positive relative to references above 400 km; non-magnetic stays negative, measurable beyond 750 km from z=0.'
+  uncertainty: 90% confidence bounds shown; beyond 400 km travel distance phase unreliable in magnetic case.
+- id: E4
+  kind: simulation
+  statement: Coherence with z=0 stays above significance for ~400 km separation; higher up, ~100 km (non-magnetic) and ~200 km (100 G model).
+  uncertainty: Zero-coherence threshold at alpha = 0.05; 90% confidence bounds.
+- id: E5
+  kind: simulation
+  statement: 'Direct (pressure-velocity) IGW flux, kh < 10 rad/Mm: ~830 W/m2 (0 G) and ~1475 W/m2 (100 G) at z=560 km; ~320 and ~617 W/m2 on tau_R = 1e-4 surface; magnetic model shows downward flux within IGW branch.'
+  uncertainty: Linear first-order flux; difference attributed to weaker pressure perturbations on constant optical-depth surfaces.
+- id: E6
+  kind: analysis
+  statement: 'Phase-difference flux estimates: ~1200 and ~8400 W/m2 from constant optical-depth velocities; ~38200 (0 G) and ~90900 W/m2 (100 G) from line-minima Doppler velocities, an order of magnitude above the simulation-based estimate.'
+  uncertainty: Assumed height separation 310 km (0 G) and 280 km (magnetic); homogeneous medium and incompressible dispersion relation assumed. The 8400 value is labelled Sun-v10 in the text.
+- id: E7
+  kind: analysis
+  statement: Synthetic line-minima phase difference near kh ~4 rad/Mm, nu ~2.5 mHz is consistent with a reported observed minimum of about -40 deg; observed maximum coherence 0.85 is slightly higher than synthetic.
+  uncertainty: Qualitative comparison only.
+- id: E8
+  kind: analysis
+  statement: The temperature-insensitive Fe I 5576 line yields stronger coherence than the more temperature-sensitive Fe I 5434 line, attributed to less corrugated line-forming surfaces.
+  uncertainty: Qualitative.
+premises:
+- id: P1
+  statement: Internal gravity waves are excited by convective flows overshooting into the stable photosphere.
+  source: external
+- id: P2
+  statement: Observations show IGWs in the solar atmosphere, locally suppressed in strong-field regions and abundant in magnetically quiet regions.
+  source: external
+- id: P3
+  statement: Previous simulations found IGW generation with considerable flux independent of average field, but coupling to Alfvenic waves unlikely in predominantly vertical fields, so they may not heat low-beta network regions.
+  source: external
+- id: P4
+  statement: IGWs can couple to other magneto-atmospheric waves.
+  source: external
+- id: P5
+  statement: Vertical group velocity of IGWs follows from phase velocity via the incompressible dispersion relation cos(theta) = omega/N.
+  source: general
+assumptions:
+- id: A1
+  statement: LTE line synthesis along independent 1D vertical columns (plane-parallel).
+- id: A2
+  statement: Phase travel time between layers equals phase difference over frequency, assuming homogeneous medium between layers.
+- id: A3
+  statement: Initial uniform vertical magnetic field of 10-100 G represents different quiet-Sun regions.
+- id: A4
+  statement: Formation heights from velocity response functions define the height separation used in flux estimates (310 km and 280 km).
+- id: A5
+  statement: Isothermal cut-off frequencies used for acoustic-gravity propagation boundaries.
+reasoning:
+- from:
+  - P1
+  - P2
+  - E1
+  - E2
+  - E7
+  to: C1
+  note: Negative phases in the coherent IGW region of synthetic spectra and agreement with observed phase values indicate the simulations reproduce observed IGWs.
+- from:
+  - E5
+  - E6
+  - A2
+  - A4
+  - P5
+  to: C2
+  note: Comparing direct simulated flux with phase-difference estimates shows line-based fluxes an order of magnitude larger, due to small phase differences from smeared velocities.
+- from:
+  - E3
+  - E5
+  to: C3
+  note: Positive phases above 400 km and downward flux in the IGW branch only in magnetic models are interpreted as field-induced downward propagation/reflection.
+- from:
+  - E2
+  - E8
+  - A1
+  to: C4
+  note: Broad and corrugated line-formation regions smear velocities so magnetic signatures in phase spectra are barely discernible.
+- from:
+  - E4
+  to: C5
+  note: Coherence decay with separation sets the usable height spacing for phase measurements.
+- from:
+  - P3
+  to: C6
+  note: Unpublished ongoing work with horizontal fields is cited as indication; no evidence shown in this paper.
+predictions:
+- id: F1
+  statement: Weak, temperature-insensitive, non-magnetic lines with narrow formation ranges, or two lines formed at nearly the same height, should give reliable IGW phase and flux measurements.
+  discriminates:
+  - upward_propagation
+  observable: v-v phase and coherence spectra in kh-omega diagram from closely spaced lines (e.g. Ni I 4912, Fe I 5691, Fe I 7090, Fe II 7224.5)
+- id: F2
+  statement: Magnetic influence on IGWs (downward propagation) should be visible only when velocities from very near-lying layers are used.
+  discriminates:
+  - wave_reflection
+  observable: sign of phase difference in IGW region vs average field strength
+diagnostics:
+- id: D1
+  quantity: v-v phase difference in IGW region of kh-omega diagram
+  result: negative (upward energy) in non-magnetic model; positive above ~400 km in magnetic models
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+- id: D2
+  quantity: v-v coherence vs height separation
+  result: significant up to ~400 km low down, ~100-200 km higher up
+  discriminates: []
+limitations:
+- by: author
+  statement: LTE synthesis; upper layers require NLTE, deferred to future work; RFv differences point to need for NLTE.
+- by: author
+  statement: Models lack a chromospheric temperature rise, possibly shifting line-formation heights by ~100 km.
+- by: author
+  statement: The actual reason for differences between flux estimation methods is still unclear.
+- by: author
+  statement: How the magnetic field affects coherence remains an open question.
+- by: extractor
+  statement: Domain reaches only ~1.3 Mm above tau=1; no statement on dissipation or contribution to chromospheric/coronal heating is made.
+- by: extractor
+  statement: Claim about horizontal-field upward propagation rests on unpublished ongoing work.
+missing:
+- field: heating mechanism / dissipation of IGWs
+  reason: not_stated
+overflow: []

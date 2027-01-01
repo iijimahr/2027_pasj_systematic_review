@@ -1,0 +1,385 @@
+schema_version: '0.2'
+card_id: 2024ApJ...960...51P
+variant: heavy
+paper_type:
+- theory
+- simulation
+- observation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: quiet Sun and active regions, granular scales (~1000 km)
+    parameters: cancellation rate 1100 Mx/cm2/day; v0 ~1 km/s; B0 10-30 G
+  quantitative: true
+  hedge: suggest
+  statement: Ubiquitous granular-scale photospheric flux cancellation drives reconnection in the low atmosphere releasing ~1e6-1e7 erg/cm2/s, sufficient to heat the chromosphere and corona.
+  loc:
+    sec: Abstract; 5; 7.3
+    fig: '1'
+    eq: 21, 24
+    page: 1, 7-8, 13
+  quote_sha256: 8aacdd8c7b48e4d3469a5aefcad5e10e9fa839b58ca7ad965e8f935ab8c64187
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: magnetically open regions (coronal holes)
+    parameters: granular-scale interchange reconnection
+  quantitative: false
+  hedge: possible
+  statement: In open-field regions, cancellation-driven interchange reconnection produces upward hot jets (jetlets) whose mass and energy could escape as the solar wind.
+  loc:
+    sec: Abstract; 2; 7.2; 7.3
+    fig: 1b, 7
+    eq: ''
+    page: 1, 3, 13
+  quote_sha256: 5b8500e07f8b10bd9f3e0b79e87fcc373aff81eb8b55e5f2f8faec98bdfd0792
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: null-point separatrix dome above a parasitic polarity
+    parameters: flux 5e16 Mx; driving 80 km/s; unstratified, coronal T 2.3 MK
+  quantitative: true
+  hedge: assert
+  statement: In 3D resistive MHD, driven null-point (spine-fan) reconnection is quasi-steady and converts about three-fifths of incoming Poynting flux to kinetic energy and two-fifths to ohmic heat.
+  loc:
+    sec: 6.2.1; 6.2.3; Appendix C
+    fig: 8, 10
+    eq: ''
+    page: 10-11, 15
+  quote_sha256: 6f815e17439b7ac8011709b4119470ca96f0fc5f0e05ca0e3f4342d958c47258
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: magnetically closed regions above supergranules
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: In closed regions the kinetic, fast-particle and wave energy released by reconnection is degraded into heat by viscous or shock effects, except fast-mode waves that escape.
+  loc:
+    sec: 2; 7.2
+    fig: 1a
+    eq: ''
+    page: 3, 13
+  quote_sha256: 2314957e5dbf3f36e198939e1fa4b28135a32fd69b0d9e8507d9f67619061680
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: wave_unspecified@corona
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open supergranule cells
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: In open regions much of the released energy is available to accelerate the wind and create small-scale structure, directly as jetlets or indirectly via waves or fast particles; less remains to heat coronal holes.
+  loc:
+    sec: '7.2'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 7363b749e07529938cb938d58f3d28cff0b0e2a790c520fce4996a46e58829f3
+- id: C6
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: photosphere/low chromosphere, cancellation phase
+    parameters: comparable rate to precancellation phase
+  quantitative: true
+  hedge: possible
+  statement: The cancellation phase itself releases energy at a rate comparable to the precancellation phase, but whether it escapes the photosphere is unknown.
+  loc:
+    sec: 2; 5.2; 7.3
+    fig: ''
+    eq: '24'
+    page: 3, 8, 13
+  quote_sha256: bc7a1baa705cb43081a48995c9f65591e0714f0523c24b277cd2721ab846210c
+evidence:
+- id: E1
+  kind: theory
+  statement: 2D analytical model of a source moving under a null gives a current sheet and energy release rate dW/dt = 4e22 pi v4 B1 F18 MA0 erg/s; for quiet-Sun values ~4e6 erg/cm2/s, for active regions ~4e7 erg/cm2/s.
+  uncertainty: Order of magnitude; 2D approximation of 3D; assumed alpha ~0.1, MA0 ~0.1.
+  loc:
+    sec: 4; 5.1
+    fig: '3'
+    eq: 19-21
+    page: '7'
+  quote_sha256: e57ba1399c78e29a5d4f11549931a0b9b9cf7f023ae3d0a9f8396144f18470a4
+- id: E2
+  kind: analysis
+  statement: Using an observed quiet-Sun cancellation rate (4e16 Mx per granule per 300 s), cancellation-phase energy is ~1.6e23-1.6e24 erg per event, giving ~5e5-1e6 erg/cm2/s per granule.
+  uncertainty: Depends on assumed patch field 100 G (1 kG gives 10x), cancellation speed 1 km/s, sizes.
+  loc:
+    sec: '5.2'
+    fig: ''
+    eq: 22-24
+    page: 7-8
+    table: '1'
+  quote_sha256: d586e9445b1a84e46c5af8741a4d7a2da652f9259aa5f18ef1e88cc0cf7b9082
+- id: E3
+  kind: theory
+  statement: Precancellation current-sheet energy estimate gives ~1e24 erg per granule lifetime for F = 2e16 Mx, B0 = 10 G.
+  uncertainty: Assumes d = h0/2 and short sheet.
+  loc:
+    sec: '5.3'
+    fig: ''
+    eq: 25-30
+    page: '8'
+  quote_sha256: 8b8ddd9f24962ed193cc13b7279be4d1f8311237833202f718ca5bb0878e722f
+- id: E4
+  kind: simulation
+  statement: '3D resistive MHD of a parasitic polarity pushed toward opposite flux: current sheet forms at the null, quasi-steady spine-fan reconnection, outflow jet speed matches inflow Alfven speed within 10-20%, upward ribbon-like hot jet.'
+  uncertainty: Driving 80 km/s faster than solar; no stratification, no radiation; threshold resistivity.
+  loc:
+    sec: 6.2.1
+    fig: 6, 7
+    eq: ''
+    page: '10'
+  quote_sha256: d91464a8fe80ca7f317ac5366753019341c6713a7eb05b58263e7e845334dd25
+- id: E5
+  kind: simulation
+  statement: Upward Poynting, thermal energy and mass fluxes at z = 0.35 rise, level off and grow again when the hot outflow reaches that height; twisted-dome variants change fluxes by only 5-10%.
+  uncertainty: Dimensionless units; symmetric setup.
+  loc:
+    sec: 6.2.2
+    fig: '8'
+    eq: ''
+    page: '10'
+  quote_sha256: 96c5a0f59ce3b8604c1ed7ccd986eff44b1d1376fec214a01e9d78f43d66c788
+- id: E6
+  kind: simulation
+  statement: Energy converted in the whole sheet is ~4e19 erg, two orders of magnitude below the analytical estimate; ~3/5 to kinetic energy, remainder ohmic, with heating underestimated by ~2.
+  uncertainty: 'Underestimate: short interaction, shocks neglected, low Reynolds number; numerical dissipation.'
+  loc:
+    sec: 6.2.3; Appendix C
+    fig: '10'
+    eq: ''
+    page: 11, 15
+  quote_sha256: d012d463ed583e028018758c98744d049e8239bd8ff82f89ac3ff61cef7ad7f2
+- id: E7
+  kind: observation
+  statement: High-resolution (~210 km) EUV images show quiet-Sun Y-shaped coronal jets with base widths down to ~1 Mm, i.e. granular scale.
+  uncertainty: Five examples shown; qualitative context only.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: 3-4
+  quote_sha256: c074ea2cce513e092cc470b2a656b0934a5e6a5e9981d77b5281e69954505a71
+premises:
+- id: P1
+  statement: Quiet-Sun flux emergence and cancellation rate on granular scales is ~1100 Mx/cm2/day, an order of magnitude above earlier estimates.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 5.2
+    page: 1, 7
+  quote_sha256: fa353f46e37be6a1748a1e87b8823452cfb2dbf3c39451bdc9dc82306d6c5339
+- id: P2
+  statement: Quiet-Sun heating requirements are 4e6 erg/cm2/s (chromosphere) and 3e5 erg/cm2/s (corona).
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.2'
+    page: '8'
+  quote_sha256: 4c64769fcf4714d4ddadf598e8bc9bcbf460c95e89455afc8ae50446a7cf8c08
+- id: P3
+  statement: In steady reconnection models about […]; nonsteady reconnection also produces waves and particles.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    page: '3'
+  quote_sha256: 429df85e9f14daad135fa56a41ccc6bbe3f6ee9bf355de23d25a8e5fccf11128
+- id: P4
+  statement: Small EUV brightenings (campfires) and jetlets are reported to be formed by cancellation-driven reconnection; small jets may supply enough mass and energy for the solar wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: 1-2
+  quote_sha256: 3b5142918b0155156fd23487dc881cba5346a690bd7e34f31db6cfbb84ca994d
+- id: P5
+  statement: Transition-region upflows in coronal holes and simulations with about half of open-field magnetic energy flux supplied from closed field support an interchange-reconnection role in the wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: 62521926d66246c73d2a660dcdebc3d5dedb113c0abd69a62e25c0ce8c6ca969
+- id: P6
+  statement: Reconnection is fast when inflow speed is a fraction alpha of the inflow Alfven speed; flux interaction distance is (F0/(pi B0))^1/2.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2; 4
+    eq: '16'
+    page: 3, 7
+  quote_sha256: 5fbbf616aac657b784eb597a032ca74d72d05e54a31bc27fefea1bf018c17f3f
+assumptions:
+- id: A1
+  statement: 2D analytical model approximates the 3D field; sheet is short and the initial field potential.
+  loc:
+    sec: 4; Appendix E
+    page: 4-6
+  quote_sha256: ec9cc02f6feedf0713032280adc2c3a9724ec9b86328063a30e171338135fc10
+- id: A2
+  statement: Normal field outside the moving source remains constant (field-line connections preserved in 3D).
+  loc:
+    sec: Appendix D
+    page: '16'
+  quote_sha256: 9bde77929b8bb701feebe0d472967b47aa32312e94cf17c7fb7b34bfaf6f9873
+- id: A3
+  statement: 'Typical quiet-Sun parameters: v0 = 1 km/s, F = 3e17 Mx, B0 = 10 G, MA0 = 0.1, alpha ~0.1.'
+  loc:
+    sec: '5.1'
+    page: '7'
+  quote_sha256: cc0f65de28ac151065a0faee9d529832552a0e0614baee47f91e2a315122e936
+- id: A4
+  statement: Simulation is unstratified with uniform coronal density/temperature, no radiation; resistivity only above a current threshold; driving 80 km/s.
+  loc:
+    sec: 6.1; 7.2
+    page: 9-10, 13
+  quote_sha256: 74d01ddbce7c9ec3eef89c214f587df85ab5f1bc2237c083b5307e170e1c0b4e
+- id: A5
+  statement: 10-20% of precancellation energy released near chromosphere leaks to higher levels to heat the corona.
+  loc:
+    sec: '5.1'
+    page: '7'
+  quote_sha256: ef64bc64b843b5c30d027b19cbb0114cd8f926f2506b0e4cfe076a135a146164
+reasoning:
+- from:
+  - P1
+  - P2
+  - P6
+  - A1
+  - A3
+  - A5
+  - E1
+  - E2
+  - E3
+  to: C1
+  note: Three energy estimates using observed cancellation rate exceed the heating requirements.
+- from:
+  - P4
+  - P5
+  - E4
+  - E5
+  - E7
+  to: C2
+  note: Simulated upward hot jet on open field lines plus observed granular-scale jets and cited jetlet/upflow studies.
+- from:
+  - A4
+  - E4
+  - E6
+  - P3
+  to: C3
+  note: Energy partition measured in a box around the null agrees with steady 2D models.
+- from:
+  - P3
+  to: C4
+  note: Qualitative argument on fate of released energy in closed field.
+- from:
+  - P3
+  - E5
+  to: C5
+  note: Qualitative argument on open-field energy pathways.
+- from:
+  - E2
+  to: C6
+  note: Cancellation-phase estimate comparable to precancellation; escape untested.
+predictions:
+- id: F1
+  statement: Cancellation events should produce local emission enhancements with spire-like geometry, highly line-of-sight dependent, lasting about the flux cancellation time (~tens of s to minutes), comparable to campfire variability.
+  discriminates:
+  - flux_cancellation
+  - magnetic_reconnection
+  observable: EUV brightenings/jets co-spatial with canceling granular-scale flux
+- id: F2
+  statement: Open regions should be heated to lower temperatures and have lower densities than closed regions because flows escape.
+  discriminates:
+  - interchange_reconnection
+  - magnetic_reconnection
+  observable: temperature and density contrast open vs closed regions
+- id: F3
+  statement: Whether cancellation-phase energy escapes the photosphere should be tested by observations of the overlying atmosphere during cancellation.
+  discriminates:
+  - flux_cancellation
+  observable: upper-atmosphere response while canceling features are in contact
+diagnostics: []
+limitations:
+- by: author
+  statement: Actual cancellation phase not simulated; runs stopped when fragments get too close.
+- by: author
+  statement: No atmospheric stratification (reconnection site already in corona), no radiative losses, no evaporation.
+- by: author
+  statement: Driving speed 80 km/s much faster than solar; simulated energy is a strong underestimate; heating underestimated by ~2 due to resistivity model.
+- by: author
+  statement: Nonthermal particle acceleration beyond the scope of the models.
+- by: extractor
+  statement: Sufficiency argument rests on analytical estimates with assumed parameters; simulated energy is two orders below them, so the energy budget is not confirmed by simulation.
+- by: extractor
+  statement: Solar wind contribution is not quantified (no mass flux comparison with observed wind).
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

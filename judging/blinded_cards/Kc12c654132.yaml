@@ -1,0 +1,306 @@
+blind_id: Kc12c654132
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open flux tube / coronal hole outflow, steady spherically symmetric wind
+    parameters: conductive losses minimal; expansion-dominated regime
+  quantitative: true
+  hedge: assert
+  statement: In a wind powered by reflection-driven Alfven-wave turbulence, the mass-loss rate is about the coronal-base Alfven-wave power divided by the escape speed squared, and the asymptotic speed is about the escape speed; coronal temperature follows a logarithmic formula in the base velocity amplitude.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: sub-Alfvenic wind between coronal base and Alfven critical point
+    parameters: other heating, including conduction, subdominant
+  quantitative: false
+  hedge: assert
+  statement: Heating by reflection-driven Alfven-wave turbulence generically makes the sub-Alfvenic wind quasi-isothermal, while the flow beyond the Alfven point is not isothermal.
+- id: C3
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal base / transition region
+    parameters: conduction-dominated vs expansion-dominated regimes vs photospheric velocity amplitude
+  quantitative: true
+  hedge: assert
+  statement: Heat conducted into the transition region is a secondary internal-energy sink that reduces the mass-loss rate; for solar parameters p dV work (expansion), not conduction, dominates, and the conduction-dominated regime needs photospheric velocities far below solar.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: near sonic critical point and super-Alfvenic wind
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Alfven-wave pressure helps drive plasma through the wave-modified sonic critical point, raising the mass-loss rate, and wave power surviving beyond the Alfven point raises the asymptotic speed without contributing to heating that drives mass outflow.
+- id: C5
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: chromosphere and transition region
+    parameters: transmission coefficient fchr
+  quantitative: true
+  hedge: assert
+  statement: The chromosphere and transition region affect the mass-loss rate only thermodynamically, through the wave transmission coefficient and the conductive heat flux, not dynamically; the mass-loss rate is set by the critical-point condition (top-down causality).
+- id: C6
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: localised motions at speeds much below escape speed
+  quantitative: false
+  hedge: assert
+  statement: Localised gravitationally bound motions near the transition region do not determine the mass-loss rate; excess upflow would build up coronal plasma and reduce chromospheric upflow.
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal base
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: The coronal-base density is set by balancing turbulent heating against optically thin radiative cooling there; the heat flux into the transition region follows analytically from balancing conduction against radiation, p dV work and advection.
+- id: C8
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: fast wind from coronal holes; near-Sun and 1 au
+    parameters: sigma tuned (0.5 for inner-heliosphere probe E1; sigma ~ eta_b^0.34 for expansion-factor fits)
+  quantitative: true
+  hedge: suggest
+  statement: With one adjusted heating coefficient, model solutions match near-Sun probe profiles of speed, density, velocity fluctuation and temperature, and with a power-law choice of that coefficient reproduce the inverse relation between expansion factor and wind speed.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Heuristic isothermal calculation: heating cost per unit mass to cross sub-Alfvenic region is about vesc^2, giving Mdot ~ P_AW(rb)/vesc^2, U_inf ~ vesc, T ~ mp vesc^2/[8 kB ln(vesc/dvb)].'
+  uncertainty: Order-of-magnitude; neglects conduction, wave momentum, super-radial expansion, survival of wave power to rA.
+- id: E2
+  kind: theory
+  statement: Detailed model (five balances) solved analytically in two regimes; leading-order expansion-dominated solution reproduces heuristic results, temperature within 5 percent of heuristic formula.
+  uncertainty: Higher-order corrections given in appendix; approximations yb >> 1, eps << 1, radial field beyond rc.
+- id: E3
+  kind: analysis
+  statement: Numerical solution (eta_b = 100, sigma = 0.5, effective photospheric velocity 0.22 km/s from 1 au energy flux) matches probe first-perihelion speed, density, temperature and velocity fluctuation, and a low-atmosphere velocity amplitude from an optical telescope.
+  uncertainty: sigma tuned; comparable fits for (eta_b, sigma) = (300, 0.47), (30, 0.55); eta_b = 100 'somewhat arbitrary'; low-corona eta(r) unrealistic.
+- id: E4
+  kind: analysis
+  statement: 'Mdot vs effective photospheric velocity: conduction-dominated regime only at velocities far below the solar value; solar value lies in expansion-dominated range.'
+  uncertainty: For eta_b = 30, sigma = 0.18.
+- id: E5
+  kind: analysis
+  statement: With sigma = 5.7e-2 eta_b^0.34, model U_inf vs expansion factor agrees fairly well with the empirical anti-correlation; Mdot 1-2 x 1e-14 Msun/yr similar to inferred values; fixed sigma does not agree.
+  uncertainty: sigma dependence chosen to fit; empirical bin half-widths as error bars.
+- id: E6
+  kind: analysis
+  statement: Mdot increases roughly linearly with 1 au radial field at fixed expansion factor while U_inf varies weakly; for fast-wind speeds 600-800 km/s, 50-70 percent of base wave power dissipates inside rA.
+  uncertainty: Parameter scan contour plots.
+- id: E7
+  kind: analysis
+  statement: Model coronal temperature rises from about 7e5 K (800 km/s) to 8.4e5 K (400 km/s), reproducing the sign of the observed speed-temperature anti-correlation but below measured freeze-in temperatures (9e5 to 1.35e6 K).
+  uncertainty: Quasi-isothermal approximation too crude for detail.
+premises:
+- id: P1
+  statement: Outward Alfven waves partially reflect off radial Alfven-speed gradients; counter-propagating waves interact nonlinearly and cascade, heating the plasma.
+  source: external
+- id: P2
+  statement: Large-amplitude outward Alfven waves exist in interplanetary space, and Alfven-like motions in the low atmosphere carry enough energy flux to power the wind.
+  source: external
+- id: P3
+  statement: Direct numerical simulations show most of the coronal-base Alfven-wave power dissipates between the coronal base and Alfven critical point.
+  source: external
+- id: P4
+  statement: Strong reflection in the transition region and chromospheric cascade reduce transmitted wave power; simulations give transmission 0.04-0.08; photospheric velocity about 1 km/s.
+  source: external
+- id: P5
+  statement: Heating inside the sonic point raises mass flux; heating beyond it raises asymptotic speed; conductive input at base is small compared with mechanical input.
+  source: external
+- id: P6
+  statement: Wave action is conserved in WKB limit; Alfven-wave pressure is half the wave energy density.
+  source: general
+- id: P7
+  statement: Wind speed at 1 au is anti-correlated with coronal super-radial expansion factor of the source flux tube.
+  source: external
+assumptions:
+- id: A1
+  statement: Alfven-wave turbulence is the dominant heating mechanism; steady state, rotation neglected, field and flow aligned.
+- id: A2
+  statement: Sub-Alfvenic region treated as isothermal (constant sound speed).
+- id: A3
+  statement: Inward-wave amplitude parametrised with a free coefficient sigma (0.1-0.5); base heating rate with free dissipation length lb = 0.3 Rsun.
+- id: A4
+  statement: Turbulent heating neglected below coronal base and radiative cooling neglected above it; transition region thin with constant pressure; Spitzer conduction.
+- id: A5
+  statement: All super-radial expansion occurs inside the sonic critical point; heat flux at rA negligible.
+- id: A6
+  statement: Wave power at the coronal base equals the mechanical energy flux needed at 1 au (wind powered primarily by Alfven waves), used to infer effective photospheric velocity.
+reasoning:
+- from:
+  - P1
+  - P3
+  - A1
+  - A2
+  - E1
+  - E2
+  to: C1
+  note: Isothermal momentum + energy balance with turbulent heating integrated over sub-Alfvenic region gives Mdot, U_inf, T.
+- from:
+  - P1
+  - A1
+  to: C2
+  note: Solving energy equation with reflection-driven heating gives cs^2 varying weakly while density varies by ~1e5.
+- from:
+  - A4
+  - E2
+  - E4
+  to: C3
+  note: Two asymptotic regimes compared; solar effective velocity lies in expansion-dominated range.
+- from:
+  - P6
+  - P5
+  - E2
+  to: C4
+  note: Wave pressure enters momentum equation and critical-point condition.
+- from:
+  - P4
+  - E2
+  to: C5
+  note: Mass flux fixed at sonic point; lower atmosphere enters via fchr and qb only.
+- from:
+  - E2
+  to: C6
+  note: 'Argument: excess base outflow would accumulate and weaken pressure gradient.'
+- from:
+  - A4
+  - E2
+  to: C7
+  note: Q = R defines rb; transition-region energy balance integrated analytically.
+- from:
+  - E3
+  - E5
+  - E6
+  - P7
+  - A6
+  to: C8
+  note: Numerical solutions compared with probe and empirical data after tuning sigma.
+predictions:
+- id: F1
+  statement: Mdot approximately P_AW(rb)/vesc^2 and U_inf approximately vesc for Alfven-wave-driven winds with small conductive losses, also for other stars.
+  discriminates:
+  - turbulent_dissipation
+  - thermal_pressure_acceleration
+  observable: mass-loss rate, asymptotic speed vs base wave power and escape speed
+- id: F2
+  statement: Wind properties at a near-Sun probe can be predicted from the observed super-radial expansion factor of the mapped source region.
+  discriminates:
+  - turbulent_dissipation
+  observable: probe-measured speed, density, temperature vs source-region expansion factor
+- id: F3
+  statement: Mdot scales roughly linearly with interplanetary radial field strength at fixed expansion, with weak change in asymptotic speed.
+  discriminates:
+  - turbulent_dissipation
+  observable: Mdot and U_inf vs Br at 1 au
+diagnostics:
+- id: D1
+  quantity: coronal freeze-in temperature vs wind speed
+  result: Model reproduces anti-correlation sign but underestimates temperature (7-8.4e5 K vs measured 9e5-1.35e6 K)
+  discriminates:
+  - turbulent_dissipation
+- id: D2
+  quantity: r.m.s. fluctuating velocity amplitude (Alfvenic fluctuation) vs radius
+  result: Model profile consistent with a low-atmosphere value and a near-Sun probe value at 35.7 Rsun
+  discriminates:
+  - turbulent_dissipation
+  - wave_reflection
+limitations:
+- by: author
+  statement: Sub-Alfvenic region not truly isothermal; approximation causes error and cannot match freeze-in temperatures in detail.
+- by: author
+  statement: Heating coefficient sigma strongly affects solutions but is an adjustable free parameter lacking physical basis; its flux-tube dependence is fitted.
+- by: author
+  statement: Modified turbulence model departs from parameter-free local model which overestimates cascade rate; local model invalid just above transition region.
+- by: author
+  statement: eta(r) profile used for fiducial fit is not realistic for the low corona; eta_b = 100 somewhat arbitrary.
+- by: extractor
+  statement: Alfven-wave turbulence is assumed to be the primary energy source, so the paper tests self-consistency and data fits, not alternatives to wave heating.
+missing:
+- field: diagnostics composition/charge states
+  reason: not_stated
+overflow: []

@@ -1,0 +1,328 @@
+schema_version: '0.2'
+card_id: 2020A&A...643A.140M
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: sausage_wave@photosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  - from: sausage_wave@chromosphere
+    arrow: upward_propagation
+    to: sausage_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: isolated sunspot (~2200 G umbra) during an X-class flare
+    parameters: characteristic period ~1600 s; vA approximated 10-14 km/s
+  quantitative: true
+  hedge: assert
+  statement: A compact, strongly magnetized flux tube above the sunspot couples the atmospheric layers, so fast sausage wave trains and steady flows propagate from the photosphere to the corona without reflection or dissipation on the way.
+  loc:
+    sec: '6'
+    fig: '7'
+    eq: ''
+    page: '15'
+  quote_sha256: c7fdb9f997bc05e73ed2d0fc497dff6db18afc1c89d56a7985bbe7a58131dbb4
+- id: C2
+  process:
+  - from: sausage_wave@corona
+    arrow: mode_conversion
+    to: wave_unspecified@corona
+  - from: wave_unspecified@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active region around the sunspot (coronal loops as new waveguides)
+    parameters: leaky periods ~1600-2100 s
+  quantitative: false
+  hedge: possible
+  statement: Dispersive sausage waves generate leaky, tunnelled and reduced modes that propagate outside the waveguide into nearby structures and could be dissipated throughout the active region, contributing to the coronal energy balance.
+  loc:
+    sec: '6'
+    fig: '6'
+    eq: ''
+    page: '17'
+  quote_sha256: b65920a294b8dac7d6b87abf5fd1ff400f38399e4f6f55316fa4311af70fbd24
+- id: C3
+  process:
+  - from: sausage_wave@photosphere
+    arrow: magnetic_reconnection
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: sunspot umbra
+    parameters: field drop ~2200 G to ~1000-1700 G during wave passage
+  quantitative: true
+  hedge: assert
+  statement: The passing wave train forced reconnection among umbral field lines, lowering the tube field strength by about 1200 G locally; the field recovered after the wave left. Coinciding with flare peak, this may have powered the flare.
+  loc:
+    sec: 5, 6
+    fig: '7'
+    eq: ''
+    page: 14-15
+  quote_sha256: 4521d3e5287b53364097a7521de89da0bece753b29adfd7b6038f20f87e3794a
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: sausage_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot penumbra
+    parameters: bright blob ~2 Mm, T ~7 MK
+  quantitative: true
+  hedge: speculate
+  statement: Wave trains are impulsively triggered; the observed initial bright blob is more likely a non-propagating entropy wave from a perturbation in a current sheet, possibly reconnection between a loop and the ribbon.
+  loc:
+    sec: '6'
+    fig: 2, 8
+    eq: ''
+    page: '15'
+  quote_sha256: fa07fd1370e528b0a8178498ff03345ed2d177d2d28318039e3b3799cc6050c9
+- id: C5
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot waveguide
+    parameters: flow speed 15.4 km/s (photosphere) to 11.0 km/s (corona)
+  quantitative: true
+  hedge: assert
+  statement: The waveguide was filled by steady plasma flows from photospheric and chromospheric evaporation, appearing first in the inner atmosphere (~15 min before the corona), creating conditions for wave-train formation.
+  loc:
+    sec: 3, 6
+    fig: '3'
+    eq: ''
+    page: 5, 14
+  quote_sha256: 2fc63832cea871533f843e5bc8eedfc2f4467febd8b3a06eb58cae6b10b7c648
+evidence:
+- id: E1
+  kind: observation
+  statement: Steady flows separated in all (E)UV channels drift with speed decreasing from 15.38 km/s (photosphere) to 10.99 km/s (corona); cross-correlation 0.72-0.99 with photosphere, maximal lag 876 s to corona.
+  uncertainty: Correlation coefficients given; one slit and one event.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: 4-5
+  quote_sha256: 479c9f6ee6e478c781ccd7b4372795943c2274ccd876af14e17a6425cab961a0
+- id: E2
+  kind: observation
+  statement: 'Tadpole wavelet patterns at 99% significance in all channels: characteristic period ~1600 s, max ~2000 s, min decreasing 317 to 186 s upward; approximate Alfven speed 13.73 km/s (photosphere) to 10.35 km/s (corona); radius 6-8 Mm; length 18 to 11 Mm.'
+  uncertainty: vA approximated by maximal observed wave speed, far below typical coronal values; affected by flows.
+  loc:
+    sec: '4'
+    fig: 4, 5
+    eq: ''
+    page: 7-8
+  quote_sha256: f2cb28b1d3866617ae7b2b55c6d60dc6b3eec80bb9e52eb572df4e62abb0c94d
+- id: E3
+  kind: observation
+  statement: Wave trains appear in the inner atmosphere about 3 min before the corona (lag 192 s), with correlation 0.82-0.98.
+  uncertainty: ''
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 8366a776fa9b7d7a04cdfd89a41a1fb3b206724f09ddd2f65dd79f6a2680bf11
+- id: E4
+  kind: observation
+  statement: Mode map shows trapped, leaky (decaying over 1-2 arcsec), tunnelled (5-10 arcsec), reduced and slab tadpole waves; most non-trapped modes occur in the corona near the sunspot.
+  uncertainty: ''
+  loc:
+    sec: '4.1'
+    fig: '6'
+    eq: ''
+    page: 10-12
+  quote_sha256: 5b072743787c45230c0e77b6438814e7497d69da0da4c895993b13699b0aad8b
+- id: E5
+  kind: analysis
+  statement: Force-free extrapolation shows vertical field lines connecting inner atmosphere and corona; during wave passage field lines become sparse and magnetogram strength drops from ~2200 G to ~1700 G with local minimum ~1000 G, recovering by 17:45 UT.
+  uncertainty: ''
+  loc:
+    sec: '5'
+    fig: '7'
+    eq: ''
+    page: 13-14
+  quote_sha256: acffc484ac8d024560a1b14f9c6802d03ed1e247e254270a1a75ef3e7c396e14
+- id: E6
+  kind: analysis
+  statement: Emission-measure maps show a ~2 Mm bright blob at the penumbra at 17:25 UT with T ~7 MK and log EM ~23.
+  uncertainty: Later data saturated.
+  loc:
+    sec: '5'
+    fig: '8'
+    eq: ''
+    page: '14'
+  quote_sha256: cb6e163301ce08ce3f2364cd331337d87f881799fcba9c6e2996d711a606378a
+premises:
+- id: P1
+  statement: Impulsively generated fast sausage wave trains in dense waveguides produce a characteristic tadpole wavelet pattern; in cylindrical waveguides head and tail can be symmetric or head-first.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 5634261a4236bd128c09e559e721266c28724a831fbcd32f73837c4df868171e
+- id: P2
+  statement: Photospheric MHD waves may be insufficient drivers of coronal heating because of rapid dissipation and refraction before reaching the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: 5ae352c03368db292662a14bdf0ff2a5f298b5444a503ee0bf14b263ca2a9434
+- id: P3
+  statement: Forced magnetic reconnection can be triggered by external perturbations such as nonlinear MHD waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 2aa040fc58a64e8692c7d1b1a42fc195909ac128fb44b7369e273c33de1065bd
+- id: P4
+  statement: Waveguide radius relates to characteristic period and Alfven speed; trapped waves require phase speed above internal Alfven speed; waves become leaky above a cutoff wavelength.
+  source: external
+  card_ref: null
+  loc:
+    sec: 4, 4.1
+    fig: ''
+    eq: ''
+    page: 8, 10
+  quote_sha256: 176cecc049302b9f17b517a485b90b051a8161d25e8246eefaef83334ebb469d
+- id: P5
+  statement: Trapped wave trains can act as moving sources of leaky waves whose energy is deposited outside the original waveguide.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: caed602121359192a7593e9a78a7667cca59e43a6ab0fdd79532e9636eeedbc2
+assumptions:
+- id: A1
+  statement: Maximal observed wave speed approximates the internal Alfven speed.
+  loc:
+    sec: 4, 6
+    fig: '5'
+    eq: ''
+    page: 7, 16
+  quote_sha256: bafd58363d0f5e9adf42440292b801f090995bd62e238fdfef961742d6e3b5fd
+- id: A2
+  statement: Density profile assumed to have the same hill shape as the magnetic field strength profile.
+  loc:
+    sec: '6'
+    fig: '7'
+    eq: ''
+    page: '14'
+  quote_sha256: cb1991f1b046b6b8e36193cb48a5aee689137677b22563db3e73514f35076fdf
+- id: A3
+  statement: Cut-off period assumed comparable to the characteristic period.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 553716b90a19e2bd42dc554d8aba02dc719eccaa53a0ae6004e4f1b97085c1be
+- id: A4
+  statement: Sparse/missing extrapolated field lines and magnetogram drops are interpreted as reconnection forced by the wave.
+  loc:
+    sec: '5'
+    fig: '7'
+    eq: ''
+    page: '14'
+  quote_sha256: bea732d8e4531a2d0cd25c1b49c96a773c95a871d9c551cdbf355a9ed5b32e16
+reasoning:
+- from:
+  - P1
+  - E2
+  - E3
+  - E5
+  - A1
+  to: C1
+  note: Common behaviour and correlated, delayed signals in all layers plus vertical extrapolated field lines indicate a coupled tube transmitting waves upward.
+- from:
+  - P5
+  - P4
+  - E4
+  - A3
+  to: C2
+  note: Leaky/tunnelled modes observed mostly in corona; repeated generation could spread and dissipate energy; dissipation step not observed.
+- from:
+  - P3
+  - E5
+  - A4
+  to: C3
+  note: Field strength drop coincident with wave passage and flare peak.
+- from:
+  - E6
+  to: C4
+  note: Bright blob at onset location interpreted as entropy wave from current-sheet perturbation.
+- from:
+  - E1
+  to: C5
+  note: Flows start earlier in inner layers and fill the waveguide before wave appears.
+predictions:
+- id: F1
+  statement: Parametrised MHD simulations of flows and sausage wave trains in a strong-field robust waveguide should reproduce the low apparent Alfven speeds and long periods.
+  discriminates:
+  - upward_propagation
+  observable: wave speeds and periods in simulated sunspot waveguides
+diagnostics:
+- id: D1
+  quantity: wavelet tadpole pattern, period modulation, normalized phase speed
+  result: aph 1.02-1.79, highest in inner atmosphere; Pmin decreasing upward
+  discriminates:
+  - upward_propagation
+  - mode_conversion
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: 8-9
+  quote_sha256: ce747f9b2417f8568b3169c4933aa549cb36a508d4a4478c5c45233ee995feca
+limitations:
+- by: author
+  statement: Alfven speed values (10-14 km/s) are far below typical coronal values because they are approximated from wave speed; magnetic field and density in each layer are unknown.
+- by: author
+  statement: Sausage wave periods are much longer than typical; fin morphology not well understood.
+- by: author
+  statement: Simulations and new observations needed to connect wave modes and flows.
+- by: extractor
+  statement: No energy flux or heating rate is estimated; the heating contribution is qualitative. Single event in a flare; reconnection inferred from extrapolation/magnetogram changes that may also reflect flare-related measurement artefacts (not discussed).
+missing:
+- field: energy flux / heating rate
+  reason: not_stated
+overflow: []

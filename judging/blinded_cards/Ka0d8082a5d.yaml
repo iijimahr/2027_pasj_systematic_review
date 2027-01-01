@@ -1,0 +1,156 @@
+blind_id: Ka0d8082a5d
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@chromosphere
+  - from: magnetic_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  - from: magnetic_energy@chromosphere
+    arrow: flux_emergence
+    to: magnetic_energy@corona
+  - from: magnetic_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: small emerging flux regions near disk center
+    parameters: emerged flux 0.44-11.2 x 10^19 Mx
+  quantitative: true
+  hedge: suggest
+  statement: Emerging flux first reaches and heats the chromosphere and then rises into the corona to cause coronal brightening; response delay grows with emission temperature, suggesting successive heating from chromosphere to corona.
+- id: C2
+  process:
+  - from: magnetic_energy@chromosphere
+    arrow: flux_tube_interaction
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: small emerging flux regions
+    parameters: emerged flux < 10^19 Mx
+  quantitative: false
+  hedge: speculate
+  statement: Small emerging regions (below 10^19 Mx) show no apparent coronal brightening and only fluctuating lower-atmosphere heating, deduced to result from interaction with comparably small, low surrounding structures that disrupts continuous heating.
+- id: C3
+  process:
+  - from: magnetic_energy@corona
+    arrow: flux_tube_interaction
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: larger emerging flux regions
+    parameters: emerged flux > 10^19 Mx
+  quantitative: true
+  hedge: speculate
+  statement: Larger emerging regions keep their morphology while interacting with larger, higher surrounding coronal structures, which may ensure successive heating; their longer interaction makes the response delay and heating last longer.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Fifty isolated emerging flux regions near disk center measured: emerged flux 0.44-11.2 x 10^19 Mx, growth rate 0.1-1.3 x 10^19 Mx/hr, max area 17-182 arcsec^2, duration 1-12 h, separation 7-25 arcsec, separation speed 0.05-1.08 km/s.'
+  uncertainty: 12 min magnetogram cadence; +/-20 G background threshold; two events lack separation.
+- id: E2
+  kind: analysis
+  statement: Emerged flux, area, average field strength and separation correlate positively with emergence duration; separation speed correlates negatively; growth rate correlates positively with emerged flux.
+  uncertainty: Correlations described as weak; no coefficients given.
+- id: E3
+  kind: observation
+  statement: For 25 events with usable light curves, response delays after emergence onset are 0.4-5.0 h (1600), 0.6-5.9 h (304), 0.7-8.2 h (171), 1.2-6.9 h (193), 1.2-6.6 h (211).
+  uncertainty: Only half of 50 events gave reliable onset; response defined at 20% of maximum enhancement; up to 12 min timing uncertainty.
+- id: E4
+  kind: observation
+  statement: The chromospheric UV channel responds first, and the coronal channels later, with delay increasing with emission temperature and with emerged flux.
+  uncertainty: Some channel delays missing per event; ordering not strict in every event.
+- id: E5
+  kind: observation
+  statement: Regions with emerged flux below 10^19 Mx show no apparent coronal brightness enhancement and fluctuating lower-atmosphere brightening.
+  uncertainty: Not quantified; light curves of many events fluctuant.
+- id: E6
+  kind: observation
+  statement: 'Case event: the dipole matches chromospheric brightenings and coronal loop footpoints; loops grow larger and brighter over hours; all five light curves rise after emergence, hotter ones later; separation speed 0.13 km/s.'
+  uncertainty: Single event.
+premises:
+- id: P1
+  statement: Emerging flux regions produce small and large activity and heat the upper atmosphere; they are among the brightest non-flaring coronal features.
+  source: external
+- id: P2
+  statement: Prior work expects the chromosphere to brighten earlier than the corona in soft X-rays but later than the rise of integrated magnetic flux.
+  source: external
+- id: P3
+  statement: Flux tubes of larger emerging regions are anchored in deeper layers.
+  source: external
+- id: P4
+  statement: New emerging regions interact with pre-existing fields to produce small flares, surges, jets, and coronal structures via reconnection.
+  source: external
+assumptions:
+- id: A1
+  statement: Increase in UV/EUV channel brightness is interpreted as heating of the layer at that channel's characteristic temperature.
+- id: A2
+  statement: Response onset is defined when brightness rises by 20% of the maximum enhancement above a pre-emergence background.
+- id: A3
+  statement: Flux and area use a +/-20 G threshold, and the polarity with smaller maximum flux represents the whole region.
+- id: A4
+  statement: Selected regions are simple, isolated, near disk center and emerge for at least one hour.
+reasoning:
+- from:
+  - E3
+  - E4
+  - E6
+  - A1
+  - A2
+  - P2
+  to: C1
+  note: Sequential onset from chromospheric to hotter coronal channels read as successive heating driven by the rising flux.
+- from:
+  - E5
+  - A1
+  to: C2
+  note: Absence of coronal response for small regions explained by interaction with small low-lying surroundings.
+- from:
+  - E3
+  - E4
+  - A1
+  to: C3
+  note: Longer delays for larger flux explained by longer interaction and sustained heating by larger surrounding structures.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: Time delay of UV/EUV brightening after flux emergence onset by channel temperature
+  result: Chromospheric channel first (0.4-5 h), coronal channels later (up to ~8 h); delay grows with temperature and flux
+  discriminates:
+  - flux_emergence
+limitations:
+- by: author
+  statement: 12 min magnetogram cadence gives ~12 min uncertainty in delays; 20% threshold slightly affects delays.
+- by: author
+  statement: Interpretations of small vs large region behaviour are guesses needing simulation.
+- by: author
+  statement: Only half of events gave usable response onsets.
+- by: extractor
+  statement: No heating mechanism, energy flux or energy budget is derived; brightening is only taken as heating.
+- by: extractor
+  statement: Abstract says coronal response follows by tens to hundreds of seconds, but tabulated delays differ by up to hours between channels.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

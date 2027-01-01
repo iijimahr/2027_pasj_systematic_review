@@ -1,0 +1,246 @@
+blind_id: K6ad598ec11
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: layer with constant Alfven speed gradient along field (chromosphere / transition region)
+    parameters: Alfvenic cutoff frequency omega_c; dimensionless thickness tau_1 = 0.5 ln(vA1/vA0)
+  quantitative: true
+  hedge: assert
+  statement: Transmission of low-frequency Alfven waves through a layer with varying Alfven speed is set by the Alfven speed ratio across it; it is near unity at high frequency and independent of propagation direction.
+- id: C2
+  process:
+  - from: alfven_wave@transition_region
+    arrow: wave_pressure
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere-corona transition region
+    parameters: a_p = V^2/(4|H_D|) for downward low-frequency waves; V = 4 km/s, H_D = 1.72 km
+  quantitative: true
+  hedge: assert
+  statement: The ponderomotive acceleration of Alfven waves is always upward, peaking in the transition region with downward low-frequency waves; for downward waves in active regions it is ~2.3e5 cm s^-2, far above gravity.
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: quiet Sun disk features (part) and all active regions
+    parameters: required coronal flux 8e5 (CH) and 1e7 (AR) erg cm^-2 s^-1; required chromospheric amplitudes ~10-22 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Some quiet-region and all active-region chromospheric velocity amplitudes observed fall short of those needed if waves generated below the chromosphere carried the coronal energy upward.
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: limb spicules and some quiet region fibrils
+    parameters: ~20 km/s at ~3 min (spicules); 13-15 km/s (fibrils)
+  quantitative: true
+  hedge: suggest
+  statement: The larger observed amplitudes (limb spicules ~20 km/s, some fibrils 13-15 km/s) are close to theoretical upward-wave estimates, consistent with chromospheric Alfven waves carrying enough energy for the corona.
+- id: C5
+  process:
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet regions and active regions
+    parameters: source at mid transition region (z = 200 km), V = 24 km/s
+  quantitative: true
+  hedge: possible
+  statement: Alfven waves responsible for coronal heating and FIP fractionation may originate above the chromosphere (e.g., mid transition region), propagating upward into the corona and downward into the chromosphere.
+- id: C6
+  process:
+  - from: alfven_wave@transition_region
+    arrow: wave_pressure
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: coronal holes vs active region loops
+    parameters: H_A = -2 H_D in transition region; upward waves a_p ~0, downward a_p = V^2/4|H_D|
+  quantitative: true
+  hedge: suggest
+  statement: Weak FIP fractionation in coronal holes and strong in active regions can be explained if low-frequency Alfven waves propagate upward from below in coronal holes but downward from above in active regions.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Analytical solution of Alfven waves in a constant-gradient layer: transmission -> 1 for omega >> omega_c and -> T_m = 4exp(-2tau_1)/(1+exp(-2tau_1))^2 for omega << omega_c; low-frequency waves tunnel through thin layers.'
+  uncertainty: solution adopted in limit omega -> omega_c; uniform across field
+- id: E2
+  kind: theory
+  statement: Constant-gradient transmission agrees with an exponential-gradient layer of the same boundary Alfven speeds except near omega ~ omega_c, where it varies more sharply.
+  uncertainty: comparison shown for tau_1 = 2
+- id: E3
+  kind: analysis
+  statement: 'Coronal hole model: coronal flux 8e5 erg cm^-2 s^-1 with B = 20 G requires V ~30 km/s at 3000 km; upward-wave amplitudes needed are 21, 14, 9.5 km/s at chromosphere top, middle, bottom; mid-chromosphere cutoff period 31 s, transmission 0.15.'
+  uncertainty: 'values in parentheses with transmission 1 (inclined fields): 8.7, 2.7 km/s'
+- id: E4
+  kind: analysis
+  statement: Downward-wave case from mid transition region (V = 24 km/s) gives chromospheric amplitudes 7.4, 1.9, 0.3 km/s (coronal hole) and 3.9, 1.6, 0.4 km/s (active region) at top, middle, bottom.
+  uncertainty: assumes equal upward/downward amplitude at source
+- id: E5
+  kind: analysis
+  statement: 'Active region model: coronal flux 1e7 erg cm^-2 s^-1 with B = 100 G also gives V ~30 km/s; reported active region amplitudes are 0.6-1 km/s, too low for upward waves from mid chromosphere or below.'
+  uncertainty: compiled literature amplitudes
+- id: E6
+  kind: observation
+  statement: 'Compiled quiet-Sun chromospheric amplitudes split into two groups: ~2.6-4.5 km/s on disk (below upward estimates of 10-22 km/s) and ~13-20 km/s in limb spicules and some fibrils (close to estimates).'
+  uncertainty: statistical evaluation of the two groups still required
+- id: E7
+  kind: theory
+  statement: For high-frequency waves a_p ~ -V^2/(8H_D), upward and direction-independent; for low-frequency waves an extra evanescent term is upward only for downward-propagating waves; with H_A = -2H_D the upward-wave a_p vanishes in the transition region.
+  uncertainty: ''
+premises:
+- id: P1
+  statement: Alfven waves may heat the corona, accelerate the solar wind via wave pressure, and produce the ponderomotive force for FIP fractionation.
+  source: external
+- id: P2
+  statement: 'Proposed excitation of transverse waves: photospheric convective/vortex motions, mode conversion from other MHD waves, and release of magnetic tension by reconnection.'
+  source: external
+- id: P3
+  statement: Ponderomotive acceleration from Alfven waves is a_p = (1/4) grad V^2.
+  source: external
+- id: P4
+  statement: 'Required coronal energy fluxes: 8e5 erg cm^-2 s^-1 in coronal holes and 1e7 in active regions.'
+  source: external
+- id: P5
+  statement: FIP fractionation is weak in coronal holes, strong in active region loops, and occurs near the top of the chromosphere.
+  source: external
+- id: P6
+  statement: Velocity fluctuations as large as 30 km/s exist in the middle of the transition region.
+  source: external
+assumptions:
+- id: A1
+  statement: Density and field uniform across the flux tube; mode conversion, phase mixing and resonant absorption neglected; kink waves treated as shear Alfven waves.
+- id: A2
+  statement: Alfven speed varies with constant gradient within each layer; uniform input and output layers with transmitting boundary (no incoming wave from output side).
+- id: A3
+  statement: Atmosphere from semi-empirical quiet (FAL-C) and plage (FAL-P) models extended hydrostatically to the corona; B decreases exponentially in the chromosphere (B0/Bco = 5) and is uniform above.
+- id: A4
+  statement: Coronal energy is carried mostly by waves of periods much longer than the chromospheric Alfvenic cutoff period; coronal Alfven waves are assumed responsible for heating and wind acceleration.
+- id: A5
+  statement: For downward waves from the transition region, downward amplitude equals the upward one at the source.
+reasoning:
+- from:
+  - E1
+  - E2
+  - A1
+  - A2
+  to: C1
+  note: Analytical transmission depends only on tau_1 for low frequency; approximates exponential layer.
+- from:
+  - P3
+  - E7
+  - A2
+  to: C2
+  note: Ponderomotive formula with analytical solution gives upward acceleration, largest for downward low-frequency waves in transition region.
+- from:
+  - P4
+  - E3
+  - E5
+  - E6
+  - A3
+  - A4
+  to: C3
+  note: Required upward-wave amplitudes exceed many observed amplitudes, all in active regions.
+- from:
+  - E3
+  - E6
+  to: C4
+  note: Larger observed amplitudes match upward estimates.
+- from:
+  - E4
+  - E6
+  - P6
+  - C2
+  - C3
+  to: C5
+  note: Downward-wave predictions match smaller amplitudes; TR fluctuations exist; FIP better explained.
+- from:
+  - P5
+  - E7
+  - C2
+  to: C6
+  note: Direction of wave propagation controls ponderomotive acceleration and thus FIP contrast.
+predictions:
+- id: F1
+  statement: If waves come from below, chromospheric transverse amplitudes should be ~10-22 km/s (coronal hole) and similar in active regions; if from the mid transition region, much smaller (a few km/s or less).
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+  observable: chromospheric transverse/torsional velocity amplitudes at different heights
+- id: F2
+  statement: Ponderomotive acceleration (and FIP fractionation) should be strong where waves propagate downward (active regions) and negligible where they propagate upward (coronal holes).
+  discriminates:
+  - wave_pressure
+  observable: FIP bias in coronal holes vs active regions
+diagnostics:
+- id: D1
+  quantity: FIP bias (coronal hole vs active region)
+  result: weak in coronal holes, strong in active regions; explained by upward vs downward low-frequency Alfven waves
+  discriminates:
+  - wave_pressure
+  - upward_propagation
+- id: D2
+  quantity: chromospheric Alfvenic velocity amplitude
+  result: disk quiet Sun 2.6-4.5 km/s and active region 0.6-1 km/s fall below upward estimates; limb spicules ~20 km/s match
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Constant-gradient layer is less realistic than an exponential layer; more rigorous estimates need connected multi-gradient layers.
+- by: author
+  statement: Mode conversion, phase mixing and resonant absorption are neglected.
+- by: author
+  statement: Whether large observed amplitudes are typical or unusual needs statistical evaluation.
+- by: author
+  statement: Field inclination can raise transmission toward unity, changing estimates (values in parentheses).
+- by: extractor
+  statement: No dissipation mechanism or wave source above the chromosphere is modelled; the transition-region origin is a hypothesis.
+missing:
+- field: dissipation mechanism
+  reason: not_stated
+overflow: []

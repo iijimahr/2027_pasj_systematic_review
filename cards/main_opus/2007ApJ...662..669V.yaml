@@ -1,0 +1,401 @@
+schema_version: '0.2'
+card_id: 2007ApJ...662..669V
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole / open field, model atmosphere
+    parameters: rms velocity ~40 km/s at coronal base, Kolmogorov-like photospheric spectrum, L0 = 34000 km
+  quantitative: true
+  hedge: assert
+  statement: With reflection-driven turbulent dissipation of Alfven waves, most of the heating occurs in the low corona below the Alfven critical point, mainly within the first 4 solar radii above the coronal base.
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: '9'
+    page: 23-24
+  quote_sha256: b53b7ea744d57be769ed0b495c5c4b6c66418338cbab6f29275a96b379cf9fe4
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@photosphere
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: photosphere-chromosphere static layer
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Below the transition region strong reflection and small amplitudes give a nearly linear, frequency-dependent evolution and very little dissipation.
+  loc:
+    sec: '4'
+    fig: 2, 4
+    eq: ''
+    page: '24'
+  quote_sha256: 2f69e44db0d747395d8bdedc1f4182411789177c3a54d13411d139bb2df91526
+- id: C3
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: reasonable photospheric velocity fluctuations
+  quantitative: false
+  hedge: assert
+  statement: For reasonable photospheric velocity fluctuations, a sufficient Alfven-wave energy flux is transmitted through the transition region.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '23'
+  quote_sha256: 88f7bf4e5b49585dc14a72ccade69a2f95b7938ebda8590879e933eba0b21415
+- id: C4
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: photosphere-chromosphere
+    parameters: frequencies 1e-6 to 1e-2 Hz
+  quantitative: true
+  hedge: assert
+  statement: The frequency spectrum is modified mainly below the transition region, which filters the photospheric input with transmission peaks at high frequency; in the corona and wind the spectrum keeps the coronal-base shape.
+  loc:
+    sec: 3; 4
+    fig: 6, 7
+    eq: '7'
+    page: 18, 24
+  quote_sha256: 6925e50d5f2d5b2a98fcf41542fd57a03c75a0f0bac1a55441c70b703a6fdd2c
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: low corona
+    parameters: high-frequency waves (> 1e-3 Hz)
+  quantitative: false
+  hedge: suggest
+  statement: High-frequency waves transmitted through the transition region remain energetic in the very low corona, so another mechanism or better nonlinear modelling is needed to dissipate them; they may be a heating reservoir.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 24-25
+  quote_sha256: 324977caaf436a1946a25ff8d723c9c7d3a47dd4a1a68d7b618aaba3c54403a1
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: above transition region
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Compressive fluctuations driven by the magnetic pressure of Alfven waves could, if damped via shocks in the low corona, reproduce observed parallel velocity fluctuations and supply heating needed for wind acceleration.
+  loc:
+    sec: '3'
+    fig: '9'
+    eq: ''
+    page: '23'
+  quote_sha256: 01a5a00f881fd9891ec81897039b36b5484e9181e7d099778c33bbc8c74c8f3b
+evidence:
+- id: E1
+  kind: simulation
+  statement: Reflection coefficient peaks at the transition region and drops ~100 times in the corona; for outward waves reflection exceeds nonlinear dissipation by ~100 in the photosphere-chromosphere and below ~1.2 Rsun, while for inward waves dissipation is comparable or larger than reflection in the corona.
+  uncertainty: Phenomenological nonlinear term; stationary 1D model
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: 4-5
+    page: '10'
+  quote_sha256: 668d2d8a1c8422e6a7bfc11aa0417e8deb16f9f2ae8d61a9a3dea11182410fb7
+- id: E2
+  kind: simulation
+  statement: Spectrum-integrated heating rate per unit mass is generally higher in the corona than in the photosphere-chromosphere; in the corona most dissipation comes from the outgoing mode.
+  uncertainty: not stated
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: '9'
+    page: '13'
+  quote_sha256: e49165294b44d596152f73c8efa978bbe47c184fc11127cf670f914c42662449
+- id: E3
+  kind: simulation
+  statement: Wave action density in the corona decreases at approximately the same rate for all frequencies; low-frequency modes are the most damped in the static layer.
+  uncertainty: not stated
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: '8'
+    page: '13'
+  quote_sha256: dcabd78ce2f0fe3456327c338e7ac6d095fdecce66eda6d15d920c9094dd3400
+- id: E4
+  kind: simulation
+  statement: A Kolmogorov-like photospheric spectrum reproduces in-situ outward and inward Elsasser energies and their radial slopes; a flat spectrum gives too high outgoing and too low ingoing energy.
+  uncertainty: Comparison by eye with frequency-integrated data
+  loc:
+    sec: '3'
+    fig: '8'
+    eq: ''
+    page: '18'
+  quote_sha256: c7320a31f5427123091eb07c11445c40b97ebc1aa79b3c1d6d40289eef7e0760
+- id: E5
+  kind: simulation
+  statement: Modelled rms velocity amplitude agrees with remote-sensing nonthermal velocities, radio scintillation and in-situ data, though data suggest more dissipation just above the transition region and less near 2 Rsun.
+  uncertainty: In-situ data averaged over >1 hour; equipartition assumed for comparison
+  loc:
+    sec: '3'
+    fig: '9'
+    eq: ''
+    page: 21-23
+  quote_sha256: a44706ad3190cd530d85ae3404e00d789a4e8ffd8d8274ea63cc93103f5432e0
+- id: E6
+  kind: simulation
+  statement: 'Spectral shape changes mainly below the transition region: steepening at 1e-5 to 1e-3 Hz and flattening with peaks above 1e-3 Hz, reproduced qualitatively by the linear transmission coefficient; very low frequencies do not evolve.'
+  uncertainty: not stated
+  loc:
+    sec: '3'
+    fig: 6, 7
+    eq: '7'
+    page: '18'
+  quote_sha256: ce3f67dd5351cd6de7f7bf22f65a52d79141dc4356863bc66261111656430c87
+premises:
+- id: P1
+  statement: In-situ fluctuations show a broad developed spectrum with dominant outward propagation, which homogeneous MHD (dynamical alignment) does not explain.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: f5df0549a15a18e6a020010f4b4ed770dfb905050f0eb25404ebd01c185dd2bc
+- id: P2
+  statement: Gradients from stratification cause wave reflection, producing counter-propagating waves required for the incompressible cascade.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: c803fa6fb43a0ba3d6257191e58ba4c831f07430cdd777385e2ea0ab8b5a286c
+- id: P3
+  statement: Outward and inward Elsasser energies decrease with distance with specific power laws, and normalized cross helicity decreases from ~1 beyond 0.4 AU to ~0.4 beyond 2.5 AU.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 58e562e30ae3285f6a4ac95bd193e47b3afdccc460de5b7d5888d7557af98a3e
+- id: P4
+  statement: 'Linear theory: low-frequency waves are strongly reflected in the lower atmosphere, high-frequency waves almost fully transmitted; neither linear theory nor turbulence alone explains observations.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: e3e54b34612b78586901898e809b991f86023ac5fb9bd2fd8f90a0488974ff7f
+- id: P5
+  statement: Observed nonthermal velocities constrain rms velocity fluctuation to ~40 km/s at the coronal base.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 7-8
+  quote_sha256: f4acd4553e206eb694a65ec3c2d1303750e8899b1f2f1833bd9b67deb2ddcf97
+- id: P6
+  statement: Alfven waves in an inhomogeneous stationary medium obey Elsasser equations with propagation and reflection terms derived from MHD for incompressible transverse fluctuations.
+  source: general
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '1'
+    page: '4'
+  quote_sha256: 46a5ed27ad6be50194c2cc24540c20224764405de6d3bdc2c653bcc06ad419d3
+assumptions:
+- id: A1
+  statement: Nonlinear interaction is modelled by a phenomenological dissipation term proportional to the counter-propagating total amplitude over a turbulent length L, overestimating transfer between high-frequency modes.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '2'
+    page: '6'
+  quote_sha256: 195136696aa35eee933fb901719398c222ddcbe9b06c92921e1a3ffd37382381
+- id: A2
+  statement: Cascade develops preferentially perpendicular to the mean radial field.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '23'
+  quote_sha256: 5056b954f68590dcaa2f97d74ec6c7853989443d1e6a246b897bdb0a11928ff0
+- id: A3
+  statement: Static isothermal photosphere-chromosphere layer 2400 km thick, coronal-hole flux tube with super-radial expansion, and an imposed coronal temperature profile with stationary wind.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: '6'
+  quote_sha256: 11add405da97cf06df600fb984f5d0dd8c7751b28a42f849a340e528105c8392
+- id: A4
+  statement: Turbulent length scale L = L0 sqrt(A), with L0 = 34000 km (supergranule size) at the coronal base.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: d941f7498dfea412a04c78b36f343b4bdab2f60411c1a70372c58eec9af81d04
+- id: A5
+  statement: Fluctuations are incompressible, adiabatic and transverse; field and gravity are colinear.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: d5c4d4cee58cffd930901ee9cc63e6290c15eabde99a323b0fd13b87d4a95d59
+reasoning:
+- from:
+  - P2
+  - P6
+  - A1
+  - A3
+  - A4
+  - E1
+  - E2
+  to: C1
+  note: Weak coronal reflection plus growing outgoing amplitude gives large nonlinear dissipation in the sub-Alfvenic corona.
+- from:
+  - E1
+  - E2
+  - E3
+  to: C2
+  note: Strong reflection and small amplitudes below TR keep dissipation small.
+- from:
+  - P5
+  - E5
+  to: C3
+  note: Boundary conditions matched to observed amplitudes yield sufficient flux through TR.
+- from:
+  - E6
+  - P4
+  to: C4
+  note: Spectral changes coincide with the linear transmission coefficient of the static layer.
+- from:
+  - E6
+  - E4
+  to: C5
+  note: Modelled high-frequency energy increase conflicts with distant data showing low high-frequency energy.
+- from:
+  - E5
+  to: C6
+  note: Longitudinal velocity data match magnetic fluctuation amplitude, hinting at mode coupling.
+predictions:
+- id: F1
+  statement: If photospheric injection had a characteristic frequency, any smoothing of the forcing signature must occur in the stratified layer below the transition region, not in the corona or wind.
+  discriminates:
+  - upward_propagation
+  - turbulent_cascade
+  observable: fluctuation frequency spectrum at coronal base vs 1 AU
+- id: F2
+  statement: The spectrum at 1 AU should be basically the same as at the coronal base under this nonlinear model.
+  discriminates:
+  - turbulent_cascade
+  observable: spectral shape at coronal base and 1 AU
+diagnostics:
+- id: D1
+  quantity: rms velocity fluctuation / nonthermal line width vs height
+  result: Model agrees overall; data indicate more dissipation just above TR and less near 2 Rsun
+  discriminates:
+  - turbulent_dissipation
+  loc:
+    sec: '3'
+    fig: '9'
+    eq: ''
+    page: '23'
+  quote_sha256: cbcafc1820f496df1c14b92bfb04340f118bcbbdeeb5ab39add4d892ae10ad6e
+- id: D2
+  quantity: outward/inward Elsasser energies vs distance (cross helicity)
+  result: Reproduced by Kolmogorov-like photospheric spectrum, not by flat spectrum
+  discriminates:
+  - wave_reflection
+  - turbulent_cascade
+  loc:
+    sec: '3'
+    fig: '8'
+    eq: ''
+    page: '18'
+  quote_sha256: 6108ab01aac6473883c6b99f376a86a044d0d0a9d87602ae756099a6cf1b158c
+limitations:
+- by: author
+  statement: The adopted frequency coupling cannot reproduce the observed spectral slope and evolution in the Alfvenic range.
+- by: author
+  statement: High-frequency spectral oscillations may disappear with more realistic nonlinear couplings or time-dependent lower atmosphere.
+- by: author
+  statement: Constraints on the photospheric input spectrum cannot be given safely because coronal evolution depends on the approximate coupling.
+- by: author
+  statement: Compressible effects and wave coupling, especially in the chromosphere and photosphere, are missing below the Alfven critical point.
+- by: extractor
+  statement: Coronal temperature and wind profile are imposed, not self-consistently derived from the computed heating.
+missing:
+- field: evidence.uncertainty (most items)
+  reason: not_stated
+overflow: []

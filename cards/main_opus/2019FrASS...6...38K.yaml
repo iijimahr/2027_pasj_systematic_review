@@ -1,0 +1,374 @@
+schema_version: '0.2'
+card_id: 2019FrASS...6...38K
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active-region coronal loop, 200 Mm, continuously footpoint-driven
+    parameters: driver amplitudes 1-8 km/s at fundamental kink period 171 s
+  quantitative: false
+  hedge: assert
+  statement: In continuously driven standing kink oscillations, the Kelvin-Helmholtz instability develops into spatially extended rolls that mix loop and coronal plasma and produce strong out-of-phase flows, causing emission drop and amplitude saturation.
+  loc:
+    sec: 3; 4
+    fig: 2, 3, 4
+    eq: ''
+    page: 5-6, 11
+  quote_sha256: e837dfe2cde5ce376ddad39a8cdc0f323d3ab1930ae39f9b70a71eb577664e95
+- id: C2
+  process:
+  - from: kink_wave@photosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet-Sun / non-active-region corona (energy budget comparison)
+    parameters: input fluxes up to ~110 W/m^2; apparent amplitudes 0.15-0.55 Mm at 45 deg
+  quantitative: true
+  hedge: possible
+  statement: Low-amplitude decayless kink oscillations may carry energy fluxes of the order of the non-active-region radiative losses (~100 W/m^2) while showing amplitudes in the observed range.
+  loc:
+    sec: Abstract; 4
+    fig: 5, 6
+    eq: ''
+    page: 1, 11
+  quote_sha256: 6732ddac7a70e79a15febc4ee9fb9abdc3f0c09d23fb0230efef8eb163cbe2df
+- id: C3
+  process:
+  - from: kink_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: driven coronal loop
+    parameters: fluxes <= 110 W/m^2
+  quantitative: true
+  hedge: assert
+  statement: Once the instability is fully developed, observed (imaging) amplitudes show only weak or no clear correlation with driver energy flux; weaker drivers can show larger displacements.
+  loc:
+    sec: 3; 4
+    fig: 4, 5, 6
+    eq: ''
+    page: 7, 10-11
+  quote_sha256: cbe425280cfd7b86b800c76bb44afebfcf43f847248c05c91c7bd41a8be344aa
+- id: C4
+  process:
+  - from: kink_wave@corona
+    arrow: turbulent_cascade
+    to: vortex_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: driven coronal loop
+    parameters: single loop per driver
+  quantitative: true
+  hedge: suggest
+  statement: Non-thermal line-width energy flux saturates after the instability develops and increases with driver strength, suggesting continuous transverse wave input could explain observed line-width / Doppler-shift correlations.
+  loc:
+    sec: 3; 4
+    fig: '7'
+    eq: '5'
+    page: 9-10
+  quote_sha256: d80c0453bc8a3208f5e98b46a8aeb61560f06a497369e218ff2d9bd5bdd5ae23
+- id: C5
+  process:
+  - from: kink_wave@corona
+    arrow: phase_mixing
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: driven coronal loop
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: The instability rolls spread phase mixing across the loop cross-section, acting as sites of mixing and heating; driver energy goes into kinetic, magnetic and internal energy (wave heating).
+  loc:
+    sec: 1; 4
+    fig: ''
+    eq: ''
+    page: 3, 11
+  quote_sha256: d755da4c357a50a5dbdad0afec3f3767808faa55cb9d2b95ff756187eedab57d
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D ideal MHD simulations (numerical dissipation only) of a straight gravitationally stratified dense flux tube, L = 200 Mm, R = 1 Mm, density contrast 3, B = 22.8 G, plasma beta 0.018, driven at one footpoint with a dipole-like transverse driver at 171 s for 15 cycles; five amplitudes 1, 2, 4, 6, 8 km/s.
+  uncertainty: Effective resistivity/viscosity many orders larger than coronal; no radiation or thermal conduction; half loop simulated by symmetry.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: 1-3
+    page: 3-5
+  quote_sha256: 0a9a1251c20e7378cc8e19e10bcd9953affada02c373dd34c1fec8ba3d5cb285
+- id: E2
+  kind: simulation
+  statement: Synthetic time-distance maps show emission drop in the cooler line due to mixing, faster for stronger drivers; a smaller drop in the warmer line.
+  uncertainty: Depends on assumed loop/corona temperature contrast.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: 5a3ceb1a2366a88dc3d779ca7a59c0bf64b8e8aed373a7629494b4f0805299ce
+- id: E3
+  kind: analysis
+  statement: Tracked apex displacements rise, saturate and then drop; late-stage amplitudes of the 2 km/s model are similar to the 4 km/s model and larger than the 6 and 8 km/s models.
+  uncertainty: Edge tracking with 10% intensity threshold; AIA-resolution degradation.
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: ''
+    page: '6'
+  quote_sha256: 10c4d63be27edc9e42ceb9e6c2c3499c20cda43e2a8c7feb132fa45716c8a4c0
+- id: E4
+  kind: simulation
+  statement: Footpoint Poynting flux varies in time, dropping when loops become turbulent; all drivers except the weakest give fluxes within the non-active-region radiative-loss range; the 2 km/s driver gives about half or less of the 4-8 km/s inputs.
+  uncertainty: Flux computed over 3x3 Mm^2 containing 80% of input; time variation due to free magnetic boundary condition.
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '7'
+  quote_sha256: c9689da21553ef95889a4a26537594416ec627b04b63f1db33c366e9dedd71f7
+- id: E5
+  kind: analysis
+  statement: 'Amplitude-flux diagrams: amplitudes below 1 Mm at 0 deg, 0.15-0.55 Mm at 45 deg, evenly distributed for fluxes up to 110 W/m^2.'
+  uncertainty: Averages over three time windows; one loop per driver.
+  loc:
+    sec: '3'
+    fig: '6'
+    eq: ''
+    page: 7-8
+  quote_sha256: 6ca1fdba96bb47982475c4bd25076e3a55e9572539342faebea33cdad9a74156
+- id: E6
+  kind: analysis
+  statement: Synthetic spectroscopic Doppler energy flux (90 deg) drops for stronger drivers in late cycles, correlating with input drop and loop deformation; non-thermal energy flux saturates after instability and increases with driver strength.
+  uncertainty: Spectrograph-like degradation with photon noise; spectral resolution 36 km/s.
+  loc:
+    sec: '3'
+    fig: '7'
+    eq: 4-7
+    page: 8-9
+  quote_sha256: 5a694188d798a450e6eb37455dcf0fd688004ca8d250fac91e5b9609ded1e5b5
+- id: E7
+  kind: analysis
+  statement: Total observed (Doppler + non-thermal) flux overestimates input for weak drivers at 90 deg and underestimates at 0 deg; adding a term from plane-of-sky displacement velocity improves agreement with input.
+  uncertainty: Inaccuracies from estimating density and temperature of emitting plasma and from LOS angle.
+  loc:
+    sec: '3'
+    fig: 8, 9
+    eq: ''
+    page: '9'
+  quote_sha256: 1bc5ced7f6fc34c7649946ac5fab5fde8cc90067c84270324a4dbf0b98414d34
+premises:
+- id: P1
+  statement: Resonant absorption and mode coupling transfer global kink energy to local azimuthal Alfven modes; phase mixing then cascades it to small scales dissipated by resistivity and viscosity.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 998ed15cb5239339f805003649243ceec6ce273e74f4aaa5e07ad305c11fa95b
+- id: P2
+  statement: Observed wave energy fluxes in chromosphere and corona suggest enough to sustain non-active-region radiative losses of ~100 W/m^2.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b8cc9e817cb35211d1e8e15856b3a961e8a68ac47e718b5488b792156dd97020
+- id: P3
+  statement: Decayless kink oscillations have amplitudes ~0.1-0.4 Mm and have been interpreted as footpoint-driven waves, self-oscillation from quasi-steady flows, or line-of-sight effects of the Kelvin-Helmholtz instability.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: ca66ddebf5575a3d66880012c1340db78f182720e30cf7cc4c9f6993518e331e
+- id: P4
+  statement: Transverse-wave induced Kelvin-Helmholtz rolls develop in standing kink waves and, in continuously driven loops, fully deform the cross-section and spread phase mixing, acting as sites of mixing and heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 702473f417502bf4ef5a086e3bd7c025d3b62eb0f4d3e12247cba524d12eb750
+- id: P5
+  statement: Line-of-sight integration and resonant-absorption localization lead to underestimation of wave energy; some loop-wave simulations have not found enough heating to balance radiative losses.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 67a1296ce6529a81d5a0538f6ad320894156ce9472caa5b0bd8a1e6dbb080d57
+- id: P6
+  statement: Observed loops are mostly seen in their cooling stage.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 7adf103c7cea2f55f1e042dbebd9704da8794662d99779a9f55c924133fcba00
+assumptions:
+- id: A1
+  statement: Decayless oscillations are modeled as standing waves from a continuous monoperiodic footpoint driver at the fundamental kink period.
+  loc:
+    sec: 2.2; 4
+    fig: ''
+    eq: '2'
+    page: 4, 9
+  quote_sha256: b186755013f1d66294f8dc78371d9921e07ab58621f7ba37e52f8809272d9159
+- id: A2
+  statement: Observed decayless loops are already turbulent, so the late simulation stage corresponds to observations.
+  loc:
+    sec: 3; 4
+    fig: ''
+    eq: ''
+    page: 6, 10
+  quote_sha256: 67a37846c981c212ae9074242f5ea1f08d27307a4f0ca6697c0b1a0095804b71
+- id: A3
+  statement: Cold dense loop in hotter corona (internal 0.9 MK, external 2.7 MK), isothermal with height.
+  loc:
+    sec: '2.1'
+    fig: '1'
+    eq: '1'
+    page: '4'
+  quote_sha256: 3ea198666b74fa1ce4b9482aa23a638b664789e3c10946827c596351341fe026
+- id: A4
+  statement: Driver realism is not the goal; tracking driver efficiency evolution suffices.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: a4fcf80dceebe4db028b14af4aeb2fa1fa579542e796085496fb861b8945a228
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - P4
+  to: C1
+  note: Synthetic imaging shows mixing-induced emission drop and amplitude saturation attributed to roll flows rather than numerical dissipation (scaling tests).
+- from:
+  - E4
+  - E5
+  - P2
+  - A2
+  to: C2
+  note: Input fluxes ~100 W/m^2 coexist with observed-range amplitudes.
+- from:
+  - E3
+  - E4
+  - E5
+  to: C3
+  note: Comparing amplitudes with input fluxes across drivers shows no clear correlation below 110 W/m^2.
+- from:
+  - E6
+  to: C4
+  note: Non-thermal flux scales with driver efficiency; limited statistics.
+- from:
+  - P1
+  - P4
+  to: C5
+  note: Heating partition taken from prior simulations of the same setup; not quantified here.
+predictions:
+- id: F1
+  statement: Imaging amplitudes alone cannot constrain wave energy flux; combined imaging and spectroscopic observations of single loops (with LOS angle correction) are needed.
+  discriminates:
+  - kelvin_helmholtz_instability
+  observable: apex displacement plus Doppler and non-thermal line widths
+- id: F2
+  statement: Changes in driver strength could cause sudden emission changes depending on loop-corona temperature contrast.
+  discriminates:
+  - kelvin_helmholtz_instability
+  observable: multi-line EUV emission of oscillating loops
+- id: F3
+  statement: Non-thermal line width energy flux should correlate with Doppler flux under continuous transverse wave input.
+  discriminates:
+  - turbulent_cascade
+  observable: line widths vs Doppler shifts
+diagnostics:
+- id: D1
+  quantity: non-thermal line width energy flux
+  result: saturates after instability; increases with driver strength
+  discriminates:
+  - kelvin_helmholtz_instability
+  - turbulent_cascade
+  loc:
+    sec: '3'
+    fig: '7'
+    eq: '5'
+    page: '9'
+  quote_sha256: dd867c574580bbed2b565421c5a88a59ac48496b6da179bd7427a4e7c32db105
+- id: D2
+  quantity: Doppler shift energy flux
+  result: follows input flux; drops with strong out-of-phase roll flows; LOS-angle dependent
+  discriminates:
+  - kelvin_helmholtz_instability
+  loc:
+    sec: '3'
+    fig: 7, 8
+    eq: '4'
+    page: '8'
+  quote_sha256: 555c2a64654f3b89d826319f7196aa8d2451a65e0169961cd9c8dda33416e715
+- id: D3
+  quantity: oscillation amplitude (plane of sky)
+  result: 0.15-0.55 Mm at 45 deg, uncorrelated with input flux <= 110 W/m^2
+  discriminates: []
+  loc:
+    sec: '4'
+    fig: '6'
+    eq: ''
+    page: '11'
+  quote_sha256: 7f3db65975f99c7303434b62f00fe5033fc176593ce4b2b4083f01a3c41ef124
+limitations:
+- by: author
+  statement: One loop per driver; no statistics and no LOS integration over many structures, so no direct comparison with observed line-width/Doppler correlations.
+- by: author
+  statement: Energy flux estimates depend on observation angle and on assumptions for emitting plasma density and temperature.
+- by: author
+  statement: Numerical dissipation many orders larger than coronal; no radiation or thermal conduction.
+- by: author
+  statement: Driver is not realistic; footpoint Poynting flux varies due to boundary conditions.
+- by: extractor
+  statement: Heating rate is not computed in this paper; the energy-budget claim rests on input Poynting flux, not dissipated energy.
+missing: []
+overflow: []

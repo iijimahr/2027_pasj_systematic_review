@@ -1,0 +1,260 @@
+blind_id: Kdca46bca99
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: upward_propagation
+    to: acoustic_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet-Sun coronal loop footpoint
+    parameters: acoustic driver period 370 s, amplitude 300 m/s, vertical expanding loop
+  quantitative: true
+  hedge: assert
+  statement: Only about 2% of the acoustic wave energy injected at the loop footpoint reaches the corona (about 4% from just below the main cutoff region, about 5% from the chromosphere); the transmitted flux is mainly acoustic.
+- id: C2
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: acoustic cutoff region in loop footpoint chromosphere
+    parameters: wave period below cutoff period
+  quantitative: true
+  hedge: assert
+  statement: Inside the acoustic cutoff region predicted by a localized isothermal cutoff formula, the waves are standing and the flux is strongly damped, yet a significant part of the wave energy tunnels through to greater heights.
+- id: C3
+  process:
+  - from: acoustic_wave@transition_region
+    arrow: wave_reflection
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: below the transition region
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Reflection from the transition region (and a possible second cutoff region there) produces standing waves below the transition region and a sharp drop of transmitted energy; strong damping below the main cutoff region is partly explained by reflected flux.
+- id: C4
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: around flux concentrations in lower solar atmosphere
+    parameters: both beta>1 and beta<1
+  quantitative: true
+  hedge: assert
+  statement: Lateral wave leakage out of the loop and geometric spreading from loop expansion contribute to the damping of upward wave flux; lateral leakage is expected around any flux concentration in the lower atmosphere.
+- id: C5
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: vertical loop footpoint, beta=1 layer
+    parameters: vertical field, wave vector aligned with field
+  quantitative: true
+  hedge: assert
+  statement: Most wave energy flux remains acoustic, with very little conversion to magnetic (Poynting) flux; the beta=1 layer has little influence for a vertical loop.
+- id: C6
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: sausage_wave@chromosphere
+  - from: sausage_wave@chromosphere
+    arrow: mode_conversion
+    to: sausage_wave@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: loop footpoint
+    parameters: axisymmetric driver
+  quantitative: false
+  hedge: possible
+  statement: Initially plane waves may convert to a fast or leaky sausage body-like mode, then a surface-like mode above the main cutoff, then a slow body-like mode above the transition region; whether sausage modes are excited remains inconclusive.
+- id: C7
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: wave_reflection
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: between main cutoff region and transition region
+    parameters: with background motions
+  quantitative: true
+  hedge: suggest
+  statement: Interaction of driven waves with background motions produces standing waves between the cutoff region and the transition region, which drive transition-region height oscillations; acoustic flux enters the corona mainly when the transition region is lowest.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D MHD simulation of a gravitationally stratified expanding loop (photosphere to photosphere, 62.6 Mm long) driven at one footpoint by a gravity-acoustic driver of period 370 s; footpoint field 273 G, apex 13 G; field-aligned thermal conduction, no radiative losses, fully ionized.
+  uncertainty: Model is imperfectly relaxed, background velocities up to 18 km/s; run for four driver periods (eight for one case).
+- id: E2
+  kind: simulation
+  statement: Relative energy within the loop drops to about 2% in the corona 10 Mm above the footpoint; along the central field line, flux falls to about 26% below the main cutoff region (geometric effects alone predict about 96%) and to 0.5% or less in the corona (geometry and leakage predict about 2%).
+  uncertainty: Reflection contribution could not be quantified; values from one driver period (t=3T to 4T).
+- id: E3
+  kind: simulation
+  statement: Flux components ordered as parallel hydrodynamic flux about 10^3 times perpendicular hydrodynamic flux, about 10-100 times parallel Poynting flux, about 10^5 times perpendicular Poynting flux.
+  uncertainty: Order-of-magnitude ratios within a sub-domain.
+- id: E4
+  kind: simulation
+  statement: Height-time diagrams show standing waves inside the main cutoff region, propagating waves above it at about the sound speed, and standing waves just below the transition region; with full (non-perturbed) flux, standing waves occupy the whole region between cutoff and transition region.
+  uncertainty: Time resolution cannot exclude propagation at high Alfven speed.
+- id: E5
+  kind: simulation
+  statement: Runs with driver switched on at different times show the transition region height period settling near 380 s with the driver, while the undriven run shows no mono-periodicity; transition-region valleys spaced 200-310 s (driven) vs 200-410 s (undriven).
+  uncertainty: ''
+- id: E6
+  kind: analysis
+  statement: Comparison of phase speeds, Poynting-to-thermal flux ratios, velocity ratios and radial velocity profiles with linear sausage-mode theory for a homogeneous cylinder gives partial agreement with fast body/surface modes low down and slow body modes higher up.
+  uncertainty: Simplified homogeneous model vs smooth radial profiles; leaky modes not solved; phase speeds overestimated below z ≈ -30.5 Mm.
+- id: E7
+  kind: simulation
+  statement: Density at the loop apex varies more sinusoidally in full density than in perturbation, and shows an increasing trend indicating net mass flux toward the apex.
+  uncertainty: Sinusoidal-like waves also present without driver.
+premises:
+- id: P1
+  statement: Acoustic waves below the acoustic cutoff frequency are evanescent/standing in a stratified atmosphere; the cutoff is reduced for propagation along inclined fields (ramp effect).
+  source: general
+- id: P2
+  statement: Coronal wave periods peak around 3-5 minutes, suggesting a connection to photospheric p-modes.
+  source: external
+- id: P3
+  statement: Near the equipartition layer, p-mode driven acoustic waves can convert to fast and Alfven waves, avoiding the cutoff.
+  source: external
+- id: P4
+  statement: Lateral wave leakage and geometric spreading damp wave flux, as shown in earlier 2D simulations.
+  source: external
+- id: P5
+  statement: Reflection between the transition region and temperature minimum can form a chromospheric acoustic resonator.
+  source: external
+- id: P6
+  statement: In non-uniform tubes there is no clear distinction between surface and body sausage modes.
+  source: external
+assumptions:
+- id: A1
+  statement: Straightened loop with gravity varying as cosine along it; cross-loop gravity and curvature neglected.
+- id: A2
+  statement: No radiative losses or external heating; full ionization throughout.
+- id: A3
+  statement: Wave quantities obtained by subtracting an undriven run from a driven run.
+- id: A4
+  statement: Cutoff regions estimated with a localized isothermal cutoff formula along vertical or field-aligned directions.
+- id: A5
+  statement: Bottom boundary regarded as photosphere though plasma parameters correspond to a few hundred km above.
+- id: A6
+  statement: Mode identification uses linear sausage theory for a homogeneous cylinder applied locally in height, gravity omitted.
+reasoning:
+- from:
+  - E1
+  - E2
+  - A3
+  to: C1
+  note: Integrated perturbed flux over the loop cross-section vs height gives the transmitted energy fraction.
+- from:
+  - P1
+  - A4
+  - E4
+  - E2
+  to: C2
+  note: Standing waves coincide with predicted cutoff region; flux strongly damped there but nonzero above.
+- from:
+  - E2
+  - E4
+  - P5
+  to: C3
+  note: Excess damping beyond geometric estimates and standing patterns below TR attributed partly to reflection.
+- from:
+  - P4
+  - E2
+  - E1
+  to: C4
+  note: Leaked waves seen outside loop in both beta regimes; geometric and leakage estimates compared with flux decline.
+- from:
+  - E3
+  - P3
+  to: C5
+  note: Poynting flux much smaller than hydrodynamic flux; vertical field and aligned wave vector.
+- from:
+  - E6
+  - P6
+  - A6
+  to: C6
+  note: Partial agreement with dispersion-relation branches; ambiguity due to smooth profiles.
+- from:
+  - E4
+  - E5
+  to: C7
+  note: Driver timing changes TR oscillation phase/period, so standing waves drive TR motion.
+predictions:
+- id: F1
+  statement: Conversion between sausage surface and body modes has not been observed; observing it in pores is limited by weak fields at chromospheric heights.
+  discriminates:
+  - mode_conversion
+  observable: sausage-mode body/surface signatures vs height in pores
+- id: F2
+  statement: Inclined fields or oblique/off-axis drivers would be needed to excite kink waves and acoustic-to-magnetic conversion.
+  discriminates:
+  - mode_conversion
+  observable: kink/Poynting flux in simulations with oblique driver
+diagnostics:
+- id: D1
+  quantity: ratio of Poynting to hydrodynamic/thermal flux
+  result: very low Poynting fraction above z ≈ -29 Mm; close to fast body value below -31 Mm
+  discriminates:
+  - mode_conversion
+- id: D2
+  quantity: ratio of parallel to normal velocity perturbation
+  result: significant differences from theory for slow body mode at heights below and above TR
+  discriminates:
+  - mode_conversion
+limitations:
+- by: author
+  statement: Model is imperfectly relaxed with background velocities comparable to the driver amplitude.
+- by: author
+  statement: Reflection contribution to damping could not be quantified.
+- by: author
+  statement: Mode identification uses simplified homogeneous-cylinder theory; leaky modes not solved; identification inconclusive.
+- by: author
+  statement: Axisymmetry precludes kink waves and inclined-field conversion; no radiative losses.
+- by: author
+  statement: Cutoff formulas are estimates; numerical derivatives near TR are ill behaved.
+- by: extractor
+  statement: No heating rate or dissipation of the transmitted flux in the corona is computed; relevance to heating is not quantified beyond energy fractions.
+missing: []
+overflow: []

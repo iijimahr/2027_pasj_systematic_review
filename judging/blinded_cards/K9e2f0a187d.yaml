@@ -1,0 +1,289 @@
+blind_id: K9e2f0a187d
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: wave_unspecified@corona
+    arrow: turbulent_cascade
+    to: wave_unspecified@corona
+  - from: wave_unspecified@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open flux tube from coronal base to 10 Rsun (quiet corona / coronal hole / streamer-like wind)
+    parameters: steady 1D, nonradial expansion fm = 1, 2, 5; alpha = 0.001-0.1; base correlation length ~5e2-1e5 km
+  quantitative: true
+  hedge: assert
+  statement: Dissipation of (primarily) quasi-2D turbulence, advected from the base, heats the corona to a peak of ~1.6e6 K at ~1.23 Rsun in the reference model, and 1.3-2e6 K peaking at 1.1-1.4 Rsun across the survey.
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open flux tube, 1-10 Rsun
+    parameters: no wave pressure term; reference model fm = 5
+  quantitative: true
+  hedge: assert
+  statement: Turbulent heating drives the wind through a sonic point near ~2.7 Rsun to ~240 km/s at 10 Rsun, with gas pressure (no wave pressure) doing the acceleration.
+- id: C3
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal base to 10 Rsun
+    parameters: reference model
+  quantitative: true
+  hedge: assert
+  statement: The divergence of the conductive flux closely follows the turbulent heating rate everywhere, while radiative cooling stays lower; most deposited energy is removed by (downward) conduction rather than radiation.
+- id: C4
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal base
+    parameters: fm = 1, 2, 5
+  quantitative: true
+  hedge: suggest
+  statement: A larger flux-tube expansion factor reduces inward conductive loss at the base, so less base turbulence energy (down to ~2e11 m2/s2 for fm = 5, versus >5e11 for fm = 1) suffices for the required heating.
+- id: C5
+  process:
+  - from: wave_unspecified@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal base
+    parameters: alpha/lambda ratio; base correlation length
+  quantitative: true
+  hedge: suggest
+  statement: Heating rate and conductive loss at the base both decrease with correlation length; peak temperature is non-monotonic, maximal where turbulent heating and conductive losses balance, and its height grows ~logarithmically with correlation length.
+- id: C6
+  process:
+  - from: wave_unspecified@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal base
+    parameters: fm = 1, comparable alpha/lambda to earlier model
+  quantitative: true
+  hedge: assert
+  statement: Including conduction and radiative cooling requires a larger base turbulence energy than earlier models without them (~3e12 versus 5.8e11 m2/s2 for comparable settings).
+- id: C7
+  process:
+  - from: wave_unspecified@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: coronal base
+    parameters: alpha = 0.001-0.1, various lambda
+  quantitative: true
+  hedge: suggest
+  statement: Some combinations of the von Karman-Taylor constant and correlation length give unphysical base turbulence energy or conductive flux, which can be used to constrain the constant.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Reference model (lambda = 5000 km, fm = 5, B = 2e-3 T): base density ~3.2e-13 kg/m3, T rises from ~5e5 K to peak ~1.6e6 K at ~1.23 Rsun, then falls to 1e6 K at 10 Rsun.'
+  uncertainty: Single steady 1D solution; outer boundary T and n prescribed
+- id: E2
+  kind: simulation
+  statement: Wind speed ~6.3 km/s at base, sonic point ~2.7 Rsun, ~240 km/s at 10 Rsun (said to match a median in situ value); Alfven point beyond 10 Rsun.
+  uncertainty: Not stated
+- id: E3
+  kind: simulation
+  statement: Base conductive flux ~-3.4e2 J m-2 s-1 (downward), within observed ranges for quiet corona and coronal holes; outer boundary value 0.2 J m-2 s-1.
+  uncertainty: Observed range quoted as ~40 to ~1e3 J m-2 s-1
+- id: E4
+  kind: simulation
+  statement: Heating rate ~3.26e-5 J m-3 s-1 at base falling to ~2.4e-11 at 10 Rsun; radiative cooling lower throughout; conduction divergence tracks heating.
+  uncertainty: Not stated
+- id: E5
+  kind: simulation
+  statement: Quasi-2D energy dominates slab throughout and decays rapidly near the base; magnetic fluctuations dominate (normalized residual energy ~-1 to ~-0.8); slab energy grows near base due to density gradient; base velocity fluctuation ~14 km/s.
+  uncertainty: Slab cross helicity and residual energy fixed by assumption
+- id: E6
+  kind: simulation
+  statement: Quasi-2D correlation lengths fall rapidly near the base and flatten near 2 Rsun, interpreted as strong nonlinear decay; slab correlation length barely changes.
+  uncertainty: Not stated
+- id: E7
+  kind: simulation
+  statement: 'Parameter survey over alpha (0.001, 0.01, 0.1), base correlation length (~5e2-1e5 km) and fm (1, 2, 5): required base energy, base heating rate, peak temperature (1.3-2e6 K) and its height (1.1-1.4 Rsun), and base conductive flux; some cases exceed 1e3 J m-2 s-1.'
+  uncertainty: Interpretation of expansion-factor trends stated as possibly model dependent
+- id: E8
+  kind: simulation
+  statement: For fm = 1 and comparable alpha/lambda, required base quasi-2D energy is ~3e12 m2/s2 versus 5.8e11 in an earlier model without conduction and radiation.
+  uncertainty: Earlier model assumed only 80% of turbulent energy becomes heat
+premises:
+- id: P1
+  statement: Nearly incompressible MHD describes turbulence in low/order-unity beta as a dominant quasi-2D component (magnetic islands) plus a minority slab (Alfvenic) component.
+  source: external
+- id: P2
+  statement: Quasi-2D structures are generated above the photosphere by reconnection of mixed-polarity magnetic carpet loops, and also below the transition region by coupling of forward and reflected Alfven waves.
+  source: external
+- id: P3
+  statement: Alfven waves are strongly reflected at the transition region, whereas quasi-2D structures advect across it into the corona.
+  source: external
+- id: P4
+  statement: Solar wind shows unidirectional Alfven waves (normalized cross helicity ~1) with k^-5/3 spectra from 0.1 au to 1 au, questioning cascades that need backward waves.
+  source: external
+- id: P5
+  statement: Earlier models of this class heated the corona to >1-2 MK and matched near-Sun in situ and coronagraph data.
+  source: external
+- id: P6
+  statement: Simulations show quasi-2D structures dominate in the corona as energy dissipates through current sheet formation.
+  source: external
+- id: P7
+  statement: Collisional conduction becomes collisionless near ~10 Rsun, where the electron mean free path equals half the scale height.
+  source: external
+- id: P8
+  statement: Classical collisional conduction flux and an approximate optically thin radiative loss function.
+  source: general
+assumptions:
+- id: A1
+  statement: Steady 1D single-fluid flow of fully ionized hydrogen with equal proton and electron temperature along a nonradially expanding flux tube.
+- id: A2
+  statement: Slab component purely outward and in kinetic-magnetic equipartition; no reflection terms for it.
+- id: A3
+  statement: Turbulence driven only at the base (no in situ driving); balanced forward/backward quasi-2D modes at the base; slab energy 0.001 of quasi-2D.
+- id: A4
+  statement: Wave pressure omitted from the momentum equation since quasi-2D structures give little outward pressure.
+- id: A5
+  statement: Outer boundary at 10 Rsun with T = 1e6 K, n = 1e4 cm-3 and collisionless conductive flux; base turbulence amplitude tuned to give base T ~5e5 K.
+- id: A6
+  statement: Heating rate from von Karman-Howarth phenomenology with an adjustable von Karman-Taylor constant.
+reasoning:
+- from:
+  - P1
+  - P2
+  - P3
+  - P6
+  - A1
+  - A3
+  - A6
+  - E1
+  - E4
+  - E5
+  - E6
+  to: C1
+  note: Base-driven quasi-2D turbulence transport with dissipation as heat yields a coronal temperature peak.
+- from:
+  - A1
+  - A4
+  - E2
+  to: C2
+  note: Momentum equation with gas pressure only; heated corona passes a sonic point.
+- from:
+  - P8
+  - E3
+  - E4
+  to: C3
+  note: Comparison of heating, radiative and conductive terms in the energy equation.
+- from:
+  - E7
+  to: C4
+  note: Survey over fm; plausible explanation via reduced inward conductive flux, flagged as possibly model dependent.
+- from:
+  - E7
+  to: C5
+  note: Survey over correlation length and alpha; non-monotonic Tpeak interpreted as heating-conduction balance.
+- from:
+  - P5
+  - E8
+  to: C6
+  note: Comparison with earlier model lacking loss terms.
+- from:
+  - E3
+  - E7
+  to: C7
+  note: Cases with base conductive flux above observed range or base energy above theoretical range deemed unphysical.
+predictions:
+- id: F1
+  statement: Base downward conductive flux and base density should lie in observed ranges; combinations giving Fc(T0) > ~1e3 J m-2 s-1 are excluded.
+  discriminates:
+  - turbulent_dissipation
+  - thermal_conduction
+  observable: EUV-derived conductive flux and density at coronal base
+- id: F2
+  statement: Alfven critical point lies beyond 10 Rsun for the reference model.
+  discriminates:
+  - thermal_pressure_acceleration
+  observable: In situ location of sub/super-Alfvenic transition
+diagnostics:
+- id: D1
+  quantity: downward conductive flux at coronal base
+  result: model ~3.4e2 J m-2 s-1 within observed ~40-1e3
+  discriminates:
+  - thermal_conduction
+- id: D2
+  quantity: coronal base outflow speed (Doppler shift)
+  result: model ~6.3 km/s consistent with Doppler-derived outflows
+  discriminates:
+  - thermal_pressure_acceleration
+- id: D3
+  quantity: nonthermal line broadening (velocity fluctuation amplitude)
+  result: model ~14 km/s at base broadly consistent with line-broadening estimates
+  discriminates:
+  - turbulent_dissipation
+limitations:
+- by: author
+  statement: No time dependence or multifluid physics.
+- by: author
+  statement: Chromosphere not included; a self-consistent chromosphere-TR-corona model is needed.
+- by: author
+  statement: Interpretation of expansion-factor effects may be model dependent; qualitative explanation, not established causality.
+- by: author
+  statement: Results sensitive to alpha/lambda and expansion factor; base turbulence amplitude tuned to target base temperature.
+- by: extractor
+  statement: Source of the quasi-2D turbulence (magnetic carpet reconnection) is a premise, not modelled; turbulence is imposed at the 1 Rsun boundary.
+- by: extractor
+  statement: Outer boundary T and n at 10 Rsun prescribed, so agreement there is not a test.
+missing:
+- field: observation
+  reason: not_stated
+overflow: []

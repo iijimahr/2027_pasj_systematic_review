@@ -1,0 +1,399 @@
+schema_version: '0.2'
+card_id: 2026ApJ...999..233M
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@transition_region
+  - from: slow_wave@transition_region
+    arrow: shock_dissipation
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, above photospheric network
+    parameters: periods ~4-6 min, 171/193 A EUV
+  quantitative: true
+  hedge: suggest
+  statement: Quiet-Sun EUV brightenings are most plausibly formed by wave or shock dissipation at or near the transition region, modulated by photospheric p-modes leaking along inclined fields.
+  loc:
+    sec: Abstract; 4.4; 5
+    fig: '16'
+    eq: ''
+    page: 1, 14
+  quote_sha256: c67123bdecbb742dafcbfa58d3868d8c2a07ab7f0d80e233f9155a93daa22b8f
+- id: C2
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: brightenings 2-8 min duration in 171 A
+  quantitative: false
+  hedge: suggest
+  statement: Gradual, symmetric, non-impulsive rise and decay of most brightenings is inconsistent with local impulsive reconnection as their cause.
+  loc:
+    sec: '4.4'
+    fig: 3, 16
+    eq: ''
+    page: 13-14
+  quote_sha256: 49de39cf82d6ee24fafb2af28685addb8e6baef993b5c37d5b13471db2532afa
+- id: C3
+  process:
+  - from: thermal_energy@transition_region
+    arrow: thermal_conduction
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: 171/193 and 304/171 A timing
+  quantitative: true
+  hedge: suggest
+  statement: Brightenings appear first in 171 A, then 193 A (and statistically before 304 A at small distances), suggesting energy deposition in the lowest corona near the upper transition region with heating of layers above and below.
+  loc:
+    sec: '4.3'
+    fig: '15'
+    eq: ''
+    page: '12'
+  quote_sha256: d288a7e4713a5b9a1b9c4742ce41bcc5362da7f15b600eee4409d5d458439642
+- id: C4
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: The brightenings are likely linked to spicules driven by wave-induced shocks near the transition region, though spicules were not studied directly.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 6c1b9d670489306d62b58f7f59623e1ff4a24ed4646dac33840a74590f4c027e
+- id: C5
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun
+    parameters: 4-6 min band
+  quantitative: false
+  hedge: suggest
+  statement: Alternative periodic drivers (cyclic stress build-up, thermal non-equilibrium, avalanche/SOC, nanoflare clustering) give longer timescales or broadband spectra, not a narrow ~5 min peak.
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 015ad2ca569d43edb3ef059227dcbda7eadd9aa48ab033e29fde389d01131710
+evidence:
+- id: E1
+  kind: observation
+  statement: Automated detection on 130 min of 12 s cadence EUV images of a quiet-Sun region gives 39,565 / 35,089 / 19,586 brightenings in 304/171/193 A; power-law volume index 2.2±0.05, area 2.9±0.12, duration 4.9±0.11.
+  uncertainty: fit errors as stated; detection limited at short durations
+  loc:
+    sec: '3.1'
+    fig: '5'
+    eq: ''
+    page: 3-4
+  quote_sha256: 152331b9423789441beec643ce696440366563695876266ba7ebf6df7354ad62
+- id: E2
+  kind: observation
+  statement: Total area and number of brightenings oscillate with ~5 min (171 A) and ~5 min 40 s (193 A) periods with amplitude ~30% of mean; no significant periodicity in 304 A for this dataset; mean area per brightening constant.
+  uncertainty: significance threshold from white+red noise Monte Carlo (3000 realizations); powers multiple times above threshold
+  loc:
+    sec: '3.2'
+    fig: 6, 7, 8
+    eq: ''
+    page: 4-5
+  quote_sha256: 76650b688f31c2c9b85cd824bf472cd3a0c0a0986dc1444ec283634da7b19e21
+- id: E3
+  kind: observation
+  statement: Mean intensity of the same region shows no significant periodicity (<1% variation) while the brightening count varies by 32%; periodicity robust to smoothing window choice.
+  uncertainty: ''
+  loc:
+    sec: '4.1'
+    fig: 11, 12
+    eq: ''
+    page: '6'
+  quote_sha256: c80b29255d9d02d1bc20cf29aa861d4a81978901470df051f2df9a0eb8a3c005
+- id: E4
+  kind: observation
+  statement: Brightening density is highest above the photospheric network and increasingly concentrated there in hotter channels; ~5 min periodicity coherent over broad subregions while photospheric Doppler phases are not coherent.
+  uncertainty: qualitative correspondence; coarse 50x50 pixel scanning
+  loc:
+    sec: 3.1; 4.2
+    fig: 4, 13, 14
+    eq: ''
+    page: 3, 7-8
+  quote_sha256: de11961d25b3d08e597de07014ad74a43a9925a94db25e56a5731fccd85316df
+- id: E5
+  kind: observation
+  statement: Across 11 quiet-Sun datasets (2015-2024), 48 of 82 significant periodicities lie between 4 and 7 min; 60 of 82 are in area or number of brightenings.
+  uncertainty: counts only
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: 8; Table 2
+  quote_sha256: 7fa5fe91b96bfe0888915a9b9c528eeed1caca61540e9f150608b585097a5a7d
+- id: E6
+  kind: observation
+  statement: Paired events show brightenings more likely to appear first in 171 A then 193 A, and first in 171 A then 304 A at small angular distances.
+  uncertainty: pairing within ±2 min and nearest distance; 95th percentile 0.8 deg
+  loc:
+    sec: '4.3'
+    fig: '15'
+    eq: ''
+    page: 9-12
+  quote_sha256: e6fda88997044b6dff3e8e1842f46c621967eacdfcc757db6cb68388b6149f24
+- id: E7
+  kind: observation
+  statement: Most 171 A brightenings reach peak signal and area about halfway through their lifetimes, with symmetric gradual rise and decay.
+  uncertainty: durations 2-8 min only
+  loc:
+    sec: '4.4'
+    fig: '16'
+    eq: ''
+    page: '13'
+  quote_sha256: 96a26a52044812ef97969702c908e1431dd41b7aa450a562748f4f01fe9bc7c9
+- id: E8
+  kind: theory
+  statement: A simple periodic-driver response model with rise/decay times reproduces a tens-of-seconds 193 A lag behind 171 A and amplitude-to-mean ratios of 30-40% (observed 20-30%).
+  uncertainty: assumes typical response times τ171 ~100 s, τ193 ~120-150 s
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: 1-7
+    page: 14-15
+  quote_sha256: 13c2020d20f35fb64f6b77e7aab9df4701736d1730b496eddd6f62671bc37fb2
+premises:
+- id: P1
+  statement: Inclined magnetic fields lower the acoustic cutoff and let 5 min p-mode power leak into the chromosphere, transition region and corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4.2; 4.4
+    fig: ''
+    eq: ''
+    page: 2, 8, 14
+  quote_sha256: 4ff70ccd0db719294f25089e4ab1b8dba2535644eabc7c83d506cee50fde083c
+- id: P2
+  statement: p-mode-driven magnetoacoustic shocks along inclined fields drive spicules and coronal oscillations; spicule activity produces coronal propagating disturbances.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: dbca8b332f7344dfb2748776db517e5763bfd5ebc0f24b0e8d88d7f036f866ed
+- id: P3
+  statement: Repetitive explosive events and jetlets with 3-5 min periods have been interpreted as reconnection triggered or modulated by p-modes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 33b92c0218fd4c190b18e2d1ec0e44848e25919f0a9fee5c843af32677189151
+- id: P4
+  statement: Thermal non-equilibrium and cyclic stress release have timescales 10-60 min; SOC and nanoflare clustering give broadband spectra.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 8657ff5ce711598df223812f4d2227a773423f74a06106c4797b174931f7cba6
+- id: P5
+  statement: Upward Alfven waves can partly convert to fast and slow modes at the transition region and heat the low corona; chromospheric wave-induced disturbances could power the solar wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: d2e8566ae41768cd5ce33e56df207efdb4df910c104720bc750980339c2882b2
+- id: P6
+  statement: 193 A requires higher temperature and ionization than 171 A, so its response time is longer at quiet-Sun densities.
+  source: general
+  card_ref: null
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 1f874301496e9b3823f73699c4568c2835f3563b29f57b3f685bdfe18d35685a
+assumptions:
+- id: A1
+  statement: Impulsive profiles (peak near start) would indicate local reconnection; gradual symmetric profiles indicate otherwise.
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 703d8557522a8ca92796d955ca99234ff77448de6f8eb8c71ca3458bda7c8b8e
+- id: A2
+  statement: Paired events at small angular distance are the same event observed in two channels.
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: d92d625b764a4901141696096b14eded90ff2613329e8a3f066088388c7f5197
+- id: A3
+  statement: Each driver cycle raises the probability of brightenings; response is a sum of identical cycles with fast rise and slow decay.
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: 1, 2
+    page: '14'
+  quote_sha256: 0d378d715d8f7151c4eab89e7187d270037d315a9aed3926cad9794e1a819b5c
+- id: A4
+  statement: Detection by threshold on high-pass time series (5x median absolute value) with spatial grouping identifies true brightenings.
+  loc:
+    sec: '2'
+    fig: '2'
+    eq: ''
+    page: 2-3
+  quote_sha256: eae0c8a993dbe340433a9df9b547d1fef6669df4468027d5cdb9404c1f40cb9e
+reasoning:
+- from:
+  - E2
+  - E3
+  - E5
+  - E4
+  - P1
+  - P2
+  - E8
+  - A3
+  to: C1
+  note: Narrow ~5 min periodicity in brightening counts, coherent over broad areas and common across datasets, points to p-mode driver; wave/shock dissipation favoured over reconnection by profiles.
+- from:
+  - E7
+  - A1
+  to: C2
+  note: Non-impulsive time profiles argue against local reconnection.
+- from:
+  - E6
+  - E8
+  - P6
+  - A2
+  to: C3
+  note: Cool-to-hot ordering and lag model imply heating near coronal base.
+- from:
+  - P2
+  - C1
+  to: C4
+  note: Link to spicules inferred from literature; not observed here.
+- from:
+  - P4
+  - E2
+  to: C5
+  note: Elimination of alternative periodic mechanisms by timescale/spectral shape.
+predictions:
+- id: F1
+  statement: A field-aligned hydrodynamic loop model driven by p-mode-modulated footpoint heating, forward-modeled through EUV responses, should reproduce the 193 A period inflation and lag.
+  discriminates:
+  - shock_dissipation
+  - magnetic_reconnection
+  observable: synthetic 171/193 A brightening periodicities and lags
+- id: F2
+  statement: Contemporaneous multi-layer imaging and spectroscopy (incl. off-limb or quadrature views) should connect photospheric p-modes, spicule shocks and brightenings.
+  discriminates:
+  - wave_excitation
+  - shock_dissipation
+  observable: co-spatial phase relation between photospheric oscillations, spicules and EUV brightenings
+diagnostics:
+- id: D1
+  quantity: periodicity of brightening population (count, area)
+  result: ~5 min (171 A), ~5 min 40 s (193 A), 20-30% amplitude
+  discriminates:
+  - shock_dissipation
+  - magnetic_reconnection
+  - thermal_instability
+  loc:
+    sec: 3.2; 4.4
+    fig: '7'
+    eq: ''
+    page: 5, 13
+  quote_sha256: c297f86eb4cc98afa7c81a615dbb5fcace5a8f8e1f991cb24977f916a20c6830
+- id: D2
+  quantity: time profile of brightening signal/area (impulsiveness)
+  result: gradual, symmetric, non-impulsive
+  discriminates:
+  - magnetic_reconnection
+  - shock_dissipation
+  loc:
+    sec: '4.4'
+    fig: '16'
+    eq: ''
+    page: '13'
+  quote_sha256: 8b5d8a94f38ade4676fcbf26b2dc143f2cecf3e0c8674ecebbb6a1e63e488fed
+- id: D3
+  quantity: inter-channel time lag of paired brightenings
+  result: 171 A before 193 A; 171 A before 304 A at small distances
+  discriminates:
+  - thermal_conduction
+  loc:
+    sec: '4.3'
+    fig: '15'
+    eq: ''
+    page: '12'
+  quote_sha256: 8398f904cd79173f18835c2aa1cc5cc5d82c22da668fbd67ec6067450a5f3139
+limitations:
+- by: author
+  statement: Single or very small locations lack statistics for time analysis; large areas needed.
+- by: author
+  statement: All data on disk, limiting interpretation across layers; spicules not studied directly.
+- by: author
+  statement: 304 A periodicity absent in main dataset, possibly due to noise, evanescence and optically thick mixing; 304/171 timing not a unique hot-to-cool sequence.
+- by: author
+  statement: Fourier analysis may miss intermittent periodicities; coarse spatial scanning smooths phases.
+- by: author
+  statement: Short-duration brightenings likely under-detected.
+- by: extractor
+  statement: No energy flux or heating rate estimated; contribution of brightenings to coronal heating not quantified; wave type (slow/acoustic) not identified.
+missing: []
+overflow: []

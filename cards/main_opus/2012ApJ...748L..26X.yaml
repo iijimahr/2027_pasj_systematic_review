@@ -1,0 +1,317 @@
+schema_version: '0.2'
+card_id: 2012ApJ...748L..26X
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: sheared magnetic arcade above a neutral line (quiescent prominence)
+    parameters: localized heating C1 = 1e-2 erg cm-3 s-1 near the chromosphere, yc = 3 Mm
+  quantitative: true
+  hedge: assert
+  statement: Concentrated heating in the lower atmosphere evaporates chromospheric plasma into arched coronal loops, raising coronal density and temperature (max 2.2 MK) and supplying mass continuously.
+  loc:
+    sec: Abstract; 3
+    fig: '1'
+    eq: '8'
+    page: '6'
+  quote_sha256: 0e567fdf402c9a9adb76bf2333659af2151746a104396ae41a1568e273d00a05
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  - from: thermal_energy@corona
+    arrow: thermal_instability
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: loop tops of long sheared arcade loops, ~25 Mm
+    parameters: perturbation wavelength 20 Mm for criteria
+  quantitative: true
+  hedge: assert
+  statement: The evaporated, denser coronal plasma undergoes thermal instability, verified by linear isochoric and isobaric criteria, and condenses rapidly into cool prominence material at loop tops.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: cc5dbc5a3145cf91555fd556514c97d9475a1abbbf0ac3e14f14278d0ce6ef20
+- id: C3
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_instability
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: sheared arcade
+    parameters: shear parameter mu
+  quantitative: false
+  hedge: assert
+  statement: Condensation occurs only on long loops; larger shear gives longer field lines with footpoints near the neutral line, making the arcade more vulnerable to thermal instability.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: 6-7
+  quote_sha256: bd571f341f52c2205446247ca7255b7f2714eca55a94012847a98442c62bf772
+- id: C4
+  process:
+  - from: gravitational_energy@corona
+    arrow: magnetic_force_acceleration
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: prominence body in low-beta corona
+    parameters: t = 143 min
+  quantitative: true
+  hedge: assert
+  statement: Accumulated mass bends arched loops into dips self-consistently; Lorentz force balances gravity vertically and magnetic pinching balances pressure horizontally.
+  loc:
+    sec: 4; 5
+    fig: 3, 5
+    eq: ''
+    page: 7-8
+  quote_sha256: 45d52d35bb997e89155f2de86aa0effc6578d9937ab8db112c6ca9907976a502
+- id: C5
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: prominence
+    parameters: as long as chromospheric heating is active
+  quantitative: true
+  hedge: assert
+  statement: Prominence mass grows as long as the localized chromospheric heating is kept, first nonlinearly then linearly, until saturation leads to drainage.
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: '7'
+  quote_sha256: f9db14de5dc2e108666eac4c516b7019779a5e5f58a2ca60660a2b28a89a7e04
+evidence:
+- id: E1
+  kind: simulation
+  statement: 2.5D thermodynamic MHD simulation (gravity, field-aligned conduction, optically thin radiative cooling, parametric heating) of a nonlinear force-free sheared arcade from chromosphere to corona.
+  uncertainty: effective resolution 512 x 1024 (39 km / 59 km); symmetric half domain; relaxed state residual velocity < 5 km/s
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: 1-8
+    page: 3-6
+  quote_sha256: 3dbc3d09a1b6e58e431c361b5b435ac68efb2423bc2b1571820d42b2fcd580a5
+- id: E2
+  kind: simulation
+  statement: After localized heating starts, coronal temperature peaks at 2.2 MK in ~6 min, then decreases; at ~84 min a condensation of 6.3e10 cm-3 appears at 25.4 Mm with inflows up to 70 km/s.
+  uncertainty: single run
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: '6'
+  quote_sha256: 1ce60af8703c57e3f69d98c062f0ee78999ba82cc16723ef6e9676263fd44ed3
+- id: E3
+  kind: analysis
+  statement: At the first condensation site, isochoric and isobaric thermal instability criteria become negative after t = 82.3 min as temperature and pressure drop nonlinearly.
+  uncertainty: criteria computed with assumed 20 Mm perturbation wavelength
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: 6a52b2f4ceea3be1d61b77d03f448b14c57a86c3a362302cc9d7528e416f7be7
+- id: E4
+  kind: simulation
+  statement: At 143 min the prominence spans 15.3-27.3 Mm height, ~2.7 Mm wide, T ~ 18600 K, n = 4.3-7.3e10 cm-3, beta 0.22-0.47; loops below heated to ~2 MK vs ~1.4 MK elsewhere.
+  uncertainty: not stated
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: b0b852f90d38f867636b69244fd8c24cff0aa5da25c84883dd2c523a1e81941b
+- id: E5
+  kind: simulation
+  statement: Prominence mass grows at ~764 g/cm/min in the first 10 min, then linearly at ~519 g/cm/min.
+  uncertainty: mass defined by density threshold 4.2e10 cm-3 in a box
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: '7'
+  quote_sha256: c8eb4536879f10dbc02386712b01032d6f6d740cbccbd0164491462a1d57ce5f
+- id: E6
+  kind: simulation
+  statement: 'Force analysis along vertical and horizontal slices: resultant force vanishes in the prominence body; fluctuations in the thin prominence-corona transition region.'
+  uncertainty: forces not exactly balanced in PCTR; small outward residual horizontally
+  loc:
+    sec: '4'
+    fig: '5'
+    eq: ''
+    page: 7-8
+  quote_sha256: 3b712742831b7084b153d0c5336064c36a1f0ef27c972b438c6c3dc9159aee81
+premises:
+- id: P1
+  statement: In optically thin corona, radiative losses scale with density squared and can run away when plasma becomes dense or cool enough, causing condensation (thermal instability).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 9a5b367a3853081f70bfb1c85b90286adf9439daa4dd04c58d2a73e5f5e27018
+- id: P2
+  statement: 1D evaporation-condensation models with chromospheric footpoint heating produce growing or recycling prominences.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: fdc5df4ac94f2078951b9463061f9bfbb67b4d719c665f106a4a130f9b1120ab
+- id: P3
+  statement: Prominences are supported in magnetic dips by magnetic tension against gravity.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 849b2af053bb35dc416c3b31e293f0993065f054e65b19a27321339904477196
+- id: P4
+  statement: Background coronal heating taken proportional to B squared, inspired by parametric comparisons of heating models.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '7'
+    page: '5'
+  quote_sha256: ab18c7c58141e1f1722c5e313a5826863f557f8f06fe26e885f3239430814e7a
+assumptions:
+- id: A1
+  statement: Parametric background heating (proportional to B^2 plus compensation of transition-region radiative loss below 6 Mm) maintains the corona.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '7'
+    page: '5'
+  quote_sha256: a9fafcdadfaa10ea3bbcc0033d267977c5f76b678756ccc4f10a25323fd9efa5
+- id: A2
+  statement: Extra localized heating concentrated near the chromosphere where By is strong, held steady.
+  loc:
+    sec: '2'
+    fig: 1a
+    eq: '8'
+    page: '6'
+  quote_sha256: 9e294c7a151ef5ac98c927d9280d96d059e482076cda38cddbfc6d6399452997
+- id: A3
+  statement: Invariance along the prominence axis (2.5D) and symmetry about the neutral line.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 3, 5
+  quote_sha256: 0a8867d0ae6d1738e9572ece022e5ce06a43566b67d9d7bcdafc620d67b5e2e6
+- id: A4
+  statement: Fully ionized plasma, optically thin radiative loss, Spitzer field-aligned conduction.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: ce038b8a4a64e1f994c6ca295f0e416292e0b27b224d08f536451f23fc43d63c
+- id: A5
+  statement: Initial nonlinear force-free sheared arcade (mu = 0.95, k = 0.5, B0 = 4 G).
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 5-6
+    page: '4'
+  quote_sha256: 4ace43ea424819ada160ee598b8d5351fd746acf22684874689ff3a4e7cb16ac
+reasoning:
+- from:
+  - E1
+  - E2
+  - A2
+  - P2
+  to: C1
+  note: Imposed chromospheric heating produces evaporative upflows raising coronal density/temperature.
+- from:
+  - E2
+  - E3
+  - P1
+  to: C2
+  note: Criteria turn negative at the condensation site at onset of runaway cooling.
+- from:
+  - E3
+  - A5
+  to: C3
+  note: Condensation only on long loops; linked to shear-dependent loop length.
+- from:
+  - E4
+  - E6
+  - P3
+  to: C4
+  note: Force analysis demonstrates Lorentz force balancing gravity in self-formed dips.
+- from:
+  - E5
+  - A2
+  to: C5
+  note: Mass growth tracked while heating is sustained.
+predictions:
+- id: F1
+  statement: The model can guide observations seeking direct evidence of plasma condensation and chromospheric mass supply in prominences.
+  discriminates:
+  - chromospheric_evaporation
+  - thermal_instability
+  observable: condensation onset and evaporative upflows in prominence-forming arcades
+diagnostics: []
+limitations:
+- by: author
+  statement: Parametric studies are still needed to determine dependence of prominence width, height and mass.
+- by: author
+  statement: Inverse-polarity configurations require 3D simulations; spatio-temporally varying heating not studied.
+- by: author
+  statement: Forces not exactly balanced in the thin prominence-corona transition region.
+- by: extractor
+  statement: Chromospheric heating is imposed parametrically; its physical origin is not addressed, so the paper does not test a coronal heating mechanism.
+- by: extractor
+  statement: Topic is prominence formation; relevance to coronal heating is limited to mass supply by evaporation and thermal non-equilibrium.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

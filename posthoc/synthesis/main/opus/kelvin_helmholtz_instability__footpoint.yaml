@@ -1,0 +1,70 @@
+arrow: kelvin_helmholtz_instability
+band: footpoint
+sub_questions:
+  - id: Q1
+    question: "existence: does the Kelvin-Helmholtz (shear-flow) instability operate in the photosphere-chromosphere (granule/flux boundaries, spicules and chromospheric flux tubes) and produce vortices or fine structure?"
+  - id: Q2
+    question: "sufficiency: does KHI-generated vorticity/turbulence deposit enough energy to heat footpoint structures significantly (e.g. heat spicules to transition-region temperatures)?"
+  - id: Q3
+    question: "variant: does transverse-wave-induced KHI (TWIKH) on spicules and chromospheric tubes explain their observed fine structure, Doppler signatures and fading?"
+disagreements:
+  - claims: ["K70718747d3:C4", "Kaf075c25ee:C4"]
+    relation: same_context_conflict
+    note: "Both concern KHI at boundaries of transversely moving spicule-like chromospheric tubes; K70718747d3:C4 speculates that KHI turbulence heats them to TR/coronal temperatures to explain disappearance, while Kaf075c25ee:C4 finds only ~5% of jet kinetic energy goes to heat and fading arises from fragmentation plus resolution. Both belong to line L3, so this is a disagreement within one source."
+  - claims: ["K6bf30c571a:C1", "Kfb5846fba6:C1"]
+    relation: different_context
+    note: "K6bf30c571a:C1 finds magnetic tension suppresses overturning vortices in single-fluid MHD for field-aligned shear, with vortices only in neutrals at decoupled scales, whereas Kfb5846fba6:C1 obtains rolls from transverse-wave azimuthal shear, which is perpendicular to the field and less stabilized; different shear geometry and regime."
+  - claims: ["Kcf64cb770b:C5", "Kaf075c25ee:C1"]
+    relation: different_context
+    note: "Kcf64cb770b:C5 notes possible KH vorticity at a jet apex suppressed by the field, while Kaf075c25ee:C1 has a super-Alfvenic jet with kink driving where KHI grows; different flow regimes (sub- vs super-Alfvenic shear)."
+  - claims: ["Kd7cd07707c:C1", "Kaf075c25ee:C1"]
+    relation: different_variant
+    note: "Kd7cd07707c:C1 attributes field folds to a Rayleigh-Taylor/Richtmyer-Meshkov type instability of an upflow pulse, not a transverse shear KHI."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up because independent lines with different methods agree: high-resolution photospheric imaging of KH-like vortices at flux boundaries (L9), 3D simulation plus forward-modelled spicule observations (L4), 2.5D simulation matching linear growth rates (L3), 3D loop simulation (L8) and two-fluid simulation with linear analysis (L6). Rated down because observational identification of KHI specifically (versus other vortex sources) is indirect, simulations are idealized, and magnetic suppression limits it in some regimes."
+    decisive_claims:
+      - {claim: "Kfb5846fba6:C1", why: "3D MHD of a kink-oscillating spicule produces KH rolls, and forward-modelled Mg II/Ca II after instrument degradation reproduces observed strands and ragged Doppler sign changes in an observed spicule group; partly tested against data (line L4)."}
+      - {claim: "Kaf075c25ee:C1", why: "Simulated boundary-vorticity growth rate (0.20-0.23 s^-1) matches an independent linear dispersion analysis; a quantitative mechanistic check (line L3)."}
+      - {claim: "Kdf40766078:C1", why: "Observed 47 vortices at photospheric flux boundaries with wavelengths and growth rates characteristic of KH, supported by a companion radiation-MHD shear layer (line L9)."}
+      - {claim: "K6bf30c571a:C1", why: "Two-fluid runs with hydrodynamic and MHD controls plus linear analysis show shear-flow instability in partially ionized plasma, with vortices in neutrals at decoupled scales; establishes where it can operate (line L6)."}
+      - {claim: "K2cf63a7676:C1", why: "Independent 3D simulation (L8) where broadband footpoint drivers excite kink oscillations and KHI deforms the loop; mainly coronal but driven from footpoints."}
+    outweighed_claims:
+      - {claim: "Kcf64cb770b:C5", why: "Suggests field suppression of KH at a jet apex based only on qualitative vorticity maps without a stability test; context-specific."}
+      - {claim: "K5f2661da7e:C1", why: "Supports prevalence of photospheric vortices with a large automated sample, but does not show they arise from KHI rather than other flow processes; indirect for this arrow."}
+    would_change_if: "Observations at sufficient resolution showing spicule and flux-tube boundaries remain laminar during transverse oscillations, or realistic 3D radiative MHD showing magnetic tension and partial ionization suppress KH growth at observed shear amplitudes."
+    self_confidence: high
+    self_confidence_reason: "Several independent lines with different methods consistently show the instability, and the magnetic-suppression claims concern distinct regimes."
+  - sub_question: Q2
+    verdict: insufficient_evidence
+    context_split: ""
+    evidence_certainty: very_low
+    certainty_reasons: "The only quantitative heating result (Kaf075c25ee:C4, ~5% of jet kinetic energy, temperature rise only to ~1.4e4 K) argues against strong heating, while the claim of heating to TR/coronal temperatures (K70718747d3:C4) is an untested growth-time estimate; both are in line L3. Other claims give a shear energy reservoir (Kdf40766078:C1) without a dissipation rate, or speculate (Kc877a3a8b0:C5, Kf5a2210aa2:C6). Ideal 2.5D models may underestimate dissipation."
+    decisive_claims:
+      - {claim: "Kaf075c25ee:C4", why: "Explicit energy accounting in a simulation: thermal energy gain is only 5.18% of initial jet kinetic energy, so KHI fragmentation does not heat the spicule much there; quantitative though ideal 2.5D with a density-squared proxy."}
+      - {claim: "Kdf40766078:C1", why: "Estimates a local shear reservoir of ~135 J m^-3 (~2e24 erg per vortex) from observed vortex sizes; shows available energy but not what is dissipated or transported."}
+    outweighed_claims:
+      - {claim: "K70718747d3:C4", why: "Heating to TR/coronal temperatures is speculative; only a ~5 s growth time is computed, with cascade and heating neither modelled nor observed."}
+      - {claim: "Kc877a3a8b0:C5", why: "Merely notes that bright pixels at tube boundaries are compatible with KHI or resonant absorption; no process-specific signature."}
+      - {claim: "Kf5a2210aa2:C6", why: "Speculative inference from a model-observation mismatch in spicule bending; no test of KH dissipation."}
+    would_change_if: "3D non-ideal (resistive, viscous, partially ionized) simulations measuring the heating rate from KHI turbulence in spicules, compared against observed temperature evolution (e.g. simultaneous chromospheric and TR line emission of fading spicules)."
+    self_confidence: medium
+    self_confidence_reason: "The two directly opposing claims are in the same line and of unequal strength, so I chose insufficient_evidence over refuted or contested."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Two independent lines (L4 3D forward-modelled comparison with an observed spicule; L3 2.5D simulation with linear-theory match and synthetic fading) support TWIKH producing strands and Doppler/width signatures. Rated down for reliance on single observed cases, tuned viewing angle and factor-two amplitude mismatch, a proxy emissivity, and because the fading explanation (fragmentation vs heating) is not resolved."
+    decisive_claims:
+      - {claim: "Kfb5846fba6:C1", why: "Forward modelling of a 3D kink-driven spicule reproduces observed strand-like structure, collective strand motion, ragged Doppler transitions and line widening; the most direct observational test."}
+      - {claim: "Kaf075c25ee:C6", why: "Instability onset at ~30 s precedes synthetic fading by ~21 s, consistent with type II spicule lifetimes; a timescale check, partly tested."}
+      - {claim: "Kfb5846fba6:C2", why: "Identifies the driver of the shear as azimuthal Alfven waves from resonant absorption plus tube inertia, giving a mechanistic link in the same 3D run."}
+    outweighed_claims:
+      - {claim: "K70718747d3:C4", why: "Proposes TWIKH-driven heating as the cause of fading but without modelling; the fading mechanism remains unresolved, so it does not undercut the fine-structure result."}
+    would_change_if: "Statistical observations of oscillating spicules showing no correlation between transverse amplitude and strand formation, line broadening or fading, or 3D radiative models where realistic damping suppresses TWIKH at observed amplitudes."
+    self_confidence: medium
+    self_confidence_reason: "Support rests on two lines with partial observational checks, and the spicule-fading component remains open."
+overall_note: "KHI clearly operates at footpoint shear layers, especially as transverse-wave-induced rolls on spicules and at photospheric flux boundaries, and plausibly explains spicule fine structure; whether it heats footpoint plasma substantially is unresolved, with the only quantitative estimate indicating little heating."

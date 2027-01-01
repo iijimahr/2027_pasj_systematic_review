@@ -1,0 +1,203 @@
+blind_id: Kc32dd38889
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: open magnetic flux tube, chromosphere to transition region
+    parameters: driver periods 700 s and 2000 s (low frequency, nu <~ 2 mHz)
+  quantitative: true
+  hedge: assert
+  statement: Kink waves experience a low-frequency cut-off in the transition region; long-period waves are evanescent over a broad region and are significantly affected.
+- id: C2
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@transition_region
+  - from: kink_wave@transition_region
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: open magnetic flux tube, chromosphere to corona
+    parameters: periods shorter than ~500 s (>= 3 mHz); driver amplitude 2 km/s
+  quantitative: true
+  hedge: assert
+  statement: Kink waves with periods below about 500 s tunnel through a thin (~1 Mm) cut-off layer with little to no amplitude attenuation and reach the corona.
+- id: C3
+  process:
+  - from: kink_wave@transition_region
+    arrow: upward_propagation
+    to: kink_wave@corona
+  - from: kink_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loops / open flux tubes
+    parameters: high-frequency kink waves
+  quantitative: false
+  hedge: possible
+  statement: High-frequency transverse waves can […]; dissipation itself is not simulated.
+- id: C4
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: stratified flux tube
+    parameters: comparison of three analytical cut-off formulas with simulated cut-off altitude
+  quantitative: true
+  hedge: assert
+  statement: Among three analytical cut-off formulas, the one for a non-isothermal atmosphere with tube structuring best reproduces the simulated cut-off altitude; the classical isothermal formula is off by nearly an order of magnitude.
+- id: C5
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: waves near the cut-off frequency
+  quantitative: false
+  hedge: assert
+  statement: The cut-off frequency alone cannot decide whether a kink wave reaches the corona; thickness of the cut-off region and attenuation strength must be included.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D MHD simulations of a 1 Mm radius vertical flux tube from chromosphere to corona (100 Mm domain), driven with monoperiodic kink driver of 2 km/s at periods 200, 335, 700, 2000 s; wave frequency varies <1% with altitude.
+  uncertainty: Only four frequencies simulated due to computational cost; no explicit viscosity/resistivity/cooling, numerical dissipation larger than coronal.
+- id: E2
+  kind: simulation
+  statement: Velocity amplitude increases with altitude in all runs; at a given altitude it increases with frequency (short-period waves reach ~10-15 km/s, long-period ~2-2.6 km/s at 50 Mm).
+  uncertainty: Read from figure; residual relaxation flows < 0.2 km/s perturbations.
+- id: E3
+  kind: simulation
+  statement: 'Inverse phase speed vs inverse kink speed: for 700 s, 1/vp is ~250 times smaller than 1/ck below 1 Mm; for 2000 s a similar drop occurs below 20 Mm; for short periods vp/ck ~2 (200 s) and ~5 (335 s) in chromosphere/TR and equal in corona.'
+  uncertainty: Phase speed from cross-correlation between adjacent cells (98 km).
+- id: E4
+  kind: simulation
+  statement: Cut-off region width is ~1 Mm for short periods versus ~10 Mm for long periods.
+  uncertainty: Not stated beyond approximate values.
+- id: E5
+  kind: analysis
+  statement: Simulated cut-off altitude versus frequency (thresholds 0.2-0.5) compared with three analytical formulas; the non-isothermal formula matches profile shape, a second matches only in lower TR, the isothermal formula is off by almost an order of magnitude.
+  uncertainty: Match is described as rather loose; one formula has an ill-defined base parameter z0 (tested 24-1978 km).
+- id: E6
+  kind: simulation
+  statement: 'Resolution checks: 40 km along z and 40 km in x gave cut-off altitude and formula comparison not strongly modified.'
+  uncertainty: Higher-resolution checks only for selected runs.
+premises:
+- id: P1
+  statement: Small-amplitude, decayless transverse waves fill the corona in loops and open-field regions.
+  source: external
+- id: P2
+  statement: Numerical models show transverse-wave dissipation (e.g., via KHI) could heat coronal loops, but they impose a driver at the top of the transition region.
+  source: external
+- id: P3
+  statement: Analytical works predict a low-frequency cut-off of transverse waves in the transition region (isothermal estimate ~700 s period).
+  source: external
+- id: P4
+  statement: Slow waves experience a cut-off in stratified media, verified observationally and numerically.
+  source: external
+- id: P5
+  statement: For a propagating kink wave the inverse phase speed equals the inverse kink speed; standing or evanescent waves have smaller inverse phase speed.
+  source: general
+assumptions:
+- id: A1
+  statement: Transition region artificially broadened (to ~7 Mm) via modified thermal conductivity below 2.5e5 K; argued to have little impact on formula validation.
+- id: A2
+  statement: Vertical straight open flux tube with uniform field (~11 G after relaxation), no explicit viscosity, resistivity or radiative cooling.
+- id: A3
+  statement: Monoperiodic dipole-like footpoint driver at chromosphere base; upper half acts as absorbing velocity rewrite layer (non-physical).
+- id: A4
+  statement: Cut-off altitude defined as where ck/vp exceeds a threshold between 0.2 and 0.5.
+reasoning:
+- from:
+  - P5
+  - E3
+  - E2
+  to: C1
+  note: Reduced inverse phase speed plus weaker amplitude growth for long periods identify evanescence (cut-off) in TR.
+- from:
+  - E4
+  - E3
+  - E2
+  to: C2
+  note: Short-period cut-off region is thin (~1 Mm) with weak attenuation, so waves tunnel into corona.
+- from:
+  - C2
+  - P2
+  - P1
+  to: C3
+  note: Energy reaching corona could feed known coronal dissipation mechanisms; heating not simulated here.
+- from:
+  - E5
+  - A1
+  - A4
+  - P3
+  to: C4
+  note: Simulated zc(omega) compared to analytical omega_c(z) for the same profiles.
+- from:
+  - E4
+  - E5
+  to: C5
+  note: Tunnelling of waves just below cut-off shows cut-off frequency is only an indicator.
+predictions:
+- id: F1
+  statement: The best-matching analytical formula should predict the kink cut-off frequency for any atmospheric stratification profile.
+  discriminates:
+  - upward_propagation
+  observable: kink wave cut-off frequency vs altitude
+- id: F2
+  statement: Transverse waves below ~2 mHz should be strongly attenuated in TR, while those >= 3 mHz reach the corona with little attenuation.
+  discriminates:
+  - upward_propagation
+  observable: frequency-dependent transmission / phase speed of transverse waves across TR
+diagnostics:
+- id: D1
+  quantity: phase speed relative to kink speed (inverse phase speed)
+  result: 1/vp << 1/ck in evanescent regions; used to locate cut-off altitude
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Only four frequencies could be simulated owing to computational cost.
+- by: author
+  statement: Transition region is artificially broadened; may affect altitude dependence of cut-off frequency.
+- by: author
+  statement: Numerical dissipation gives higher effective viscosity and resistivity than expected for the corona.
+- by: author
+  statement: Match with the best analytical formula is rather loose; formula's base parameter z0 is ill-defined.
+- by: extractor
+  statement: Coronal heating is not computed; heating claim rests on prior work. Open vertical tube, not a full loop with photospheric driver.
+missing:
+- field: heating rate / energy flux values
+  reason: not_stated
+overflow: []

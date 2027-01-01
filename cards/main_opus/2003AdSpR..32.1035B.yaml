@@ -1,0 +1,401 @@
+schema_version: '0.2'
+card_id: 2003AdSpR..32.1035B
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active-region microflares (below GOES A9)
+    parameters: thermal 6-14 MK; non-thermal tail 9-15 keV
+  quantitative: true
+  hedge: suggest
+  statement: 'Microflare […]: precipitating electron beams lose energy collisionally and heat cold material to flare temperatures, which fills the corona.'
+  loc:
+    sec: Active region micro-events
+    fig: '1'
+    eq: ''
+    page: '5'
+  quote_sha256: aa83c5b0a0f6116ccc17a8755f238c62989b5cf0cd99951efb863df7dd357b7b
+- id: C2
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active and quiet regions
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: New material […]; coronal heating models must include continuous replenishment of the lower corona by chromospheric material heated to coronal temperatures.
+  loc:
+    sec: Abstract
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 57411f69c424bd94540a901686c8c48a350a12fce22df401f13559ce3332d357
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: nonthermal_particles@corona
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: active and quiet corona
+    parameters: micro-events 1e24-1e28 erg
+  quantitative: false
+  hedge: assert
+  statement: Observed micro-events are secondary phenomena and represent neither the primary energy release nor its total amount, though they inform on the heating process.
+  loc:
+    sec: Abstract
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: f754e9fdab1c02671debd3e74498257dc8e6dc92b8ee64356d27dc589f6465e1
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: quiet-region nanoflares vs active-region microflares
+    parameters: T ~1-1.6 MK vs ~10 MK
+  quantitative: true
+  hedge: assert
+  statement: Quiet-region nanoflares and active-region microflares are different populations, separated in temperature and emission measure and with very different occurrence rates and radio-to-X-ray ratios.
+  loc:
+    sec: Discussion; Conclusions
+    fig: '3'
+    eq: ''
+    page: 6, 7
+  quote_sha256: 7f44201bd44370f3f133ebbeaf497aabd304dc7cf8b630a9db09f70e62eee887
+- id: C5
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet corona
+    parameters: EUV-observed events
+  quantitative: true
+  hedge: possible
+  statement: The energy input from observed quiet-Sun events via chromospheric heating and evaporation is roughly 10% of radiative output; additional energy may be released directly into the corona as heating, motion and wave turbulence.
+  loc:
+    sec: Discussion
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 073ed6d298fc73d72c23cc68057b156fb9f9fbeb201fef3d67c6c6061556b7f1
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active-region microflares
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Microflare evolution (early temperature peak, rising emission measure, longer duration at lower energies) is consistent with thermal conduction dominating.
+  loc:
+    sec: Active region micro-events
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 394438549370e15e14b7936465fb4bf08af684cffab81bb6e75899132300f21f
+- id: C7
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: quiet corona
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Unresolved nanoflares produce a slowly variable emission-measure baseline that could equally be produced by continuous heating; direct coronal input by micro-events is equivalent to continuous heating if well distributed.
+  loc:
+    sec: Discussion
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 9c6116bad53400d1b842d18991c38e2b760e2eb5e2d008e4c344ce9717781323
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Hard X-ray imaging spectrometer full-Sun light curves at 3-15 keV during low activity: 64 events in 373 minutes (10.3 per hour in one hemisphere), all below GOES A9 after background subtraction.'
+  uncertainty: seven selected unattenuated intervals; 20 s time resolution
+  loc:
+    sec: Active region micro-events
+    fig: 1a
+    eq: ''
+    page: '3'
+  quote_sha256: e291da5ee1d4fa5e17a463344b5fe4a4c524bc428c10a1efa189d8b80bd89968
+- id: E2
+  kind: analysis
+  statement: Spectrum of one microflare fits an isothermal 12.1 MK plasma with emission measure 7e45 cm^-3 at low energy, plus a power-law (index -4.5 to -5.7) at 10-15 keV.
+  uncertainty: T +-0.4 MK; pre-flare choice +-0.8 MK; break-energy choice +-0.7 MK; EM +-2e45
+  loc:
+    sec: Active region micro-events
+    fig: 1b
+    eq: ''
+    page: '3'
+  quote_sha256: 79cf61f34b3a42ba6af2da3508878faf67057dfd73cdff06a76df55d3f833787
+- id: E3
+  kind: analysis
+  statement: Imaged source 8x11 arcsec gives volume <3e26 cm^3, thermal energy upper limit 7.2e27 erg, and electron density lower limit 4.8e9 cm^-3.
+  uncertainty: size near resolution limit; filling factor unity assumed
+  loc:
+    sec: Active region micro-events
+    fig: ''
+    eq: 1, 2
+    page: '4'
+  quote_sha256: 233e336afb724cceb588831b86235acf2e72dc7172803874a4d6bd0da67fd1a1
+- id: E4
+  kind: observation
+  statement: Thermal components fit 6-14 MK with mean duration 131 s at 7-8 keV; in 24% of events a short high-energy tail up to 15 keV occurs in the rise phase, resembling the Neupert effect and interpreted as thick-target bremsstrahlung.
+  uncertainty: duration +-103 s
+  loc:
+    sec: Active region micro-events
+    fig: ''
+    eq: ''
+    page: 4, 5
+  quote_sha256: f2292048af148e786bef2e60debcd2a413066de89c28071c6d606d8cbc1c45cd
+- id: E5
+  kind: observation
+  statement: Non-flare interval spectrum fits isothermal 6.4 MK with hemispheric emission measure 45e45 cm^-3 and no non-thermal component.
+  uncertainty: instrumental background interpolated
+  loc:
+    sec: Active region micro-events
+    fig: 1b
+    eq: '3'
+    page: '4'
+  quote_sha256: 25b35f6633e1681b14dae8455a9b57bc7ae388cef4afa446f37fa52f218ab6b9
+- id: E6
+  kind: analysis
+  statement: Nanoflares have relatively less gyrosynchrotron radio emission than microflares for their soft X-ray flux; the extremes of the two populations differ by one order of magnitude in temperature and factor 50 in emission measure.
+  uncertainty: instrumental temperature and emission measure limits on both data sets
+  loc:
+    sec: Discussion
+    fig: '3'
+    eq: ''
+    page: '6'
+  quote_sha256: cd67d5cced9ebac202fadc72bdafdc3f9c7b99448b6137676f15076245277b78
+- id: E7
+  kind: observation
+  statement: EUV imager line-ratio temperature and emission measure of a quiet-Sun pixel fluctuate over minutes near solar minimum.
+  uncertainty: error bars conservative upper limits; 127.8 s cadence; 1900 km pixels
+  loc:
+    sec: Quiet region micro-events
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: b7415c82988afe6b0d1add46b6523d4b4b642e2a822d10a0d57bde7a992ec529
+premises:
+- id: P1
+  statement: Heating the corona by flare-like events was proposed early; micro- and nanoflares were introduced as subresolution reconnection events.
+  source: external
+  card_ref: null
+  loc:
+    sec: Introduction
+    page: '2'
+  quote_sha256: e9802b5a463cb491a600e055c7c235b7dc3617e9a1bd46f8b3184f6f55f76322
+- id: P2
+  statement: Quiet-Sun soft X-ray network flares have typical thermal energy 1e26 erg at ~1200 per hour full-Sun; EUV observations give ~1.1e6 events per hour with input power nearly linear with radiative loss per pixel.
+  source: external
+  card_ref: null
+  loc:
+    sec: Introduction
+    page: '3'
+  quote_sha256: 5e72f49dd59fdd400f83d20ecb20e2521cff2006af1425f6ba88a7c4233dda71
+- id: P3
+  statement: In one well-observed regular flare, about 30% of total energy was released directly into the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: Discussion
+    page: '6'
+  quote_sha256: 9d0a6cb36204d8a25055383cc999486602734660edbf4d28b146218014eaaa73
+- id: P4
+  statement: Simulations show unresolved nanoflares produce a slowly variable emission measure baseline.
+  source: external
+  card_ref: null
+  loc:
+    sec: Discussion
+    page: '6'
+  quote_sha256: 3bf38dc833e6349092ffa26fdb9426cdd3de018b7d7b87440acec60403b3042d
+- id: P5
+  statement: Coronal emission (heating) is spatially related to magnetic flux.
+  source: external
+  card_ref: null
+  loc:
+    sec: Introduction
+    page: '2'
+  quote_sha256: c5f724988b75d373265f66fb7acb8d0d112a33fec8571bd854ae6cb00ee21ed7
+- id: P6
+  statement: Quiet-corona micro-events have thermal energy more than two orders smaller than active-region ones and temperatures of 1.0-1.6 MK.
+  source: external
+  card_ref: null
+  loc:
+    sec: Introduction
+    page: '3'
+  quote_sha256: 96ee09ebf4cc15eb4ec30daf1042434bbed35857d124cbe928b6362d5cf4c08c
+assumptions:
+- id: A1
+  statement: Thermal energy from isothermal plasma with equal, constant electron and ion densities in the volume; filling factor unity for density limit.
+  loc:
+    sec: Active region micro-events
+    eq: '1'
+    page: '4'
+  quote_sha256: 0ccab857228c193f44fd62b5de6540ecb71f44a73b84d2b57d9b7548b4c9de3c
+- id: A2
+  statement: Non-thermal power law approximated as constant below a break energy.
+  loc:
+    sec: Active region micro-events
+    page: '4'
+  quote_sha256: fa9142b3a1eee5f20ea19a240ddb47f8158d0808c1fb2c2981cc97274a27d140
+- id: A3
+  statement: Total energy input extrapolated by assuming smaller events follow the same pattern as observed ones.
+  loc:
+    sec: Discussion
+    page: '6'
+  quote_sha256: 2c73a7a0dfa9fd9b160a88c10a9738ed97d09e371c7edcd6864ed60dd12afa7e
+- id: A4
+  statement: Only events with an observable coronal energy-density change are considered as heating signatures.
+  loc:
+    sec: Introduction
+    page: '3'
+  quote_sha256: 25a0ead1d1c8a0da2094e530cd78dfff5b5dcf87d3e74b29c89ec92061ba3b79
+reasoning:
+- from:
+  - E2
+  - E4
+  - A2
+  to: C1
+  note: Two spectral components with Neupert-like timing imply electron beams heating cold material, as in regular flares.
+- from:
+  - E1
+  - E7
+  - C1
+  - P2
+  to: C2
+  note: Frequent emission-measure enhancements in active and quiet regions indicate evaporated chromospheric material injected into the corona.
+- from:
+  - C1
+  - C5
+  - P3
+  to: C3
+  note: Observed events show only the chromospheric-evaporation part of energy; primary release and direct coronal input are not seen.
+- from:
+  - E6
+  - P6
+  - E1
+  - P2
+  to: C4
+  note: Separation in T-EM, radio ratios and rates show distinct populations.
+- from:
+  - P2
+  - P3
+  - A3
+  to: C5
+  note: EUV energy estimate covers evaporation fraction only (~10%); direct coronal input may add more.
+- from:
+  - E4
+  to: C6
+  note: Energy-dependent duration and delays with early temperature peak are consistent with conductive evolution.
+- from:
+  - P4
+  to: C7
+  note: Baseline emission cannot discriminate unresolved nanoflares from continuous heating.
+predictions:
+- id: F1
+  statement: Future hard X-ray analysis can determine thermal and non-thermal microflare energies accurately and estimate their impact on active-region coronal heating.
+  discriminates:
+  - beam_heating
+  - chromospheric_evaporation
+  observable: thermal and non-thermal microflare energy budgets
+- id: F2
+  statement: Microflare-typical temperatures (~10 MK) are not expected in the quiet corona if the two populations differ.
+  discriminates:
+  - magnetic_reconnection
+  observable: quiet-Sun event temperatures between 2 and 10 MK
+diagnostics:
+- id: D1
+  quantity: Radio (gyrosynchrotron) to soft X-ray peak flux ratio
+  result: nanoflares show relatively little radio emission compared with microflares, implying fewer relativistic electrons per thermal energy
+  discriminates:
+  - particle_acceleration
+  loc:
+    sec: Discussion
+    fig: 3a
+  quote_sha256: 685ad30286bb28483282265f7655f8cc4feed235b9181a6f5295310f726914a4
+- id: D2
+  quantity: Temperature and emission measure of events
+  result: nanoflares ~1-1.6 MK, microflares 6-14 MK; separated populations
+  discriminates: []
+  loc:
+    sec: Discussion
+    fig: 3b
+  quote_sha256: 4a6dc4561fc004dc9effc4977fca4329340ab2c6f34fb450d9faf5a45b5bdd01
+- id: D3
+  quantity: Timing of non-thermal vs thermal X-ray emission (Neupert effect)
+  result: high-energy tail short, in rise phase, ends near thermal peak
+  discriminates:
+  - beam_heating
+  loc:
+    sec: Active region micro-events
+    page: '5'
+  quote_sha256: 958d3213a31f8bea73126967ecc9effb712260c8876e0f714114e9c5a21200e1
+limitations:
+- by: author
+  statement: Instrumental limits prohibit observation at intermediate temperatures, so events between populations cannot be excluded.
+- by: author
+  statement: Energy estimate covers only energy deposited in the chromosphere producing evaporation; direct coronal release unmeasured.
+- by: author
+  statement: Source size near resolution limit; thermal energy is an upper limit.
+- by: extractor
+  statement: Short conference paper; only seven intervals and one well-analyzed event spectrum; quiet-Sun results drawn from earlier work.
+missing:
+- field: simulation evidence
+  reason: not_stated
+overflow: []

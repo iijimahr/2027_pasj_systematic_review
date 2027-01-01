@@ -1,0 +1,185 @@
+blind_id: K4effdc8b08
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: warm (~1 MK) quasi-static active region loop footpoint
+    parameters: log T = 5.8-6.2; no flaring or microflaring over ~5 h
+  quantitative: true
+  hedge: suggest
+  statement: Blue-shifted upflows along a quiescent warm active-region loop are interpreted as evidence of chromospheric evaporation filling quasi-static coronal loops.
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: warm active region loop
+    parameters: multi-stranded impulsive (nanoflare) coronal heating with conduction-driven evaporation
+  quantitative: true
+  hedge: suggest
+  statement: The observed flows do not match the multi-stranded impulsive coronal heating picture, which predicts redshift-dominated emission near 1 MK and upflow speed increasing with temperature; short low-energy events could reconcile the upflow temperature but not the trend.
+- id: C3
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: loop footpoints (heating low in the atmosphere)
+    parameters: evaporation at ~1 MK
+  quantitative: false
+  hedge: possible
+  statement: The observation is consistent with heating deposited at loop footpoints low in the atmosphere, raising pressure and driving evaporation that appears as ~1 MK blueshifts.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: compressional_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: warm loop footpoints
+    parameters: type II spicules
+  quantitative: false
+  hedge: possible
+  statement: The upflows could possibly be consistent with chromospheric material pumped into the corona by type II spicules and heated.
+evidence:
+- id: E1
+  kind: observation
+  statement: Loop footpoint blue-shifted at about 20 km/s in Fe VIII, 13 km/s in Fe X, 8 km/s in Fe XII and 4 km/s in Fe XIII; upflow speed decreases with temperature.
+  uncertainty: Line-of-sight speeds are lower limits; Doppler reference uses quiet-Sun Fe VIII set to zero shift.
+- id: E2
+  kind: observation
+  statement: Upflow velocity also decreases with height along the loop; whole loop blue-shifted in Fe VIII with both footpoints visible, only one footpoint visible in hotter lines.
+  uncertainty: Not quantified.
+- id: E3
+  kind: observation
+  statement: Loop visible in lines at log T 5.8-6.2 but not discernible at higher temperature; loop intensity only 10-20% above background.
+  uncertainty: Spectrometer resolution about 3-4 arcsec; imager shows the apparent single loop is several flux tubes.
+- id: E4
+  kind: observation
+  statement: Imager data over about 5 hours show no major structural change and no flaring or microflaring, so the loop is taken as quasi-static; small intensity variations near footpoint.
+  uncertainty: Co-alignment by eye, accurate to about 7-8 arcsec.
+- id: E5
+  kind: analysis
+  statement: A 3 arcsec offset between intensity and velocity peaks is attributed to the tilted instrumental point spread function; averaging across loop width keeps the blueshift, so it is judged real.
+  uncertainty: Instrumental PSF effect acknowledged.
+- id: E6
+  kind: observation
+  statement: Density-sensitive Mg VII 280/278 ratio indicates very low electron density in the upper part of the loop.
+  uncertainty: Qualitative; no values given.
+premises:
+- id: P1
+  statement: Previous warm-loop observations show predominantly redshifts near 1 MK, interpreted as radiatively cooling and condensing plasma.
+  source: external
+- id: P2
+  statement: Warm-loop density, filling factor and temperature distribution appear consistent with impulsive heating models.
+  source: external
+- id: P3
+  statement: Impulsive multi-strand heating predicts high-velocity evaporative upflows seen in hot lines such as Fe XVII, with heating in the corona and downward conduction.
+  source: external
+- id: P4
+  statement: Blueshifted emission at ~1 MK in loops has been argued to be among the best evidence for footpoint heating.
+  source: external
+- id: P5
+  statement: No cross-field conduction in the corona, so the problem reduces to heating of individual loops.
+  source: general
+assumptions:
+- id: A1
+  statement: Quiet-Sun Fe VIII at the bottom 30 raster rows has zero Doppler shift and serves as wavelength reference.
+- id: A2
+  statement: Blueshift is interpreted as plasma upflow into the loop rather than other line-shift sources.
+- id: A3
+  statement: Heating-event properties in impulsive models are ad hoc, so model flow signatures can change with event energy and duration.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E4
+  - E5
+  - A1
+  - A2
+  to: C1
+  note: Persistent blueshifts at footpoints of a quiescent loop read as evaporative filling.
+- from:
+  - P1
+  - P3
+  - E1
+  - A3
+  to: C2
+  note: Impulsive coronal heating predicts redshift-dominated warm emission and upflow speed rising with T; observed blueshift with speed falling with T contradicts it.
+- from:
+  - P4
+  - E1
+  to: C3
+  note: Low-lying heating drives evaporation visible at ~1 MK, matching blueshifts.
+- from:
+  - E1
+  to: C4
+  note: Mass pumped up by spicules would also produce upflows; stated only as possibly consistent.
+predictions:
+- id: F1
+  statement: Impulsive multi-strand coronal heating predicts upflow velocity increasing with temperature and redshift-dominated emission at Fe VIII temperatures; the observed opposite trend argues against it.
+  discriminates:
+  - thermal_conduction
+  - chromospheric_evaporation
+  observable: Doppler shift versus line formation temperature in warm loops
+diagnostics:
+- id: D1
+  quantity: Doppler shift versus formation temperature at loop footpoint
+  result: blueshift 20, 13, 8, 4 km/s for Fe VIII, X, XII, XIII (decreasing with T)
+  discriminates:
+  - chromospheric_evaporation
+  - thermal_conduction
+  - mass_energy_advection
+- id: D2
+  quantity: Mg VII 280/278 density-sensitive line ratio
+  result: low electron density in upper loop
+  discriminates: []
+limitations:
+- by: author
+  statement: Measured speeds are line-of-sight lower limits.
+- by: author
+  statement: Doppler derivation is non-trivial and non-unique; tilted PSF offsets velocity and intensity peaks.
+- by: author
+  statement: More observations and theory needed before conclusions on warm-loop heating.
+- by: author
+  statement: Apparent single loop at spectrometer resolution comprises several flux tubes; footpoints of three loops may overlap along line of sight.
+- by: extractor
+  statement: Single loop in a single raster; no statistics over multiple loops.
+- by: extractor
+  statement: Spicule and footpoint-heating alternatives are not discriminated from each other.
+missing:
+- field: simulation or model comparison computed in the paper
+  reason: not_stated
+overflow: []

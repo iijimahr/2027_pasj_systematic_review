@@ -1,0 +1,281 @@
+blind_id: K965021b0b9
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet-Sun-like unipolar open field, 10 G background; one representative event
+    parameters: 8 Mm cube, 15.625 km grid; event lifetime ~10 min
+  quantitative: false
+  hedge: assert
+  statement: A photospheric vortex twists field lines into a magnetic tornado; at its periphery, twisted field with negative vertical component reconnects with surrounding and central positive fields, and the rising, rotating reconnection sites eject jet-like substructures that jointly drive the rotating spicule-like event.
+- id: C2
+  process:
+  - from: thermal_energy@photosphere
+    arrow: thermal_pressure_acceleration
+    to: bulk_flow_ke@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: vortex region, averaged positive vertical force over selected box
+    parameters: z = 0.5, 1, 2, 3 Mm
+  quantitative: true
+  hedge: assert
+  statement: Plasma uplift is dominated by the pressure-gradient force in the photosphere and lower chromosphere and by the Lorentz force in the upper chromosphere (2-3 Mm), concentrated at the vortex periphery.
+- id: C3
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: vortex/spicule region
+    parameters: averaged 2900-3500 s; z = 4 Mm
+  quantitative: true
+  hedge: assert
+  statement: Upward Poynting flux is enhanced at all heights during the event, with mean ~525 W m^-2 at 4 Mm, dominated by the shear (twisting) term rather than the emergence term.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: vortex/spicule region
+    parameters: averaged 2900-3500 s; z = 4 Mm
+  quantitative: true
+  hedge: suggest
+  statement: Mean upward mass flux density is positive at all heights, about 1e-7 kg m^-2 s^-1 at 4 Mm, so considerable plasma is transported into the low corona.
+- id: C5
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: coherent vortex region, flux surfaces at 7 radii
+    parameters: 3 < z < 4.5 Mm, beta << 1, 10 s window 3142-3152 s
+  quantitative: true
+  hedge: assert
+  statement: Wave-mode decomposition shows energy transport into the lower corona dominated by the Alfven mode; Alfven, fast and slow waves carry energy in an approximate ratio 10:7:3.
+- id: C6
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: reconnection regions at vortex periphery (nested rings)
+    parameters: numerical Joule heating diagnostic
+  quantitative: false
+  hedge: assert
+  statement: Joule heating concentrates where opposite polarities approach at the local reconnection sites, indicating reconnection significantly heats local plasma.
+- id: C7
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: above and below the event
+    parameters: strong compression regions
+  quantitative: false
+  hedge: possible
+  statement: Shocks appear above (triggered by upflow) and below (driven by convection and reconnection outflows) the event and may also contribute to spicule formation.
+- id: C8
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: corona and solar wind (implication)
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Energy and mass fluxes from such spicule-like events may be important sources for maintaining the hot corona and supplying solar wind material; larger simulations are needed to evaluate this.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D radiative MHD run, 8x8x8 Mm, from 3 Mm below to 5 Mm above photosphere, 512^3 cells; numerous spicule-like events after 2800 s, many associated with lower-atmosphere vortices.
+  uncertainty: Dissipation numerical (diffusivity ~1e10 cm^2 s^-1); semi-relativistic Boris correction; top boundary not strictly reflection-free; dynamo saturation not established.
+- id: E2
+  kind: simulation
+  statement: Vortex appears first at 0.5 and 1 Mm then extends to 2 Mm, radius increasing with height; spicule lives ~2900-3500 s (~10 min); bulk top rise 10-20 km/s, local upflows exceeding 40 km/s.
+  uncertainty: Single event; vortex boundaries smoothed for display.
+- id: E3
+  kind: simulation
+  statement: Two local reconnection sites show thin current sheets, bidirectional outflows, field and velocity reversals across the X-point; upward outflow contributes significantly to the event.
+  uncertainty: Two cases shown in detail.
+- id: E4
+  kind: analysis
+  statement: 'Height-dependent force balance: at 0.5 Mm pressure gradient dominates; at 1 Mm both contribute; at 2 and 3 Mm upward Lorentz force significantly larger and growing during the event.'
+  uncertainty: Average of positive vertical components over a selected box only.
+- id: E5
+  kind: analysis
+  statement: Local vertical Poynting flux reaches ~1e4 W m^-2 at 3 Mm; box-averaged mean 525 W m^-2 at 4 Mm over the event, shear term dominant.
+  uncertainty: Averaged over selected box and event duration; no error estimate.
+- id: E6
+  kind: analysis
+  statement: Mean mass flux density positive at all five heights, ~1e-7 kg m^-2 s^-1 at 4 Mm; more than an order of magnitude above domain-averaged values in earlier simulations because measured over a single event.
+  uncertainty: Single event, selected box; fluxes alternate sign in time.
+- id: E7
+  kind: analysis
+  statement: Wave flux estimates F = rho v^2 c (slow/fast/Alfven) on flux surfaces at seven radii, integrated over 3-4.5 Mm, give Alfven-dominated transport at all radii, ratio ~10:7:3.
+  uncertainty: Only 10 s interval; fixed seed circles; low-beta identification of modes approximate.
+premises:
+- id: P1
+  statement: Photospheric swirls can twist coronal field and excite torsional Alfven waves carrying substantial Poynting flux upward.
+  source: external
+- id: P2
+  statement: Proposed spicule drivers include acoustic/magnetoacoustic shocks, Alfven waves or Lorentz force of twisted field, reconnection outflows, and ambipolar-diffusion-enhanced Lorentz forces; spicules likely result from multiple mechanisms.
+  source: external
+- id: P3
+  statement: Earlier simulations found vortex-driven jets accelerated by pressure gradients low down and Lorentz forces higher up.
+  source: external
+- id: P4
+  statement: Poynting flux decomposes into shear and emergence terms associated with horizontal shearing motions and vertical transport of horizontal field.
+  source: external
+- id: P5
+  statement: In low beta, field-parallel, perpendicular and azimuthal flux estimates correspond to slow, fast and Alfven modes.
+  source: external
+assumptions:
+- id: A1
+  statement: No explicit viscosity or resistivity; dissipation provided by numerical diffusion; ambipolar diffusion and coronal back-heating disabled; hot-plate upper boundary maintains hot upper atmosphere.
+- id: A2
+  statement: Initial uniform 10 G vertical field reorganised by convection into mixed-polarity small-scale field (small-scale dynamo saturation not verified).
+- id: A3
+  statement: A single representative event is analysed as typical of vortex-associated spicule-like events.
+- id: A4
+  statement: Domain top at 5 Mm; analysis restricted below 4.5 Mm and reflections assumed not to dominate.
+reasoning:
+- from:
+  - E2
+  - E3
+  - P2
+  - A3
+  to: C1
+  note: Temporal precedence of vortex, spatial coincidence of reconnection outflows with substructures.
+- from:
+  - E4
+  - P3
+  to: C2
+  note: Force averages at four heights.
+- from:
+  - E5
+  - P4
+  to: C3
+  note: Poynting decomposition shows shear term dominant.
+- from:
+  - E6
+  to: C4
+  note: Time-averaged mass flux positive at all heights.
+- from:
+  - E7
+  - P1
+  - P5
+  to: C5
+  note: Flux-surface wave decomposition in low-beta region.
+- from:
+  - E3
+  - A1
+  to: C6
+  note: Numerical Joule heating diagnostic co-located with reconnection rings.
+- from:
+  - E2
+  to: C7
+  note: Velocity divergence shows strong compression regions above and below the event.
+- from:
+  - C3
+  - C4
+  - A4
+  to: C8
+  note: Extrapolation beyond domain; explicitly requires future larger simulations.
+predictions:
+- id: F1
+  statement: Rotating spicules should co-exist with magnetic tornadoes whose reconnection sites rise and rotate with them; synthetic spectral diagnostics to be compared with observations in future.
+  discriminates:
+  - magnetic_reconnection
+  - magnetic_force_acceleration
+  - shock_dissipation
+  observable: rotation and multi-thread substructure of spicules co-spatial with vortices
+- id: F2
+  statement: Taller, larger simulations are required to evaluate spicule contribution to coronal heating and solar wind origin.
+  discriminates:
+  - mass_energy_advection
+  observable: mass and energy flux of spicules at higher coronal heights
+diagnostics:
+- id: D1
+  quantity: Poynting flux shear vs emergence terms
+  result: shear term dominant at all heights; total ~525 W m^-2 at 4 Mm
+  discriminates:
+  - footpoint_stressing
+  - flux_emergence
+- id: D2
+  quantity: wave energy flux partition by mode (Alfven:fast:slow)
+  result: about 10:7:3 in 3-4.5 Mm
+  discriminates:
+  - wave_excitation
+- id: D3
+  quantity: vertical Lorentz vs pressure-gradient force density
+  result: pressure gradient dominates at 0.5 Mm; Lorentz dominates at 2-3 Mm
+  discriminates:
+  - magnetic_force_acceleration
+  - thermal_pressure_acceleration
+limitations:
+- by: author
+  statement: Fixed seed circles give reliable wave partition only over a short interval; full 3D evolution not traced; longer series, tracking and multi-event statistics needed.
+- by: author
+  statement: No direct observational comparison; synthetic diagnostics deferred.
+- by: author
+  statement: Swirl height may be limited by the 5 Mm box; top boundary not strictly reflection-free.
+- by: author
+  statement: Mass flux is for one event and higher than domain-averaged values; larger and taller simulations needed to assess coronal heating and wind contribution.
+- by: extractor
+  statement: Only one event analysed in detail; dissipation and heating rely on numerical diffusion and a hot-plate top boundary rather than physical resistivity or coronal heating.
+missing: []
+overflow: []

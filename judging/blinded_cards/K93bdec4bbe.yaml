@@ -1,0 +1,302 @@
+blind_id: K93bdec4bbe
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- analysis
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: coronal hole magnetic carpet, separator between open and closed flux
+    parameters: slow convergence of opposite-polarity sources
+  quantitative: false
+  hedge: suggest
+  statement: Slow photospheric convergence without reconnection builds a thin current ribbon at the low-lying separator, storing free energy in the coronal field until a sudden localized reconnection episode.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: S-web cell boundaries inside a coronal hole
+    parameters: separator a few Mm above the photosphere, no coronal null
+  quantitative: false
+  hedge: assert
+  statement: For interchange reconnection to occur on S-web boundaries it must in general be separator reconnection; it launches a nonlinear Alfven wave polarized within the separatrix surface.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - '4'
+    region: open field above coronal hole; switchbacks observed in situ
+    parameters: reconnection angle 110 deg at z = 10 Mm
+  quantitative: true
+  hedge: suggest
+  statement: A large reconnection angle produces a nonlinear Alfven wave with an even larger magnetic deflection, large enough to qualify as a switchback; interchange reconnection is a plausible source of switchbacks.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal hole open field
+    parameters: recycling time 1.3 hr; single event extrapolated
+  quantitative: true
+  hedge: possible
+  statement: The nonlinear wave carries mass, momentum and energy upward; averaged over repeated interchange reconnection, mass and energy fluxes are comparable to those of the solar wind, though the estimate is too crude to trust.
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: reconnection site and below
+    parameters: weak field; max temperature 5 MK
+  quantitative: true
+  hedge: assert
+  statement: The downward wave drives a brief cool upflow reminiscent of a spicule; colliding parallel flows form slow-mode shocks heating a central plug to at most 5 MK.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal null domes vs separators in the S-web
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Dome configurations from coronal nulls, though generic, are less likely than separators to produce switchbacks, because spines form sparsely sampled S-web vertices and do not yield large-amplitude waves.
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: S-web boundaries mapped to heliosphere
+    parameters: magnetograph-resolution map; inner-heliosphere probe encounter 10
+  quantitative: true
+  hedge: suggest
+  statement: S-web cell boundaries […]; the footpoint boundary-crossing rate resembles the rate of large deflections.
+evidence:
+- id: E1
+  kind: analysis
+  statement: 'Potential extrapolation of a 216 x 157 Mm magnetogram section: all field open above 18.1 Mm; 53% of negative flux (36% of unsigned) open; open regions cover 12% of photospheric area (14.8% inside the coronal hole, 9.6% outside), expanding by a factor 8.4.'
+  uncertainty: potential field from line-of-sight magnetogram 2 days before perihelion; PFSS boundary matches EUV coronal hole only approximately
+- id: E2
+  kind: analysis
+  statement: Open-flux cell map has 250 cells, mean area 127.0 Mm^2, median 10.0 Mm^2; segment lengths follow p(s) ~ s^-1 to about 50 Mm, median 3.5 Mm, mean 9.9 Mm; high squashing-factor ridges outline the cells.
+  uncertainty: median influenced by minimum resolved size
+- id: E3
+  kind: observation
+  statement: 'In situ field-angle data: switchbacks (alpha > 90 deg for > 2 s) occur in two bursts at 2 and 3 per hour; the mapped footpoint crosses cell boundaries about once per hour (about 9 in 10 hr), every ~10 Mm.'
+  uncertainty: model 2 days prior, crude mapping; spikes not expected to represent actual crossings; statistical comparison only
+- id: E4
+  kind: analysis
+  statement: No coronal null near the studied open/closed boundary; topology shows four domains bounded by two separatrices meeting at a separator. Of 1433 nulls found, 102 lie above 1 Mm and form domes whose spines are S-web vertices occupying far less area than edges.
+  uncertainty: low-lying nulls may be fictitious from noise
+- id: E5
+  kind: simulation
+  statement: Thin flux tube simulation (reconnection at z = 10 Mm, angle 110 deg; closed loop 1.5 MK, open tube 1.0 MK, beta << 1) yields an upward nonlinear Alfven wave keeping its shape after ~225 s to 300 Mm; the bend steepens beyond 110 deg; deflection ranges ~60-130 deg.
+  uncertainty: single run, one parameter set; planar surface
+- id: E6
+  kind: simulation
+  statement: Upward velocity in the bend exceeds the Alfven speed and local escape speed, lying between vA and 2vA as expected for a rotational discontinuity; a ~200 km/s wake follows.
+  uncertainty: pressure term neglected in analytic check
+- id: E7
+  kind: simulation
+  statement: Above 80 Mm the wave carries total energy 2.8e9 erg/Mx (8.7e9 erg/cm^2), with parallel flows about 40%; about 80% of the relaxation energy goes into the wave; center-of-mass speed 540 km/s; escaping mass (one-sixth) reaches ~800 km/s, asymptoting to ~500 km/s.
+  uncertainty: escape estimate ignores continuing tension force
+- id: E8
+  kind: analysis
+  statement: With recycling time 1.3 hr, average fluxes are mass 8.0e-10 g cm^-2 s^-1 (1.2e-10 escaping), momentum 4.4e-2 erg cm^-3, energy 1.7e6 erg cm^-2 s^-1, versus solar wind 2e-10 and 0.7e6.
+  uncertainty: authors state estimates far too crude to place faith in the comparison
+premises:
+- id: P1
+  statement: Large Alfvenic fluctuations that reverse the field direction (switchbacks) with velocity spikes are observed in situ near the Sun, and interchange reconnection has been proposed as their cause.
+  source: external
+- id: P2
+  statement: A web of separatrices and quasi-separatrix layers (S-web) bounds open flux and may host interchange reconnection.
+  source: external
+- id: P3
+  statement: During the studied perihelion the spacecraft was magnetically connected to a low-latitude coronal hole that is the accepted switchback source.
+  source: external
+- id: P4
+  statement: Without reconnection, quasi-static evolution forms a current ribbon at a separator, with free energy growing as convergence proceeds.
+  source: external
+- id: P5
+  statement: The thin flux tube model captures nonlinear shear Alfven waves (rotational discontinuities) and slow shocks and recovers steady Petschek reconnection.
+  source: external
+- id: P6
+  statement: Open-flux recycling time by interchange reconnection is about 1.3 hr for 40% flux balance.
+  source: external
+- id: P7
+  statement: Reference solar wind mass flux 2e-10 g cm^-2 s^-1 and energy flux 0.7e6 erg cm^-2 s^-1.
+  source: external
+- id: P8
+  statement: A prior study of elemental separator reconnection events of the same kind found too little power to explain the wind, possibly due to event-size distribution.
+  source: external
+assumptions:
+- id: A1
+  statement: Potential field extrapolated from a line-of-sight magnetogram (assumed vertical) stands in for a field with a separator current ribbon to estimate post-reconnection displacement.
+- id: A2
+  statement: The reconnected tube evolves within the separatrix surface without coupling to surrounding field; the surface is replaced by a flat plane.
+- id: A3
+  statement: No solar wind in the pre-event open-field equilibrium; static isothermal open tube to 300 Mm.
+- id: A4
+  statement: A single event with one reconnection angle represents repeated events at a mean recycling time.
+- id: A5
+  statement: Statistical properties of the photospheric field persist over the 2 days before perihelion; ballistic back-mapping with 300 km/s and PFSS.
+- id: A6
+  statement: Escaping-mass estimate ignores the continuing tension force.
+reasoning:
+- from:
+  - P4
+  - E4
+  to: C1
+  note: Separator topology plus prior quasi-static theory implies a current ribbon and stored free energy.
+- from:
+  - P2
+  - E4
+  - A1
+  to: C2
+  note: Open-open boundaries and open-closed boundaries are separatrices of opposite sign; their intersection is a separator; potential-field mapping shows displacement parallel to the separatrix, implying a polarized Alfven wave.
+- from:
+  - P1
+  - P5
+  - E5
+  - E6
+  - A2
+  - A3
+  to: C3
+  note: TFT simulation shows a persistent nonlinear wave whose deflection exceeds 90 deg with super-Alfvenic flow.
+- from:
+  - E7
+  - E8
+  - P6
+  - P7
+  - A4
+  - A6
+  to: C4
+  note: Per-flux wave content times field strength divided by recycling time gives fluxes compared with solar wind values.
+- from:
+  - E5
+  to: C5
+  note: Same simulation; downward wave and colliding flows.
+- from:
+  - E4
+  - E2
+  to: C6
+  note: Vertices occupy much less area than edges and spines attract field lines, so no large separation within a surface.
+- from:
+  - P3
+  - E1
+  - E2
+  - E3
+  - A5
+  to: C7
+  note: Statistical comparison of crossing rate with switchback rate.
+predictions:
+- id: F1
+  statement: Switchbacks should occur at S-web cell boundaries, possibly as multiple switchbacks of varying amplitude per boundary, at a rate set by boundary crossings rather than vertex crossings.
+  discriminates:
+  - interchange_reconnection
+  observable: in situ switchback occurrence vs mapped boundary crossings
+- id: F2
+  statement: Reconnection-launched waves are linearly polarized within the separatrix surface, with displacement parallel to the S-web boundary.
+  discriminates:
+  - interchange_reconnection
+  observable: switchback deflection polarization direction
+- id: F3
+  statement: Combining wave angle distributions over a population of reconnection parameters predicts the in situ distribution of deflection angles.
+  discriminates:
+  - interchange_reconnection
+  observable: histogram of field angle to radial
+- id: F4
+  statement: If heliospheric observations are to reveal interchange reconnection, coupling to the surrounding field must not completely dissipate upgoing waves before ~14 solar radii.
+  discriminates:
+  - interchange_reconnection
+  - turbulent_dissipation
+  observable: persistence of large deflections with distance
+diagnostics:
+- id: D1
+  quantity: magnetic field angle relative to radial (switchback deflection)
+  result: roughly exponential histogram for alpha < 90 deg; reversals > 2 s at 2-3 per hour; simulated wave deflection ~60-130 deg
+  discriminates:
+  - interchange_reconnection
+- id: D2
+  quantity: radial velocity enhancement in switchback (velocity spike)
+  result: vertical velocity between vA and 2vA when deflection exceeds 90 deg
+  discriminates:
+  - interchange_reconnection
+limitations:
+- by: author
+  statement: Magnetic modeling not adequate for point-by-point comparison with observations; only statistical comparisons.
+- by: author
+  statement: Potential field used instead of a model with a genuine separator current ribbon.
+- by: author
+  statement: Thin flux tube model neglects coupling to surrounding field, which would broaden, diffuse and dissipate the wave.
+- by: author
+  statement: Single simulation with one parameter set; persistence to 14 solar radii not verified; no solar wind in initial state.
+- by: author
+  statement: Flux estimates too crude; event-size distribution not explored, unlike a prior study that found too little power.
+- by: extractor
+  statement: Switchback comparison rests on one perihelion and a magnetogram from 2 days earlier.
+missing: []
+overflow:
+- field: premises
+  dropped: 1
+  kinds: 'external: prior in situ flux-tube size distribution (median and w^-1) resembling S-web cell sizes'

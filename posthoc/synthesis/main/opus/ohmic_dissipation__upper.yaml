@@ -1,0 +1,117 @@
+arrow: ohmic_dissipation
+band: upper
+sub_questions:
+  - id: Q1
+    question: "existence: does resistive (Joule) dissipation of coronal currents / stressed magnetic free energy convert magnetic energy to heat in the corona (at least in some structures)?"
+  - id: Q2
+    question: "sufficiency (DC variant): does Ohmic dissipation of footpoint-stressed coronal free energy supply enough heat to balance coronal losses (sustain 1-2 MK)?"
+  - id: Q3
+    question: "wave (AC) variant: do resistive/viscous dissipation of Alfven, kink and slow waves (phase mixing, linear damping) deposit enough wave energy as heat in the corona and wind?"
+  - id: Q4
+    question: "channel partition: is the Ohmic (resistive) channel dominant over the viscous channel in coronal dissipation?"
+disagreements:
+  - claims: ["K031dd0324a:C4", "K8b6c89df4b:C3", "K7ddcc63257:C5", "Kad972c7b90:C5"]
+    relation: same_context_conflict
+    note: "All are 3D MHD coronal models with grid-scale/enhanced resistivity; L6 argues such Joule heating is overestimated and not viable unless dissipation is far more volume-filling, while L7 models find it sustains 1 MK open-field and AR loop coronae."
+  - claims: ["Kd074058cbd:C3", "K7ddcc63257:C5"]
+    relation: different_context
+    note: "Magnetofrictional relaxation of a driven force-free quiet-Sun field (no full MHD) vs a radiative MHD open-field budget; different method and structure, both can be right."
+  - claims: ["Kd074058cbd:C3", "K8b6c89df4b:C3", "Kf0613be532:C6"]
+    relation: different_context
+    note: "Quiet-Sun weak-field dissipation falls short, while AR / strong-footpoint-field loops reach 1-2 MK; consistent with a field-strength dependence."
+  - claims: ["K4ee75fd39a:C6", "K8b6c89df4b:C3"]
+    relation: different_context
+    note: "Both show heating is insufficient in weak ambient field and sufficient in strong field; they differ in regime, not in conclusion."
+  - claims: ["K16e3087b72:C1", "Kccf52ade1d:C2"]
+    relation: existence_vs_sufficiency
+    note: "Phase-mixing dissipation occurs and warms the boundary layer (Kccf52ade1d) but is two orders of magnitude below AR losses for the observed spectrum (K16e3087b72)."
+  - claims: ["K16e3087b72:C1", "K333959d996:C2"]
+    relation: existence_vs_sufficiency
+    note: "KHI-assisted dissipation in a prominence thread shows that wave energy is dissipated, not that it balances losses."
+  - claims: ["K16e3087b72:C2", "Kb578142cc8:C3"]
+    relation: different_context
+    note: "AR-loop slow modes from footpoint displacement vs propagating disturbances in the quiet-Sun lower corona; Kb578142cc8 computes flux, not dissipation."
+  - claims: ["Kad59a1b9a7:C4", "Kc80a202e9b:C6"]
+    relation: different_variant
+    note: "Linear viscous damping of Alfven waves vs nonlinear incompressible (numerically dissipated) magnetic dissipation in a wave-driven wind model."
+  - claims: ["Kf1ef36d745:C2", "Kccf52ade1d:C2"]
+    relation: existence_vs_sufficiency
+    note: "Short-timescale driving injects too little energy for AR losses; Kccf52ade1d shows only that some wave energy is dissipated."
+  - claims: ["Kccf52ade1d:C4", "K46dea91724:C4", "K8b6c89df4b:C4", "Kf1ef36d745:C4"]
+    relation: different_variant
+    note: "Viscous possibly more efficient for propagating kink waves in an open tube vs Ohmic dominance for slowly stressed (DC) closed fields."
+  - claims: ["K188c8d64ba:C3", "Kf1ef36d745:C1", "Kf4be55e7c8:C1"]
+    relation: other
+    note: "Observed heating scale height cannot discriminate AC from DC, while idealized models favour DC driving; an observational null versus a model comparison, not opposite conclusions on the same quantity."
+  - claims: ["K1bc808195f:C3", "Kad972c7b90:C5"]
+    relation: different_context
+    note: "Heating falling with height in a mature near-force-free field vs nearly uniform heating along a newly emerging loop."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Rated up for many independent model lines (L1, L2, L4, L5, L7, L10, L12, L14) with different setups that all find current dissipation heating the corona, with explicit energy-term budgets. Rated down for indirectness: resistivity is numerical or strongly enhanced everywhere, so existence in the models is largely built in; no line directly measures coronal Joule heating (K188c8d64ba:C3 is observational but cannot isolate the mechanism)."
+    decisive_claims:
+      - {claim: "K670b96fbf5:C3", why: "Explicit temperature-budget comparison in a current sheet shows eta J^2 dominates the temperature rise while -p div v cools, isolating the Ohmic term."}
+      - {claim: "Kf1ef36d745:C3", why: "Heating tracks the computed j^2 at the arcade base and separatrices in all driver runs; direct spatial diagnostic of resistive dissipation."}
+      - {claim: "K122064657d:C3", why: "Quantified energy partition of driven null-point reconnection with about two-fifths of incoming Poynting flux to Ohmic heat; consistent with steady reconnection theory."}
+      - {claim: "Kfda4efb7ab:C4", why: "Total dissipation is independent of Reynolds number over Re=200-800, indicating the dissipation rate is set by driving rather than the chosen diffusivity, which partly answers the grid-resistivity concern."}
+    outweighed_claims:
+      - {claim: "K031dd0324a:C4", why: "It argues Joule heating is overestimated with up-scaled resistivity, but it rests on one bright-point model and extrapolates to the whole corona; it challenges magnitude more than existence."}
+    would_change_if: "Resolved or kinetic simulations showing that sub-grid current sheets dissipate their energy mainly through non-resistive channels (flows, particles), or observations of current sheets without associated heating."
+    self_confidence: medium
+    self_confidence_reason: "The existence question is clear in models, but whether model-built-in resistivity counts as evidence of real-corona existence is a judgment call."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Sufficient in strong-field, active-region-like models (footpoint flux density above ~200 G, strong ambient field): loops reach 1-2 MK and energy flux ~1e4 W m^-2. Insufficient in weak-field / quiet-Sun setups (magnetofrictional relaxation 6-42% of losses; weak ambient field corona cools). A methodological challenge (L6) questions the magnitude in all grid-resistivity models."
+    evidence_certainty: low
+    certainty_reasons: "Rated up because independent lines (L7, L4, L10, L1) agree on a field-strength dependence and report quantitative comparison with loss requirements. Rated down for indirectness (numerical/enhanced resistivity, idealized boundary drivers), risk of bias from the L6 objection, imprecision of thresholds (single snapshots), and no independent observational test of the predicted heating rates."
+    decisive_claims:
+      - {claim: "K7ddcc63257:C5", why: "Full Poynting-flux budget in an open-field model: 4.3e5 erg cm^-2 s^-1 in, 5.0e5 dissipated, 1 MK corona sustained, outflow comparable to in-situ requirement."}
+      - {claim: "Kad972c7b90:C5", why: "Ohmic heating ~1e-3 W m^-3 implies ~1e4 W m^-2 into the loop, matching AR requirements, with viscous heating two orders smaller."}
+      - {claim: "K4ee75fd39a:C6", why: "Controlled weak vs strong ambient-field runs (different line from L7) show cooling in weak field and ~2 MK in strong field, giving the context split directly."}
+      - {claim: "Kd074058cbd:C3", why: "Quantitative quiet-Sun dissipation 3.1-4.2e4 erg cm^-2 s^-1 vs required 1e5-4.9e5, defining the weak-field side of the split (though with magnetofrictional stand-in dissipation)."}
+      - {claim: "Kf1ef36d745:C1", why: "Long-timescale driving in an independent line injects energy comparable to but slightly below AR requirements, supporting near-sufficiency for DC driving."}
+    outweighed_claims:
+      - {claim: "K031dd0324a:C4", why: "Judges rate it low/very_low; the result (pressure-gradient work dominating) comes from one bright-point configuration with unresolved sheets, and Re-independence of total dissipation (Kfda4efb7ab:C4, K46dea91724:C3) suggests the dissipated amount is set by driving rather than by up-scaled resistivity."}
+      - {claim: "K8b6c89df4b:C3", why: "Supports sufficiency but the 200 G threshold comes from one snapshot with large scatter; used only as context, not as decisive."}
+    would_change_if: "Observational heating-rate or Poynting-flux measurements in AR and quiet-Sun loops compared with the model predictions; or convergence studies at higher Lundquist number showing the dissipated fraction drops."
+    self_confidence: medium
+    self_confidence_reason: "I hesitated between depends_on_context and contested because L6's objection is general, but its content is weaker than the energy budgets it opposes."
+  - sub_question: Q3
+    verdict: refuted
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Applies to resistive/viscous dissipation of observed-amplitude transverse waves via phase mixing and linear damping in the corona. Rated up because two independent lines with different methods agree (L10 3D simulation with observed driver spectrum, L1 linear damping-length theory with several prescriptions, plus L10's driver-timescale comparison). Rated down for idealized loop geometry, realized amplitudes below observed, and indirectness; the nonlinear numerical-dissipation result of L8 leaves the general wave-heating route open."
+    decisive_claims:
+      - {claim: "K16e3087b72:C1", why: "Resistive minus ideal comparison with a driver reproducing the observed AR transverse spectrum and generous anomalous resistivity still gives dissipation ~1% of radiative losses."}
+      - {claim: "Kad59a1b9a7:C4", why: "Viscous damping lengths for 1-min waves exceed the local height by orders of magnitude under three prescriptions, through corona and fast wind."}
+      - {claim: "Kf1ef36d745:C2", why: "Short-timescale (wave-like) driving injects too little energy for AR losses even before dissipation efficiency is considered."}
+    outweighed_claims:
+      - {claim: "Kccf52ade1d:C2", why: "Shows partial dissipation (6000 K rise in 20 min) with numerical dissipation and no separation of adiabatic effects; it addresses existence, not sufficiency."}
+      - {claim: "Kc80a202e9b:C6", why: "Incompressible magnetic dissipation dominates in the wind region, but the mechanism is unidentified and dissipation numerical; it does not show laminar resistive/viscous damping is effective."}
+      - {claim: "K333959d996:C2", why: "Single prominence-thread run where KHI, not resistivity per se, makes the small scales; dissipation not quantified against losses."}
+      - {claim: "Kb578142cc8:C3", why: "Computes acoustic flux exceeding quiet-Sun losses but no dissipation; heating is only possible."}
+      - {claim: "Ka32b7b1937:C4", why: "Conjecture with no dissipation in the model; judges give very_low."}
+      - {claim: "Kebb00690f1:C5", why: "Shows slow waves are damped low (existence of dissipation) but does not assess heating sufficiency."}
+      - {claim: "Kc80a202e9b:C4", why: "Only a possibility, no dissipation diagnostic."}
+      - {claim: "Kf841c34c5d:C5", why: "Ideal MHD with no resistivity; periodic Joule heating at nulls is an extrapolation."}
+    would_change_if: "Simulations with realistic (observed) wave amplitudes, structured and stratified loops, or turbulence-enhanced gradients showing resistive/viscous wave dissipation reaching the loss rate; or measured coronal damping lengths matching such models."
+    self_confidence: medium
+    self_confidence_reason: "The refutation is clear for linear/laminar damping, but the boundary between this arrow and turbulent dissipation makes the scope of the verdict partly a classification choice."
+  - sub_question: Q4
+    verdict: depends_on_context
+    context_split: "Ohmic dominates viscous (factors 5-100) for slowly stressed DC fields in closed arcades, AR loops and emerging loops; for propagating kink waves in open tubes viscous dissipation may be the more efficient channel."
+    evidence_certainty: low
+    certainty_reasons: "Rated up because independent lines (L1, L7, L10) with different configurations directly compute both terms and agree on Ohmic dominance for DC. Rated down because the ratio depends on the chosen Rm/Re (magnetic Prandtl number) in every model, and the counter-indication for waves is a rough correlation with numerical dissipation."
+    decisive_claims:
+      - {claim: "K46dea91724:C4", why: "Directly computed Joule vs viscous dissipation differ by 20-100 across runs."}
+      - {claim: "K8b6c89df4b:C4", why: "Height-resolved volumetric and per-particle comparison shows Ohmic at least 5x viscous above 6 Mm, with viscous peaking only at the TR base."}
+      - {claim: "Kf1ef36d745:C4", why: "Independent line: magnetic perturbation energy far exceeds kinetic energy, so Ohmic heating dominates in all driver runs."}
+    outweighed_claims:
+      - {claim: "Kccf52ade1d:C4", why: "Correlation of temperature rise with vorticity squared under purely numerical dissipation cannot separate channels; it defines the wave-variant side of the split only weakly."}
+    would_change_if: "Runs with realistic (very large) magnetic Prandtl number or explicit coronal transport coefficients showing viscous heating comparable to Ohmic in DC configurations."
+    self_confidence: medium
+    self_confidence_reason: "The DC result is consistent, but the dependence on chosen transport coefficients makes the physical meaning of the ratio uncertain."
+overall_note: "In the upper band, Ohmic dissipation of stressed coronal fields is a well-established model ingredient whose sufficiency depends on field strength (adequate for AR-like strong fields, short for weak/quiet-Sun fields), with a methodological doubt about grid-scale resistivity; laminar resistive/viscous damping of observed-amplitude waves appears too weak. All evidence is simulation or theory without direct measurement of coronal Joule heating."

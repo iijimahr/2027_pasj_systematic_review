@@ -1,0 +1,48 @@
+bibcode: 2018MNRAS.478.1884F
+question: Which of the wave-turbulence-driven (WTD) and reconnection-loop-opening (RLO) mechanisms releases the solar wind from coronal holes, active regions and quiet Sun, judged from helium abundance and alpha-proton speed difference?
+context:
+  phenomenon: nascent solar wind traced back to coronal holes (CH), active regions (AR) and quiet Sun (QS); slow, intermediate and fast wind
+  conditions: WIND in situ data at 1 AU, 2000-2008 (solar cycle 23 MAX, DEC, MIN), hourly averages, two-step ballistic + PFSS back-mapping, ICMEs removed
+alternatives:
+- label: wave-turbulence-driven (WTD) models
+  arrows:
+  - wave_excitation
+  - upward_propagation
+  - turbulent_dissipation
+  - ion_cyclotron_resonance
+  predicted_signature: plasma escapes directly along open field lines; higher AHe (no closed-loop He depletion) and larger vαp (more time for wave acceleration from the chromosphere)
+- label: reconnection-loop-opening (RLO) models
+  arrows:
+  - interchange_reconnection
+  predicted_signature: plasma released by reconnection between open field lines and closed loops; lower and wider-ranging AHe (He depleted in closed loops, more in larger loops) and smaller vαp
+discriminants:
+- quantity: helium abundance AHe
+  kind: observation
+  how_measured: WIND SWE helium/proton density ratio, sorted by source region (EIT 284 Å, MDI) and speed
+  why_it_discriminates: He is depleted in closed loops (FIP/ponderomotive models, Rakowski & Laming 2012, Laming 2017), so wind released from loops has lower AHe than wind from open field.
+- quantity: alpha-proton speed difference normalized by Alfvén speed, vαp/vA
+  kind: observation
+  how_measured: WIND SWE radial speeds and MFI field, vαp = (vra - vrp)/cos θ, θ < 72.5 deg
+  why_it_discriminates: wind escaping along open fields from the chromosphere has more time for wave super-acceleration of He than wind released higher from loops.
+- quantity: bimodal distribution (H av vs L av) in AHe - vαp/vA space by source region and speed
+  kind: observation
+  how_measured: counts inside 50% contours, Figs. 3-6
+  why_it_discriminates: H av is assigned to WTD and L av to RLO; their proportions per source region and speed indicate the relative contribution of each.
+result:
+  favored: 'both work in parallel: WTD dominant in CH and fast wind, RLO dominant in AR/QS and slow wind'
+  disfavored: []
+  strength: suggestive
+  caveats: the link of open-field wind to larger vαp is a speculation needing modeling; vαp altered in transit by instabilities and collisions; back-mapping uncertainties; mapping of H av/L av to WTD/RLO is the authors' suggestion
+  what_would_settle_it: Solar Orbiter measurements close to the Sun (0.285 AU) to reduce back-mapping uncertainties
+evidence:
+- loc: Sect. 1
+  quote_sha256: aa1e9904fb75cdc01417f7a5ad2f30e9071af6e03d8ef041b33a3080206f4db8
+- loc: Sect. 3.1
+  quote_sha256: 327b1156f4e35dbee77d142c3f6b2611f5f22757ba795498f3c08657636d791d
+- loc: Sect. 3.1
+  quote_sha256: 49fbbd4fa32bf430b86563ea0af9df7e47b58f6662e3329550b741253c3e8dc4
+- loc: Sect. 3.2
+  quote_sha256: ac03db1266dc0765b15b42d24cc0f9af4273cc3c877c12856a52f1eab7387306
+- loc: Abstract
+  quote_sha256: a79d9868fc33e3b49f00c6df4643d0df09bb81f5d545b6f6f39dc0922e4c1dc3
+note: 'Conclusion is coexistence, not exclusion: no alternative is ruled out. Intermediate wind (400-500 km/s) shows both mechanisms.'

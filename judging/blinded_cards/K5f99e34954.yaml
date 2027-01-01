@@ -1,0 +1,172 @@
+blind_id: K5f99e34954
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: upward_propagation
+    to: ion_cyclotron_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal funnel in open coronal hole (z ~ 2.5-14 Mm)
+    parameters: cold three-fluid e-p-He2+ plasma, n_alpha = 0.1 n_p, initial k0 = 0.2 (k0 < 1)
+  quantitative: true
+  hedge: assert
+  statement: The second ion-cyclotron mode (introduced by alpha particles) is well guided along the funnel field lines regardless of initial propagation angle, so its energy can be carried to the outer corona along open field lines.
+- id: C2
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: upward_propagation
+    to: ion_cyclotron_wave@corona
+  - from: fast_wave@corona
+    arrow: upward_propagation
+    to: fast_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: coronal funnel
+    parameters: same as C1
+  quantitative: true
+  hedge: assert
+  statement: The first ion-cyclotron mode and the fast mode are unguided, propagating nearly isotropically on straight ray paths, with group-velocity deviation from the field of up to about 40-70 degrees.
+- id: C3
+  process:
+  - from: fast_wave@corona
+    arrow: mode_conversion
+    to: ion_cyclotron_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: funnel location x=7.5 Mm, z=2.5 Mm (field inclination ~79 deg)
+    parameters: three-fluid; crossover at omega/Omega_p ~ 0.612, k V_Ap/Omega_p ~ 0.5
+  quantitative: true
+  hedge: assert
+  statement: 'Adding alpha particles strongly modifies dispersion: a fast-mode cutoff appears near 0.583 proton cyclotron frequency, and the fast mode couples and converts with an ion-cyclotron mode at the crossover frequency near 0.612.'
+- id: C4
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal funnel / open corona
+    parameters: near resonances omega = Omega_p and Omega_alpha
+  quantitative: false
+  hedge: possible
+  statement: Wave property variation in the non-uniform funnel, and especially possible absorption and dissipation near minor heavy-ion resonance frequencies, might play a role in coronal heating.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Local dispersion relation: two-fluid model gives ion-cyclotron and fast modes; three-fluid model gives two ion-cyclotron modes and fast mode, with resonances at the proton and alpha cyclotron frequencies (Omega_alpha = Omega_p/2).'
+  uncertainty: Cold, linear, collisionless; single location in funnel.
+- id: E2
+  kind: theory
+  statement: Fast-mode cutoff at omega/Omega_p ~ 0.583 and crossover at ~ 0.612 agree with known analytic relations.
+  uncertainty: Agreement with analytic formulas is the only check stated.
+- id: E3
+  kind: theory
+  statement: 'Local properties at theta = 50 deg: IC2 group velocity nearly parallel to field (|psi| up to ~8 deg), partially electrostatic (0.23-0.33); IC1 oblique (|psi| ~20 deg at small k); fast mode 10-19 deg.'
+  uncertainty: Single propagation angle shown.
+- id: E4
+  kind: simulation
+  statement: 'Ray tracing from z0 = 2.5 Mm with initial angles 20-80 deg: IC2 rays follow field lines with maximum deviation ~6.5 deg in 3-5 Mm and ~0 above; IC1 deviates -50 to 70 deg, fast mode -40 to 60 deg.'
+  uncertainty: Results shown for k0 = 0.2; stated valid for all k0 < 1.
+- id: E5
+  kind: simulation
+  statement: Phase and group velocity, polarization and electrostatic fraction vary significantly with height along ray paths, showing the importance of medium non-uniformity.
+  uncertainty: Qualitative statement of variation.
+premises:
+- id: P1
+  statement: UV spectroscopy of coronal holes shows heavy ions hotter than protons by more than the mass ratio and strongly anisotropic, indicating ion-cyclotron resonant heating.
+  source: external
+- id: P2
+  statement: Ion-cyclotron waves may be generated in the lower corona by small-scale reconnection, by plasma micro-instabilities, or by turbulent cascade of low-frequency MHD waves.
+  source: external
+- id: P3
+  statement: Prior multi-ion linear mode analysis was limited to uniform background plasma.
+  source: external
+- id: P4
+  statement: Background density/temperature from standard chromospheric and lower-corona models; 2D potential-field funnel model for the magnetic field.
+  source: external
+- id: P5
+  statement: Ray tracing in WKB approximation uses Hamiltonian equations of motion for frequency, wave vector and position.
+  source: general
+assumptions:
+- id: A1
+  statement: Cold, collisionless multi-fluid plasma with electrons, protons and alpha particles (n_alpha = 0.1 n_p), electron inertia neglected.
+- id: A2
+  statement: Linear small perturbations, no background flow, no ambient electric field, quasi-neutrality.
+- id: A3
+  statement: WKB approximation with Hermitian dielectric tensor (no damping in ray equations) and stationary background.
+- id: A4
+  statement: Waves launched at x=7.5 Mm, z=2.5 Mm, a boundary between open and closed field where small-scale reconnection could generate ion-cyclotron waves.
+reasoning:
+- from:
+  - A1
+  - A2
+  - A4
+  - P4
+  - E3
+  - E4
+  to: C1
+  note: Group-velocity anisotropy and ray paths show IC2 energy flows along field lines; in open funnel this implies transport to outer corona.
+- from:
+  - E3
+  - E4
+  to: C2
+  note: Ray paths of IC1 and fast mode do not follow field; group velocity is nearly isotropic.
+- from:
+  - E1
+  - E2
+  - A1
+  to: C3
+  note: Three-fluid dispersion relation solved numerically; cutoff and crossover confirmed by analytic formulas.
+- from:
+  - P1
+  - P2
+  - E1
+  - E5
+  to: C4
+  note: Resonances at ion cyclotron frequencies plus non-uniformity suggest absorption could heat; not computed (cold, Hermitian model).
+predictions: []
+diagnostics:
+- id: D1
+  quantity: Ion temperature ratio and temperature anisotropy (Ti/Tp > mi/mp)
+  result: Cited observational motivation for ion-cyclotron resonant heating; not measured here
+  discriminates:
+  - ion_cyclotron_resonance
+- id: D2
+  quantity: Wave polarization (helicity) of IC and fast modes
+  result: IC2 elliptically polarized (0.1<|helicity|<0.4) and quasi-electrostatic during parallel propagation; IC1 right-handed, fast left-handed elliptical
+  discriminates:
+  - ion_cyclotron_resonance
+  - mode_conversion
+limitations:
+- by: author
+  statement: Absorption and dissipation near resonances only described as possible; not computed.
+- by: extractor
+  statement: Cold, linear, Hermitian model cannot compute damping or heating rates; no wave energy flux or amplitude given.
+- by: extractor
+  statement: Ray tracing covers only up to ~14 Mm; transport to outer corona is extrapolated.
+- by: extractor
+  statement: Wave source (reconnection etc.) is assumed, not modeled.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

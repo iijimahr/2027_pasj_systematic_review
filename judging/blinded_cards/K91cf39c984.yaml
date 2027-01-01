@@ -1,0 +1,269 @@
+blind_id: K91cf39c984
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@corona
+    arrow: wave_excitation
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: upward_propagation
+    to: slow_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open magnetic flux tubes (coronal holes), coronal base heating at 1.2 Rsun
+    parameters: Gaussian heating, 12 min duration, width 0.01 Rsun; domain to ~30 Rsun
+  quantitative: true
+  hedge: assert
+  statement: Transient compact heating at the base of open flux tubes acts as a pressure pulse that launches compression fronts propagating outward as slow-mode waves to tens of solar radii, raising local density by up to 50 % at 5 Rsun.
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  - from: thermal_energy@transition_region
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - 3b
+    region: open flux tubes
+    parameters: single 12 min event; recovery > 30 h
+  quantitative: true
+  hedge: assert
+  statement: Downward conductive heat flux perturbs the transition region and drives chromospheric evaporation lasting much longer than the heating, gradually mass-loading the wind and making it denser and slower; recovery after one event can exceed 30 hours.
+- id: C3
+  process:
+  - from: slow_wave@corona
+    arrow: wave_reflection
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: wave_excitation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open flux tubes; more prominent in fast-wind regions
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: The downward compression front is partly reflected at the transition region and partly crosses into the chromosphere, exciting resonant chromospheric oscillations that launch long-lasting small-amplitude secondary slow-mode waves upward.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: wave_excitation
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: upward_propagation
+    to: slow_wave@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: whole open corona, 3D PFSS-based ensemble; white-light field of view 5-15 Rsun
+    parameters: recurrence ~30 h per tube, duration ~12 min, random phase; ~550 bright points per day on disk
+  quantitative: true
+  hedge: suggest
+  statement: Transient heating with bright-point statistics at the base of thousands of open flux tubes yields ubiquitous outflowing density structures; a significant part of the ubiquitous white-light brightness variability could originate in bright-point heating.
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole plumes
+    parameters: periodic heating; mean density saturates on timescale set by period vs evaporation duration
+  quantitative: false
+  hedge: possible
+  statement: Periodic short and intense heating leads to a sustained enhancement of mean plasma density, which could contribute to the development of coronal plumes.
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: wave_excitation
+    to: slow_wave@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: 1D radial flux tube
+    parameters: deposition height 1.2-1.5 Rsun; T peak at 1.4 Rsun
+  quantitative: true
+  hedge: suggest
+  statement: Depositing the same energy higher (lower density) gives larger outer-corona density contrast; above the temperature peak less heat is conducted downward and the low-corona enhancement is milder. Longer events raise contrast until saturation; heating width matters little.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Reference 1D wind: terminal speed ~550 km/s, transition region at 1.008 Rsun, temperature peak at 1.4 Rsun, sonic point at 2.48 Rsun.'
+  uncertainty: relaxed for >300 h to stationary state
+- id: E2
+  kind: simulation
+  statement: 'Single 12-min event: compression front forms above 1.2 Rsun, travels at sound speed in the plasma frame, followed by weaker rarefaction; temperature enhancement spreads much faster by conduction; upward front leaves domain after ~10 h.'
+  uncertainty: 1D idealized radial tube
+- id: E3
+  kind: simulation
+  statement: Compressive wave raises local density by up to 50 % at 5 Rsun; the wave expands beyond 30 Rsun and the enhancement decreases further out.
+  uncertainty: for heating rates with bright-point-like statistics
+- id: E4
+  kind: simulation
+  statement: Periodic events (1 h period) pile up compression fronts and raise mean density until saturation; steady heating of equal rate gives similar mean profiles; fronts coalesce in the high corona for short periods.
+  uncertainty: one of several runs shown
+- id: E5
+  kind: simulation
+  statement: 'Parametric study: outer-corona density contrast increases with deposition height; trend reverses in low corona for deposition above ~1.4 Rsun; longer duration raises contrast; width irrelevant at fixed total heat.'
+  uncertainty: heating can shift the temperature peak; caution in generalizing
+- id: E6
+  kind: simulation
+  statement: '3D ensemble on extrapolated field: compression front is strongly anisotropic, faster in fast-wind regions, amplitude inversely related to background density; some streams show ray-like mass loading.'
+  uncertainty: potential-field extrapolation; plane-of-sky slices
+- id: E7
+  kind: simulation
+  statement: Random recurrent heating (~30 h recurrence, ~12 min duration per tube) gives ubiquitous compact density fluctuations, more prevalent in faster, less dense wind; synthetic coronagraph base-difference shows brightness increases up to ~11 % of the mean background.
+  uncertainty: simplified statistics; only open tubes
+- id: E8
+  kind: analysis
+  statement: With ~550 bright points per day on the disk (~0.02 per square degree per day), about 1.6 bright points per degree of position angle are expected in the coronagraph-sensitive region, giving an apparent periodicity of ~15 h.
+  uncertainty: simple extrapolation assuming uniform spread
+premises:
+- id: P1
+  statement: High-cadence white-light observations near solar maximum showed ubiquitous outflowing density structures at all latitudes between 5 and 15 Rsun, possibly up to ten times the average density.
+  source: external
+- id: P2
+  statement: Large density structures (blobs) form by reconnection near streamer tips at 3-5 Rsun, but ubiquitous small-scale variability is unlikely to arise only there.
+  source: external
+- id: P3
+  statement: Coronal bright points are localized EUV/X-ray brightenings, hot loops (log T ~6.2), often the source of coronal jets that join coronal-hole outflow; they occur at plume footpoints.
+  source: external
+- id: P4
+  statement: 'Bright-point statistics for the period: ~550 per day on the visible disk, mean duration ~12 min.'
+  source: external
+- id: P5
+  statement: Bright points involve magnetic reconnection with the open field, e.g. flux emerging into unipolar coronal-hole field.
+  source: external
+- id: P6
+  statement: Thermal conduction is the fastest energy transport at coronal temperatures.
+  source: general
+assumptions:
+- id: A1
+  statement: 1D field-aligned hydrodynamic wind along each flux tube with conduction, radiative losses and a prescribed heating function (no explicit dissipation physics).
+- id: A2
+  statement: Part of the bright-point heating occurs at the coronal base of open field lines that channel the wind; modelled as a Gaussian heat source at 1.2 Rsun, not at or below the transition region.
+- id: A3
+  statement: Magnetic geometry from potential-field source-surface extrapolation of a synoptic magnetogram; only open flux tubes.
+- id: A4
+  statement: No magnetic reconfiguration or cross-field propagation; energy carried only along the field (sound/slow waves, conduction, advection), neglecting kink/fast modes.
+- id: A5
+  statement: Heating duration and recurrence drawn uniformly around 12 min and ~30 h per tube with random phase.
+reasoning:
+- from:
+  - A1
+  - A2
+  - E2
+  - E3
+  - P6
+  to: C1
+  note: Pressure pulse from heating launches slow-mode compression fronts along open tubes.
+- from:
+  - A1
+  - E2
+  - P6
+  to: C2
+  note: Downward conduction drives evaporation and prolonged mass-flux increase.
+- from:
+  - A1
+  - E2
+  - E6
+  to: C3
+  note: Downward front interacts with TR and chromosphere; secondary slow modes seen in 1D and 3D.
+- from:
+  - P1
+  - P3
+  - P4
+  - P5
+  - A2
+  - A3
+  - A5
+  - E6
+  - E7
+  - E8
+  to: C4
+  note: Synthetic white-light images from 3D ensemble reproduce shape and magnitude of observed ubiquitous fluctuations.
+- from:
+  - E4
+  - P3
+  to: C5
+  note: Periodic heating raises mean density, consistent with plume-footpoint bright points.
+- from:
+  - E5
+  - E1
+  to: C6
+  note: Parametric runs relative to TR, temperature peak and sonic point positions.
+predictions:
+- id: F1
+  statement: Compact density structures in the high corona require heating events with recurrence times of at least a few hours; shorter periods merge into a general density enhancement.
+  discriminates:
+  - wave_excitation
+  - chromospheric_evaporation
+  observable: white-light density structure size/recurrence
+- id: F2
+  statement: Brightness variations from base heating should stand out particularly in high-speed, lower-density streams.
+  discriminates:
+  - upward_propagation
+  observable: white-light fluctuation amplitude vs wind type
+diagnostics:
+- id: D1
+  quantity: White-light (Thomson-scattered) brightness fluctuations
+  result: synthetic base difference up to ~11 % of background, ubiquitous at all position angles on hour timescales, consistent with observed
+  discriminates:
+  - wave_excitation
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: Simplified bright-point statistics; detailed heating amplitude-frequency statistics and temporal profiles left for future work.
+- by: author
+  statement: Only open flux tubes, while not all bright points lie under coronal holes, so the number of density variations may be overestimated.
+- by: author
+  statement: Reconnection heating may be weaker and shorter than imposed.
+- by: author
+  statement: No magnetic reconfiguration, no cross-field propagation, kink/fast modes neglected.
+- by: author
+  statement: Heating deposited at or below the transition region excluded.
+- by: extractor
+  statement: Heating is prescribed; the paper does not test any heating mechanism itself, only consequences of transient heating.
+missing: []
+overflow: []

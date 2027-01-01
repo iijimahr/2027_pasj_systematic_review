@@ -1,0 +1,420 @@
+schema_version: '0.2'
+card_id: 2023ApJ...955...68C
+variant: heavy
+paper_type:
+- theory
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_reflection
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_cascade
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: corona and solar wind with density fluctuations
+    parameters: delta rho/rho0 >~ 0.1, sharp interfaces, N effective interfaces
+  quantitative: true
+  hedge: possible
+  statement: Linear reflection of Alfven waves at multiple sharp density interfaces can enhance the inward-to-outward Elsasser ratio to order 0.1 or more when density fluctuations exceed 0.1, explaining enhanced reflection in turbulence simulations.
+  loc:
+    sec: 3; 5
+    fig: '3'
+    eq: 12-16
+    page: 4-5; 13
+  quote_sha256: bf609233cdd00384e3da2729e0b8c551d70e41e04ec3c0b87cc510dde43f3cc2
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: extended corona and solar wind
+    parameters: Z-/Z+ >~ 0.1
+  quantitative: false
+  hedge: suggest
+  statement: Incompressible reflection-driven turbulence alone (Z-/Z+ up to ~0.01) may be insufficient, but density-fluctuation-enhanced reflection makes sufficient turbulent heating and wind acceleration much more likely.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: bbc268727a1bde89c9cf5520ae6d7175b5f98be209410b00d939f159002be455
+- id: C3
+  process:
+  - from: alfven_wave@transition_region
+    arrow: mode_conversion
+    to: fast_wave@transition_region
+  - from: alfven_wave@transition_region
+    arrow: mode_conversion
+    to: slow_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sharp transition region threaded by magnetic carpet (quiet Sun to coronal hole)
+    parameters: density jump 30, B0 0.1-1000 G, 5-min period
+  quantitative: true
+  hedge: suggest
+  statement: Inclined, complex magnetic-carpet fields at the sharp transition region let upward Alfven waves convert a non-negligible fraction of energy into upward and downward fast and slow magnetosonic waves.
+  loc:
+    sec: 4.2; 5
+    fig: 5, 6, 7
+    eq: '19'
+    page: 8-9; 13
+  quote_sha256: bed5680255d99f2af2e4cbd77b85ec8ae11fe33cdca59bd64036ecacece1cf2e
+- id: C4
+  process:
+  - from: fast_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  - from: slow_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: narrow region around the transition region
+    parameters: B0 >~ 3 G dominated by downward fast waves; weaker fields by slow waves; Fz,A = 3 kW m^-2
+  quantitative: true
+  hedge: suggest
+  statement: The newly produced magnetosonic waves damp efficiently near the transition region, giving a narrow heating peak about 5 times (up to about 25 times for parallel wavenumbers) the Alfvenic turbulent heating.
+  loc:
+    sec: '4.4'
+    fig: 9, 10
+    eq: 20-23, 26
+    page: 11-12
+  quote_sha256: e42f58cf71b947e5e07850c4b867c016fddc21429e071d6abcffde86ffc9ed2b
+- id: C5
+  process:
+  - from: alfven_wave@transition_region
+    arrow: mode_conversion
+    to: fast_wave@transition_region
+  - from: fast_wave@transition_region
+    arrow: ion_neutral_damping
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coronal base / transition region
+    parameters: not self-consistent
+  quantitative: false
+  hedge: possible
+  statement: This localized heating is unlikely to dominate chromospheric or coronal heating but may explain why earlier models needed an ad hoc heat source at the coronal base and placed the transition region too high.
+  loc:
+    sec: 4.4; 5
+    fig: ''
+    eq: ''
+    page: 11; 13
+  quote_sha256: c94c31430c8f47b5232b1cc212a7079e46bd0f1e9d94da42c4f8c978a4a9e498
+evidence:
+- id: E1
+  kind: theory
+  statement: Corrected the normal Alfven-wave energy flux expression of a foundational sharp-interface model so that total flux is conserved; single-interface Alfven reflection R = ((1-Delta)/(1+Delta))^2, N interfaces R_N = N R1/(1+(N-1)R1).
+  uncertainty: Valid for interfaces sharp relative to wavelengths and spaced at least one wavelength apart.
+  loc:
+    sec: 2; 3.1-3.2
+    fig: '2'
+    eq: 5, 8, 12
+    page: 3-4
+  quote_sha256: f21cf33200bd0573e10819eeaf1730d4c875468be719b8266d4a3ea6391c24a6
+- id: E2
+  kind: analysis
+  statement: 'Comparison with Elsasser ratios and density fluctuations extracted from five published turbulence simulations: best-fit effective N = 1.32 for incompressible-Alfvenic runs; N about 77, 21.5 and 3.4 for runs with nonlinear compressive fluctuations.'
+  uncertainty: Some degree of agreement; chi^2 fit allowing non-integer N; no other significant correlations found.
+  loc:
+    sec: '3.3'
+    fig: '3'
+    eq: '17'
+    page: '5'
+  quote_sha256: 165e9bb08bae019a1f4cdf470a47bb3001bd3e0b8d519c592e11451e7377d188
+- id: E3
+  kind: simulation
+  statement: Monte Carlo magnetic-carpet models (11 flux-imbalance values, 500,000 samples each) give median field inclination at the transition region of 61-71 deg from vertical, slightly biased to horizontal.
+  uncertainty: Large standard deviations; parameters may need updating with recent high-resolution data.
+  loc:
+    sec: '4.1'
+    fig: '4'
+    eq: ''
+    page: '6'
+  quote_sha256: 8ab9cf407fb6b2ed75a78b11555926fe3d45d29932d236f4be1da39a70ecafcc
+- id: E4
+  kind: simulation
+  statement: 'For B0 = 10 G, imbalance 0.7, isotropic wavenumbers (30,000 trials): about two-thirds of trials match the analytic Alfven reflection within 10%; median non-Alfvenic flux fraction is 0.00081 but sometimes reaches order unity.'
+  uncertainty: Ensemble means used as proxy for averaging over unresolved scales.
+  loc:
+    sec: '4.2'
+    fig: '5'
+    eq: '19'
+    page: '8'
+  quote_sha256: edb856ff06fb01cb5da13c568e8b7f775ef7bbebde86ac89cdc1e3c8e8f49584
+- id: E5
+  kind: simulation
+  statement: Strong fields (low beta) favor Alfven-to-fast coupling, weak fields favor slow; fast-mode reflection exceeds transmission by about 10; mean coefficients change little between quiet Sun and coronal-hole imbalance.
+  uncertainty: Other regional differences (TR height, density, temperature) not included.
+  loc:
+    sec: '4.2'
+    fig: 6, 7
+    eq: ''
+    page: '9'
+  quote_sha256: 64fa72cc001c2fe02bd46f3728d4a6b42850ca5b73f96fa8a5fc9b3ebd28fbb4
+- id: E6
+  kind: simulation
+  statement: Wave-action integration with collisional damping (viscous, Ohmic with Pedersen enhancement, conductive) shows upward slow waves strongly damped in the corona and downward fast waves weakly damped (to 0.98) but dominating the heating bump due to large amplitude.
+  uncertainty: Single monochromatic 5-min frequency; heating scales with omega^2.
+  loc:
+    sec: 4.3-4.4
+    fig: 8, 9
+    eq: 20-22
+    page: 10-11
+  quote_sha256: 44a8d21611e37503c6f6f0b77655b87137e09ddff8bab3af98912a7d49ad79f8
+- id: E7
+  kind: analysis
+  statement: Peak heating from fast waves scales as Fz,A <R_FA> / lambda_eff (5 min / P)^2 with lambda_eff = 0.034 Rsun; Model S raises the peak to about 25 times background turbulent heating.
+  uncertainty: lambda_eff depends on background model.
+  loc:
+    sec: '4.4'
+    fig: '10'
+    eq: '26'
+    page: 12-13
+  quote_sha256: eb0087476f428801b247e8bd153971eb92c20f149163c183ec5545df79609190
+- id: E8
+  kind: simulation
+  statement: Self-consistent model Alfven amplitudes of about 50 km/s in the low corona correspond to nonthermal line widths about 35 km/s, agreeing with off-limb measurements.
+  uncertainty: Not stated.
+  loc:
+    sec: '4.4'
+    fig: '9'
+    eq: ''
+    page: '11'
+  quote_sha256: 9ce49ef2e0b2e62a07751c1dc40be2aec79f1f2c8e62d3d23908559fac80757a
+premises:
+- id: P1
+  statement: Waves and turbulence are believed to supply at least part of the energy for coronal heating and solar wind acceleration.
+  source: external
+  card_ref: null
+  loc:
+    sec: Abstract; 1
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 83a3605acab2db76181a6f01c5895ccac0ec3b84de826bd325864cd692b7b81f
+- id: P2
+  statement: Turbulence simulations show more Alfven-wave reflection when density fluctuations are stronger.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 80b5f895f1598ac412a48134a9584e259967783cd4ec585916b0be1fb09ebe28
+- id: P3
+  statement: Observed density fluctuations in corona and solar wind exceed 0.1 of the mean.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: bbe05ec029d7b450abdfd46536977faa356e0f1f9954fcb080f73d3babe01f88
+- id: P4
+  statement: Several wind and spicule models required an additional ad hoc localized heat source near the coronal base.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 4c4bd3428a004f83ae553164be1255c2625727e8e32d86ac337028fd950418a7
+- id: P5
+  statement: Upward Alfven-wave energy flux at the transition region is constrained to roughly 3-6 kW m^-2.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 74f057c37290a52d3ca6639c96a611e05e605bd02cb3e183cca428d1d80bf914
+- id: P6
+  statement: Partial ionization adds resistivity via Pedersen currents, strongly enhancing damping in the upper chromosphere; slow and fast waves damp faster than Alfven waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.3'
+    fig: '8'
+    eq: 21-22
+    page: '10'
+  quote_sha256: 9895deb9d3eeac937d2848fc33c1c61b28c1d4eea2fbcc63c819740dbf9bdc16
+- id: P7
+  statement: Turbulent eddies decay over one to a few wavelengths, so a wave packet may interact with only one or two interfaces.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: c0c7f22b1f261e6f3da33085b17161837c3117e34270695943cf1e2f1d6721dc
+assumptions:
+- id: A1
+  statement: Planar infinitely thin interfaces with constant field and gas pressure across them; ideal linear MHD.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '1'
+    page: '2'
+  quote_sha256: ffacb1bc3aab7fc441b610cf4119caceb3264d91bf31d6a54cef2ef4476c4248
+- id: A2
+  statement: Only the lowest steep part of the transition region is treated as the interface, with density/temperature jump 30.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: '18'
+    page: '7'
+  quote_sha256: ebafde8718c6a8d319fb1ac48abd124fcc656438412e5106b64c0f97e2b5420d
+- id: A3
+  statement: Only Alfven waves incident from below; incident flux 3 kW m^-2; single 5-min frequency.
+  loc:
+    sec: 4.3; 5
+    fig: ''
+    eq: ''
+    page: 11; 13
+  quote_sha256: 7d601f5fc7ba520bd53e6909f54e64a18b2cd789ec241610493d1cf3fae06a33
+- id: A4
+  statement: Field-direction distributions from a Monte Carlo flux-transport and potential-field model; three wavenumber anisotropy models (isotropic, slab, transverse).
+  loc:
+    sec: '4.1'
+    fig: '4'
+    eq: ''
+    page: 6-7
+  quote_sha256: 9b9c28fb11f023d8230e062e340ca0fe6ce47ec9b6244b48cc6e5b250b16a6a1
+- id: A5
+  statement: Density fluctuations represented as a series of identical sharp jumps with shape factor s = 1.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: 13-14
+    page: '4'
+  quote_sha256: c297e9e007f3199a1a7c9b287e2f9856b4a2c7c72030d923122ca2b27326ac08
+- id: A6
+  statement: Heating computed on a fixed coronal-hole background model without feedback; hydrogen-only ionization equilibrium.
+  loc:
+    sec: 4.4; 5
+    fig: ''
+    eq: ''
+    page: 11; 13
+  quote_sha256: a86c2e820a3c9e16402dec5b305f75864e75b40b1af0559a6f884017d2301b1d
+reasoning:
+- from:
+  - E1
+  - E2
+  - A5
+  - P2
+  - P7
+  to: C1
+  note: Analytic multi-interface reflection fitted to published simulation data.
+- from:
+  - C1
+  - P3
+  to: C2
+  note: Observed density fluctuation levels imply enhanced Elsasser imbalance sufficient for turbulent heating.
+- from:
+  - E3
+  - E4
+  - E5
+  - A1
+  - A2
+  - A4
+  to: C3
+  note: Realistic inclined fields at the TR enable Alfven-to-magnetosonic coupling.
+- from:
+  - E6
+  - E7
+  - P5
+  - P6
+  - A3
+  - A6
+  to: C4
+  note: Wave-action integration with collisional damping yields localized heating peak.
+- from:
+  - C4
+  - P4
+  to: C5
+  note: Heating peak located where earlier models required ad hoc heating.
+predictions:
+- id: F1
+  statement: A floor in density fluctuation amplitude implies a floor in solar-wind Elsasser imbalance ratio.
+  discriminates:
+  - wave_reflection
+  observable: Z-/Z+ vs delta rho/rho0
+- id: F2
+  statement: Including the localized heating in energy balance should lower the transition region height toward observationally guided models.
+  discriminates:
+  - mode_conversion
+  observable: transition region height
+- id: F3
+  statement: Total heating is dominated by low frequencies if the wave flux spectral index n > 3, high frequencies if n < 3.
+  discriminates: []
+  observable: wave power spectrum slope
+diagnostics:
+- id: D1
+  quantity: Elsasser imbalance ratio Z-/Z+
+  result: Tracks rms density fluctuation; enhanced to >~ 0.1 by density fluctuations
+  discriminates:
+  - wave_reflection
+  loc:
+    sec: 3.3; 5
+    fig: '3'
+    eq: '16'
+    page: 4-5
+  quote_sha256: 44ee37605a85e928ed82580ca66c8518656e61e04a9ef74177c84a23cc7f146f
+- id: D2
+  quantity: Nonthermal line width
+  result: About 35 km/s from model Alfven amplitudes, consistent with off-limb data
+  discriminates: []
+  loc:
+    sec: '4.4'
+    fig: '9'
+    eq: ''
+    page: '11'
+  quote_sha256: ce7da98d6e67f9af75c953cad9fde6e1b53dc26f912c6f176f5efd785e8af9d7
+limitations:
+- by: author
+  statement: Transition-region heating bump is not from a fully self-consistent simulation.
+- by: author
+  statement: Needs realistic self-consistent field geometries, corrugated transition region, and open/closed separation.
+- by: author
+  statement: Incident waves may already be turbulent, requiring anisotropic wavenumber distributions.
+- by: author
+  statement: 'Dissipation physics simplified: other ion-neutral channels, non-Maxwellian transport, non-equilibrium ionization omitted.'
+- by: author
+  statement: Only upward Alfven waves considered; upward magnetosonic and downward coronal waves ignored.
+- by: author
+  statement: Finite number of effective interfaces between Sun and radius r; large fitted N may be unrealistic.
+- by: extractor
+  statement: Multi-interface model compared only with simulation outputs, not observations of Elsasser ratios.
+missing: []
+overflow: []

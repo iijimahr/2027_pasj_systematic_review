@@ -1,0 +1,208 @@
+blind_id: K57673b233b
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: weak active region / plage, network and pores
+    parameters: 50 shock locations, flux difference between log tau500 = -5.5 and -4.5
+  quantitative: true
+  hedge: suggest
+  statement: Chromospheric shock waves deposit energy into the chromosphere; in certain cases the deposited flux is comparable to chromospheric radiative losses.
+- id: C2
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: same region
+    parameters: energy balance of the chromosphere
+  quantitative: false
+  hedge: suggest
+  statement: Shock wave energy alone does not appear sufficient to balance chromospheric losses; other supplementary energy sources must also act.
+- id: C3
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: upward_propagation
+    to: acoustic_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: locations under the UV spectrograph slit
+    parameters: 5 representative locations (g)-(k)
+  quantitative: false
+  hedge: assert
+  statement: Shock waves formed in the chromosphere propagate upward at least to the transition region, shown by sawtooth signatures in transition-region lines.
+- id: C4
+  process:
+  - from: acoustic_wave@transition_region
+    arrow: upward_propagation
+    to: acoustic_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: low corona near loop footpoints
+    parameters: ~3 mHz dominant power
+  quantitative: false
+  hedge: suggest
+  statement: The shocks may extend beyond the transition region into low coronal passbands, as chromospheric, transition-region and coronal light curves correlate; some ~3.5 mHz coronal intensity oscillations may be their manifestations.
+- id: C5
+  process:
+  - from: acoustic_wave@transition_region
+    arrow: wave_reflection
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@transition_region
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: cases with blurred TR signature
+  quantitative: false
+  hedge: possible
+  statement: Where shock signatures blur in transition-region lines, partial reflection due to rising sound speed and dissipation by thermal conduction may reduce the amplitude; no definitive conclusion.
+evidence:
+- id: E1
+  kind: observation
+  statement: Recurrent sawtooth patterns in wavelength-time plots of H-alpha and Ca II 8542 line profiles at many locations; visible also in Stokes V where photospheric field exceeds 100 G, absent in Stokes V for weak (<30 G) fields.
+  uncertainty: Six representative locations shown; selection by eye
+- id: E2
+  kind: analysis
+  statement: 'Histograms of 50 clean shock locations: most have mean photospheric field 0-400 G and inclinations around 50 degrees, compared with all pixels in the field of view.'
+  uncertainty: Diffuse or short-lived shock locations excluded; inclusion could alter histograms
+- id: E3
+  kind: observation
+  statement: At 5 locations under the slit, sawtooth signatures appear in Ca II 8542, Mg II k, C II 1336 and Si IV 1394/1403 lines; in some cases TR signature is blurred and not one-to-one.
+  uncertainty: Not one-to-one correspondence of individual shocks in TR lines
+- id: E4
+  kind: analysis
+  statement: Light curves from chromosphere, upper chromosphere, transition region and an EUV coronal channel at the same locations correlate; power spectra peak around 3 mHz for most pixels (3 + 15 locations).
+  uncertainty: Different cadences; out-of-phase behaviour and deviations in correlation and peak power noted
+- id: E5
+  kind: analysis
+  statement: Deposited shock flux, defined as difference of acoustic energy flux between two chromospheric heights, computed from non-LTE inversion (velocity, pressure, density) at 50 shock locations and shown as a histogram.
+  uncertainty: Uncertainties of deposited flux not computed (pressure and density errors unavailable); transfer function set to 1, so flux could be higher
+premises:
+- id: P1
+  statement: Sawtooth patterns in wavelength-time plots of chromospheric lines are an observational signature of shock waves.
+  source: external
+- id: P2
+  statement: Waves originate from convective motions in or below the photosphere and steepen into shocks as density decreases with height.
+  source: external
+- id: P3
+  statement: Chromospheric radiative losses are 1e6-1e7 erg cm^-2 s^-1, versus 1e4-1e6 for the corona.
+  source: external
+- id: P4
+  statement: Earlier spectroscopy found no transition-region counterparts of chromospheric bright grains, while later coordinated observations found some do reach the transition region; propagation depends on magnetic topology.
+  source: external
+- id: P5
+  statement: Acoustic energy flux is the integral of density times velocity power times group velocity above the acoustic cutoff, with cutoff reduced by field inclination.
+  source: external
+assumptions:
+- id: A1
+  statement: Atmospheric transfer function set to unity.
+- id: A2
+  statement: Inversion uses plane-parallel 1.5D geometry, statistical equilibrium, LTE equation of state, and hydrostatic equilibrium for pressure and density.
+- id: A3
+  statement: Inverted Doppler velocities are sensitive to log tau500 = -5.5 and -4.5; deposited flux = flux difference between these heights.
+- id: A4
+  statement: Correlated light curves across layers at the same location indicate propagation of the same shock waves.
+- id: A5
+  statement: Shocks are magneto-acoustic because the field expands to fill space a few hundred km above the photosphere.
+reasoning:
+- from:
+  - P1
+  - P2
+  - P5
+  - E5
+  - A1
+  - A2
+  - A3
+  - P3
+  to: C1
+  note: Flux difference between two heights at 50 shock pixels compared with literature radiative losses.
+- from:
+  - E5
+  - P3
+  to: C2
+  note: Deposited flux generally falls short of the required losses, hence other sources needed.
+- from:
+  - P1
+  - E3
+  - A4
+  to: C3
+  note: Sawtooth in TR lines at same locations implies upward propagation.
+- from:
+  - E4
+  - A4
+  to: C4
+  note: Correlated multi-height light curves and common ~3 mHz power suggest extension into corona.
+- from:
+  - E3
+  - P4
+  to: C5
+  note: Blurred TR signatures interpreted as partial reflection and conductive dissipation; marked as non-definitive.
+predictions:
+- id: F1
+  statement: Long-duration, high-frequency-resolution chromospheric observations are needed to confirm whether coronal ~3 mHz oscillations originate from the lower chromosphere.
+  discriminates:
+  - upward_propagation
+  observable: multi-height power spectra and phase relations
+- id: F2
+  statement: Clearer, consistent shock signatures in coordinated chromosphere-TR observations are needed to decide between reflection and conductive dissipation at the transition region.
+  discriminates:
+  - wave_reflection
+  - thermal_conduction
+  observable: one-to-one shock signatures in TR spectral lines
+diagnostics:
+- id: D1
+  quantity: Stokes V sawtooth signature vs photospheric field strength
+  result: present above 100 G, absent below 30 G
+  discriminates: []
+- id: D2
+  quantity: Doppler velocity power spectrum (dominant frequency) across heights
+  result: dominant power around 3 mHz in chromosphere, TR and corona for most pixels
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Uncertainties of deposited flux cannot be computed; transfer function = 1 may underestimate the flux.
+- by: author
+  statement: Diffuse or short-lived shocks excluded from the 50-location sample; histograms may change.
+- by: author
+  statement: No coronal spectra; coronal link only via image light-curve correlation; out-of-phase behaviour may come from line formation differences.
+- by: author
+  statement: Upward propagation may be hindered by horizontal magnetic canopies; TR signatures not one-to-one.
+- by: extractor
+  statement: Numerical values of deposited flux are given only as a histogram (figure); text gives no explicit numbers or fraction of locations comparable to losses.
+- by: extractor
+  statement: Single active-region dataset of about 30 minutes.
+missing:
+- field: quantitative deposited flux values in text
+  reason: not_stated
+overflow: []

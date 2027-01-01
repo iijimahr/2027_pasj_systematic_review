@@ -1,0 +1,407 @@
+schema_version: '0.2'
+card_id: 2020A_A...644A.130C
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: active region cores, loops with T > 5 MK
+    parameters: 7 ARs, 137 events, 2017-2019
+  quantitative: true
+  hedge: suggest
+  statement: Interaction of opposite-polarity magnetic patches at the surface and the associated reconnection energy release are key to impulsive heating of hot active-region loops.
+  loc:
+    sec: Abstract; Sect. 5
+    fig: Fig. 6, 7
+    eq: ''
+    page: 1, 11
+  quote_sha256: bea54e700b4117d1ec207a107c59c540f9083c0ed1d6e73e5cee680c03dac067
+- id: C2
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: footpoints of impulsively heated loops
+    parameters: mixed = opposite polarity above 30 G per pixel within 5.4 Mm; 30 min average
+  quantitative: true
+  hedge: assert
+  statement: 101 of 137 impulsively heated loops (over 73%) have at least one footpoint in mixed-polarity regions; 34 are unipolar and 2 undetermined. The mixed fraction is likely an underestimate.
+  loc:
+    sec: '4.1'
+    fig: Fig. 6a
+    eq: ''
+    page: '9'
+  quote_sha256: 39c2bc1ae87cd36f64fb2b3136af168433e8f8605f06eb70460abced90858d0b
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@transition_region
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: mixed-polarity footpoints with spectrograph coverage
+    parameters: 8 events; transition-region line wings beyond 100 km/s; enhanced chromospheric lines
+  quantitative: true
+  hedge: suggest
+  statement: Spectra at mixed-polarity footpoints show broad transition-region lines with wing flows above 100 km/s and enhanced chromospheric lines, interpreted as local reconnection-driven heating and outflows.
+  loc:
+    sec: 3.2, 4
+    fig: Fig. 4k-m
+    eq: ''
+    page: '8'
+  quote_sha256: d0a5bf770be215acea4bb997ae97559d3a71f5f7ba13109418d7289b1f46e23d
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: nonthermal_particles@corona
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: footpoint of one loop (broad spectral profiles)
+    parameters: model Doppler shifts about 40 km/s, widths up to 20 km/s vs observed >100 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Coronal reconnection (braiding) with particle beams depositing energy at the footpoints cannot easily explain the broad profiles and chromospheric absorption seen at a footpoint, so it is likely not the only driver.
+  loc:
+    sec: '5'
+    fig: Fig. 4k
+    eq: ''
+    page: '11'
+  quote_sha256: 341c63a43b97aca3f406a2c7d63f5fa80b2ed41277ff46f6a010e84e5c2bc250
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: minor-polarity feature at footpoint
+    parameters: flux rate 1e15 Mx/s over 30 min, B = 100-1000 G, current sheet L = 2 Mm
+  quantitative: true
+  hedge: suggest
+  statement: Estimated energy release from cancelling or emerging minor flux is 1e27-1e28 erg, sufficient for a small B-class flare and for the observed heating events.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: Emag = B Phi L/(8 pi)
+    page: '11'
+  quote_sha256: b1c8e81a8256a3fb7d47410721c635b52344a67089a1302a0d6d6f6837c4de82
+- id: C6
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: mixed-polarity footpoints
+    parameters: minor polarity within 3 Mm of centroid
+  quantitative: true
+  hedge: suggest
+  statement: Most mixed cases have the opposite polarity within 3 Mm of the footpoint centroid, suggesting reconnection happens preferentially low in the atmosphere.
+  loc:
+    sec: '4.1'
+    fig: Fig. 6b
+    eq: ''
+    page: '9'
+  quote_sha256: 6bc31d56d89fbe88731331fb2d990245b1078172e9acc3bcaa393ae21d8b546a
+- id: C7
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: mixed-polarity footpoints
+    parameters: linear fit of flux over 30 min before peak
+  quantitative: true
+  hedge: possible
+  statement: Flux change rates at mixed footpoints are on average negative (cancellation), but many events show flux increase (emergence) or little change; either interaction is expected to drive reconnection.
+  loc:
+    sec: '4.1'
+    fig: Fig. 6c
+    eq: ''
+    page: '9'
+  quote_sha256: 6a34e7e1847ed93857236df06887163072511a6baaba6f3d486e50ea78271fc9
+evidence:
+- id: E1
+  kind: observation
+  statement: Imaging of 7 active regions (404 hours) yields 137 impulsive Fe XVIII peaks, with footpoints located by UV-ratio/Fe XVIII cross-correlation and polarity classified from magnetograms.
+  uncertainty: Magnetogram resolution and sensitivity limit mixed detection; only one footpoint per loop detected; 2 events unclear.
+  loc:
+    sec: 2, Appendix A
+    fig: Fig. 1, Table 1
+    eq: ''
+    page: 3-4, 13
+  quote_sha256: aa353b9374bac9b44d59a1eadaae40f0f5c4c92b380017d148758ba68c30d048
+- id: E2
+  kind: observation
+  statement: 'Mixed-polarity classification: 101 mixed, 34 unipolar, 2 unclear; mixed events concentrate the minor polarity within 3 Mm of the footpoint.'
+  uncertainty: Threshold 30 G per pixel; some unipolar cases have mixed polarity at undetected footpoints by visual check.
+  loc:
+    sec: '4.1'
+    fig: Fig. 6a-b
+    eq: ''
+    page: 9-10
+  quote_sha256: e551ad58c2977bb8b2bf5f202e67781a13a21f31257d698715d3c8c93fe5d806
+- id: E3
+  kind: observation
+  statement: Composite light curves for 101 mixed events show a UV-ratio bump before the coronal rise; 34 unipolar events lack the bump.
+  uncertainty: 1-sigma errors from 1000 random light-curve realisations.
+  loc:
+    sec: '4.2'
+    fig: Fig. 7
+    eq: ''
+    page: 10-11
+  quote_sha256: 376263248395c998fdaebb9a98e77770a4b534384afce46ff48418bd496acf3a
+- id: E4
+  kind: observation
+  statement: Spectrograph data for 8 events show broad multi-component transition-region profiles beyond +-150 km/s and enhanced chromospheric lines near mixed footpoints.
+  uncertainty: Detected patch and spectrograph reconnection signal can be spatially offset; no repeated raster observations.
+  loc:
+    sec: 3.2, 4
+    fig: Fig. 4k-m
+    eq: ''
+    page: '8'
+  quote_sha256: 268d90bf31617b7b875c32e41fea3bb8c1a1aad04a13103c6e9144f379feda25
+- id: E5
+  kind: observation
+  statement: Flux change rates of dominant and minor polarities within 5.4 Mm over 30 min before the peak, typically of order 1e15 Mx/s.
+  uncertainty: Linear fit hides short-term variations; flux crossing the boundary corrected approximately.
+  loc:
+    sec: 4.1, A.2.2
+    fig: Fig. 6c
+    eq: ''
+    page: 9, 14
+  quote_sha256: 147dba2dcf05095f2a9264d43299cef582cb3801ec0ce2c596737e9a4bf8a1cd
+- id: E6
+  kind: theory
+  statement: Order-of-magnitude magnetic energy release estimate from cancelled flux and current-sheet length.
+  uncertainty: Assumes current sheet confined to chromosphere/transition region (L = 2 Mm).
+  loc:
+    sec: '5'
+    fig: ''
+    eq: Emag
+    page: '11'
+  quote_sha256: cee4325af99dc389943e88470c42152664ffcd93f342fb7bee59efce5915a4a9
+premises:
+- id: P1
+  statement: Slow photospheric footpoint motions braid coronal loops and nanoflares from braid reconnection are a widely accepted candidate for coronal heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '1'
+  quote_sha256: 27c677249b86c7d063f57d098168e57e45323f87e6b6f2504a1c064c81e09832
+- id: P2
+  statement: Traditionally nanoflaring loops are thought to end in unipolar footpoint regions with energy loaded by slow driving.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '1'
+  quote_sha256: 6a66647d671f12f802179009dc1a5d6d58cd8712cd49555300c2119368aac46d
+- id: P3
+  statement: A model of flux cancellation producing nanoflares by reconnection at a separator, from the pre-cancellation phase to cancellation, can account for chromospheric and coronal heating and jets.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: 9735dbc5757fdd57c01255ab08d49e68c30ab6a5d965f079130d3072ace98b42
+- id: P4
+  statement: Rapid moss variability and near-simultaneous footpoint brightening are signatures of impulsive nanoflare heating; a coronal energy source with beams predicts line shifts of about 40 km/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 5
+    page: 1, 11
+  quote_sha256: 0f8f249d46648edec4117c69bd69a548c9a7f6ed6c2db893043b9b29f2eab694
+- id: P5
+  statement: Broad transition-region line wings and enhanced chromospheric lines indicate reconnection and heating in the chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    page: '8'
+  quote_sha256: 817ca07071acec2aaf5bd9809f2238d049c6ceba06b79b5b4f363eb821601796
+- id: P6
+  statement: A coronal energy requirement of order 1e5 erg cm-2 s-1 in quiet corona, two orders higher in active regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '1'
+  quote_sha256: 5cb14041e748856a8d4b64dc747637ec1f2b911286c22b21e903631cff12f0fe
+assumptions:
+- id: A1
+  statement: The 1600/1700 UV ratio traces mainly transition-region emission and its correlation with coronal emission locates loop footpoints.
+  loc:
+    sec: '2'
+    page: '3'
+  quote_sha256: 7de016594427d044274e43e67bbf27359cb18bd9f16eb978f0fed44204e49a12
+- id: A2
+  statement: Opposite-polarity flux above 30 G per pixel averaged over 30 min within a 5.4 Mm circle defines a mixed footpoint.
+  loc:
+    sec: 2, A.2
+    page: 3, 13
+  quote_sha256: 459320b2e31c36e0e5d00542c80e4ef1ab6d67442b4adc9c3cc95ee5bc7076b6
+- id: A3
+  statement: Fe XVIII emission traces hot plasma of several MK in the AR core.
+  loc:
+    sec: '2'
+    page: '3'
+  quote_sha256: 834b02e1b0fca387c23c0f2d2552fd9672469b4b4c3314e3e005b314d3ef9dea
+- id: A4
+  statement: Current sheet length is taken as 2 Mm, confined to chromospheric and transition-region heights, for the energy estimate.
+  loc:
+    sec: '5'
+    page: '11'
+  quote_sha256: 4908a44127edb34b53a7ffdc225864c33e52632f44f5e57510a3c3ec22c72c8e
+- id: A5
+  statement: Flux change within the circle is due to emergence or cancellation, after approximate correction for flux crossing the boundary.
+  loc:
+    sec: A.2.2
+    page: '14'
+  quote_sha256: f9ee69cbb5f9799fe4b00575239b23fe1a1987bf5e098d5a5807bfb7754e647a
+reasoning:
+- from:
+  - E1
+  - E2
+  - A2
+  to: C2
+  note: Counting footpoints by polarity class gives the mixed fraction.
+- from:
+  - E2
+  - E5
+  - P3
+  - A5
+  to: C1
+  note: Frequent mixed polarity and flux change at footpoints are read as reconnection driven by polarity interaction.
+- from:
+  - E3
+  - E4
+  - P5
+  to: C3
+  note: UV bump before coronal rise plus broad spectra indicate low-atmosphere reconnection.
+- from:
+  - E4
+  - P4
+  - P1
+  to: C4
+  note: Observed wing velocities exceed those predicted by beam-heating models, so coronal braiding alone is insufficient.
+- from:
+  - E5
+  - E6
+  - A4
+  to: C5
+  note: Energy estimate from flux rate, field strength and sheet length.
+- from:
+  - E2
+  to: C6
+  note: Minor polarity lies within 3 Mm of the footpoint centroid in most mixed cases.
+- from:
+  - E5
+  to: C7
+  note: Mean flux rate negative, but sign varies.
+predictions:
+- id: F1
+  statement: More sophisticated footpoint detection should give a higher percentage of mixed cases.
+  discriminates:
+  - magnetic_reconnection
+  observable: fraction of hot loops with mixed polarity at any footpoint
+- id: F2
+  statement: The main observational challenge is to verify whether footpoint reconnection is the dominant process.
+  discriminates:
+  - magnetic_reconnection
+  - footpoint_stressing
+  observable: dominant versus braiding contribution to impulsive heating
+diagnostics:
+- id: D1
+  quantity: Si IV 1394 line profile at footpoints
+  result: Broad, wings beyond 100-150 km/s, sometimes with Ni II absorption
+  discriminates:
+  - magnetic_reconnection
+  - beam_heating
+  loc:
+    sec: 3.2, 4
+    fig: Fig. 4k
+  quote_sha256: d17caf84d367ce3188cc9d3385018a743141ea6f275a57c406930073fd3a8778
+- id: D2
+  quantity: Mg II k and triplet profiles
+  result: Enhanced relative to quiet Sun, emission with weak absorption
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: '3.2'
+    fig: Fig. 4l-m
+  quote_sha256: d356709dff813d6f12c38b3b8b3050cad3ad8c22526cd9d197f9f9faea58077a
+- id: D3
+  quantity: Magnetic flux imbalance and flux change rate at footpoints
+  result: 73% mixed; flux rates of order 1e15 Mx/s
+  discriminates:
+  - flux_cancellation
+  - flux_emergence
+  - footpoint_stressing
+  loc:
+    sec: '4.1'
+    fig: Fig. 6
+  quote_sha256: f850ebf365f21c11a1815c4118ca04e0f75190f6700e46ea3cacb1cac17c3d0f
+limitations:
+- by: author
+  statement: Magnetogram resolution and sensitivity make the mixed-polarity count an underestimate.
+- by: author
+  statement: The method detects only one footpoint per loop and analyses one loop per hour window.
+- by: author
+  statement: Linear flux fit over 30 min ignores short-term variations; reconnection onset physics and coronal loop morphology were not analysed.
+- by: author
+  statement: Which footpoint is the primary contributor was not quantified; dominance of the process is not shown.
+- by: extractor
+  statement: No control sample of non-heated loops or random locations for the mixed-polarity fraction is given.
+missing:
+- field: predictions (quantitative)
+  reason: not_stated
+overflow: []

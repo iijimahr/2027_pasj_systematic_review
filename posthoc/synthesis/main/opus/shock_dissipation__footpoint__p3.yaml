@@ -1,0 +1,73 @@
+arrow: shock_dissipation
+band: footpoint
+part: "3/4"
+split_line: {line: "L1", chunk: "2/2"}
+sub_questions:
+  - id: Q1
+    question: "existence: do acoustic / slow magnetoacoustic waves steepen into shocks and dissipate in the chromosphere (quiet Sun and plage)?"
+  - id: Q2
+    question: "sufficiency: does acoustic/shock dissipation supply enough energy to balance chromospheric radiative losses, on average?"
+  - id: Q3
+    question: "local and transient role: can shocks dominate heating locally or episodically even if not on average?"
+disagreements:
+  - claims: ["K223ec48ea4:C3", "K223ec48ea4:C1"]
+    relation: different_context
+    note: "Locally and transiently the acoustic flux matches losses at strong-perturbation pixels, while on average the quiet low chromosphere receives about one-third; spatial/temporal averaging differs."
+  - claims: ["K41924b25c2:C1", "K8c64f17f15:C3"]
+    relation: existence_vs_sufficiency
+    note: "mm brightenings coincident with UV shock signatures show shock heating occurs above plage, while C3 shows the deposited acoustic flux is far below the plage requirement."
+  - claims: ["Kccb827c868:C3", "K8c64f17f15:C3"]
+    relation: different_context
+    note: "A simulation of buffeted network flux tubes yields ~1e7 erg cm^-2 s^-1 slow-wave flux at height without modelling dissipation, whereas C3 measures deposited acoustic flux in observed plage; different structure, method and quantity."
+  - claims: ["K223ec48ea4:C4", "K223ec48ea4:C2"]
+    relation: existence_vs_sufficiency
+    note: "Correlation of plage losses with field inclination suggests inclined fields aid wave propagation and shock formation, without contradicting the shortfall of acoustic flux higher in plage."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "All claims in this part come from one line (L1), so there is no independent corroboration within the part; rated down for single-line reliance. Within it, however, several distinct observational diagnostics (sawtooth line-core evolution in Ca II, mm brightness-temperature jumps coinciding with Mg II k and Si IV sawteeth, NLTE-inverted phase differences showing upward propagation, and NLTE forward models that reproduce Ca II H fine structure only with shock dynamics) agree, which is fairly direct evidence that shocks form and dissipate in the chromosphere; rated up for convergence of these different methods."
+    decisive_claims:
+      - {claim: "K8c64f17f15:C4", why: "Directly observed sawtooth red/blue transitions at the Ca II layer but smooth motion at the Na I layer, especially in plage; a direct spectral signature of shock formation with height."}
+      - {claim: "K41924b25c2:C1", why: "Recurrent 10-20% mm brightness-temperature jumps coincide with shock-like sawteeth in two independent UV lines, linking passing shocks to local temperature rises above plage."}
+      - {claim: "K8c64f17f15:C3", why: "Measures net loss of upward acoustic flux between two inverted layers, i.e. dissipation occurs, even though it is small."}
+      - {claim: "K7b758dd8cc:C4", why: "NLTE wave models reproduce Ca II H core correlation structure only with a shock-forming monochromatic piston; partial, tuned agreement but specific to shock dynamics."}
+    outweighed_claims:
+      - {claim: "K7b758dd8cc:C5", why: "Reproducing photospheric correlation matrices with a shock-dominated 3D model does not isolate shocks as the cause."}
+      - {claim: "K7b758dd8cc:C6", why: "Speculative statement without energy estimate."}
+      - {claim: "K83167cc415:C5", why: "Speculation that shocks explain upflow differences; not tested."}
+      - {claim: "Kccb827c868:C4", why: "Speculative, no calculation of emission variation."}
+    would_change_if: "Evidence from other lines that the sawtooth and mm signatures arise without shocks (e.g. from opacity or flow effects), or high-resolution data showing no net upward acoustic flux loss."
+    self_confidence: medium
+    self_confidence_reason: "Signatures are direct and varied, but because this part is a single line I had to decide how much the single-line limitation should cost."
+  - sub_question: Q2
+    verdict: refuted
+    context_split: "Shortfall shown for the quiet low chromosphere (about one-third, about half after bias correction) and more severely for plage (below 10% higher up; ~180 W/m2 vs >=10 kW/m2 lower down); frequencies below ~20 mHz."
+    evidence_certainty: moderate
+    certainty_reasons: "Two independent observational budgets (NLTE inversions of Na I D1 and Ca II 8542 with simulation-based bias checks; inverted acoustic kinetic flux between two layers in plage) give shortfalls of a factor ~3 to ~50, robust to stated corrections. Rated down because both studies are within one line, frequencies above ~20 mHz and non-acoustic (magnetic) wave components are not included, and the attribution of flux loss to local dissipation is inferred. The large size of the shortfall in plage limits the effect of these concerns."
+    decisive_claims:
+      - {claim: "K223ec48ea4:C1", why: "Quantitative quiet-Sun budget: deposited acoustic flux ~0.9 kW m^-2 vs ~2.8 kW m^-2 losses, with the inversion bias calibrated against a 3D radiative MHD simulation; the shortfall persists after correction."}
+      - {claim: "K223ec48ea4:C2", why: "In plage between Ca 8542 and Mg II k heights the median ratio is ~0.07 against a lower-limit loss, a shortfall large enough to survive substantial bias."}
+      - {claim: "K8c64f17f15:C3", why: "Independent method in plage gives deposited acoustic kinetic flux ~180 W/m2 against >=10 kW/m2 required, an order-of-magnitude shortfall."}
+    outweighed_claims:
+      - {claim: "Kccb827c868:C3", why: "Simulated slow-wave flux ~1e7 erg cm^-2 s^-1 at height under buffeting is an upward flux in a model flux tube, not a measured deposited flux, and dissipation is assumed."}
+      - {claim: "K223ec48ea4:C3", why: "Near-unity ratio occurs only at rare strong-perturbation pixels (~10% exceed 4 km/s), so it does not alter the average budget."}
+    would_change_if: "Inclusion of high-frequency (>20 mHz) acoustic waves or of magnetoacoustic (non-kinetic) flux components showing much larger deposited flux, or loss estimates substantially lower than those used."
+    self_confidence: medium
+    self_confidence_reason: "The shortfall is clear, but whether to call it refuted or depends_on_context hinged on the restricted frequency range and kinetic-only component, which I recorded as scope."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Supported by a single-pixel energy coincidence and by mm brightenings coincident with shocks, both from one line; rated down for statistical thinness, lack of energy estimates in the mm case, and single-line reliance."
+    decisive_claims:
+      - {claim: "K223ec48ea4:C3", why: "At one strong-perturbation location the wave energy flux (~8.1 kW m^-2) matches the radiative-loss perturbation (~7.9 kW m^-2), a quantitative local match, though rare."}
+      - {claim: "K41924b25c2:C1", why: "Recurrent localized temperature jumps of 10-20% coinciding with shock passages show episodic local heating, without an energy estimate."}
+      - {claim: "K223ec48ea4:C4", why: "Loss-inclination correlation (r = 0.71) is consistent with field topology modulating where shocks form; indirect."}
+    outweighed_claims:
+      - {claim: "K41924b25c2:C3", why: "Heating of spicule tops to TR temperatures is offered only as one of several possibilities."}
+    would_change_if: "Statistics over many strong-perturbation events showing the local flux/loss match is coincidental, or energy estimates showing mm jumps exceed what shocks can supply."
+    self_confidence: medium
+    self_confidence_reason: "The evidence is thin but points consistently, and the sub-question is narrow."
+overall_note: "In this part (one line), shock formation and dissipation in the chromosphere is directly observed, but quantitative budgets show acoustic shock dissipation falls short of average radiative losses, mildly in the quiet low chromosphere and strongly in plage, while it may dominate locally and transiently."

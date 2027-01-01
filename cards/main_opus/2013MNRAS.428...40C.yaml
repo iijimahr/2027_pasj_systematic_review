@@ -1,0 +1,328 @@
+schema_version: '0.2'
+card_id: 2013MNRAS.428...40C
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: polar coronal hole, open weakly expanding field
+    parameters: pulse amplitude 50 km/s launched at 1.75 Mm; heights up to 84 Mm; Si VIII 1445.75 A
+  quantitative: true
+  hedge: assert
+  statement: Large-amplitude nonlinear Alfven waves excited impulsively in the lower atmosphere (pulse amplitude 50 km/s) are the most likely candidates for, and responsible for, the observed non-thermal broadening of a coronal-hole Si VIII line.
+  loc:
+    sec: Abstract, 7
+    fig: '4'
+    eq: ''
+    page: 1, 8
+  quote_sha256: d878ffd9f97622f88378c6e26f3fb4d6579265d99bded001a16910ba2a46d4c0
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: polar coronal hole
+    parameters: pulse amplitude 25 km/s; heights 43.5-72.5 Mm
+  quantitative: true
+  hedge: suggest
+  statement: Alfven waves driven by a smaller 25 km/s pulse only approximately contribute to the observed line width, giving widths below observed values without significant broadening.
+  loc:
+    sec: 5.3, 7
+    fig: '5'
+    eq: ''
+    page: 6, 8
+  quote_sha256: bcad3961f682b35f8796bfd257eda632df4fa130c18d69ed01e2faad18f2b3fb
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: polar coronal hole, fast wind source
+    parameters: undamped, growing waves; inner corona near 20 Mm
+  quantitative: false
+  hedge: possible
+  statement: Undamped and growing pulse-excited large-amplitude Alfven waves may impart momentum to accelerate the fast solar wind in the inner corona.
+  loc:
+    sec: Abstract, 6
+    fig: ''
+    eq: ''
+    page: 1, 7
+  quote_sha256: adacf61b5bb31e46f089e63315de966a5b3e36903c190e82f2a0fc8a049eb33e
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: model coronal hole
+    parameters: Av = 50 km/s
+  quantitative: false
+  hedge: assert
+  statement: Being nonlinear, the Alfven wave generates a vertical flow and density perturbations driven by the ponderomotive force.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: cadb4f1e71a58f986471c952f93cddda0e6846bc63447be8df28ef3704ccaafc
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coronal hole, emerging flux next to open field
+    parameters: not modelled
+  quantitative: false
+  hedge: speculate
+  statement: Reconnection between emerging fields and existing open field lines may be one of the most plausible mechanisms to trigger strong transversal velocity pulses that drive Alfven waves; their generation is still a puzzle.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: ed2187556c2abfd29d50ca7bb46f1906169efaae1789b02564558fdb99923b68
+evidence:
+- id: E1
+  kind: simulation
+  statement: 2.5D ideal MHD simulation of a Gaussian transverse velocity pulse in a stratified open-field coronal-hole model; the Alfven wave accelerates through the transition region where the Alfven speed rises to ~1 Mm/s, then propagates with slightly increased amplitude and nearly constant speed.
+  uncertainty: Transition region resolution 0.04 Mm; no cross-field inhomogeneity; no dissipation.
+  loc:
+    sec: '4'
+    fig: 1, 2
+    eq: 14, 15
+    page: '4'
+  quote_sha256: 23f257414b185413e9d426ef6c86edb065ad736932e0bd9fcd1f2dfbf490284c
+- id: E2
+  kind: simulation
+  statement: For Av = 50 km/s, time signatures at 49 Mm show transverse velocity plus induced vertical flow and density perturbations.
+  uncertainty: Not quantified in text.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: 078c1d2def064c0beb4a236c5f2766ef6acea50b318920517a869f749887e7d2
+- id: E3
+  kind: analysis
+  statement: Synthetic Si VIII 1445.75 A widths for Av = 50 km/s are 353, 358 and 363 mA at 20, 40, 70 Mm versus observed corrected widths ~292, ~334, ~369 mA at ~19.6, 41.3, 71 Mm; alternative method at 15 Mm gives 284 mA versus 291 mA observed at 23 arcsec.
+  uncertainty: Computed width at ~20 Mm exceeds observation; height gradient flatter than observed; instrumental width neglected; xi^2 = 0.5 Vz^2 scaling assumed.
+  loc:
+    sec: '5.2'
+    fig: '4'
+    eq: '16'
+    page: '5'
+  quote_sha256: 72a56756b3c30edb75373ff24563e68095964f4df50c8978f8a87f67196cff6a
+- id: E4
+  kind: analysis
+  statement: Synthetic Si VIII widths for Av = 25 km/s are ~289, ~290, 291 mA at 43.5, 65.25, 72.5 Mm, below observed FWHM ~362, ~368, ~376 mA from another data set at the same heights.
+  uncertainty: Observed gradient higher than modelled; attributed to differences in plasma and field properties.
+  loc:
+    sec: '5.3'
+    fig: '5'
+    eq: ''
+    page: '6'
+  quote_sha256: 865f807c187d293d65804c536397213c937444f5b91646e0a693089fa4365d3d
+premises:
+- id: P1
+  statement: Non-thermal broadening of spectral lines is observed in polar coronal holes, the source of the fast wind, and radially propagating Alfven waves have been proposed to cause it.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b6983125a92bd371fe0ca9b40c4a5eb3c2e62d238830cccfd254bef013db0bbf
+- id: P2
+  statement: Observed corrected line widths of Si VIII 1445.75 A versus height in a polar coronal hole from a UV spectrometer serve as the comparison data.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: e955475939dc32b251ce21b81c001e49394db7539a3dc279bdb928723a21e105
+- id: P3
+  statement: Line width relates to temperature, non-thermal velocity and instrumental width via a standard FWHM relation.
+  source: general
+  card_ref: null
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: '16'
+    page: '4'
+  quote_sha256: 1c8e007e7008d5dca361910c39a132edb0f828f0116eccb3ba83e9e8663ecd24
+- id: P4
+  statement: The fast solar wind starts accelerating near 20 Mm in magnetic funnels in polar coronal regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 2cb06087a5eb12b1620d852b5bfa3f8c5c44153d77cc2628bb9618c64fdd2521
+- id: P5
+  statement: Resonant conversion from Alfven to acoustic waves where beta approaches unity has been proposed for line-width variation but lacks coronal observational evidence.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: ec5d5322e95df26c1a6a56e5669595f84eb77e017905e6af548b1d85f20523c5
+- id: P6
+  statement: Decreasing line width higher in coronal holes has been interpreted as Alfven wave dissipation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 8d63af5b670374c6e04ca1f1f387847e0c3a47935f9cbd56f06ff34f9ac78574
+assumptions:
+- id: A1
+  statement: 2.5D geometry with invariance in z so the Alfven wave decouples from magnetoacoustic waves; ideal MHD with no dissipation.
+  loc:
+    sec: 2.2, 3.1, 6
+    fig: ''
+    eq: 1-6
+    page: 2-3, 8
+  quote_sha256: 3e17b68f946bb2bb178dc73c455b4fa100d0930ad253cd9be8c25ae15e1cb77f
+- id: A2
+  statement: Current-free, weakly curved open field with fixed magnetic scale height (half-width 75 Mm), Alfven speed ten times sound speed at 10 Mm; empirical temperature profile, constant above 10 Mm.
+  loc:
+    sec: '2.2'
+    fig: '1'
+    eq: 7-13
+    page: 2-3
+  quote_sha256: e446571ff834ee49299b0fbd51386ffb826c8c59672da4d62000991059a8d9b3
+- id: A3
+  statement: Single Gaussian velocity pulse of width 1 Mm at 1.75 Mm height with amplitude 25 or 50 km/s.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: '14'
+    page: '3'
+  quote_sha256: 7fdcfd05b0fe781abfea8c9c30e0c23eb2db23ffd3552dd9f1e01c197943074c
+- id: A4
+  statement: Non-thermal velocity scaled as xi^2 = 0.5 Vz^2, averaged over +-250 s around wave arrival and over the pulse width; instrumental width neglected.
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: '16'
+    page: '5'
+  quote_sha256: 1500fb87b77b7a90309699c5129066707bc647c76ee58181ce0c6a65d292c725
+- id: A5
+  statement: The vertical axis of the box represents the outward open field of a polar coronal hole.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 2e0514395e74433f30d663839ebe1021bcfd56c4818a073da07a66b1b0ca4c94
+reasoning:
+- from:
+  - E1
+  - E3
+  - P1
+  - P2
+  - P3
+  - A1
+  - A4
+  - A5
+  to: C1
+  note: Synthetic line widths from simulated averaged transverse velocity approximately match observed widths at 40 and 70 Mm, so waves are concluded to explain the broadening and thus to exist.
+- from:
+  - E4
+  - P3
+  - A4
+  to: C2
+  note: Smaller-amplitude case gives widths below observation.
+- from:
+  - E1
+  - P4
+  - P6
+  to: C3
+  note: Undamped growth of waves below ~80 Mm plus wind acceleration near 20 Mm suggest momentum deposition; not computed.
+- from:
+  - E2
+  to: C4
+  note: Direct simulation output.
+- from:
+  - A3
+  to: C5
+  note: Speculation on the driver of the imposed pulse; not modelled.
+predictions:
+- id: F1
+  statement: High-resolution spectroscopic observations should search for direct evidence of pulse-excited nonlinear Alfven waves.
+  discriminates:
+  - wave_excitation
+  - upward_propagation
+  observable: line widths / Doppler shifts versus height in coronal holes
+diagnostics:
+- id: D1
+  quantity: non-thermal line width of Si VIII 1445.75 A versus height in polar coronal hole
+  result: 50 km/s pulse reproduces observed widths at 40-70 Mm (358-363 vs 334-369 mA); 25 km/s pulse underestimates widths
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: 5.2, 5.3
+    fig: 4, 5
+    eq: '16'
+    page: 5-6
+  quote_sha256: 01aaed6b31f0a206a5efd07f5f90c0456507bee5c927d9e624bc0354f4e277ad
+limitations:
+- by: author
+  statement: Cross-field inhomogeneities and all dissipative processes are excluded; line-width decrease at greater heights is not addressed.
+- by: author
+  statement: Observed Alfvenic disturbances have amplitudes smaller than 50 km/s, potentially limiting realism; pulse generation mechanism is unknown.
+- by: author
+  statement: Computed width gradient with height is flatter than observed and exceeds observation near 20 Mm.
+- by: extractor
+  statement: No energy flux or momentum deposition is computed, so wind acceleration and heating roles are not quantified; comparison relies on a single pulse and few heights.
+missing:
+- field: energy flux / heating rate
+  reason: not_stated
+overflow: []

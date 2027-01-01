@@ -1,0 +1,243 @@
+blind_id: K5739bba2ab
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed coronal loop, initially cool (~0.8 MK) and tenuous
+    parameters: jet 10^4 K, 30-90 km/s (reference 70 km/s), density 1e11 cm^-3, B = 10 G (also 3 G)
+  quantitative: true
+  hedge: assert
+  statement: A dense chromospheric jet injected into a coronal loop drives a shock ahead of it that sweeps the whole loop, compressing the coronal plasma by a factor ~2 and heating it to about 1 MK.
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: cool, low-density closed loop
+    parameters: EUV 171 channel; post-shock emission ~5x pre-shock initially
+  quantitative: true
+  hedge: possible
+  statement: The compressed post-shock plasma produces a bright front moving along the loop in a ~1 MK EUV channel, which […].
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: corona at large
+    parameters: corona pre-maintained at ~0.8 MK by steady heating unrelated to spicule
+  quantitative: false
+  hedge: assert
+  statement: The shock mechanism might explain EUV observations of spicules but does not explain the corona at large; its primary effect is compressing pre-existing hot plasma, raising temperature only slightly.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed loop, half length ~2.5e9 cm
+    parameters: jet 70 km/s; maximum travel ~2e9 cm in 500 s
+  quantitative: true
+  hedge: assert
+  statement: The cold jet does not reach the loop apex, stays mostly below 10^4 K because conduction cannot heat it, and falls back to the chromosphere under gravity.
+- id: C5
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: compressional_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed loop
+    parameters: pressure 0.03 -> 0.04 dyne cm^-2, temperature 0.7 -> 0.9 MK at t = 278 s
+  quantitative: true
+  hedge: suggest
+  statement: Despite effective loop shortening by the jet, the shock raises loop pressure and temperature, which in equilibrium terms corresponds to an additional heating input from kinetic-to-thermal conversion.
+- id: C6
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: initially hotter loop (~1.5 MK, apex density 1e9 cm^-3)
+    parameters: density jump ~30%
+  quantitative: true
+  hedge: assert
+  statement: In an initially hotter, EUV-bright loop the shock is faster but has only a ~30% density jump, perturbing the emission briefly and weakly, so the effect is much less observable.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Reference 2D run: jet at 70 km/s rises ~2e9 cm in 500 s then falls back; shock travels at ~140 km/s and reaches the far end of the loop by t = 278 s, preceded by a thermal front.'
+  uncertainty: Higher-resolution test (dz 0.5e6 cm) changed only a few details.
+- id: E2
+  kind: simulation
+  statement: Post-shock density is about twice the pre-shock value and the shock front temperature cusp reaches ~1e6 K; plasma speed at the front ~80 km/s decreasing to ~60 km/s.
+  uncertainty: Density jump reduces during propagation.
+- id: E3
+  kind: theory
+  statement: Isothermal Rankine-Hugoniot estimate with sound speed ~100 km/s and Mach ~1.4 gives density ratio ~2 and post-shock speed ~70 km/s, consistent with the simulation.
+  uncertainty: Assumes isothermal shock (gamma = 1) due to efficient conduction.
+- id: E4
+  kind: simulation
+  statement: Loop pressure increases from ~0.03 to ~0.04 dyne cm^-2 and temperature from ~0.7 to ~0.9 MK at t = 278 s, although the coronal half length shrinks from ~2.5e9 to ~1.8e9 cm.
+  uncertainty: Single snapshot; equilibrium interpretation.
+- id: E5
+  kind: simulation
+  statement: Synthetic 171 emission shows a bright front propagating along the loop, initially ~5 times brighter than pre-shock plasma and fading with distance; estimated count rate 1-10 DN/s/pix for line-of-sight depth 1e7-1e8 cm; apparent front speed ~140 km/s vs post-shock flow <100 km/s.
+  uncertainty: Line-of-sight depth is a free parameter.
+- id: E6
+  kind: simulation
+  statement: 'Parameter variations: jet speeds 30-90 km/s change shock timing by tens of seconds and density jump by +/-10-20%; denser jet gives ~20% larger jump; high-beta (3 G) case spreads the jet but leaves shock propagation similar.'
+  uncertainty: Speed and density variations explored in 1D only.
+- id: E7
+  kind: simulation
+  statement: 'Hotter-loop case (1.5 MK): shock faster but density jump only ~30%; emission perturbation brief and small.'
+  uncertainty: Not shown in detail.
+premises:
+- id: P1
+  statement: Type II spicules are dynamic chromospheric jets with lifetimes 10-150 s and speeds 50-150 km/s; a fraction of their plasma has been proposed to be heated to coronal temperatures, and spicules have been proposed to sustain coronal temperatures.
+  source: external
+- id: P2
+  statement: The hypothesis that most coronal plasma originates in hot spicule tips fails three observational tests (blue-wing/core intensity, lower TR/corona emission measure, blue-wing/core density ratios), so type II spicules inject at most a small fraction of coronal hot plasma.
+  source: external
+- id: P3
+  statement: There is well-supported observational correspondence between type II spicules and coronal EUV emission.
+  source: external
+- id: P4
+  statement: Chromospheric material injected into a coronal flux tube produces a shock that may heat coronal plasma.
+  source: external
+- id: P5
+  statement: 'Loop scaling laws: at equilibrium with unchanged steady heating, loop shortening reduces pressure and temperature; sound speed varies weakly with density.'
+  source: external
+- id: P6
+  statement: Rankine-Hugoniot shock jump conditions.
+  source: general
+assumptions:
+- id: A1
+  statement: Straight flux tube in 2D cylindrical geometry linking two chromospheres, uniform field, with gravity of a semicircular loop; no loop expansion.
+- id: A2
+  statement: Corona maintained by a uniform steady heating unrelated to the spicule, only to keep the initial atmosphere in equilibrium.
+- id: A3
+  statement: Jet has chromospheric density and temperature, no extra heating of the jet, finite duration ~2 min (bulk 50 s).
+- id: A4
+  statement: No radiative losses or heating for T < 1e4 K; optically thin losses with ionization equilibrium; highly efficient (saturated, Phi = 0.9) conduction.
+- id: A5
+  statement: Jet speed chosen high enough to form a shock but low enough not to reach the apex, to maximize EUV-observable effects.
+- id: A6
+  statement: Initial reference corona is cool and tenuous (EUV dark) […].
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - P4
+  - P6
+  - A1
+  - A3
+  to: C1
+  note: Simulation and analytic shock estimate show the shock ahead of the jet compresses and heats loop plasma.
+- from:
+  - E5
+  - E6
+  - P3
+  - C1
+  to: C2
+  note: Synthetic EUV shows detectable moving bright front, robust to parameter changes, offering an explanation for spicule-EUV correspondence.
+- from:
+  - A2
+  - E2
+  - P2
+  to: C3
+  note: Pre-existing corona is set by independent heating; shock only compresses and slightly heats it.
+- from:
+  - E1
+  - A4
+  to: C4
+  note: Jet trajectory follows ballistic estimate and jet remains cold.
+- from:
+  - E4
+  - P5
+  to: C5
+  note: Pressure/temperature rise despite shortening, contrary to scaling-law expectation, read as extra heating input.
+- from:
+  - E7
+  to: C6
+  note: Hotter, denser background loop gives weak compression and weak EUV signature.
+predictions:
+- id: F1
+  statement: A bright EUV front should move along the loop at ~140 km/s apparent speed while Doppler-measured post-shock speeds stay below 100 km/s.
+  discriminates:
+  - shock_dissipation
+  - mass_energy_advection
+  observable: apparent front speed in ~1 MK EUV imaging vs Doppler shift
+- id: F2
+  statement: Expected count rate of the moving front is of order 1-10 DN/s/pix in the 171 channel for line-of-sight depth 1e7-1e8 cm.
+  discriminates:
+  - shock_dissipation
+  observable: EUV 171 intensity of fronts associated with type II spicules
+- id: F3
+  statement: The effect should be much weaker in initially hot (~1.5 MK) or lower-density loops (smaller Mach number and compression).
+  discriminates:
+  - shock_dissipation
+  observable: EUV brightening vs background loop temperature/density
+diagnostics:
+- id: D1
+  quantity: apparent EUV front speed vs Doppler shift
+  result: front ~140 km/s apparent, post-shock flow <100 km/s
+  discriminates:
+  - shock_dissipation
+  - mass_energy_advection
+limitations:
+- by: author
+  statement: Efficient conduction may underestimate post-shock brightness; less efficient conduction would increase the density jump up to a factor 4.
+- by: author
+  statement: Loop expansion, jet width and jet speed/density variations are argued not to change the result qualitatively.
+- by: author
+  statement: Model starts with a corona maintained by unrelated steady heating, so it does not address the origin of coronal heating.
+- by: author
+  statement: Scenario differs from one in which the spicule tip itself is heated to coronal temperatures.
+- by: extractor
+  statement: Ideal MHD with uniform straight field; no observational comparison data are analyzed, only synthetic emission.
+missing:
+- field: energy flux budget compared with coronal heating requirement
+  reason: not_stated
+overflow: []

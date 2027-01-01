@@ -1,0 +1,154 @@
+blind_id: K64271b2b47
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@photosphere
+  - from: kink_wave@photosphere
+    arrow: upward_propagation
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: anchored vertical thin magnetic flux tubes; spicules
+    parameters: photospheric kink cut-off period ~8 min; chromospheric cut-off 250-500 s
+  quantitative: true
+  hedge: suggest
+  statement: Consecutive transverse kink pulses excited by granular buffeting with different polarizations leave oscillating wakes at the cut-off frequency whose superposition produces helical motion of flux tubes, which may explain observed helical motions of spicule axes.
+- id: C2
+  process:
+  - from: kink_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere with smooth transverse field profile
+    parameters: Alfven speed ~50 km/s
+  quantitative: false
+  hedge: speculate
+  statement: Entering the chromosphere, the transverse pulse stays a kink pulse in structured field but is probably transformed into an Alfvenic pulse where the field has a smooth transverse profile; the wake properties are the same in both cases.
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@photosphere
+  - from: kink_wave@photosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: magnetic flux tubes, chromosphere and corona
+    parameters: granular velocity 1-2 km/s; filling factor 10%
+  quantitative: true
+  hedge: suggest
+  statement: The pulse carries almost all energy of the initial perturbation (~5e8 erg cm^-2 s^-1 at the photosphere), so energy carried into the corona can be much higher than estimated from observed oscillations, enough to heat chromosphere/corona even at 10% filling factor.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Green function solution of the Klein-Gordon equation for an impulsive transverse force: the front propagates at the kink speed and an oscillating wake at the cut-off frequency forms behind it, decaying in time; amplitude grows with height due to density decrease.'
+  uncertainty: Analytic, isothermal atmosphere, delta-function forcing.
+- id: E2
+  kind: theory
+  statement: With sound speed 7.5 km/s and beta 0.3, kink speed is 6.5 km/s and with scale height 125 km the photospheric kink cut-off period is about 8 min; wavelength ~3000 km.
+  uncertainty: Order-of-magnitude estimate.
+- id: E3
+  kind: theory
+  statement: Superposition of two pulses polarized in perpendicular planes gives nearly circular helical motion of the tube axis at 250 km height for equal amplitudes, and elliptical for unequal amplitudes; displacement decreases with time.
+  uncertainty: Illustrative calculation.
+- id: E4
+  kind: theory
+  statement: In the chromosphere (scale height ~500 km at 25,000 K), cut-off periods are ~250 s for Alfven speed 50 km/s and ~500 s for kink speed 25 km/s.
+  uncertainty: Estimates from assumed parameters.
+- id: E5
+  kind: theory
+  statement: Energy flux of the initial pulse estimated as density x kink speed x granular velocity squared, about 5e8 erg cm^-2 s^-1 for granular velocity 1-2 km/s.
+  uncertainty: Order-of-magnitude estimate.
+premises:
+- id: P1
+  statement: High-resolution space imaging shows continuous helical motions of spicule axes, attributed elsewhere to Alfven waves excited in the photosphere, with energy flux enough to heat the quiet corona and power the wind.
+  source: external
+- id: P2
+  statement: An impulsively excited kink pulse in a stratified tube propagates at the kink speed with a decaying wake at the cut-off frequency.
+  source: external
+- id: P3
+  statement: Thin flux tube kink waves obey a Klein-Gordon equation with a gravitational cut-off frequency.
+  source: external
+- id: P4
+  statement: Whether spicules act as waveguides for kink waves is debated; a Monte-Carlo simulation suggested they are not.
+  source: external
+assumptions:
+- id: A1
+  statement: Isothermal atmosphere with equal temperatures inside and outside the tube; kink speed constant with height.
+- id: A2
+  statement: Granular forcing approximated as impulsive delta function in time and height.
+- id: A3
+  statement: Interval between consecutive buffeting (granular lifetime) is comparable to the kink cut-off period, so wakes overlap.
+- id: A4
+  statement: Photosphere and chromosphere treated as two isothermal regions; horizontal field components neglected, valid near tube axis.
+reasoning:
+- from:
+  - P2
+  - P3
+  - A1
+  - A2
+  - A3
+  - E1
+  - E2
+  - E3
+  to: C1
+  note: Analytic pulse solutions superposed with perpendicular polarizations give helical motion; chromospheric estimates (E4) link to observed spicule motion (P1).
+- from:
+  - P4
+  - A4
+  - E4
+  to: C2
+  note: Field geometry in chromosphere determines kink vs Alfvenic character; argued qualitatively.
+- from:
+  - E5
+  - E1
+  - P1
+  to: C3
+  note: Pulse carries most energy, wake little; observed oscillation (wake) underestimates energy flux.
+predictions:
+- id: F1
+  statement: Photospheric flux tubes should rotate helically with ~8 min period, with the upper part rotating at larger amplitude than the lower part.
+  discriminates:
+  - wave_excitation
+  observable: high-resolution photospheric flux tube motions vs height
+- id: F2
+  statement: Chromospheric helical motions should have periods 250-500 s set by the cut-off frequency.
+  discriminates:
+  - upward_propagation
+  observable: periods of spicule axis helical motion
+diagnostics: []
+limitations:
+- by: author
+  statement: Horizontal magnetic field component neglected; equation valid only near the tube axis.
+- by: author
+  statement: Whether chromospheric field is tube-like or expanded is debated; more observations and numerical/analytical work needed.
+- by: extractor
+  statement: Energy flux claim is an order-of-magnitude estimate; no dissipation mechanism for heating the corona is treated.
+missing:
+- field: diagnostics
+  reason: not_stated
+- field: dissipation mechanism
+  reason: not_stated
+overflow: []

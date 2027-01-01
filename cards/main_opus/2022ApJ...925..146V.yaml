@@ -1,0 +1,442 @@
+schema_version: '0.2'
+card_id: 2022ApJ...925..146V
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: kinetic_alfven_wave@corona
+  - from: kinetic_alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: global corona and inner heliosphere, first close solar encounter (~35 Rsun perihelion)
+    parameters: Poynting flux to field ratio 1e6 W m^-2 T^-1; inner boundary at 50,000 K
+  quantitative: true
+  hedge: suggest
+  statement: A global 3D MHD model with coronal heating and wind acceleration by low-frequency, reflection-driven Alfven wave turbulence reproduces in situ field strength, Alfvenic fluctuation amplitude and parallel proton beta near perihelion, suggesting it captures solar wind turbulence well.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: 7-9
+    page: '7'
+  quote_sha256: 1249449988db537623b3c6fbaf81732316a00c924bda4c0cba9ed5ad2577e5f6
+- id: C2
+  process:
+  - from: kinetic_alfven_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: same
+    parameters: cascade time of minor wave used in critical balance
+  quantitative: true
+  hedge: assert
+  statement: Revising the partitioning of turbulent dissipation (alignment angle in the cascade, critical balance with the minor-wave cascade time) increases electron and parallel proton heating via Landau and transit-time damping of kinetic Alfven waves, improving agreement in temperature anisotropy and parallel proton beta.
+  loc:
+    sec: 3, 5
+    fig: '5'
+    eq: 21-27
+    page: 4, 9
+  quote_sha256: c7ac847f8d965fa7ccb6f482c613753a3e445a917600af4891bae82c47dc883d
+- id: C3
+  process:
+  - from: kinetic_alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: same
+    parameters: stochastic heating for beta_p < 1 and 1 < beta_p < 30
+  quantitative: true
+  hedge: assert
+  statement: Perpendicular proton heating is modelled as nonlinear stochastic heating of protons by kinetic Alfven waves at the proton gyroscale; the modelled proton anisotropy is raised from earlier predictions but remains lower than observed.
+  loc:
+    sec: 3, 5
+    fig: 5, 6
+    eq: '18'
+    page: 4, 9
+  quote_sha256: c42f8dd3ad3c711bcc9a7b78609b02a908c48cfcce6969a4aaa443c681e5642b
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: same; also polar fast wind
+    parameters: same boundary Poynting flux as prior prediction
+  quantitative: true
+  hedge: suggest
+  statement: With wave pressure and turbulent heating driving the wind, the model gives radial speed slightly too high and peak density about 100 cm^-3 too low at perihelion, and the revised partitioning lowers polar fast wind from >1000 km/s to observed levels.
+  loc:
+    sec: 4, 5
+    fig: '3'
+    eq: 2, 4
+    page: 7, 9-10
+  quote_sha256: 8431a541e4350f79cc5dc319db2bf8f61c73a8ad14fcb955162d62e9d50010c4
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: along field line from perihelion to Sun
+    parameters: dB/B ~ 1 at perihelion, smaller near Sun
+  quantitative: true
+  hedge: suggest
+  statement: Because dB/B is about 1 at perihelion but smaller near the Sun, the linear-theory energy partitioning is appropriate for coronal temperatures but not necessarily for inner-heliosphere evolution.
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: '7'
+  quote_sha256: 90621eefaf41c461526281caae2ce891d72fc7e6c9b66be6f3184fbaba39bd3b
+- id: C6
+  process:
+  - from: solar_wind_bulk_ke@solar_wind
+    arrow: large_scale_flux_transport
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '4'
+    region: 13 days around perihelion
+    parameters: first magnetogram realization
+  quantitative: true
+  hedge: assert
+  statement: Field-line tracing from spacecraft positions near perihelion connects to a negative-polarity region near the solar equator (longitudes ~334-338 deg, latitudes ~-6 to +3 deg).
+  loc:
+    sec: '4'
+    fig: 7, 8
+    eq: ''
+    page: '8'
+  quote_sha256: 019a776f851d8328bb4258683e1f6076f856fb1dafd40d9f08fccd215ee69a62
+evidence:
+- id: E1
+  kind: simulation
+  statement: Total field strength (including wave fluctuations) agrees very well with in situ data; Alfven wave field fluctuation amplitude agrees very well.
+  uncertainty: Hourly averaged data; model background field without fluctuations lower.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: 520103eea11df5495a2ebc75a2d1af7a4df6e5271d6810a01b27b932ef9dd247
+- id: E2
+  kind: simulation
+  statement: Peak modelled proton density 239 cm^-3 is lower than observed by almost 100 cm^-3 though the peak location is correct; radial speed slightly too high; azimuthal velocity only a few km/s versus observed 35-50 km/s peaks.
+  uncertainty: Boundary Poynting flux not optimized.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: 4126a645bfa20132d1d225d3c8c44ece4546a78aff00cdc8f04778c81a563318
+- id: E3
+  kind: simulation
+  statement: Parallel proton beta reaches values as low as 0.24 (previous prediction above 5), much closer to observed; proton anisotropy somewhat lower than observed but improved from below 0.6 previously.
+  uncertainty: Observed anisotropy from fits at 10 s and 1 min cadence with selection criteria.
+  loc:
+    sec: '4'
+    fig: '5'
+    eq: ''
+    page: '7'
+  quote_sha256: c2ec9cb936c2dd3412541e4a21aadc67764e5d6feee3833aba26fc6038e122ff
+- id: E4
+  kind: simulation
+  statement: In the (beta_par_p, Tperp/Tpar) plane, part of the simulated trajectory is now in the stable region and shows anticorrelation, unlike the earlier fully firehose-unstable prediction; beta is still a bit high and anisotropy a bit low.
+  uncertainty: Model uses CGL firehose rather than parallel/oblique thresholds.
+  loc:
+    sec: '4'
+    fig: '6'
+    eq: ''
+    page: 7-8
+  quote_sha256: 5af12449c07eefce83041cdef39d57fbbbdc3b08ad6b865b1c3e4d286fcd0cf1
+- id: E5
+  kind: simulation
+  statement: dB/B ~ 1 at perihelion in both model and data, while it is smaller near the Sun where temperatures rise to 1 MK.
+  uncertainty: Qualitative from one field line.
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: '7'
+  quote_sha256: caa351a45fc7ec1b34f6027a629532d2cc4921291c23c387a402e039437a1dda
+- id: E6
+  kind: simulation
+  statement: Simulated inbound current sheet crossing matches observations well; outbound crossing off by about 5 days. Wind is super-Alfvenic at the spacecraft throughout (u_r/V_A about 3.3).
+  uncertainty: Single magnetogram realization.
+  loc:
+    sec: '4'
+    fig: '2'
+    eq: ''
+    page: 7-8
+  quote_sha256: e9831d0f8966eb98d9cd5f286a9f59220e2071ca2a6a86c5989639ea3989a795
+- id: E7
+  kind: simulation
+  statement: Field lines from 13 days around perihelion map to a negative-polarity equatorial region (table of footpoint longitudes/latitudes).
+  uncertainty: Depends on magnetogram realization.
+  loc:
+    sec: '4'
+    fig: 7, 8
+    eq: ''
+    page: 8, 10
+  quote_sha256: 08cc380590e501e83e891e7294f0c6a8082ac796951442d8c5d1cada4471834d
+premises:
+- id: P1
+  statement: Partial reflection of Alfven waves on Alfven-speed gradients and field-aligned vorticity produces counter-propagating waves whose nonlinear interaction drives a perpendicular cascade to dissipation scales.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2, 3
+    fig: ''
+    eq: 9-10
+    page: '3'
+  quote_sha256: bdb19f447dabbfe7cbefadafb5015fc434e00839465278453da9c9aa7b0978a9
+- id: P2
+  statement: At the proton gyroscale the cascade becomes a kinetic Alfven wave cascade; dissipation is partitioned via linear Landau/transit-time damping and nonlinear stochastic proton heating, with remaining power dissipated to electrons at smaller scales.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 18-27
+    page: '4'
+  quote_sha256: 4473d30cd7f0258ac310123c9ae2450b068f9f53ec993666a6dac9365d29eb65
+- id: P3
+  statement: Cascade time depends on the alignment angle with scaling theta ~ lambda^(1/4); critical balance sets the parallel wavenumber.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 11-15, 21
+    page: 3-4
+  quote_sha256: 1d1990c77341fe0417eac41fd7f8cc07872b38d3dcdd9333193e80477ef0dbe6
+- id: P4
+  statement: Boundary Alfven wave Poynting flux to field ratio of 1e6 W m^-2 T^-1 is compatible with chromospheric transverse-motion observations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 194cfc252930a5b5589583e34e0260f2ff79f9d77993a13bc8b8994b3b6a75cd
+- id: P5
+  statement: Pressure anisotropy is limited by mirror, proton-cyclotron and CGL firehose instability thresholds.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '5'
+    page: 2-3
+  quote_sha256: 80d1b4db41d4018932c2857bdb3f076b9fe252a790325bd803273077af30ab53
+- id: P6
+  statement: The model was previously validated against EUV, coronagraph, interplanetary scintillation and near-Earth data from 1.01 Rsun to 1 au.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 8e2ae1ea1bb12e026a9104a9ceefe0bd9b661da3978d8c25070d1715260c661d
+assumptions:
+- id: A1
+  statement: Perpendicular correlation length scales as B^(-1/2); dissipation rate follows a phenomenological cascade model; reflection rate below maximum dissipation rate and negligible for balanced turbulence.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 8-10
+    page: '3'
+  quote_sha256: dec99e4286f17d0dcce14f931970ea8225ff34d6d56919fca854ac0946a38824
+- id: A2
+  statement: Linear-theory energy partitioning is used even though dB ~ B at perihelion, because it has freely adjustable parameters.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: c66c2eab82256935d8b4696ca63b2a8c4aa961d2dae28a08b8bb40f709b58963
+- id: A3
+  statement: Inner boundary in the lower transition region at 50,000 K with overestimated density as a reservoir; transition region artificially broadened.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: e9ed63b1e3bb5192cb3be8913653e613a4a80f8f11fb74edb7351c9ba779a453
+- id: A4
+  statement: Inward waves absorbed at the inner boundary; single-fluid bulk speed, isotropic electrons, heat conduction switching to collisionless form near 5 Rsun.
+  loc:
+    sec: 2, 4
+    fig: ''
+    eq: ''
+    page: 2-5
+  quote_sha256: 5038f478afe5829f23f86f8f8a75bb7c0477a40d6cc66d0cedcc64b38b2ad820
+- id: A5
+  statement: KAW dissipation occurs in two distinct ranges, k_perp rho_p ~ 1 and >> 1.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: fa7a45d52dbf2ed6c1e60e10239e0e667eca5d94440fa5f7a95f7d4f806227db
+- id: A6
+  statement: Steady-state solution driven by one realization of a flux-transport magnetogram.
+  loc:
+    sec: 4, 5
+    fig: '1'
+    eq: ''
+    page: 5, 10
+  quote_sha256: 534328bcd20e41242145c0d59c453857a36c111370043be224041c170f7c3adf
+reasoning:
+- from:
+  - P1
+  - P4
+  - A1
+  - A3
+  - A4
+  - E1
+  - E5
+  to: C1
+  note: Model built on reflection-driven turbulence reproduces field strength and fluctuation amplitude at perihelion.
+- from:
+  - P2
+  - P3
+  - A5
+  - E3
+  - E4
+  to: C2
+  note: Changing to minor-wave cascade time and adding alignment angle shifts heating to electrons and parallel protons; beta and stability comparison improve.
+- from:
+  - P2
+  - P5
+  - E3
+  - E4
+  to: C3
+  note: Stochastic heating sets perpendicular heating; anisotropy still underpredicted, partly attributed to CGL firehose choice.
+- from:
+  - E2
+  - E6
+  - P6
+  to: C4
+  note: Speed/density mismatch noted; boundary Poynting flux not tuned; polar fast wind speed reduced.
+- from:
+  - E5
+  - A2
+  to: C5
+  note: Small dB/B near Sun justifies linear partitioning there.
+- from:
+  - E7
+  - A6
+  to: C6
+  note: Field-line tracing in model gives source region.
+predictions:
+- id: F1
+  statement: Density and radial speed at perihelion could be improved by changing the boundary Alfven wave Poynting flux.
+  discriminates:
+  - upward_propagation
+  - wave_pressure
+  observable: in situ density and speed near perihelion
+- id: F2
+  statement: Using the more stringent parallel and oblique firehose thresholds would reduce proton temperature anisotropy.
+  discriminates:
+  - kinetic_instability
+  observable: proton Tperp/Tpar versus parallel beta distribution
+diagnostics:
+- id: D1
+  quantity: proton temperature anisotropy Tperp/Tpar and parallel proton beta
+  result: model anisotropy somewhat lower than observed; beta_par_p as low as 0.24, close to observed; part of trajectory stable
+  discriminates:
+  - turbulent_dissipation
+  - landau_damping
+  loc:
+    sec: '4'
+    fig: 5, 6
+    eq: ''
+    page: 7-8
+  quote_sha256: 12b9e1becbad65ac5df5f19c85cee073ecb1135cac76456e017d31b75dfb8b58
+- id: D2
+  quantity: Alfvenic fluctuation amplitude dB and dB/B
+  result: model matches observed fluctuation amplitude; dB/B ~ 1 at perihelion
+  discriminates:
+  - turbulent_cascade
+  loc:
+    sec: '4'
+    fig: 3, 4
+    eq: ''
+    page: '7'
+  quote_sha256: ad9d62e6facd0d1bb06f348c5d68dc99247d1dd61b7a096a1dc2f2a5baa860d7
+- id: D3
+  quantity: azimuthal velocity
+  result: model few km/s vs observed 35-50 km/s peaks; not reproduced
+  discriminates: []
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: e186a0bb81b08338d8a523c62db5ea2d45bce5c8ee2687879a9609d156539f85
+limitations:
+- by: author
+  statement: Linear energy partitioning may be inaccurate where dB ~ B (at perihelion).
+- by: author
+  statement: Boundary Poynting flux not optimized; density too low and speed too high.
+- by: author
+  statement: Large azimuthal velocities near perihelion are not reproduced.
+- by: author
+  statement: Only CGL firehose included; magnetogram realization choice needs revisiting.
+- by: author
+  statement: Outbound current sheet crossing off by about 5 days.
+- by: extractor
+  statement: The heating mechanism is built into the model; agreement with one encounter tests parameters rather than discriminating against alternative heating mechanisms. Comparison is qualitative (no goodness-of-fit metrics).
+missing:
+- field: observations below the spacecraft orbit (remote-sensing comparison in this paper)
+  reason: not_stated
+overflow: []

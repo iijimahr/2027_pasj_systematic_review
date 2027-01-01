@@ -1,0 +1,391 @@
+schema_version: '0.2'
+card_id: 2018PDU....22....1Z
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: exotic_energy@transition_region
+    arrow: exotic_energy_release
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun corona and chromosphere, energy injection near transition region (~2000 km altitude)
+    parameters: local dark matter density 0.3 GeV/cm^3, impact speed ~600 km/s, baryon charge 10^23-10^28
+  quantitative: true
+  hedge: suggest
+  statement: Annihilation of incoming antimatter dark-matter nuggets with solar material, identified with nanoflares, supplies about 10^27 erg/s, matching the observed EUV and soft X-ray output and heating the corona.
+  loc:
+    sec: 3.1; 3.2; 7
+    fig: ''
+    eq: 6, 8
+    page: 6-7, 22
+  quote_sha256: c5ac7fe7774fdf8d4ff28bd85db90e787fa9933cbf99293ec4da525407e6f5ad
+- id: C2
+  process:
+  - from: exotic_energy@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona (quiet and active)
+    parameters: Mach number M >= 5 (taken ~10), T ~10^6 K
+  quantitative: true
+  hedge: assert
+  statement: Nuggets entering at ~600 km/s inevitably drive strong shocks with temperature and pressure jumps scaling as Mach number squared, giving local temperatures ~10^8 K; shocks and turbulent boundary layers transfer nugget energy to plasma.
+  loc:
+    sec: 4.2; 4.3
+    fig: ''
+    eq: 15-17, 24
+    page: 12-15
+  quote_sha256: 8db9aebe2f651dbb37a6fe1298ba79003a229aebfe737b4dc31ad9229adf3a7c
+- id: C3
+  process:
+  - from: exotic_energy@corona
+    arrow: compressional_heating
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active regions (sunspots), beta << 1
+    parameters: M >> 1, Alfven Mach number > 1, B ~100-300 G
+  quantitative: true
+  hedge: suggest
+  statement: Nugget-driven shocks entering active regions compress pre-existing oppositely directed flux into the current sheet and trigger reconnection that releases stored magnetic energy as large flares; the nugget energy itself is minor.
+  loc:
+    sec: 4.3; 7
+    fig: ''
+    eq: 22, 25
+    page: 14-15, 22
+  quote_sha256: 4d390f36d295475f36289c42bb4c546a164fbaa3a6b1bdd61e15690ed71d90ca
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active regions
+    parameters: flare energies 10^26-10^32 erg, alpha ~2
+  quantitative: true
+  hedge: suggest
+  statement: 'The flare frequency distribution with index ~2 is interpreted geometrically: flare energy scales with reconnecting area while trigger probability scales inversely with it, giving N(>W) proportional to 1/W.'
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: 26-28
+    page: 16-17
+  quote_sha256: edde2910f182601dab6d0301cdee8d13a132e5637cef4584415c301071e88a9c
+- id: C5
+  process:
+  - from: exotic_energy@photosphere
+    arrow: shock_dissipation
+    to: acoustic_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: photosphere in flaring active regions
+    parameters: nugget speed ~100 km/s at h ~100 km, T ~10^4 K
+  quantitative: false
+  hedge: speculate
+  statement: Nuggets that trigger a flare may continue to the photosphere and drive a new shock that triggers sunquakes at the entry location.
+  loc:
+    sec: '5.3'
+    fig: ''
+    eq: '31'
+    page: '20'
+  quote_sha256: de1581339d417937d77e74c1278f291e248d5a97ffd31f35ac27ea59b7ae2037
+evidence:
+- id: E1
+  kind: theory
+  statement: Order-of-magnitude capture estimate gives dark-matter nugget annihilation power about 4.8e27 erg/s, versus observed coronal EUV/soft X-ray luminosity ~1e27 erg/s, without parameter adjustment.
+  uncertainty: Order of magnitude; constant velocity assumed; insensitive to nugget size distribution.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: 1, 6
+    page: '6'
+  quote_sha256: f3c999d3110b3b28f7047f7a94dc027ac24da2dbe2412e3911b242814803dc98
+- id: E2
+  kind: theory
+  statement: Strong-shock jump conditions give pressure and temperature ratios proportional to Mach number squared; with M ~10 the shocked cone (length ~5000 km, radius ~0.1 L, ~10 s) reaches ~10^8 K.
+  uncertainty: Hydrodynamic treatment not justified at very high Mach number; mean free path issues acknowledged; magnetic field neglected in quiet regions.
+  loc:
+    sec: 4.2; 4.3
+    fig: ''
+    eq: 16-18, 23, 24
+    page: 12-15
+  quote_sha256: 503f75190c29359ecc016239af70789a18e038d1abd0d77116d75b089b54effa
+- id: E3
+  kind: analysis
+  statement: Nanoflare energy window needed for radiative loss (3.7e20 to 1.3e26 erg) maps to baryon charges overlapping the allowed nugget window 1e23-1e28; nanoflares are spatially isotropic in quiet regions.
+  uncertainty: Consistency check only; nanoflare power-law index disputed among analyses (1.2 to 2.5).
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: 2, 7, 10
+    page: 7-9
+  quote_sha256: 29202e276b3ecb1f00b59bb57fc048f21bce1d4381d5a26f4414cf7e7a779fa2
+- id: E4
+  kind: observation
+  statement: Cited quiet-Sun observations of Doppler shifts 250-310 km/s and line widths +/-140 km/s, plus 10 keV X-rays in quiet regions, are claimed consistent with ~600 km/s nugget entry and shock heating.
+  uncertainty: Qualitative; from prior observations, not re-analysed.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: a2a57ec004d99b27a09d251ce2c21f3ad453ca15f4ff413d2c693e29c61fa395
+- id: E5
+  kind: observation
+  statement: Prior statistics show correlation between EUV intensity, M/X flare counts and planetary heliocentric longitude, interpreted as gravitational lensing of streaming invisible matter.
+  uncertainty: Statistical, averaged over many solar cycles; not equal-time correlation.
+  loc:
+    sec: '1'
+    fig: 1, 2
+    eq: ''
+    page: 2-3
+  quote_sha256: 489af11e1216fc385bd07e7907a445a5fa9578c8a42f8ceb046f827e43666065
+- id: E6
+  kind: observation
+  statement: Cited pre-flare X-ray (1.2-10 keV) enhancement of 2-3 orders of magnitude over seconds propagating from upper corona downward, and chromospheric jets 2000-5000 km long and 150-300 km wide, claimed consistent with shock cone scales.
+  uncertainty: Single flare case assumed generic; identification of jets with nuggets stated to be ambiguous.
+  loc:
+    sec: 5.1; 5.2
+    fig: ''
+    eq: '30'
+    page: 18-19
+  quote_sha256: db8f1a50da91e7429c9b8a6e6083decf52b326d77039cdc10096333fe258c30a
+- id: E7
+  kind: analysis
+  statement: 'Normalization: ~1e12 nuggets/yr versus ~1e4 flares/yr explained by three suppression factors (sunspot area ~1e-2, cone/area ~1e-4-1e-2, field preparedness ~1e-4-1e-2).'
+  uncertainty: No uncertainties or error bars can be provided; factors not derived from first principles.
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: 27, 29
+    page: 16-18
+  quote_sha256: e62b1b1803e26723b169bb3a5582f11220a1e247c5c7010a62bc2b9d0b3cb787
+premises:
+- id: P1
+  statement: Dark matter consists of macroscopic quark and antiquark nuggets formed by shrinking axion domain walls, with baryon charge 1e23-1e28, consistent with known constraints.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '2'
+    page: 4-5
+  quote_sha256: 977e1df603f8ae7437eaaf7036a222388f2e8ae91cc48ba35bdeb402077c5c07
+- id: P2
+  statement: Monte Carlo simulations show dominant nugget energy injection near the transition region at ~2000 km and total EUV/soft X-ray luminosity ~1e27 erg/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 3.1
+    fig: ''
+    eq: ''
+    page: 3, 6
+  quote_sha256: 07c07b18c433ba868da12c2f0fcc423e76e046c2f2e696c4d10faf8356dcfce7
+- id: P3
+  statement: Nanoflares (small impulsive events) are widely held to dominate quiet-corona heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: bb5089e75f70b0e6ad9ac5df77d43c997c28ce2ec6b2dacc75c6ea155f3ca421
+- id: P4
+  statement: Sweet-Parker reconnection is too slow at coronal Lundquist numbers 1e12-1e14; faster reconnection ideas exist.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: 12, 13
+    page: '11'
+  quote_sha256: a2ca04ae604ac5da13b9d4a4f639ea94ac5b94963764252b369da9da93a16b1a
+- id: P5
+  statement: Shocks can greatly increase reconnection rates, shown in 2D MHD simulations in an interstellar context.
+  source: external
+  card_ref: null
+  loc:
+    sec: 4.3; 4.4
+    fig: ''
+    eq: ''
+    page: 14, 18
+  quote_sha256: 01d7e924dc9a5e015cc8abe7bbb9e6d9147c6b469fd97eec1895b0f3e215448f
+- id: P6
+  statement: Strong-shock Rankine-Hugoniot jump conditions (with magnetic pressure included).
+  source: general
+  card_ref: null
+  loc:
+    sec: 4.2; 4.3
+    fig: ''
+    eq: 16, 22
+    page: 12, 14
+  quote_sha256: f2ba0096c9d9e075ca09a884453920711bb0845a22b60f553b915b00155b5d41
+assumptions:
+- id: A1
+  statement: A finite portion of annihilation occurs before nuggets enter the dense solar layers.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 53f55fca2191af6df211bd85ed8c41b9ed8142404a5cdaf8d987f5ada6cef762
+- id: A2
+  statement: Magnetic field neglected in quiet regions (B ~1 G); constant nugget velocity 1e-3 c used in capture estimate.
+  loc:
+    sec: 3.1; 4.2
+    fig: ''
+    eq: '6'
+    page: 6, 12
+  quote_sha256: 7790e6093321419ddc28c3bcef96a4540fbf59138422569ef48e51e0fd925c37
+- id: A3
+  statement: Some finite fraction of nuggets have Alfven Mach number > 1 in active regions.
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: '21'
+    page: '13'
+  quote_sha256: 253a7a6542db755253e553b2bf874bfad3dd3960618ecbc74d6c38e5779b8a22
+- id: A4
+  statement: Field strength, height and shock cone size are treated as fixed external parameters so flare energy scales with area only; flare index alpha = 2 adopted.
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: 25, 26
+    page: '17'
+  quote_sha256: 9b25098fba57904828665fbccba2fa58e6810149e557183261d6815413e6dfe9
+- id: A5
+  statement: The pre-flare features of one X-class flare are generic.
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: ''
+    page: '18'
+  quote_sha256: a7c2139d2585b274b290c36121e0ec151ea8419726683b43bcb0dc450d48fcd5
+reasoning:
+- from:
+  - P1
+  - P2
+  - E1
+  - E3
+  - E4
+  - P3
+  - A1
+  to: C1
+  note: Energy-budget coincidence plus nanoflare property matches lead to identifying nanoflares with nugget annihilation.
+- from:
+  - P6
+  - E2
+  - A2
+  to: C2
+  note: Supersonic entry speed implies strong shocks with M^2 jumps.
+- from:
+  - P4
+  - P5
+  - P6
+  - E2
+  - E5
+  - E6
+  - A3
+  to: C3
+  note: Shock pressure jumps push flux into current sheet; planet-correlation of flares and EUV explained by common nugget flux.
+- from:
+  - E7
+  - A4
+  to: C4
+  note: Area-energy and area-probability scalings combined give 1/W cumulative distribution.
+- from:
+  - E2
+  - A2
+  to: C5
+  note: Lower sound speed in photosphere implies a new strong shock; localized sunquakes explained by entry point.
+predictions:
+- id: F1
+  statement: EUV/X-ray radiation correlated with flares should appear in similar stars, scaling with local dark-matter density by galactic position.
+  discriminates:
+  - exotic_energy_release
+  observable: stellar EUV/X-ray intensity vs galactic position
+- id: F2
+  statement: Sunquake counts and sunspot counts/areas should correlate with planetary heliocentric longitude like flares.
+  discriminates:
+  - exotic_energy_release
+  observable: sunquake and sunspot counts vs planetary heliocentric longitude
+- id: F3
+  statement: Pre-flare X-rays should come from above the sunquake location, and coronal Doppler shifts should correlate with sunquake Doppler shifts at the same location.
+  discriminates:
+  - exotic_energy_release
+  - shock_dissipation
+  observable: co-location of pre-flare X-ray source and sunquake; Doppler shift correlation
+- id: F4
+  statement: Relativistic axions (v ~0.5c) from nugget annihilation in Earth's core would be a smoking gun.
+  discriminates:
+  - exotic_energy_release
+  observable: axion flux with v ~0.5c
+diagnostics:
+- id: D1
+  quantity: Doppler shift and nonthermal line width of quiet-Sun transient events
+  result: 250-310 km/s shifts and +/-140 km/s widths claimed consistent with ~600 km/s nugget entry
+  discriminates:
+  - exotic_energy_release
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 0c11912304c616ec95de1e9d42a8c18e603ba75d06ac06e3ecb19a8e3d725faf
+- id: D2
+  quantity: flare/nanoflare frequency distribution power-law index
+  result: ~2 for flares interpreted geometrically; nanoflare index disputed (1.2-2.5) and taken as separate physics
+  discriminates:
+  - magnetic_reconnection
+  - exotic_energy_release
+  loc:
+    sec: 3.2; 4.4
+    fig: ''
+    eq: 10, 11, 26
+    page: 9, 16
+  quote_sha256: b06376d805d3824fb2ecdf1a1153cd3b7c67693ca29d34221ba9ac801e7758d5
+limitations:
+- by: author
+  statement: Hydrodynamic shock treatment not justified at very high Mach number; microscopic computation needed; energy transfer from nuggets to plasma beyond scope.
+- by: author
+  statement: Suppression factors not computed from first principles; no uncertainties or error bars.
+- by: author
+  statement: No realistic numerical simulations of the trigger mechanism.
+- by: author
+  statement: Identifying observed jets with nuggets is highly ambiguous because most nuggets are below instrumental threshold.
+- by: extractor
+  statement: Coronal heating claim rests largely on an order-of-magnitude energy coincidence and on cited prior work by the same framework.
+missing:
+- field: new observational data analysis
+  reason: not_stated
+overflow: []

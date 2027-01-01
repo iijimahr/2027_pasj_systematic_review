@@ -1,0 +1,294 @@
+schema_version: '0.2'
+card_id: 2024ApJ...962L..35S
+variant: heavy
+paper_type:
+- observation
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: active region, chromospheric anemone jets above emerging bipole
+    parameters: weakly twisted flux rope, 5600 G core, 370 G ambient field, adiabatic
+  quantitative: true
+  hedge: assert
+  statement: The continuous upward rise of a small-scale twisted flux rope into the magnetized chromosphere drives multiple small-scale reconnections that launch many small-scale jets forming chromospheric anemone jets.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 54b41b68e495fe7ec341245aabedded6d9e0acbd79dc9cabaeea03a64f0b2017
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromospheric anemone jets
+    parameters: reconnection height ~1.5 Mm; upper vs middle chromosphere
+  quantitative: true
+  hedge: suggest
+  statement: Jet speed is set by the local Alfven speed at the reconnection site, so reconnection at greater height (upper chromosphere) produces faster jets (~100 km/s) than reconnection in the middle chromosphere.
+  loc:
+    sec: '4'
+    fig: 5b
+    eq: ''
+    page: '5'
+  quote_sha256: 9282cf36d3b9e01667de74ed719aaabc9a61e78639f7995d969ea5654a8464c1
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: small-scale jets in chromosphere to corona
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Small-scale reconnection-driven jets may be related to chromospheric and coronal heating and solar wind acceleration, and the model is offered as a universal mechanism for nanoflare and jet formation.
+  loc:
+    sec: Abstract; 1
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: e4450842d341b7acb4ce1c00e5e79e77518bdd1be1af837d1a41b389ccf4c9be
+evidence:
+- id: E1
+  kind: observation
+  statement: High-cadence (~8 s) chromospheric Ca II H filtergram images of one anemone jet in an active region show many small-scale jets launched from different locations of an extended bright knot, moving systematically and merging into the main jet; main jet ~20 km/s, small-scale jets ~40 km/s.
+  uncertainty: Single event; velocities from height-time plots and eye detection; some fast apparent motions are artifacts of transverse motion across the slit.
+  loc:
+    sec: '2'
+    fig: 1, 4a
+    eq: ''
+    page: 2-3
+  quote_sha256: 08634e47f3c891fc1adc8823c3b2fc7d6898a74b23241145af73f1d56dbdd9d3
+- id: E2
+  kind: observation
+  statement: Bright knot appears in parts that merge gradually; time lag between bright knot appearance and main jet is ~3-4 min in this event.
+  uncertainty: Single event; lag not fixed.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 02bd2b6def2c67a8b002653a7be023f44e5e89d77cdf921198ce69974ba9d9e0
+- id: E3
+  kind: simulation
+  statement: 3D resistive MHD simulation of twisted flux rope emergence into a vertical ambient field produces multiple reconnection sites, many small-scale jets launched from the body of the flux rope that merge with a main jet, with anemone (inverse-Y) morphology along the rope axis.
+  uncertainty: Resolution ~55 km; adiabatic energy equation; non-realistic coronal parameters.
+  loc:
+    sec: '3.2'
+    fig: 3, 5
+    eq: ''
+    page: '4'
+  quote_sha256: 3c0d959f734aade0bdb48b9a599ebc16650002832ffe803cc6f39520ace15ed6
+- id: E4
+  kind: simulation
+  statement: Simulated jet speeds reach ~100 km/s near the flux-rope center and 7-15 km/s in the outer region; vertical jet velocities up to 80 km/s; high-speed jets (40-60 km/s) from reconnection at z ~1.5 Mm.
+  uncertainty: Values at a single time (t = 1.94e3 s) and selected planes.
+  loc:
+    sec: '3.2'
+    fig: 3c, 3d, 5b
+    eq: ''
+    page: '4'
+  quote_sha256: 9e2bf6f8c5692151440286a7b99a71cf1e84e0f825a8b03677c385eb97b86e5f
+- id: E5
+  kind: simulation
+  statement: Footpoint region below the jet is denser than the jet and multi-thermal (mostly cool), resembling an observed bright knot; simulated bright parts rise at ~6.1-8.6 km/s, and simulated loop-to-main-jet lag is ~3.2 min, comparable to observations.
+  uncertainty: Qualitative comparison with one observed event.
+  loc:
+    sec: 3.2; 4
+    fig: 4b, 4c
+    eq: ''
+    page: 4-5
+  quote_sha256: cc9a1c4d229a0e9854592a5f3dfbd40b6baabcab5222687b3a2ec17d34754f82
+- id: E6
+  kind: analysis
+  statement: 'Order-of-magnitude estimate: field ratio upper/middle chromosphere ~1/5 (text garbled) and density ratio ~1e-3 give a local Alfven speed about 10 times higher in the upper chromosphere.'
+  uncertainty: Rough scaling estimate.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: af4d1ab779792687b7ad7485d0a63989611358c0489f410f46a713da2cb6c0a4
+premises:
+- id: P1
+  statement: Small-scale jets may be produced like large flares by release of stored magnetic energy through reconnection.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: b44fc2ecacf97250b7c28301e428e82171c62bb564db8649e3b8d7c8165c9ef0
+- id: P2
+  statement: Chromospheric anemone jets are believed to form by reconnection between ambient field and an emerging bipole; reconnection below the middle chromosphere yields such jets.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 26dd94b657b3bd9ccccdb3da5137cc999c6eda09b8c7a3c59f0e04e14e23eedf
+- id: P3
+  statement: 2D MHD models cannot produce many jets from the whole bipole because jet ejection is localized on one side.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: a1dfbd92f2ab5f35e81e393f74a98fd42259fec398dd3d46fdcacf691b661d2e
+- id: P4
+  statement: Sigmoid structures accompany flux emergence and jets show spinning motions, motivating twisted emerging flux.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: fc76749aa89f31864b58fbdeb74c4e41337d73e75218ba27224732a6eb1351df
+- id: P5
+  statement: Observed bright knots shrink after jet launch, suggesting they correspond largely to emerging flux; observed loop-to-jet lags are 1-10 min, most often 1.5-3 min.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.2; 4
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: 1bc34e4a39361b4f5f07083162d138275c311effee6f5bd90ba2c453ce8b5060
+- id: P6
+  statement: Characteristic jet speed is the local Alfven speed, which depends on density and field.
+  source: general
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 52b76afed0e2a455f2a0d54dc2b305ca50e3064f2ff5ec1978f5465a35bfc456
+assumptions:
+- id: A1
+  statement: Adiabatic energy equation; resistive heating and radiative cooling neglected; dynamics assumed driven by Lorentz force and unaffected.
+  loc:
+    sec: 3.1; 4
+    fig: ''
+    eq: ''
+    page: 3, 6
+  quote_sha256: 233a704229c9a9783c29a7393429a00f230ed88378177c7e77236266ee891694
+- id: A2
+  statement: Current-dependent anomalous resistivity to produce fast reconnection.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 4120395b4dc4164798f32aa8d2f6c58cd0b1f495056f541409d3c7d2a1d26713
+- id: A3
+  statement: Weakly twisted, kink-unstable flux rope below the photosphere in uniform vertical field; no convection, emergence triggered by small upward velocity at rope center.
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '3'
+  quote_sha256: 334bd65191a93f12962ddc82432ed7da92cd2f6b86ad97b95c39e12ea4c0f4c3
+- id: A4
+  statement: Unrealistic coronal temperature, density and transition-region height are not essential for 3D jet modeling.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 25a019ba988995faf07e2a90f9d7b4f23c86171a7c6399fe7dd2908700d5a6dc
+- id: A5
+  statement: Location of the initial velocity perturbation does not much affect the underlying physics.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 4eb96226e8a65b7720196b7fd31968fd328a36a8c39917c52d47e55f24b44169
+reasoning:
+- from:
+  - P2
+  - P3
+  - P4
+  - A1
+  - A2
+  - A3
+  - E3
+  to: C1
+  note: 3D twisted-rope emergence model reproduces multiple jets from the whole rope body that 2D cannot.
+- from:
+  - E1
+  - E2
+  - E5
+  - P5
+  to: C1
+  note: Morphology, jet merging, rise speeds and loop-to-jet lag in simulation match the observed event.
+- from:
+  - E4
+  - E6
+  - P6
+  to: C2
+  note: Higher reconnection site -> higher Alfven speed -> faster jets.
+- from:
+  - P1
+  to: C3
+  note: Heating/wind relation is cited from prior work; not tested in this paper.
+predictions:
+- id: F1
+  statement: If emergence starts at the outer part of the flux rope, small-scale jets in the outer region should be faster because reconnection occurs higher.
+  discriminates:
+  - magnetic_reconnection
+  - flux_emergence
+  observable: spatial distribution of small-scale jet speeds across the bright knot
+- id: F2
+  statement: Jets formed in the upper chromosphere should be faster than those formed below the middle chromosphere.
+  discriminates:
+  - magnetic_reconnection
+  observable: jet speed vs. formation height
+diagnostics: []
+limitations:
+- by: author
+  statement: Adiabatic energy equation; realistic non-LTE radiative energy equation left for future work.
+- by: author
+  statement: Coronal temperature too low, density too high, transition region too low compared to reality.
+- by: author
+  statement: Slow-mode shock interaction with transition region and reconnection height effects should be studied in 3D.
+- by: extractor
+  statement: Comparison with a single observed event; no energy budget or heating rate is computed, so relevance to coronal heating/wind is not tested.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

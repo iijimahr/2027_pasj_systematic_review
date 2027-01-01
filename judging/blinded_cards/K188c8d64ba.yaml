@@ -1,0 +1,254 @@
+blind_id: K188c8d64ba
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active-region warm coronal loops (1-2 MK), 18 loops, half-length 24-107 Mm
+    parameters: F_H proportional to B_base^beta L_half^lambda; beta = 1.04 (+0.18/-0.36), lambda = -0.99 (+0.04/-0.05) at 1 sigma
+  quantitative: true
+  hedge: suggest
+  statement: The fitted scaling of loop heating flux with coronal-base field strength and loop half-length matches the footpoint-shuffling reconnection heating model best among 17 tested theoretical models; this model is judged most plausible.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active-region loops
+    parameters: w ~ 0.4 km/s, t ~ 24 hr, s_H ~ 10 Mm in the base heating rate formula
+  quantitative: true
+  hedge: possible
+  statement: Base heating rates decrease with loop half-length along curves predicted by the footpoint-driven reconnection model, suggesting reconnection might be involved in loop heating; the field-strength trend cannot be concluded from few strong-field loops.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: active-region loops
+    parameters: s_H/L_half = 0.21 +/- 0.07 vs model values 0.077 (Joule/braiding), 0.089 (MHD turbulence), 0.30 (Alfven-wave dissipation)
+  quantitative: true
+  hedge: assert
+  statement: The observed ratio of heating scale height to loop half-length lies between values from DC (Joule, turbulence) and AC (Alfven-wave) models and agrees with neither, so AC versus DC heating cannot be determined from the heating distribution.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: active-region loops
+    parameters: s_H = 10 +/- 4 Mm; s_H/L_half = 0.21 +/- 0.07
+  quantitative: true
+  hedge: suggest
+  statement: Heating is concentrated near the lower part (base) of coronal loops rather than uniform; the heating scale height increases with loop half-length.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: active-region loops
+    parameters: mean filling factor 0.25 (range 0.01-0.96)
+  quantitative: true
+  hedge: suggest
+  statement: Only about a quarter of loop volume emits EUV, implying that only certain unresolved magnetic substructures are heated, by localized heating events.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: warm vs hot active-region loops
+    parameters: '[…] L_half'
+  quantitative: true
+  hedge: possible
+  statement: The decrease of base heating rate with loop half-length could explain why longer warm loops are cooler than shorter hot loops.
+evidence:
+- id: E1
+  kind: observation
+  statement: EUV spectroscopic raster scans of 18 non-flaring warm loops in 10 active regions; temperature and density along each loop from Fe XII/Fe XIII and Fe XIII/Fe XIII line ratios, in 10 segments per half-loop.
+  uncertainty: photon-noise 1 sigma errors; coalignment within 3 arcsec; some loops only 30% or 70% of half-length usable due to overlapping loops or low intensity
+- id: E2
+  kind: observation
+  statement: In all 18 loops the temperature gradient near the loop base is lower and density higher than in a uniform-heating model.
+  uncertainty: isothermal cross section assumed; ionization equilibrium assumed
+- id: E3
+  kind: analysis
+  statement: Bayesian fit of a 1D hydrostatic loop model with exponentially decreasing heating gives heating scale height 10 +/- 4 Mm (increasing with length), base heating rate […] length), heating flux 10^(7.0 +/- 0.4) erg cm^-2 s^-1.
+  uncertainty: 68% and 95% credible intervals per loop; atomic-data uncertainty shifts s_H by ~10% and E0 by ~30% of the 68% intervals
+- id: E4
+  kind: analysis
+  statement: Power-law fit of heating flux against photospheric-derived base field and half-length gives beta = 1.04 and lambda = -0.99, closest to the reconnection model with beta = 1, lambda = -1 among models in the tested range.
+  uncertainty: '1 sigma: beta +0.18/-0.36, lambda +0.04/-0.05; 2 sigma: beta +2.2/-3.1, lambda +0.6/-0.5; beta poorly constrained because field strengths are similar'
+- id: E5
+  kind: analysis
+  statement: Filling factors from spectroscopic density and emission measure range 0.01-0.96, mean 0.25, median 0.17.
+  uncertainty: depends on calibration method; may be underestimated due to 2 arcsec resolution
+- id: E6
+  kind: analysis
+  statement: Imaging-derived densities (filling factor of unity) are 20-60% of spectroscopic densities, underestimating base heating rate to 10-15% and heating flux to 22-27% for two loops; explains an order-of-magnitude difference from earlier imaging results.
+  uncertainty: tested on 3 loops
+- id: E7
+  kind: analysis
+  statement: Synthetic tests show heating parameters can be recovered from only the upper 30% or 70% of a loop if both temperature and density are used, but not from temperature alone.
+  uncertainty: discrepancies <16% (s_H) and <50% (E0) of 68% intervals with 3 points
+- id: E8
+  kind: analysis
+  statement: Fitted loop expansion factor averages 3.2 (range 1.1-5.8), i.e. loop radius grows only about 1.8 times from photosphere to corona.
+  uncertainty: assumed sin^2 cross-section profile
+premises:
+- id: P1
+  statement: 'Different heating models predict different power-law indices of heating flux on base field strength and loop length; a compilation of 22 models gives these indices (e.g. reconnection with Alfven speed: beta = 1, lambda = -1).'
+  source: external
+- id: P2
+  statement: Analytical approximations to about 1000 1D hydrostatic loop solutions give temperature and density profiles for an exponentially decreasing heating function.
+  source: external
+- id: P3
+  statement: In footpoint-shuffling reconnection heating, heating flux scales as w^2 B_c^2 tau / (4 pi L), proportional to B_c/L.
+  source: external
+- id: P4
+  statement: Simulations give heating-height ratios of about 0.077 for braiding Joule heating, 0.089 for MHD turbulence, and 0.30 for Alfven-wave dissipation, for short loops (top height ~15 Mm).
+  source: external
+- id: P5
+  statement: DC heating dissipates magnetic stress (expected concentrated low because field is more complex there); AC heating dissipates waves, which can carry energy higher.
+  source: external
+- id: P6
+  statement: Plage magnetic field is predominantly unipolar and nearly vertical (within 10-15 degrees).
+  source: external
+assumptions:
+- id: A1
+  statement: Loops are in hydrostatic equilibrium with heating decreasing exponentially from the transition region (s0 = 1.3 Mm).
+- id: A2
+  statement: Constant loop cross section in the model, and expansion factor of 1 from photosphere to coronal base for the field strength.
+- id: A3
+  statement: Loop end observed in EUV lies 5 Mm above the photosphere; loops are circular for length measurement.
+- id: A4
+  statement: Ionization equilibrium and isothermal loop cross section.
+- id: A5
+  statement: Coronal base field taken as photospheric line-of-sight field corrected for viewing angle, averaged over 5 Mm x 5 Mm at the footpoint.
+reasoning:
+- from:
+  - P1
+  - E3
+  - E4
+  - A5
+  to: C1
+  note: Observed indices (beta ~1, lambda ~-1) lie closest to the reconnection model point among tested models, so reconnection heating judged most plausible.
+- from:
+  - P3
+  - E3
+  - A1
+  to: C2
+  note: Base heating rate predicted by the reconnection scaling with typical driver speed and time traces the observed decrease with loop length.
+- from:
+  - P4
+  - E3
+  to: C3
+  note: Observed s_H/L_half (0.21) differs from both DC (~0.08) and AC (0.30) model values, so mechanism class is undetermined by distribution.
+- from:
+  - E2
+  - E3
+  - A1
+  - P5
+  to: C4
+  note: Profiles deviate from uniform heating in the direction of base-concentrated heating; fitted s_H ~ 0.2 L_half.
+- from:
+  - E5
+  to: C5
+  note: Low filling factor interpreted as localized heating in unresolved substructures.
+- from:
+  - E3
+  to: C6
+  note: Anti-correlation of E0 with length linked to warm (long) vs hot (short) loops.
+predictions:
+- id: F1
+  statement: Loops with a wider range of field strength (e.g. quiet-region weak-field loops, strong-field loops) are needed to constrain beta and test the reconnection scaling of base heating rate with field strength.
+  discriminates:
+  - magnetic_reconnection
+  - resonant_absorption
+  - turbulent_dissipation
+  observable: heating flux and base heating rate vs coronal base field strength
+- id: F2
+  statement: Higher-resolution (0.4 arcsec) EUV spectroscopy should resolve loop substructures and avoid underestimating filling factors.
+  discriminates: []
+  observable: filling factor, loop substructure
+diagnostics:
+- id: D1
+  quantity: power-law indices beta, lambda of heating flux vs B_base and L_half
+  result: beta = 1.04 (+0.18/-0.36), lambda = -0.99 (+0.04/-0.05); closest to reconnection model
+  discriminates:
+  - magnetic_reconnection
+  - resonant_absorption
+  - turbulent_dissipation
+  - ohmic_dissipation
+- id: D2
+  quantity: heating scale height relative to loop half-length s_H/L_half
+  result: 0.21 +/- 0.07; between DC (~0.08-0.09) and AC (0.30) model values
+  discriminates:
+  - ohmic_dissipation
+  - turbulent_dissipation
+- id: D3
+  quantity: electron density and temperature from EUV line ratios along loops
+  result: lower base temperature gradient and higher density than uniform heating in all loops
+  discriminates: []
+- id: D4
+  quantity: filling factor
+  result: 0.01-0.96, mean 0.25
+  discriminates: []
+limitations:
+- by: author
+  statement: 2 sigma range of beta poorly constrained because loop field strengths are similar; few strong-field loops.
+- by: author
+  statement: Model heating-height ratios available only for short loops (half-length < 30 Mm); larger parameter-space simulations needed.
+- by: author
+  statement: Filling factor may be underestimated owing to 2 arcsec resolution and depends on calibration.
+- by: author
+  statement: Observed density profiles appear steeper than best-fit hydrostatic model (larger observed density scale heights).
+- by: author
+  statement: Parts of some loops unusable due to line-of-sight overlap or low intensity.
+- by: extractor
+  statement: Only warm (1-2 MK) loops analyzed; heating function form (exponential from base) is fixed a priori; model comparison uses a single scaling relation.
+missing:
+- field: claims.wind
+  reason: not_stated
+overflow: []

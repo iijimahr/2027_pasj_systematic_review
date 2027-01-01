@@ -1,0 +1,206 @@
+blind_id: K3e6a1aa61d
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: whole Sun
+    parameters: B ~100 G, photospheric density 1e-7 g/cm^3, Vh >= 0.5 km/s
+  quantitative: true
+  hedge: assert
+  statement: Dragging of field lines by variable photospheric convection drives upward Alfvenic Poynting flux; a convection speed of only 0.5 km/s gives more than 1e7 erg cm^-2 s^-1, sufficient to power the chromosphere and corona.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona where Alfven speed decreases with height
+    parameters: beta ~1e-2, B ~10 G, N ~1e8 cm^-3, alpha ~0.5 deg
+  quantitative: true
+  hedge: assert
+  statement: Upward Alfvenic perturbations become nonlinear where Alfven speed decreases and form dissipative Alfven solitons (filamentary ion-hole structures) with parallel potential drops of ~100 kV that accelerate electrons downward and ions upward.
+- id: C3
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed coronal loops
+    parameters: potential up to hundreds of kV
+  quantitative: false
+  hedge: suggest
+  statement: Electrons accelerated toward the chromosphere by these potentials produce the X-ray corona, radio emission and evaporation/heating of the chromosphere; myriads of such structures continuously recreated over the whole Sun form the X-ray corona.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: particle_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal holes (open field)
+    parameters: potential drops 1-4 kV for 400-800 km/s protons
+  quantitative: true
+  hedge: suggest
+  statement: In coronal holes, ions accelerated outward by 1-4 kV potential drops in these structures would initiate solar wind outflow, consistent with wind ion energy concentrated in drift rather than thermal spread.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  - from: nonthermal_particles@corona
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed coronal loops
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: On closed loops, repeated energy release builds pressure gradients and anisotropy supporting larger parallel fields; when loop-top tension cannot balance stresses of accelerated ion flows, the loop breaks, possibly leading to jets, CMEs and flares.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Estimate of upward Poynting flux from convection-driven field-line dragging: Sx = (rho_i/mu0)^1/2 <Vh>^2 B cos alpha; scaling linear in B, consistent with an empirical energy-flux vs photospheric flux relation (exponent ~1).'
+  uncertainty: Order-of-magnitude estimate with representative parameters.
+- id: E2
+  kind: theory
+  statement: Two-fluid dispersion analysis maps nonlinear wave occurrence in Mach number-angle space for beta = 1e-2, locating alfvenons near M ~ cos alpha, reached from linear Alfven waves when Alfven speed decreases.
+  uncertainty: Low-beta, gravity-free stationary wave frame.
+- id: E3
+  kind: simulation
+  statement: Numerical integration of fully nonlinear Hall-MHD stationary equations (B0 = 10 G, N0 = 1e8 cm^-3, alpha = 0.5 deg) gives an ion-hole structure with -80 kV central potential, length ~6000 km, width ~50 km, and field-aligned current ~2e-8 A/m^2.
+  uncertainty: Simplified 1D geometry; background density gradient due to gravity neglected.
+- id: E4
+  kind: theory
+  statement: Maximum electric field in alfvenons scales as VA B sin^2 alpha, ranging from zero for parallel propagation to VA B for perpendicular; integrated coronal voltages are hundreds of kV.
+  uncertainty: Based on typical polarization pattern from numerical solutions.
+premises:
+- id: P1
+  statement: All but Alfven waves are dissipated or refracted in the chromosphere and transition region; Alfven waves are reluctant to dissipate in collisionless plasma.
+  source: external
+- id: P2
+  statement: An average upward energy flux of 1e7 erg cm^-2 s^-1 suffices for coronal energy deposition.
+  source: external
+- id: P3
+  statement: Alfven speed decreases with height above a maximum in the chromosphere; Alfven waves can become evanescent or nonlinear in decreasing Alfven speed.
+  source: external
+- id: P4
+  statement: U-shaped electric potential structures above the aurora accelerate electrons downward (1-20 kV) and ions upward, observed by spacecraft; similar structures seen at Mars.
+  source: external
+- id: P5
+  statement: Solar wind ions have energy concentrated in drift velocity with small thermal spread.
+  source: external
+assumptions:
+- id: A1
+  statement: Low-beta plasma where pressure model details and electron inertia are unimportant; stationary wave frame; gravity-induced density variation neglected.
+- id: A2
+  statement: Connection to the conducting chromosphere introduces dissipation to the soliton, via particle acceleration.
+- id: A3
+  statement: Solar atmosphere and magnetosphere plasmas are sufficiently similar (beta 1e-3 to 10, collisional-to-collisionless transition) for magnetospheric results to transfer.
+- id: A4
+  statement: Open field lines cannot support large parallel electric fields, explaining small (1-4 kV) voltages in coronal holes.
+reasoning:
+- from:
+  - E1
+  - P2
+  to: C1
+  note: Flux estimate exceeds requirement for modest convection speed.
+- from:
+  - P1
+  - P3
+  - E2
+  - E3
+  - E4
+  - A1
+  - A2
+  to: C2
+  note: Nonlinear two-fluid solutions in decreasing VA yield parallel potentials.
+- from:
+  - C2
+  - P4
+  - A3
+  to: C3
+  note: Electrons falling through potential produce X-rays; analogy with aurora.
+- from:
+  - C2
+  - P5
+  - A4
+  to: C4
+  note: Drift-dominated ion energy argued as signature of potential acceleration.
+- from:
+  - C2
+  to: C5
+  note: Qualitative extension to flares/CMEs; details deferred.
+predictions:
+- id: F1
+  statement: Coronal energy deposition should scale linearly with photospheric magnetic flux (exponent ~1) rather than quadratically as for reconnection of tangled fields.
+  discriminates:
+  - particle_acceleration
+  - braiding_thinning
+  - magnetic_reconnection
+  observable: total coronal energy deposition vs photospheric magnetic flux in active regions
+- id: F2
+  statement: Filamentary threads/sheets of energized particles (field-aligned length ~thousands of km, width ~tens of km) should appear in high-resolution X-ray/EUV images.
+  discriminates:
+  - particle_acceleration
+  observable: high-resolution coronal imaging of threads and sheets
+diagnostics:
+- id: D1
+  quantity: solar wind ion drift vs thermal speed
+  result: Vd >> Vt argued to favor electrostatic acceleration over stochastic/turbulent processes
+  discriminates:
+  - particle_acceleration
+  - turbulent_dissipation
+- id: D2
+  quantity: scaling exponent of energy deposition with photospheric flux
+  result: kappa ~1 consistent with Alfvenic Poynting flux; kappa ~2 expected for tangled-field reconnection
+  discriminates:
+  - particle_acceleration
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: Geometry is simplified; detailed flare mechanism beyond scope.
+- by: extractor
+  statement: No solar observation is analyzed; support for solar application rests on magnetospheric analogy and order-of-magnitude estimates; heating of thermal coronal plasma (vs nonthermal particles) is not computed.
+- by: extractor
+  statement: Gravity and realistic density stratification neglected; filling of whole corona by 'myriads' of structures is asserted without an energy budget.
+missing:
+- field: observation evidence
+  reason: not_stated
+overflow: []

@@ -1,0 +1,235 @@
+blind_id: Kedb78971ad
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- observation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: upward_propagation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: coronal bright point (fan-spine null) in coronal-hole-like field
+    parameters: parasitic flux 4.9x10^19 Mx, null at 8 Mm, ~4.5 h
+  quantitative: true
+  hedge: suggest
+  statement: Stochastic photospheric convective motions alone stress the bright-point field and inject an upward Poynting flux whose deposition heats the bright point; no organized converging or large-scale flows are needed.
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: bright point loops, around inner spine above parasitic polarity
+    parameters: z ~ 2-5 Mm; near force-free field
+  quantitative: true
+  hedge: assert
+  statement: Bright-point loops are heated by Joule and viscous dissipation mainly in the low atmosphere, a few Mm above the surface around the inner spine; Joule heating is about ten times the viscous term.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: near coronal null point (z ~ 8 Mm)
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: A secondary heating contribution occurs at coronal heights near the null-point reconnection site, triggered by convective stressing.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: outer spine of bright point
+    parameters: upflows 45-75 km/s, 1-2 MK
+  quantitative: true
+  hedge: suggest
+  statement: Continuous hot (1-2 MK) collimated reconnection outflows along the outer spine have low density contrast and faint EUV signal, possibly explaining observed dark jets.
+- id: C5
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: upward_propagation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: inner spine of bright point
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Upflows […].
+- id: C6
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: bright point
+    parameters: fibril eruption at t ~ 110-120 min
+  quantitative: false
+  hedge: suggest
+  statement: Chromospheric fibrils and spicule-like features reaching the reconnection site perturb the current sheet, cause small eruptions and significant EUV intensity changes.
+- id: C7
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: bright point
+    parameters: magnetic Prandtl number
+  quantitative: true
+  hedge: suggest
+  statement: Heating is intermittent, and the strong spatial and temporal correlation (r > 0.8) between Joule and viscous heating suggests results are largely independent of the magnetic Prandtl number.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Joule and viscous heating per unit mass, averaged over ~4.5 h, concentrate around the inner spine at a few Mm height; lesser heating near the null (8 Mm) and outside the fan at 2 Mm.
+  uncertainty: Hyper-diffusive resistivity/viscosity; modest resolution.
+- id: E2
+  kind: simulation
+  statement: Horizontally averaged heating within the fan at 2 and 5 Mm fluctuates continuously; Joule-viscous Pearson correlation exceeds 0.8 at all analysed heights.
+  uncertainty: Not stated.
+- id: E3
+  kind: simulation
+  statement: Time-averaged vertical Poynting flux inside the bright point exceeds that of surroundings at all heights; integrated deposition between 2 and 5 Mm is ~7x10^24 erg/s, exceeding observed loss estimates of 10^23-10^24 erg/s and coronal-hole requirement 0.8x10^6 erg/cm^2/s.
+  uncertainty: Fan-surface electromagnetic losses assumed small on time average.
+- id: E4
+  kind: simulation
+  statement: Null point is continuously displaced by up to a few Mm; upflows of 45-75 km/s concentrate around both spines; synthetic EUV/X-ray/UV show a ~20 Mm bright point with minute-scale brightness fluctuations.
+  uncertainty: Not stated.
+- id: E5
+  kind: observation
+  statement: A bright point observed simultaneously in EUV (space) and H-alpha/magnetograms (ground) shows a ~40x40 arcsec rowel-like EUV shape, central parasitic polarity, dark long H-alpha fibrils connecting polarities and brightenings at fibril bases.
+  uncertainty: Single case study.
+- id: E6
+  kind: analysis
+  statement: Forward-modelled EUV and non-LTE H-alpha reproduce the rowel-like hot loops, dark fibrils with small Doppler shift, and enhanced H-alpha core at brightenings; synthetic profiles are narrower than observed.
+  uncertainty: Model bright point smaller than observed; narrower synthetic line width attributed to resolution.
+premises:
+- id: P1
+  statement: Bright points sit above parasitic polarities surrounded by opposite network, typically a fan-spine with a null at several Mm; they dominate high-energy quiet-Sun emission and live hours to days.
+  source: external
+- id: P2
+  statement: Previous bright-point models rely on ad hoc converging or large-scale surface flows and lack proper radiation treatment.
+  source: external
+- id: P3
+  statement: Stochastic convective flows have been shown in earlier simulations to provide enough energy to heat the corona.
+  source: external
+- id: P4
+  statement: Observed coronal-hole energy requirement ~0.8x10^6 erg/cm^2/s; bright-point losses 10^23-10^24 erg/s.
+  source: external
+- id: P5
+  statement: Field-line braiding is intrinsically three-dimensional, so 2D models only capture heating at the reconnection site.
+  source: external
+assumptions:
+- id: A1
+  statement: Initial potential axisymmetric null configuration (null at 8 Mm, asymptotic -10 G coronal-hole field) inserted into a relaxed convective atmosphere; periodic horizontal boundaries.
+- id: A2
+  statement: Resistivity and viscosity via hyper-diffusion terms; resolution 62.5 km horizontal, 50 km vertical.
+- id: A3
+  statement: Optically thin EUV synthesis assumes coronal abundances and ionization equilibrium.
+- id: A4
+  statement: Electromagnetic energy loss through the fan surface is small on time average.
+reasoning:
+- from:
+  - P2
+  - P3
+  - A1
+  - E3
+  to: C1
+  note: Without imposed organized flows, upward Poynting flux inside the fan is larger than outside and its height gradient matches heating, so convective stressing powers the bright point.
+- from:
+  - E1
+  - A2
+  - P5
+  to: C2
+  note: Spatial maps of dissipation locate heating low around inner spine.
+- from:
+  - E1
+  - E4
+  to: C3
+  note: Secondary heating near null where reconnection is triggered.
+- from:
+  - E4
+  - E6
+  to: C4
+  note: Outflows from null have low density contrast, faint in synthetic EUV.
+- from:
+  - E4
+  to: C5
+  note: Inner-spine upflows attributed to wave channeling (tentative, follow-up promised).
+- from:
+  - E2
+  - E4
+  to: C6
+  note: Viscous heating peak coincides with fibril eruption at reconnection site.
+- from:
+  - E2
+  to: C7
+  note: Correlation of Joule and viscous terms implies insensitivity to which dissipation dominates.
+predictions:
+- id: F1
+  statement: Hot collimated bright-point ejections should appear as dark jets with weak EUV imaging signatures but detectable spectroscopically and off-limb.
+  discriminates:
+  - magnetic_reconnection
+  observable: EUV spectroscopy of jets rooted in bright points; off-limb observations
+- id: F2
+  statement: Brightenings at the base of H-alpha fibrils mark low-atmosphere heating location.
+  discriminates:
+  - ohmic_dissipation
+  - magnetic_reconnection
+  observable: H-alpha core intensity at fibril bases
+diagnostics:
+- id: D1
+  quantity: H-alpha line core intensity and Doppler shift
+  result: 'fibrils: darker core with small Doppler shift; brightenings: enhanced core, in both observation and synthesis'
+  discriminates: []
+limitations:
+- by: author
+  statement: 'Modest numerical resolution: synthetic H-alpha too narrow; model bright point smaller than observed.'
+- by: author
+  statement: Simulated magnetic Prandtl numbers far from solar values.
+- by: author
+  statement: Dark-jet interpretation needs further off-limb and spectroscopic evidence; fibril/spicule origin deferred to follow-up.
+- by: extractor
+  statement: Single simulation and single observed case; heating-location conclusion is spatial-average-based.
+missing: []
+overflow: []

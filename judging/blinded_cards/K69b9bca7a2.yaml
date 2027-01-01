@@ -1,0 +1,253 @@
+blind_id: K69b9bca7a2
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun near disk center
+    parameters: microfilaments 0.17-2.1 Mm long, ~0.14 Mm wide, ~3.5 min duration
+  quantitative: true
+  hedge: assert
+  statement: Small-scale filament-like structures (microfilaments) erupt and drive spicules; at least a fraction of spicules are driven by such eruptions.
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: 11 of 30 events with transversal motion, 15.91 +/- 7.00 km/s
+  quantitative: true
+  hedge: possible
+  statement: Twisted field of the erupting microfilament transfers magnetic helicity into spicule field lines through reconnection, producing the observed transversal/rotational spicule motions.
+- id: C3
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, polarity inversion lines
+    parameters: 3 events with usable magnetograms
+  quantitative: false
+  hedge: suggest
+  statement: Magnetic flux cancellation at polarity inversion lines may be the signature of the reconnection that triggers microfilament eruptions at these small scales.
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: microfilament scale < 0.4 Mm -> single spicule; ~0.7 Mm -> spicule clusters; ejection up to ~90 km/s
+  quantitative: true
+  hedge: suggest
+  statement: 'Microfilament scale governs spicule morphology: very small ones give single narrow spicules with higher ejection speed (more efficient magnetic-to-kinetic conversion), larger ones give spicule clusters.'
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet corona above the events
+    parameters: 171 A intensity integrated over small FOV
+  quantitative: false
+  hedge: possible
+  statement: Energy released by microfilament eruptions may be transported into the quiet corona, giving weak coronal heating too faint to be seen as a distinct brightening.
+- id: C6
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: whole Sun (extrapolated from one quiet-Sun FOV)
+    parameters: ~2.4e4 eruptions at any time vs 9.3e4-4.6e5 spicules
+  quantitative: true
+  hedge: suggest
+  statement: Extrapolated global number of simultaneous microfilament eruptions is order-of-magnitude consistent with spicule counts, given one eruption often yields a spicule cluster, so part of spicules can come from them.
+- id: C7
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: eruptions from coronal jets down to spicules
+    parameters: lengths ~10x smaller than minifilaments; transversal speeds lower than jets
+  quantitative: true
+  hedge: suggest
+  statement: A unified eruptive mechanism operates across scales from coronal jets (minifilaments) down to spicules (microfilaments), consistent with a proposed power-law distribution of eruptive features.
+evidence:
+- id: E1
+  kind: observation
+  statement: 30 spicule events associated with dark Halpha microfilaments identified in ~1 h of high-resolution broadband Halpha imaging of a quiet-Sun region; nearly all accompanied by spicule generation.
+  uncertainty: Manual identification; Halpha darkening not unique to filaments; two datasets, single day.
+- id: E2
+  kind: analysis
+  statement: Microfilament length 0.93 +/- 0.46 Mm (min 0.17 Mm), width 0.14 +/- 0.04 Mm (peak ~0.2 Mm), duration 3.48 +/- 1.51 min, about an order of magnitude smaller than minifilaments (3-20 Mm).
+  uncertainty: Std devs given; width from Gaussian FWHM; excluding 5 longest gives 0.78 +/- 0.30 Mm.
+- id: E3
+  kind: observation
+  statement: Small microfilaments (~0.2 Mm) associated with individual spicules; larger (~0.7 Mm) with spicule clusters; side-by-side comparison of a 0.23 Mm and 0.73 Mm event.
+  uncertainty: Limited sample size; three extremely small events.
+- id: E4
+  kind: observation
+  statement: 11 of 30 events show apparent transversal/rotational spicule motion with plane-of-sky speed 15.91 +/- 7.00 km/s (range 5-30), lower than reported for coronal jets (20-50 km/s).
+  uncertainty: Inferred visually; no Doppler data available to confirm transverse motion.
+- id: E5
+  kind: observation
+  statement: Plane-of-sky spicule ejection speeds average 54 +/- 34 km/s; individual spicules from tiny microfilaments reach ~90 km/s or more.
+  uncertainty: Not measurable for all events due to low contrast.
+- id: E6
+  kind: observation
+  statement: All three events with usable low-resolution magnetograms lie on polarity inversion lines; higher-resolution spectropolarimetry shows dark features near small-scale PILs or mixed polarity.
+  uncertainty: Signal near noise (+/-12 G vs 10.2 G noise); limited resolution; only subset covered.
+- id: E7
+  kind: observation
+  statement: No localized EUV brightening at footpoints, but 171 A intensity integrated over the small FOV peaks at eruption times.
+  uncertainty: Events near or below EUV imager resolution; signal weak.
+- id: E8
+  kind: analysis
+  statement: Energy per microfilament eruption ~0.15e24 erg (0.09 thermal, 0.06 kinetic) by area-scaling a prior estimate; occurrence rate 0.014 events/hr/Mm^2, ~8.5e4 events/hr globally, ~2.4e4 simultaneously.
+  uncertainty: Area scaling of one larger event; assumes uniform distribution over the Sun.
+premises:
+- id: P1
+  statement: Coronal jets are generally associated with minifilament eruptions linked to flux emergence and cancellation, suggesting reconnection.
+  source: external
+- id: P2
+  statement: Spicules were proposed as scaled-down coronal jets driven by microfilaments (<~1e3 km), with eruption numbers and sizes following a common power law.
+  source: external
+- id: P3
+  statement: Enhanced spicular activity preceded by microfilament-like features with twisting motions was tentatively reported earlier.
+  source: external
+- id: P4
+  statement: Flux cancellation is the primary trigger of minifilament eruptions.
+  source: external
+- id: P5
+  statement: Spicules may be a conduit of mass and energy into the corona; multiple formation mechanisms (rebound shocks, reconnection, Alfven waves, vortices) have been proposed.
+  source: external
+- id: P6
+  statement: Energy of a larger minifilament eruption estimated as 3.6e24 erg thermal and 2.6e24 erg kinetic; global spicule number 9.3e4-4.6e5.
+  source: external
+assumptions:
+- id: A1
+  statement: Halpha dark features with appropriate evolution, morphology, PIL location and spicule association are interpreted as microfilaments, not fibrils/mottles/intergranular lanes.
+- id: A2
+  statement: Apparent transversal motion of spicules is attributed to helicity release by reconnection, although kink waves, Alfven waves and KHI could also produce it.
+- id: A3
+  statement: Eruption energy scales with area relative to a larger measured event.
+- id: A4
+  statement: Events are uniformly distributed over the solar surface for global rate estimates.
+- id: A5
+  statement: Temporal coincidence of integrated EUV intensity peaks with eruptions indicates weak coronal heating.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - P2
+  - P3
+  - A1
+  to: C1
+  note: Spatio-temporal association of microfilaments with spicule generation at footpoints, at the predicted scale, taken as direct evidence of eruption-driven spicules.
+- from:
+  - E4
+  - A2
+  to: C2
+  note: Rotational spicule motions after eruption interpreted as helicity transfer through reconnection.
+- from:
+  - E6
+  - P1
+  - P4
+  to: C3
+  note: PIL location of the few measurable events plus prior cancellation-trigger results for minifilaments.
+- from:
+  - E3
+  - E5
+  to: C4
+  note: Morphology and speed vs microfilament scale; concentration of energy into single structure inferred.
+- from:
+  - E7
+  - A5
+  to: C5
+  note: Integrated 171 A peaks coincide with eruption times despite no localized brightening.
+- from:
+  - E8
+  - P6
+  - A3
+  - A4
+  to: C6
+  note: Global simultaneous eruption count compared with spicule count.
+- from:
+  - E2
+  - E4
+  - P2
+  to: C7
+  note: Smaller scale and lower transversal speeds than jets taken as consistent with scale hierarchy.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: apparent transversal (rotational) velocity of spicules
+  result: 15.91 +/- 7.00 km/s in 37% of events, lower than coronal jets
+  discriminates:
+  - magnetic_reconnection
+  - eruption
+limitations:
+- by: author
+  statement: Broadband Halpha imaging without spectra; Doppler velocities unavailable, so transversal motion cannot be definitively confirmed.
+- by: author
+  statement: Halpha darkening is not unique to microfilaments (fibrils, mottles, spicules, non-equilibrium opacity, intergranular lanes).
+- by: author
+  statement: Magnetic field data usable for only 3 of 30 events with signals near noise; resolution insufficient for fine-scale structure.
+- by: author
+  statement: Microfilament eruptions are only one possible spicule formation mechanism; not all spicules are related; spicules form even after microfilament disappears.
+- by: author
+  statement: Limited sample size; events near or below EUV imager resolution so no clear coronal brightening.
+- by: extractor
+  statement: Energy and global rate estimates rely on area scaling of a single prior event and a single small FOV over ~1 h; energy budget not compared to coronal heating requirement.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

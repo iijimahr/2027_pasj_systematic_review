@@ -1,0 +1,215 @@
+blind_id: Kec3575ccf2
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun and coronal holes
+    parameters: impulsive heating; closed-closed and closed-open reconnection
+  quantitative: false
+  hedge: possible
+  statement: Coronal heating in both quiet Sun and coronal holes may be explained by impulsive heating via reconnection between closed-closed and closed-open field lines; closed-closed reconnection produces only redshifts in the transition-region line.
+- id: C2
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@transition_region
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal holes (network)
+    parameters: open-closed reconnection, slingshot cool jets and evaporation hot jets
+  quantitative: false
+  hedge: suggest
+  statement: Reconnection between closed and open field ejects plasma along open field as jets (slingshot cool component, evaporation hot component), transferring plasma from closed to open field and giving a unified picture of heating and solar-wind formation.
+- id: C3
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal holes
+    parameters: Si IV formation height vs Ne VIII formation height
+  quantitative: false
+  hedge: suggest
+  statement: No clear signature of solar-wind formation is seen at the Si IV height (no net blueshift averaged over coronal holes); the bulk of the wind must form between Si IV and Ne VIII formation heights.
+- id: C4
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: solar wind
+    parameters: 300-1000 km/s at 1 AU
+  quantitative: false
+  hedge: assert
+  statement: The reconnection-based scenario cannot explain the observed 300-1000 km/s solar-wind speeds at 1 AU; further acceleration mechanisms acting farther out are required.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: magnetic_free_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open field
+    parameters: kinked field lines as switchbacks
+  quantitative: false
+  hedge: speculate
+  statement: Field lines ejected with a kink after closed-open reconnection might be observed as magnetic switchbacks, though survival to 36-54 Rsun is open.
+evidence:
+- id: E1
+  kind: observation
+  statement: At identical photospheric magnetic flux density, transition-region (Si IV) intensity in quiet Sun exceeds that in coronal holes by a factor ~1.6 on average; ratio grows from 1.2 at 5 G, 1.4 at 20 G, 1.7 at 40 G, then saturates.
+  uncertainty: Standard errors per log-B bin; three combined rasters at similar mu; poorer statistics at high flux (~100-230 pixels per bin above 55 G).
+- id: E2
+  kind: observation
+  statement: Photospheric flux density distributions are almost identical in coronal holes and quiet Sun.
+  uncertainty: Only pixels above 20 G plotted; magnetogram error about +/-10 G.
+- id: E3
+  kind: observation
+  statement: Si IV is on average redshifted in both regions, with smaller redshift in coronal holes; the difference increases with flux density. Only ~19% (CH) and ~17% (QS) of pixels are blueshifted.
+  uncertainty: Absolute calibration using a neutral oxygen line assumed at rest; standard errors per bin.
+- id: E4
+  kind: observation
+  statement: In blueshifted pixels, coronal-hole blueshifts increase with flux density whereas no such trend appears in the quiet Sun.
+  uncertainty: Not quantified beyond binned averages with standard errors.
+- id: E5
+  kind: observation
+  statement: Non-thermal velocity increases steadily with flux density in both regions; coronal holes show slightly larger values (<1 km/s) below ~30 G.
+  uncertainty: Assumed ion temperature 63000 K and fixed instrumental width; difference <1 km/s.
+- id: E6
+  kind: observation
+  statement: Even at […] coronal holes; observed upflow in Si IV is 6-7 km/s compared with 10 km/s reported at a hotter line.
+  uncertainty: Not stated.
+premises:
+- id: P1
+  statement: Coronal holes have predominantly open field and are source regions of fast solar wind; coronal lines show blueshifts and reduced intensities there.
+  source: external
+- id: P2
+  statement: Field extrapolations with loop scaling laws indicate quiet Sun has many more long loops, somewhat more intermediate loops, and similar numbers of short low-lying loops compared with coronal holes.
+  source: external
+- id: P3
+  statement: Bigger loops have at least one footpoint in the network (larger flux), while smallest loops arise from the internetwork.
+  source: external
+- id: P4
+  statement: 'Coronal jets have cool and hot components: hot components are evaporation jets from closed-open reconnection, cool components are plasma ejected like a slingshot from the kinked field.'
+  source: external
+- id: P5
+  statement: Solar-wind acceleration starts between the formation heights of C IV (5 Mm) and Ne VIII (20 Mm), with ~10 km/s upflow in Ne VIII.
+  source: external
+- id: P6
+  statement: Impulsive heating models of the corona.
+  source: external
+assumptions:
+- id: A1
+  statement: Coronal holes and quiet Sun are separated by an 80 DN threshold in a rastered EUV 193 A image (with manual inspection).
+- id: A2
+  statement: Radial field obtained by dividing line-of-sight field by mu, assuming field is nearly radial; pixels below 10 G assigned 5 G.
+- id: A3
+  statement: Neutral oxygen line is at rest and provides absolute wavelength reference.
+- id: A4
+  statement: Three datasets at similar mu can be averaged without introducing artefacts.
+- id: A5
+  statement: Closed-closed reconnection yields only redshifts in the transition-region line, while closed-open reconnection ejects some plasma along open field and reduces redshift.
+reasoning:
+- from:
+  - E1
+  - E2
+  - P2
+  - P3
+  to: C1
+  note: Equal footpoint density but fewer intermediate/long closed loops in coronal holes explains dimmer TR in network; difference concentrated at large flux, i.e. network where bigger loops are rooted.
+- from:
+  - E3
+  - E4
+  - A5
+  - P4
+  - P6
+  to: C2
+  note: Fewer closed loops in coronal holes give less closed-closed reconnection (less redshift); closed-open reconnection ejects plasma (reduced redshift, blueshifts increasing with flux in coronal holes).
+- from:
+  - E6
+  - P5
+  to: C3
+  note: No net blueshift in Si IV implies the bulk of the wind forms above Si IV height; slingshots at different heights could explain different upflow speeds.
+- from:
+  - P5
+  to: C4
+  note: Furnace-type reconnection scenario cannot reach observed 1 AU speeds; additional mechanisms needed.
+- from:
+  - A5
+  - P4
+  to: C5
+  note: Kinked ejected field lines from closed-open reconnection as a possible origin of switchbacks.
+predictions:
+- id: F1
+  statement: If slingshot jets occur at different heights, plasma of different temperatures will be accelerated, with most events higher than the Si IV height; multi-temperature jets should be observable.
+  discriminates:
+  - interchange_reconnection
+  observable: Doppler shifts and jets at different temperatures from EUV spectroscopy and imaging with magnetic field measurements
+- id: F2
+  statement: Switchbacks from closed-open reconnection would require survival of kinks out to tens of solar radii.
+  discriminates:
+  - interchange_reconnection
+  observable: in situ switchbacks and their survival with distance
+diagnostics:
+- id: D1
+  quantity: Si IV Doppler shift versus flux density (CH vs QS)
+  result: QS more redshifted; CH blueshifts increase with flux density in blueshifted pixels
+  discriminates:
+  - interchange_reconnection
+  - magnetic_reconnection
+- id: D2
+  quantity: Si IV non-thermal line width
+  result: increases with flux density; CH slightly larger (<1 km/s) at low flux, suggesting larger unresolved flows in internetwork of CHs
+  discriminates: []
+limitations:
+- by: author
+  statement: The interpretation is a scenario requiring multi-wavelength observations and numerical modelling to go beyond being just a scenario.
+- by: author
+  statement: The scenario cannot explain the 1 AU solar-wind speed; further mechanisms needed at larger distances.
+- by: author
+  statement: Whether switchbacks survive to 36-54 Rsun is open.
+- by: author
+  statement: Poorer statistics at higher flux density bins.
+- by: extractor
+  statement: The reconnection scenario is not tested directly; it is inferred qualitatively from line-shift and intensity trends, with no energy budget.
+missing:
+- field: energy flux estimates
+  reason: not_stated
+overflow: []

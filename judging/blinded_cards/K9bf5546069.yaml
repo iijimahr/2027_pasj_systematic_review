@@ -1,0 +1,269 @@
+blind_id: K9bf5546069
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - '4'
+    region: 'open flux tubes: polar coronal holes, quiescent and active-region streamers'
+    parameters: 18 steady 1D open flux-tube models with identical photospheric boundary; kappa = 10 electron tails
+  quantitative: true
+  hedge: assert
+  statement: With suprathermal coronal electrons included, the Alfven-wave reflection/turbulence model of coronal heating and wind acceleration reproduces both the wind-speed trend and the absolute values of measured O7+/O6+ ratios.
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: low corona just above transition region (r0 = 1.02-1.03 Rsun)
+    parameters: kappa between 10 and 25
+  quantitative: true
+  hedge: assert
+  statement: Nonlocal transport of weakly collisional electrons, mainly downward heat transport from the temperature peak near 2 Rsun, produces mild suprathermal tails in the low-corona electron distribution bracketed by kappa = 10-25.
+- id: C3
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: freezing-in height of oxygen charge states; measured at 1 AU
+    parameters: O7+/O6+
+  quantitative: true
+  hedge: assert
+  statement: These suprathermal electrons are energetic enough to raise oxygen charge-state ratios to observed levels while keeping the same relative trend with wind speed as the Maxwellian case.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: fast vs slow solar wind
+    parameters: O7+/O6+ and Fe/O vs wind speed
+  quantitative: false
+  hedge: assert
+  statement: 'Fast/slow wind composition differences are not proof of distinct driving processes: one wave/turbulence mechanism in differently shaped flux tubes yields the observed trends, counter to the closed-loop reconnection-injection argument.'
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open flux tubes
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Field-dependent coronal heating rates are communicated by conduction back down to the transition region, where ionization and elemental fractionation are set.
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: slow wind from unipolar pseudostreamers
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: It remains uncertain whether a single heating mechanism explains all heliospheric composition effects; pseudostreamer slow wind defies the wind-speed versus expansion anticorrelation.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Computed electron VDF at 1.02 Rsun in the fastest-wind coronal hole model shows mild suprathermal wings at ~5 thermal speeds; no single kappa fits but kappa = 10 and 25 bracket most of the enhancement.
+  uncertainty: single perturbative iteration; discontinuity at v_par = 0 from collisional probability factors
+- id: E2
+  kind: simulation
+  statement: Slowest-wind (active-region streamer) model at 1.03 Rsun gives a slightly stronger downward shoulder and slightly weaker tail, but most suprathermal electrons still fall between kappa = 10 and 25.
+  uncertainty: not stated
+- id: E3
+  kind: analysis
+  statement: 'Mapping kappa-dependent ionization equilibria onto 18 flux-tube models: kappa = 10 matches binned in situ O7+/O6+ data (solar maximum and fast latitude scan) clearly better than Maxwellian.'
+  uncertainty: comparison qualitative; no fit statistic stated; results same with two ionization-balance tables
+- id: E4
+  kind: simulation
+  statement: Downward-moving electrons have an enhanced VDF relative to upward-moving ones due to heat transport; only a small fraction of electrons participates in the hot component.
+  uncertainty: not stated
+- id: E5
+  kind: simulation
+  statement: 'Numerical setup: velocity grid 200 x 100 points; radial grid of 93,000 logarithmic points from 1.003 Rsun to 1 AU; integrals converged with first-order quadrature.'
+  uncertainty: convergence stated, not quantified
+premises:
+- id: P1
+  statement: Heavy-ion charge states freeze in low in the corona and remain constant from a few solar radii to 1 AU.
+  source: external
+- id: P2
+  statement: Charge-state-inferred coronal electron temperatures (~1.5 MK) exceed spectroscopic values (≲0.9 MK) at freezing-in heights; non-Maxwellian electrons or differential ion flow could resolve this.
+  source: external
+- id: P3
+  statement: The underlying open flux-tube models heat the corona self-consistently via gradual Alfven-wave reflection and MHD turbulence dissipation.
+  source: external
+- id: P4
+  statement: With Maxwellian electrons these models gave O7+/O6+ ratios about an order of magnitude too low.
+  source: external
+- id: P5
+  statement: A radiative-transfer-like formal solution with a speed-dependent collisional optical depth describes nonlocal electron transport in weakly collisional plasma.
+  source: external
+- id: P6
+  statement: Freezing-in temperatures are anticorrelated with wind speed, making nonequilibrium ionization a diagnostic of wind acceleration.
+  source: external
+- id: P7
+  statement: Suprathermal tails may arise from turbulent dissipation, jet acceleration, or gravitational filtration; halo electrons at 1 AU are thought to be remnants of a hot coronal VDF.
+  source: external
+- id: P8
+  statement: It has been asserted that fast/slow wind composition differences show the two winds cannot be driven by the same process.
+  source: external
+assumptions:
+- id: A1
+  statement: One-fluid plasma properties of existing steady wind models serve as proxies for electron density, flow speed and temperature.
+- id: A2
+  statement: 'Only one perturbative iteration: the VDF at all radii other than the test radius is the local Maxwellian.'
+- id: A3
+  statement: Isotropic electron temperature in computing the charge-separation electric potential.
+- id: A4
+  statement: Electrons conserve energy (including gravitational and electric potential) and magnetic moment along trajectories.
+- id: A5
+  statement: Fixed collisional probability factors (6/7, 1/7) for upward and downward halves, causing an unphysical discontinuity at zero parallel velocity.
+- id: A6
+  statement: Each model is characterised by a single freezing-in radius and temperature at which ionization fractions are looked up from kappa-dependent equilibrium tables.
+reasoning:
+- from:
+  - P5
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - E1
+  - E4
+  - E5
+  to: C2
+  note: Nonlocal transport calculation on the coronal-hole model gives kappa 10-25 tails from downward heat transport.
+- from:
+  - E2
+  to: C2
+  note: Slow-wind model gives similar tails, extending applicability.
+- from:
+  - P1
+  - P4
+  - P6
+  - A6
+  - E3
+  - C2
+  to: C3
+  note: Kappa ~10 ionization equilibria at the freezing-in temperature raise O7+/O6+ to observed values.
+- from:
+  - P3
+  - C3
+  - E3
+  to: C1
+  note: Corrected charge states remove the order-of-magnitude deficit, so the wave/turbulence model matches trends and absolute values.
+- from:
+  - P8
+  - P3
+  - C1
+  to: C4
+  note: A single mechanism reproducing composition trends is a counterexample to composition-based arguments for separate (reconnection-injected) slow wind.
+- from:
+  - P3
+  to: C5
+  note: Mechanism by which coronal heating rates imprint on composition.
+- from:
+  - P2
+  to: C6
+  note: Pseudostreamer wind behaviour cited as unresolved.
+predictions:
+- id: F1
+  statement: Electron VDFs near the freezing-in height (~1.02 Rsun) should carry mild suprathermal tails roughly bracketed by kappa = 10-25.
+  discriminates:
+  - turbulent_dissipation
+  - interchange_reconnection
+  observable: spectroscopic signatures of non-Maxwellian electrons in the low corona
+- id: F2
+  statement: Self-consistent multi-iteration transport may strengthen the suprathermal tails beyond the single-step estimate (suspected).
+  discriminates:
+  - thermal_conduction
+  observable: charge-state ratios of other ions measured in situ
+diagnostics:
+- id: D1
+  quantity: O7+/O6+ charge-state ratio vs wind speed at 1 AU
+  result: kappa = 10 models match in situ data; Maxwellian models too low by ~10x
+  discriminates:
+  - turbulent_dissipation
+  - interchange_reconnection
+- id: D2
+  quantity: Fe/O elemental abundance ratio vs wind speed
+  result: trend reproduced by single wave/turbulence mechanism in differently shaped flux tubes (prior model)
+  discriminates:
+  - turbulent_dissipation
+  - interchange_reconnection
+- id: D3
+  quantity: electron kappa index (suprathermal tail strength) at freezing-in height
+  result: kappa between 10 and 25
+  discriminates:
+  - thermal_conduction
+limitations:
+- by: author
+  statement: Transport model applied for only a single iterative refinement away from Maxwellian; self-consistent iteration or Fokker-Planck treatment needed.
+- by: author
+  statement: Collisional probability factors introduce an unphysical discontinuity at zero parallel velocity.
+- by: author
+  statement: Non-Maxwellian nonequilibrium ionization should be computed for all measured ions, not only O7+ and O6+.
+- by: author
+  statement: Single-mechanism explanation remains uncertain (e.g. pseudostreamer slow wind); global 3D models needed.
+- by: extractor
+  statement: Ionization fractions use equilibrium tables at a single freezing-in temperature rather than a full nonequilibrium non-Maxwellian calculation.
+- by: extractor
+  statement: Agreement with in situ data is shown visually without a quantitative goodness-of-fit.
+missing:
+- field: evidence (observation)
+  reason: not_stated
+overflow: []

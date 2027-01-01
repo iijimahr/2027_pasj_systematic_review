@@ -1,0 +1,208 @@
+blind_id: K09efed069e
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@transition_region
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: very quiet Sun, along network lanes, events at 1.5-5 Mm height
+    parameters: plasma beta << 1; small-scale-dynamo field; events lasting ~2 min
+  quantitative: false
+  hedge: assert
+  statement: Transition region explosive events in a 3D quiet-Sun model are manifestations of component (small-angle) reconnection between field-line bundles or within a twisted flux rope, producing bi-directional flows and strong local heating.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: quiet Sun explosive events / small-scale EUV brightenings
+    parameters: hot events >1 MK vs cool events ~0.1 MK
+  quantitative: true
+  hedge: suggest
+  statement: Whether a reconnection event reaches coronal temperatures is set by the amount of converted magnetic energy (heating rate) and/or the local density, not by a different magnetic topology.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: very quiet Sun
+    parameters: model without large-scale flux emergence or pre-existing field
+  quantitative: false
+  hedge: suggest
+  statement: Explosive events and transient coronal brightenings (campfire-like) share a common magnetic environment of component reconnection, and can occur without photospheric flux emergence or cancellation signatures.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun, 3-5 Mm height
+    parameters: one event (Event 3)
+  quantitative: false
+  hedge: possible
+  statement: One explosive event is associated with relaxation (untwisting) of a highly twisted flux rope, possibly via reconnection within the rope, heating plasma above 1 MK.
+- id: C5
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: quiet Sun explosive events
+    parameters: most identified events
+  quantitative: true
+  hedge: assert
+  statement: Most explosive events in the model do not reach coronal temperatures and show no statistically significant enhancement of coronal-line emission.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Synthesized TR line profiles from a 3D radiation MHD quiet-Sun model (upper convection zone to ~17.5 Mm, 50x50 Mm, 16 min at 20 s cadence) degraded to ~240 km pixels; k-means clustering flags 1.3% of ~2 million profiles as bi-directional-flow (explosive event) signatures, mostly along network lanes.
+  uncertainty: Line of sight vertical only; numerical-diffusion reconnection limited by resolution.
+- id: E2
+  kind: simulation
+  statement: Three selected events show bi-directional Doppler shifts of roughly 20-70 km/s in the TR line, persisting for about two minutes.
+  uncertainty: Case study of three events plus ~10 randomly selected.
+- id: E3
+  kind: simulation
+  statement: Field-line tracing shows Events 1 and 2 at interactions of two field-line bundles and Event 3 in a highly twisted flux rope that relaxes; topology changes strongly after events disappear; field strength drops and current and heating rates rise at the sites.
+  uncertainty: Based on 20 seed points and vertical cuts; not statistical.
+- id: E4
+  kind: simulation
+  statement: Event 1 (~15 G surroundings, density ~1e10 cm^-3) reaches only ~10^5.8 K; Event 2 (~150 G, comparable density) exceeds 2 MK with much higher heating rates; Event 3 (~15 G, density 10^9.5-10 cm^-3, heating comparable to Event 1) exceeds 1 MK.
+  uncertainty: Values read from vertical cuts of single snapshots.
+- id: E5
+  kind: simulation
+  statement: 'Synthesized EUV 174 A emission split into cool (<10^5.75 K) and hot components: Event 1 dominated by cool component; Events 2 and 3 by hot component; all three visible in 174 A images.'
+  uncertainty: Simplified two-component split of the passband response.
+- id: E6
+  kind: simulation
+  statement: Synthesized light curves in six coronal EUV passbands vary co-temporally for both cool-dominated Event 1 and hot-dominated Event 2, while Event 3 shows weak correlation.
+  uncertainty: 20 s cadence may not resolve heating time lags.
+premises:
+- id: P1
+  statement: Explosive events show non-Gaussian TR line profiles with wing enhancements, traditionally interpreted as bi-directional reconnection outflows, often at network edges.
+  source: external
+- id: P2
+  statement: Small-scale EUV brightenings follow a power-law-like energy distribution and some are associated with photospheric flux emergence/cancellation.
+  source: external
+- id: P3
+  statement: Spectroscopic observations indicate small-scale EUV brightenings are likely dominated by TR-temperature plasma and not always heated to coronal temperatures.
+  source: external
+- id: P4
+  statement: In the same model, the strongest coronal brightenings were previously found to arise from component reconnection between field-line bundles or untwisting flux ropes.
+  source: external
+- id: P5
+  statement: Peak temperature depends on density and on the amount of converted energy (heating rate).
+  source: general
+assumptions:
+- id: A1
+  statement: Magnetic field generated and maintained by a small-scale dynamo; model represents very quiet Sun without large-scale flux emergence; corona self-maintained at ~1 MK.
+- id: A2
+  statement: Reconnection is captured through numerical diffusion, with energy from field reconfiguration added to internal energy as numerical resistive heating.
+- id: A3
+  statement: Line emission synthesized assuming Gaussian thermal profiles shifted by line-of-sight velocity, vertical line of sight (disk center), degraded to typical spectrograph resolution.
+- id: A4
+  statement: Hotter model events may resemble some explosive events on the real Sun.
+reasoning:
+- from:
+  - P1
+  - E1
+  - E2
+  - E3
+  - A2
+  to: C1
+  note: Bi-directional flows coincide with topology change, field-strength drop and enhanced heating at bundle interactions/flux rope.
+- from:
+  - E4
+  - P5
+  to: C2
+  note: 'Comparing event pairs: Event 1 vs 2 differ in field and heating at equal density; Event 1 vs 3 differ in density at equal heating.'
+- from:
+  - P4
+  - E3
+  - A1
+  to: C3
+  note: Explosive-event magnetic environments resemble those of the brightest coronal brightenings; model lacks photospheric flux emergence yet produces them.
+- from:
+  - E3
+  - E4
+  to: C4
+  note: Twisted flux rope relaxes during event; reconnection within rope proposed.
+- from:
+  - E1
+  - E5
+  to: C5
+  note: Coronal-line intensity PDF for event pixels not significantly enhanced.
+predictions:
+- id: F1
+  statement: Co-temporal intensity variation in all coronal EUV passbands (negligible time lags) cannot distinguish cool-dominated events from multithermal hot events heated on short time scales; spectral observations are needed.
+  discriminates:
+  - magnetic_reconnection
+  observable: time lags among coronal EUV passbands vs coronal/TR spectral lines
+- id: F2
+  statement: Peak temperature of reconnection events may follow a power-law relation with plasma beta; to be tested statistically.
+  discriminates:
+  - magnetic_reconnection
+  observable: peak temperature vs plasma beta across events
+diagnostics:
+- id: D1
+  quantity: TR line (Si IV) profile non-Gaussianity / bi-directional Doppler shifts
+  result: 1.3% of profiles show bi-directional wings, 20-70 km/s, mostly along network lanes
+  discriminates:
+  - magnetic_reconnection
+- id: D2
+  quantity: Cool vs hot component of 174 A EUV passband (O VI vs Fe X)
+  result: Event 1 cool-dominated; Events 2 and 3 hot-dominated
+  discriminates:
+  - magnetic_reconnection
+- id: D3
+  quantity: Time lags among coronal EUV passband light curves
+  result: Negligible for both cool and hot events; not diagnostic of temperature
+  discriminates: []
+limitations:
+- by: author
+  statement: Reconnection scales are limited by the numerical diffusion scheme and resolution.
+- by: author
+  statement: Model cadence of 20 s may be insufficient to resolve heating and time lags between passbands.
+- by: author
+  statement: Analyses rely on vertical cuts; tracer particles (corks) would be needed for accurate temporal evolution of temperature and density.
+- by: author
+  statement: Two-component split of the EUV passband is a simplification; more lines would be needed for quantitative analysis.
+- by: author
+  statement: Very quiet Sun model with low photospheric activity; events are not directly linked to photospheric flux evolution, unlike models with flux emergence.
+- by: extractor
+  statement: Case study of three events; no statistical energy budget or comparison of event heating with coronal losses.
+missing: []
+overflow: []

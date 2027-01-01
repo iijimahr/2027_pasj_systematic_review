@@ -1,0 +1,502 @@
+schema_version: '0.2'
+card_id: 2012ApJ...749....8M
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: open flux tube from polar kG patch, 2.5D
+    parameters: white-noise footpoint velocity, 1 km/s total power
+  quantitative: true
+  hedge: assert
+  statement: Shock heating by dissipation of slow-mode waves generated from Alfven waves plays a fundamental role in coronal heating; in the corona shock dissipation is the main heating contributor.
+  loc:
+    sec: Abstract; 3
+    fig: 3b
+    eq: ''
+    page: 1, 4
+  quote_sha256: beef9a69a4112e6a9d75a0acd9ac137dd0bc1d311e4bae4e80783b3037c1a6b4
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: compressional_heating
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region and subsonic corona (1.02-4 Rs)
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Because coronal wave nonlinearity is small, compressive waves in the corona are excited by vertical oscillation of the transition region driven by chromospheric longitudinal waves; in 1.02-4 Rs shock heating compensates for suppressed turbulent heating.
+  loc:
+    sec: '3'
+    fig: 3b, 5, 6
+    eq: ''
+    page: 4-5
+  quote_sha256: 9843c563543ca6c1361e5cee611597480c3dc07b0c38c7910ab260768949a505
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_cascade
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: rapidly expanding flux tube
+  quantitative: true
+  hedge: assert
+  statement: In the chromosphere both shock and turbulence heat; Alfvenic turbulence develops efficiently through phase mixing in the expanding tube and reflection from the steep Alfven-speed gradient.
+  loc:
+    sec: '3'
+    fig: 3b, 4
+    eq: ''
+    page: '4'
+  quote_sha256: 6520cbf8f8acb79b33bb3f8667c75220cba59e5bfc12b51cb8ac305cd325226c
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Wave nonlinearity increases quickly in the chromosphere with flux-tube expansion, so compressive waves are generated effectively by nonlinear mode conversion and contribute to chromospheric heating.
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: ''
+    page: '4'
+  quote_sha256: e7b93d2938fbceeb713f8e3b372129e829b9233bf469526bc340d234866ebcb0
+- id: C5
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_reflection
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_cascade
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_dissipation
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: solar wind acceleration region (R >~ 4 Rs)
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Beyond about 4 Rs turbulent and shock heating are comparable; an anisotropic perpendicular turbulent cascade triggered by outgoing-reflected wave interaction works effectively, approaching critical balance.
+  loc:
+    sec: '3'
+    fig: 6, 7
+    eq: ''
+    page: '5'
+  quote_sha256: 598aee473df7bfb9da7038fce95941678b05c0d4ad7b5a2079a0957f476a7315
+- id: C6
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  - from: thermal_energy@solar_wind
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: solar wind out to 20 Rs
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Turbulent cascade and shock heating drive the solar wind; the work done by gas and magnetic pressure from the turbulence is sufficient to accelerate the wind to >~ 500 km/s.
+  loc:
+    sec: Abstract; 3
+    fig: 2a
+    eq: ''
+    page: 1, 5
+  quote_sha256: 2a766546faeb0d8da11c72997b70d23b43277ec9ccd8448ab957414acd06f646
+- id: C7
+  process:
+  - from: thermal_energy@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: subsonic corona
+    parameters: ''
+  quantitative: true
+  hedge: suggest
+  statement: Since heating below the sonic point controls mass loading, shock heating there likely determines the solar mass-loss rate (about 1e-14 Msun/yr in the model).
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: b6e8ad9b3b2795a54403224d2f6a9c18c83e169fd6e49fa951f289f8a05cec5d
+- id: C8
+  process:
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: corona and solar wind
+    parameters: 1D vs 2D
+  quantitative: false
+  hedge: assert
+  statement: Shock dilution by geometric expansion, which would make 1D models overestimate shock heating, is not so significant in 2D; 3D is needed to rule it out completely.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: 5-6
+  quote_sha256: 2757b78db96fa57941c12dcff0e9993c02421b3f6237639720a87f2193ecf559
+evidence:
+- id: E1
+  kind: simulation
+  statement: 2.5D MHD from photosphere to 20 Rs with only footpoint Alfvenic driving and no ad hoc heating reaches quasi-steady state with a ~1e6 K corona and >~ 500 km/s wind.
+  uncertainty: single flux tube, 32 horizontal grid points, 25 km surface resolution
+  loc:
+    sec: '3'
+    fig: 1, 2
+    eq: ''
+    page: '3'
+  quote_sha256: 66a9084afdab0fe8210ff854dca89f7d3af9e1dc09beed6a022f3d839c22e1d6
+- id: E2
+  kind: simulation
+  statement: Radial profiles of outflow speed, nonthermal broadening, electron temperature and density agree with spectroscopic and interplanetary scintillation observations.
+  uncertainty: averaged over distance and 30 min; qualitative agreement
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '3'
+  quote_sha256: 0eadb60da658e380e5a59a6b4cb266c73f177d7de53547402d2e542113001fed
+- id: E3
+  kind: simulation
+  statement: Alfven wave energy flux decreases monotonically; a sizable fraction is lost in the chromosphere, but the flux reaching the corona is well above 1e5 erg/cm2/s.
+  uncertainty: ''
+  loc:
+    sec: '3'
+    fig: 3a
+    eq: ''
+    page: 3-4
+  quote_sha256: cba0268a7a7db77149329ba0f86b9dfbf2102e8ef986cf3cf99222d959dc630e
+- id: E4
+  kind: analysis
+  statement: Heating separated into compressive part (entropy jumps at shocks) and incompressible part (turbulent rate from Fourier spectra and dimensional analysis); shock heating dominates in the corona, both comparable in chromosphere and beyond 4 Rs.
+  uncertainty: turbulent rate is a dimensional estimate above a resolution-limited critical wavenumber
+  loc:
+    sec: 2; 3
+    fig: 3b
+    eq: 5-7
+    page: 3-4
+  quote_sha256: 7c561bfd5e2477b860c981b56a2d63ae7d027e3183dd9009f91cff5ebf516179
+- id: E5
+  kind: simulation
+  statement: Wave nonlinearity rises quickly in the chromosphere, drops above the transition region and slowly increases outward.
+  uncertainty: ''
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: ''
+    page: '4'
+  quote_sha256: 3e9ef3d8985bffda9992e2387e4ca47dea39fd145f7a00c5e394d0f81c9c0c64
+- id: E6
+  kind: simulation
+  statement: Reflected-to-outgoing Alfven energy ratio drops significantly above the transition region; the spectral index in 1.02-4 Rs is much softer than -5/3, indicating ineffective cascade there.
+  uncertainty: ''
+  loc:
+    sec: '3'
+    fig: 5, 6
+    eq: ''
+    page: 4-5
+  quote_sha256: 973b71c62136af9b037682b382958c51deca9511970be26db88ec6a198a2c689
+- id: E7
+  kind: simulation
+  statement: Power spectra show anisotropic cascade perpendicular to the field and growing reflected component with radius, attaining critical balance as R increases.
+  uncertainty: 2D nonlinear terms only
+  loc:
+    sec: '3'
+    fig: '7'
+    eq: ''
+    page: '5'
+  quote_sha256: f965bc338c9674d80593e010e25081c2b15200d6fda40730c6b14261450bb541
+- id: E8
+  kind: simulation
+  statement: Mass-loss rate is of order 1e-14 Msun/yr, reasonably agreeing with observation.
+  uncertainty: ''
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: d6c5c695d28a5fee4eea73a8cc58d9635181a0b963e8680939ac3a4b9b63e345
+premises:
+- id: P1
+  statement: Coupling between magnetic field and surface convection excites upward Alfven waves, an efficient energy carrier.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: a0a9bcbab7dbd419e4cfb4eac6b4fc614f3a9f804859a690bd8607f8b25b0829
+- id: P2
+  statement: Reflection-generated downward waves interacting with upward waves develop Alfvenic turbulence whose cascade heats the corona and drives the wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: a5cdcacd442357d67901ddd10b92f2f19fb7181b8ec1ba497de9679d30e3df64
+- id: P3
+  statement: Mode conversion from Alfven to slow mode seems to play an important role, as shown in 1.5D simulations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: fd96fb82962acddf1638041715f746bca8b2464958355e13e5459330b472f13a
+- id: P4
+  statement: '[…].'
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: cc60975787843aca8a56ed2454e933e8534156421fc629f20aa4d8e828512ca1
+- id: P5
+  statement: An energy flux of about 1e5 erg/cm2/s is required to maintain the corona and wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: a5f1436440f0c670f612c8e4922be2afaa53fabe307a89184a76ce54acb6fa66
+- id: P6
+  statement: Turbulence simulations in homogeneous media show decoupling of Alfven and compressive modes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: a2940332fa61ad1af63030a6568fd5bc0d8d9a7af0b0c528e89bdac2ff34e034
+assumptions:
+- id: A1
+  statement: 2.5D spherical geometry with symmetry in theta; single flux tube from polar kG patch, potential-field initial field.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 7606cbb838afe058d0cde528ea62b7a5fda8fe787c54ff69ca42f8aae9307e21
+- id: A2
+  statement: Footpoint driving is prescribed white-noise transverse velocity with (1 km/s)^2 total power; feedback from coronal disturbances on photospheric motion is ignored.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 6bedcd127b2a9b8e7d5770ca7280e24e18e836fcfdb6cca7c60dd360c8557c30
+- id: A3
+  statement: No explicit viscosity/resistivity and no ad hoc heating; dissipation is numerical, turbulent heating estimated by dimensional analysis.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '7'
+    page: 2-3
+  quote_sha256: 6dd46100196101770e9926fabc91c0cdbcafbb77372dd2949a7492b158601c19
+- id: A4
+  statement: Shock heating estimated by counting entropy jumps at shock fronts.
+  loc:
+    sec: '3'
+    fig: 3b
+    eq: ''
+    page: '3'
+  quote_sha256: 44e699976c4c6fe73656bba81067346cfba325496d1f626d0da37ad0da231d9a
+reasoning:
+- from:
+  - E3
+  - E4
+  - E5
+  - P3
+  to: C1
+  note: Decomposed heating shows compressive (shock) heating dominating in the corona; compressive waves arise from mode conversion.
+- from:
+  - E5
+  - E6
+  - E4
+  to: C2
+  note: Low coronal nonlinearity and suppressed reflection/cascade in subsonic region imply compressive waves come from TR oscillation, and shocks compensate.
+- from:
+  - E4
+  - E5
+  - P2
+  - A1
+  to: C3
+  note: Rapid expansion gives differing Alfven speeds across field lines (phase mixing) and steep gradients give reflection, developing turbulence.
+- from:
+  - E5
+  - E4
+  to: C4
+  note: Rapidly growing nonlinearity in the chromosphere drives mode conversion.
+- from:
+  - E4
+  - E7
+  - P2
+  to: C5
+  note: Spectra and heating rates show effective anisotropic cascade in wind region.
+- from:
+  - E1
+  - E2
+  - E4
+  to: C6
+  note: Pressure work from turbulence compared with requirement for acceleration.
+- from:
+  - P4
+  - E6
+  - E8
+  to: C7
+  note: Shock heating dominating below sonic point, combined with mass-loading premise.
+- from:
+  - E4
+  - A1
+  to: C8
+  note: 2D shock heating remains significant, contrary to expected dilution.
+predictions:
+- id: F1
+  statement: 3D MHD simulation is necessary to completely rule out shock dilution and verify the turbulent cascade with 3D nonlinear terms.
+  discriminates:
+  - shock_dissipation
+  - turbulent_cascade
+  observable: 3D simulation heating partition
+- id: F2
+  statement: Extra heating by compressive waves modifies TR density structure and can change the Alfven-wave reflection rate.
+  discriminates:
+  - wave_reflection
+  - shock_dissipation
+  observable: TR density structure and reflection coefficient
+diagnostics:
+- id: D1
+  quantity: nonthermal line broadening
+  result: simulated transverse velocity consistent with observed nonthermal broadening profiles
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '3'
+    fig: 2b
+    eq: ''
+    page: '3'
+  quote_sha256: 7e37d26f49dff6b31063c88fdb3dd36d658ddad86f0a91989dfe67739f13edda
+- id: D2
+  quantity: Alfvenic power spectral index and anisotropy
+  result: softer than -5/3 in 1.02-4 Rs; anisotropic perpendicular cascade approaching critical balance beyond
+  discriminates:
+  - turbulent_cascade
+  loc:
+    sec: '3'
+    fig: 6, 7
+    eq: ''
+    page: '5'
+  quote_sha256: 62373b73c62018b85689f864e1fe5e4f7871c1c769d4d137d52c94e9a1f83b43
+- id: D3
+  quantity: ratio of downward to upward Alfven wave energy
+  result: drops significantly above TR, increases in the wind
+  discriminates:
+  - wave_reflection
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '4'
+  quote_sha256: e46223aaaa2b21e899c52b365f84740d407a7d3588e0b4ac3331aa9c03b13db0
+limitations:
+- by: author
+  statement: Turbulent cascade arises from 2D nonlinear terms; 3D effects important in other studies are missing; 3D needed to rule out shock dilution.
+- by: author
+  statement: Photospheric feedback of coronal disturbances is ignored because the driver is prescribed.
+- by: extractor
+  statement: Heating rates rely on numerical dissipation and dimensional estimates; only 32 horizontal grid points.
+- by: extractor
+  statement: Single-run result; no parameter survey reported.
+missing:
+- field: parameter survey
+  reason: not_stated
+overflow: []

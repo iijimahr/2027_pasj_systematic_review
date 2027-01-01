@@ -1,0 +1,222 @@
+blind_id: K1898a6400a
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@subsurface
+    arrow: upward_propagation
+    to: acoustic_wave@photosphere
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: spicules in a network-field closed-loop domain, heights 4200-5400 km
+    parameters: 2D; p-mode-like driver period 300 s, wavelength 4 Mm; vz power doubled at z = 0
+  quantitative: true
+  hedge: suggest
+  statement: A p-mode-like driver raises mean transverse velocity amplitude of high-frequency spicule oscillations by 10-30%, attributed to energy transfer from longitudinal to transverse waves; p-modes can contribute to high-frequency spicule oscillations.
+- id: C2
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spicules
+    parameters: energy flux estimated as rho vA v_perp^2
+  quantitative: true
+  hedge: suggest
+  statement: The estimated transverse-wave energy flux in spicules increases by 30-80% with the p-mode-like driver; both p-modes and granulation play a substantial role in generating high-frequency spicule oscillations.
+- id: C3
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: equipartition layer (cs = vA) below spicules
+    parameters: mean crossing time 21 s
+  quantitative: true
+  hedge: suggest
+  statement: The about 20 s peak in spicule oscillation periods matches the mean acoustic crossing time of the equipartition layer (21 s), explained by pulse-like amplitude enhancements from mode conversion there; other transfer routes such as mode absorption are not ruled out.
+- id: C4
+  process:
+  - from: p_mode_oscillation@subsurface
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: domain-averaged, z > 1 Mm
+    parameters: horizontally and temporally averaged Poynting flux
+  quantitative: true
+  hedge: suggest
+  statement: Averaged vertical Poynting flux is enhanced above z = 1 Mm with the driver, while longitudinal-wave flux increase starts below z = 0, signifying transfer from longitudinal to transverse waves, likely via several local mechanisms.
+- id: C5
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spicules, 4800-5400 km
+    parameters: propagating vs standing classification by phase speed > 500 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Propagating waves in spicules are enhanced by the driver (energy flux ratio about 2.5 upward, 3.5 downward) while standing waves are not (ratio about 0.9), with caveats on classification.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 2D radiative MHD magneto-convection simulation from 2 Mm below the surface to 14 Mm (half closed loop), 25 km grid, 10 G initial vertical field; two stages without and with a p-mode-like longitudinal driver (300 s, 4 Mm) at the bottom.
+  uncertainty: Analysis over last hour of each stage.
+- id: E2
+  kind: simulation
+  statement: With the driver, photospheric vz power doubles by design and vx power increases by 30%; power spectra show distinct peaks at p-mode frequency and wavenumber.
+  uncertainty: ''
+- id: E3
+  kind: simulation
+  statement: Horizontally and time-averaged vertical Poynting flux is enhanced above z = 1 Mm with the driver; below z = 0.5 Mm it is negative because the emergence term grows more than the shear term.
+  uncertainty: Averaging mixes several local mechanisms.
+- id: E4
+  kind: analysis
+  statement: 'Automated detection of spicules (T < 40,000 K, width < 1100 km) and their transverse oscillations at 4200-5400 km: 106-220 oscillations per height; periods dominated by < 100 s with peak near 20 s in both stages; mean amplitude about 4-4.6 km/s without and 4.7-5.9 km/s with driver.'
+  uncertainty: Mean +/- standard error; KDE with 95% bootstrap confidence intervals; method cannot detect periods longer than spicule lifetimes.
+- id: E5
+  kind: analysis
+  statement: Mean amplitude ratio with/without is 1.1-1.3 (perpendicular velocity) and 1.1-1.4 (horizontal velocity); squared ratio 1.3-1.8 and 1.2-1.9, exceeding the 30% increase of photospheric horizontal velocity power.
+  uncertainty: Standard errors of means listed in tables.
+- id: E6
+  kind: analysis
+  statement: Phase-speed classification between 4800 and 5400 km gives 13 up, 7 down, 6 standing waves without driver and 6 up, 2 down, 10 standing with; squared amplitude ratios 2.5 +/- 1.4 (up), 3.5 +/- 1.9 (down), 0.9 +/- 0.8 (standing).
+  uncertainty: Small numbers; superposition of up and down waves may cause misidentification of standing waves.
+- id: E7
+  kind: analysis
+  statement: Mean acoustic crossing time across the equipartition layer is 21 s in both stages, matching the period peak near 20 s at all heights.
+  uncertainty: ''
+- id: E8
+  kind: analysis
+  statement: Estimated transverse energy flux at the top boundary is 5% (without) and 3% (with driver) of that at the transition region, so top-boundary reflection does not affect spicule oscillations.
+  uncertainty: ''
+premises:
+- id: P1
+  statement: Coronal transverse-wave power spectra show a global peak near 4 mHz, the typical p-mode frequency, suggesting p-modes may contribute to transverse waves.
+  source: external
+- id: P2
+  statement: High-frequency spicule oscillations (periods 20-50 s) carry substantial energy flux for chromospheric and coronal heating; high-frequency transverse waves may dominate coronal heating over low-frequency ones.
+  source: external
+- id: P3
+  statement: Granular horizontal motions have time scales of 300-1000 s and cannot generate high-frequency spicule oscillations directly.
+  source: external
+- id: P4
+  statement: Longitudinal waves can generate transverse waves by mode conversion at the equipartition layer, by mode absorption below it, or by 3D fast-to-Alfven conversion; shock-steepened longitudinal waves give high-frequency transverse pulses.
+  source: external
+- id: P5
+  statement: '[…] separate their contributions by period.'
+  source: external
+- id: P6
+  statement: Transverse-wave energy flux in spicules is estimated as density times Alfven speed times squared velocity amplitude.
+  source: external
+assumptions:
+- id: A1
+  statement: Two-dimensional geometry; transverse waves are fast-mode waves; no 3D fast-to-Alfven conversion, rotational or cross-sectional motions.
+- id: A2
+  statement: p-modes represented by an analytic longitudinal perturbation at the bottom boundary, scaled so photospheric vz power doubles, because the shallow domain cannot develop p-modes.
+- id: A3
+  statement: Reflective top boundary with vertical field and artificial heating fixing 1e6 K at the loop top; coronal heating amount is outside scope.
+- id: A4
+  statement: Half-circle loop gravity; field-aligned Spitzer conduction assumed fully ionized; LTE equation of state and grey radiative transfer plus optically thin losses.
+- id: A5
+  statement: Energy flux enhancement assumes all measured amplitudes represent propagating waves.
+reasoning:
+- from:
+  - P3
+  - P4
+  - P5
+  - A2
+  - E1
+  - E2
+  - E4
+  - E5
+  to: C1
+  note: Amplitude increase in spicules exceeds the photospheric horizontal velocity increase, so it is attributed to longitudinal-to-transverse transfer rather than enhanced buffeting.
+- from:
+  - P6
+  - A5
+  - E5
+  to: C2
+  note: Squared amplitude ratio used as proxy for energy flux increase.
+- from:
+  - P4
+  - E7
+  - E4
+  to: C3
+  note: Period peak matches equipartition-layer crossing time, consistent with prior mode-conversion simulations.
+- from:
+  - E3
+  - A1
+  to: C4
+  note: Driver adds longitudinal flux below z = 0 but Poynting flux rises above 1 Mm.
+- from:
+  - E6
+  - A5
+  to: C5
+  note: Phase speeds between two heights used to classify waves.
+predictions:
+- id: F1
+  statement: 3D simulations are needed to determine p-mode contributions including fast-to-Alfven conversion and rotational motions of spicules.
+  discriminates:
+  - mode_conversion
+  observable: transverse oscillation amplitudes in 3D simulations with and without p-mode driving
+diagnostics:
+- id: D1
+  quantity: transverse velocity amplitude and period distribution of spicule oscillations
+  result: Period peak about 20 s unchanged by driver; mean amplitude up 10-30%
+  discriminates:
+  - mode_conversion
+  - wave_excitation
+- id: D2
+  quantity: phase speed of transverse waves between two heights
+  result: Propagating waves enhanced, standing waves not
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+limitations:
+- by: author
+  statement: 2D simulation omits 3D effects such as fast-to-Alfven conversion and rotational and cross-sectional spicule oscillations.
+- by: author
+  statement: Exact energy-transfer mechanism (mode conversion vs mode absorption) cannot be determined.
+- by: author
+  statement: Simulated amplitudes are smaller than many observed values (median about 10 km/s), likely due to the vertical-field top boundary that suppresses transverse motion.
+- by: author
+  statement: Top boundary reflection modulates coronal waves, so the 4 mHz coronal power peak cannot be studied.
+- by: author
+  statement: Standing-wave classification may be affected by superposed upward and downward waves; numbers of identified waves are small.
+- by: extractor
+  statement: Dissipation and heating by the transverse waves are not computed; only energy flux proxies in spicules are compared.
+missing: []
+overflow: []

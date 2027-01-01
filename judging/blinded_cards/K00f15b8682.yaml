@@ -1,0 +1,204 @@
+blind_id: K00f15b8682
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun inter-network
+    parameters: heliocentric angle 53 deg; low/mid chromosphere (Ca II H core)
+  quantitative: true
+  hedge: assert
+  statement: Chromospheric emission in the inter-network shows no correlation with any photospheric magnetic field parameter, so the magnetic field plays a negligible role in chromospheric heating there; heating is non-magnetic.
+- id: C2
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: quiet Sun network and inter-network
+    parameters: H-index decomposition; Hnon ~2.8 pm vs Hmag ~1.9 pm
+  quantitative: true
+  hedge: assert
+  statement: The non-magnetically heated component of Ca II H core emission is about 50% larger than the magnetically heated component, so non-magnetic heating contributes more to chromospheric radiative loss in both network and inter-network.
+- id: C3
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_energy@chromosphere
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: quiet Sun network
+    parameters: flux density up to ~250 Mx cm^-2; power index ~0.3
+  quantitative: true
+  hedge: assert
+  statement: In the network the chromospheric emission increases with photospheric magnetic flux density as a power law with index about 0.3, saturating at high flux, which the paper attributes to saturation of the filling factor.
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: network flux tube boundaries / canopy
+    parameters: inclined field lowering acoustic cutoff frequency
+  quantitative: false
+  hedge: possible
+  statement: Magnetically heated emission is linked to asymmetric Stokes V profiles, consistent with convection-generated upward acoustic waves absorbed at the inclined-field boundary (canopy) of flux tubes, a skin effect where the cutoff frequency is lowered.
+evidence:
+- id: E1
+  kind: observation
+  statement: Co-spatial spectropolarimetry of a photospheric Fe line pair and Ca II H intensity profiles in a quiet-Sun network area; 13 maps; about 24000 network and 21000 inter-network points; mean H-index 12.0 pm (network) and 9.8 pm (inter-network).
+  uncertainty: spatial resolution ~1 arcsec; Stokes noise 8e-4 Ic, 3 sigma threshold; calibrated spectrum uncertainty < 10%
+- id: E2
+  kind: analysis
+  statement: Network H-index vs absolute flux density fitted by H = a Phi^b + c; b ranges 0.28-0.51 and c 10.1-11.3 pm depending on flux threshold; c is close to the mean inter-network H-index.
+  uncertainty: fit errors in Table 3 (e.g. b = 0.28 +- 0.01, c = 10.1 +- 0.1 pm); exponent depends strongly on threshold
+- id: E3
+  kind: observation
+  statement: Inter-network H-index shows no correlation with magnetic flux density, V velocity or V asymmetries.
+  uncertainty: only flux within Zeeman sensitivity; sub-detection mixed-polarity fields not captured
+- id: E4
+  kind: simulation
+  statement: 1D NLTE radiative transfer on a semi-empirical near-radiative-equilibrium model gives a non-heated H-index of 5.9 pm at 53 deg; after straylight (~12% upper limit) subtraction, Hnon = 2.8 +1.0/-1.1 pm and Hmag ~ 1.9 +- 1.4 pm.
+  uncertainty: Hco +0.6/-0.0 pm; inter-network H-index +-1.0 pm; straylight 1.1 +- 0.1 pm
+- id: E5
+  kind: analysis
+  statement: Points with flux density >= […]; the remaining 80% comes from weak-field or field-free regions.
+  uncertainty: not stated
+- id: E6
+  kind: observation
+  statement: Correlation of outer Ca wing intensity with H-index is significant in network (0.58) but weak in inter-network (0.36); inner wing correlations are strong in both.
+  uncertainty: correlation coefficients only
+- id: E7
+  kind: observation
+  statement: Highest network H-index occurs at near-zero V velocity and small positive non-zero V amplitude/area asymmetries; H-index decreases for strong up- or downflows.
+  uncertainty: binned scatter; no error estimate given
+- id: E8
+  kind: observation
+  statement: Inter-network field strength distribution increases toward weak fields (peak at 200 G set by detection limit); mean absolute flux density ~11 Mx cm^-2; doubling noise shifts the peak to 0.8 kG.
+  uncertainty: detection limit ~200 G; noise test on one map
+premises:
+- id: P1
+  statement: Ca II H and K core emission is a main source of chromospheric radiative loss and serves as a proxy for it.
+  source: external
+- id: P2
+  statement: A basal flux independent of magnetic activity represents non-magnetic heating, similar in network and inter-network.
+  source: external
+- id: P3
+  statement: The non-magnetic acoustic cutoff frequency is lowered where field lines are inclined, at flux tube boundaries.
+  source: external
+- id: P4
+  statement: Asymmetric V profiles arise when the line of sight crosses the canopy (positive) or the flux tube axis (negative).
+  source: external
+- id: P5
+  statement: Theories in which non-magnetic (acoustic) heating dominates the chromosphere exist and are favored by a significant non-magnetic component.
+  source: external
+assumptions:
+- id: A1
+  statement: A linear relation between H-index and chromospheric radiative loss.
+- id: A2
+  statement: The observed profile is a superposition of a non-heated cool-chromosphere component, a non-magnetically heated, a magnetically heated, and a straylight component.
+- id: A3
+  statement: A semi-empirical model close to radiative equilibrium with an isothermal extension represents the unheated atmosphere.
+- id: A4
+  statement: The non-magnetically heated contribution in the network equals that in the inter-network.
+- id: A5
+  statement: Inversion with one magnetic and one field-free component plus variable straylight; no gradients except temperature.
+reasoning:
+- from:
+  - E3
+  - P1
+  to: C1
+  note: No correlation of emission with any magnetic parameter in the inter-network implies negligible magnetic heating there.
+- from:
+  - E1
+  - E4
+  - E5
+  - P1
+  - P2
+  - A1
+  - A2
+  - A3
+  - A4
+  to: C2
+  note: Subtracting the computed non-heated and straylight parts from inter-network and network H-index gives Hnon > Hmag; the 20% contribution of strong-flux points corroborates.
+- from:
+  - E2
+  - E1
+  to: C3
+  note: Power-law fit of network H-index vs flux with offset matching inter-network level; flattening at high flux read as filling-factor saturation.
+- from:
+  - E7
+  - P3
+  - P4
+  to: C4
+  note: Maximum emission at non-zero V asymmetry (canopy line of sight) plus lowered cutoff at inclined fields suggests acoustic energy deposited at flux tube boundaries.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: Ca II H core emission (H-index) vs photospheric magnetic flux density
+  result: power law index ~0.3 in network; no correlation in inter-network
+  discriminates:
+  - shock_dissipation
+  - upward_propagation
+- id: D2
+  quantity: Stokes V amplitude/area asymmetry vs chromospheric emission
+  result: maximum emission at non-zero asymmetry, linked to canopy
+  discriminates:
+  - shock_dissipation
+- id: D3
+  quantity: Correlation of Ca wing intensities with H-index (thermal coupling height)
+  result: coupling extends over a larger height range in the network
+  discriminates: []
+limitations:
+- by: author
+  statement: The main uncertainty is possible heating in the cool reference profile; a larger non-heated component would increase the magnetic fraction.
+- by: author
+  statement: Mixed-polarity fields below the polarimetric detection limit may affect the magnetic to non-magnetic ratio.
+- by: author
+  statement: Noise in Stokes profiles biases inferred field strength upward.
+- by: extractor
+  statement: The paper does not identify the non-magnetic heating mechanism directly; its link to acoustic waves rests on cited theory.
+- by: extractor
+  statement: Single region at 53 deg heliocentric angle; Ca II H samples only low/mid chromosphere, not corona.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

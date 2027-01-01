@@ -1,0 +1,301 @@
+schema_version: '0.2'
+card_id: 2016ApJ...831...24K
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: slow_wave@photosphere
+    arrow: wave_reflection
+    to: slow_wave@photosphere
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot umbra
+    parameters: photospheric dominant frequency 3.7 mHz; chromospheric about 7 mHz; acoustic cutoff about 6 mHz
+  quantitative: true
+  hedge: suggest
+  statement: Standing slow-mode waves dominate at the photosphere, with high-frequency components above the acoustic cutoff leaking upward as propagating waves into the chromosphere and lower transition region.
+  loc:
+    sec: 4.1, 5
+    fig: Figs. 5, 8, 9
+    eq: ''
+    page: 24-26, 32
+  quote_sha256: df78423b99c9bcb502332a7cb0775c9c4eceb7e09737bc9bb1d5cf0f252ac7e5
+- id: C2
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot umbra, photosphere to lower transition region
+    parameters: F_Hinode 2.0e7, F_IRIS 8.3e4 erg cm-2 s-1; chromospheric requirement about 2e6
+  quantitative: true
+  hedge: suggest
+  statement: The drop in upward energy flux between the photosphere and the lower transition region exceeds the umbral chromospheric heating requirement, so dissipation of compressible shock waves can crucially heat the umbral chromosphere.
+  loc:
+    sec: 4.3, 5
+    fig: Fig. 10
+    eq: 6, 7
+    page: 28, 32
+  quote_sha256: ca8f5615cdeffb05265875fa85e1780ca4583b2a315bfa930b15c5a1ccfcea00
+- id: C3
+  process:
+  - from: slow_wave@transition_region
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: corona above sunspot umbra
+    parameters: F = 8.3e4 vs quiet-region coronal loss about 3e5 erg cm-2 s-1
+  quantitative: true
+  hedge: suggest
+  statement: The upward wave energy flux at the lower transition region is smaller than the coronal energy loss, so these waves alone cannot meet the coronal heating requirement and another mechanism may be needed.
+  loc:
+    sec: 4.2.2, 4.3
+    fig: Fig. 10
+    eq: ''
+    page: 28-29
+  quote_sha256: 144cb973900668ce36b9b0411fc3c1312187e7a3da64796b373fbd9e2e359298
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: sunspot umbra, highly bundled field
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Because umbral field is highly bundled, magnetic discontinuities are unlikely, so small energy releases such as nanoflares might not contribute to umbral atmospheric heating.
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '28'
+  quote_sha256: 82d81060db14dfcdc869a0ab405eb85c03b39185ec8752f734336c2a31245d9c
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Hinode SP photospheric umbra oscillations with period about 5 min: velocity amplitude 0.13 km/s, field 20 G (about 1 percent), core intensity 0.7 percent.'
+  uncertainty: 'Errors from photon noise: dBz 2.9 G, dvz 0.0014 km/s.'
+  loc:
+    sec: '3.1'
+    fig: Fig. 4
+    eq: ''
+    page: 14-15
+  quote_sha256: 04de3ddee7dc13fdc9e158a83ba454e40f2dd42d87c222ca939cf16a4ebeae3a
+- id: E2
+  kind: observation
+  statement: Cross-correlations show intensity-field phase difference of pi, velocity lagging field by pi/2, and velocity leading intensity by pi/2, at all locations in the umbra.
+  uncertainty: Eleven time lags tested; 54 s lag is pi/4 of the oscillation.
+  loc:
+    sec: '3.1'
+    fig: Figs. 5, 6
+    eq: ''
+    page: 17-18
+  quote_sha256: 8dbc4354026476ff6a56e6fbebc2f92a54ccd16f6c58b04f130a7cd36431e65a
+- id: E3
+  kind: observation
+  statement: Si IV Doppler velocity shows a sawtooth pattern at higher frequency than photospheric Fe I; amplitude 2.0 km/s (Mg II k) and 6.2 km/s (Si IV); Si IV lags Mg II k by about 20 s.
+  uncertainty: Not stated beyond line-fit procedure.
+  loc:
+    sec: '3.2'
+    fig: Figs. 7-9
+    eq: ''
+    page: 19-22
+  quote_sha256: 894d60618abdc7d29c3c8f164e5fdc2d2869ecec32e51e63b4f85785179607ce
+- id: E4
+  kind: analysis
+  statement: 'Upward energy flux derived as rho dv^2 vg: 2.0e7 erg cm-2 s-1 at the photosphere (6-10 mHz component, rho from seismology 5.0e-6 g cm-3) and 8.3e4 at the lower transition region (rho 5.4e-14 g cm-3 from O IV density 2.6e10 cm-3).'
+  uncertainty: Transition-region density may be overestimated by up to several factors; photospheric density exceeds standard models.
+  loc:
+    sec: '4.2'
+    fig: Fig. 10
+    eq: 7, 9
+    page: 26-28
+  quote_sha256: 0b3ece8aa66f92f603dd216e72e91242dab0b0cea9384188befc3c98fed58c1c
+- id: E5
+  kind: theory
+  statement: 'Mode identification from the phase relations: compressible, because intensity fluctuates; fast mode excluded because fast mode would be in phase between gas and magnetic pressure.'
+  uncertainty: Opacity effect can add false field fluctuation; observed field amplitude gives a maximum intrinsic value.
+  loc:
+    sec: 4.1.1
+    fig: ''
+    eq: ''
+    page: 23-24
+  quote_sha256: 6f62abe030b7ae2f7fd5f45e749956f51f59df117853899644187f44e74ec47e
+premises:
+- id: P1
+  statement: Thermal conduction from the interior cannot form the outer atmosphere; nonthermal energy such as MHD waves generated by convection-field interaction and propagating upward is required.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: b80cec11c6d0f1e416f4a391a27abfb140865a95c55cac9f1119b4f45bfe9e30
+- id: P2
+  statement: Magnetoacoustic waves generated at the photosphere are thought to dissipate too rapidly to heat the corona, so they are candidates for chromospheric heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: c5ed2cc20b10bb286fb3d9a3447c1a4647a8907e1a9b18b36545bf704708b613
+- id: P3
+  statement: 'Heating requirement estimates: umbral chromosphere about 2e6 and quiet-region corona about 3e5 erg cm-2 s-1.'
+  source: external
+  card_ref: null
+  loc:
+    sec: 4.2.2, 4.3
+    fig: ''
+    eq: ''
+    page: '28'
+  quote_sha256: 0db91240f2317097bf29af66b8184700a79afacf92f2d906b951fab4c5686e3b
+- id: P4
+  statement: Oscillations below the acoustic cutoff frequency do not propagate upward; above it waves propagate freely into the chromosphere.
+  source: general
+  card_ref: null
+  loc:
+    sec: 4.1.2
+    fig: ''
+    eq: ''
+    page: '25'
+  quote_sha256: 1d7c04898277f6ed2f874c953191e5280beaa8b65e02aeb710e502367204e65a
+assumptions:
+- id: A1
+  statement: Observed fluctuations are mainly along the umbral field, almost normal to the surface, so amplitudes are divided by cos theta.
+  loc:
+    sec: '2'
+    page: '7'
+  quote_sha256: 985b8d474005c17fc5424e2f6d707dc9e4d7336329d385c4ae540655cc521572
+- id: A2
+  statement: Observed field fluctuations are fully intrinsic (no opacity contribution) for the seismological density estimate.
+  loc:
+    sec: '4.3'
+    page: '29'
+  quote_sha256: ea957e74a22ad24c068184c5eb7234982a1a6be41625ba638a16f783ec0c28d7
+- id: A3
+  statement: Uniform straight flux-tube model with slow-mode phase speed close to the tube speed.
+  loc:
+    sec: 4.2.1
+    page: '27'
+  quote_sha256: 0ad1efc6969f87ea1e16ddaea2428f4d6ce917bf28c06b233e6c2ed7303c7d0a
+- id: A4
+  statement: The flux difference between the two layers equals energy dissipated, neglecting refraction.
+  loc:
+    sec: '4.3'
+    page: 28, 31
+  quote_sha256: bf413ae31d2cf9d4686e4aa22b5ca156fbdd9be2062f17f90627e8235879e04d
+reasoning:
+- from:
+  - E1
+  - E2
+  - E5
+  to: C1
+  note: Phase relations indicate standing slow-mode waves at the photosphere.
+- from:
+  - E3
+  - P4
+  to: C1
+  note: Higher frequency and Si IV delay indicate leakage above the cutoff propagating upward.
+- from:
+  - E4
+  - P3
+  - A4
+  - A2
+  to: C2
+  note: Flux difference compared with chromospheric heating requirement.
+- from:
+  - E3
+  - E4
+  - P2
+  to: C2
+  note: Sawtooth steepening suggests shock formation.
+- from:
+  - E4
+  - P3
+  to: C3
+  note: Lower transition region flux below coronal loss.
+- from:
+  - P1
+  to: C4
+  note: Bundled umbral field argued to preclude discontinuities.
+predictions:
+- id: F1
+  statement: Separating intrinsic and opacity-induced field fluctuations is needed for a firmer energy flux estimate.
+  discriminates:
+  - shock_dissipation
+  observable: Intrinsic magnetic flux density fluctuation amplitude in umbral photosphere
+diagnostics:
+- id: D1
+  quantity: phase relations among intensity, field and Doppler velocity
+  result: pi, -pi/2, pi/2; implies standing slow-mode waves
+  discriminates:
+  - wave_reflection
+  - upward_propagation
+  loc:
+    sec: 4.1.1
+    fig: Fig. 5
+    eq: ''
+    page: '24'
+  quote_sha256: d32e8b6e2e83af1445104b8b4071bcfa077fb8bfd698280475dd6b6a33247d2f
+- id: D2
+  quantity: Doppler velocity waveform steepening (sawtooth)
+  result: sawtooth in Si IV; possible sign of shock formation
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: 4.1.2
+    fig: Fig. 7
+    eq: ''
+    page: '25'
+  quote_sha256: 7b0549dbfe3b9dbd78c5914c46a262c876fb1fa6f3978d2afda13db07c47400d
+- id: D3
+  quantity: O IV 1399.8/1401.2 density ratio
+  result: electron density 2.6e10 cm-3 in the lower transition region
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '22'
+  quote_sha256: cc3971d2a7a41e1ed5a9f633e4a4e699f93ebda2e8a4d97fd9f2935ced4b9898
+limitations:
+- by: author
+  statement: '[…] on field fluctuations and the large photospheric density from seismology.'
+- by: author
+  statement: Transition-region density and hence energy flux may be overestimated by several factors owing to nonequilibrium ionization.
+- by: author
+  statement: The flux difference may include refraction rather than dissipation; Fourier analysis cannot handle nonlinear chromospheric waves.
+- by: extractor
+  statement: One sunspot umbra at one time; coronal conclusion only for loops connected to umbrae.
+missing:
+- field: premises card_ref
+  reason: not_extracted
+overflow: []

@@ -1,0 +1,285 @@
+blind_id: Kffe71256f6
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+- simulation
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: nonthermal_particles@corona
+  - from: nonthermal_particles@corona
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: inner corona (<1.1 Rsun), quiet Sun and coronal holes
+    parameters: beam density >= 10% of core, beam energy ~100x core thermal energy
+  quantitative: true
+  hedge: suggest
+  statement: Nanoflare-accelerated keV electron beams likely satisfy the conditions to trigger a strong electron two-stream instability in the inner corona, producing kinetic Alfven and whistler wave turbulence.
+- id: C2
+  process:
+  - from: nonthermal_particles@corona
+    arrow: kinetic_instability
+    to: kinetic_alfven_wave@corona
+  - from: kinetic_alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: inner corona
+    parameters: 2.5D PIC, nh0/nc0 = 0.1, Ed0/kTc0 = 72
+  quantitative: true
+  hedge: assert
+  statement: Beam energy is released via two-stream and Weibel-like instabilities into kinetic turbulence, with >96% of electromagnetic fluctuation energy returned as electron heat, forming an isotropic halo; core temperature rises by a factor 4.
+- id: C3
+  process:
+  - from: nonthermal_particles@corona
+    arrow: mass_energy_advection
+    to: nonthermal_particles@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: open field lines, inner corona to 1 AU
+    parameters: Coulomb heating time ~1e4 s, density drops to 1e4 cm^-3 by 2-3 Rsun
+  quantitative: true
+  hedge: assert
+  statement: The core-halo electron distribution formed within 1.1 Rsun survives Coulomb collisions and is advected outward with the solar wind to 1 AU and beyond.
+- id: C4
+  process:
+  - from: nonthermal_particles@corona
+    arrow: kinetic_instability
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: slow wind <300 km/s near sector boundaries; fast wind for hot components
+    parameters: Th/Tc ~ 6-5 for nh/nc 0.05-0.1, CT ~ 0.9
+  quantitative: true
+  hedge: assert
+  statement: Halo-to-core temperature ratio depends only on the core-halo density ratio and the quasi-saturation of the two-stream instability, insensitive to coronal initial conditions; predicted ratio ~6 and break near 3 core thermal speeds agree with 1 AU observations.
+- id: C5
+  process:
+  - from: nonthermal_particles@corona
+    arrow: kinetic_instability
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: solar wind
+    parameters: drift = core thermal speed
+  quantitative: true
+  hedge: assert
+  statement: A relative core-halo drift along the field equal to the core thermal speed is a relic of the fully saturated two-stream instability, consistent with previously unexplained observed drifts.
+- id: C6
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loops feeding open field
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Fast thermalisation of nanoflare electron beams along loops offers a possible explanation for loop preheating in wind models where preheated loop plasma is released by reconnection with open field.
+- id: C7
+  process:
+  - from: nonthermal_particles@corona
+    arrow: kinetic_instability
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: inner corona
+    parameters: few keV
+  quantitative: false
+  hedge: suggest
+  statement: Thermalisation of keV beam electrons is so rapid that nonthermal hard X-ray bremsstrahlung may be too weak to observe, consistent with the scarcity of observed few-keV nonthermal emission.
+evidence:
+- id: E1
+  kind: analysis
+  statement: 'Order-of-magnitude estimate: nanoflare rate ~1e-17 cm^-2 s^-1 with all energy into ~1 keV electrons gives ~6e15 cm^-2 s^-1 electrons and density >= 1e7 cm^-3 in a ~1000 km layer, >=10% of ambient 1e8 cm^-3; beam energy ~100x ambient thermal energy at ~1e5 K.'
+  uncertainty: Assumes all nanoflare energy goes to electrons; order-of-magnitude.
+- id: E2
+  kind: analysis
+  statement: Beam electrons thermalise within ~10 ion gyroperiods (~1e-4 s) over ~10 km; Coulomb collision rate ~1e-4 s^-1 gives ~1e4 s heating time, during which wind moves ~10 Rsun.
+  uncertainty: Assumes 1 G field and wind speed ~100 km/s.
+- id: E3
+  kind: simulation
+  statement: '2.5D particle-in-cell run: two-stream instability saturates on plasma-frequency timescale, Weibel-like instability converts electrostatic to electromagnetic waves, turbulence evolves to KAW/whistler equilibrium, tail scattered into near-isotropic halo.'
+  uncertainty: Single parameter set (nh0/nc0 = 0.1, Ed0/kTc0 = 72); 2.5D geometry.
+- id: E4
+  kind: simulation
+  statement: 'Final state: Th ~ 6 Tc, core temperature 4x initial, core thermal speed ~10 vA equal to core-halo drift, nh/nc ~ 0.05; break at 2.8 core thermal speeds.'
+  uncertainty: Fitted with two Maxwellians though halo is non-Maxwellian.
+- id: E5
+  kind: theory
+  statement: Energy-balance equations give Th/Tc ~ (nc/nh)(1-CT)/CT + 4; lower limit 4 when CT=1; ~6-5 for CT ~0.9 and nh/nc in 0.05-0.1; extended to core-halo-strahl with hot-component density.
+  uncertainty: Slightly overestimates Th/Tc; ignores energy stored in turbulence.
+- id: E6
+  kind: observation
+  statement: 'Comparison with slow wind (<300 km/s) at 1 AU: Th/Tc ~ 6, break ~3 core thermal speeds (~100 eV), core-halo drifts matching core thermal speeds; fast wind hot/core ratio ~6.'
+  uncertainty: Comparison with archival observations; no new statistical fitting.
+premises:
+- id: P1
+  statement: Footpoint shuffling by convection produces small reconnection events (nanoflares) of ~1e24 erg, seconds duration, occurring ~1e6 per second over the Sun including quiet Sun and coronal holes.
+  source: external
+- id: P2
+  statement: Nanoflares accelerate electrons to keV energies, as flares do.
+  source: external
+- id: P3
+  statement: In flares about 50% of released energy is in accelerated particles and accelerated electron density can be comparable to coronal density.
+  source: external
+- id: P4
+  statement: Prior simulation showed KAW and whistler turbulence plus electron halo form if beam energy >= 70x core thermal energy and beam density >= 10% of core.
+  source: external
+- id: P5
+  statement: Solar wind electron distributions show core, halo and (in faster wind) strahl; strahl attributable to magnetic focusing; quiet-time superhalo electrons exist.
+  source: external
+- id: P6
+  statement: Little nonthermal few-keV X-ray bremsstrahlung is observed in the quiet corona.
+  source: external
+assumptions:
+- id: A1
+  statement: All nanoflare energy is converted into ~1 keV electron kinetic energy.
+- id: A2
+  statement: keV electrons uniformly distributed in a ~1000 km layer above the surface; ambient electron temperature ~1e5 K before heating.
+- id: A3
+  statement: Superhalo density extrapolated to keV beams assuming beam energy flux flat in electron energy.
+- id: A4
+  statement: Core and halo evolve the same way outward, so ratios are preserved; slow wind near sector boundaries has weak magnetic focusing.
+- id: A5
+  statement: Uniform background field in 2.5D PIC, 1 G coronal field for timescales.
+reasoning:
+- from:
+  - P1
+  - P2
+  - P3
+  - P4
+  - A1
+  - A2
+  - E1
+  to: C1
+  note: Estimated beam density and energy exceed thresholds found in prior simulation.
+- from:
+  - E3
+  - E4
+  - A5
+  to: C2
+  note: Simulation shows instability chain and near-complete conversion to electron heat.
+- from:
+  - E2
+  to: C3
+  note: Thermalisation fast, Coulomb relaxation slow compared with advection time.
+- from:
+  - E4
+  - E5
+  - E6
+  - A4
+  to: C4
+  note: Energy equations derived from simulation behaviour; predicted ratios match 1 AU data.
+- from:
+  - E4
+  - E6
+  to: C5
+  note: Saturation condition sets drift equal to core thermal speed; matches observed drifts.
+- from:
+  - C2
+  - E2
+  to: C6
+  note: Rapid beam thermalisation along loops proposed as preheating mechanism.
+- from:
+  - E2
+  - P6
+  to: C7
+  note: Short thermalisation suppresses bremsstrahlung.
+predictions:
+- id: F1
+  statement: Relic core-halo drift along the magnetic field equal to the core thermal speed.
+  discriminates:
+  - kinetic_instability
+  observable: solar wind electron distribution core-halo drift vs core thermal speed
+- id: F2
+  statement: Hot-component to core temperature ratio (~6) nearly independent of heliocentric distance; needs observational test.
+  discriminates:
+  - kinetic_instability
+  observable: Thot/Tc vs distance
+- id: F3
+  statement: Halo properties should be reflected in solar wind ionic charge states, allowing inference of coronal halo properties.
+  discriminates:
+  - kinetic_instability
+  - particle_acceleration
+  observable: solar wind ion charge states
+diagnostics:
+- id: D1
+  quantity: core-halo temperature ratio Th/Tc
+  result: ~6 in model and slow-wind observations
+  discriminates:
+  - kinetic_instability
+- id: D2
+  quantity: electron distribution break velocity
+  result: ~3 core thermal speeds (~100 eV) observed; 2.8 in simulation
+  discriminates:
+  - kinetic_instability
+- id: D3
+  quantity: core-halo relative drift
+  result: equal to core thermal speed
+  discriminates:
+  - kinetic_instability
+- id: D4
+  quantity: nonthermal few-keV X-ray bremsstrahlung
+  result: expected weak, consistent with scarce detections
+  discriminates:
+  - particle_acceleration
+- id: D5
+  quantity: solar wind ion charge states
+  result: proposed as probe of coronal halo properties (not measured here)
+  discriminates:
+  - kinetic_instability
+limitations:
+- by: author
+  statement: Two-Maxwellian fits used though halo is non-Maxwellian; Eq. 6 slightly overestimates Th/Tc.
+- by: author
+  statement: Cause of strahl-to-halo scattering between 0.3 and 1 AU unclear; distance dependence of Thot/Tc needs observational test.
+- by: extractor
+  statement: Beam parameters rest on extrapolation from flare analogy and superhalo density; single simulation parameter set; 2.5D uniform-field geometry.
+- by: extractor
+  statement: Comparison with observations is qualitative against a single 1 AU dataset; no assessment of wind acceleration energetics.
+missing:
+- field: uncertainty (statistical errors)
+  reason: not_stated
+overflow: []

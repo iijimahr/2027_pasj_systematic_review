@@ -1,0 +1,242 @@
+blind_id: K228acf7d8b
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: null point of a potential arcade in the upper chromosphere (Y = 1.6 Mm), partially ionized stratified atmosphere
+    parameters: 2D two-fluid, pulse amplitude A_p = 8.5, width 0.3 Mm, B0 = 401 G, b = 10 G
+  quantitative: true
+  hedge: assert
+  statement: A pressure pulse launched from a chromospheric null point steepens into a shock as density falls with height; the shock enters the corona and lifts cold, dense chromospheric plasma behind it as a collimated jet reaching 8-9 Mm at 20-30 km/s.
+- id: C2
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere to low corona above a chromospheric null point
+    parameters: Run#1; nonlinear wake oscillating near the acoustic cut-off
+  quantitative: true
+  hedge: assert
+  statement: The pulse leaves a nonlinear wake oscillating near the local acoustic cut-off; it forms quasi-periodic secondary shocks that repeatedly lift chromospheric plasma as collimated jets, with period about 450 s, longer than the linear cut-off (about 350 s).
+- id: C3
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: ion_neutral_damping
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper part of / plasma above the jet, 3-9 Mm
+    parameters: Run#1, two-fluid, no ionization/recombination
+  quantitative: true
+  hedge: possible
+  statement: Plasma above the jet is hotter (about 1e5 K) than inside (about 1e4 K), where the ion-neutral vertical velocity drift is large; this heating could be due to ion-neutral collisions and might be a novel two-fluid result.
+- id: C4
+  process:
+  - from: acoustic_wave@corona
+    arrow: shock_dissipation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: null point in the low corona just above the TR (Y = 2.2 Mm)
+    parameters: Run#2, B0 = 684 G, same pulse
+  quantitative: false
+  hedge: assert
+  statement: When the pulse is launched above the transition region, the waves do not steepen into shocks, chromospheric plasma does not rise into the corona and no jet forms.
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: wave_excitation
+    to: acoustic_wave@chromosphere
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromospheric null points
+    parameters: reconnection is not modelled; pulse imposed as initial condition
+  quantitative: false
+  hedge: speculate
+  statement: The inverted-Y shape of the jet arises from the null-point topology and is absent for a straight field; hence observed inverted-Y jets are probably connected to reconnection in the chromosphere rather than the corona.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Ion density maps at 30, 300, 600 s show a collimated inverted-V/Y jet of about 1e-11 kg/m3 against a 1e-13 kg/m3 background reaching about 3-4 Mm early, narrowing along vertical field and later falling back with a double structure at its top.
+  uncertainty: 2D, 10 km uniform grid up to 10.24 Mm; relative mass loss about 0.11% (Run#1), 0.011% (Run#2)
+- id: E2
+  kind: simulation
+  statement: Time series of ion density at 3-8 Mm show a steep density gradient (shock) that is strong at 3 Mm and weakens upward; at 6 Mm the density jump is two orders of magnitude above ambient corona.
+  uncertainty: single run, single column x = 0
+- id: E3
+  kind: simulation
+  statement: Time-distance plots show a quasi-periodic parabolic up-and-down path; ion-neutral vertical velocity difference is minimal along the jet and larger in the surrounding corona.
+  uncertainty: qualitative from plots
+- id: E4
+  kind: simulation
+  statement: A comparison run with a straight 10 G vertical field gives lower maximum height (about 7 vs 9 Mm), shorter period (about 350 vs 450 s) and more homogeneous ion-neutral behaviour, and no inverted-Y shape.
+  uncertainty: one comparison run
+- id: E5
+  kind: simulation
+  statement: At the null point, ion temperature and ion/neutral velocities oscillate with about 200 s period; above the TR (5 Mm) oscillations are about 450 s, versus a computed linear cut-off period of about 350 s at 1.6 Mm and minimum about 50 s at the TR.
+  uncertainty: cut-off computed for initial state in the linear regime
+- id: E6
+  kind: simulation
+  statement: Temperature maps show a hot (about 1e5 K) upward pulse moving about 170 km/s and a cold (about 1e4 K) inverted-Y jet rising about 30 km/s; plasma above the jet is about 1e5 K.
+  uncertainty: no ionization/recombination; qualitative attribution to collisions
+- id: E7
+  kind: simulation
+  statement: Magnetic field components at 0 and 600 s are almost unchanged, with only slight restructuring near the null point, since pulse and jet move nearly along field lines.
+  uncertainty: qualitative
+- id: E8
+  kind: simulation
+  statement: For the pulse above the TR (Run#2), a small dense structure stays near 2.2 Mm and only a low-density neutral response reaches about 8 Mm; ionization fraction does not vary in time.
+  uncertainty: qualitative
+premises:
+- id: P1
+  statement: Inverted-Y jets are observed in the chromosphere and photosphere and are associated with signatures of magnetic reconnection.
+  source: external
+- id: P2
+  statement: Magnetic null points are expected to be common, roughly one per supergranular cell above 1.5 Mm and more below, and ubiquitous in models.
+  source: external
+- id: P3
+  statement: Single-fluid simulations of a pressure pulse at an arcade null point produce jets resembling type I and II spicules.
+  source: external
+- id: P4
+  statement: Behind a shock the rarefied low-pressure region lets the pressure gradient push chromospheric plasma upward against gravity (rebound shock model for spicules).
+  source: external
+- id: P5
+  statement: After a pulse, chromospheric plasma oscillates at the acoustic cut-off; nonlinearly this yields secondary shocks whose period grows with pulse amplitude.
+  source: external
+- id: P6
+  statement: Two-fluid and single-fluid (Cowling) descriptions agree on time scales longer than ion-neutral collision times.
+  source: external
+- id: P7
+  statement: Ion-neutral friction produces heat at a rate proportional to the friction coefficient times the squared drift velocity.
+  source: general
+assumptions:
+- id: A1
+  statement: The pressure pulse mimics a post-reconnection event; the trigger is not modelled.
+- id: A2
+  statement: 2D geometry with no transverse components, which removes Alfven waves.
+- id: A3
+  statement: Ionization, recombination and electron dynamics are neglected; ion-neutral cross-section is constant.
+- id: A4
+  statement: Initial magnetohydrostatic equilibrium with a potential arcade, equal ion and neutral temperatures from a semi-empirical model; coronal neutral fraction about 0.1 is acknowledged as high.
+- id: A5
+  statement: Field strengths of the runs (about 100 G near arcade base) are at the upper range of typical arcades.
+reasoning:
+- from:
+  - A1
+  - A2
+  - A4
+  - E1
+  - E2
+  - P4
+  to: C1
+  note: Shock forms from density stratification and lifts chromospheric material, shown by density maps and time series.
+- from:
+  - E3
+  - E5
+  - P5
+  to: C2
+  note: Quasi-periodic parabolic paths with 450 s period compared with computed cut-off; longer period attributed to nonlinearity.
+- from:
+  - E3
+  - E6
+  - P7
+  - A3
+  to: C3
+  note: Hot plasma located where ion-neutral drift is large; heating term proportional to drift squared.
+- from:
+  - E8
+  to: C4
+  note: Pulse in low-density coronal plasma does not steepen into a shock and produces no jet.
+- from:
+  - E4
+  - E7
+  - P1
+  - P2
+  - C4
+  to: C5
+  note: Inverted-Y shape absent in straight-field run; jets only from chromospheric null; so observed inverted-Y jets point to chromospheric reconnection.
+predictions:
+- id: F1
+  statement: Jets heated by ion-neutral collisions should disappear from cold chromospheric lines and appear in hot transition-region lines.
+  discriminates:
+  - ion_neutral_damping
+  observable: sequential disappearance in chromospheric lines and appearance in TR lines
+- id: F2
+  statement: Inverted-Y jets should originate from reconnection at chromospheric, not coronal, null points.
+  discriminates:
+  - magnetic_reconnection
+  - shock_dissipation
+  observable: height of null points / reconnection sites under inverted-Y jets
+- id: F3
+  statement: Period of quasi-periodic jets exceeds the local acoustic cut-off and increases with initial pulse amplitude.
+  discriminates:
+  - shock_dissipation
+  observable: jet recurrence period vs cut-off period
+diagnostics:
+- id: D1
+  quantity: ion-neutral velocity drift |V_yi - V_yn|
+  result: minimal along the jet, large above and around it where heating appears
+  discriminates:
+  - ion_neutral_damping
+- id: D2
+  quantity: oscillation period vs acoustic cut-off period
+  result: about 450 s jets vs about 350 s cut-off at 1.6 Mm
+  discriminates:
+  - shock_dissipation
+- id: D3
+  quantity: jet morphology (inverted-Y shape)
+  result: present with null-point arcade, absent with straight field
+  discriminates:
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: Reconnection that triggers the pulse is not modelled.
+- by: author
+  statement: Coronal neutral fraction (about 0.1) is too high; cannot match both photospheric and coronal ionization in hydrostatic setup.
+- by: author
+  statement: Ionization/recombination not included; future simulations needed for heating details.
+- by: author
+  statement: Link of inverted-Y jets to chromospheric reconnection needs further observations and simulations.
+- by: extractor
+  statement: 2D without Alfven waves; only two null-point heights and one pulse amplitude explored; no energy budget relative to coronal losses.
+missing:
+- field: energy flux into the corona
+  reason: not_stated
+overflow: []

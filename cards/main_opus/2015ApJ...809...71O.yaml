@@ -1,0 +1,411 @@
+schema_version: '0.2'
+card_id: 2015ApJ...809...71O
+variant: heavy
+paper_type:
+- observation
+- simulation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active region prominence threads at the limb
+    parameters: periods giving 10-20 min oscillations; LOS amplitude ~20 km/s
+  quantitative: true
+  hedge: assert
+  statement: 'Coordinated imaging and spectroscopy of an oscillating prominence show a signature of resonant absorption: transverse coherence of Doppler signals and phase differences around 180 degrees between plane-of-sky displacement and line-of-sight velocity.'
+  loc:
+    sec: Abstract; 3.3; 5
+    fig: 4; 5
+    eq: ''
+    page: 1, 6, 14
+  quote_sha256: c8beea09e87fcc7a6cc913a012422ceeacb065fffde8c61427aa607a933cd043
+- id: C2
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: prominence flux tube (simulation matched to observation)
+    parameters: density contrast 10, amplitude 8 km/s, L = 200 Mm, R = 1 Mm, B = 18.6 G
+  quantitative: false
+  hedge: suggest
+  statement: Transverse oscillations trigger a Kelvin-Helmholtz instability at thread boundaries via resonant absorption; the instability extracts energy from the resonant layer and produces vortices and thin current sheets where wave energy is dissipated by viscous and ohmic heating.
+  loc:
+    sec: 3.4; 5
+    fig: '6'
+    eq: ''
+    page: 8, 14
+  quote_sha256: 17da7b715ac2b0d74820322e528f4e44a25c562f199a5115cefab0d264d809d0
+- id: C3
+  process:
+  - from: kink_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: prominence threads
+    parameters: heating timescale 10-15 min (1-2 periods)
+  quantitative: true
+  hedge: suggest
+  statement: Cool (~1e4 K) threads fade in chromospheric lines and co-spatial threads appear in a ~8e4 K transition-region line with similar speeds, indicating wave-related heating of cool plasma to at least transition-region and possibly coronal temperatures.
+  loc:
+    sec: 3.1; 5
+    fig: '3'
+    eq: ''
+    page: 5, 14
+  quote_sha256: 67dc501bfb63072b6951f050128093195c81a836aa4ec9a4b0c6edf10b8348c7
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: prominence threads
+    parameters: torsional m=0 Alfven wave alone or coupled with kink; rotation alone or coupled with kink
+  quantitative: false
+  hedge: assert
+  statement: Interpretations as torsional Alfven waves or rotation (alone or coupled with a kink wave) cannot reproduce the observed transverse coherence and phase differences, and are excluded.
+  loc:
+    sec: '4.3'
+    fig: 7; 9
+    eq: ''
+    page: 12-13
+  quote_sha256: 41f99baa141df19530c8db9d5dd4fd406db0123ad38645b9433ec68efeba51fe
+- id: C5
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: prominence; suggested pathfinder for quiet corona and coronal holes
+    parameters: density 1e-11-1e-10 kg/m3, Alfven speed 300-600 km/s, filling factor 5%
+  quantitative: true
+  hedge: suggest
+  statement: The observed oscillations carry an energy flux of 100-1000 W/m2, enough to locally heat the plasma to coronal temperatures.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 462f96a7a4dd00de5dd123b8650c6618b25d2c5fab1273f931cc971acefe104f
+evidence:
+- id: E1
+  kind: observation
+  statement: Four isolated oscillating threads show phase differences of about 90 to 180 degrees between plane-of-sky displacement (chromospheric imager) and line-of-sight velocity (UV spectrograph); one thread at 180, one at 90, two in between.
+  uncertainty: 4 threads; slit drift < 1 arcsec; 2-3 periods trackable
+  loc:
+    sec: '3.3'
+    fig: '4'
+    eq: ''
+    page: '6'
+  quote_sha256: 9959544acb3bc327056b9d2cffa43a851cdbf8ad49be4d72013f5edc3f119949
+- id: E2
+  kind: observation
+  statement: Doppler signals are coherent across a transverse distance of a thread diameter or more above and below the threads.
+  uncertainty: sparse raster with 1 arcsec slit gaps
+  loc:
+    sec: '3.3'
+    fig: '5'
+    eq: ''
+    page: '6'
+  quote_sha256: 9b904c8d986e7f74b6eaa190ccfee0b3f4e9f9658af134b693d518394d5726a3
+- id: E3
+  kind: observation
+  statement: Higher prominence region shows larger LOS velocity amplitudes (>15 km/s components) and broader line widths than the lower region despite less line-of-sight superposition, suggesting turbulence or unresolved wave motions.
+  uncertainty: line widths include 5.5 km/s instrumental FWHM; thermal+instrumental 6.9 km/s
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: 4-5
+  quote_sha256: 90c9c1c894f75f3deed9910649344a16677cc22115e4652ee1c807c5c87cfa1c
+- id: E4
+  kind: observation
+  statement: Space-time plots show several threads transitioning from the ~1e4 K line to the ~8e4 K line on timescales of 1-2 periods (10-15 min), then fading; elongated bright features co-located in a ~1 MK EUV channel.
+  uncertainty: some locations show coexisting cool and hot material; projection effects
+  loc:
+    sec: 3.1; 5
+    fig: 3; 1d
+    eq: ''
+    page: 5, 14
+  quote_sha256: 04f7713e2ccd5fccc4fb735ce13dd8555bbcb8905353ce46d694251b13920216
+- id: E5
+  kind: simulation
+  statement: '3D MHD standing kink oscillation of a prominence flux tube: resonant absorption transfers energy to azimuthal motions immediately; KHI triggers after about one period, generating vortices and current sheets; boundary layer at ~1e5 K expands inward within one period.'
+  uncertainty: single parameter set; details in companion paper
+  loc:
+    sec: 3.4; 5
+    fig: '6'
+    eq: ''
+    page: 7-8, 14
+  quote_sha256: b901de143c2f511329112e8c039e207b2c245d8b551048e459c4aedbd87c5ce9
+- id: E6
+  kind: simulation
+  statement: Forward-modelled Doppler signals at slits 1.5 radii from the tube reproduce the observed out-of-phase behavior and coherence once KHI broadening and instrument PSF are included; Mg II/Ca II emission arises from the heated tube boundary (ring-shaped source function).
+  uncertainty: LOS angle 45 deg; spatial resolution 0.1-0.3R
+  loc:
+    sec: 3.6; 4.1; 4.2
+    fig: 6; 8
+    eq: ''
+    page: 9-11
+  quote_sha256: 8b53d9046597a924731972e0f7e3c9436d021a4f9962287338fab753183e4fe6
+- id: E7
+  kind: analysis
+  statement: Schematic comparison of six scenarios (single/multiple kink, torsional Alfven alone/coupled, rotation alone/coupled) shows only the kink-wave cases match the observed sign patterns and phase differences.
+  uncertainty: qualitative
+  loc:
+    sec: '4.3'
+    fig: 7; 9
+    eq: ''
+    page: 12-13
+  quote_sha256: d00ab7aa835fd6d90c0035a5a64c6124a97a83d5f680363d2a2caa40856662bf
+- id: E8
+  kind: analysis
+  statement: Energy flux estimate 100-1000 W/m2 from 20 km/s amplitude (45 degree view angle), density 1e-11-1e-10 kg/m3, Alfven speed 300-600 km/s, 5% filling factor.
+  uncertainty: assumed view angle, density, Alfven speed and filling factor
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 25d5ec466cf27d19378d7c2d112a76db2fa58a8fad30286fe224e1c92b45b730
+premises:
+- id: P1
+  statement: Transverse (Alfvenic) waves are ubiquitous in the solar atmosphere and in principle […].
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 66ae86aeebd9c2f901f5cf4b3a9cc8262a707d4a91d7303fd35c81acaebba39d
+- id: P2
+  statement: Resonant absorption converts transverse kink motion into fine-scale azimuthal motion in the inhomogeneous boundary layer, which is prone to KHI leading to dissipation in thin turbulent current sheets.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: bf248b3f13d54e432f1bec4b0f535b98755d04c055a9d1cfb4637512e14ad53e
+- id: P3
+  statement: Resonant absorption initially gives a 90 degree phase difference between azimuthal flow and displacement; classic kink with discontinuous boundary and torsional/rotation models cannot give phase differences above 90 degrees.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.3; 3.4
+    fig: ''
+    eq: ''
+    page: 6-7
+  quote_sha256: ac261c76109ea1a1eca7871cf72d46838edac17f1bf6147511811c83b848efa0
+- id: P4
+  statement: Small-amplitude oscillations can trigger KHI whose vortices create strand-like structure in coronal loops.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: af63c772077d90c10f131439eecb16856d69f113929c3befd5374a6ab9994eb7
+- id: P5
+  statement: Energy flux of a multiple kink wave system is within a factor 2 of bulk Alfven wave flux times filling factor.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 9303034d3e41f96ea3378969f1c6b964f6b66580737d4049660aa91c8880e15e
+- id: P6
+  statement: Flare-excited large-scale oscillations are too infrequent to be the main heating mechanism of the quiescent corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: e384aad27573d68bef9722cdfb367acd18fc56f8f169c80b85af9ed468054ee3
+assumptions:
+- id: A1
+  statement: Prominence threads modelled as a long thin flux tube (L 200 Mm, R 1 Mm) with internal/external density 10 and temperature 1/100, boundary layer l/R ~0.4, perturbed by a fundamental standing kink mode of 8 km/s.
+  loc:
+    sec: '3.4'
+    page: '7'
+  quote_sha256: c5e4bd28395bdf7d3150751590420aa55e4a6398be453a084905420b833e6e68
+- id: A2
+  statement: Line-of-sight velocity from single-Gaussian centroid of an optically thick line despite central reversal.
+  loc:
+    sec: '2'
+    page: '4'
+  quote_sha256: d593689a4ab582611071cb36ed701fe0a2bbd1832000375642ee9582c678c365
+- id: A3
+  statement: Radiative transfer in non-LTE 2D with complete frequency redistribution and photospheric abundances; electron densities estimated in two steps.
+  loc:
+    sec: '3.5'
+    page: 8-9
+  quote_sha256: 428cd0bc6fc3a18cb2767f01a94f9e6df6deb60724e4fe9b8b05f16ef3d89d22
+- id: A4
+  statement: Energy flux estimate assumes 45 degree view angle, Alfven speed 300-600 km/s and 5% filling factor.
+  loc:
+    sec: '5'
+    page: '15'
+  quote_sha256: 18003cb644b04b7008b5ae19e1d1c5f225d3966d6d400bd41c42c2676b6c9876
+- id: A5
+  statement: Fading in cool lines and appearance in hotter lines is interpreted as heating rather than multi-thermal structure.
+  loc:
+    sec: '5'
+    page: '14'
+  quote_sha256: 8e046ebe00dd02329d7a8569dbb1800583bd070c575c1e9220f6bbb0126411f6
+reasoning:
+- from:
+  - E1
+  - E2
+  - P3
+  - E6
+  to: C1
+  note: Phase differences above 90 deg and transverse Doppler coherence reproduced only by resonant absorption plus KHI model.
+- from:
+  - E5
+  - E6
+  - P2
+  - P4
+  - A1
+  to: C2
+  note: Simulation shows RA feeding KHI and current sheets; forward modelling matches observation.
+- from:
+  - E4
+  - E3
+  - E5
+  - A5
+  to: C3
+  note: Observed cool-to-hot thread transitions on timescales predicted by the model.
+- from:
+  - E7
+  - P3
+  to: C4
+  note: Each alternative scenario predicts sign changes or amplitude gradients not observed.
+- from:
+  - E8
+  - P5
+  - A4
+  - P1
+  to: C5
+  note: Flux estimate compared with heating requirements.
+predictions:
+- id: F1
+  statement: Resonant absorption plus KHI yields phase differences between POS displacement and LOS velocity near 180 degrees within a few periods, with transverse Doppler coherence over a thread diameter; torsional or rotational motion would produce sign changes across threads.
+  discriminates:
+  - resonant_absorption
+  - kelvin_helmholtz_instability
+  observable: phase difference of imaging displacement vs spectroscopic Doppler velocity at multiple slit positions
+- id: F2
+  statement: Heated boundary layers cause threads to fade in ~1e4 K lines and reappear in ~1e5 K lines on 1-2 period timescales.
+  discriminates:
+  - kelvin_helmholtz_instability
+  - resonant_absorption
+  observable: sequential appearance in cool then hotter lines
+- id: F3
+  statement: KHI vortices plus LOS effects produce thread-like fine structure in chromospheric and transition-region lines.
+  discriminates:
+  - kelvin_helmholtz_instability
+  observable: fine-scale strands in prominence/loop images
+- id: F4
+  statement: Over longer times phase mixing broadens line widths, reduces Doppler signal and destroys coherence across the resonant layer.
+  discriminates:
+  - phase_mixing
+  - resonant_absorption
+  observable: line width and Doppler coherence evolution over several periods
+diagnostics:
+- id: D1
+  quantity: phase difference between POS displacement and LOS Doppler velocity
+  result: 90-180 degrees observed in 4 threads; 180 deg matched by RA+KHI model
+  discriminates:
+  - resonant_absorption
+  - kelvin_helmholtz_instability
+  loc:
+    sec: '3.3'
+    fig: '4'
+    page: '6'
+  quote_sha256: dbf28e0ea2479cb38b1e91552f3287e8bc61d2759b34c1252ceca35f867d7451
+- id: D2
+  quantity: transverse coherence of Doppler signal across neighbouring slits
+  result: coherent over a thread diameter or more; no amplitude gradient toward boundary
+  discriminates:
+  - resonant_absorption
+  loc:
+    sec: 3.3; 4.3
+    fig: '5'
+    page: 6, 12-13
+  quote_sha256: 8bebab1e0fdaee622b4108cbe5692a5ed6e24c2e67a1620020413291e916b304
+- id: D3
+  quantity: nonthermal line width
+  result: larger in upper than lower prominence despite less superposition
+  discriminates:
+  - turbulent_dissipation
+  - kelvin_helmholtz_instability
+  loc:
+    sec: '3.1'
+    fig: 2c; 2e
+    page: 4-5
+  quote_sha256: 302494e6deb519c5313be47c68381895b094bf70fcfa7cd7cd4ddb8ef4f41c18
+- id: D4
+  quantity: Mg II k/h intensity ratio
+  result: 1.5 through optically thick tube center, ~2 through optically thin boundary; 1.5-2 for coarse resolution (model)
+  discriminates: []
+  loc:
+    sec: '4.1'
+    fig: '8'
+    page: '10'
+  quote_sha256: 285f005fbe50eec59f712232ff351ce582fb8ef7ee640f87043873a83d7ff094
+limitations:
+- by: author
+  statement: Resonant layer is invisible to current instruments; resonant absorption alone (phase drift) cannot explain the dynamical coherence without KHI.
+- by: author
+  statement: Dynamic flows and vertical displacements make tracking oscillations beyond 2-3 periods difficult; constant and growing amplitudes also seen.
+- by: author
+  statement: Thread lifetimes hard to determine due to intertwined dynamics, heating and LOS projection; some locations show coexisting cool and hot material.
+- by: author
+  statement: Energy flux estimate relies on assumed view angle, density, Alfven speed and filling factor.
+- by: extractor
+  statement: Only four threads analysed in detail in a single prominence; the simulation uses a single parameter set and an imposed initial perturbation.
+- by: extractor
+  statement: Heating to coronal temperatures is inferred from fading in a transition-region line and diffuse 1 MK features rather than demonstrated.
+missing:
+- field: heating rate quantified from observations
+  reason: not_stated
+overflow: []

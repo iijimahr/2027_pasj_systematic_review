@@ -1,0 +1,254 @@
+blind_id: Kf97509eb66
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: mossy active-region plage
+    parameters: periods 5-30 min (below ~4-6 mHz); delay ~400 s
+  quantitative: true
+  hedge: possible
+  statement: The low-frequency upward phase trend indicates upward-travelling disturbances from the low chromosphere to the upper transition region, possibly slow-mode magnetosonic; but the ~400 s delay implies a low speed that is marginal for slow modes.
+- id: C2
+  process:
+  - from: fast_wave@chromosphere
+    arrow: upward_propagation
+    to: fast_wave@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: mossy plage
+    parameters: delay ~7 min
+  quantitative: true
+  hedge: suggest
+  statement: The 7-minute delay is even more problematic for fast magnetoacoustic disturbances than for slow-mode ones.
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: mossy plage (footpoints of hot >3-4 MK loops)
+    parameters: brightness changes on 5-30 min timescales; delay ~400 s
+  quantitative: false
+  hedge: possible
+  statement: Alternatively, chromospheric heating (e.g., current dissipation) may be followed by coronal heating that later brightens moss via thermal conduction from the hot loops, implying a connection between chromospheric and coronal heating mechanisms.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: mossy plage
+    parameters: frequencies above ~4-6 mHz; fibril lifetimes ~5 min
+  quantitative: true
+  hedge: assert
+  statement: Zero phase difference at high frequency in mossy plage is due to active-region fibrils that periodically occult the bright transition-region footpoints of hot loops, simultaneously extinguishing EUV and C IV emission.
+- id: C5
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  - from: wave_unspecified@transition_region
+    arrow: turbulent_dissipation
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: non-mossy plage
+    parameters: 1550 vs 171 A common modulation up to ~8 mHz
+  quantitative: false
+  hedge: possible
+  statement: Common modulation in C IV and 171 A emission in non-mossy plage may come from small-scale energy deposition (wave dissipation, reconnection, turbulent heating), O VI contamination, or coronal rain in overlying loops; the cause cannot be established.
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: loops rooted in mossy plage
+    parameters: 171-195 A phase dip below 3 mHz
+  quantitative: true
+  hedge: speculate
+  statement: The shallow 171-195 A phase dip (195 preceding 171 by ~75 s) may be evidence of loop cooling, with short cooling times expected for dense hot moss loops.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Non-mossy plage: 1550-171 A phase difference nearly constant at zero up to ~8 mHz; 1600-171 and 1700-171 spectra are noise.'
+  uncertainty: low coherence, extensive scatter; weak but significant
+- id: E2
+  kind: observation
+  statement: 'Mossy plage: all UV-EUV phase-difference spectra rise linearly with frequency up to ~4 mHz (1999) or ~6 mHz (1998), wrapping at ~7-min periods, i.e., a delay of ~400 s; slope same within errors for all pairs; absent in non-mossy plage.'
+  uncertainty: same within experimental errors; coherence small for UV-EUV comparisons
+- id: E3
+  kind: analysis
+  statement: With a UV-EUV formation height difference of 1500-4500 km and a vertical waveguide, propagation speed is 3.5-11 km/s; allowing field inclination raises it to 6.5-16 km/s (1999 data).
+  uncertainty: inclination limited to ~10 deg by pixel size; max ~30 and ~50 deg for the two data sets
+- id: E4
+  kind: observation
+  statement: Above ~5 mHz the 1600/1550-171 A phase difference is near zero (1999), also 6-12 mHz in 1998 1600-171 A; 1700 A, lacking C IV, shows no clear zero phase and flattens/noisy around 6-8 mHz.
+  uncertainty: 1998 noisier due to fewer mask pixels
+- id: E5
+  kind: analysis
+  statement: 'Toy model: identical exponential power spectra with upper layer delayed 444 s plus a 150-s block shutter of period 300 +/- 10 s (10% on lower, 50% on upper level), averaged over 200 samples, reproduces upward trend at low and small phase at high frequency.'
+  uncertainty: turnover frequency adjustable via shutter period, spread, efficiency and spectrum slope
+- id: E6
+  kind: observation
+  statement: 171-195 A phase difference near zero up to Nyquist, with a dip to about -7.5 deg at 0.65 mHz (195 A leading by ~75 s).
+  uncertainty: noise increases above 6 mHz
+- id: E7
+  kind: observation
+  statement: Two co-aligned space-based UV/EUV image sequences of active-region plage (~1.2 and ~1.3 h, cadence 42 +/- 9 s, 0.5 arcsec pixels); mossy masks 13455 and 7436 pixels, non-moss mask 10230 pixels. The 5-min power hump is smaller in mossy-plage UV and absent at 171 A.
+  uncertainty: smaller pixel number and shorter sequences than earlier studies
+- id: E8
+  kind: observation
+  statement: Loop areas without underlying plage show random phase difference, suggesting overlying loops are not responsible for the non-moss signal.
+  uncertainty: poor statistics from limited pixels in loop mask
+premises:
+- id: P1
+  statement: Moss is bright ~1e6 K transition-region footpoints of hot, high-pressure loops, low enough to be obscured by cool chromospheric jets.
+  source: external
+- id: P2
+  statement: Moss is heated by thermal conduction from the hot loops above.
+  source: external
+- id: P3
+  statement: UV passbands form a few hundred km above the photosphere; EUV moss forms between 2000 and 5000 km.
+  source: external
+- id: P4
+  statement: Moss intensity changes are directly related to chromospheric fibrils with lifetimes around 5 minutes.
+  source: external
+- id: P5
+  statement: Changes on 10-30 min timescales are typically dominated by solar evolution (network/plage evolution, convective buffeting, field reconfiguration or emergence).
+  source: external
+- id: P6
+  statement: The 1700-1600 and 1700-1550 A phase dip near 1 mHz is caused by reversed granulation.
+  source: external
+- id: P7
+  statement: Chromospheric jets (spicules, fibrils, mottles) bring cold dense plasma to greater heights than hydrostatic equilibrium.
+  source: external
+assumptions:
+- id: A1
+  statement: Propagation speed estimated assuming a vertical waveguide and a fixed UV-EUV height difference of 1500-4500 km.
+- id: A2
+  statement: The transition-region contribution to the 1550 and 1600 A passbands comes from C IV lines; 1700 A has none.
+- id: A3
+  statement: Phase differences averaged via cross-power vectors so pure noise yields random phase; non-random phase indicates a signal.
+- id: A4
+  statement: Linear phase-frequency dependence interpreted as a fixed travel distance at frequency-independent speed.
+reasoning:
+- from:
+  - E2
+  - E3
+  - P3
+  - A1
+  - A4
+  to: C1
+  note: Linear phase trend gives a ~400 s delay; with formation heights this gives low speeds, marginal for slow modes; long-period disturbances may propagate before evanescence sets in.
+- from:
+  - E3
+  to: C2
+  note: Speeds implied by the delay are far below fast-mode speeds.
+- from:
+  - E2
+  - P2
+  - P5
+  to: C3
+  note: If not waves, chromospheric brightening followed by moss brightening fits sequential chromospheric then coronal heating with conductive moss heating.
+- from:
+  - E4
+  - E5
+  - P1
+  - P4
+  - A2
+  to: C4
+  note: Only C IV-containing passbands show zero phase at high frequency; toy shutter model reproduces spectra.
+- from:
+  - E1
+  - E8
+  - A2
+  - A3
+  to: C5
+  note: Signal tied to C IV; loop areas show random phase but statistics poor; cause unresolved.
+- from:
+  - E6
+  - P6
+  to: C6
+  note: Dip not explained by reversed granulation in EUV; delay sign consistent with cooling from 195 to 171 A.
+predictions:
+- id: F1
+  statement: If the upward trend is caused by evolutionary processes, it should disappear at high frequencies where no evolution occurs.
+  discriminates:
+  - upward_propagation
+  observable: UV-EUV phase difference above ~6-8 mHz without shutter contamination (e.g., 1700-171 A)
+- id: F2
+  statement: The ~400 s chromosphere-to-moss delay is an observational constraint for radiative MHD simulations including the corona.
+  discriminates:
+  - upward_propagation
+  - thermal_conduction
+  - ohmic_dissipation
+  observable: time delay between chromospheric and moss brightness changes
+diagnostics:
+- id: D1
+  quantity: Fourier phase difference UV vs EUV (time delay)
+  result: linear trend giving ~400 s delay in mossy plage; zero in non-mossy 1550-171
+  discriminates:
+  - upward_propagation
+  - thermal_conduction
+- id: D2
+  quantity: Apparent propagation speed
+  result: 3.5-11 km/s (6.5-16 km/s with inclination); too low for slow mode if moss at 2000 km
+  discriminates:
+  - upward_propagation
+- id: D3
+  quantity: 171 vs 195 A phase difference
+  result: dip of -7.5 deg at 0.65 mHz (~75 s)
+  discriminates:
+  - radiative_cooling
+limitations:
+- by: author
+  statement: Cause of non-moss 1550-171 A correspondence cannot be established; overlying loops cannot be excluded.
+- by: author
+  statement: Timescales of moss brightness changes and chromosphere-corona heating delay cannot be estimated without advanced numerical models.
+- by: author
+  statement: Fewer mask pixels and shorter sequences make spectra less accurate than earlier studies; 1998 data noisier; no usable non-mossy plage in 1998.
+- by: author
+  statement: Inclination estimates assume viewing-angle offset not corrected by alignment.
+- by: extractor
+  statement: No direct measurement of heating rates or energy fluxes; mechanism attributions are interpretive.
+missing:
+- field: quantitative energy flux / heating rate
+  reason: not_stated
+overflow: []

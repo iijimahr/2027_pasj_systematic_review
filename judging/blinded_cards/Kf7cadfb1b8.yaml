@@ -1,0 +1,265 @@
+blind_id: Kf7cadfb1b8
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- observation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: global corona and heliosphere, solar minimum (one Carrington rotation)
+    parameters: open field lines at all latitudes
+  quantitative: true
+  hedge: suggest
+  statement: A steady global model in which wind is heated by Alfven-wave dissipation and accelerated by wave pressure, with both fast and slow wind on static open field lines, reproduces higher O and C charge-state ratios in slow wind than in fast wind without release from closed field.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: polar coronal hole boundaries, pseudo-streamer, low-latitude coronal hole
+    parameters: r ~ 1.075 Rsun and below freeze-in height
+  quantitative: true
+  hedge: assert
+  statement: Highly ionized slow wind originates from coronal hole boundaries (and pseudo-streamers, low-latitude holes), where electron density and temperature are higher and wind speed lower than deeper in the hole, giving faster ionization.
+- id: C3
+  process:
+  - from: magnetic_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: slow wind, streamer belt edges
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: The steady coronal-hole-boundary slow wind does not contradict dynamic release models; the slow wind may be a mixture, with the largest, fluctuating charge-state ratios due to reconnection of boundary field lines with closed field lines.
+- id: C4
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole boundaries
+    parameters: flux tubes with larger expansion factor
+  quantitative: false
+  hedge: speculate
+  statement: The density enhancement at coronal hole boundaries may arise because strongly expanding tubes conduct more heat down to the chromosphere, raising evaporation that fills the tube with denser plasma, balanced by radiative cooling.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: polar coronal hole, below freeze-in height
+    parameters: uniform reflection coefficient
+  quantitative: true
+  hedge: suggest
+  statement: Comparison with EUV line intensities suggests the modelled wind speed below the freeze-in height is too large, implying the wave-pressure acceleration process (and the assumed uniform reflection coefficient) needs refinement.
+- id: C6
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: lower corona below freeze-in height
+    parameters: 2% of electrons at 3 MK
+  quantitative: true
+  hedge: suggest
+  statement: A small supra-thermal electron population below the freeze-in height improves agreement with both in-situ charge states and coronal line emission, and may have a spectral signature; it does not set the latitudinal structure of charge states.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Modelled frozen-in O7+/O6+ and C6+/C5+ are higher near the equatorial (slow wind) region than at high latitudes by about an order of magnitude, as observed, but the overall magnitude is about an order of magnitude below in-situ values at all latitudes (Maxwellian electrons).
+  uncertainty: in-situ statistical accuracy 10-25%; single-rotation snapshot compared to year-long polar scan; qualitative comparison
+- id: E2
+  kind: simulation
+  statement: Doubling the model electron density on representative field lines raised frozen-in ratios only by about a factor 2, so density alone does not explain the under-prediction.
+  uncertainty: few representative field lines only
+- id: E3
+  kind: simulation
+  statement: Adding 2% supra-thermal electrons at 3 MK brings C6+/C5+ into good agreement in both wind types and O7+/O6+ in slow wind, but O7+/O6+ in fast wind becomes a factor 2-3 too high; latitude of the highest charge states is unchanged.
+  uncertainty: supra-thermal parameters chosen for demonstration only; no parameter study
+- id: E4
+  kind: observation
+  statement: 'Off-limb EUV spectroscopy of a polar coronal hole (1.025-1.155 Rsun, 10 lines of Fe, Si, S): synthetic emission is over-predicted for low charge states (Fe 8-9, Si VII) and under-predicted for higher ones (Fe 10-12, Si X); Fe XII almost an order of magnitude too low; equilibrium ion fractions fit better than evolved ones.'
+  uncertainty: calibration ~25%; scattered light limited to <20% of flux; Gaussian fitting and statistical errors included
+- id: E5
+  kind: simulation
+  statement: Modelled frozen-in average Fe charge state above the north polar hole is within one charge state of in-situ smoothed values, so the lower-corona under-ionization of Fe partly recovers higher up.
+  uncertainty: in-situ uncertainty 10-25%
+- id: E6
+  kind: simulation
+  statement: Tracing field lines shows O7+/O6+ ~0.2 from pseudo-streamer and low-latitude hole, ~0.1 from polar hole edges (slow wind up to 450 km/s, mapping to +-40 deg), and 0.02-0.08 from hole interiors (fast wind > 600 km/s).
+  uncertainty: one set of field lines at limited longitudes
+- id: E7
+  kind: observation
+  statement: EUV tomographic reconstruction at 1.075 Rsun shows density highest at the coronal hole edge, decreasing to near constant 10-15 deg poleward, and temperature increasing toward the edge, at all longitudes; model density is a factor 2-3 lower but the latitudinal trend matches.
+  uncertainty: error bars = standard deviation over longitude; a longitude-latitude box excluded; tomography recovers only steady structures
+- id: E8
+  kind: simulation
+  statement: Fast-wind field lines reach electron temperatures almost as high as boundary lines, but density falls off faster, so charge states freeze in before reaching the hotter region.
+  uncertainty: ''
+premises:
+- id: P1
+  statement: Slow wind charge states are higher than fast wind, compatible with hotter closed-field corona, which has motivated models where slow wind is released from closed loops by reconnection.
+  source: external
+- id: P2
+  statement: Heavy-ion charge states evolve by electron-collisional ionization and recombination and freeze in at 1.5-4 Rsun, so in-situ charge states carry information about the near-Sun wind.
+  source: general
+- id: P3
+  statement: Low-frequency Alfven waves from the chromosphere can accelerate the wind by wave-pressure gradients and heat the corona by dissipation; a fraction (3-15%) of chromospheric wave energy transmits to the corona, sufficient to sustain it.
+  source: external
+- id: P4
+  statement: Expansion models place slow wind source at coronal hole/closed field boundaries where expansion is largest, but cannot explain composition differences between fast and slow wind.
+  source: external
+- id: P5
+  statement: The global model was previously validated against EUV/X-ray full-disk images, coronal hole density/temperature and in-situ wind speeds for this rotation.
+  source: external
+- id: P6
+  statement: Supra-thermal electrons can reconcile coronal temperatures from spectra with those required by frozen-in charge states; such electrons may be produced by lower hybrid wave damping.
+  source: external
+assumptions:
+- id: A1
+  statement: Alfven-wave dissipation via a Kolmogorov-type turbulent cascade (counter-propagating waves, reflection) is the only heating mechanism; reflection coefficient spatially uniform.
+- id: A2
+  statement: Steady state driven by one synoptic magnetogram; no dynamic release, fluctuations or elemental fractionation.
+- id: A3
+  statement: Heavy ions move with the bulk plasma speed (no differential flows).
+- id: A4
+  statement: Supra-thermal population represented as 2% of electrons in a second Maxwellian at 3 MK, chosen for demonstration.
+- id: A5
+  statement: Ionization equilibrium at the base of each flow line; photospheric abundances for synthetic emission; inner boundary density fixed.
+reasoning:
+- from:
+  - P2
+  - A1
+  - A2
+  - A3
+  - E1
+  - E6
+  - E8
+  to: C1
+  note: Charge-state evolution along all modelled open field lines yields higher ratios in slow wind from hole boundaries without closed-field material, though magnitudes are low.
+- from:
+  - E6
+  - E8
+  - E7
+  - P2
+  to: C2
+  note: Higher density/temperature and slower speed raise ionization rates and time spent in collisional region; tomography confirms the boundary enhancement globally.
+- from:
+  - P1
+  - C1
+  - A2
+  to: C3
+  note: Steady model cannot produce fluctuations or FIP bias, so the steady boundary wind is proposed as a component of a slow wind that also includes reconnection-released material.
+- from:
+  - E7
+  - A5
+  to: C4
+  note: Conceptual explanation offered for observed boundary density enhancement; not tested.
+- from:
+  - E4
+  - E5
+  - A1
+  - A3
+  to: C5
+  note: Over-population of low charge states and better fit with equilibrium fractions imply too-fast ion flow below freeze-in, pointing to acceleration profile.
+- from:
+  - P6
+  - A4
+  - E3
+  - E4
+  to: C6
+  note: Supra-thermal electrons raise ionization rate coefficients, improving both in-situ ratios and line fluxes.
+predictions:
+- id: F1
+  statement: Coronal hole boundaries are the source of a slow, steady, highly ionized wind with coronal-hole-like abundances (no FIP bias).
+  discriminates:
+  - interchange_reconnection
+  - wave_pressure
+  observable: in-situ charge states together with elemental abundances (e.g. near-Sun heavy ion sensor)
+- id: F2
+  statement: Supra-thermal electrons below the freeze-in height should leave a signature in off-limb EUV line intensities across charge states.
+  discriminates: []
+  observable: EUV line fluxes of successive Fe/Si charge states
+diagnostics:
+- id: D1
+  quantity: frozen-in O7+/O6+ and C6+/C5+ vs latitude
+  result: model reproduces slow>fast trend (order of magnitude) but under-predicts magnitude by ~10x without supra-thermal electrons
+  discriminates:
+  - interchange_reconnection
+  - wave_pressure
+- id: D2
+  quantity: average Fe charge state
+  result: model within one charge state of in-situ values above polar hole
+  discriminates: []
+- id: D3
+  quantity: EUV line intensities of Fe VIII-XII, Si VII/X, S X off-limb
+  result: low charge states over-predicted, high under-predicted; lower corona under-ionized in model
+  discriminates: []
+- id: D4
+  quantity: FIP bias
+  result: not modelled; predicted absent in steady boundary slow wind
+  discriminates:
+  - interchange_reconnection
+limitations:
+- by: author
+  statement: Steady state cannot address slow-wind fluctuations or dynamic release; results cannot contradict dynamic release models.
+- by: author
+  statement: No elemental fractionation or multi-species description; FIP bias not addressed.
+- by: author
+  statement: Charge-state magnitudes under-predicted by ~10x; supra-thermal parameters not constrained; differential ion flows not included.
+- by: author
+  statement: Model density in coronal holes about a factor 2-3 low; wind speed below freeze-in may be too high; uniform reflection coefficient.
+- by: author
+  statement: Single-rotation simulation compared qualitatively to a year-long in-situ scan.
+- by: extractor
+  statement: The wave heating/acceleration mechanism itself is assumed, not tested; agreement of charge-state trend is attributed mainly to density/temperature/expansion structure.
+missing: []
+overflow: []

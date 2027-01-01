@@ -1,0 +1,245 @@
+blind_id: K2171f1ef5f
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: footpoints of active region (plage-related) coronal loops
+    parameters: upflow 50-150 km/s, few % of background brightness, quasi-period 5-12 min
+  quantitative: true
+  hedge: suggest
+  statement: Quasi-periodic propagating disturbances in plage-associated coronal loops are compatible with faint, high-speed upflows recurring quasi-periodically, rather than uniquely with propagating slow-mode waves.
+- id: C2
+  process:
+  - from: slow_wave@corona
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: plage-related active region loop footpoints
+    parameters: line width oscillation ~1.5 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Line-width oscillations in phase with intensity, velocity and blueward asymmetry across a range of temperatures are hard to reconcile with sound waves in an isothermal medium and pose a challenge to wave models.
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: loop footpoints
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: The upflows are associated with chromospheric jets (spicules) whose plasma is partially and rapidly heated to coronal temperatures at low heights, supplying hot plasma to the corona.
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: loop footpoints
+    parameters: photospheric timescales 4-15 min
+  quantitative: false
+  hedge: speculate
+  statement: The upflows may be driven stochastically by reconnection caused by photospheric motions altering small-scale field, in the chromosphere or transition region; photospheric timescales would make quasi-periodicity natural.
+- id: C5
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: polar plumes, coronal holes (roots of fast wind)
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Propagating disturbances on polar plumes may also be driven upflows rather than waves, and a similar mechanism may operate at the roots of the fast solar wind.
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: shock_dissipation
+    to: acoustic_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: loops
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Rapid heating of upflowing plasma could launch both conduction fronts and sound waves alongside flows, but flows are believed to dominate the oscillations in this dataset.
+evidence:
+- id: E1
+  kind: observation
+  statement: EUV spectrograph sit-and-stare timeseries (3 h) of an active region loop footpoint show in-phase oscillations of a few percent in peak intensity and a few km/s in Doppler velocity and line width, with blueward asymmetry (75-125 km/s) peaking with line width, in lines formed ~1.2-2.5 MK.
+  uncertainty: Correlation not perfect but significant; single-pixel S/N ~20, summed ~45; pointing jitter 1-2 arcsec
+- id: E2
+  kind: analysis
+  statement: Wavelet analysis shows significant quasi-periodicity of 5-12 min in intensity, velocity, width and R-B asymmetry.
+  uncertainty: 95% significance against red noise background
+- id: E3
+  kind: simulation
+  statement: Monte Carlo forward model of a stationary Gaussian plus a periodically recurring faint blueshifted Gaussian reproduces amplitudes and imperfect correlations of observed single-Gaussian fit parameters; parameter survey allows only amplitudes 3-8% and offsets 30-50 km/s, and no solution at ~10 km/s offsets.
+  uncertainty: Depends on S/N and assumed widths; no solutions for widths <20 or >35 km/s; perfectly periodic driver assumed
+- id: E4
+  kind: analysis
+  statement: Asymmetry-guided double-Gaussian fits find a second component of amplitude 6-8%, velocity 45-65 km/s and width 25-35 km/s in the spectroheliogram; in the timeseries its intensity modulates while velocity stays at 35-60 km/s.
+  uncertainty: Double fits for weak components are poorly constrained and sensitive to initial guesses
+- id: E5
+  kind: analysis
+  statement: If line-width oscillations of ~1.5 km/s were thermal, temperature changes of ~0.66 MK would be needed, which would drastically change intensities, not observed.
+  uncertainty: Order-of-magnitude estimate
+- id: E6
+  kind: simulation
+  statement: Adding stochastic upflow events (100 s lifetime, 10% intensity, 70 km/s) to EUV images yields quasi-periodic signals and propagating detections in 15-50% of realizations with standard oscillation-detection tools, though no waves are present.
+  uncertainty: Preliminary; depends on event amplitude, significance level and use of running differences
+premises:
+- id: P1
+  statement: Faint high-speed upflows are ubiquitous at footpoints of coronal loops in active regions and quiet Sun, linked to blueward asymmetries, propagating disturbances and recurring spicules.
+  source: external
+- id: P2
+  statement: Propagating quasi-periodic disturbances in coronal loops have been widely interpreted as slow magnetoacoustic waves, partly because of 3-min oscillations from sunspots and lack of spectroscopic evidence for fast flows.
+  source: external
+- id: P3
+  statement: Chromospheric type II spicules show a clear decrease of density with height.
+  source: external
+- id: P4
+  statement: Thermal line width relates to temperature through 2kT/m; temperature changes from sound waves produce phase shifts between lines of neighboring ionization stages.
+  source: general
+assumptions:
+- id: A1
+  statement: Line profile is modelled as a steady Gaussian plus a faint second Gaussian whose intensity varies periodically (period 12 min, half-period 6 min) with constant amplitude.
+- id: A2
+  statement: Red-minus-blue asymmetry in 75-125 km/s range is interpreted as excess upflowing material.
+- id: A3
+  statement: Stochastic upflow events occur randomly at granular timescale with properties deduced from the spectra.
+reasoning:
+- from:
+  - P1
+  - E1
+  - E2
+  - E3
+  - E4
+  - A1
+  - A2
+  to: C1
+  note: Correlated moments and asymmetries reproduced by faint recurring blueshifted component; double fits detect it directly.
+- from:
+  - E1
+  - E5
+  - P4
+  - E3
+  to: C2
+  note: Width oscillations too large for thermal origin, in phase across temperatures; wave-required offsets (~10 km/s) excluded.
+- from:
+  - P1
+  - P3
+  to: C3
+  note: Association with spicules and preliminary multi-instrument data of heating to coronal temperature.
+- from:
+  - P1
+  - E2
+  to: C4
+  note: Photospheric timescales match quasi-periods; driver unknown.
+- from:
+  - P1
+  - E6
+  to: C5
+  note: Similarity of plume disturbances to loop disturbances; not analysed spectroscopically here.
+- from:
+  - E1
+  to: C6
+  note: Speculation on coexisting conduction fronts and sound waves.
+predictions:
+- id: F1
+  statement: Distinguishing flows from waves requires […]; imaging alone cannot discriminate.
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+  observable: intensity, Doppler shift, line width and R-B asymmetry correlations
+- id: F2
+  statement: If flows dominate, clean oscillations should be absent in plage loops and quasi-period should vary strongly between locations; non-periodic disturbances should dominate.
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+  observable: periodicity and coherence of propagating disturbances
+- id: F3
+  statement: Spectroscopic analysis of polar plumes or equatorial coronal holes should reveal similar profile asymmetries if upflows also drive plume disturbances.
+  discriminates:
+  - mass_energy_advection
+  observable: blueward asymmetries in plume/coronal hole spectra
+diagnostics:
+- id: D1
+  quantity: Red-minus-blue line profile asymmetry
+  result: Blueward asymmetry at 75-125 km/s oscillates in phase with line width and intensity
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+- id: D2
+  quantity: Nonthermal line width oscillation
+  result: ~1.5 km/s in phase with intensity and Doppler shift; not explained by thermal changes
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+- id: D3
+  quantity: Doppler shift and intensity phase across temperatures
+  result: In phase for Fe XII, XIII, XIV lines
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Only one active region observed; scenario not claimed to explain all reported coronal sound waves.
+- by: author
+  statement: Forward model assumes perfectly periodic, constant-amplitude upflow component; should not be overinterpreted.
+- by: author
+  statement: Cannot determine whether the two components lie on neighbouring field lines or are widely separated along line of sight.
+- by: author
+  statement: Driver of upflows and their density/velocity evolution with height are not modelled.
+- by: author
+  statement: Uncorrectable pointing jitter may be a secondary cause of some quasi-periodicities.
+- by: extractor
+  statement: Heating energetics of the upflows are not quantified; wave models with synthetic observables are not tested.
+missing:
+- field: energy flux estimates
+  reason: not_stated
+overflow: []

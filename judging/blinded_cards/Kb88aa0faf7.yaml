@@ -1,0 +1,211 @@
+blind_id: Kb88aa0faf7
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: coronal holes, coronal hole boundaries, quiet Sun
+    parameters: Fe XII 195 A blueshift < -6 km/s
+  quantitative: true
+  hedge: assert
+  statement: Only a minority of coronal upflow regions (2 of 14 with clear jets; 5 of 14 with frequent transients) are associated with classic jets or bright points; causes of most upflows are diverse.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet Sun and coronal holes
+    parameters: faint, few-minute features
+  quantitative: false
+  hedge: suggest
+  statement: Small, faint, short-lived features (small-scale brightenings and eruptions, some mini-filament-like) can cause strong coronal upflows and were previously neglected.
+- id: C3
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal bright points near disc centre
+    parameters: 3 events with magnetograms
+  quantitative: false
+  hedge: possible
+  statement: Upflows at three bright-point events coincide with photospheric flux cancellation; cancellation may have led to jet-like upflows.
+- id: C4
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: solar wind near 35 Rsun
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Combined upflows on various scales, including smaller-scale analogues, might account for a portion of disturbances detected in the near-Sun solar wind; whether they are similar is left for future work.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: quiet Sun event without magnetic signature
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: An upflow with no detectable photospheric flux change is caused either by changes below magnetogram resolution or is created higher in the corona.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Doppler maps from 12 EUV spectrometer rasters (Fe XII 195.12 A, single Gaussian fits) yield 14 upflow regions with blueshift stronger than -6 km/s: 3 in coronal holes, 5 at boundaries, 6 in quiet Sun; sizes ~100-3244 arcsec2 (median 534 arcsec2 ~ 386 Mm2); minimum velocities -11 to -57 km/s.'
+  uncertainty: Raising threshold by 1 km/s halves event number, lowering doubles it; smoothing washes out single-pixel events; ~2 arcsec resolution.
+- id: E2
+  kind: observation
+  statement: 'Co-aligned EUV imaging (12 s cadence, 30-min running differences) and X-ray data classify probable sources: 2 obvious jets/BP with jet, 4 bright points, 7 small-scale brightenings or eruptions, 2 unclear (one event in multiple categories).'
+  uncertainty: Categories not exclusive; X-ray coverage only for 5 events; association by visual inspection.
+- id: E3
+  kind: observation
+  statement: The largest event coincides with at least three jets in EUV images and two X-ray jets at a coronal hole boundary next to a bright point.
+  uncertainty: Clear association limited by lower spectrometer time and spatial resolution.
+- id: E4
+  kind: observation
+  statement: A small-scale eruption event (378 arcsec2) shows a small bright point with faint outflow; EUV 193 A intensity enhanced by about 13% over ~30 min in 131, 171, 193 A.
+  uncertainty: Structures not clearly resolved in imager.
+- id: E5
+  kind: observation
+  statement: For four near-equator events with magnetograms, three bright-point events show opposite-polarity patches with flux cancellation; one unclear-source event shows no related magnetic flux.
+  uncertainty: Only four events usable; others too close to the limb.
+- id: E6
+  kind: observation
+  statement: A bright-point event shows no light-curve peak or obvious jet during the 8.5-min raster crossing, but the bright point restructures significantly.
+  uncertainty: Not stated.
+premises:
+- id: P1
+  statement: Near-Sun in situ observations show the solar wind is highly variable with numerous transients of unknown source.
+  source: external
+- id: P2
+  statement: Coronal holes have open magnetic fields and are the source of fast solar wind.
+  source: external
+- id: P3
+  statement: Coronal jets result from reconnection (standard and blowout types), possibly involving mini-filament eruptions, driven by flux emergence or cancellation.
+  source: external
+- id: P4
+  statement: Flux cancellation occurs at the base of jets.
+  source: external
+- id: P5
+  statement: Dark jets seen as spectroscopic blueshifts without classic imaging jets occur about as often as classic jets in coronal holes.
+  source: external
+- id: P6
+  statement: High-resolution EUV imaging reveals power-law distributed brightenings down to very small scales.
+  source: external
+assumptions:
+- id: A1
+  statement: Blueshift in Fe XII 195 A beyond -6 km/s marks upflowing plasma; rest wavelength from raster-average centroid.
+- id: A2
+  statement: Features co-located and contemporaneous with the blueshift contour are probable sources of the upflow.
+- id: A3
+  statement: Starting from spectroscopic Doppler data avoids bias toward bright classic jets.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - A1
+  - A2
+  - A3
+  to: C1
+  note: Source classification shows few classic jets among Doppler-selected upflows.
+- from:
+  - E2
+  - E4
+  - P5
+  - P6
+  to: C2
+  note: Faint brightenings and eruptions co-located with upflows; possibly faint jets.
+- from:
+  - E5
+  - E6
+  - P3
+  - P4
+  to: C3
+  note: Cancellation at bright-point upflows by analogy with jet-base cancellation.
+- from:
+  - P1
+  - P2
+  - P6
+  - C2
+  to: C4
+  note: Speculative link from coronal upflows across scales to in situ wind variability.
+- from:
+  - E5
+  to: C5
+  note: Absence of magnetogram signature allows two alternatives.
+predictions:
+- id: F1
+  statement: Small-scale EUV brightenings may be scaled-down versions of the bright points and faint jets, and higher-resolution magnetograms could reveal smaller-scale flux cancellation beneath them.
+  discriminates:
+  - flux_cancellation
+  - magnetic_reconnection
+  observable: high-resolution EUV imaging and photospheric magnetograms of small-scale features
+- id: F2
+  statement: Whether near-Sun in situ wind variations resemble these coronal outflow events is a test for future work.
+  discriminates:
+  - mass_energy_advection
+  observable: in situ solar wind transients versus coronal upflow sources
+diagnostics:
+- id: D1
+  quantity: Doppler shift (Fe XII 195 A)
+  result: 14 upflows with mean blueshifts -7.6 to -15.2 km/s; minimum to -56.6 km/s
+  discriminates:
+  - magnetic_reconnection
+  - eruption
+limitations:
+- by: author
+  statement: Lower time and spatial resolution of the spectrometer prevents clear association between upflows and jets.
+- by: author
+  statement: Event count strongly depends on velocity threshold and smoothing; small events are washed out.
+- by: author
+  statement: Magnetograms usable for only four events because most are near the limb.
+- by: author
+  statement: Cannot determine whether individual upflows reach the solar wind; faint sources may be unresolved jets.
+- by: extractor
+  statement: Small sample (14 events) selected from polar-region rasters; no energy or mass flux estimates.
+missing:
+- field: claims.quantitative_energy
+  reason: not_stated
+overflow: []

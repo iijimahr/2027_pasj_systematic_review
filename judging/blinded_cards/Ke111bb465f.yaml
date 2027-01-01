@@ -1,0 +1,296 @@
+blind_id: Ke111bb465f
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: polar open flux tube (super-radially expanding)
+    parameters: photospheric longitudinal amplitude 0-3 km/s, transverse 0.6 km/s, B = 1300 G or 325 G
+  quantitative: true
+  hedge: assert
+  statement: Photospheric p-mode-like vertical oscillations excite acoustic waves, part of which convert to transverse waves in the chromosphere, raising the Alfvenic Poynting flux entering the corona.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open flux tube, coronal base
+    parameters: longitudinal amplitude up to 3 km/s
+  quantitative: true
+  hedge: assert
+  statement: Larger Alfvenic Poynting flux into the corona raises coronal heating, which increases coronal-base density through chromospheric evaporation, raising the wind mass-loss rate by up to about four times.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: subsonic wind region (r < 2-3 Rsun)
+    parameters: standard field cases
+  quantitative: true
+  hedge: assert
+  statement: The added longitudinal input raises energy deposition only in the subsonic region, so mass-loss rate rises while terminal wind speed is nearly unchanged; mass-loss rate is set mainly by the Alfvenic Poynting flux at the coronal base.
+- id: C4
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: radiative_cooling
+    to: radiation@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: longitudinal amplitude >~ 2-2.5 km/s
+  quantitative: true
+  hedge: assert
+  statement: The mass-loss rate saturates at large longitudinal amplitude because extra input no longer produces transverse waves but is lost to radiation after direct shock dissipation of acoustic waves in the chromosphere.
+- id: C5
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere with plasma beta ~ 1 layer
+    parameters: weak field 325 G vs standard 1300 G
+  quantitative: true
+  hedge: assert
+  statement: Chromospheric magnetic field strength controls longitudinal-to-transverse conversion; where beta crosses unity in the chromosphere conversion efficiently generates transverse waves, more than doubling mass-loss rate for 0.6 km/s input.
+- id: C6
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open flux tube
+    parameters: only longitudinal fluctuation 0.6 km/s, no transverse injection
+  quantitative: true
+  hedge: assert
+  statement: Acoustic waves alone heat the atmosphere only to about 2e5 K and drive no outflow; coronal heating and wind driving cannot be accomplished by sound waves from the photosphere alone.
+- id: C7
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere / transition region
+    parameters: upward speeds ~10 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Transition-region up-down motions (spicules) are produced as upper-chromospheric gas is lifted by slow-mode waves generated from transverse waves by mode conversion; larger longitudinal input gives taller spicules.
+- id: C8
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: slow_wave@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: extended corona / wind
+    parameters: r ~ 5 Rsun
+  quantitative: false
+  hedge: assert
+  statement: A gentle second peak of density fluctuation near 5 solar radii is formed by parametric decay instability of Alfvenic waves.
+evidence:
+- id: E1
+  kind: simulation
+  statement: '1D MHD runs photosphere to ~40-100 Rsun: mass-loss rate rises from 1.32e-14 to ~5e-14 Msun/yr as longitudinal amplitude goes 0 to ~2.7 km/s; enhancement fit ~1.41 <dv>^1.05 (1e-14 Msun/yr).'
+  uncertainty: error bars from max/min over 1500-min averaging window; larger amplitude gives higher time variability
+- id: E2
+  kind: simulation
+  statement: Coronal temperature and terminal velocity barely change with longitudinal amplitude, while coronal density is four times larger for 1.8 km/s than for zero amplitude.
+  uncertainty: time-averaged profiles; compared with eclipse and spectroscopic data qualitatively
+- id: E3
+  kind: analysis
+  statement: 'Energy budget: Alfvenic Poynting flux at coronal base, gravitational flux and outer kinetic flux all rise for amplitude <~2 km/s and saturate above; mass-loss rate is well approximated by coronal-base Poynting flux over escape speed squared.'
+  uncertainty: energy conservation not perfectly fulfilled due to radiative treatment in low chromosphere; estimate overestimates for amplitude >~1 km/s
+- id: E4
+  kind: simulation
+  statement: Turbulent loss fraction increases and transverse-to-longitudinal conversion loss decreases with longitudinal amplitude; at 1.8 km/s net conversion becomes negative (longitudinal-to-transverse).
+  uncertainty: net loss not always equal to sum of terms, possibly numerical dissipation
+- id: E5
+  kind: simulation
+  statement: Weak-field case (325 G) has beta crossing unity in chromosphere; adding 0.6 km/s longitudinal amplitude raises mass-loss rate more than twice vs ~1.5 times in standard field where beta stays below 1.
+  uncertainty: single pair of runs per field strength
+- id: E6
+  kind: simulation
+  statement: 'Acoustic-only run: waves dissipate below ~0.1 Rsun height, temperature stays below ~2e5 K, and gas falls back (negative mass flux).'
+  uncertainty: lower initial density used to avoid infall; accretion partly due to initial condition
+- id: E7
+  kind: simulation
+  statement: Ratio of Alfvenic energy deposition per unit mass to the zero-amplitude case exceeds unity below ~2-3 Rsun but not beyond.
+  uncertainty: not stated
+- id: E8
+  kind: simulation
+  statement: Simulated outward and inward Elsasser amplitudes at ~40 Rsun are consistent with in-situ probe values with large scatter; maximum amplitudes self-regulate to similar values across cases.
+  uncertainty: observations show large scatter
+premises:
+- id: P1
+  statement: Coronal-base density is set by chromospheric evaporation from the balance of conductive heating and radiative cooling at the transition region; more coronal heating raises base density.
+  source: external
+- id: P2
+  statement: Acoustic waves from p-modes steepen into shocks before reaching the corona, so they have not been considered major for coronal heating.
+  source: external
+- id: P3
+  statement: Mode conversion between longitudinal and transverse waves peaks near plasma beta ~ 1.
+  source: external
+- id: P4
+  statement: Heating and momentum added in the subsonic region raise mass-loss rate with little effect on terminal speed; in the supersonic region they raise terminal speed instead.
+  source: external
+- id: P5
+  statement: Mass-loss rate scales as coronal-base Alfvenic Poynting flux divided by escape speed squared.
+  source: external
+- id: P6
+  statement: Observations indicate p-mode oscillations contribute to Alfvenic waves in the corona via longitudinal-to-transverse conversion.
+  source: external
+assumptions:
+- id: A1
+  statement: One-dimensional super-radially expanding open flux tube with two-step prescribed expansion; polar wind without rotation.
+- id: A2
+  statement: Alfven-wave turbulent dissipation modelled phenomenologically with Elsasser variables, coefficient 0.1 and perpendicular correlation length 150 km at photosphere scaling with tube width.
+- id: A3
+  statement: Radiative cooling approximated by blended optically thick (Newtonian relaxation) and optically thin functions; LTE Saha ionization of hydrogen.
+- id: A4
+  statement: 'Waves injected at photosphere: broadband transverse (1-10 mHz) and longitudinal (3.3-10 mHz) with random phases; rms amplitudes 0.6 km/s standard, comparable to observed ~1 km/s.'
+- id: A5
+  statement: Only shear Alfven waves are considered (no torsional mode); conduction quenched at low density.
+reasoning:
+- from:
+  - E4
+  - E5
+  - P3
+  - A1
+  to: C1
+  note: Net negative conversion loss with large longitudinal input and enhanced effect where beta ~ 1 show longitudinal-to-transverse conversion adds Alfvenic flux.
+- from:
+  - E1
+  - E2
+  - E3
+  - P1
+  - P5
+  to: C2
+  note: Mass-loss increase is due to density, not speed; Poynting flux at coronal base tracks mass-loss; evaporation links heating to density.
+- from:
+  - E2
+  - E7
+  - P4
+  to: C3
+  note: Energy deposition rises only below 2-3 Rsun, so speed unchanged per standard wind theory.
+- from:
+  - E1
+  - E3
+  to: C4
+  note: Saturation of Poynting flux at coronal base coincides with rising radiative loss in the denser chromosphere.
+- from:
+  - E5
+  - P3
+  to: C5
+  note: Comparison of weak and standard field runs with beta profiles.
+- from:
+  - E6
+  - P2
+  to: C6
+  note: Direct numerical demonstration with acoustic-only input.
+- from:
+  - E4
+  - A1
+  to: C7
+  note: Upward TR speed ~10 km/s matches sound/slow speed; density fluctuations from magnetic-pressure-driven conversion.
+predictions:
+- id: F1
+  statement: Density fluctuations in corona and wind predicted by the model can be constrained by remote-sensing observations (relative fluctuation of ~10% at coronal base).
+  discriminates:
+  - mode_conversion
+  - parametric_decay_instability
+  observable: relative density fluctuation profile vs height
+- id: F2
+  statement: 3D treatment with larger attack angle would yield more transverse waves from mode conversion than the 1D model.
+  discriminates:
+  - mode_conversion
+  observable: multi-dimensional simulation
+diagnostics:
+- id: D1
+  quantity: Elsasser variable amplitudes (outward/inward)
+  result: simulated values consistent with in-situ values at ~40 Rsun; self-regulated maxima
+  discriminates:
+  - turbulent_dissipation
+- id: D2
+  quantity: normalized density fluctuation
+  result: first peak at TR/low corona from spicule activity; second peak near 5 Rsun from PDI; converge above 1 Rsun
+  discriminates:
+  - mode_conversion
+  - parametric_decay_instability
+limitations:
+- by: author
+  statement: 1D geometry restricts the attack angle so mode-conversion transverse wave generation may be underestimated; other 3D wave effects missing.
+- by: author
+  statement: Torsional Alfven waves not included; their slower steepening could change dissipation rates.
+- by: author
+  statement: Chromospheric radiative cooling is approximate (non-LTE not treated); energy conservation not perfectly satisfied; radiative loss below 0.7 Mm excluded.
+- by: author
+  statement: Partial ionization effects (ambipolar diffusion) not included in wave damping, though argued minor for low-frequency waves.
+- by: author
+  statement: Amplitudes above ~2 km/s exceed observed average and represent transient disturbances.
+- by: extractor
+  statement: Turbulent dissipation is phenomenological with fixed coefficient and correlation length, which likely affects quantitative results.
+missing: []
+overflow: []

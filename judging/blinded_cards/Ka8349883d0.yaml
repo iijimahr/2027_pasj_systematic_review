@@ -1,0 +1,172 @@
+blind_id: Ka8349883d0
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: small_scale_dynamo
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: quiet-Sun supergranular junction (vertex) at disk center, inside a long-duration vortex
+    parameters: vortex expansion period of 37.5 min; cadence 90 s
+  quantitative: false
+  hedge: suggest
+  statement: During vortex expansion the line-of-sight field and horizontal Poynting flux at the centres of two merging magnetic elements continuously intensify, indicating growth of a local small-scale dynamo mediated by the vortex.
+- id: C2
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_tube_interaction
+    to: magnetic_energy@photosphere
+  - from: magnetic_energy@photosphere
+    arrow: magnetic_relaxation
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: quiet-Sun supergranular vertex
+    parameters: merger of two small magnetic elements (plasmoids) trapped by a vortex
+  quantitative: false
+  hedge: assert
+  statement: A large magnetic coherent structure (footpoint of a flux tube) forms by […], showing characteristics of an inverse turbulent cascade, supporting inverse helicity cascade and component-reconnection flux-rope build-up mechanisms.
+- id: C3
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: interface current sheet between two merging magnetic elements
+    parameters: slow initial stage 24 min, fast final stage 13.5 min
+  quantitative: true
+  hedge: possible
+  statement: Complexity rises slowly in the first 24 min and sharply in the final 13.5 min, consistent with merger evolving from a slow laminar to a fast turbulent phase; fast turbulent reconnection may play a role in flux-tube formation.
+- id: C4
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: turbulent_cascade
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: supergranular junction
+    parameters: complexity-entropy plane of Bz and horizontal Poynting flux images
+  quantitative: true
+  hedge: assert
+  statement: Magnetic and Poynting fluxes at supergranular junctions show an admixture of chaos and stochasticity, with higher complexity and order than stochastic solar-wind magnetic fluctuations.
+evidence:
+- id: E1
+  kind: observation
+  statement: Line-of-sight magnetograms of a quiet-Sun supergranular vertex over 37.5 min of vortex expansion show the intense flux going from inhomogeneous and partly outside the vortex to fully trapped in an elongated homogeneous coherent structure.
+  uncertainty: Cadence 90 s, 0.32 arcsec per pixel; single region; images in Figs. 1-2 interpolated for display.
+- id: E2
+  kind: analysis
+  statement: Horizontal electromagnetic energy flux S = vh Bz^2/4pi maps evolve from fragmented patches to an elongated coherent structure trapped inside the vortex boundary.
+  uncertainty: Horizontal current and Poynting flux derived assuming vertical field (no vector field available).
+- id: E3
+  kind: analysis
+  statement: Permutation entropy H and statistical complexity C of raw Bz and S images show monotonic transition from low to high complexity and high to low entropy across four frames; points lie above the 2D fractional Brownian motion curve.
+  uncertainty: One-sigma error bars from bootstrapping ordinal patterns; changes visible mainly in enlarged insets; 2x2 ordinal partitions.
+- id: E4
+  kind: analysis
+  statement: Complexity increase is small from frame 175 to 191 (24 min) and sharp from frame 191 to 200 (13.5 min).
+  uncertainty: Four frames analysed.
+- id: E5
+  kind: analysis
+  statement: Tsallis complexity-entropy curves for the interval are sometimes open and sometimes closed, supporting a mixed chaotic/stochastic interpretation.
+  uncertainty: Details deferred to a follow-up paper.
+premises:
+- id: P1
+  statement: Earlier analysis of the same region found merger of two magnetic elements trapped by a 180-min-lifetime vortex, flux transfer between them, equipartition of Poynting flux and disruption of the interface current sheet.
+  source: external
+- id: P2
+  statement: MHD turbulence admits an inverse cascade of magnetic helicity generating magnetic energy at larger scales.
+  source: external
+- id: P3
+  statement: Simulations show a quiet-Sun flux rope built gradually by component reconnections coalescing current-carrying flux tubes, with inverse helicity cascade.
+  source: external
+- id: P4
+  statement: Simulations show reconnection of merging flux ropes/plasmoids evolves from a slow laminar Sweet-Parker phase to a fast turbulent/chaotic phase.
+  source: external
+- id: P5
+  statement: Photospheric Poynting flux is mainly horizontal and contributes to local plasma heating (simulation and balloon-borne observations).
+  source: external
+- id: P6
+  statement: Photospheric vortical flows at flux-tube footpoints can twist fields, leading to microflares, flares, fast wind, CMEs and switchbacks.
+  source: external
+assumptions:
+- id: A1
+  statement: Magnetic field at footpoints in supergranular junctions is vertical, so horizontal current and Poynting flux can be derived from the line-of-sight field.
+- id: A2
+  statement: Poynting flux in the MHD approximation is S = (1/4pi) vh Bz^2.
+- id: A3
+  statement: Location in the complexity-entropy plane serves as a rough guide to distinguish chaotic from stochastic fluctuations.
+reasoning:
+- from:
+  - E1
+  - E2
+  - A1
+  - A2
+  to: C1
+  note: Steady intensification of Bz and S at merging element centres during vortex expansion is read as local dynamo growth.
+- from:
+  - E1
+  - E2
+  - P1
+  - P2
+  - P3
+  to: C2
+  note: Merger into one larger coherent structure with field amplification is matched to inverse cascade and coalescence mechanisms.
+- from:
+  - E4
+  - P1
+  - P4
+  to: C3
+  note: Slow-then-fast complexity change mirrors laminar-to-turbulent reconnection phases in simulations and the weakly vs strongly perturbed interface current sheet.
+- from:
+  - E3
+  - E5
+  - A3
+  to: C4
+  note: Positions above the 2D fBm curve and Tsallis curves indicate mixed chaos and stochasticity.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: statistical complexity C and permutation entropy H of Bz and Poynting flux images
+  result: monotonic rise of C and fall of H during vortex expansion; above 2D fBm line
+  discriminates:
+  - turbulent_cascade
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: Vector magnetic field not available; B approximated by the line-of-sight field.
+- by: author
+  statement: Single localized region; methodology could be applied to larger domains to improve statistics.
+- by: author
+  statement: Measurement resolution may affect complexity-entropy values.
+- by: author
+  statement: Velocity field not yet analysed with this method; deferred to follow-up.
+- by: extractor
+  statement: No direct link to coronal heating or energy flux reaching the corona is quantified; claims concern photospheric structure formation.
+- by: extractor
+  statement: Only four frames enter the complexity-entropy plane; the trend's significance relative to error bars is shown only in insets.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

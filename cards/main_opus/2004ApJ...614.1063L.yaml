@@ -1,0 +1,498 @@
+schema_version: '0.2'
+card_id: 2004ApJ...614.1063L
+variant: heavy
+paper_type:
+- theory
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: closed coronal loop footpoints, upper chromosphere within ~200 km of chromosphere-corona boundary
+    parameters: Alfven wave energy density 0.01-0.113 erg cm^-3; best match 0.04
+  quantitative: true
+  hedge: assert
+  statement: The ponderomotive force of low-frequency nonresonant Alfven waves in the upper chromosphere pushes ions (not neutrals) upward with mass-independent acceleration, producing the coronal FIP effect.
+  loc:
+    sec: 2; 3.3; 6
+    fig: '2'
+    eq: 4; 12; 14
+    page: 4-5; 9-10; 16
+  quote_sha256: 000b58ac58fc71c52bc826182905926f9691e5aae47d792829eb6fa1a272a4c7
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed loops vs coronal holes (open field)
+    parameters: h = 200 km, VAc = 1e8 cm/s, loop length 1e10 cm; loop fundamental ~200 s
+  quantitative: true
+  hedge: suggest
+  statement: Waves on closed loops return to the footpoints and are transmitted resonantly near the loop fundamental (~200 s), giving 6-20 times higher chromospheric wave energy density than in coronal holes; this explains FIP-enhanced closed corona/slow wind versus unfractionated holes/fast wind.
+  loc:
+    sec: 1; 4
+    fig: '3'
+    eq: '13'
+    page: 2-3; 11-12
+  quote_sha256: 565d1c2c4f7e8f4642c578a543a5673df961e918032f6c8439535f5d1958d971
+- id: C3
+  process:
+  - from: convective_ke@subsurface
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: solar loops of different size; stars of other spectral types
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: If the solar FIP effect arises from matching between convection-generated chromospheric Alfven wave frequencies and loop resonant frequencies, FIP bias should depend on loop size and on stellar spectral type.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 7d0e1c224b122033e34adba01a73e9e377c17fd6c722816245abdda1b3077b78
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active stellar coronae (rapid rotators)
+    parameters: near-complete reflection, e = f to ~1e-4 accuracy
+  quantitative: true
+  hedge: possible
+  statement: Near-complete reflection at the chromosphere-corona boundary makes the wave electric field decrease upward, giving a downward ponderomotive force on ions and an inverse FIP effect; this requires fine cancellation, more likely in low-gravity stars or with both footpoints driven.
+  loc:
+    sec: '5'
+    fig: '4'
+    eq: '17'
+    page: 14-15
+  quote_sha256: 36957193fdf86e0eda6566260f9b913124adb1a761bc981863a9765af5283d74
+- id: C5
+  process:
+  - from: ion_cyclotron_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: partially ionized chromosphere
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: High-frequency waves able to resonate with ions or give downward ponderomotive force are rapidly damped by charge exchange in the partially ionized chromosphere, so selective resonant ion heating there is unlikely to cause FIP fractionation.
+  loc:
+    sec: 1; 2; 5
+    fig: ''
+    eq: '5'
+    page: 2; 5; 14
+  quote_sha256: ce4468d90516c02bc33407a653946844c2006135f77a6ce734ee945d625dfcf3
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: closed coronal loops (solar and stellar)
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Some coronal dissipation of Alfven waves is needed in the solar case to avoid excessive nonthermal broadening; in inverse-FIP stars lower-frequency waves may need to cascade further, reducing coronal dissipation.
+  loc:
+    sec: 4; 5
+    fig: ''
+    eq: ''
+    page: 13; 15
+  quote_sha256: f4a86954f983fd8480e739156de6e9bfc2e4500da4a3431e089035b5bbdb9a23
+- id: C7
+  process:
+  - from: global_flow_ke@subsurface
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: rapidly rotating active stars
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Copious low-frequency Alfvenic turbulence, likely from envelope differential rotation rather than convection, could routinely produce inverse FIP effects in rapidly rotating stars.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 986e9e57d5cc220485ffb4a74180cafc3f3b3e365bb435284dad817737b7c9a4
+evidence:
+- id: E1
+  kind: theory
+  statement: Derived ponderomotive force on species s from the Vlasov dielectric tensor; for low-frequency nonresonant waves the gradient-of-E_perp^2 term dominates, upward and proportional to mass (mass-independent acceleration) when ion gyrofrequency >> wave frequency.
+  uncertainty: MHD limit k_perp r -> 0; parallel propagation only
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 1-5
+    page: 3-5
+  quote_sha256: 69cfd18f94128ac8e713daf17d6b0e8e9f4da8bde1617176ce801a6c3087023c
+- id: E2
+  kind: theory
+  statement: In the long-wavelength limit the wave energy density is nearly height-independent; ponderomotive acceleration a = U/(2 h rho) ~ 2.5e4 cm s^-2 for U = 0.1 erg cm^-3, h = 200 km, rho = 1e-13 g cm^-3, comparable to gravity.
+  uncertainty: exponential atmosphere assumed; VAL models have steeper gradients
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: 13; 14
+    page: 7-8
+  quote_sha256: 293217e3596e4b3fb4147c61f773adf1e904a3c74295f035e49a1530a75d513b
+- id: E3
+  kind: analysis
+  statement: With a quiet-Sun model chromosphere and computed ionization fractions, energy density 0.04 erg cm^-3 gives fractionation ~3 (3.05-3.42) for Mg, Si, Fe, Ni; Na 5.42, K 7.22, S 1.93, Ar 1.25, H-He negligible, matching observed values with one free parameter.
+  uncertainty: Al and Ca predicted lower than observed (attributed to atomic data); ion-H rates factor ~2 lower than earlier formulae
+  loc:
+    sec: '3.3'
+    fig: '2'
+    eq: '12'
+    page: 9-10; Table 2
+  quote_sha256: 9352f794559cb20f95a900db1a3a886db389e91907b06dc0b6c95fa03fe122e1
+- id: E4
+  kind: analysis
+  statement: 'Si fractionation at 0.04 erg cm^-3 varies with model atmosphere: 30.2 (dark cell point), 6.59, 3.42 (average quiet Sun), 2.56, 2.02, 1.69 (very bright network).'
+  uncertainty: model-dependent
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 7e89ef3f2cabcd6fe295a723b1f83cf3fd0ea5baa8d033e074df76a31a1bca47
+- id: E5
+  kind: theory
+  statement: 'Three-layer loop model: wave magnetic field and energy density at the boundary peak at transmission maxima; closed-loop energy density ~6 times (10-1000 s flat spectrum) or ~20 times (100-1000 s) that of a coronal hole for equal incident amplitude.'
+  uncertainty: assumes flat spectrum and same incident amplitude
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: 11-12
+  quote_sha256: d8c59d53f9e454c193a2b081f48a1799bcf21e0edb190a8ae5e3523d8f33c057
+- id: E6
+  kind: theory
+  statement: On-resonance waves (207 s) give upward electric-field gradient at all heights; off-resonance (408 s) gives decreasing field with height (downward force); most FIP fractionation occurs within 200 km of the boundary.
+  uncertainty: identification of VAL chromosphere top with model boundary unclear
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: 13-14
+  quote_sha256: 899d66ca3ce1cbfe86acea009bac17eaa5454907d5908f452e89bf1faaf04889
+- id: E7
+  kind: analysis
+  statement: Inverse FIP requires cancellation between upward and downward waves to ~1e-4 near z = 0 for solar alpha ~0.01, which practically never occurs for waves fed from one footpoint.
+  uncertainty: analytic estimate in a simplified model
+  loc:
+    sec: '5'
+    fig: ''
+    eq: 13; 17
+    page: 14-15
+  quote_sha256: c8b39442559d2dfc0ffca19586e2844a53a731473447c0421b9bc192cc84960b
+- id: E8
+  kind: analysis
+  statement: Background flow speeds above 10-100 cm/s in the chromosphere keep all elements mixed to the mean scale height, so no gravitational separation is expected there.
+  uncertainty: order-of-magnitude
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: '9'
+    page: '6'
+  quote_sha256: dbed98edacc1e2dd5a46954dac6139abbdb33ea2589c3f3a7aee66495030e82b
+premises:
+- id: P1
+  statement: Low-FIP elements (below ~10 eV) are enhanced by a factor ~3-4 in the corona and slow wind but not in coronal holes and fast wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: d00581cc802cf986ba0d1588397aab5cd4d76d236e248dee29b55b1930f3f4e9
+- id: P2
+  statement: Active stellar coronae show an inverse FIP effect (low-FIP depleted by ~1/3), with a transition from FIP through unfractionated to inverse FIP as activity rises.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 88ec48168b720c53ba10d213858b27ba177e5b58803b2ed0d391105221b44318
+- id: P3
+  statement: Earlier models (diffusion, thermoelectric, chromospheric reconnection heating ions, resonant wave heating of ions) have artificial boundary conditions, are too slow, predict unobserved mass dependence, or cannot produce inverse FIP or hole/loop differences.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: 13c1fe4e05cf1585da28de9ba9017e3649fbed9a75924408452bcd09639adb14
+- id: P4
+  statement: Waves below the ion-neutral charge-exchange rate propagate essentially undamped through the chromosphere but can be reflected at the chromosphere-corona boundary; high-frequency waves carry little energy.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 3.2
+    fig: ''
+    eq: ''
+    page: 2; 7
+  quote_sha256: e7f06bbb67d21d4778231411a0a168853fc72f1e0602b66c34c150204b6d21f8
+- id: P5
+  statement: Alfven wave transmission through a three-layer loop has resonances; some coronal wave dissipation is needed to avoid overpredicting nonthermal line broadening.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 11; 13
+  quote_sha256: f08e071cae6ea5c2bdadc9f462ca5b5c29eea440087080d3ca41ae19851855c3
+- id: P6
+  statement: Small cool loops (below 1e6 K) show photospheric composition while larger hotter loops show the usual FIP effect; Procyon shows no FIP effect and some K stars a reduced one.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 3191f6af3b2ef4aa3040f226dc95fdfa2d49fc2c0659c42dfdf813ffe1530af8
+assumptions:
+- id: A1
+  statement: Magnetic field and flux-tube cross-section constant with height in the chromospheric footpoint; waves propagate only along the field (both directions).
+  loc:
+    sec: 3.1; 6
+    fig: ''
+    eq: ''
+    page: 5; 16
+  quote_sha256: b926bdc908eeea8a6fc9c53b47feb36ef62243a2f96d99f4f71e906c59700944
+- id: A2
+  statement: Chromosphere described by standard semi-empirical models, fully mixed with no fractionation absent ponderomotive forces.
+  loc:
+    sec: 3.1; 6
+    fig: ''
+    eq: ''
+    page: 6; 16
+  quote_sha256: a53b3a59168ef157d26d546c546cdcaed37d46c74bbe00ffa318d3d8972807da
+- id: A3
+  statement: Wave-energy gradient from the exponential-atmosphere result applied to the model atmosphere, not fully self-consistent.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: '14'
+    page: '9'
+  quote_sha256: c78c5a8f5c7307607b820f229719220f88e2d9324229230176f79f158c3dd3d6
+- id: A4
+  statement: Collision rates with neutrals from fixed effective cross sections, scaled by polarizability for other elements; b = 0 (density-gradient term neglected).
+  loc:
+    sec: 3.3; 3.1
+    fig: ''
+    eq: 15; 16
+    page: 9; 7
+  quote_sha256: 1ed2c6f280bab9d0b6b1e87b5bfb335869047847299661d9c2bb1aa2b53347ab
+- id: A5
+  statement: Heavy elements assumed coupled to the background flow up to the same scale height as hydrogen.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 515d2c4eba8529c4b1e3d728d72f1a8463f60ff42fb1473886c7b0da250d34e2
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - A1
+  - A2
+  - A3
+  - A4
+  - P1
+  - P4
+  to: C1
+  note: Force derivation plus fractionation integral over a model chromosphere reproduces observed FIP pattern with one parameter.
+- from:
+  - E5
+  - E6
+  - P1
+  - P5
+  to: C2
+  note: Loop resonance raises wave energy density at closed-loop footpoints relative to open field.
+- from:
+  - C2
+  - P6
+  to: C3
+  note: Frequency matching implies dependence on loop size and stellar type, consistent with small loops and Procyon.
+- from:
+  - E6
+  - E7
+  - P2
+  to: C4
+  note: Off-resonance/standing wave pattern gives downward force; quantitative cancellation requirement is stringent.
+- from:
+  - P3
+  - P4
+  to: C5
+  note: Charge-exchange damping removes high-frequency waves; also downward force from them is not mass independent.
+- from:
+  - P5
+  to: C6
+  note: Coronal dissipation needed for line widths; speculation on cascade for inverse FIP stars.
+- from:
+  - P2
+  - C4
+  to: C7
+  note: Inverse FIP appears in rapid rotators; low-frequency turbulence source inferred.
+predictions:
+- id: F1
+  statement: FIP enhancement of an individual loop should depend on its size (resonant frequency vs chromospheric wave spectrum).
+  discriminates:
+  - wave_pressure
+  - upward_propagation
+  observable: FIP bias versus loop length / temperature
+- id: F2
+  statement: FIP effect should diminish for stars earlier or later than the Sun because of frequency mismatch; inverse FIP should appear in rapidly rotating stars.
+  discriminates:
+  - wave_pressure
+  - wave_reflection
+  observable: coronal abundances vs spectral type and rotation
+- id: F3
+  statement: If impulsive SEP heavy-element anomalies relate to this FIP mechanism, the Z 34-40 bin should be dominated by very low-FIP Rb, Sr, Y with Kr unchanged; larger wave energy gives enormous Rb and W enhancement.
+  discriminates:
+  - wave_pressure
+  observable: ultra-heavy ion composition in impulsive SEP events
+- id: F4
+  statement: Coronal abundance anomalies may serve as a diagnostic of Alfven wave propagation between chromosphere and corona.
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+  observable: FIP bias patterns
+diagnostics:
+- id: D1
+  quantity: FIP bias (low-FIP element enhancement)
+  result: model ~3 for Mg, Si, Fe, Ni at 0.04 erg cm^-3; Na 5.42, K 7.22; matches observed 4, 4-8, 11
+  discriminates:
+  - wave_pressure
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: Table 2
+  quote_sha256: 575961b6e9ef6c73824acf1904d92955214baf85a80fa887fad1a3a35f55cd11
+- id: D2
+  quantity: Mass dependence of fractionation
+  result: ponderomotive acceleration mass independent, consistent with observations; downward force from high-frequency waves would be mass dependent
+  discriminates:
+  - wave_pressure
+  - ion_cyclotron_resonance
+  loc:
+    sec: 2; 5
+    fig: ''
+    eq: '4'
+    page: 5; 14
+  quote_sha256: ea58f73c28c1b0e2956283f93e9f8edd0a4b83f8813b554988a2792aa806963d
+- id: D3
+  quantity: Inverse FIP effect in active stars
+  result: obtainable from same model with near-complete reflection
+  discriminates:
+  - wave_reflection
+  - wave_pressure
+  loc:
+    sec: '5'
+    fig: ''
+    eq: '17'
+    page: '14'
+  quote_sha256: fd54f6df6590546cead643b0e25ec9051a4afbf52e12231365bb3844368cd403
+- id: D4
+  quantity: He/H abundance
+  result: insignificant H-He fractionation in model; observed He depletion likely from a different mechanism
+  discriminates:
+  - wave_pressure
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 05b13d988c1aa6d69c8c560b6299f1eb4e9b06cbd4c99a8fcfadac817729d013
+- id: D5
+  quantity: Nonthermal line broadening
+  result: used as constraint requiring some coronal Alfven wave dissipation
+  discriminates:
+  - turbulent_dissipation
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 93cba4e5717616a451009460b8c08ecc2730c6cd47a37f84f3b34727325ca703
+limitations:
+- by: author
+  statement: Constant field with height, parallel propagation only, semi-empirical atmosphere with no prior fractionation.
+- by: author
+  statement: Wave gradient formula derived for exponential atmosphere applied to model atmosphere; not self-consistent.
+- by: author
+  statement: Al and Ca discrepant with observations, attributed to neutral-H collision data.
+- by: author
+  statement: Unclear whether model chromosphere top corresponds to the boundary in the three-layer loop model (might be top of transition region).
+- by: author
+  statement: Inverse FIP requires fine cancellation that practically never occurs in the single-footpoint model; heavy-element coupling assumption may fail.
+- by: extractor
+  statement: Wave energy density is a free parameter fitted to observations; wave heating of corona is not modelled.
+missing: []
+overflow: []

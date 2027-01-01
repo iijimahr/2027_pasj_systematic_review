@@ -1,0 +1,422 @@
+schema_version: '0.2'
+card_id: 2021ApJ...907....1U
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: coronal hole plume base
+    parameters: single mid-latitude plume, 2016 July 2-3
+  quantitative: false
+  hedge: possible
+  statement: '[…].'
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 87f40265b9b9866a0f5511a2d1becb4cd8157fb8661c239f531bd3bd288819be
+- id: C2
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole plume
+    parameters: plumelet width ~10 Mm, duration ~1500 s, speed ~200 km/s
+  quantitative: true
+  hedge: suggest
+  statement: '[…] at the jet outflow speed and lasts as long as the underlying jet; plumelet width, duration and speed match dense jet outflows.'
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '19'
+  quote_sha256: ce415b792a38dfc36476ec7693f40243ca8d43ef820ff4c42c8c33586d399ad5
+- id: C3
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: wave_excitation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: plumelets in coronal plume
+    parameters: phase speed 190-260 km/s (corrected)
+  quantitative: true
+  hedge: suggest
+  statement: The dense, compressible jet outflow forming a plumelet would be expected to generate slow magnetosonic waves; the measured propagating-disturbance speeds are fully consistent with slow waves.
+  loc:
+    sec: '4'
+    fig: '16'
+    eq: ''
+    page: '19'
+  quote_sha256: bdf830bf0f46480c7e520ffd10a9c1173add9b5393c9326f5050bb58bc96a1ce
+- id: C4
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: plumelet source regions
+    parameters: period 288 +/- 10 s, ~3.3 mHz; l,m ~ 200
+  quantitative: true
+  hedge: suggest
+  statement: The plumelet oscillation period matches the p-mode period, suggesting that small-scale p-mode undulations modulate each plumelet source region, imprinting ~5-min oscillations on the plumelets; agreement could in principle be coincidental.
+  loc:
+    sec: '4'
+    fig: '17'
+    eq: ''
+    page: '19'
+  quote_sha256: 202f09e872bcd8e2ebef3c371af26bf7113a1f3ff813218a5a241213248809ea
+- id: C5
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: plume to heliosphere
+    parameters: expected scale ~200 Mm at 10 Rsun to 600 Mm at 30 Rsun
+  quantitative: true
+  hedge: possible
+  statement: Field-guided plumelet structure and dynamics may persist into the heliosphere, imparting fine structure and 5-min oscillations to the solar wind detectable by inner-heliosphere probes.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '20'
+  quote_sha256: 1dc11e60ce40283720f57e3b63152699a7e9aab52b42ef7b4018752ea9f933a9
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: plumelets
+    parameters: 12-s cadence; expected Alfven periods <= 10 s
+  quantitative: true
+  hedge: assert
+  statement: No Alfven waves were detected along the plumelets, but this is not a strong null result because the waves are incompressible, lead the dense flow, and have periods below the imager cadence.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '20'
+  quote_sha256: 7d7a984b8888138f5d81b150d69cb86a125f52d73ed369e44aa23e4a06eee448
+evidence:
+- id: E1
+  kind: observation
+  statement: Edge-enhanced EUV images show the plume composed of numerous filamentary plumelets (10-15; >30 edges when mature) accounting for most of the variable plume brightness; plume brightness correlates with number of plumelet edges until saturation.
+  uncertainty: Edge counts depend on detection approach; standard errors of brightness across slices; correlation not causation.
+  loc:
+    sec: '3.1'
+    fig: '10'
+    eq: ''
+    page: '9'
+  quote_sha256: bbf1b379e92b5ae4c941627f4b46032ab46e332426b6c9a6156a567ca6aa86bd
+- id: E2
+  kind: analysis
+  statement: Transverse scale of plumelets from edge profiles and spatial power spectra (break near 0.2 arcsec^-1) is 5-6 arcsec in the edge transform, i.e. a ray scale of 10-12 arcsec (~7-10 Mm).
+  uncertainty: Factor ~2 conversion from edge transform to ray scale; smallest features near resolution.
+  loc:
+    sec: '3.1'
+    fig: '9'
+    eq: ''
+    page: '9'
+  quote_sha256: 980fd0c7f2a279c895f842e28798cb59fbb488b00e0c19f3f68ba7c865ae7f52
+- id: E3
+  kind: observation
+  statement: Longitudinal time-distance plots show quasi-periodic upward propagating disturbances; mean apparent speed 175 +/- 5 km/s (211 +/- 6 corrected), period 288 +/- 10 s, wavelength 50 (60) Mm.
+  uncertainty: Standard errors; Intervals 1-2 excluded due to unstable amplitude; fronts identified by eye.
+  loc:
+    sec: 3.2.3
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: 6c1dd08b7cd87d872afb39e3e81755ee6b7f81c7c0b648952b6e4786df1d0df9
+- id: E4
+  kind: analysis
+  statement: Spectra of propagating-front signals in early (weakly filamented) and late (strongly filamented) intervals both peak at ~3-4 mHz, well above noise; amplitude much larger when plume is more filamented.
+  uncertainty: Slit-averaged spectra; comparable peak widths.
+  loc:
+    sec: 3.2.3
+    fig: 16, 17
+    eq: ''
+    page: '15'
+  quote_sha256: b005a40e8bec0e69c0559b44f55ca320fe50dab2f1b5d9ffac09b9fcef860d75
+- id: E5
+  kind: analysis
+  statement: Zero-lag cross-correlation of disturbances between adjacent longitudinal slits is typically below 0.5 and effectively zero for more distant slits, so oscillations in neighboring plumelets are uncorrelated at scales of ~20 arcsec (15 Mm) and above.
+  uncertainty: Grid size sets an upper limit on correlation length; artifact in slits 7-10 in Intervals 7-8.
+  loc:
+    sec: 3.2.4
+    fig: '18'
+    eq: '7'
+    page: '17'
+  quote_sha256: c84779f5c0a0a690bd15cfd66997dbe3636027dce456b3bc4a8d1be51066a677
+- id: E6
+  kind: analysis
+  statement: Front speed apparently increases from ~140 to ~330 km/s with height; interpreted as flux-tube curvature, giving a true speed ~400 km/s and plume tilt ~30 deg from local normal.
+  uncertainty: Single front; assumed circular-arc geometry with curvature radius 160 Mm.
+  loc:
+    sec: 3.2.2
+    fig: '13'
+    eq: '5'
+    page: '12'
+  quote_sha256: 3782b32f2d5d613cab6fa5910df06642ae6c7e9aea0e94f18bb385755c874a01
+- id: E7
+  kind: observation
+  statement: Plumelet width, length and duration average ~10 Mm, ~100 Mm and ~1500 s; duration and ~200 km/s speed are typical of coronal-hole jet outflows.
+  uncertainty: Approximate characteristic values.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '20'
+  quote_sha256: fddc5f56091e841bdbc89a378145fa51da298b80eb7f270e7c8811f62aaebd23
+premises:
+- id: P1
+  statement: Small-scale coronal-hole jets and jetlets have been suggested as major sources of plume mass and kinetic energy.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '18'
+  quote_sha256: 84ad88e46d2a1bc7207bb7ab7e571a30d2c50264ea00683f12a09f1837bc4bb9
+- id: P2
+  statement: Plumes have been proposed to result from interchange reconnection between ambient unipolar coronal-hole field and emerging bipolar flux.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: edd11e7485b54af169e52d15aa4c4bb03002bd5feaafdc1cae3e347506a98bd4
+- id: P3
+  statement: Earlier plume oscillations with periods of minutes and speeds above 100 km/s were interpreted as slow magnetoacoustic waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 7e117cb667f91f9c37b148482eb56c200fa702ef48406f14322665d75b15ff1d
+- id: P4
+  statement: The p-mode spectrum has substantial power at horizontal wavelengths comparable to plumelet widths (l, m ~ 200).
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '19'
+  quote_sha256: 55f423ffb8f4482f7709f495fd613f31b9ad3bed64a6d6cf5f75975eb21de9e4
+- id: P5
+  statement: Nonlinear Alfven waves accompany coronal-hole jet launch and lead the dense plasma flow.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 19-20
+  quote_sha256: 185f460c8d51171826f8691a2356030a8028a6244952b884cd8da873757a8683
+- id: P6
+  statement: Mixed magnetic polarity and converging flows at the plume base are associated with plume activation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: ce35cd8bae90bd95bf90e5b09f754d10ec335dd18623fa3d80e514d4486543a2
+assumptions:
+- id: A1
+  statement: The edge-transform signal is a proxy for the image-plane gradient of squared column density, so edges trace plumelet boundaries.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: '3'
+    page: '6'
+  quote_sha256: 79e38ee77c3369071a6c5e07687cc86854b296508a369a95841177fd041c0b08
+- id: A2
+  statement: Large-scale photospheric driving would give coherent oscillations across the plume, whereas small-scale driving gives uncorrelated plumelets.
+  loc:
+    sec: 3.2.4
+    fig: ''
+    eq: ''
+    page: '16'
+  quote_sha256: aa8325571cfbd25ee38f29d0d839bf13a3a8a114121dda8a5db66bae73f574ac
+- id: A3
+  statement: The apparent speed increase with height is due to flux-tube curvature approximated by a circular arc.
+  loc:
+    sec: 3.2.2
+    fig: '13'
+    eq: '5'
+    page: '12'
+  quote_sha256: db878e27ca68f676bb652bbd58335e42e66524ae32e57f988bb180bcd3cdbb23
+- id: A4
+  statement: Plumelet transverse scale expands with spherical divergence and super-radial expansion factor ~2-4 into the heliosphere.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '20'
+  quote_sha256: 39643abe662bc8f44705ad6a27e64c749bf65db5531bc281083e640f2bf6d1a9
+- id: A5
+  statement: Observed haze is real coronal emission since instrumental scattering was reduced ~30 times by inverse PSF deconvolution.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: d833a5feeecdf35140eb8cc6e0502e8f4957683f230dba4bcea93ed96f3cdfcf
+reasoning:
+- from:
+  - P1
+  - P6
+  - E7
+  - E2
+  to: C1
+  note: Scale agreement of plumelets with jets and minority-polarity intrusions plus driving by random and periodic motions motivates bursty-reconnection origin.
+- from:
+  - P1
+  - E7
+  - E2
+  - E1
+  to: C2
+  note: Matching width, duration and speed of plumelets and jet outflows links plumelets to jets/jetlets at base.
+- from:
+  - P3
+  - E3
+  - E4
+  to: C3
+  note: Disturbance speeds consistent with slow waves; compressible jets expected to excite them, resolving jet-vs-wave dichotomy.
+- from:
+  - P4
+  - E3
+  - E4
+  - E5
+  - A2
+  to: C4
+  note: Period equals p-mode period; uncorrelated neighbors imply small-scale driving consistent with p-modes at l~200.
+- from:
+  - A4
+  - E1
+  - E3
+  to: C5
+  note: Field-guided dense structure should persist absent selective acceleration; extrapolated scales given.
+- from:
+  - P5
+  to: C6
+  note: Alfven waves are incompressible, lead the dense flow and have periods below cadence, so non-detection is weak.
+predictions:
+- id: F1
+  statement: Inner-heliosphere probes should detect plumelet-related fine structure with scales ~200 Mm at 10 Rsun to ~600 Mm at 30 Rsun, possibly with 5-min oscillations.
+  discriminates:
+  - wave_excitation
+  - mass_energy_advection
+  observable: in situ density structure and ~5-min periodicity in solar wind
+- id: F2
+  statement: Small-scale transient brightenings (jetlets) at the plume base should be associated with individual plumelets.
+  discriminates:
+  - magnetic_reconnection
+  - mass_energy_advection
+  observable: jetlet/brightening locations and timing vs plumelets at the plume base
+diagnostics:
+- id: D1
+  quantity: oscillation period / frequency of propagating disturbances
+  result: 288 +/- 10 s (~3.3 mHz), matching p-mode period
+  discriminates:
+  - wave_excitation
+  loc:
+    sec: 3.2.3
+    fig: '17'
+    eq: ''
+    page: '15'
+  quote_sha256: df722e2dff7857052788df90506d156a07e5a2685ad0789f2396fdb54b94ca85
+- id: D2
+  quantity: transverse coherence of oscillations between plumelets
+  result: uncorrelated at >= 20 arcsec (15 Mm)
+  discriminates:
+  - wave_excitation
+  loc:
+    sec: '4'
+    fig: '18'
+    eq: ''
+    page: '19'
+  quote_sha256: 72f4d0863cbd21c5c63758accfb9a44f24a6e2a8fcbe8ae9985af032cafaec5a
+- id: D3
+  quantity: propagation phase speed
+  result: 190-260 km/s corrected; consistent with both jet outflows and slow magnetosonic waves
+  discriminates:
+  - mass_energy_advection
+  - wave_excitation
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '19'
+  quote_sha256: f919d4ab6db130791556c38d9de3d006b1b20be589ed5ac0407d6e5a9eaf5deb
+limitations:
+- by: author
+  statement: Correlation between filamentation and brightness does not necessarily imply causation.
+- by: author
+  statement: Correlation length estimate is an upper limit set by grid size.
+- by: author
+  statement: Period agreement with p-modes could be coincidental.
+- by: author
+  statement: Alfven waves with periods <=10 s cannot be resolved at 12-s cadence.
+- by: author
+  statement: Long transverse brightness period (80-100 min) cannot be reliably measured and may be affected by detrending.
+- by: extractor
+  statement: Single plume over ~40 hours; no magnetogram or spectroscopic data; jet association not directly tested.
+missing:
+- field: heating/energy budget
+  reason: not_stated
+overflow: []

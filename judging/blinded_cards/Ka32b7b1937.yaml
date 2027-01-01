@@ -1,0 +1,225 @@
+blind_id: Ka32b7b1937
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: axisymmetric magnetic flux tube rooted in strong photospheric field, chromosphere to inner corona
+    parameters: nonlinear pulse, Av = 150 km/s, w = 150 km, ideal adiabatic MHD
+  quantitative: true
+  hedge: assert
+  statement: Nonlinear torsional Alfven waves drive slow and fast magnetoacoustic waves through the ponderomotive force; about 25% of the Alfven wave energy is converted into kinetic energy of magnetoacoustic waves.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: flux tube axis, chromosphere to inner corona up to ~3.5 Mm
+    parameters: t = 225 s snapshot
+  quantitative: true
+  hedge: suggest
+  statement: The magnetic pressure gradient of the Alfven waves lifts dense chromospheric plasma against gravity into the inner corona as vertical jets reaching about 3.5 Mm, which may create cool jets observed in the corona.
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@transition_region
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region at y ~ 2.1 Mm
+    parameters: incident amplitude 9 km/s, transmitted 8.4 km/s
+  quantitative: true
+  hedge: suggest
+  statement: 'Torsional Alfven waves are mostly transmitted through the transition region: about 5% of the amplitude is reflected and about 95% transmitted, as a rough estimate.'
+- id: C4
+  process:
+  - from: slow_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: inner corona
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: The energy transfer to slow magnetoacoustic waves may lead to localized heating, as slow waves are prone to dissipation in the inner corona.
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: flux tube, below and above the transition region
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Azimuthal magnetic perturbations decay with height and stay weak in the corona, while azimuthal velocity perturbations grow with height and are enhanced at the transition region, consistent with linear theory.
+- id: C6
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: magnetic bright points / intergranular field concentrations
+    parameters: ''
+  quantitative: true
+  hedge: suggest
+  statement: The simulated torsional Alfven wave periods are below 100 s, described as close to observationally reported torsional wave periods above magnetic bright points.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Ratio of slow (and fast) magnetoacoustic wave kinetic energy to Alfven wave energy, integrated over the domain, grows from zero to a maximum of about 0.25.
+  uncertainty: Single run; domain-integrated energies; no error stated.
+- id: E2
+  kind: simulation
+  statement: Ratio of magnetic to kinetic energy of the Alfven waves starts at zero and reaches unity (equipartition) only at about 200 s, ~1.1 at 225 s.
+  uncertainty: Not stated.
+- id: E3
+  kind: simulation
+  statement: Azimuthal velocity amplitude drops from about 9 km/s just under the transition region to 8.4 km/s just above it, giving transmission coefficient ~0.95.
+  uncertainty: Rough estimates; amplitudes vary strongly in time at the transition region.
+- id: E4
+  kind: simulation
+  statement: Maximum azimuthal velocity grows and maximum azimuthal magnetic field falls with height, close to linear-theory curves; magnetic perturbations in the corona are significantly smaller than below the transition region.
+  uncertainty: Comparison with linear theory not strictly valid before 200 s (no equipartition).
+- id: E5
+  kind: simulation
+  statement: Dense plasma jets reach about 3.5 Mm at t = 225 s in the density profile; slow waves penetrate the corona above 4.5 Mm by t = 175 s.
+  uncertainty: Not stated.
+- id: E6
+  kind: simulation
+  statement: Time signatures at a detection point below the transition region show slow waves arriving at ~130 s and Alfven waves ~30 s earlier; estimated linear travel times are 157.7 s and 173.3 s, and the difference is attributed to nonlinearity. Wave periods are below 100 s.
+  uncertainty: Not stated.
+- id: E7
+  kind: theory
+  statement: An analytical magnetohydrostatic equilibrium for an axisymmetric flux tube is derived by specifying the magnetic flux function and obtaining general formulae for gas pressure and mass density.
+  uncertainty: Not applicable.
+premises:
+- id: P1
+  statement: Alfven waves can carry energy along magnetic field lines to higher altitudes on fast timescales.
+  source: external
+- id: P2
+  statement: Torsional Alfven waves and swirl/vortex motions have been reported observationally in the photosphere and chromosphere, with periods of 2-12 min, though the interpretation has been questioned.
+  source: external
+- id: P3
+  statement: Nonlinear torsional Alfven waves drive a field-aligned flow through the ponderomotive force (centrifugal, tension and magnetic pressure terms).
+  source: external
+- id: P4
+  statement: In linear theory near the tube axis, azimuthal velocity scales as density to the -1/4 and azimuthal field as density to the 1/4, valid under energy equipartition.
+  source: external
+- id: P5
+  statement: Magnetic field perturbations excited below the transition region remain weak in the corona (earlier 1D analysis).
+  source: external
+assumptions:
+- id: A1
+  statement: Ideal, adiabatic MHD (no resistivity, viscosity, thermal conduction or radiation).
+- id: A2
+  statement: Initially non-twisted axisymmetric flux tube in magnetohydrostatic equilibrium with a semi-empirical temperature profile extended into the corona; mean particle mass constant.
+- id: A3
+  statement: Waves are launched by a single localized Gaussian pulse in azimuthal velocity at the top of the photosphere, mimicking convectively excited photospheric vortices.
+- id: A4
+  statement: Boundary values fixed at equilibrium on all six boundaries; box up to 20 Mm; finest resolution 19.53 km below 4.25 Mm.
+reasoning:
+- from:
+  - P3
+  - E1
+  - A1
+  - A3
+  to: C1
+  note: Ponderomotive force of nonlinear Alfven waves drives compressive waves; domain-integrated energy ratio gives ~25%.
+- from:
+  - P3
+  - E5
+  - E1
+  to: C2
+  note: Density profile shows jets; attributed to magnetic pressure gradient of Alfven waves, linked to observed cool jets.
+- from:
+  - E3
+  to: C3
+  note: Amplitudes just below and above the transition region give a transmission coefficient.
+- from:
+  - C1
+  - E5
+  to: C4
+  note: Slow waves reach the inner corona; dissipation is asserted from general susceptibility, not simulated (ideal MHD).
+- from:
+  - P4
+  - P5
+  - E4
+  to: C5
+  note: Simulated height profiles compared to linear theory and earlier 1D results.
+- from:
+  - P2
+  - E6
+  - A3
+  to: C6
+  note: Periods from detection-point time series compared with reported observations.
+predictions:
+- id: F1
+  statement: Swirling motions driven at photospheric magnetic concentrations should produce torsional Alfven waves with associated vertical jets and density perturbations; periods comparable to those observed above bright points.
+  discriminates:
+  - wave_excitation
+  - wave_pressure
+  - mode_conversion
+  observable: Periods of torsional motions and co-located vertical jets in chromosphere/inner corona
+- id: F2
+  statement: In the inner corona torsional waves should appear mainly in velocity (strong) rather than azimuthal magnetic field (weak).
+  discriminates:
+  - upward_propagation
+  observable: Relative amplitude of velocity vs magnetic torsional perturbations above the transition region
+diagnostics: []
+limitations:
+- by: author
+  statement: Transmission/reflection estimates are rough because wave amplitudes vary strongly in time at the transition region.
+- by: author
+  statement: Comparison with linear theory is not strictly valid before energy equipartition is reached (~200 s).
+- by: extractor
+  statement: Ideal adiabatic MHD contains no explicit dissipation, so the heating claim (C4) is not demonstrated by the simulation.
+- by: extractor
+  statement: Single pulse driver and a single parameter set; no parameter survey or energy flux comparison with coronal losses.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

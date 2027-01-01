@@ -1,0 +1,359 @@
+schema_version: '0.2'
+card_id: 2009Sci...323.1582J
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: large magnetic bright-point group near disk center (quiet Sun)
+    parameters: FWHM oscillation periods 126-700 s; velocity amplitude ~2.6 km/s; torsional twist +-22 deg
+  quantitative: true
+  hedge: assert
+  statement: Periodic line-width oscillations above a bright-point group, without intensity or transverse displacement oscillations, are a signature of torsional Alfven waves propagating up the expanding flux tube from photosphere to chromosphere.
+  loc:
+    sec: Abstract; Report
+    fig: 2, 3
+    eq: ''
+    page: 1, 3
+  quote_sha256: 0ef8aca152d533054dd646f5b574a7cf8b3201d41c334adc971eea16ef6a4649
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: whole corona (global average via bright-point coverage)
+    parameters: chromospheric flux ~15000 W/m^2 locally, 240 W/m^2 global average; required ~100 W/m^2; transmission ~42%
+  quantitative: true
+  hedge: assert
+  statement: The energy flux of the torsional Alfven waves (global average 240 W/m^2) is sufficient to heat the corona if about 42% is transmitted through the transition region and thermalized.
+  loc:
+    sec: Report (energy flux paragraph)
+    fig: ''
+    eq: E = rho v^2 vA
+    page: 3-4
+  quote_sha256: 272e2e185693929644ab0be181b423162bf8499bb9ffddfd1a8682f8fd9842bc
+- id: C3
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@chromosphere
+  - from: sausage_wave@chromosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: the observed bright-point group
+    parameters: no periodic intensity or position oscillations during the first 3150 s
+  quantitative: false
+  hedge: assert
+  statement: Magneto-acoustic modes (sausage and kink) cannot explain the observed line-width oscillations, because no periodic intensity or bulk transverse displacement is seen.
+  loc:
+    sec: Report
+    fig: S1
+    eq: ''
+    page: '3'
+  quote_sha256: 33b42f4153d6def95b62829aeb2f44395a6455dfc21dbed54dea1e72168371a1
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: photospheric bright point
+    parameters: bright-point circumference ~2800 km
+  quantitative: true
+  hedge: suggest
+  statement: The torsional waves are generated at the photospheric bright point, plausibly by overshooting convective motions, and are induced globally throughout the whole brightening.
+  loc:
+    sec: Abstract; Report
+    fig: '4'
+    eq: ''
+    page: 1, 3
+  quote_sha256: cfdef81b87a2a0f4ad7cf9814be6eae368d940a94335f415fc13af97bf19055a
+evidence:
+- id: E1
+  kind: observation
+  statement: Ground-based narrowband H-alpha imaging spectroscopy (7 line positions, 89 min, ~110 km resolution, 63 s effective cadence) of a 430,000 km^2 bright-point group; wavelet analysis finds FWHM oscillations with periods 126-700 s, strongest power at 400-500 s.
+  uncertainty: significance levels exceeding 99%; shortest period limited by Nyquist (126 s)
+  loc:
+    sec: Report
+    fig: '2'
+    eq: ''
+    page: '2'
+  quote_sha256: 72a5735bbba8abb2c22752db85436f44a8b3b70799deebde12a47eb2c2c831b1
+- id: E2
+  kind: observation
+  statement: Line-of-sight Doppler velocities over the bright-point group show an average blue shift of 23 km/s; intensity and line-of-sight velocity show no periodic trends.
+  uncertainty: not stated
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b961086cc19eb1a92ec05d15cb8e2aec4f4635b3e2f5c7ae4a7eb093a043e42f
+- id: E3
+  kind: observation
+  statement: '[…]; no periodic transverse motions of the bright-point edges are found while FWHM oscillations are present.'
+  uncertainty: one-pixel (~55 km sampling) limit
+  loc:
+    sec: Report
+    fig: S1
+    eq: ''
+    page: '3'
+  quote_sha256: 691e9d596467595c9e32cabfdbf1919fbf4906535df57a54a582430dfa1e241e
+- id: E4
+  kind: observation
+  statement: FWHM oscillations at opposite sides of the ~2200 km bright point are 180 deg out of phase; spatial coherence across the group is 90-100%.
+  uncertainty: error bars from phase variance in time domain
+  loc:
+    sec: Report
+    fig: '4'
+    eq: ''
+    page: 3-4
+  quote_sha256: fd504c0cc029d78c01c050a3f2c28779403dba92a213f444e47f25590b1ea6b9
+- id: E5
+  kind: analysis
+  statement: Comparison of photospheric and chromospheric sizes gives flux-tube expansion ~1300 km over ~1000 km height (expansion angle ~33 deg) and a tilt ~35 deg; with this inclination, line-of-sight amplitude ~1.5 km/s gives absolute amplitude ~2.6 km/s.
+  uncertainty: not stated
+  loc:
+    sec: Report
+    fig: 2, 3
+    eq: ''
+    page: '3'
+  quote_sha256: f0590842eb23c5a34712b7f896fa69d31167230cbabfa572457d4fa78ce27050
+- id: E6
+  kind: analysis
+  statement: With assumed density ~1e-6 kg/m^3 and Alfven speed ~22 km/s, the chromospheric energy flux is ~15000 W/m^2; scaled by 1.6% surface coverage of such groups, the global average is 240 W/m^2.
+  uncertainty: not stated; relies on model density and assumed field strength
+  loc:
+    sec: Report
+    fig: ''
+    eq: E = rho v^2 vA
+    page: 3-4
+  quote_sha256: 58bb2bb132d785888fbb57a5403ce9b212cfe9a43ec84be48f957a1b742f10f8
+premises:
+- id: P1
+  statement: Magneto-acoustic waves propagating in the solar atmosphere do not carry enough energy to heat it.
+  source: external
+  card_ref: null
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: cffb6a64ce9b0c4ac15daf301979aeca297482689ed62b182d3b575ffdfae027
+- id: P2
+  statement: Earlier reported Alfven waves in the corona and upper chromosphere are better interpreted as kink magneto-acoustic modes (swaying transverse motions).
+  source: external
+  card_ref: null
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 9b67e0d5a5933d0f7b2c6d0da9676c5b0f087863f0e077ffc209c8e41a777305
+- id: P3
+  statement: Torsional Alfven waves in flux tubes create simultaneous blue and red shifts, giving non-thermal broadening seen as FWHM oscillations, with 180 deg phase difference at opposite boundaries.
+  source: external
+  card_ref: null
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: 1, 3
+  quote_sha256: b998f034b0cac621a5af7ebf76b3cefa63ac96566bd532446cada4de29cfa9d0
+- id: P4
+  statement: Footpoint motions / overshooting convection can excite torsional Alfven waves; subsurface acoustic drivers and fast kink waves can convert to upward Alfven waves, strongest in high-field, moderately inclined waveguides.
+  source: external
+  card_ref: null
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: 1, 3
+  quote_sha256: e678612c5fa676c93271f87444925e7f85848c58bce97784cce838ec7966a7a9
+- id: P5
+  statement: Bright points in the H-alpha wing correspond to kilogauss photospheric field concentrations.
+  source: external
+  card_ref: null
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 2e2a7db6da09c794b790e9a23345113e2027d87db5501b75281a8832e1ac56ab
+- id: P6
+  statement: Alfven waves with energy flux ~100 W/m^2 suffice to heat the corona or launch the solar wind when thermalized.
+  source: external
+  card_ref: null
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: c59e75cf114600c3e3264e697b3355584ea7b91b408f5a3638b31b1ed89b8703
+- id: P7
+  statement: At least […] similar to the observed one.
+  source: external
+  card_ref: null
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 37341b8f9538b2b5a089b3b0c7da6ce0dece6a10312cd869df2c8e967f1ad83c
+assumptions:
+- id: A1
+  statement: Waveguide electron density ~1e16 cm^-3 and field strength 1000 G give an Alfven speed ~22 km/s.
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 42298011a3014ade1fcb9edece3a5b830733b2c1219e0507bf7d0ce36b35ba8f
+- id: A2
+  statement: Mass density ~1e-6 kg/m^3 taken from a quiet-Sun chromospheric model.
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 4217bb9085f77cea22840ba46120dc563221a9bfdc7c1c973bdbc6fc018f244b
+- id: A3
+  statement: The size and centre offset between photospheric and chromospheric images reflect flux-tube expansion and tilt.
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: a5583c0511b58245b9540a203bcbbce1eef2292ba1717bf8e731b30b0f9ee3de
+- id: A4
+  statement: The observed bright-point group is representative of others covering the surface, so the flux can be scaled to a global average.
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 359702e40c392ff26c9e3d7101dce8a39a2dec4d75ba59b51cb1a8309798731e
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - P3
+  - E5
+  to: C1
+  note: FWHM oscillations without intensity or displacement oscillations, plus antiphase across the waveguide, match torsional Alfven wave signatures.
+- from:
+  - E2
+  - E3
+  - P2
+  to: C3
+  note: Sausage modes would give intensity oscillations and kink modes bulk displacements; neither is seen.
+- from:
+  - E6
+  - A1
+  - A2
+  - A4
+  - P6
+  - P7
+  to: C2
+  note: Flux from rho v^2 vA scaled by coverage exceeds the ~100 W/m^2 requirement given ~42% transmission.
+- from:
+  - P4
+  - E4
+  - E5
+  to: C4
+  note: Antiphase and coherence across the bright point indicate global torsional driving at the photospheric bright point.
+predictions:
+- id: F1
+  statement: Regions with stronger magnetic structures and higher mass density should carry substantially higher Alfven energy flux than the minimum required.
+  discriminates:
+  - upward_propagation
+  observable: energy flux estimate in high-density magnetic regions
+diagnostics:
+- id: D1
+  quantity: nonthermal line width (H-alpha FWHM) oscillation
+  result: periodic 126-700 s FWHM oscillations, >99% significance
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: Report
+    fig: '2'
+    eq: ''
+    page: '2'
+  quote_sha256: 0d11e54c295d7fdd907146e6e8e3a2c13436476c7fd2ef66a23cace32bd59e3b
+- id: D2
+  quantity: intensity oscillation and transverse displacement
+  result: absent
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 376262a23f7e5d019f0f381a661287d87839e6d23dcef9a107dfefd20c021b00
+- id: D3
+  quantity: phase difference of line-width oscillation across the waveguide
+  result: 180 deg out of phase at opposite sides
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: Report
+    fig: '4'
+    eq: ''
+    page: '3'
+  quote_sha256: 30bb9f060e352290fa6cd16d73105ffda00e63b74e7f279d846fcd310edadf95
+- id: D4
+  quantity: Doppler shift
+  result: average blue shift 23 km/s, comparable to estimated Alfven speed
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: Report
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: d204118a2aa76fed6fa09047b366dcb816bb545c9ff9b1aa85e33fddac4d69d0
+limitations:
+- by: author
+  statement: Energy flux to the corona requires ~42% transmission through the transition region, which is assumed, not measured.
+- by: extractor
+  statement: Density and field strength are model or literature values, not measured for this bright point; the dissipation mechanism in the corona is not addressed.
+- by: extractor
+  statement: Single bright-point group; global average assumes representativeness.
+missing:
+- field: uncertainty of energy flux
+  reason: not_stated
+- field: dissipation mechanism
+  reason: not_stated
+overflow: []

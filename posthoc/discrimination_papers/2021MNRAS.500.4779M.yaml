@@ -1,0 +1,52 @@
+bibcode: 2021MNRAS.500.4779M
+question: Which Alfvén-wave dissipation mechanism (Alfvén wave turbulence, shock heating, phase mixing) dominates heating at each height from the chromosphere to the fast solar wind above an open-field polar region.
+context:
+  phenomenon: single open flux tube from a kilo-Gauss patch in the polar quiet-Sun region; fast solar wind above coronal hole
+  conditions: full compressible 3D MHD simulation, photosphere to 27 R_sun, transverse footpoint forcing ~1 km/s (1e-3 to 2e-2 Hz), super-radial expansion f_max=3; heating from numerical (hyperdiffusive) dissipation
+alternatives:
+- label: Alfvén wave turbulence (driven by collisions between counter propagating Alfvén waves)
+  arrows:
+  - wave_reflection
+  - turbulent_cascade
+  - turbulent_dissipation
+  predicted_signature: dissipation of field-aligned current and vorticity (Q_parallel) dominates; growth rate gamma_AT exceeds gamma_PM; imbalanced spectra with E-(k_perp) flatter than E+(k_perp)
+- label: shock heating (nonlinear steepening of Alfvén waves)
+  arrows:
+  - shock_dissipation
+  predicted_signature: discontinuous planes perpendicular to field lines; dissipation of perpendicular current and vorticity (Q_perp) comparable to Q_parallel
+- label: phase mixing
+  arrows:
+  - phase_mixing
+  predicted_signature: growth rate gamma_PM (from Alfvén speed fluctuation perpendicular to mean field) comparable to or exceeding gamma_AT
+discriminants:
+- quantity: split of numerical heating rate into Q_parallel (field-aligned current and vorticity dissipation) and Q_perp (perpendicular current and vorticity, includes shocks) vs height
+  kind: simulation
+  how_measured: hyperdiffusion estimate of dissipation from second derivatives of v and B in the 3D MHD output, compared with total heating Q_tot from cooling balance
+  why_it_discriminates: Q_parallel relates to cross-field shears (turbulence, phase mixing); Q_perp includes shock heating since steepened Alfvén waves form discontinuities perpendicular to the field.
+- quantity: growth rates of phase mixing (gamma_PM) vs Alfvén turbulence (gamma_AT) vs height
+  kind: simulation
+  how_measured: decomposition of nonlinear term of Elsässer variables into mean-propagation, delta Z_parallel (phase mixing) and delta Z_perp (turbulence) terms
+  why_it_discriminates: Comparing the growth rates indicates which process dominates the energy cascade at each height.
+- quantity: perpendicular power spectra of Elsässer variables E±(k_perp) at several heights
+  kind: simulation
+  how_measured: PSD of Z± across the flux tube at s = 1.005, 1.02, 1.2, 5 R_sun
+  why_it_discriminates: Flatter E- than E+ is consistent with imbalanced Alfvén turbulence; decaying spectra without cascade indicate non-turbulent heating.
+result:
+  favored: Alfvén wave turbulence (in the solar wind acceleration region s > 1.3 R_sun)
+  disfavored:
+  - phase mixing (small in the solar wind acceleration region)
+  strength: suggestive
+  caveats: All heating is numerical dissipation; below the transition region Q_parallel+Q_perp is ~4 times smaller than Q_tot (reconstruction switching), so the analysis is less reliable there; upper transition region heating overestimated by numerical diffusion; single flux tube with periodic boundaries neglects inter-tube dissipation/reconnection; no convection zone (no torsional motions); fixed field structure; fast wind only.
+  what_would_settle_it: Higher spatial resolution simulations; subgrid models including compressibility; comparison with Parker Solar Probe observations.
+evidence:
+- loc: Abstract
+  quote_sha256: d2f9a1536619f0b3ae932c8ca0ff0556801beec42e5805b820f4f40206d73b4e
+- loc: Sec. 3
+  quote_sha256: dc0260390dcef7b52948cac74e4984e04426dd913e1e85251bd8dc90f41ce568
+- loc: Sec. 3
+  quote_sha256: 322614311b781e706186050f27bcd8d82465ec233b985029b0f29f86218c3bf0
+- loc: Sec. 4
+  quote_sha256: 8200cf111822e11bee8a008113f3db7f75ee5ab593869e19328b628d43f35b72
+- loc: Sec. 4
+  quote_sha256: ff07ff5346e5a6c818f4b6b9fa9d0c8281afa6fc8790d0733ae1083530b3a639
+note: 'Height-dependent conclusion: below s < 1.005 R_sun Q_perp ~ Q_parallel so shock heating also important; at s < 1.02 R_sun gamma_PM ~ gamma_AT (phase mixing comparable); in upper transition region (1.03-1.3 R_sun) neither cascades and decaying turbulent structure heats (likely overestimated numerically). Parametric decay generates density fluctuations that enhance reflection up to 50 times. Also compares phenomenological turbulent heating rate Q_phen.'

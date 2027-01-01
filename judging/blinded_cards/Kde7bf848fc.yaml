@@ -1,0 +1,240 @@
+blind_id: Kde7bf848fc
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@transition_region
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: magnetic_energy@corona
+  - from: magnetic_energy@corona
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: active-region braided coronal loop structure over mixed-polarity PILs
+    parameters: 4 h of observations, one AR
+  quantitative: false
+  hedge: suggest
+  statement: 'Subflares in a braided coronal field are triggered externally: reconnection of two low loops in the transition region at a flux-cancellation site releases a longer loop upward, which strikes the overlying braids and triggers the subflare.'
+- id: C2
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@transition_region
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: same braided structure
+    parameters: 17 subflares in 4 h; 10 clearly triggered
+  quantitative: true
+  hedge: assert
+  statement: At least 10 of 17 subflares in the braided structure were triggered this external way, showing subflares need not arise only from internal nanoflare avalanches in the braids.
+- id: C3
+  process:
+  - from: magnetic_energy@transition_region
+    arrow: flux_cancellation
+    to: magnetic_energy@subsurface
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: PIL under braided structure (contour 2)
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: The shorter downward reconnected loop presumably submerges into the photosphere, participating in the observed flux cancellation.
+- id: C4
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@transition_region
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: small-scale PILs in an active region
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Coronal heating events also occur at small scales in connection with photospheric polarity inversion lines, and flux cancellation at PILs triggering/modulating heating is shown to be at work.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: brightened part of the braided structure
+    parameters: V ~ 1e27 cm^3, B_phi ~ 100 G, n ~ 1e10 cm^-3, T 1-6 MK
+  quantitative: true
+  hedge: assert
+  statement: Free magnetic energy in the braided flux rope (~1e29 erg) is ample to supply the subflare thermal energy (~1e28 erg, large microflare / small subflare).
+evidence:
+- id: E1
+  kind: observation
+  statement: High-resolution EUV image shows a braided coronal structure; 17 subflares identified visually in it over 4 h from near-simultaneous brightenings in two coronal EUV channels.
+  uncertainty: Visual identification; 7 events overlapped in space/time or were less clear.
+- id: E2
+  kind: observation
+  statement: Ten clearly externally triggered subflares listed with durations 0.6-3.4 min.
+  uncertainty: Times obtained visually from the movie; 12 s cadence.
+- id: E3
+  kind: observation
+  statement: 'Example event: a small loop brightens in the TR-sensitive UV band at 18:57:42, an adjacent longer loop 12 s later, and the coronal subflare starts at 18:58:18 in both coronal channels, lasting ~48 s.'
+  uncertainty: 12 s cadence; 0.6 arcsec pixels.
+- id: E4
+  kind: observation
+  statement: Footpoints of the two brightening UV loops are rooted in opposite-polarity flux in magnetograms, confirming they are magnetic loops; most TR brightenings sit on PILs.
+  uncertainty: LOS magnetograms, 0.5 arcsec pixels, 45 s cadence.
+- id: E5
+  kind: observation
+  statement: Absolute flux under the whole braided area decreases over 4 h at a typical AR cancellation rate (~1e18 Mx/h), though nearly constant around the example event.
+  uncertainty: 10 min smoothed trends; mean deviation bars shown.
+- id: E6
+  kind: observation
+  statement: Flux at the expected submergence site decreases throughout 4 h except two 15-20 min intervals; the example subflare occurs near the end of a prolonged decrease; triggering brightenings of subflares 5, 7 and 8 occur during decreasing flux; many brightenings there trigger no subflare.
+  uncertainty: Flux of order 1e15 Mx in a small contour; fluctuations stated as real.
+- id: E7
+  kind: analysis
+  statement: 'Energy estimates: free energy V B_phi^2/8pi ~ 1e29 erg (V ~ 1e27 cm^3, B_phi ~ 100 G from images and NLFFF model); thermal energy 3 n kB T V ~ 1e28 erg.'
+  uncertainty: Order-of-magnitude; density and temperature taken from literature.
+- id: E8
+  kind: observation
+  statement: For all ten subflares the TR brightened at an underlying flux-cancellation site 1-4 imager frames before the coronal subflare started.
+  uncertainty: 1-4 frames of 12 s cadence.
+premises:
+- id: P1
+  statement: Continuous random footpoint motions braid coronal fields, storing stress energy released as heat by nanoflare reconnection (<=1e27 erg each); an initial nanoflare may trigger an avalanche making a subflare (1e27-1e28 erg).
+  source: external
+- id: P2
+  statement: Enhanced AR coronal heating involves frequent microflaring concentrated near PILs, increasing with shear, and possibly modulated by flux cancellation rate; unverified for lack of high-resolution data.
+  source: external
+- id: P3
+  statement: Short-term brightenings in the 1600 A band come from C IV lines in the lower transition region (~1e5 K); 193 A sees ~1.5 MK plus some TR; 94 A sees 6-8 MK and ~1 MK with no TR contamination.
+  source: external
+- id: P4
+  statement: The braided structure is corroborated by nonlinear force-free field modelling from vector magnetograms.
+  source: external
+- id: P5
+  statement: A 3D MHD simulation found subflares triggered externally by reconnection of nearby emerging loops of similar scale.
+  source: external
+- id: P6
+  statement: Wave heating is supported for quiet Sun and coronal holes, whereas fine-scale magnetic flare heating may dominate AR coronae.
+  source: external
+assumptions:
+- id: A1
+  statement: Co-spatial, near-simultaneous TR and coronal brightenings indicate a causal trigger by the TR reconnection.
+- id: A2
+  statement: The two brightening low loops reconnect, producing a short downward and a long upward loop (inferred, not directly observed).
+- id: A3
+  statement: Free energy estimated from twist component of field times brightened volume; thermal energy from literature density and temperature.
+- id: A4
+  statement: Events identified visually from co-registered movies.
+reasoning:
+- from:
+  - E3
+  - E4
+  - E8
+  - A1
+  - A2
+  - P3
+  to: C1
+  note: TR loop brightenings at PIL precede coronal subflare within ~30 s; geometry implies upward reconnected loop disturbing braids.
+- from:
+  - E1
+  - E2
+  - E8
+  - P1
+  to: C2
+  note: Count of events with the same sequence vs total; contrasted with internal avalanche picture.
+- from:
+  - E6
+  - A2
+  to: C3
+  note: Flux decrease at expected submergence site coinciding with trigger.
+- from:
+  - E4
+  - E5
+  - E6
+  - E8
+  - P2
+  to: C4
+  note: Brightenings sit on PILs with ongoing cancellation, verifying earlier suggestion at small scale.
+- from:
+  - E7
+  - P4
+  - A3
+  to: C5
+  note: Order-of-magnitude comparison of free vs thermal energy.
+predictions:
+- id: F1
+  statement: Future observations at comparable or better resolution should establish how common external triggering is in other active regions and its importance for coronal heating.
+  discriminates:
+  - flux_cancellation
+  - braiding_thinning
+  - magnetic_reconnection
+  observable: high-resolution coronal imaging with cospatial magnetograms
+- id: F2
+  statement: Sophisticated MHD simulations might reproduce external triggering of subflares in an AR corona.
+  discriminates:
+  - flux_cancellation
+  - flux_tube_interaction
+  observable: 3D MHD simulation
+diagnostics:
+- id: D1
+  quantity: time lag between lower-TR UV brightening and coronal EUV subflare onset
+  result: TR brightening precedes coronal onset by 1-4 frames (12-48 s); ~36 s in example
+  discriminates:
+  - flux_cancellation
+  - magnetic_reconnection
+  - braiding_thinning
+- id: D2
+  quantity: photospheric absolute LOS flux at PIL
+  result: decrease ~1e18 Mx/h over braided area; decrease at submergence site during triggers
+  discriminates:
+  - flux_cancellation
+limitations:
+- by: author
+  statement: How common this external trigger is in other active regions, and its importance for coronal heating in general, remain to be explored.
+- by: author
+  statement: Seven of seventeen subflares were not clearly triggered this way or overlapped others.
+- by: author
+  statement: Many brightenings at the cancellation site trigger no coronal subflare.
+- by: extractor
+  statement: Single active region over 4 h; event identification and timing visual; reconnection and loop submergence are inferred from imaging, not measured.
+- by: extractor
+  statement: Energy estimates are order-of-magnitude with literature density/temperature; no heating-rate budget for the AR corona.
+missing: []
+overflow: []

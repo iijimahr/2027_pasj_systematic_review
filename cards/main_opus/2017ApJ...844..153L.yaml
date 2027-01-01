@@ -1,0 +1,443 @@
+schema_version: '0.2'
+card_id: 2017ApJ...844..153L
+variant: heavy
+paper_type:
+- theory
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: closed coronal loops (75,000-100,000 km, 10 G)
+    parameters: waves at or near loop resonance (fundamental 0.0435 rad/s), resonance width ~0.01 rad/s
+  quantitative: true
+  hedge: suggest
+  statement: Alfven waves of coronal origin, resonant with the loop and reflecting from the top of the chromosphere, produce through the ponderomotive force FIP fractionation and He depletion matching observations far better than photospheric waves.
+  loc:
+    sec: Abstract; 4; 5
+    fig: 4, 5, 6
+    eq: ''
+    page: 8-10
+  quote_sha256: 521415779c654a158ba486691c71c6401c431d67a99edec8771d78997a8fe719
+- id: C2
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: closed loops
+    parameters: 3 and 5 minute footpoint-injected waves; accidental resonance only at ~100,000 km or >200,000 km loop length
+  quantitative: true
+  hedge: suggest
+  statement: Photospheric 3- and 5-minute Alfven waves injected at footpoints give only weak FIP fractionation and He/O ~0.75 in closed loops, and accidental loop resonance with them is unlikely to be frequent.
+  loc:
+    sec: '4'
+    fig: 4, 6
+    eq: ''
+    page: 8-9
+  quote_sha256: 4cf967f450c6e89b591bf7180cdfcd74f9059935ad1ea4324370a96b9f769074
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: alfven_wave@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed coronal loops
+    parameters: requires coronal Alfven speed greater than electron conduction front speed
+  quantitative: false
+  hedge: suggest
+  statement: The preference for coronally generated (resonant) Alfven waves suggests a nanoflare heating model in which nanoflares release Alfven waves and heat, the waves fractionate at footpoints, and evaporation follows as heat is conducted down.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 23c787e64038d9f93be4a75e1eabd7dc7111c041eaaabe3b37a5b33d2466f05b
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: open field / coronal hole; corona and slow wind source
+    parameters: upflow speeds near sound speed (~8 km/s) and above
+  quantitative: true
+  hedge: assert
+  statement: Because […], fast chromospheric jets (Type II spicules) cannot be a significant plasma source for the corona or slow wind; fractionated plasma must rise gradually.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: '24'
+    page: '8'
+  quote_sha256: a3f9ee356ea44dedce337f828e4b0e7ba0a698b67b9800b55be96240fff5089f
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: parametric_decay_instability
+    to: slow_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: open field (coronal hole)
+    parameters: upflow 0-1 km/s at n=1e10 cm^-3; convective slow mode amplitude 4-9 km/s
+  quantitative: true
+  hedge: suggest
+  statement: In open field, shear Alfven waves reproduce observed fast-wind fractionation over a wider parameter range than torsional waves because they generate more parametric slow modes that stabilize fractionation; shear waves are argued more plausible.
+  loc:
+    sec: '3'
+    fig: 2, 3
+    eq: 12-18
+    page: 6-7
+  quote_sha256: 72ef77fd16405032853ef8de57128b05039a476cfcb27723432d24c28ca69809
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed loops adjacent to open field
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Reconnection of a closed loop filled with fractionated plasma with open field is most likely the source of the slow solar wind.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: e8858df27d9bfa267d2e2210aa3bec186143659e7a9ce2a30583ff550bfceaf7
+evidence:
+- id: E1
+  kind: theory
+  statement: Derived that torsional Alfven waves do not resonantly generate sound waves at VA = cs, unlike shear waves, so parametric slow-mode generation is lower for torsional waves; upflow reduces slow-mode amplitude in steep density gradients.
+  uncertainty: Thin flux tube, linear in compressible variables; limiting cases (uniform vs discontinuous tube) only.
+  loc:
+    sec: 2.1-2.4
+    fig: ''
+    eq: 12-18
+    page: 2-4
+  quote_sha256: a4ac0c352fd45d8283e8cfcedf2c1dcc54357c3a74b9dd52cf17ad43744a1bc5
+- id: E2
+  kind: simulation
+  statement: 'Open-field model with five wave frequencies: Fe/O ~1.14-1.21 for shear and 1.70-2.79 for torsional waves for upflow 0-1 km/s; He/O ~0.71-0.75; compared with in-situ fast wind Fe/O ~1.4-2.1.'
+  uncertainty: Model chromosphere and field fixed; observational ranges from several data sets.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: 6-7 (Table 1)
+  quote_sha256: d741883bddb6f1e5a6c921a342d057da7ef136bdaff56dfe56b43f857c2e0581
+- id: E3
+  kind: simulation
+  statement: 'Fe/O contours over upflow speed and slow-mode amplitude (4-9 km/s): shear waves satisfy Fe/O < 2 over a much wider region than torsional waves.'
+  uncertainty: Fe/O > 2 taken as violating most fast-wind observations.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: 18de3b565f6b10de93b8909801232648bf99517c465c2ca5e3ef5397ebcdf148
+- id: E4
+  kind: simulation
+  statement: Slow-mode energy density ~1 erg cm^-3 at 1200 km, corresponding to ~5e5 erg cm^-2 s^-1 flux if one-directional.
+  uncertainty: Order of magnitude.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: e4df0ba292737c0bdac8a598adf921e6d951831bf3d81f3c6a002036d664d44a
+- id: E5
+  kind: simulation
+  statement: 'Closed 75,000 km loop: footpoint 3/5-min waves give He/O 0.75 and Fe/O ~1.09; one resonant coronal wave (~90 km/s amplitude) gives He/O ~0.45 and Fe/O ~3.8-4.1; both together He/O ~0.4, Fe/O ~2.2.'
+  uncertainty: Low-density model corona (few x 1e8 cm^-3) gives high required amplitudes; amplitude scales ~1/sqrt(rho).
+  loc:
+    sec: '4'
+    fig: 4, 5
+    eq: ''
+    page: 8, 11 (Table 2)
+  quote_sha256: f4b90e4a1c989594e5c45fa2d3f0e0513839d1391ccf7013c5a562b6e67cbb90
+- id: E6
+  kind: simulation
+  statement: 'Fractionation vs wave frequency at fixed total wave energy: at the loop fundamental and first harmonic Fe/O rises to ~4-8 and He/O falls to ~0.5; resonances have finite width ~0.01 rad/s.'
+  uncertainty: Width would be broader with coronal wave damping (not included).
+  loc:
+    sec: '4'
+    fig: '6'
+    eq: ''
+    page: 8-9
+  quote_sha256: d2567a4d501745c19aa32b0147018f3c1b33b573f7f8adeb34abe354063c086d
+- id: E7
+  kind: simulation
+  statement: '[…]) and above.'
+  uncertainty: Assumes upflow driven by J x B leaving density profile unchanged.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: '8'
+  quote_sha256: dfc56a7b5b76145fb65c0f45e1bafefaee78c254b132718bfb44c7bbb643353a
+premises:
+- id: P1
+  statement: Low-FIP elements are enhanced in the corona and slow wind by a factor ~3; the ponderomotive force of Alfven waves on ions explains this.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: d779361b037d948bc85fc612506e6c7bcc228caa79d0ac48e4c9be55eb31e5c9
+- id: P2
+  statement: Footpoint-injected waves are largely reflected back unless frequency matches loop resonance; coronally generated waves are naturally resonant.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 0cf79b0a67af373b658c90a5cee0f12e81818f139fd0fd63468a9a589c96fefa
+- id: P3
+  statement: Convection produces upgoing chromospheric acoustic waves with roughly constant amplitude ~7 km/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.5'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: d4c07886ad82d86f02f863d70cba4ca8b91976d675dca84842fa69b474f2d231
+- id: P4
+  statement: Slow-wind regimes exist with He abundance as low as 1-2%; resonant waves on long, weak-field loops give the strongest He depletion.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: c1b2a64de810cc862e275c9d1a780474accf585651f6ecf998fcb00d44306146
+- id: P5
+  statement: Simulations show nanoflares in loops release Alfven waves as well as heat.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: d7535139740439db7123f758f0bc06b194996b70ae95827fdf27b63a0f2d9105
+- id: P6
+  statement: Quiet-Sun flux concentration dynamics suggest perturbation by granular convection (planar) rather than torsional oscillations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 6c56ac4b9d9930df8cffd3663d25b6aaa1b7299e475102634a5b8d6ee22ce42c
+- id: P7
+  statement: Alfven wave transport equations in Elsasser variables with reflection in stratified atmosphere.
+  source: general
+  card_ref: null
+  loc:
+    sec: '2.6'
+    fig: ''
+    eq: '19'
+    page: '4'
+  quote_sha256: 2992bd46cc1c6c335e21addfe8800e6db720269a91f109ffbfd8c458fbf4a8c6
+assumptions:
+- id: A1
+  statement: Fixed semi-empirical chromosphere and field model with factor-5 expansion; loop straightened with chromosphere at each end.
+  loc:
+    sec: '2.6'
+    page: '4'
+  quote_sha256: 7e3c2b457f39b67b450503c963d44c975c63237ac56426b92ecd31522bc9644c
+- id: A2
+  statement: If total slow-mode amplitude exceeds local sound speed (shock), all fractionation is switched off.
+  loc:
+    sec: '2.5'
+    page: '4'
+  quote_sha256: ec8d1c819cd3bf86c47fabfb0be75703d25b49cd85094c075cc60b2951cb7b2f
+- id: A3
+  statement: Thin flux tube approximation; comparison restricted to two idealized limits (planar shear vs torsional).
+  loc:
+    sec: '2.1'
+    page: '2'
+  quote_sha256: 91803676cf49470117ad969c8507fa3d1c411862b1449f9aef96aecd0e1551a3
+- id: A4
+  statement: Upflow speed set to 0.1-1 km/s at 1e10 cm^-3 from fast-wind proton flux and filling factor 0.1-0.01; upflow presumed driven by J x B.
+  loc:
+    sec: '3'
+    page: 6-7
+  quote_sha256: df8917d3cecb1487a313951f1e0551996daf1d5f9e610489dd6e297278af3e7d
+- id: A5
+  statement: Coronal wave damping neglected (real frequency) in loop resonance calculations.
+  loc:
+    sec: '4'
+    page: '9'
+  quote_sha256: 49fce5eefeade4bb038de34bfd1451fabb1a09a2eddbc124b7988da3f25bf241
+reasoning:
+- from:
+  - P1
+  - P2
+  - P4
+  - P7
+  - A1
+  - E5
+  - E6
+  to: C1
+  note: He depletion needs ponderomotive acceleration concentrated at chromosphere top, which requires waves arriving from above and reflecting; resonant waves give best match.
+- from:
+  - P2
+  - E5
+  - E6
+  to: C2
+  note: Footpoint waves give weak fractionation; resonance needs long loops in weak field.
+- from:
+  - C1
+  - P5
+  to: C3
+  note: Resonant coronal waves imply coronal generation, attributed to nanoflares.
+- from:
+  - E7
+  - A4
+  to: C4
+  note: Fast upflows destroy fractionation, so fast jets cannot supply observed fractionated plasma.
+- from:
+  - E1
+  - E2
+  - E3
+  - P3
+  - P6
+  - A2
+  - A3
+  to: C5
+  note: Shear waves produce more slow modes which stabilize fractionation, reducing fine tuning.
+- from:
+  - C3
+  to: C6
+  note: Stated as consequence of scenario; based on cited work.
+predictions:
+- id: F1
+  statement: Strong non-thermal line broadening (from longitudinal waves) should coincide spatially with strong FIP fractionation near loop footpoints; required amplitudes favor shear waves.
+  discriminates:
+  - wave_pressure
+  - parametric_decay_instability
+  observable: non-thermal line width vs FIP bias maps in active regions
+- id: F2
+  statement: Plasma supplied by fast (near-sonic) upflows should show little or no FIP fractionation.
+  discriminates:
+  - mass_energy_advection
+  - chromospheric_evaporation
+  observable: FIP bias of jets / fast upflows (e.g., polar jets)
+- id: F3
+  statement: Strong He depletion (He/O <~ 0.7) requires resonant coronal waves; strongest in long, weak-field loops.
+  discriminates:
+  - wave_reflection
+  - upward_propagation
+  observable: He/O in slow wind vs source loop length/field
+diagnostics:
+- id: D1
+  quantity: FIP fractionation (Fe/O, Mg/O, Si/O etc.) in fast wind
+  result: Shear waves give Fe/O ~1.1-1.2 vs torsional up to 2.8; observed ~1.4-2.1
+  discriminates:
+  - wave_pressure
+  - parametric_decay_instability
+  loc:
+    sec: '3'
+    fig: '3'
+    page: 7 (Table 1)
+  quote_sha256: b25462f565f3fb950aaa22b48e3426331f8d8150a53e2097835e1eda20d6e14f
+- id: D2
+  quantity: He/O depletion
+  result: Only resonant coronal waves reach He/O ~0.4-0.5; footpoint waves give ~0.75
+  discriminates:
+  - wave_reflection
+  - upward_propagation
+  loc:
+    sec: '5'
+    page: '8'
+  quote_sha256: fbfd1854c067127e94f3e8fdb793793db145c89d20dd71b2531739242a605eee
+- id: D3
+  quantity: FIP bias of fast upflows / polar jets
+  result: Fractionation disappears for upflow >~ sound speed, consistent with jet observations
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: '3'
+    page: '8'
+  quote_sha256: c3824bcdb84457fa3b45f57fa2b1f6a01e4877650866878df9d602151189f647
+- id: D4
+  quantity: Non-thermal line broadening co-located with FIP fractionation
+  result: Interpreted as longitudinal waves; amplitudes favor shear waves
+  discriminates:
+  - parametric_decay_instability
+  loc:
+    sec: '4'
+    page: '9'
+  quote_sha256: f544ad52ea5173cf03124d7d27b8eb155cfd2e7a184d201de73ee732e119a740
+limitations:
+- by: author
+  statement: Shear vs torsional fractionation differences in closed loops are too subtle for reliable polarization diagnosis.
+- by: author
+  statement: Low-density model corona leads to high predicted coronal wave amplitudes (~90 km/s); higher densities need lower amplitudes.
+- by: author
+  statement: Coronal consequences of the chromospheric upflow are not modeled; coronal wave damping neglected.
+- by: author
+  statement: Chromospheric model is not specific to loop footpoints.
+- by: extractor
+  statement: Nanoflare origin of the waves and slow-wind interchange source are inferred/cited, not computed in this paper.
+missing:
+- field: evidence (observation)
+  reason: not_stated
+overflow: []

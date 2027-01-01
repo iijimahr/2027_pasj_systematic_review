@@ -1,0 +1,375 @@
+schema_version: '0.2'
+card_id: 2023A&A...673A..74B
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal upflow region at the edge of an active region
+    parameters: Doppler upflow < -5 km/s in a 1 MK line
+  quantitative: false
+  hedge: possible
+  statement: Extended loops are rooted in the coronal upflow region at the active-region edge and plasma blobs flow along them; since these loops can extend well beyond the corona, they can contribute to the slow solar wind.
+  loc:
+    sec: '6'
+    fig: 1, 3
+    eq: ''
+    page: '9'
+  quote_sha256: 2c188b82e3f99028c20eaa991293e8290e0bba0e811d8183ffcf7e300133a37a
+- id: C2
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: footpoints of extended loops in active-region upflow region
+    parameters: 5 footpoints, 20 min
+  quantitative: true
+  hedge: suggest
+  statement: Doppler upflow speeds at loop footpoints (on-disk view) and apparent propagation speeds along the extended loops (side view) are both about 10 km/s, suggesting the same plasma flow, so the upflow-generating mechanism might drive propagation along the loops.
+  loc:
+    sec: 5.2, 6
+    fig: '3'
+    eq: ''
+    page: '9'
+  quote_sha256: 9cd8a0a654a443c89bb3a63414bdfe75632290e273e48db4b09b7a43667329bd
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: sub-regions of the upflow region with strong coronal intensity variability
+    parameters: lower corona / upper transition region
+  quantitative: false
+  hedge: suggest
+  statement: Where intensity variability is strong in the lower corona/upper transition region, the upflow is attributed to reconnection of hot closed coronal loops with open field lines (mechanism I).
+  loc:
+    sec: 4.2, 5.3
+    fig: 6d
+    eq: ''
+    page: 8-9
+  quote_sha256: 0fb94ad3584a4fe80a1eccbb4a0477cdc1eb25f98aa1de6a046c3481d2b397bb
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@transition_region
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sub-regions with strong chromospheric/transition-region variability but weak coronal variability
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Where variability is strong in the transition region or chromosphere but weak in the corona, the upflow is attributed to reconnection of small chromospheric loops with open field lines (mechanism II).
+  loc:
+    sec: 4.2, 5.3
+    fig: 6a-c
+    eq: ''
+    page: 8-9
+  quote_sha256: f5b42d402e26a801e4b81ea46340146eb987f94faef8918d4479c39cb6cc96b8
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  - from: magnetic_free_energy@chromosphere
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: one active-region upflow region
+    parameters: 20 min of coordinated observations
+  quantitative: false
+  hedge: suggest
+  statement: Standard-deviation maps of intensity in different atmospheric layers make it possible to distinguish where mechanism I and mechanism II dominate within the upflow region.
+  loc:
+    sec: Abstract; 6
+    fig: 4, 6
+    eq: ''
+    page: 1, 9
+  quote_sha256: d519722f0f5a8ca10313d316e0cd76e5d55cb41934ca6eda03d8a62b0e37380a
+evidence:
+- id: E1
+  kind: observation
+  statement: Spectroscopic Doppler map in a 1 MK line defines the upflow region (v < -5 km/s); velocities range from -20 to -5 km/s at the active-region edge; the region has low coronal intensity on disk.
+  uncertainty: Fitting error about +/-2 km/s; no absolute wavelength calibration.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '3'
+  quote_sha256: 99528435aaa772928192161e6e922fd8bfb6340c18dea06917373b8b76547b89
+- id: E2
+  kind: observation
+  statement: Non-thermal velocity is higher in the upflow region than its surroundings.
+  uncertainty: Not quantified in text.
+  loc:
+    sec: '3'
+    fig: 2c
+    eq: ''
+    page: '3'
+  quote_sha256: c57795667caa1efb1dcb13261d3d88c593f6521ce8556b2018618609f8dbe272
+- id: E3
+  kind: observation
+  statement: Side-view high-resolution EUV imaging (3 s cadence, 236 km resolution, 92 deg separation) shows numerous extended loops rooted in the upflow region, with brightenings moving outward along them.
+  uncertainty: Projection effects may affect footpoint location; single event.
+  loc:
+    sec: '3'
+    fig: 1, 3a
+    eq: ''
+    page: '3'
+  quote_sha256: 3a7bb6ba4f791a5c9c15970fc05738404b8ba3566ef98474c409f94b4e693b72
+- id: E4
+  kind: observation
+  statement: 'Six paired measurements at five footpoints: Doppler -6.7 to -12.0 km/s; apparent speed along loops 4.1 to 12.1 km/s (e.g. -8.6 +/- 2.3 vs 9.9 +/- 0.4 km/s).'
+  uncertainty: Errors 0.4-2.3 km/s; both are lower limits because of projection; 20 min of data.
+  loc:
+    sec: '3'
+    fig: 3b
+    eq: ''
+    page: 4-5
+  quote_sha256: 5f6b5e50c6f18d81eef6f12b2894cb2f0673bd0b21aeaf6ab3a232e1a8357e1e
+- id: E5
+  kind: observation
+  statement: Temporal standard-deviation maps in chromospheric, transition-region and coronal channels all show stronger variability in the upflow region than in quiet Sun; the corona varies most at the region centre.
+  uncertainty: Values comparable only within one instrument map, not across instruments.
+  loc:
+    sec: '4.2'
+    fig: '6'
+    eq: ''
+    page: '8'
+  quote_sha256: 257ff50a30f95bc7bc83a538008a9e92f868e1373371185c8187487d5256e685
+- id: E6
+  kind: observation
+  statement: Some places in the upflow region show high variability in the transition region only, outside the contour of strong coronal variability.
+  uncertainty: Qualitative; IRIS slit-jaw imaging only, no transition-region Doppler maps.
+  loc:
+    sec: '4.2'
+    fig: 6c, 6d
+    eq: ''
+    page: '8'
+  quote_sha256: ebf5277645dbe70d9bbc889ecd9c12ec9ebf703f89484e2866c6a0a76f9974df
+- id: E7
+  kind: observation
+  statement: Side-view and face-on coronal imagers with similar temperature response show different spatial distributions of variability, attributed to different lines of sight.
+  uncertainty: Interpretation suggested, not tested.
+  loc:
+    sec: '4.1'
+    fig: '4'
+    eq: ''
+    page: '7'
+  quote_sha256: 70dc02adfb632ba966419b46fe2542ebca490a8d02aa8549372f686e6164c949
+premises:
+- id: P1
+  statement: Upflows at active-region edges are observed at coronal temperatures, form early, persist throughout the region's life and are suggested slow solar wind sources.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 7d8c1eaa9ecf63bfbf86194679d659080bb63585d9a658b478832e757c749daa
+- id: P2
+  statement: 'Three parallel upflow mechanisms were proposed earlier: open field reconnecting with hot closed loops (I), with small chromospheric loops (II), and chromospheric plasma escaping by wave-driven expansion of open field (III).'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: ac941b7717eb4a8f5463ce6b663343348f6ad0d6c51c048d811c6085638ec3ec
+- id: P3
+  statement: Reconnection releases magnetic energy, heats surrounding plasma and drives flows, with blueshift above and redshift below the reconnection site, leaving an imprint on intensity variations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 127f8e61c77f0468ecca034f8d48e14586b7439d4dac194c2bea80c7e48fe29c
+- id: P4
+  statement: Fast wind (> 500 km/s) comes from coronal holes; slow wind (< 400 km/s) sources are debated and lie around the activity belt.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 4669c016c068ed15394d3759a4478ad27e8b6f687dbec39a164717a36b2ce6ae
+- id: P5
+  statement: Earlier magnetic topology studies indicate plasma can propagate from upflow regions along open or extended field.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 646fcc4e5bd82b26b451d54ae51855ecbd3136758627d5284656c76dc0429503
+assumptions:
+- id: A1
+  statement: Reconnection in a given layer produces stronger intensity variability in that layer, so the layer with high temporal standard deviation locates the reconnection.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: fbfc7b1f74c606d63cbdd101e9080bf78fdc036f61ae6f0f1a5521e417e76bcc
+- id: A2
+  statement: Moving intensity maxima along loops trace plasma flow (or wave propagation); measured speeds are lower limits due to projection.
+  loc:
+    sec: '3'
+    fig: 3b
+    eq: ''
+    page: '4'
+  quote_sha256: a8601cfa91e68b3ec7aca2cb87b978fbbab09b1d391bfa32ca41d0d7be1cdd99
+- id: A3
+  statement: Extended loops behave like open flux tubes reaching far beyond the corona.
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 5694baea750441da90b149b501f63ace54ea43750f5592c9cbadff48dbf7dc08
+- id: A4
+  statement: Single-Gaussian fit of the coronal line suffices; upflow region defined by threshold v < -5 km/s.
+  loc:
+    sec: 2.4, 3
+    fig: '2'
+    eq: ''
+    page: '3'
+  quote_sha256: 78aec9ab9b992aea913ba19c0ab26a5d661b975f45bb2ebba1b494de04b14170
+reasoning:
+- from:
+  - E3
+  - E4
+  - A2
+  - A3
+  - P1
+  - P5
+  to: C1
+  note: Loops rooted in upflow region carry outward-moving plasma; if they extend beyond the corona, the upflow can feed the slow wind.
+- from:
+  - E1
+  - E4
+  - A2
+  to: C2
+  note: Agreement of two independent velocity measures from two vantage points implies the same flow.
+- from:
+  - E5
+  - E6
+  - A1
+  - P2
+  - P3
+  to: C3
+  note: Strong coronal variability interpreted as reconnection between hot loops and open field in the corona.
+- from:
+  - E5
+  - E6
+  - A1
+  - P2
+  - P3
+  to: C4
+  note: Variability confined to transition region/chromosphere interpreted as reconnection of small low-lying loops with open field.
+- from:
+  - C3
+  - C4
+  - E5
+  - E6
+  to: C5
+  note: Different layers of peak variability in different sub-regions allow mechanisms I and II to be separated spatially.
+predictions:
+- id: F1
+  statement: Mechanism I should give higher coronal intensity variability near the coronal reconnection site than far from it.
+  discriminates:
+  - interchange_reconnection
+  observable: temporal standard deviation of coronal EUV intensity vs distance
+- id: F2
+  statement: Simultaneous chromospheric/transition-region raster Doppler maps and quadrature spectroscopy would test the upflow mechanisms and the flow along loops.
+  discriminates:
+  - interchange_reconnection
+  - mass_energy_advection
+  observable: Doppler shifts in chromospheric/TR lines and quadrature coronal spectra
+diagnostics:
+- id: D1
+  quantity: Doppler shift (coronal line)
+  result: upflow -5 to -20 km/s; -6.7 to -12.0 km/s at loop footpoints
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: 3, 5.2
+    fig: 2, 3
+    eq: ''
+    page: 3-5, 9
+  quote_sha256: 933b09fa7af7dd903ad5a14c5134af946de932aad52603b6a8e87724eab012a2
+- id: D2
+  quantity: nonthermal line width
+  result: enhanced in upflow region relative to surroundings
+  discriminates: []
+  loc:
+    sec: '3'
+    fig: 2c
+    eq: ''
+    page: '3'
+  quote_sha256: d888ac20bf2492380863c5faacd0104eea64c83afcebcca0f6322e74c654cedf
+- id: D3
+  quantity: temporal standard deviation of intensity per atmospheric layer
+  result: layer of strongest variability used to separate coronal (I) from chromospheric/TR (II) interchange reconnection
+  discriminates:
+  - interchange_reconnection
+  loc:
+    sec: '4.2'
+    fig: 4, 6
+    eq: ''
+    page: '8'
+  quote_sha256: c38e49792b097f38031143e0a83c72ae316d53a54905e738fcb6e9ea29a41d45
+limitations:
+- by: author
+  statement: Single upflow region and 20 min of data with five footpoints; more upflow regions and longer series are needed.
+- by: author
+  statement: Projection effects affect loop rooting and velocities; reported velocities are lower limits.
+- by: author
+  statement: IRIS sit-and-stare mode prevented comparison of chromospheric/TR and coronal Doppler maps.
+- by: extractor
+  statement: No magnetic field measurements or extrapolations are used; reconnection and open field are inferred from intensity variability, not shown directly.
+- by: extractor
+  statement: Mechanism III (wave-driven expansion) is not tested; the link to the slow solar wind is not traced in situ.
+missing:
+- field: 'evidence: simulation/theory'
+  reason: not_stated
+overflow: []

@@ -1,0 +1,425 @@
+schema_version: '0.2'
+card_id: 2026ApJ..1009..132E
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: weakly ionized lower-to-mid chromosphere (cold regions)
+    parameters: E/B 10^2.5-10^5 m/s, T 2000-5000 K, ionization fraction 1e-9-1e-3, B 0.24-691 G; driving field 1.7-6.5 times threshold
+  quantitative: true
+  hedge: assert
+  statement: A meter-scale electrostatic collisional multifluid instability converts energy from neutral flows (an electric field in the neutral frame) into turbulent motions and heating of charged species in the chromosphere.
+  loc:
+    sec: Abstract; 3.1
+    fig: '1'
+    eq: ''
+    page: 1, 10-13
+  quote_sha256: 1047f24566fa1c4d24782c923a920424f1982ddda53e986211251b758d43fcdb
+- id: C2
+  process:
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere where the instability grows
+    parameters: relative surplus driving field (E/Ethr - 1) about 0.7-5.5
+  quantitative: true
+  hedge: assert
+  statement: Relative turbulent heating of charged species increases linearly with relative surplus driving field; at E/Ethr = 2 electrons heat by about 23% and heavy ions by 17-49%, while H+ heating is almost negligible.
+  loc:
+    sec: 3.2.1
+    fig: '3'
+    eq: ''
+    page: 15-17
+  quote_sha256: 0701eb524b4df5877571a9f4d350d8efca650bf95b270374eef239cd609d6b5e
+- id: C3
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: weakly ionized chromosphere where the instability is predicted
+    parameters: zeroth-order neutral heating rates 0.00165-2850 K/s
+  quantitative: true
+  hedge: assert
+  statement: Instability-driven turbulence increases the neutral heating rate (via thermalization with heated charged species and frictional heating) by (43 +/- 7)% on average, independent of driving field.
+  loc:
+    sec: 3.2.4; 5
+    fig: '5'
+    eq: '8'
+    page: 19-20, 23
+  quote_sha256: 38715f7d9703bdd05f89244a45d943720616010ce098175f4b4dafa7b7bec6c9
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: weakly ionized chromosphere
+    parameters: zeroth-order (laminar) drift heating
+  quantitative: false
+  hedge: suggest
+  statement: Zeroth-order frictional neutral heating from charged-species drifts is likely not properly implemented in large-scale models and may have a large impact, possibly reducing the need for ad-hoc heating in cold regions.
+  loc:
+    sec: 2.1; 4
+    fig: ''
+    eq: '5'
+    page: 4, 21-22
+  quote_sha256: 5e33dd0ad4cb2d59cc8c2e742685d45ff30377c74358f5acae5a5bbe581c1ba7
+- id: C5
+  process:
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: turbulent_cascade
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: E/Ethr = 2 to 5
+  quantitative: true
+  hedge: suggest
+  statement: Ion turbulent motions grow roughly linearly with surplus driving field, reaching up to a few km/s, which may explain part of observed nonthermal line broadening and microturbulence.
+  loc:
+    sec: 3.2.2; 4
+    fig: '4'
+    eq: ''
+    page: 17-18, 20-21
+  quote_sha256: 1c55f990a7381c7d1b06ddea0ef0b5cec51ff97ccf4f94473d274150a26aa129
+- id: C6
+  process:
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: kinetic_instability
+    to: magnetic_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: all suite simulations
+  quantitative: true
+  hedge: assert
+  statement: 'Turbulence rotates average current toward the driving field: Pedersen current increases by up to about 60% (shorting out the driving field) and Hall current decreases by up to about 80%; this may also contribute to reconnection in 3D.'
+  loc:
+    sec: 3.1; 3.2.3; 5
+    fig: '1'
+    eq: ''
+    page: 13, 19, 23
+  quote_sha256: f83c4a2b1bb3828d20aed45cd3818b4430b245e1499dac6f0776f15b6730fd51
+evidence:
+- id: E1
+  kind: simulation
+  statement: Suite of 33 2D kinetic particle-in-cell simulations of the instability spanning five chromospheric parameters over orders of magnitude (box 0.063-80.1 m, duration 0.16-425 ms).
+  uncertainty: Charged densities artificially scaled; 2D only; 10 additional points failed to grow and were excluded.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: ''
+    page: 6-10
+  quote_sha256: 5edcd87b05108906ab6575b3576b9326eb1539ac2c0a66366614c92fa37881ec
+- id: E2
+  kind: simulation
+  statement: 'Typical run: electron temperature rises from ~7000 K to 11160 K (heating 4140 +/- 710 K); heavy ions heat by 5900-8100 K; H+ by 114 K; neutral heating rate 2.41 K/s vs zeroth-order 1.60 K/s (+50%).'
+  uncertainty: One standard deviation over turbulent-regime time series; particle noise significant for electron turbulent motions.
+  loc:
+    sec: '3.1'
+    fig: 1, 2
+    eq: ''
+    page: 12-15
+  quote_sha256: 6edd5056b6e036af6a6b33829ce16cc7349f0defedc5d1333a2de6923ddd7a1f
+- id: E3
+  kind: analysis
+  statement: Linear fits of relative turbulent heating vs relative surplus driving field for each species from 10,000 resampled fits; at E/Ethr = 5 H+ heating only 4.6%.
+  uncertainty: Two highest-E/B runs excluded; three outliers in electrons; fit errors one standard deviation.
+  loc:
+    sec: 3.2.1
+    fig: '3'
+    eq: ''
+    page: 15-17
+  quote_sha256: d2192151bddf61c21a9da5e436e8017b6ce88cd30d23b56b206cf23871b2b96e
+- id: E4
+  kind: analysis
+  statement: Ratio of turbulent to zeroth-order neutral heating rate is flat in driving field with intercept 1.433 +/- 0.067; 28 of 33 runs exceed 29% increase.
+  uncertainty: Same exclusions; almost all points within one standard deviation of fit.
+  loc:
+    sec: 3.2.4; Abstract
+    fig: '5'
+    eq: '8'
+    page: 1, 19-20
+  quote_sha256: ac497e37f33d31020707f98216e8f122062ca2d71bddaa56c9b1ee0081eb4e7e
+- id: E5
+  kind: simulation
+  statement: Ion turbulent motions at E/Ethr = 5 are about 0.6-2.9 km/s depending on ion group; a typical run gives a few km/s.
+  uncertainty: Electron motions excluded due to particle-noise background >55%; possible nonlinearity near threshold.
+  loc:
+    sec: 3.2.2
+    fig: '4'
+    eq: ''
+    page: 17-18
+  quote_sha256: 2dd0ba394bf89e78d2b797797b72c15b267e664dd9de904217806f4e390b2632
+- id: E6
+  kind: simulation
+  statement: Hall current decreases in all runs (1-84%, mean 54%); Pedersen current increases in all but three runs (4-62%, mean 31%).
+  uncertainty: No clear linear trend with driving field.
+  loc:
+    sec: 3.2.3
+    fig: ''
+    eq: ''
+    page: '19'
+  quote_sha256: 233208154632784a6609603862cc77f72eec000bdf4ba64b13bbb0a5a9422b83
+- id: E7
+  kind: simulation
+  statement: A hybrid (fluid-electron) simulation at a point where the fully kinetic code showed no growth does produce instability and heating (electrons 443 K, heavy ions 567-1378 K), larger than extrapolated fits for most species.
+  uncertainty: Hybrid neglects kinetic electron effects; extrapolation below suite range.
+  loc:
+    sec: Appendix D
+    fig: '9'
+    eq: D1
+    page: 31-33
+  quote_sha256: fb88edc2f129f46b2f2fa96749f952bb1bd0eee7374c47d3dae79f9b29f20c30
+- id: E8
+  kind: simulation
+  statement: The two highest-E/B runs (Te > 40000 K) show turbulent electron cooling and about 20% decrease of neutral heating rate.
+  uncertainty: May be physically inaccurate due to neglected radiation.
+  loc:
+    sec: 3.2.1; Appendix B
+    fig: '7'
+    eq: ''
+    page: 16-17, 28-29
+  quote_sha256: 0852f61891eab98cc76697a32a479715282eeab173cc69d195de7b34ffda624c
+premises:
+- id: P1
+  statement: Large-scale chromospheric models predict temperatures too cold by more than 1000 K relative to observations and synthesize Mg II h and k lines that are too narrow.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 851b749a99f1a22863e7b4c40e47bec20418da8c1b36e08bbcfb50699aa3b5ef
+- id: P2
+  statement: Prior work predicts growth of this instability across a wide range of chromospheric parameters and shows it drives turbulence and heating; single-fluid MHD models exclude it.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 832b1a2f69200709cd7a69a60f42ba4cdf18aab0a944b078552910513901f1bf
+- id: P3
+  statement: Turbulent effects are robust across multifluid 2D, kinetic 2D and kinetic 3D simulations at one parameter point; 3D gives only slightly (10-15%) more electron heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 2.2; 4
+    fig: ''
+    eq: ''
+    page: 2, 5, 22
+  quote_sha256: 369e5819ae6d4c52d382d32320c557d6165bf81ad5a89df2bce2b44e653287d0
+- id: P4
+  statement: In weakly ionized regions, electrons are governed by electromagnetic forces while ions are dragged by neutral collisions; the resulting electron-ion drift drives the instability.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 347ebf63d9a516b17d1c9b5dda11a190a8593b8d38de15f98b6e74ae36f9336f
+- id: P5
+  statement: Artificial density scaling and finite box size somewhat suppress turbulent effects, giving slightly underestimated heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.3; 4
+    fig: ''
+    eq: ''
+    page: 9, 22
+  quote_sha256: 10e75a6630fd17721841e15b09a2232a5b467e801d1de98db276e0a3c6488f5c
+assumptions:
+- id: A1
+  statement: Electrostatic system with constant magnetic field; only neutral hydrogen; Coulomb collisions neglected; neutrals as a uniform stationary background.
+  loc:
+    sec: 2.1; 2.2
+    fig: ''
+    eq: 1a-1d
+    page: 3-5
+  quote_sha256: e1d6864b877c863d12a00b33d03c7e63e654b70b542bba9cc2e4172fa7ed4620
+- id: A2
+  statement: A constant external electric field represents the background field from large-scale chromospheric dynamics (neutral flows in the neutral frame).
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 48c19bfe8b8421728f0eb58fb66d811c4f811f7e7069dc0f55ecb7faddd90607
+- id: A3
+  statement: Charged species densities scaled by a common factor to reduce cost, assumed to change the physics only weakly.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: ''
+    page: 8-9
+  quote_sha256: d31e317ff123da9660915680bb76ee876781c252c7925e66759875142de982ca
+- id: A4
+  statement: Heavy ions grouped into three species; He II neglected; neutral temperature equals single-fluid temperature.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: d2153a38f58210682eba4d5dfddc3c9f4dce5419d9f83c2c7376c2288b9bdccb
+- id: A5
+  statement: Radiation is neglected in the theory and simulations.
+  loc:
+    sec: 3.2.1
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: 23ee9c4065b832a876541d6d4324507fbe99ba936dc33ac4838e4bbc746c9c0f
+- id: A6
+  statement: Neutral heating rate is inferred from the neutral thermal equation using simulated charged-species moments.
+  loc:
+    sec: 2.1; 3.1
+    fig: '2'
+    eq: '2'
+    page: 4, 14
+  quote_sha256: 3f8d0038ea4b78a0e8423e3826858109a873ab2155346446280a390a5597fa68
+reasoning:
+- from:
+  - P2
+  - P4
+  - A1
+  - A2
+  - E1
+  - E2
+  to: C1
+  note: Driving field representing neutral flows triggers instability growth, saturation into turbulence, and temperature increases in the suite.
+- from:
+  - E1
+  - E3
+  - A3
+  - P5
+  to: C2
+  note: Resampled linear fits across the suite give proportional heating; treated as lower bounds.
+- from:
+  - E2
+  - E4
+  - A6
+  to: C3
+  note: Neutral heating inferred from collisional thermalization and friction is ~43% above zeroth order with flat dependence.
+- from:
+  - P1
+  - E4
+  to: C4
+  note: Model-observation temperature discrepancy plus missing zeroth-order and turbulent heating suggests reduced need for ad-hoc heating.
+- from:
+  - E5
+  to: C5
+  note: Simulated ion velocity dispersions compared to observed nonthermal velocities and microturbulence.
+- from:
+  - E6
+  to: C6
+  note: Average current components measured before and after turbulent onset.
+predictions:
+- id: F1
+  statement: Turbulent motions of a few km/s from the instability should contribute to nonthermal line broadening / microturbulence in the cold chromosphere.
+  discriminates:
+  - kinetic_instability
+  - turbulent_dissipation
+  observable: nonthermal widths of optically thin chromospheric lines; inversion microturbulence
+- id: F2
+  statement: Including the zeroth-order frictional heating plus ~45% instability enhancement in large-scale models may remove the cold-bubble temperature discrepancy.
+  discriminates:
+  - ion_neutral_damping
+  - kinetic_instability
+  observable: minimum chromospheric temperatures in models vs observations
+- id: F3
+  statement: Velocity drift between high-FIP and low-FIP ion groups driven by the instability may lead to chemical fractionation.
+  discriminates:
+  - kinetic_instability
+  observable: FIP bias / abundance fractionation
+diagnostics:
+- id: D1
+  quantity: nonthermal line broadening / microturbulence
+  result: simulated ion turbulent motions of a few km/s consistent with observed nonthermal velocities in an optically thin O I line and inverted microturbulence
+  discriminates:
+  - kinetic_instability
+  loc:
+    sec: 3.1; 4
+    fig: '4'
+    eq: ''
+    page: 14, 20-21
+  quote_sha256: 45cf8211c753fe61b0e9da8983c9541b1d33384547bdf6aca7c771709fe6a84f
+- id: D2
+  quantity: FIP bias (chemical fractionation)
+  result: turbulence separates average velocities of high-FIP (C+N+O+Ne) and low-FIP heavy ion groups in a typical run; possible alternative fractionation mechanism (not quantified)
+  discriminates:
+  - kinetic_instability
+  - wave_pressure
+  loc:
+    sec: 3.1; 4
+    fig: '1'
+    eq: ''
+    page: 13, 21
+  quote_sha256: a65eb29d613dd6233c68fd59d0741905d0659fb1e9c56bcc6a28a52bb2ac18f3
+- id: D3
+  quantity: chromospheric minimum temperature (cold bubbles)
+  result: models too cold by >1000 K vs observations ~3300 K; motivates added heating
+  discriminates:
+  - ion_neutral_damping
+  - kinetic_instability
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 39ae3c76a050ca767817e5d8dcb7e8f49b243c5dac07f32bf5a805c8e8698e20
+limitations:
+- by: author
+  statement: 2D only; parallel electric field effects excluded, likely underestimating heating.
+- by: author
+  statement: Finite box sizes underresolve the turbulent regime; artificial density scaling suppresses the instability; results likely lower bounds.
+- by: author
+  statement: 'Selection bias: suite favors cheap-to-simulate points, excludes regions with nHII/ne > 70.4% and 10 non-growing points.'
+- by: author
+  statement: Linear trends may fail near threshold (predict negative motions); extrapolation outside tested range may be nonphysical.
+- by: author
+  statement: Radiation neglected; highest-E/B runs show anomalous electron cooling.
+- by: extractor
+  statement: No direct comparison of total heating budget with chromospheric radiative losses; relevance to coronal heating is not addressed.
+missing:
+- field: coronal / solar wind relevance
+  reason: not_stated
+overflow: []

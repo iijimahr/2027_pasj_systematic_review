@@ -1,0 +1,216 @@
+blind_id: K3b74ac6570
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal flux tubes / loops with non-uniform boundary layer; also chromospheric tubes and filament threads beyond thin tube
+    parameters: driver frequency between internal and external Alfven frequencies; density contrast 3 in plots
+  quantitative: true
+  hedge: assert
+  statement: Resonant absorption in the non-uniform tube boundary is an effective mechanism for spatial damping of propagating kink waves driven from below, converting the global kink motion into localized Alfvenic motions.
+- id: C2
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal waveguides
+    parameters: all physically relevant frequencies; damping length proportional to 1/f (TGV relation)
+  quantitative: true
+  hedge: assert
+  statement: The damping length is a monotonically decreasing function of frequency, exactly inversely proportional at low frequency, so resonant absorption acts as a low-pass filter removing high-frequency kink waves from a broadband spectrum.
+- id: C3
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: phase_mixing
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: solar atmosphere along waveguides
+    parameters: broadband driven kink waves
+  quantitative: false
+  hedge: possible
+  statement: If the localized Alfvenic motions are eventually dissipated, resonant absorption should give a characteristic, frequency-dependent height distribution of wave heating, with high frequencies dissipated lower down.
+- id: C4
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loops / propagating transverse waves
+    parameters: thin tube regime
+  quantitative: false
+  hedge: assert
+  statement: Resonant damping of propagating kink waves due to radial density inhomogeneity offers a natural explanation for the in-situ dissipation inferred from observed outward/inward coronal wave power.
+- id: C5
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: flux tubes
+    parameters: thin tube and beyond
+  quantitative: true
+  hedge: assert
+  statement: 'Spatial and temporal damping are equivalent: in the thin tube limit damping per wavelength equals damping per period, and beyond it they are related by group and phase speeds.'
+- id: C6
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loops
+    parameters: standing overtones and high-frequency propagating waves
+  quantitative: false
+  hedge: possible
+  statement: The difficulty of detecting overtones of standing kink waves and high-frequency propagating waves may be a direct consequence of resonant-absorption filtering.
+evidence:
+- id: E1
+  kind: theory
+  statement: Thin-tube, thin-boundary analytic damping per wavelength L_D/lambda = (2/pi)(1/m)(R/l)(rho_i+rho_e)/(rho_i-rho_e) for a sinusoidal profile, identical to the standing-wave damping per period; wider layers give stronger attenuation.
+  uncertainty: Valid for l/R << 1, omega R / v_A << 1, weak damping (k_I << k_R).
+- id: E2
+  kind: theory
+  statement: Damping length normalized to radius is inversely proportional to dimensionless frequency in the thin tube limit (TGV relation).
+  uncertainty: Low-frequency limit; extended numerically beyond.
+- id: E3
+  kind: analysis
+  statement: Beyond thin tube (finite radius), damping per wavelength increases moderately and monotonically with frequency; damping length still follows 1/f closely even as f approaches 1, for three layer widths and density contrast 3.
+  uncertainty: Semi-analytic with resonance assumed at r = R.
+- id: E4
+  kind: simulation
+  statement: Full resistive eigenvalue calculations without thin-tube/thin-boundary approximations agree very well with the analytic and semi-analytic damping per wavelength and damping length.
+  uncertainty: Small deviations attributed to resonance location assumed at r = R.
+- id: E5
+  kind: analysis
+  statement: Compiled observed estimates of k_z R for various propagating and standing modes range from ~0.03 to ~1.4; coronal kink observations lie in the thin-tube regime, chromospheric torsional waves and filament threads near k_z R ~ 1.
+  uncertainty: Based on reported widths and wavelengths; ranges only.
+premises:
+- id: P1
+  statement: Ubiquitous small-amplitude propagating transverse waves are observed in the corona, with outward power about twice inward power, implying in-situ damping.
+  source: external
+- id: P2
+  statement: Observed propagating transverse waves are more consistent with kink modes than pure (torsional) Alfven waves.
+  source: external
+- id: P3
+  statement: Resonant absorption is the most likely explanation for rapid damping of standing kink oscillations in coronal loops and prominence threads.
+  source: external
+- id: P4
+  statement: Observed kink wave frequencies peak around 5 minutes, indicating a p-mode driven photospheric origin.
+  source: external
+- id: P5
+  statement: In resonant absorption, transverse motion is converted to azimuthal motions in the boundary layer, where phase mixing cascades energy to small scales for efficient dissipation.
+  source: external
+assumptions:
+- id: A1
+  statement: Straight cylindrical flux tube with constant axial field, no gravity and no pressure; only radial density inhomogeneity.
+- id: A2
+  statement: Sinusoidal density profile in a boundary layer of width l; thin boundary approximation (l/R << 1) with resonance at r = R.
+- id: A3
+  statement: Real driver frequency and complex wavenumber (driven, spatially damped waves); weak damping.
+- id: A4
+  statement: Linear, static equilibrium; driver frequency between internal and external Alfven frequencies.
+reasoning:
+- from:
+  - P3
+  - P5
+  - E1
+  - E4
+  - A1
+  - A2
+  - A3
+  to: C1
+  note: Analytic and resistive results give finite damping lengths for driven kink waves due to the boundary resonance.
+- from:
+  - E2
+  - E3
+  - E4
+  to: C2
+  note: Damping length scales as 1/f, so high frequencies are damped over shorter distances.
+- from:
+  - C2
+  - P5
+  to: C3
+  note: Frequency-dependent penetration height implies height-dependent deposition if Alfvenic energy is dissipated; dissipation step via phase mixing is inferred from P5.
+- from:
+  - P1
+  - P2
+  - C1
+  to: C4
+  note: Theory provides a mechanism for in-situ damping inferred from outward/inward power.
+- from:
+  - E1
+  - E3
+  to: C5
+  note: Comparison of damping per wavelength with damping per period formulae.
+- from:
+  - C2
+  - E5
+  to: C6
+  note: Observed modes lie in the regime least affected by resonant absorption; higher frequencies are filtered.
+predictions:
+- id: F1
+  statement: High-frequency components of broadband kink wave trains are dissipated lower in the atmosphere; each frequency has a distinct penetration height, damping length proportional to 1/f.
+  discriminates:
+  - resonant_absorption
+  observable: frequency dependence of propagating transverse wave power/damping length with height
+- id: F2
+  statement: Higher overtones of standing kink waves damp faster than the fundamental (damping time inversely proportional to longitudinal mode number).
+  discriminates:
+  - resonant_absorption
+  observable: damping times of standing kink overtones
+- id: F3
+  statement: Resonant damping keeps frequency constant in time, unlike loop-cooling damping where frequency changes with time.
+  discriminates:
+  - resonant_absorption
+  observable: time variation of oscillation frequency
+diagnostics: []
+limitations:
+- by: author
+  statement: Simple straight cylinder model with no gravity or pressure; only radial density inhomogeneity.
+- by: author
+  statement: A detailed comparison of observations with the expected frequency-dependent response is needed to quantify the spatial distribution of wave heating; left to future work.
+- by: author
+  statement: Analytic approximations assume the resonance at r = R, causing small deviations from resistive results.
+- by: extractor
+  statement: No heating rate or energy budget is computed; dissipation of resonantly produced Alfvenic motions is assumed, not modelled; no longitudinal stratification or expansion.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

@@ -1,0 +1,177 @@
+blind_id: K7d986f3cfc
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: east (negative-polarity) side of an emerging active region in the quiet Sun
+    parameters: first 8 h of emergence; ~800 G polarities; opposite field orientation with pre-existing field
+  quantitative: true
+  hedge: suggest
+  statement: On the side where emerging and pre-existing field lines are oppositely oriented in a complex geometry, the interface (thermal shield) is likely heated by magnetic reconnection, giving an emission peak at least 20% higher than on the other side.
+- id: C2
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@corona
+  - from: magnetic_energy@corona
+    arrow: compressional_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: west (positive-polarity) side and north-south edges of the emerging region
+    parameters: same-orientation field lines
+  quantitative: false
+  hedge: suggest
+  statement: Where emerging and pre-existing field lines share orientation, the shield temperature increase is attributed to build-up of magnetic pressure (magnetic compression) rather than reconnection; the symmetric north-south double peak is likewise more likely compression.
+- id: C3
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: AR emerging near supergranular-like boundary
+    parameters: no relative rotation of polarities in 8 h
+  quantitative: false
+  hedge: suggest
+  statement: 'The absence of polarity rotation suggests the emerging flux carries little twist: either a weakly twisted buoyant tube or a near-surface flux sheet.'
+- id: C4
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: emerging AR interface with quiet-Sun corona
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: 'Flux emergence also generates impulsive events: external reconnection between emerging and pre-existing fields and internal reconnection within the emerging bundles; field lines from the emerging negative polarity are seen reconnecting.'
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Photospheric line-of-sight magnetograms over 8 h: bipolar AR emerges in mixed-polarity supergranular-like quiet Sun; axis between new polarities stays east-west (no rotation).'
+  uncertainty: Pixel 0.56 arcsec, 45 s cadence; line-of-sight field only.
+- id: E2
+  kind: observation
+  statement: Unsigned flux increases at ~4e19 Mx/h overall; negative flux +18% (2.7e19 Mx/h), positive +8% (1.2e19 Mx/h).
+  uncertainty: Line-of-sight converted to vertical; transverse components and inclination not accounted for, so net flux imbalance appears.
+- id: E3
+  kind: observation
+  statement: 'EUV images (50000 K to ~10 MK channels): cool, finely structured material in 304/171 A; hot channels show large-scale loops of the emerging bundle interacting with pre-existing field; north-south expansion ~2.5 Mm/h (18 to 28 Mm), none east-west.'
+  uncertainty: 36 s cadence; level-1 preliminary calibration; broad-band channels multithermal; 94 A near noise.
+- id: E4
+  kind: observation
+  statement: Three-hour averaged intensity profiles in five EUV channels show double peaks at the edges of the emerging region (thermal shield) with a central dip; along east-west the negative-polarity peak is at least 20% higher; along north-south the peaks are symmetric.
+  uncertainty: Single active region; intensities normalised to maximum.
+- id: E5
+  kind: observation
+  statement: EUV brightenings and loops connecting pre-existing P3 and emerging N2 polarities; in 171 A movie field lines from N2 are reconnected from P2 to P3.
+  uncertainty: Qualitative, from movie inspection.
+- id: E6
+  kind: observation
+  statement: Both polarities have similar field strength (~800 G), so the asymmetry is not due to field strength.
+  uncertainty: ''
+premises:
+- id: P1
+  statement: Flux emergence transports magnetic energy and plasma from the convection zone; standard models invoke buoyant twisted tubes or near-surface flux sheets, with twist transport causing polarity rotation.
+  source: external
+- id: P2
+  statement: Emerging regions tend to appear at supergranular cell centres with strong upflows/horizontal flows.
+  source: external
+- id: P3
+  statement: 3D flux emergence models show cool material at the centre of the emerging flux rope; a radiative MHD emergence simulation has similar time and spatial scales (but 3000 G vs 800 G).
+  source: external
+- id: P4
+  statement: Reconnection converts magnetic energy into kinetic and thermal energy where field lines have different orientations; compression acts when geometry prevents reconnection.
+  source: general
+assumptions:
+- id: A1
+  statement: Channel temperature taken as peak of its response function, despite multithermal channels.
+- id: A2
+  statement: Coronal field topology (Fig. 4 sketch) inferred from photospheric polarity distribution.
+- id: A3
+  statement: Impulsive reconnection gives higher peak emission than slow compression.
+- id: A4
+  statement: Central emission dip is due to emerging cool plasma.
+reasoning:
+- from:
+  - P4
+  - A2
+  - A3
+  - E4
+  - E5
+  - E6
+  to: C1
+  note: Asymmetric peak with similar field strength plus opposite-orientation topology implies reconnection on east side.
+- from:
+  - P4
+  - A2
+  - E4
+  - E6
+  to: C2
+  note: Same-orientation field on west side and symmetric N-S peaks interpreted as compression heating.
+- from:
+  - P1
+  - E1
+  to: C3
+  note: No polarity rotation implies little twist transport.
+- from:
+  - E5
+  - P4
+  to: C4
+  note: Observed reconnection of N2 field lines and brightenings at interface.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: asymmetry of EUV intensity double peak across emerging region
+  result: '>=20% higher peak at negative polarity (E-W); symmetric N-S'
+  discriminates:
+  - magnetic_reconnection
+  - compressional_heating
+limitations:
+- by: author
+  statement: Observed flux ignores field inclination/transverse components, producing apparent net flux change.
+- by: author
+  statement: Broad-band EUV channels are multithermal; preliminary calibration used.
+- by: author
+  statement: AR 11076 is a peculiar example (supergranular boundary, little twist).
+- by: extractor
+  statement: Single event; heating mechanism attribution is interpretive from a sketch topology without field extrapolation or energy estimate.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

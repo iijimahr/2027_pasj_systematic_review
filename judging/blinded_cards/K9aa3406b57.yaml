@@ -1,0 +1,216 @@
+blind_id: K9aa3406b57
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: polar coronal hole plumes at the limb
+    parameters: mean apparent speed ~135 km/s, 0.5-1.5 MK, repeat times 5-25 min
+  quantitative: true
+  hedge: suggest
+  statement: Quasi-periodic intensity disturbances on polar plumes are field-aligned high-speed upflows (jets) rather than propagating slow-mode waves.
+- id: C2
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: polar plumes, open field
+    parameters: heated plasma >= 1 MK
+  quantitative: false
+  hedge: suggest
+  statement: The plume jets load a significant amount of heated (>= 1 MK) plasma into the fast solar wind along open field lines.
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: plume footpoints
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: By similarity with upflows elsewhere, the plume jets are suggested to originate in the upper chromosphere, rooted in dynamic Type-II spicules.
+- id: C4
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: wave_excitation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: plumes, fast wind
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Quasi-periodic mass loading should trigger Alfven waves; the loaded mass may create reflecting conditions for a turbulent cascade of Alfvenic energy that accelerates the fast wind.
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: flux_tube_interaction
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: plume base
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: The jets are expected to be triggered by complex interactions of small-scale magnetic flux elements at the plume base and its surroundings.
+evidence:
+- id: E1
+  kind: observation
+  statement: Background-subtracted EUV 171 A time-distance plot along a plume shows inclined stripes of ~5-7% intensity enhancement; a reference jet moves at 142 km/s, with only ~15 km/s variance over four hours.
+  uncertainty: Speed +/- 10 km/s for the reference jet.
+- id: E2
+  kind: analysis
+  statement: Wavelet analysis shows quasi-periodic occurrence every 5 to ~15 min, predominantly 15-18 min; ten plumes give periods of 16.6 +/- 6.6 min.
+  uncertainty: 95% significance contours.
+- id: E3
+  kind: observation
+  statement: 123 individual events in ten plumes give apparent speeds with mean 134 +/- 14 km/s.
+  uncertainty: Distribution width incorporates error in deducing x-t gradients.
+- id: E4
+  kind: observation
+  statement: Same type of jets seen in all coronal passbands, over 0.6-1.5 MK.
+  uncertainty: Passbands not taken simultaneously, so co-occurrence of cool and hot jets in the same pixel is unclear.
+- id: E5
+  kind: observation
+  statement: '[…] covers the whole coronal-hole limb.'
+  uncertainty: Spatial resolution and compression limit diagnosis.
+premises:
+- id: P1
+  statement: Weak quasi-periodic perturbations in coronal imaging of active regions, quiet Sun and coronal holes are directly related to weak high-speed blue-wing asymmetries, co-spatial with Type-II spicules.
+  source: external
+- id: P2
+  statement: Plume quasi-periodicities have previously been interpreted as propagating slow-mode magnetoacoustic waves.
+  source: external
+- id: P3
+  statement: Type-II spicules carry a ubiquitous and significant Alfven wave flux.
+  source: external
+- id: P4
+  statement: Reflection-driven turbulent cascade of Alfvenic energy is needed to accelerate the wind.
+  source: external
+- id: P5
+  statement: High-latitude in-situ wind observations support plume material loading into the fast wind.
+  source: external
+- id: P6
+  statement: Co-located upflows across a wide temperature range and simultaneous multi-temperature large jets suggest multi-thermal events.
+  source: external
+assumptions:
+- id: A1
+  statement: Similarity in intensity enhancement, periodicity and speed with upflows in other magnetic regions implies a common cause.
+- id: A2
+  statement: Disturbances propagate along the plume field direction.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - P1
+  - A1
+  - A2
+  to: C1
+  note: Properties match spectroscopically confirmed upflows elsewhere; long periods hard to reconcile with lower-atmosphere wave timescales.
+- from:
+  - C1
+  - E4
+  - P5
+  to: C2
+  note: Upflows of >= 1 MK plasma along open field load the fast wind.
+- from:
+  - P1
+  - A1
+  to: C3
+  note: Upflows elsewhere are rooted in Type-II spicules.
+- from:
+  - C1
+  - P3
+  - P4
+  to: C4
+  note: Mass loading changes field-line tension, launching Alfven waves; Alfven speed above upflow speed gives reflection.
+- from:
+  - P6
+  to: C5
+  note: Driving attributed to small-scale flux interactions, citing prior work.
+predictions:
+- id: F1
+  statement: Spectroscopy along the long axis of equatorial-hole plumes should show blue-wing asymmetries and line intensity/Doppler/width phase relations distinguishing upflows from waves.
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+  observable: line core intensity, Doppler shift, line broadening phase relations; blue-wing asymmetry
+- id: F2
+  statement: Simultaneous multi-temperature imaging should show whether cool and hot jets co-occur in the same pixel.
+  discriminates:
+  - mass_energy_advection
+  observable: co-spatial multi-passband EUV jets
+- id: F3
+  statement: Precise spectroscopic imaging in polar regions should measure Alfven wave propagation and magnitude in plume and interplume.
+  discriminates:
+  - wave_excitation
+  - turbulent_cascade
+  observable: Alfven wave amplitude and propagation from coronal spectroscopic imaging
+diagnostics:
+- id: D1
+  quantity: Spectral line blue-wing asymmetry
+  result: cited as linked to imaging perturbations elsewhere; proposed test for plumes
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+- id: D2
+  quantity: Temperature range of disturbances
+  result: seen from 0.6 to 1.5 MK
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+limitations:
+- by: author
+  statement: The wave/upflow problem is ill-posed; both interpretations limited by high inclination of polar plumes relative to the line of sight.
+- by: author
+  statement: Chromospheric Alfven speed and coronal sound speed are similar (~100 km/s), complicating discrimination.
+- by: author
+  statement: Passbands not simultaneous; multi-thermal nature not confirmed.
+- by: extractor
+  statement: No spectroscopic data in this study; the upflow interpretation rests on analogy with other regions.
+missing: []
+overflow: []

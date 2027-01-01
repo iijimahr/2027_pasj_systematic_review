@@ -1,0 +1,236 @@
+blind_id: K69033b91d4
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: emerging flux region, low atmosphere around the temperature minimum (0-2 Mm)
+    parameters: reconnecting fields of several hundred G; 2.5D single-fluid MHD with partial ionization
+  quantitative: true
+  hedge: suggest
+  statement: Reconnection between emerging and background flux forms a current sheet that becomes plasmoid-unstable above 0.5 Mm; plasmoid collision and coalescence produce a turbulent, multi-thermal region heated from several thousand K to about 1e5 K, explaining UV bursts.
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: same reconnection current sheet spanning photosphere to middle chromosphere
+    parameters: hot plasma above ~0.4 Mm, cool plasma to current-sheet bottom
+  quantitative: true
+  hedge: suggest
+  statement: 'Ellerman bombs and UV bursts can arise in the same reconnection process: hot (>2e4 K) and cool dense plasma are mixed in plasmoids at about the same height, with hot structures concentrated above ~0.4 Mm and cool plasma extending lower.'
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: low chromosphere around the temperature minimum region
+    parameters: fixed ionization fraction; density >~1e20 m^-3
+  quantitative: true
+  hedge: assert
+  statement: Reconnection heating by ambipolar diffusion in the low chromosphere around the temperature minimum is not efficient compared with effective magnetic diffusion and compression heating.
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: reconnection current sheet and plasmoids
+    parameters: Case 5b
+  quantitative: false
+  hedge: assert
+  statement: Heating by compression processes in the reconnection region is also very strong, alongside Ohmic heating from effective magnetic diffusion.
+- id: C5
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: radiative_cooling
+    to: radiation@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: reconnection region in low atmosphere
+    parameters: strong guide field 500 G
+  quantitative: false
+  hedge: assert
+  statement: 'Radiative cooling plays an important role: it makes plasmoids appear earlier and their dense cores colder, while heat conduction is ineffective because plasmoids with closed fields trap the heat.'
+- id: C6
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: current sheet
+    parameters: grid sizes 2.86 km to ~45 m
+  quantitative: true
+  hedge: suggest
+  statement: 'Heating depends strongly on resolution: at coarse grids numerical diffusion dominates heating; at the highest resolutions physical diffusion takes over and results converge, so realistic diffusivity is crucial.'
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Lowest-resolution case: plasmoids appear after the current sheet reaches 0.5 Mm; final oblique current sheet from 0 to 1.2 Mm with plasma at higher part ~1e5 K and lower part below 1e4 K.'
+  uncertainty: Lowest resolution; numerical diffusion dominates heating.
+- id: E2
+  kind: simulation
+  statement: 'Resolution comparison of four cases: maximum main-current-sheet temperature above 60,000 K in level-3 case and about 50,000 K in level-5 and level-7 cases; turbulent outflow region reaches about 80,000 K; the two highest-resolution cases are similar.'
+  uncertainty: Higher-resolution runs terminated earlier due to small time step.
+- id: E3
+  kind: simulation
+  statement: 'Comparison of energy terms: maximum ambipolar and effective-diffusion heating terms are of the same magnitude, but areas with strong effective-diffusion heating are much larger; locations are staggered.'
+  uncertainty: Ionization fraction fixed in time; ambipolar heating possibly overestimated.
+- id: E4
+  kind: simulation
+  statement: 'Switching off terms: without radiative cooling plasmoids appear later and the upper boundary is unrealistically heated; without heat conduction the main current sheet is essentially unchanged; ambipolar diffusion gives only small differences.'
+  uncertainty: These runs only reached current-sheet heights below 0.7 Mm before termination.
+- id: E5
+  kind: simulation
+  statement: 'Synthetic Si IV 1394 line profiles: non-Gaussian and broadened when LOS is not perpendicular to outflow; with ~600 G fields the blue wing extends to about 100 km/s, high-speed plasma near 0.85 Mm; narrow profiles when LOS is perpendicular.'
+  uncertainty: Optically thin assumption; emission underestimated at hydrogen densities ~1e15 cm^-3.
+- id: E6
+  kind: analysis
+  statement: Initial Lundquist numbers 1e6 to 1e9, exceeding the critical value 1e3-1e4 for plasmoid instability.
+  uncertainty: Estimated with L = 1 Mm.
+premises:
+- id: P1
+  statement: UV bursts show strong Si IV emission requiring temperature increases of about 2e4 K in the dense photosphere or 8e4 K in the upper chromosphere; Si IV wings reach ~100 km/s.
+  source: external
+- id: P2
+  statement: Cospatial and cotemporal Ellerman bombs and UV bursts occur in 10-20% of cases; UV bursts tend to appear at the upper parts of associated Ellerman bombs.
+  source: external
+- id: P3
+  statement: H-alpha emission of Ellerman bombs cannot be reproduced if temperature exceeds 1e4 K, so H-alpha and Si IV come from plasma of different temperatures.
+  source: external
+- id: P4
+  statement: Earlier work showed plasmas heated to tens of thousands K by small-scale shocks inside plasmoids even around the temperature minimum when fields are strong.
+  source: external
+- id: P5
+  statement: Emerging fields of several hundred G are frequently observed in UV burst and Ellerman bomb events, and several thousand G in active regions.
+  source: external
+- id: P6
+  statement: UV burst density is suggested to be >~1e19 m^-3 from observations, possibly higher for those connected to Ellerman bombs.
+  source: external
+assumptions:
+- id: A1
+  statement: 2.5D single-fluid MHD in Cartesian geometry with a C7-like stratified atmosphere (0-2 Mm).
+- id: A2
+  statement: Ionization fraction is fixed in time (no non-equilibrium ionization).
+- id: A3
+  statement: Empirical radiative cooling function and a heating term balancing initial losses.
+- id: A4
+  statement: Flux emergence imposed via a time-dependent bottom boundary field, with reconnecting fields of several hundred G and a 500-600 G guide field.
+- id: A5
+  statement: Si IV synthesis assumes optically thin emission with thermal width at each grid point.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E6
+  - A1
+  - A4
+  - P1
+  to: C1
+  note: Plasmoid-unstable current sheet in simulations reaches temperatures needed for Si IV emission.
+- from:
+  - E2
+  - E5
+  - P2
+  - P3
+  to: C2
+  note: Co-location of hot and cool plasma in plasmoids matches observed EB/UV burst association.
+- from:
+  - E3
+  - E4
+  - A2
+  to: C3
+  note: Energy-term comparison and switch-off runs; fixed ionization implies overestimate, strengthening conclusion.
+- from:
+  - E3
+  to: C4
+  note: Stated alongside energy-term comparison.
+- from:
+  - E4
+  - A3
+  to: C5
+  note: Switch-off comparisons of cooling and conduction.
+- from:
+  - E2
+  - A1
+  to: C6
+  note: Convergence of highest-resolution runs and diffusivity argument Q = eta_eff J^2.
+predictions:
+- id: F1
+  statement: UV bursts with Si IV widths over 100 km/s should originate from reconnection above the temperature minimum; narrow-line bursts form at lower heights, weaker fields, or LOS perpendicular to outflow.
+  discriminates:
+  - magnetic_reconnection
+  observable: Si IV line width versus height and field strength
+- id: F2
+  statement: Hot UV burst plasma appears in the later stage of reconnection, so UV bursts should be seen after their EB counterparts.
+  discriminates:
+  - magnetic_reconnection
+  - plasmoid_formation
+  observable: timing of UV burst relative to Ellerman bomb
+diagnostics:
+- id: D1
+  quantity: Si IV 1394 line width and profile shape
+  result: Non-Gaussian, broadened up to ~100 km/s wings depending on LOS angle and outflow speed
+  discriminates:
+  - plasmoid_formation
+  - magnetic_reconnection
+- id: D2
+  quantity: Temperature-density joint distribution
+  result: Mixed hot tenuous and cold dense plasma in plasmoids
+  discriminates:
+  - plasmoid_formation
+limitations:
+- by: author
+  statement: Ionization fraction fixed; ambipolar heating possibly overestimated.
+- by: author
+  statement: Si IV emission underestimated at high densities because of near-Saha opacity under optically thin calculation.
+- by: author
+  statement: High-resolution runs terminated early; some cases reached only 0.7 Mm.
+- by: author
+  statement: Flux cancellation and 3D effects not included; more realistic radiative models needed.
+- by: extractor
+  statement: Study concerns transient low-atmosphere events, not coronal heating or wind acceleration directly.
+missing:
+- field: observational evidence (new data)
+  reason: not_stated
+overflow: []

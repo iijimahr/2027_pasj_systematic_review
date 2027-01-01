@@ -1,0 +1,423 @@
+schema_version: '0.2'
+card_id: 2014ApJ...791...60K
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region and quiet Sun closed strands
+    parameters: impulsive heating at s=4.5 Mm, 10-100 s, raising chromospheric plasma to ~2 MK; strand lengths 30 and 157 Mm
+  quantitative: true
+  hedge: assert
+  statement: Impulsive heating events in the upper chromosphere (including at tips of type II spicules) cannot be the primary source of hot coronal plasma; they play only a minor role in supplying the corona.
+  loc:
+    sec: 3. Discussion
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: e500483aef15ec66f9915367f9e34fdbb6e500b79ff6cb3bf01bde93d2cd71c4
+- id: C2
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed strand
+    parameters: pressure jump ~two orders of magnitude over confining pressure
+  quantitative: true
+  hedge: assert
+  statement: Heating chromospheric plasma from 1e4 to 1e6 K creates a high-pressure plug that expands explosively upward (up to ~400 km/s, with a shock); expansion cools it strongly regardless of density.
+  loc:
+    sec: 3. Results; 3. Discussion
+    fig: '2'
+    eq: ''
+    page: 7, 13-14
+  quote_sha256: f4721e71e89b1b45d3bb38be95cf7abf45d8388382f6908d8557e69aa99337a2
+- id: C3
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: radiative_cooling
+    to: radiation@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Chromospheric nanoflares […], though they generally do not reach coronal temperatures.
+  loc:
+    sec: 3. Discussion
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: da9a147b8f88427a5de904dcf98b0215fabbe9f898afa926b9e612d8ddd5d089
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona (active region, quiet Sun)
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Observed Fe XII and Fe XIV profiles are dominated by plasma heated in the corona itself, by coronal nanoflares or a quasi-steady coronal heating process (mechanism unspecified).
+  loc:
+    sec: 3. Discussion
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: ba0ac69250ce9f248918ec941450b84587a30de3fe853df55f755f7692cc6236
+- id: C5
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: wave_excitation
+    to: wave_unspecified@chromosphere
+  - from: wave_unspecified@chromosphere
+    arrow: upward_propagation
+    to: wave_unspecified@corona
+  - from: wave_unspecified@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: ''
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Chromospheric nanoflares might generate waves that provide the coronal heating.
+  loc:
+    sec: 3. Discussion
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 4542a94d7952d2cca7d6a3e5d684605c6c4be0bad6b7c980ff2ad0593b191488
+- id: C6
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: thermal_conduction
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed strand
+    parameters: Run 1
+  quantitative: false
+  hedge: assert
+  statement: '[…] whole strand after the chromospheric event, but is ineffective in the dense chromosphere below.'
+  loc:
+    sec: 3. Results
+    fig: '2'
+    eq: ''
+    page: '7'
+  quote_sha256: 6abd95aceda0378b3e8946e998386abf2b37801509c5f8a72c0ac5143ffade53
+evidence:
+- id: E1
+  kind: simulation
+  statement: Run 1 profile-and-time-averaged Fe XII (195) intensity is 0.15 DN/s/pix and Fe XIV (274) is 2.7e-5 DN/s/pix, versus observed 25-250 and 1-50 DN/s/pix; Runs 2 and 3 still ~two orders of magnitude too faint.
+  uncertainty: Normalized to a 50 Mm filled column and one spectrometer pixel; averaging over 5000 s assumes repeat delay of 5000 s.
+  loc:
+    sec: 3. Results
+    fig: '4'
+    eq: ''
+    page: 9-11; Tables 2, 3
+  quote_sha256: ef9c86e4229f02ee93fcf4517149e199e794be9581b1fe67f786fa610271ac07
+- id: E2
+  kind: simulation
+  statement: Synthetic Fe XII blue shifts are 41-74 km/s and Fe XIV 26-109 km/s, versus observed coronal shifts below ~5-10 km/s.
+  uncertainty: First-moment Doppler; observations often lack absolute wavelength calibration.
+  loc:
+    sec: 3. Results
+    fig: 4, 5, 6
+    eq: ''
+    page: 10-11; Tables 2, 3
+  quote_sha256: 48e3f6a6a1c115b3cf1f5c3adb2d8630297b1d15ad9f8e559831e4ca4ace4fe6
+- id: E3
+  kind: simulation
+  statement: Synthetic blue-red asymmetries of Fe XII are 0.32-0.65 (peak reference) and 1.0-1.6 (true rest), versus observed generally < 0.05 (up to ~0.2 in active-region outflow regions).
+  uncertainty: Depends on choice of rest wavelength; Fe XIV Run 1 shows almost no asymmetry with peak reference.
+  loc:
+    sec: 3. Results
+    fig: '4'
+    eq: ''
+    page: 10; Tables 2, 3
+  quote_sha256: 6edcfb947e2f3a475f30413c98033bcf8da7ef5a62ca40cb4f51ec9c469830c4
+- id: E4
+  kind: simulation
+  statement: Fe XII […] another order by 60 s, so emission is confined below ~10 Mm above the chromosphere.
+  uncertainty: Single representative strand; NEI and equilibrium give same basic conclusions.
+  loc:
+    sec: 3. Results
+    fig: '3'
+    eq: ''
+    page: '9'
+  quote_sha256: dc882368026af8ca17cb9295fb0fdc7d75b424e0bdda6e5c0eb1c0c7a3e57e7c
+- id: E5
+  kind: simulation
+  statement: By t=60 s the plug density drops ~10x and temperature ~3x relative to the end of the 10 s heating, due to adiabatic expansion; upflow velocities approach 400 km/s with an isothermal shock at the leading edge.
+  uncertainty: Run 1 only shown.
+  loc:
+    sec: 3. Results
+    fig: '2'
+    eq: ''
+    page: 7-8
+  quote_sha256: 5a4cc19903ef91104b057e02efc79e835f3d097000d8517c0f6c362eb0e8d2b0
+- id: E6
+  kind: theory
+  statement: 'Scaling estimate: raising intensity 100x via denser initial atmosphere requires 19x background heating, which raises coronal temperature 2.3x to above 1 MK, making chromospheric nanoflares unnecessary.'
+  uncertainty: Assumes instantaneous heating and equilibrium scaling laws; radiative loss approximately constant 0.4-1.5 MK.
+  loc:
+    sec: 3. Discussion
+    fig: ''
+    eq: I ∝ Q^(11/7)
+    page: '13'
+  quote_sha256: 77291a810b40708fe13d22d38befa7b2979a886c4da89857e1d854cf3137a538
+- id: E7
+  kind: simulation
+  statement: Shortening the nanoflare repeat delay to 2000 s raises intensities only by a factor 2.5, far less than needed.
+  uncertainty: Shorter delays inconsistent with initial equilibrium assumption.
+  loc:
+    sec: 3. Discussion
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 5134bdb8affb604d3b22045488e2cb021dac7b94b390e5defd4b9c881018c83e
+premises:
+- id: P1
+  statement: 'Standard picture: energy dissipated above the chromosphere is conducted downward, driving chromospheric evaporation that fills the corona; static equilibrium balances heating with radiative and conductive losses.'
+  source: external
+  card_ref: null
+  loc:
+    sec: 1. Introduction
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: d412410672450b2b7b054f5df06c7b9bc74265d00f80be975df20ec04c166861
+- id: P2
+  statement: An alternative proposal puts nanoflares in the upper chromosphere, heating plasma directly so it expands upward into the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1. Introduction
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 1fc3ddc94281fc1f267312e6124405941dfbde3e85fb265bd1bbc5963bd66d53
+- id: P3
+  statement: Type II spicules are heated as ejected; ~10% at the tip is seen in coronal lines, which led to the suggestion they supply much coronal mass.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1. Introduction
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 2ee4c6fd1717fe183ebdab6df532f5ae9a9b4145f8b46f02a3299827ae9fffab
+- id: P4
+  statement: A prior analytical study found the hypothesis that all coronal hot plasma comes from spicule tips fails three observational tests by ~two orders of magnitude.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1. Introduction
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 0ac370ae2ce4e33a4db77b7bddf1a17e035711691729f4205df2349b508d24b6
+- id: P5
+  statement: 'Observed coronal line properties: intensities 25-250 (Fe XII) and 1-50 (Fe XIV) DN/s/pix, Doppler shifts < 5 km/s in AR/QS and ~10 km/s blue in coronal holes, BR asymmetry < 0.05.'
+  source: external
+  card_ref: null
+  loc:
+    sec: 3. Results
+    fig: ''
+    eq: ''
+    page: 9-10
+  quote_sha256: 641c6d70eed58c6622cad7452597793fbc90a9a3e2fe920cd675740af37b8cab
+- id: P6
+  statement: 'Equilibrium loop scaling laws: coronal pressure scales as Q^(11/14) and temperature as Q^(2/7).'
+  source: external
+  card_ref: null
+  loc:
+    sec: 3. Discussion
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 6370a52e1528117b283c7866596a9fb5bc736945fe1ac635f4c7d91b12b79e69
+assumptions:
+- id: A1
+  statement: After heating, evolution is field-aligned, so a 1D hydrodynamic model (adaptive mesh to 3.9 km, nonequilibrium ionization) suffices; lateral expansion neglected.
+  loc:
+    sec: 2. Numerical Model
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 7d047872f8499b193fe930dbf1951b5078b6a50125dd9d9768992f5a48f60443
+- id: A2
+  statement: Space- and time-averaging one representative strand approximates a line of sight through many unresolved strands at different stages.
+  loc:
+    sec: 2. Numerical Model
+    fig: '1'
+    eq: ''
+    page: '4'
+  quote_sha256: 0d3c266ff47c0b43a9269bf33279e9841b4c3f6a67a972d8ad84b1e48b8fdf8d
+- id: A3
+  statement: Only low background heating exists (apex 0.46 and 0.24 MK); essentially all coronal plasma assumed to come from chromospheric nanoflares.
+  loc:
+    sec: 2. Numerical Model
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: ff012223db19c1fb29987e1b8a8fae494f5ef82929e69ca1d7905a9bbfefefec
+- id: A4
+  statement: Nanoflare is imposed in an initially static chromosphere with no ejection of cool material; magnitude chosen to reach ~2 MK.
+  loc:
+    sec: 1. Introduction; 2
+    fig: ''
+    eq: ''
+    page: 3, 5
+  quote_sha256: 0ea327e539cc385eada2e90392fae81b909d47b2a269a5a5b903c2799a48c51c
+- id: A5
+  statement: Idealized chromosphere kept at 1e4 K by truncating the optically thin radiative loss function.
+  loc:
+    sec: 2. Numerical Model
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: dcab835a08992038a2cff66b8708b6409a13de71de883e462c2251462d8ad6de
+reasoning:
+- from:
+  - P2
+  - P3
+  - A1
+  - A2
+  - A3
+  - A4
+  - E1
+  - E2
+  - E3
+  - E4
+  - P5
+  to: C1
+  note: Synthetic profiles from chromospheric nanoflare runs disagree with observed intensities, Doppler shifts, asymmetries and height extent by 1-2 orders of magnitude, so this cannot be the primary source.
+- from:
+  - E6
+  - E7
+  - P6
+  to: C1
+  note: Plausible fixes (shorter delay, denser atmosphere) either fall short or require a background heating that already explains the corona.
+- from:
+  - E5
+  - A1
+  to: C2
+  note: Simulated pressure plug expands explosively and cools adiabatically; argued to hold for any density.
+- from:
+  - C1
+  to: C3
+  note: Events may occur but rarely reach coronal temperatures; their role is placed in the chromosphere (opinion, not simulated).
+- from:
+  - C1
+  - P1
+  - P5
+  to: C4
+  note: By elimination, coronal emission must come from plasma heated in the corona.
+- from:
+  - C1
+  to: C5
+  note: Speculative alternative role for chromospheric nanoflares; not tested.
+- from:
+  - E5
+  to: C6
+  note: Temperature profiles show conduction heating the tenuous corona above the plug.
+predictions:
+- id: F1
+  statement: If chromospheric nanoflares supplied the hot corona, coronal lines would show strong blue shifts (tens of km/s), BR asymmetries > 0.3, faint intensities and emission confined below ~10 Mm.
+  discriminates:
+  - mass_energy_advection
+  - chromospheric_evaporation
+  observable: Fe XII 195 and Fe XIV 274 intensity, Doppler shift, blue-red asymmetry
+- id: F2
+  statement: Blue shifts and […].
+  discriminates:
+  - mass_energy_advection
+  observable: coronal line Doppler shift and BR asymmetry above spicules
+diagnostics:
+- id: D1
+  quantity: coronal line Doppler shift (Fe XII, Fe XIV)
+  result: simulated 26-109 km/s blue vs observed < 10 km/s
+  discriminates:
+  - mass_energy_advection
+  - chromospheric_evaporation
+  loc:
+    sec: 3. Results
+    fig: ''
+    eq: ''
+    page: 10; Tables 2, 3
+  quote_sha256: d4544abed9d32ef48b7fdb29614b9f92313ddef53cd977eea63196c7a545dda2
+- id: D2
+  quantity: blue-red line asymmetry
+  result: simulated 0.3-1.6 (Fe XII) vs observed < 0.05
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: 3. Results
+    fig: '4'
+    eq: ''
+    page: '10'
+  quote_sha256: 7e9415c5982edac414d8c19c86060da0f5c2688e392e55cc822fa033002e4a5b
+- id: D3
+  quantity: integrated coronal line intensity
+  result: simulated 1-4 orders of magnitude below observed
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: 3. Discussion
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 2c1347e828b1ab3dee7fe363b0ff23be54780be1f2cafa34f3f790544101e545
+limitations:
+- by: author
+  statement: Simulations apply to nanoflares in an equilibrium chromosphere without a type II spicule; the moving-spicule case is argued, not simulated.
+- by: author
+  statement: Rapidly repeating chromospheric nanoflares are not simulated (begun, results pending).
+- by: author
+  statement: Model chromosphere is idealized.
+- by: extractor
+  statement: Only three runs with one heating location and amplitude per run; 1D model excludes lateral expansion and multidimensional effects.
+- by: extractor
+  statement: The alternative roles (chromospheric radiation, wave generation, coronal heating mechanism) are not tested in the paper.
+missing:
+- field: claims.C4 mechanism
+  reason: not_stated
+overflow: []

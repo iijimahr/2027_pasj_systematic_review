@@ -1,0 +1,219 @@
+blind_id: K5b335ad6b0
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere with short-scale density gradients
+    parameters: B0 = 1-100 G, Te = Ti = 5000 K or Ti = 8000 K, ne0 = 1e10 cm^-3, Ln ~ 1 m to ~170 m
+  quantitative: true
+  hedge: assert
+  statement: Obliquely propagating low-frequency electrostatic drift waves are unstable in the chromosphere over a broader range of parallel wavenumbers than in the TR and corona, particles giving energy to the waves.
+- id: C2
+  process:
+  - from: kinetic_plasma_wave@transition_region
+    arrow: landau_damping
+    to: thermal_energy@transition_region
+  - from: kinetic_plasma_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region and corona
+    parameters: TR Ti = 2Te = 50,000 K; corona Ti = 2e6 K, Te = 1e6 K, ne0 = 1e9 cm^-3; B0 = 1-100 G
+  quantitative: true
+  hedge: suggest
+  statement: In the TR and corona drift waves are generally damped, growing only in a narrow window of kz/ky; the higher average temperature there seems to be the main cause of damping.
+- id: C3
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: upward_propagation
+    to: kinetic_plasma_wave@corona
+  - from: kinetic_plasma_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere to TR and corona
+    parameters: short-scale density gradients; kz << ky
+  quantitative: false
+  hedge: suggest
+  statement: Drift waves are preferentially excited below the TR and dump their energy into particles when they enter the upper layers, making them a promising candidate for heating the TR and corona.
+- id: C4
+  process:
+  - from: nonthermal_particles@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere, TR and corona
+    parameters: field-aligned electron flow uez0 = 0.01-0.1 vTe (a few to tens of km/s)
+  quantitative: true
+  hedge: assert
+  statement: A constant field-aligned electron flow slightly increases drift-wave growth rates in all three regions, though current-driven waves remain damped in the corona except in a very narrow kz/ky window.
+- id: C5
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere, TR and corona
+    parameters: B0 = 1, 10, 100 G
+  quantitative: true
+  hedge: assert
+  statement: 'Stronger magnetic field requires steeper density gradients for instability: gradient scale lengths fall to ~1 m in the chromosphere and tens of meters in the corona at 100 G.'
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Chromosphere tables: for B0 = 1, 10, 100 G, growth rates are positive at the smallest kz (e.g., wi/wr ~ 0.4 at Ti = Te) and turn negative at larger kz; real frequencies far below ion gyrofrequency.'
+  uncertainty: Parameters (ky, Ln) chosen to satisfy local and linear conditions; no error estimate.
+- id: E2
+  kind: theory
+  statement: 'TR tables (Ti = 2Te = 50,000 K, ne0 = 1e10 cm^-3): growth only at the smallest kz; damping at larger kz for B0 = 1-100 G, with required Ln decreasing from ~420 m to ~2.7 m.'
+  uncertainty: Not stated.
+- id: E3
+  kind: theory
+  statement: 'Corona tables (Ti = 2e6 K, Te = 1e6 K, ne0 = 1e9 cm^-3): positive growth at the smallest kz, damping elsewhere; Ln ~ 2.7 km at 1 G down to ~27 m at 100 G.'
+  uncertainty: Not stated.
+- id: E4
+  kind: theory
+  statement: Plots of wi/wr vs kz/ky show a critical ratio near 0.001 beyond which waves are damped, set by cancellation of two terms in the growth rate.
+  uncertainty: Not stated.
+- id: E5
+  kind: theory
+  statement: Current-driven case plots for uez0 = 0.01 and 0.1 vTe in chromosphere, TR (Ti = 1.5Te) and corona show slightly enhanced growth, with coronal waves damped except in a very narrow window.
+  uncertainty: Values not tabulated.
+premises:
+- id: P1
+  statement: Drift waves in magnetized inhomogeneous plasma are fundamentally unstable through wave-particle interactions, which fluid theory omits.
+  source: external
+- id: P2
+  statement: Short-scale density structures (~1 km filaments in coronal holes; threads, strands, nanojets in loops) exist and may extend to smaller scales; turbulence is expected to create them.
+  source: external
+- id: P3
+  statement: Ion temperature exceeds electron temperature in the corona, and the same is expected in the chromosphere and TR.
+  source: external
+- id: P4
+  statement: Earlier kinetic coronal drift-wave studies with ~1 km gradient scale and ~1 m perpendicular wavelength found growth comparable to frequency, outside linear-theory validity.
+  source: external
+- id: P5
+  statement: Upward flows range from ~0.1 km/s in the low chromosphere to spicule speeds of 10-50 (type I) and 30-150 km/s (type II).
+  source: external
+- id: P6
+  statement: Acoustic waves from global oscillations are no longer considered viable for coronal heating; Alfven-wave heating is widely regarded as promising.
+  source: external
+- id: P7
+  statement: A thermal force proportional to grad n x grad T lifts density structures from the lower chromosphere upward through the TR, where they decay in the corona.
+  source: external
+- id: P8
+  statement: Drift-wave growth and damping formulas for plasma with ion temperature anisotropy and field-aligned electron flow (kinetic dispersion relation).
+  source: external
+assumptions:
+- id: A1
+  statement: Collisionless hot hydrogen plasma slab with uniform field along z and density gradient along x; local approximation (perpendicular wavelength << gradient scale) and kz << ky.
+- id: A2
+  statement: Linear theory, valid only while growth rate is below real frequency.
+- id: A3
+  statement: 'Isotropic ion temperature; representative region values: chromosphere/TR ne0 = 1e10 cm^-3, corona 1e9 cm^-3; Ti = 2Te (or 1.5Te) in TR and corona.'
+- id: A4
+  statement: Same field strengths B0 = 1, 10, 100 G applied in all three regions for consistency.
+- id: A5
+  statement: Parallel wavenumber chosen independent of height within each region; regions treated separately.
+- id: A6
+  statement: Short-scale density gradients (meters to km) exist throughout the atmosphere, and field-aligned electron flows of 0.01-0.1 vTe are representative.
+reasoning:
+- from:
+  - P1
+  - P8
+  - A1
+  - A2
+  - A3
+  - A4
+  - E1
+  - E4
+  to: C1
+  note: Kinetic growth rates evaluated at chromospheric parameters with tuned ky and Ln.
+- from:
+  - P3
+  - A3
+  - E2
+  - E3
+  - E4
+  to: C2
+  note: Same formulas at TR/coronal temperatures give mostly negative growth; damping attributed to higher temperature.
+- from:
+  - C1
+  - C2
+  - A5
+  - P2
+  to: C3
+  note: Contrast between regions interpreted as excitation below and energy deposition above; no propagation calculation across layers.
+- from:
+  - P8
+  - P5
+  - A6
+  - E5
+  to: C4
+  note: Added uez0/vTe term in growth rate with flow speeds matched to observed upflows.
+- from:
+  - A1
+  - E1
+  - E2
+  - E3
+  to: C5
+  note: Larmor-radius and local-approximation constraints force shorter Ln at larger B0.
+predictions:
+- id: F1
+  statement: Observations of short-scale (meter to km) density gradients throughout the solar atmosphere would test the conditions for drift-wave excitation.
+  discriminates:
+  - kinetic_instability
+  - landau_damping
+  observable: short-scale density gradient scale lengths in chromosphere, TR and corona
+diagnostics: []
+limitations:
+- by: author
+  statement: kz taken independent of height; a fuller study should include vertical variation of temperature and gradient scale lengths.
+- by: author
+  statement: When kz is not very small the drift wave couples with ion acoustic waves, not treated.
+- by: author
+  statement: Gradient scale lengths of order 1 m are expected but not observed so far.
+- by: extractor
+  statement: No estimate of drift-wave energy flux or heating rate versus coronal requirements; heating role inferred only from sign of growth rate.
+- by: extractor
+  statement: Wavenumbers and gradient scale lengths are chosen per case to meet validity conditions; results depend on these choices.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

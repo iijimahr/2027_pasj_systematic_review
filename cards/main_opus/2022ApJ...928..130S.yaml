@@ -1,0 +1,348 @@
+schema_version: '0.2'
+card_id: 2022ApJ...928..130S
+variant: heavy
+paper_type:
+- simulation
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - 3b
+    region: high-latitude open field (coronal holes), solar minimum and maximum
+    parameters: latitude +-70 deg at source surface; CR 2218 and CR 2169
+  quantitative: true
+  hedge: suggest
+  statement: The high-latitude solar wind is likely accelerated by Alfven waves and turbulence, in both minimal and maximal activity phases, since the wave/turbulence-driven model reproduces the observed high-latitude wind speed within the observational error.
+  loc:
+    sec: '4'
+    fig: 3, 4
+    eq: ''
+    page: '10'
+  quote_sha256: 99d9a2d46d6938071cef04483a77ac47cc4eedbcda0de1481b27e10a660dc32a
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: mid-latitude open field
+    parameters: latitude +-30 deg at source surface
+  quantitative: true
+  hedge: possible
+  statement: In mid-latitude regions the wave/turbulence-driven model is less accurate (rms error ~180 km/s), possibly because mechanisms other than Alfven-wave heating and acceleration operate there, and/or because of magnetic-field extrapolation or tomographic resolution errors.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 3b121f8261137febb98150bd4e5969fd17792d56656cc166c29ed4a78a885648
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@solar_wind
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: lower-latitude regions, edges of active regions
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Interchange reconnection is a promising additional energy release mechanism in lower-latitude regions; reconnection-driven energy release must be considered to improve the model.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 682259844fbbd2941cc8fad2e37a4ef25877ad0fc5d26f505c10b542e7203d67
+- id: C4
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - 3b
+    region: open flux tubes, solar minimum
+    parameters: CR 2218, latitudes 70, 30, -30, -70 deg
+  quantitative: false
+  hedge: assert
+  statement: The model reproduces the latitudinal distribution of wind speed, the coronal/wind temperature vs. wind speed relation, and the inverse correlation between expansion factor and wind speed, validating the model qualitatively.
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: cce6b38b67caaef781fd7117bfc215bd0a806eba58415a77e251c8a07efac693
+evidence:
+- id: E1
+  kind: simulation
+  statement: One-dimensional MHD simulations along PFSS-derived open flux tubes from photosphere to beyond 30 Rsun, with Alfven waves excited by photospheric transverse fluctuations (rms 0.4 km/s, 1e-3 to 1e-2 Hz) and phenomenological turbulent dissipation.
+  uncertainty: Field strength scaled by factor 3 to match open flux; lower atmosphere assumed vertical and constant-beta.
+  loc:
+    sec: 2.3-2.4
+    fig: '1'
+    eq: 7-35
+    page: 4-5
+  quote_sha256: 02a3f23959f876bb2b0035e07a69d7f601c39b5e3807c924fc7f115f5ed00c4e
+- id: E2
+  kind: simulation
+  statement: For a minimum-phase rotation, slower winds are hotter near the coronal base (r/Rsun-1 <= 0.1), with the relation reversed beyond ~1 Rsun; flux tubes with smaller expansion give faster wind.
+  uncertainty: Four example field lines shown; qualitative.
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: a1b680831198238dd1356f37a740051f19548df7d5dfcaa2da7844e19cb7586d
+- id: E3
+  kind: observation
+  statement: Interplanetary scintillation tomography gives the global background solar wind speed mapped to the source surface, averaged over 15 x 15 deg regions.
+  uncertainty: Rms discrepancy with in-situ measurements 100-150 km/s; spatial resolution ~15 deg; possible artificial middle-speed wind near fast/slow boundaries and larger error near the current sheet.
+  loc:
+    sec: '3.2'
+    fig: 3, 4
+    eq: ''
+    page: 7-8
+  quote_sha256: 90915085c62476966490a39dc2390fb8ea19fe5388b9ca1d5d1e160b140a1815
+- id: E4
+  kind: analysis
+  statement: Rms error of simulated vs. observed wind speed at high latitudes is 112.8 km/s (active) and 103.0 km/s (inactive), versus 277.5 and 227.7 km/s for the empirical expansion-factor relation.
+  uncertainty: Small number of runs per rotation; IPS error fixed at 100 km/s.
+  loc:
+    sec: '3.5'
+    fig: ''
+    eq: '38'
+    page: 9-10
+    table: '1'
+  quote_sha256: 8476c94d43e4b5244157fd785fdfc1d707113aa28c9af45fe8b8da5cf416b290
+- id: E5
+  kind: analysis
+  statement: At mid-latitudes, rms error of the simulation is 171.4 km/s (active) and 185.0 km/s (inactive); the empirical relation gives 156.1 and 278.4 km/s. Simulation tends to overestimate, empirical relation to underestimate.
+  uncertainty: As stated, risky to conclude superior predictive capability from two rotations.
+  loc:
+    sec: 3.4-3.5
+    fig: '4'
+    eq: ''
+    page: 9-10
+    table: '1'
+  quote_sha256: 6b9dd93e58d2df5c8937dbf184ff2c4b12bcbeb8fe3cc0651646512a91bf1b00
+- id: E6
+  kind: simulation
+  statement: In the active-phase rotation, slow wind observed in part of the northern polar region is reproduced by the simulation.
+  uncertainty: Not stated quantitatively beyond the scatter plot.
+  loc:
+    sec: '3.4'
+    fig: '4'
+    eq: ''
+    page: '9'
+  quote_sha256: 386b6da1b303e1e1e88bfed9937b974314f442317cb7e02453a66cadb75c6836
+- id: E7
+  kind: simulation
+  statement: A parameter survey on the chromospheric magnetic field profile changes wind speed at 30 Rsun by about +-80 km/s (611-745 km/s) and mass-loss rate by ~50%.
+  uncertainty: Single location and rotation; five runs.
+  loc:
+    sec: Appendix A
+    fig: '5'
+    eq: A1
+    page: 11-12
+    table: '2'
+  quote_sha256: f9b2a8495bffd41b75484a0226ed007a21332fc1e611eb53ebaa1e6d6cc49aad
+premises:
+- id: P1
+  statement: A purely thermally driven wind cannot explain the observed anti-correlation between coronal temperature and wind speed, so additional non-thermal acceleration is needed.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: d751281bdb6c95aeab7b740fb2c8ddb1eb4abaea38e086048958c336e644b178
+- id: P2
+  statement: Solar wind models are classed by energy feeding into wave/turbulence-driven and reconnection/loop-opening types; several theoretical studies find reconnection/loop-opening minor in coronal holes, while an observational study suggests a role of emerging flux.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 5a1d336726419a922d7f22c5e09341449b7bc8cc39408ad4d1a44e1439e596cc
+- id: P3
+  statement: Fast wind has larger in-situ proton temperature and smaller freezing-in electron temperature than slow wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 78ca05a17a5ba2bff36204a3be29daf989e1a049fe311d1d42a4b9c22e956147
+- id: P4
+  statement: PFSS open flux with this magnetogram is about three times smaller than observed (open-flux problem).
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: '1'
+    page: '3'
+  quote_sha256: 83bc06b765187ae2003a3618f3486171b182868db1dbd5f9d71ba63c5d3f40ea
+- id: P5
+  statement: Localized outflows near active region edges […].
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 77ae9bdcd52a80ae15a5cf64089dd4c21e39f8d06eb4c49b539d8f314dd2d07a
+assumptions:
+- id: A1
+  statement: Background field is PFSS field (source surface 2.5 Rsun) multiplied by three; lower atmosphere vertical with near-constant plasma beta below 1.02 Rsun.
+  loc:
+    sec: '2.2'
+    eq: 1-6
+    page: '3'
+  quote_sha256: 6515cc40c79088a718a343179e5ce9c65b97535ab7f99c36d2ba86edb7adf2b5
+- id: A2
+  statement: Turbulent dissipation is a phenomenological term with perpendicular correlation length proportional to flux-tube radius (1000 km at photosphere).
+  loc:
+    sec: '2.3'
+    eq: 14-16
+    page: '4'
+  quote_sha256: 64e039dfc559bab009756beb41add3479658fc74c40f2e3f53a2595864f93703
+- id: A3
+  statement: One-dimensional geometry; partial-ionization effects other than latent heat (e.g. ambipolar diffusion) are not included.
+  loc:
+    sec: '2.3'
+    page: '4'
+  quote_sha256: d58bb082eed42baafa0aa190d394820452c51c58ec1fd68b7db1a638f5a5b5b6
+- id: A4
+  statement: Photospheric field fixed at 1.34 kG and photospheric velocity amplitude fixed at 0.4 km/s for all flux tubes; solar rotation ignored.
+  loc:
+    sec: '2.4'
+    eq: 26, 35
+    page: '5'
+  quote_sha256: 4226879efefce698e79b71dfa14e8fb4af358a68d876258ce3cb2bc199a14433
+reasoning:
+- from:
+  - E1
+  - E3
+  - E4
+  - E6
+  - A1
+  - A4
+  to: C1
+  note: Simulated high-latitude wind speed matches IPS within ~100 km/s, comparable to IPS error, in both phases; hence high-latitude wind likely wave/turbulence-driven.
+- from:
+  - E5
+  - E3
+  - P5
+  - A1
+  to: C2
+  note: Worse mid-latitude agreement attributed to other mechanisms, PFSS inaccuracy near current sheets, or IPS resolution.
+- from:
+  - P2
+  - P5
+  - E5
+  to: C3
+  note: Additional energy release by interchange reconnection proposed for lower latitudes.
+- from:
+  - E2
+  - P1
+  - P3
+  to: C4
+  note: Qualitative trends of simulation match observed latitude structure, temperature-speed relation, and expansion-factor relation.
+predictions:
+- id: F1
+  statement: Including reconnection-driven energy release should improve mid/low-latitude wind speed agreement.
+  discriminates:
+  - interchange_reconnection
+  - turbulent_dissipation
+  observable: IPS-derived wind speed at mid latitudes
+- id: F2
+  statement: Improved field extrapolation (current-sheet model, smaller source surface, better polar magnetograms) should improve physics-based wind speed prediction.
+  discriminates: []
+  observable: rms error versus IPS over many Carrington rotations
+diagnostics:
+- id: D1
+  quantity: solar wind speed (IPS tomography) vs. simulated speed
+  result: rms ~100 km/s at high latitude, ~180 km/s at mid latitude
+  discriminates:
+  - turbulent_dissipation
+  - interchange_reconnection
+  loc:
+    sec: '3.5'
+    page: 9-10
+  quote_sha256: 8476c94d43e4b5244157fd785fdfc1d707113aa28c9af45fe8b8da5cf416b290
+- id: D2
+  quantity: coronal-base temperature vs. wind speed
+  result: slower winds hotter near coronal base, reversed beyond acceleration region
+  discriminates:
+  - thermal_pressure_acceleration
+  loc:
+    sec: '3.1'
+    fig: '2'
+    page: '6'
+  quote_sha256: 19bc2d0d9f2d6407b945b76b2a835c11c946bdec1f73329a2c273fa1bc42826e
+limitations:
+- by: author
+  statement: Only two Carrington rotations and few runs; risky to conclude better predictive capability than the empirical relation.
+- by: author
+  statement: PFSS extrapolation is inaccurate near current sheets at mid-low latitudes; source surface radius and magnetogram uncertain.
+- by: author
+  statement: IPS spatial resolution (~15 deg) may be insufficient in active phase; error larger near the current sheet.
+- by: author
+  statement: Chromospheric field profile assumption unvalidated; affects mass-loss rate by ~50%.
+- by: author
+  statement: One-dimensional model omits ambipolar diffusion and high-frequency multi-dimensional waves.
+- by: extractor
+  statement: Agreement in wind speed alone does not isolate the heating/acceleration mechanism; reconnection-based models were not run for comparison.
+missing:
+- field: predictions (falsification condition)
+  reason: not_stated
+overflow: []

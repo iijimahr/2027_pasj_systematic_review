@@ -1,0 +1,96 @@
+arrow: ion_neutral_damping
+band: footpoint
+part: "2/2"
+sub_questions:
+  - id: Q1
+    question: "existence: does ion-neutral friction (ambipolar / Cowling diffusion) convert wave, current or flow energy into heat in the chromosphere, in at least some structures?"
+  - id: Q2
+    question: "sufficiency: does ion-neutral damping deposit enough energy, at the right heights, to balance chromospheric radiative losses (or materially heat the chromosphere)?"
+  - id: Q3
+    question: "regime dependence: in which frequency / scale / ionization / wave-mode regime is ion-neutral damping efficient, and is it competitive with other damping channels (resonant absorption, Ohmic)?"
+disagreements:
+  - claims: ["Kea92ee1474:C1", "Kd9f454f213:C3"]
+    relation: same_context_conflict
+    note: "Both evaluate upward Alfven-wave frictional heating against the empirical chromospheric radiative loss including a network/internetwork field geometry; one finds orders-of-magnitude mismatch in the altitude profile even with network weighting, the other finds that weak network damping plus canopy expansion matches the upper-chromosphere loss."
+  - claims: ["Kea92ee1474:C5", "Kd9f454f213:C3"]
+    relation: other
+    note: "Methodological challenge: the 1D field-line integration with k aligned to B is argued to be inconsistent with equilibrium in a nonuniform field, which undermines the canopy-expansion matching approach."
+  - claims: ["Kea92ee1474:C1", "K2e23e6ca12:C2", "Kb3a178f1f9:C2"]
+    relation: different_context
+    note: "Uniform vertical field without transverse structure versus phase-mixed Alfven waves in steep transverse inhomogeneities near ionization degree 0.6; both can hold."
+  - claims: ["K153ff060a9:C2", "K153ff060a9:C5", "Kbd9785e0cd:C4", "Kb3a178f1f9:C5", "K79d7a625e4:C1"]
+    relation: different_variant
+    note: "Low-frequency kink waves in spicule-like tubes (collisional damping negligible versus resonant absorption) versus high-frequency / short-wavelength Alfven waves (effectively damped); the theory itself predicts the frequency crossover."
+  - claims: ["K472cc97784:C2", "K472cc97784:C1"]
+    relation: different_context
+    note: "Same model, small (1 km/s) versus large (10 km/s) pulse amplitudes: negligible versus significant heating."
+  - claims: ["K7819c99374:C1", "K4d370b69a2:C2", "Ka22c426515:C2"]
+    relation: different_variant
+    note: "Frictional heating within spicule-like jets (tiny drifts) versus at acoustic/magnetoacoustic shock fronts (large drifts)."
+  - claims: ["K48c980e3e9:C1", "K3cc2af4182:C3"]
+    relation: different_context
+    note: "Constant perpendicular resistivity in a large-scale emerging bipole (no net heating above background) versus small-scale above-threshold cross-field currents (strong friction)."
+  - claims: ["Kd285a92733:C1", "Kd285a92733:C3", "Kd285a92733:C2"]
+    relation: different_variant
+    note: "These concern Farley-Buneman instability heating (globally excluded, locally possible), with direct collisional dissipation of the driving currents argued to be the more efficient channel; not a conflict about direct friction."
+  - claims: ["K6bf30c571a:C5", "Kbd9785e0cd:C5"]
+    relation: different_context
+    note: "Single-fluid ambipolar approximation overestimates friction below the strong-coupling scale in shear layers, but underestimates it by ~2 near 500 km for Alfven waves; different regimes of decoupling."
+  - claims: ["Kda7ea77c83:C5", "Kbd9785e0cd:C4"]
+    relation: different_context
+    note: "Same line, different models: friction dominant only in a narrow layer below the TR versus ambipolar dominant from ~1000 km upward; the height of the Ohmic/friction crossover is model dependent."
+  - claims: ["K3d80883400:C5"]
+    relation: other
+    note: "Directed against resonant ion heating for FIP fractionation; it presupposes rapid charge-exchange damping of high-frequency waves, so it is not a refutation of the arrow itself."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up because several independent lines with different set-ups (single-fluid phase mixing L8, two-fluid shock simulations L6, 1D wave-driven wind L9, analytic network model L4, and L2's multi-fluid/two-fluid runs) agree that the frictional term dissipates waves and drifts into heat. Rated down for indirectness: almost all evidence is model-internal; the only observational element (K7758fda3d7:C3) is an indirect spectral fall-off without isolation of the mechanism."
+    decisive_claims:
+      - {claim: "Ka22c426515:C2", why: "Two-fluid simulation resolves ion-neutral drift at shock fronts and evaluates the frictional heating term directly, showing preferential neutral heating and a hotter two-fluid run than MHD."}
+      - {claim: "Kb3a178f1f9:C1", why: "Controlled scans over ionization degree and Alfven-speed gradients show Cowling diffusion dissipating shear Alfven pulses within ~2-2.5 Mm, independent line from L2."}
+      - {claim: "K79d7a625e4:C1", why: "Switching ambipolar diffusion on at fixed input reduces transmitted Alfvenic flux to ~1/3, with the flux loss co-located with the dissipation layer; a clean on/off test within the model."}
+      - {claim: "Kbd9785e0cd:C4", why: "Height-resolved heating decomposition from both single- and multi-fluid models identifies friction as the main loss of high-frequency Alfven waves in the middle chromosphere."}
+    outweighed_claims:
+      - {claim: "K7819c99374:C1", why: "Negligible friction inside spicule-like jets reflects tiny drifts in that particular flow geometry and has internal inconsistency in the stated rates; it limits where the process acts but does not deny it."}
+      - {claim: "K48c980e3e9:C1", why: "Shows partial-ionization resistivity reduces adiabatic cooling in an emerging bipole, i.e. it does deposit heat, just not above background; a sufficiency statement in one set-up."}
+    would_change_if: "Direct observational diagnostics (e.g. measured ion-neutral velocity drifts or neutral/ion temperature differences) showing negligible drift where models predict large friction."
+    self_confidence: high
+    self_confidence_reason: "Existence is affirmed across independent modeling lines and no claim denies the process operates."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Possibly sufficient: high-frequency/short-wavelength Alfven waves phase-mixed in steep inhomogeneities near ionization degree ~0.6 (upper-limit estimate), large-amplitude pulses and shock fronts, and small-scale above-threshold cross-field currents. Not sufficient / wrong height profile: upward Alfven waves in a horizontally uniform vertical field with realistic input flux, low-frequency kink waves at observed periods, small-amplitude pulses, flows inside spicule-like jets, and large-scale emerging flux with constant perpendicular resistivity. For network-canopy geometry the evidence is contested."
+    evidence_certainty: low
+    certainty_reasons: "Rated down because sufficiency claims rely on upper limits, chosen steepest profiles, assumed amplitudes and expansion factors (K2e23e6ca12:C2, Kb3a178f1f9:C2, Kd9f454f213:C3) or on conditional thresholds (K3cc2af4182:C3); most simulations lack radiation and an energy budget against losses (K472cc97784:C1, K4d370b69a2:C1). The one comparison with the empirical loss profile (Kea92ee1474:C1) is negative but restricted to simple geometries. Single independent line on each side of the network-canopy conflict."
+    decisive_claims:
+      - {claim: "Kea92ee1474:C1", why: "Only claim that confronts a predicted height profile of frictional heating with the empirical radiative-loss profile, finding orders-of-magnitude mismatch (too high low down, too low where losses occur) even with a network weighting; the mismatch magnitude is robust to input uncertainties."}
+      - {claim: "K2e23e6ca12:C2", why: "Quantitatively shows phase-mixed 400 km Alfven waves can exceed the quiet-Sun loss for mu = 0.52-0.66, but only for the steepest prescribed profile and as an upper limit, so it establishes viability in a restricted regime."}
+      - {claim: "K153ff060a9:C2", why: "Analytic damping lengths cross-checked numerically show collisional damping of kink waves at observed periods is orders of magnitude weaker than resonant absorption, ruling out sufficiency for that variant."}
+      - {claim: "K472cc97784:C2", why: "Within the same model that shows large-amplitude heating, small-amplitude pulses give only ~7% temperature change, demonstrating amplitude dependence."}
+    outweighed_claims:
+      - {claim: "Kd9f454f213:C3", why: "Matching the upper-chromosphere radiation relies on an assumed amplitude and expansion factor and a 1D field-line method challenged by Kea92ee1474:C5; outweighed in the network-canopy context but not refuted outright."}
+      - {claim: "Kb3a178f1f9:C2", why: "Radiative balance is carried over from continuous-driver results without a dimensional energy budget for pulses."}
+      - {claim: "K3cc2af4182:C3", why: "Conditional on the existence of above-threshold small-scale currents, which the same line (Kd285a92733:C1) argues are far above observed large-scale currents."}
+      - {claim: "K228acf7d8b:C3", why: "Hedged co-location of hot plasma with large drift in a jet simulation, no heating budget and alternatives not excluded."}
+    would_change_if: "A self-consistent multi-dimensional radiative two-fluid simulation with an observationally constrained wave spectrum (including high-frequency power) whose frictional heating profile is compared with empirical losses; or observations of high-frequency Alfvenic power in the chromosphere sufficient to supply the required flux."
+    self_confidence: medium
+    self_confidence_reason: "The context split is clear, but I hesitated over whether the network-canopy disagreement is a true same-context conflict because the geometries only partly overlap."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up because analytic scalings and numerical eigenvalues (K153ff060a9:C5), pulse frequency scans (Kb3a178f1f9:C5), ionization scans (K2e23e6ca12:C3, Kb3a178f1f9:C1) and launch-height scans (K472cc97784:C5) from different lines consistently show efficiency increasing with frequency / decreasing scale and peaking at intermediate ionization. Rated down because all are model results without observational tests and the Ohmic/friction crossover height differs between models (Kda7ea77c83:C5, Kbd9785e0cd:C4)."
+    decisive_claims:
+      - {claim: "K153ff060a9:C5", why: "Analytic L_IN ~ nu_in/omega^2 versus L_RA ~ 1/omega scaling verified numerically at realistic frequencies, giving a physically grounded frequency crossover."}
+      - {claim: "Kb3a178f1f9:C5", why: "Dedicated frequency scan from an independent line shows faster damping at shorter wavelength, consistent with the scaling."}
+      - {claim: "K2e23e6ca12:C3", why: "Weak and full solutions agree on strongest damping near mu ~ 0.6 and weak damping at the ionization extremes."}
+      - {claim: "K6bf30c571a:C5", why: "Two-fluid shear-layer runs show that friction saturates below the coupling scale, so strong-coupling estimates overestimate small-scale heating; defines the regime of validity."}
+    outweighed_claims:
+      - {claim: "Kbd9785e0cd:C5", why: "Single-fluid underestimate near 500 km is a local factor-of-two effect in a different regime and does not contradict the saturation result of K6bf30c571a:C5."}
+      - {claim: "K472cc97784:C6", why: "Mode attribution from drift components is an indirect proxy without a mode-resolved dissipation budget."}
+    would_change_if: "Multi-fluid calculations or observations showing efficient collisional damping of low-frequency (minutes) transverse waves, or no frequency dependence of chromospheric Alfvenic attenuation."
+    self_confidence: medium
+    self_confidence_reason: "The regime trends are consistent, but several claims bundle ion-neutral damping with phase mixing or Ohmic terms, making attribution to this arrow alone somewhat uncertain."
+overall_note: "In this part of the evidence, ion-neutral friction clearly operates in chromospheric models and is efficient for high-frequency, short-scale or shock-related motions near intermediate ionization, but its sufficiency to balance chromospheric radiative losses with the right height profile is established only under upper-limit or tuned conditions and is contradicted by the one direct comparison with empirical loss profiles in simple geometries."

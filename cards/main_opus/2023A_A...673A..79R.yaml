@@ -1,0 +1,317 @@
+schema_version: '0.2'
+card_id: 2023A&A...673A..79R
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, low-lying coronal flux rope (below ~8 Mm)
+    parameters: 12 Mm x 12 Mm box, -2.5 to 8 Mm, convection-driven
+  quantitative: false
+  hedge: assert
+  statement: A low-lying quiet-Sun flux rope forms by coalescence of many current-carrying flux tubes via small-scale component reconnections continuously driven by convection, producing an inverse cascade of helicity from small to large scales.
+  loc:
+    sec: Abstract; 5
+    fig: 2, 3, 4
+    eq: ''
+    page: 1, 12
+  quote_sha256: 3d42cac4de71ec0f1e61dfe5a016366748addc06f628601f9cb859572aaa17f4
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: flux rope center, quiet Sun
+    parameters: alpha ~ -1.3 Mm^-1
+  quantitative: true
+  hedge: assert
+  statement: The flux rope tends toward a linear force-free field (alpha about -1.3 per Mm) but Taylor relaxation is incomplete because of continuous convective driving and the subsequent major reconnection.
+  loc:
+    sec: 4.2; 5
+    fig: '7'
+    eq: 1, 2
+    page: 11-12
+  quote_sha256: 1da060e8b06fb076bfc312893d4e073a69c41aebcbf999091e55a51781ef8849
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun low-altitude nanoflare
+    parameters: energy ~5.4e17 J, T up to 1.47 MK (from companion study)
+  quantitative: true
+  hedge: suggest
+  statement: Self-ordering and incomplete relaxation build enough magnetic energy for the rope to later reconnect with overlying field and power a nanoflare-scale event, which may contribute to quiet-Sun coronal heating.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: d67fb55fa0618a21c7b8d53b6551a81bc4553b8561e0dcb37981c9b03281b984
+- id: C4
+  process:
+  - from: magnetic_energy@corona
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: This rope forms without flux emergence, flux cancellation or tether-cutting reconnection, constituting an additional, previously overlooked formation mechanism for low-lying ropes.
+  loc:
+    sec: 3.3; 5
+    fig: ''
+    eq: ''
+    page: 5, 12
+  quote_sha256: c1363aba1ce2b2f94c18fadfe120c69d9873782734f93990290dac47dc026c0a
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: turbulent_cascade
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun flux rope
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Thin current sheets indicate a forward cascade of energy to small scales that operates in tandem with the inverse cascade of helicity.
+  loc:
+    sec: '4.2'
+    fig: '3'
+    eq: ''
+    page: '11'
+  quote_sha256: 0c861cae2812e79c494deb23c64adabb08f3aaeed514ae82aa73194038e5f2bf
+evidence:
+- id: E1
+  kind: simulation
+  statement: Time series of Lagrangian-marker-traced field lines shows the rope evolving from tangled coronal lines to a coherent left-handed rope, with change of negative footpoints from one strong patch to roots across the boundary.
+  uncertainty: qualitative 3D renderings; depends on field line seeding
+  loc:
+    sec: '3.2'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: e794cfbdba072d5f847ee46156d8949d0d04668e4977d91b8e2b8ded677f9de1
+- id: E2
+  kind: simulation
+  statement: Vertical slices of alpha show pairs and then four small same-handed twisting bundles separated by current sheets that merge into one helical state over ~200 s.
+  uncertainty: visual identification of contours
+  loc:
+    sec: '3.3'
+    fig: 3, 4
+    eq: ''
+    page: '5'
+  quote_sha256: 5c1b1bc8794519a29f083fd6d569bb3c5a5d4e2a082403818103e99e7cbd5da2
+- id: E3
+  kind: simulation
+  statement: Two field-line pairs traced by consistent Lagrangian markers switch chromospheric footpoints within 10 s, identified as component reconnection.
+  uncertainty: only two examples isolated; more are inferred
+  loc:
+    sec: '3.4'
+    fig: 5, 6
+    eq: ''
+    page: 8-10
+  quote_sha256: 8fc6c80b7a9f14f07ee97afe209b8a09e6c42a342a18a594084d963a61345bc2
+- id: E4
+  kind: analysis
+  statement: Histograms of alpha in the rope center go from broad (before formation) to sharply peaked near -1.3 per Mm (during formation), then slightly broader before major reconnection.
+  uncertainty: area-limited statistics within rope center
+  loc:
+    sec: '3.4'
+    fig: '7'
+    eq: '1'
+    page: '10'
+  quote_sha256: c14d4f3fc4f7b14ddb0b59d604909193ba748db91649165937e7008106786cc5
+- id: E5
+  kind: analysis
+  statement: The peak alpha is consistent with a ~10 Mm, one-turn left-handed rope via the twist relation.
+  uncertainty: approximation valid for nearly force-free field
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: '2'
+    page: '10'
+  quote_sha256: 9f3f40af2050061b5170987fa43c7625ac7b76ae79c1ecc13e9324722da4e5f4
+- id: E6
+  kind: analysis
+  statement: Comparison of three seeding methods shows fixed-volume random seeding gives a misleading flux-system history; marker seeding backward from formation time traces the rope consistently.
+  uncertainty: requires a priori knowledge of rope location and time
+  loc:
+    sec: Appendix A
+    fig: A.1
+    eq: ''
+    page: '14'
+  quote_sha256: 10fed832200f969ec2adc25261493c14da05bb10cddc9c22044f128b2712ec3f
+premises:
+- id: P1
+  statement: Quiet-Sun magnetism is a reliable source of atmospheric energy; nanoflares are candidates for heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 1b36436543421f753628501461d9a98d699fa6f3b4ea05e24de6dab3c7b3a8af
+- id: P2
+  statement: Inverse helicity cascade redistributes helicity from small bundles to a larger twisted rope via small-scale reconnections, as shown in idealized line-tied models with co-rotating drivers.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4.1
+    fig: ''
+    eq: ''
+    page: 1-2, 10
+  quote_sha256: 7ae2786db1c165abd2bf48fc32fac2654d888926a7a51de48b8e2d52d0f82e5e
+- id: P3
+  statement: Taylor theory predicts relaxation to a linear force-free field, but line-tying and localized reconnection prevent full relaxation in the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4.2
+    fig: ''
+    eq: ''
+    page: 2, 11
+  quote_sha256: 5816fa6ca5048b2fea2f8e7121de9ecc48370f2b2ddcd6996dc4329ed49017c1
+- id: P4
+  statement: The same simulated rope later reconnects with overlying field, giving a nanoflare with T up to 1.47 MK and integrated Joule heating of 5.4e17 J.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: a2b7ae629912572f80d8371f746334d51f7ac1718d62456f67a779db23ae7408
+- id: P5
+  statement: The force-free parameter alpha is proportional to twist per unit length.
+  source: general
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: '2'
+    page: '4'
+  quote_sha256: 82d05904106521e12995b433aebb6fa136b22bab98d1a4f4d805a0778756aec1
+assumptions:
+- id: A1
+  statement: Field lines follow the fluid except in diffusive regions, so Lagrangian markers trace consistent field lines over time.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 39380f98f32aca9a60f20b15b41b4e23ec00ecc5012c3e0800eccc1c873305d4
+- id: A2
+  statement: Footpoint switching in the upper chromosphere between consecutive snapshots indicates component reconnection.
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 03d66da4e7df799b22ccb378df2e320960a6e8c22f49f4e17c6ab31d767a60fb
+- id: A3
+  statement: Radiative MHD with hyper-diffusion, LTE hydrogen, periodic horizontal and open top/bottom boundaries, initially balanced vertical field.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 783d4fc843b89484f3a7f2f38f5bd9fea9cae3e17e266f79fef1cecc4fa5cc03
+- id: A4
+  statement: Divergence of bundles toward different photospheric roots indicates a QSL and past reconnection.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: a6a724d4f86aa06bb7c95180653005195939abda04946cf901902dd88ea42ba8
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - A1
+  - A2
+  - A4
+  - P2
+  to: C1
+  note: Footpoint changes, merging bundles and line-pair footpoint switching show reconnection-driven coalescence, interpreted as inverse helicity cascade.
+- from:
+  - E4
+  - E5
+  - P3
+  - P5
+  to: C2
+  note: Alpha distribution sharpens toward value expected from rope twist but does not become uniform; incompleteness attributed to driving and major reconnection.
+- from:
+  - P4
+  - C1
+  - C2
+  to: C3
+  note: Rope formation precedes the nanoflare analyzed in companion study; link to heating stated as contribution.
+- from:
+  - E1
+  to: C4
+  note: No signatures of emergence, cancellation or tether-cutting seen during formation.
+- from:
+  - E2
+  to: C5
+  note: Presence of thin current sheets taken as evidence of forward energy cascade.
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: Only two component-reconnection line pairs isolated; identification depends on availability of markers near current sheets.
+- by: author
+  statement: Tracing depends strongly on seeding method and requires a priori knowledge of the flux system.
+- by: author
+  statement: Field integration in the dynamic chromosphere is imprecise due to many QSLs.
+- by: extractor
+  statement: Single event in one simulation; no energy budget of heating from the formation phase itself is given in this paper.
+- by: extractor
+  statement: Bundles are too weakly twisted to test kink/tilt instabilities.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

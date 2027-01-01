@@ -1,0 +1,851 @@
+# 根元の注入の機構の分類（正本）
+#
+# - layer = 層（プラズマの状態で決める。幾何学的な高さではない）。node の座標。
+# - form = エネルギーの形・モード（波のモードも横並びの form）。
+# - node = form × layer の組。id は <form>@<layer>。下の [[node]] は札に出る・文献にありうる組の例で、**form と layer がどちらもあれば、どの組も node として認める**（著者 2026-11-26）。
+# - arrow = node から node へ移す過程。from / to に node を並べる。空間の輸送は層をまたぐ arrow、形の変換はふつう同じ層の中の arrow。
+# - 札や論文の表現からの逆引きは terms.toml。
+# - 診断量（FIP bias・組成・charge state・Alfvénicity・非熱的線幅・Doppler shift・T_i/T_e など、機構を見分けるために測る量）は node にも arrow にもしない。別に扱う（doc/mechanism/README.md）。
+# - 質量の輸送は bulk flow（運動・重力エネルギーの輸送）の node・arrow で表す。
+# 専門用語は英語、説明は日本語。表は tools/build_mech_tables.py で tables.md に生成する。
+
+# ===================================================================
+# layer
+# ===================================================================
+
+[[layer]]
+id = "subsurface"
+name = "subsurface (convection zone)"
+definition = "光球より下の対流層。対流の運動と、浮上する前の磁場がある。"
+
+[[layer]]
+id = "photosphere"
+name = "photosphere"
+definition = "光球。約 6000 K、電離度が低く衝突が多い。対流の運動が磁場の footpoint を動かす。"
+
+[[layer]]
+id = "chromosphere"
+name = "chromosphere (cool, partially ionized plasma)"
+definition = "彩層。約 1e4 K の低温・部分電離のプラズマで、ion-neutral の効果が効く。**高さによらず**、この状態の低温プラズマ（prominence、spicule の本体、coronal rain の塊、冷たい plasmoid）はこの層に置く。"
+
+[[layer]]
+id = "transition_region"
+name = "transition region"
+definition = "約 1e4〜1e6 K の温度の急な変わり目。**高さによらず**、この温度のプラズマ（cool loops、prominence を囲む PCTR、UV burst で加熱されたプラズマ）はこの層に置く。"
+
+[[layer]]
+id = "corona"
+name = "corona"
+definition = "約 1e6 K 以上・ほぼ完全電離・低 β のプラズマ。閉じた loop と、開いた磁場の根元から Alfvén 半径（およそ 10〜20 R_sun）までを含む（太陽風が加速されている途中の領域もここ）。"
+
+[[layer]]
+id = "solar_wind"
+name = "solar wind / heliosphere"
+definition = "Alfvén 半径より外の太陽風と惑星間空間。衝突が少なく、粒子種・方向（T_perp と T_par）の温度が分かれうる。corona との境は Alfvén 半径とするが、加速域はどちらの層でも書かれる（notes.md）。"
+
+# ===================================================================
+# form
+# ===================================================================
+
+[[form]]
+id = "convective_ke"
+name = "convective kinetic energy"
+definition = "対流（convection・granulation）の運動エネルギー。footpoint motion・random driving・buffeting・対流層と光球の turbulence もここ。"
+
+[[form]]
+id = "vortex_flow_ke"
+name = "vortex / swirl flow kinetic energy"
+definition = "光球・彩層の vortex・swirl・magnetic tornado の回転の運動エネルギー。convective KE のうち回転の成分を分けたもの。"
+
+[[form]]
+id = "p_mode_oscillation"
+name = "p-mode / global oscillation energy"
+definition = "p-mode（5 分振動）・umbral oscillation・radial oscillation などの太陽の振動のエネルギー。"
+
+[[form]]
+id = "global_flow_ke"
+name = "large-scale flow kinetic energy (differential rotation, meridional flow)"
+definition = "differential rotation・meridional flow などの大規模な流れ。open flux の位置を動かす元。"
+
+[[form]]
+id = "magnetic_energy"
+name = "magnetic energy (magnetic flux, near-potential)"
+definition = "magnetic flux とその磁気エネルギーのうち、歪み（free energy）として取り出せない部分。浮上前の磁場、network・internetwork の flux（magnetic carpet・mixed polarity・磁気要素）、開いた・閉じた磁場の骨組み。"
+
+[[form]]
+id = "magnetic_free_energy"
+name = "magnetic free energy (stress, current sheet, twist)"
+definition = "potential field からのずれとして蓄えた磁気エネルギー。braiding・shear・twist（helicity）による stress、current sheet、flux rope に蓄えたもの。DC の加熱の元。magnetic_energy とは、取り出せるかどうかで分ける。"
+
+[[form]]
+id = "alfven_wave"
+name = "Alfvén wave"
+definition = "磁気張力が復元力の非圧縮の横波。torsional Alfvén wave・高周波の Alfvén wave・Alfvénic turbulence（Alfvén 的な揺らぎ）を含む。"
+
+[[form]]
+id = "kinetic_alfven_wave"
+name = "kinetic Alfvén wave (KAW)"
+definition = "垂直の波長がイオンの gyroradius 程度まで短くなった Alfvén wave。平行電場を持ち、Landau damping で粒子に渡る。"
+
+[[form]]
+id = "ion_cyclotron_wave"
+name = "ion cyclotron wave (high-frequency wave)"
+definition = "イオンの gyrofrequency 付近の高周波の波。底部から運ぶとする札と、その場の cascade の終点とする札がある。"
+
+[[form]]
+id = "kink_wave"
+name = "kink wave (transverse wave)"
+definition = "flux tube・spicule・loop 全体が横に揺れる波（surface Alfvén 的な性質を持つ）。decayless oscillation もここ。"
+
+[[form]]
+id = "sausage_wave"
+name = "sausage wave"
+definition = "flux tube の断面が膨らみ縮む軸対称の波。"
+
+[[form]]
+id = "acoustic_wave"
+name = "acoustic wave"
+definition = "ガス圧が復元力の compressive wave（短周期の acoustic wave、N 波を含む）。強い磁場の中では slow wave との境があいまい。"
+
+[[form]]
+id = "slow_wave"
+name = "slow magnetoacoustic wave"
+definition = "磁場に沿って伝わる slow mode（細い flux tube の longitudinal wave を含む）。"
+
+[[form]]
+id = "fast_wave"
+name = "fast magnetoacoustic wave"
+definition = "磁場を横切っても伝わる fast mode の magnetoacoustic wave。"
+
+[[form]]
+id = "gravity_wave"
+name = "internal gravity wave (acoustic-gravity wave)"
+definition = "浮力が復元力の波。acoustic-gravity wave・magneto-gravity wave を含む。"
+
+[[form]]
+id = "kinetic_plasma_wave"
+name = "kinetic plasma wave (ion acoustic, lower hybrid, whistler, drift, Langmuir)"
+definition = "MHD で書けない kinetic スケールの波（ion acoustic wave・lower hybrid wave・whistler・drift wave・Langmuir wave）。"
+
+[[form]]
+id = "bulk_flow_ke"
+name = "bulk flow kinetic energy and mass (jet, spicule, upflow)"
+definition = "jet・spicule・surge・upflow・outflow が持つ運動エネルギーと質量（太陽風になる前）。enthalpy を運ぶ流れもここ。"
+
+[[form]]
+id = "solar_wind_bulk_ke"
+name = "solar wind bulk kinetic energy"
+definition = "太陽風の流れの運動エネルギー（acceleration はこの form に着く矢印）。fast・slow の別は form を分けず、term ごとの数で見る。"
+
+[[form]]
+id = "thermal_energy"
+name = "thermal energy (heating)"
+definition = "プラズマの熱エネルギー。chromospheric・transition region・coronal heating は、それぞれの層の thermal_energy に着く矢印。"
+
+[[form]]
+id = "nonthermal_particles"
+name = "non-thermal particles (beams, suprathermal tails)"
+definition = "加速された電子・イオン、electron beam・proton beam、non-Maxwellian な速度分布（kappa 分布）の高エネルギーの成分。"
+
+[[form]]
+id = "radiation"
+name = "radiation"
+definition = "放射のエネルギー。加熱の出口（radiative cooling）と、まれに入口（光球の放射の吸収・Lyα の放射圧）。"
+
+[[form]]
+id = "gravitational_energy"
+name = "gravitational potential energy"
+definition = "prominence・streamer の物質の位置エネルギー。落下・沈降で解放される。"
+
+[[form]]
+id = "exotic_energy"
+name = "exotic energy source (axion, dark matter, neutron, accretion)"
+definition = "磁場と波のどちらにもよらない元（太陽内部の axion、axion quark nugget の dark matter、neutron、外からの accretion）。"
+
+# ===================================================================
+# node（form × layer）
+# ===================================================================
+
+[[form]]
+id = "wave_unspecified"
+name = "MHD wave / wave (type unspecified)"
+definition = "種類（Alfvén・kink・slow など）を言わない波・MHD 波のエネルギー。札や論文が種類を書かないときにだけ使い、種類が分かれば個別の form を使う（2026-11-26、振り分けの試しで足した）。"
+
+[[node]]
+id = "convective_ke@subsurface"
+form = "convective_ke"
+layer = "subsurface"
+
+[[node]]
+id = "convective_ke@photosphere"
+form = "convective_ke"
+layer = "photosphere"
+
+[[node]]
+id = "vortex_flow_ke@photosphere"
+form = "vortex_flow_ke"
+layer = "photosphere"
+
+[[node]]
+id = "vortex_flow_ke@chromosphere"
+form = "vortex_flow_ke"
+layer = "chromosphere"
+
+[[node]]
+id = "p_mode_oscillation@subsurface"
+form = "p_mode_oscillation"
+layer = "subsurface"
+
+[[node]]
+id = "p_mode_oscillation@photosphere"
+form = "p_mode_oscillation"
+layer = "photosphere"
+
+[[node]]
+id = "global_flow_ke@subsurface"
+form = "global_flow_ke"
+layer = "subsurface"
+
+[[node]]
+id = "global_flow_ke@photosphere"
+form = "global_flow_ke"
+layer = "photosphere"
+
+[[node]]
+id = "magnetic_energy@subsurface"
+form = "magnetic_energy"
+layer = "subsurface"
+
+[[node]]
+id = "magnetic_energy@photosphere"
+form = "magnetic_energy"
+layer = "photosphere"
+
+[[node]]
+id = "magnetic_energy@chromosphere"
+form = "magnetic_energy"
+layer = "chromosphere"
+
+[[node]]
+id = "magnetic_energy@corona"
+form = "magnetic_energy"
+layer = "corona"
+
+[[node]]
+id = "magnetic_free_energy@photosphere"
+form = "magnetic_free_energy"
+layer = "photosphere"
+
+[[node]]
+id = "magnetic_free_energy@chromosphere"
+form = "magnetic_free_energy"
+layer = "chromosphere"
+
+[[node]]
+id = "magnetic_free_energy@corona"
+form = "magnetic_free_energy"
+layer = "corona"
+
+[[node]]
+id = "alfven_wave@photosphere"
+form = "alfven_wave"
+layer = "photosphere"
+
+[[node]]
+id = "alfven_wave@chromosphere"
+form = "alfven_wave"
+layer = "chromosphere"
+
+[[node]]
+id = "alfven_wave@transition_region"
+form = "alfven_wave"
+layer = "transition_region"
+
+[[node]]
+id = "alfven_wave@corona"
+form = "alfven_wave"
+layer = "corona"
+
+[[node]]
+id = "alfven_wave@solar_wind"
+form = "alfven_wave"
+layer = "solar_wind"
+
+[[node]]
+id = "kinetic_alfven_wave@chromosphere"
+form = "kinetic_alfven_wave"
+layer = "chromosphere"
+
+[[node]]
+id = "kinetic_alfven_wave@corona"
+form = "kinetic_alfven_wave"
+layer = "corona"
+
+[[node]]
+id = "kinetic_alfven_wave@solar_wind"
+form = "kinetic_alfven_wave"
+layer = "solar_wind"
+
+[[node]]
+id = "ion_cyclotron_wave@corona"
+form = "ion_cyclotron_wave"
+layer = "corona"
+
+[[node]]
+id = "ion_cyclotron_wave@solar_wind"
+form = "ion_cyclotron_wave"
+layer = "solar_wind"
+
+[[node]]
+id = "kink_wave@photosphere"
+form = "kink_wave"
+layer = "photosphere"
+
+[[node]]
+id = "kink_wave@chromosphere"
+form = "kink_wave"
+layer = "chromosphere"
+
+[[node]]
+id = "kink_wave@corona"
+form = "kink_wave"
+layer = "corona"
+
+[[node]]
+id = "sausage_wave@photosphere"
+form = "sausage_wave"
+layer = "photosphere"
+
+[[node]]
+id = "sausage_wave@chromosphere"
+form = "sausage_wave"
+layer = "chromosphere"
+
+[[node]]
+id = "sausage_wave@corona"
+form = "sausage_wave"
+layer = "corona"
+
+[[node]]
+id = "acoustic_wave@photosphere"
+form = "acoustic_wave"
+layer = "photosphere"
+
+[[node]]
+id = "acoustic_wave@chromosphere"
+form = "acoustic_wave"
+layer = "chromosphere"
+
+[[node]]
+id = "slow_wave@photosphere"
+form = "slow_wave"
+layer = "photosphere"
+
+[[node]]
+id = "slow_wave@chromosphere"
+form = "slow_wave"
+layer = "chromosphere"
+
+[[node]]
+id = "slow_wave@corona"
+form = "slow_wave"
+layer = "corona"
+
+[[node]]
+id = "fast_wave@photosphere"
+form = "fast_wave"
+layer = "photosphere"
+
+[[node]]
+id = "fast_wave@chromosphere"
+form = "fast_wave"
+layer = "chromosphere"
+
+[[node]]
+id = "fast_wave@corona"
+form = "fast_wave"
+layer = "corona"
+
+[[node]]
+id = "gravity_wave@photosphere"
+form = "gravity_wave"
+layer = "photosphere"
+
+[[node]]
+id = "gravity_wave@chromosphere"
+form = "gravity_wave"
+layer = "chromosphere"
+
+[[node]]
+id = "kinetic_plasma_wave@chromosphere"
+form = "kinetic_plasma_wave"
+layer = "chromosphere"
+
+[[node]]
+id = "kinetic_plasma_wave@corona"
+form = "kinetic_plasma_wave"
+layer = "corona"
+
+[[node]]
+id = "kinetic_plasma_wave@solar_wind"
+form = "kinetic_plasma_wave"
+layer = "solar_wind"
+
+[[node]]
+id = "bulk_flow_ke@photosphere"
+form = "bulk_flow_ke"
+layer = "photosphere"
+
+[[node]]
+id = "bulk_flow_ke@chromosphere"
+form = "bulk_flow_ke"
+layer = "chromosphere"
+
+[[node]]
+id = "bulk_flow_ke@transition_region"
+form = "bulk_flow_ke"
+layer = "transition_region"
+
+[[node]]
+id = "bulk_flow_ke@corona"
+form = "bulk_flow_ke"
+layer = "corona"
+
+[[node]]
+id = "solar_wind_bulk_ke@corona"
+form = "solar_wind_bulk_ke"
+layer = "corona"
+
+[[node]]
+id = "solar_wind_bulk_ke@solar_wind"
+form = "solar_wind_bulk_ke"
+layer = "solar_wind"
+
+[[node]]
+id = "thermal_energy@photosphere"
+form = "thermal_energy"
+layer = "photosphere"
+
+[[node]]
+id = "thermal_energy@chromosphere"
+form = "thermal_energy"
+layer = "chromosphere"
+
+[[node]]
+id = "thermal_energy@transition_region"
+form = "thermal_energy"
+layer = "transition_region"
+
+[[node]]
+id = "thermal_energy@corona"
+form = "thermal_energy"
+layer = "corona"
+
+[[node]]
+id = "thermal_energy@solar_wind"
+form = "thermal_energy"
+layer = "solar_wind"
+
+[[node]]
+id = "nonthermal_particles@chromosphere"
+form = "nonthermal_particles"
+layer = "chromosphere"
+
+[[node]]
+id = "nonthermal_particles@corona"
+form = "nonthermal_particles"
+layer = "corona"
+
+[[node]]
+id = "nonthermal_particles@solar_wind"
+form = "nonthermal_particles"
+layer = "solar_wind"
+
+[[node]]
+id = "radiation@photosphere"
+form = "radiation"
+layer = "photosphere"
+
+[[node]]
+id = "radiation@chromosphere"
+form = "radiation"
+layer = "chromosphere"
+
+[[node]]
+id = "radiation@transition_region"
+form = "radiation"
+layer = "transition_region"
+
+[[node]]
+id = "radiation@corona"
+form = "radiation"
+layer = "corona"
+
+[[node]]
+id = "gravitational_energy@chromosphere"
+form = "gravitational_energy"
+layer = "chromosphere"
+
+[[node]]
+id = "gravitational_energy@corona"
+form = "gravitational_energy"
+layer = "corona"
+
+[[node]]
+id = "exotic_energy@subsurface"
+form = "exotic_energy"
+layer = "subsurface"
+
+[[node]]
+id = "exotic_energy@transition_region"
+form = "exotic_energy"
+layer = "transition_region"
+
+[[node]]
+id = "exotic_energy@corona"
+form = "exotic_energy"
+layer = "corona"
+
+# ===================================================================
+# arrow
+# ===================================================================
+
+[[node]]
+id = "wave_unspecified@photosphere"
+form = "wave_unspecified"
+layer = "photosphere"
+
+[[node]]
+id = "wave_unspecified@chromosphere"
+form = "wave_unspecified"
+layer = "chromosphere"
+
+[[node]]
+id = "wave_unspecified@transition_region"
+form = "wave_unspecified"
+layer = "transition_region"
+
+[[node]]
+id = "wave_unspecified@corona"
+form = "wave_unspecified"
+layer = "corona"
+
+[[node]]
+id = "wave_unspecified@solar_wind"
+form = "wave_unspecified"
+layer = "solar_wind"
+
+[[arrow]]
+id = "wave_excitation"
+name = "wave excitation (driving by flows / oscillations)"
+from = ["convective_ke@photosphere", "vortex_flow_ke@photosphere", "vortex_flow_ke@chromosphere", "p_mode_oscillation@photosphere", "bulk_flow_ke@photosphere", "bulk_flow_ke@chromosphere"]
+to = ["alfven_wave@photosphere", "alfven_wave@chromosphere", "kink_wave@photosphere", "kink_wave@chromosphere", "sausage_wave@photosphere", "sausage_wave@chromosphere", "acoustic_wave@photosphere", "acoustic_wave@chromosphere", "slow_wave@photosphere", "slow_wave@chromosphere", "fast_wave@photosphere", "fast_wave@chromosphere", "gravity_wave@photosphere", "gravity_wave@chromosphere"]
+definition = "流れ・振動が波を励起すること（footpoint の揺さぶり、overshoot、overstable oscillation、p-mode の leakage）。AC の注入の始まり。"
+
+[[arrow]]
+id = "footpoint_stressing"
+name = "footpoint stressing (shear / twist / helicity injection)"
+from = ["convective_ke@photosphere", "vortex_flow_ke@photosphere", "vortex_flow_ke@chromosphere"]
+to = ["magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+definition = "footpoint の遅い運動（shear・回転）が磁場に仕事をして free energy を蓄えること。helicity injection、Poynting flux の DC の成分。光球の運動がコロナの磁場に歪みを溜める、層をまたぐ矢印。"
+
+[[arrow]]
+id = "small_scale_dynamo"
+name = "small-scale dynamo"
+from = ["convective_ke@subsurface", "convective_ke@photosphere"]
+to = ["magnetic_energy@subsurface", "magnetic_energy@photosphere"]
+definition = "対流の運動が internetwork の小さな磁場を作り直すこと（local dynamo・α effect）。"
+
+[[arrow]]
+id = "magnetic_reconnection"
+name = "magnetic reconnection"
+from = ["magnetic_free_energy@photosphere", "magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+to = ["thermal_energy@chromosphere", "thermal_energy@transition_region", "thermal_energy@corona", "bulk_flow_ke@chromosphere", "bulk_flow_ke@transition_region", "bulk_flow_ke@corona", "nonthermal_particles@chromosphere", "nonthermal_particles@corona", "alfven_wave@chromosphere", "alfven_wave@transition_region", "alfven_wave@corona", "fast_wave@chromosphere", "fast_wave@corona", "slow_wave@chromosphere", "slow_wave@corona"]
+definition = "磁力線がつなぎ替わって free energy を熱・流れ（jet）・粒子・波に変えること。null point・separator・QSL・tether-cutting・component reconnection を含む。interchange reconnection は別の矢印。"
+
+[[arrow]]
+id = "interchange_reconnection"
+name = "interchange reconnection"
+from = ["magnetic_free_energy@chromosphere", "magnetic_free_energy@corona", "magnetic_energy@chromosphere", "magnetic_energy@corona"]
+to = ["bulk_flow_ke@corona", "alfven_wave@corona", "alfven_wave@solar_wind", "solar_wind_bulk_ke@corona", "solar_wind_bulk_ke@solar_wind", "thermal_energy@corona", "thermal_energy@solar_wind"]
+definition = "閉じた loop と開いた磁場の間の reconnection。閉じた領域の質量・エネルギーを開いた磁場へ渡す（場所の矢印でもある）。閉 → 開の受け渡しで、コロナから太陽風へ層をまたぐ。"
+
+[[arrow]]
+id = "eruption"
+name = "eruption (minifilament / flux rope)"
+from = ["magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+to = ["bulk_flow_ke@chromosphere", "bulk_flow_ke@corona"]
+definition = "flux rope・minifilament が不安定になって噴き出し、free energy を流れに変えること（breakout を含む）。"
+
+[[arrow]]
+id = "mode_conversion"
+name = "mode conversion / mode coupling"
+from = ["acoustic_wave@photosphere", "acoustic_wave@chromosphere", "fast_wave@photosphere", "fast_wave@chromosphere", "fast_wave@corona", "slow_wave@photosphere", "slow_wave@chromosphere", "slow_wave@corona", "kink_wave@photosphere", "kink_wave@chromosphere", "kink_wave@corona", "alfven_wave@photosphere", "alfven_wave@chromosphere", "alfven_wave@corona"]
+to = ["alfven_wave@photosphere", "alfven_wave@chromosphere", "alfven_wave@corona", "slow_wave@photosphere", "slow_wave@chromosphere", "slow_wave@corona", "fast_wave@photosphere", "fast_wave@chromosphere", "fast_wave@corona", "acoustic_wave@photosphere", "acoustic_wave@chromosphere"]
+definition = "波の種類が変わること（β ≈ 1 の equipartition layer での変換、Hall 電流による変換、非線形の結合）。"
+
+[[arrow]]
+id = "resonant_absorption"
+name = "resonant absorption"
+from = ["kink_wave@chromosphere", "kink_wave@corona", "fast_wave@chromosphere", "fast_wave@corona"]
+to = ["alfven_wave@chromosphere", "alfven_wave@corona"]
+definition = "不均一な境界層で kink wave などが局所の Alfvén wave と共鳴してエネルギーを移すこと（cusp resonance・critical layer での吸収を含む）。"
+
+[[arrow]]
+id = "parametric_decay_instability"
+name = "parametric decay instability (PDI)"
+from = ["alfven_wave@chromosphere", "alfven_wave@corona", "alfven_wave@solar_wind"]
+to = ["acoustic_wave@chromosphere", "slow_wave@chromosphere", "slow_wave@corona", "alfven_wave@chromosphere", "alfven_wave@corona", "alfven_wave@solar_wind"]
+definition = "Alfvén wave が acoustic（slow）wave と逆向きの Alfvén wave に崩れること。modulational instability・parametric amplification も近い。"
+
+[[arrow]]
+id = "turbulent_dissipation"
+name = "turbulent dissipation (turbulent heating)"
+from = ["alfven_wave@chromosphere", "alfven_wave@transition_region", "alfven_wave@corona", "alfven_wave@solar_wind", "kink_wave@chromosphere", "kink_wave@corona"]
+to = ["thermal_energy@chromosphere", "thermal_energy@transition_region", "thermal_energy@corona", "thermal_energy@solar_wind"]
+definition = "turbulence の散逸スケールで揺らぎのエネルギーが熱になること（turbulent heating）。cascade（スケールの移り）は turbulent_cascade の arrow。"
+
+[[arrow]]
+id = "ion_cyclotron_resonance"
+name = "ion cyclotron resonance"
+from = ["ion_cyclotron_wave@corona", "ion_cyclotron_wave@solar_wind", "alfven_wave@corona", "alfven_wave@solar_wind"]
+to = ["thermal_energy@corona", "thermal_energy@solar_wind"]
+definition = "高周波の波がイオンの gyration と共鳴して、イオンを（選択的・垂直方向に）加熱すること。"
+
+[[arrow]]
+id = "landau_damping"
+name = "Landau damping / collisionless damping"
+from = ["kinetic_alfven_wave@chromosphere", "kinetic_alfven_wave@corona", "kinetic_alfven_wave@solar_wind", "slow_wave@chromosphere", "slow_wave@corona", "kinetic_plasma_wave@chromosphere", "kinetic_plasma_wave@corona", "kinetic_plasma_wave@solar_wind"]
+to = ["thermal_energy@chromosphere", "thermal_energy@corona", "thermal_energy@solar_wind", "nonthermal_particles@chromosphere", "nonthermal_particles@corona", "nonthermal_particles@solar_wind"]
+definition = "波と粒子の速度の共鳴による減衰（Landau・Barnes（transit-time）damping）。"
+
+[[arrow]]
+id = "kelvin_helmholtz_instability"
+name = "Kelvin-Helmholtz / shear-flow instability"
+from = ["kink_wave@chromosphere", "kink_wave@corona", "bulk_flow_ke@chromosphere", "bulk_flow_ke@corona"]
+to = ["alfven_wave@chromosphere", "alfven_wave@corona", "thermal_energy@chromosphere", "thermal_energy@corona"]
+definition = "velocity shear の instability で渦と turbulence ができること（TWIKH、negative energy wave の不安定、upflow のある flux tube の不安定を含む）。"
+
+[[arrow]]
+id = "ion_neutral_damping"
+name = "ion-neutral damping / ambipolar diffusion"
+from = ["alfven_wave@photosphere", "alfven_wave@chromosphere", "kink_wave@photosphere", "kink_wave@chromosphere", "acoustic_wave@photosphere", "acoustic_wave@chromosphere", "slow_wave@photosphere", "slow_wave@chromosphere", "fast_wave@photosphere", "fast_wave@chromosphere", "magnetic_free_energy@photosphere", "magnetic_free_energy@chromosphere"]
+to = ["thermal_energy@photosphere", "thermal_energy@chromosphere"]
+definition = "partially ionized plasma で、イオンと中性の摩擦（ambipolar diffusion・Pedersen 電流・Cowling resistivity）が波や電流を熱に変えること。"
+
+[[arrow]]
+id = "ohmic_dissipation"
+name = "Ohmic / resistive / viscous dissipation"
+from = ["magnetic_free_energy@chromosphere", "magnetic_free_energy@corona", "alfven_wave@chromosphere", "alfven_wave@transition_region", "alfven_wave@corona", "slow_wave@chromosphere", "slow_wave@corona"]
+to = ["thermal_energy@chromosphere", "thermal_energy@transition_region", "thermal_energy@corona"]
+definition = "電流の抵抗（Joule・anomalous resistivity・hyperdiffusion）と粘性（compressive viscosity）による散逸。"
+
+[[arrow]]
+id = "kinetic_instability"
+name = "kinetic / plasma instability"
+from = ["nonthermal_particles@chromosphere", "nonthermal_particles@corona", "nonthermal_particles@solar_wind", "magnetic_free_energy@chromosphere", "magnetic_free_energy@corona", "fast_wave@chromosphere", "fast_wave@corona", "thermal_energy@chromosphere", "thermal_energy@corona", "thermal_energy@solar_wind"]
+to = ["kinetic_plasma_wave@chromosphere", "kinetic_plasma_wave@corona", "kinetic_plasma_wave@solar_wind", "ion_cyclotron_wave@corona", "ion_cyclotron_wave@solar_wind", "thermal_energy@chromosphere", "thermal_energy@corona", "thermal_energy@solar_wind"]
+definition = "two-stream・Farley-Buneman・Hall・filamentation・heat-flux などの instability で粒子・電流のエネルギーが波や熱に移ること。"
+
+[[arrow]]
+id = "shock_dissipation"
+name = "shock formation and dissipation"
+from = ["acoustic_wave@chromosphere", "slow_wave@chromosphere", "slow_wave@corona", "fast_wave@chromosphere", "fast_wave@corona", "alfven_wave@chromosphere", "alfven_wave@corona"]
+to = ["thermal_energy@chromosphere", "thermal_energy@corona", "bulk_flow_ke@chromosphere", "bulk_flow_ke@corona"]
+definition = "波が steepening して shock になり、熱に散逸する、または spicule などの物質を押し上げること。"
+
+[[arrow]]
+id = "wave_pressure"
+name = "wave pressure / ponderomotive force"
+from = ["alfven_wave@chromosphere", "alfven_wave@corona", "alfven_wave@solar_wind", "kink_wave@chromosphere", "kink_wave@corona", "acoustic_wave@chromosphere"]
+to = ["solar_wind_bulk_ke@corona", "solar_wind_bulk_ke@solar_wind", "bulk_flow_ke@chromosphere", "bulk_flow_ke@corona"]
+definition = "散逸を伴わずに、波の圧力・運動量で流れを加速する、またはイオンを選り分けること（FIP fractionation の ponderomotive model）。"
+
+[[arrow]]
+id = "thermal_pressure_acceleration"
+name = "thermal pressure acceleration"
+from = ["thermal_energy@corona", "thermal_energy@solar_wind"]
+to = ["solar_wind_bulk_ke@corona", "solar_wind_bulk_ke@solar_wind"]
+definition = "加熱で上がったガス圧の勾配が太陽風を加速すること（Parker 型）。加熱 → 加速の二段の後段。"
+
+[[arrow]]
+id = "particle_acceleration"
+name = "particle acceleration"
+from = ["magnetic_free_energy@chromosphere", "magnetic_free_energy@corona", "alfven_wave@chromosphere", "alfven_wave@corona", "alfven_wave@solar_wind", "kinetic_alfven_wave@chromosphere", "kinetic_alfven_wave@corona", "kinetic_alfven_wave@solar_wind"]
+to = ["nonthermal_particles@chromosphere", "nonthermal_particles@corona", "nonthermal_particles@solar_wind"]
+definition = "電場（reconnection・double layer・ambipolar electric field・平行電場）や波で粒子を加速すること。"
+
+[[arrow]]
+id = "beam_heating"
+name = "beam (collisional) heating"
+from = ["nonthermal_particles@chromosphere", "nonthermal_particles@corona"]
+to = ["thermal_energy@chromosphere", "thermal_energy@corona"]
+definition = "electron beam などの non-thermal particles が衝突で周りを加熱すること。"
+
+[[arrow]]
+id = "chromospheric_evaporation"
+name = "chromospheric evaporation"
+from = ["thermal_energy@chromosphere", "thermal_energy@corona", "nonthermal_particles@chromosphere", "nonthermal_particles@corona"]
+to = ["bulk_flow_ke@transition_region", "bulk_flow_ke@corona"]
+definition = "上から入った熱（conduction）や beam で彩層が加熱され、物質がコロナへ upflow として上がること。彩層の物質が遷移層・コロナの層へ移る、層をまたぐ矢印。"
+
+[[arrow]]
+id = "radiative_cooling"
+name = "radiative cooling"
+from = ["thermal_energy@chromosphere", "thermal_energy@transition_region", "thermal_energy@corona"]
+to = ["radiation@chromosphere", "radiation@transition_region", "radiation@corona"]
+definition = "熱が放射で出ていくこと。加熱の痕跡を消す縮退の出口でもある。"
+
+[[arrow]]
+id = "radiative_absorption"
+name = "radiative absorption / radiation pressure"
+from = ["radiation@photosphere"]
+to = ["thermal_energy@photosphere", "thermal_energy@chromosphere", "thermal_energy@corona", "bulk_flow_ke@photosphere", "bulk_flow_ke@chromosphere", "bulk_flow_ke@corona"]
+definition = "光球の放射・太陽光が吸収されて加熱する、または放射圧で物質を押すこと（electron-neutral collision での吸収、Lyα の放射圧）。"
+
+[[arrow]]
+id = "compressional_heating"
+name = "compressional / adiabatic heating"
+from = ["bulk_flow_ke@chromosphere", "bulk_flow_ke@transition_region", "bulk_flow_ke@corona", "magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+to = ["thermal_energy@chromosphere", "thermal_energy@transition_region", "thermal_energy@corona"]
+definition = "流れ・pinch・magnetic piston による圧縮で断熱的に加熱すること。"
+
+[[arrow]]
+id = "magnetic_force_acceleration"
+name = "Lorentz / diamagnetic force acceleration"
+from = ["magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+to = ["bulk_flow_ke@chromosphere", "bulk_flow_ke@corona", "solar_wind_bulk_ke@corona", "solar_wind_bulk_ke@solar_wind"]
+definition = "J × B 力・diamagnetic force で物質を持ち上げる・加速すること（ねじれたループのほどけ、diamagnetic plasmoid、Pikel'ner の磁気の袋、閉じた磁場の膨張）。"
+
+[[arrow]]
+id = "electrodynamic_coupling"
+name = "electrodynamic coupling (circuit, thermoelectric, induced electric field)"
+from = ["convective_ke@photosphere", "p_mode_oscillation@photosphere", "magnetic_free_energy@photosphere", "magnetic_free_energy@chromosphere"]
+to = ["thermal_energy@chromosphere", "thermal_energy@transition_region", "thermal_energy@corona", "nonthermal_particles@chromosphere", "nonthermal_particles@corona", "bulk_flow_ke@chromosphere", "bulk_flow_ke@transition_region", "bulk_flow_ke@corona"]
+definition = "光球とコロナを電気回路として結ぶ像（LRC 共鳴、unipolar induction、thermoelectric 力、誘導電場、convection electric field、振動電場）。"
+
+[[arrow]]
+id = "pumping"
+name = "magnetic / ionization pumping"
+from = ["magnetic_free_energy@chromosphere", "magnetic_free_energy@corona", "acoustic_wave@chromosphere"]
+to = ["nonthermal_particles@chromosphere", "nonthermal_particles@corona", "bulk_flow_ke@chromosphere", "bulk_flow_ke@corona", "thermal_energy@chromosphere", "thermal_energy@corona"]
+definition = "磁場の勾配の変動（magnetic gradient pumping）や電離の変動（ionization pumping）で粒子・物質にエネルギーを渡すこと。"
+
+[[arrow]]
+id = "thermal_instability"
+name = "thermal instability / thermal non-equilibrium"
+from = ["thermal_energy@corona"]
+to = ["radiation@chromosphere", "radiation@transition_region", "radiation@corona", "bulk_flow_ke@chromosphere", "bulk_flow_ke@transition_region", "bulk_flow_ke@corona", "thermal_energy@chromosphere", "thermal_energy@transition_region", "thermal_energy@corona"]
+definition = "加熱と放射の釣り合いが崩れて凝縮・物質の出入りが起きること（coronal rain、電離の thermal instability、電離層の変化）。コロナの thermal_energy が凝縮して chromosphere の層のプラズマ（coronal rain）になる、層をまたぐ矢印。"
+
+[[arrow]]
+id = "gravitational_release"
+name = "gravitational energy release"
+from = ["gravitational_energy@chromosphere", "gravitational_energy@corona"]
+to = ["alfven_wave@chromosphere", "alfven_wave@corona", "bulk_flow_ke@chromosphere", "bulk_flow_ke@corona", "magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+definition = "prominence の落下・streamer の核の沈降で位置エネルギーを波・流れ・磁場の歪みに渡すこと。"
+
+[[arrow]]
+id = "exotic_energy_release"
+name = "exotic energy release"
+from = ["exotic_energy@subsurface", "exotic_energy@transition_region", "exotic_energy@corona"]
+to = ["thermal_energy@transition_region", "thermal_energy@corona", "radiation@transition_region", "radiation@corona"]
+definition = "axion の radiative decay、dark matter の衝突・対消滅、neutron の崩壊などで熱・放射を出すこと。"
+
+[[arrow]]
+id = "upward_propagation"
+name = "upward propagation / transmission (energy flux)"
+from = ["alfven_wave@photosphere", "alfven_wave@chromosphere", "alfven_wave@transition_region", "alfven_wave@corona", "kink_wave@photosphere", "kink_wave@chromosphere", "kink_wave@corona", "acoustic_wave@photosphere", "acoustic_wave@chromosphere", "slow_wave@photosphere", "slow_wave@chromosphere", "slow_wave@corona", "fast_wave@photosphere", "fast_wave@chromosphere", "fast_wave@corona", "magnetic_free_energy@photosphere", "magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+to = ["alfven_wave@chromosphere", "alfven_wave@transition_region", "alfven_wave@corona", "alfven_wave@solar_wind", "kink_wave@chromosphere", "kink_wave@corona", "acoustic_wave@chromosphere", "slow_wave@chromosphere", "slow_wave@corona", "fast_wave@chromosphere", "fast_wave@corona", "magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+definition = "波（AC）や磁場の歪み（DC）のエネルギーが上へ伝わる・transition region を透過すること。Poynting flux はこの矢印の量。層をまたぐ矢印（下の層 → 上の層、同じ form）。"
+
+[[arrow]]
+id = "wave_reflection"
+name = "wave reflection"
+from = ["alfven_wave@chromosphere", "alfven_wave@transition_region", "alfven_wave@corona", "alfven_wave@solar_wind", "kink_wave@chromosphere", "kink_wave@corona", "acoustic_wave@chromosphere"]
+to = ["alfven_wave@photosphere", "alfven_wave@chromosphere", "alfven_wave@transition_region", "alfven_wave@corona", "kink_wave@photosphere", "kink_wave@chromosphere", "kink_wave@corona", "acoustic_wave@photosphere", "acoustic_wave@chromosphere"]
+definition = "波が密度・Alfvén speed の勾配で反射すること（resonant cavity・閉じ込めを含む）。逆向きの波を作って turbulence の引き金になる。層をまたぐ矢印（上の層 → 下の層、同じ form）。"
+
+[[arrow]]
+id = "mass_energy_advection"
+name = "mass and energy advection (mass supply, enthalpy flux)"
+from = ["bulk_flow_ke@chromosphere", "bulk_flow_ke@transition_region", "thermal_energy@chromosphere", "thermal_energy@transition_region"]
+to = ["bulk_flow_ke@transition_region", "bulk_flow_ke@corona", "thermal_energy@transition_region", "thermal_energy@corona", "thermal_energy@solar_wind", "solar_wind_bulk_ke@corona", "solar_wind_bulk_ke@solar_wind"]
+definition = "流れが物質と熱（enthalpy）を上へ運ぶこと（spicule・jet によるコロナへの mass supply、siphon flow）。層をまたぐ矢印（彩層・遷移層 → コロナ・太陽風）。"
+
+[[arrow]]
+id = "thermal_conduction"
+name = "thermal conduction"
+from = ["thermal_energy@corona"]
+to = ["thermal_energy@chromosphere", "thermal_energy@transition_region", "thermal_energy@solar_wind"]
+definition = "熱が conduction（heat flux）で上下に運ばれること。層をまたぐ矢印（コロナ → 遷移層・彩層、外向きは太陽風）。"
+
+[[arrow]]
+id = "flux_emergence"
+name = "flux emergence"
+from = ["magnetic_energy@subsurface"]
+to = ["magnetic_energy@photosphere", "magnetic_energy@chromosphere", "magnetic_energy@corona", "magnetic_free_energy@photosphere", "magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+definition = "光球の下から新しい magnetic flux が出てくること（ephemeral region・Ω loop を含む）。既にある磁場と押し合って free energy を作る。層をまたぐ矢印（subsurface → 光球より上）。"
+
+[[arrow]]
+id = "flux_cancellation"
+name = "flux cancellation / convergence"
+from = ["magnetic_energy@photosphere"]
+to = ["magnetic_free_energy@photosphere", "magnetic_free_energy@chromosphere"]
+definition = "逆極性の flux が近づいて消えること。近づける運動（場所の移り）と、境界に free energy を集める（形の移り）の両面がある。"
+
+[[arrow]]
+id = "flux_tube_interaction"
+name = "flux tube / loop interaction (collision, coalescence)"
+from = ["magnetic_energy@photosphere", "magnetic_energy@chromosphere", "magnetic_energy@corona", "magnetic_free_energy@photosphere", "magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+to = ["magnetic_free_energy@photosphere", "magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+definition = "flux tube・電流ループどうしが近づき、衝突・合体・すれ違う（flyby）こと。"
+
+[[arrow]]
+id = "large_scale_flux_transport"
+name = "large-scale flux transport"
+from = ["global_flow_ke@subsurface", "global_flow_ke@photosphere", "magnetic_energy@subsurface", "magnetic_energy@photosphere"]
+to = ["magnetic_energy@photosphere", "magnetic_energy@corona"]
+definition = "differential rotation・meridional flow で open flux の位置が変わること。"
+
+[[arrow]]
+id = "velocity_filtration"
+name = "velocity filtration"
+from = ["nonthermal_particles@chromosphere"]
+to = ["thermal_energy@corona"]
+definition = "non-Maxwellian な分布の粒子のうち速いものだけが重力に打ち勝って上に届き、上ほど高温に見えること（波の注入なし）。"
+
+[[arrow]]
+id = "turbulent_cascade"
+name = "turbulent cascade"
+from = ["alfven_wave@chromosphere", "alfven_wave@corona", "alfven_wave@solar_wind", "kink_wave@chromosphere", "kink_wave@corona"]
+to = ["alfven_wave@chromosphere", "alfven_wave@corona", "alfven_wave@solar_wind", "kinetic_alfven_wave@chromosphere", "kinetic_alfven_wave@corona", "kinetic_alfven_wave@solar_wind", "ion_cyclotron_wave@corona", "ion_cyclotron_wave@solar_wind"]
+definition = "揺らぎのエネルギーが注入のスケールから散逸のスケールへ移ること（逆向きの波の相互作用、uniturbulence を含む）。"
+
+[[arrow]]
+id = "phase_mixing"
+name = "phase mixing"
+from = ["alfven_wave@chromosphere", "alfven_wave@corona", "kink_wave@chromosphere", "kink_wave@corona"]
+to = ["alfven_wave@chromosphere", "alfven_wave@corona", "thermal_energy@chromosphere", "thermal_energy@corona"]
+definition = "隣の磁力線と位相がずれて横方向の勾配が細かくなり、散逸が効くようになること。"
+
+[[arrow]]
+id = "braiding_thinning"
+name = "braiding / current sheet formation"
+from = ["magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+to = ["magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+definition = "footpoint の運動で磁力線が編まれ、電流が薄い current sheet に集まること（tangling・tectonics、tangential discontinuity）。"
+
+[[arrow]]
+id = "plasmoid_formation"
+name = "tearing / plasmoid formation"
+from = ["magnetic_free_energy@chromosphere", "magnetic_free_energy@corona"]
+to = ["magnetic_free_energy@chromosphere", "magnetic_free_energy@corona", "bulk_flow_ke@chromosphere", "bulk_flow_ke@transition_region", "bulk_flow_ke@corona"]
+definition = "current sheet が tearing で割れて plasmoid ができ、reconnection が速く・細かくなること。"
+
+[[arrow]]
+id = "magnetic_relaxation"
+name = "magnetic relaxation / helicity condensation"
+from = ["magnetic_free_energy@corona"]
+to = ["magnetic_free_energy@corona"]
+definition = "Taylor relaxation・helicity condensation のように、小さなスケールの歪みが大きなスケールへ集まること（helicity barrier を含む）。"

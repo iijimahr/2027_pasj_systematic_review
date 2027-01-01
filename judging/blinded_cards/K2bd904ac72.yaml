@@ -1,0 +1,382 @@
+blind_id: K2bd904ac72
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- review
+- theory
+origin_type:
+- review
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: weakly magnetized internetwork chromosphere
+    parameters: shocks form <= 0.5-1 Mm above photosphere
+  quantitative: true
+  hedge: assert
+  statement: Acoustic waves steepen into shocks within ~0.5-1 Mm and dissipate in the chromosphere; whatever their chromospheric role, their dissipation leaves little power to heat the corona.
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: active regions, quiet Sun, coronal holes
+    parameters: v_perp ~1 km/s, B ~50 G; filling factor 0.1 (AR) / 0.01 (QS, CH)
+  quantitative: true
+  hedge: suggest
+  statement: Horizontal jostling of photospheric field lines can supply Poynting flux of order 20 kW/m^2; diluted available fluxes (~50 and ~5 kW/m^2) are consistent with required coronal heating fluxes (~10, 0.8, 0.3 kW/m^2).
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed corona in 3D MHD simulations
+    parameters: resolved scales ~0.1 Mm
+  quantitative: false
+  hedge: suggest
+  statement: At scales resolved by current 3D simulations (~0.1 Mm), there seems to be agreement that DC footpoint braiding dominates and is sufficient to supply the necessary coronal heating, though such models suppress AC waves and turbulence.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: single coronal loop simulations
+    parameters: footpoint driving at small space/time scales vs slow driving
+  quantitative: false
+  hedge: suggest
+  statement: Single-loop simulations driven at small space and time scales produce waves and turbulence that dissipate fast enough to heat the corona; slowly driven they produce little heating. Whether AC or DC dominates when both scales are resolved is unclear.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: corona
+    parameters: Reynolds number Re >> 1 (proton viscosity)
+  quantitative: true
+  hedge: assert
+  statement: Collisional (viscous) damping of Alfven waves in the corona has negligibly small efficiency because the Reynolds number is very large; resonant absorption and phase mixing need unobserved small-scale inhomogeneities.
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: open field lines, solar-minimum axisymmetric geometry
+    parameters: 1D flux tubes
+  quantitative: true
+  hedge: suggest
+  statement: A 1D model of coronal heating by reflection-driven anisotropic MHD turbulence reproduces the latitudinal variation of solar wind properties at solar minimum; such models predict fast and slow wind properties.
+- id: C7
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open field / fast wind from coronal holes
+    parameters: polytropic gamma < 1.5 needed
+  quantitative: true
+  hedge: assert
+  statement: Gas-pressure-driven outflow is believed responsible for much of the wind acceleration, requiring non-adiabatic energy addition (gamma < 1.5), but must sometimes be supplemented to reach 700-900 km/s fast wind.
+- id: C8
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: coronal holes, fast wind
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: 'Proposed supplemental fast-wind acceleration: ponderomotive force of large-amplitude MHD waves, and mirror force from perpendicular temperature anisotropy; both proposed present in coronal holes.'
+- id: C9
+  process:
+  - from: magnetic_energy@transition_region
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: supergranular network, 5-30 Mm in low corona
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Spicules, jets and interchange reconnection of emerging bipoles may inject hot plasma from closed to open fields into the wind, but with small filling factor it is uncertain whether they supply the majority of coronal and wind plasma.
+- id: C10
+  process:
+  - from: nonthermal_particles@chromosphere
+    arrow: velocity_filtration
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere to corona
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Velocity filtration of suprathermal tails could conceivably produce a hot corona without other heating, but it requires an unidentified chromospheric mechanism to sustain the tails against collisions and radiation.
+evidence:
+- id: E1
+  kind: observation
+  statement: Highest-resolution (0.2-0.3 arcsec) EUV imaging resolved two examples of braiding in an active-region core, followed by a heating event; diffraction-limited (0.14 arcsec) coronal rain tracks show smooth, unbraided field.
+  uncertainty: Conflicting results; unclear whether strands become more tangled at higher resolution.
+- id: E2
+  kind: observation
+  statement: Fe XIX (8.9 MK) emission found pervasive and weak in an active region, and hard X-ray hot plasma in two localized regions, indicating infrequent (low-frequency nanoflare) heating.
+  uncertainty: Hot, low-emission-measure plasma hard to detect with current instruments.
+- id: E3
+  kind: observation
+  statement: Coronal rain and long-period disappearance/reappearance of hot structures indicate near-steady, highly stratified (high-frequency) heating.
+  uncertainty: not stated
+- id: E4
+  kind: observation
+  statement: Localized signatures of nonthermal particles at loop footpoints in high-resolution chromosphere/TR spectra, interpreted as reconnection signatures.
+  uncertainty: Highly localized region
+- id: E5
+  kind: observation
+  statement: X-ray luminosity is proportional to total unsigned photospheric magnetic flux over 12 orders of magnitude (quiet Sun, active regions, stars).
+  uncertainty: not stated
+- id: E6
+  kind: observation
+  statement: EUV loops have densities up to three orders of magnitude above steady-heating predictions, too-uniform temperatures, and lifetimes longer than cooling times.
+  uncertainty: not stated
+- id: E7
+  kind: analysis
+  statement: 'Pixel-by-pixel comparison of synthetic and observed coronal emission: one study best fit Q ~ B/L^2 (braiding-like scaling), another Q ~ B/L (Alfven-wave-like); ambiguity depending on base vs loop-averaged B.'
+  uncertainty: Possible ambiguity between the two scalings.
+- id: E8
+  kind: theory
+  statement: Tabulated efficiency scalings E(Lambda, Theta) for 19 proposed AC wave, turbulence, DC stressing and Taylor-relaxation heating models (Table 1).
+  uncertainty: Order-unity factors omitted; time averages.
+premises:
+- id: P1
+  statement: The ultimate energy source is the convection zone; residual photospheric kinetic energy flux is ~500 kW/m^2.
+  source: general
+- id: P2
+  statement: Required coronal heating energy fluxes are about 10, 0.8 and 0.3 kW/m^2 for active regions, coronal holes and quiet Sun.
+  source: external
+- id: P3
+  statement: Alfven waves are the least-damped mode in the chromosphere and observed ubiquitously.
+  source: external
+- id: P4
+  statement: Hot corona gas-pressure gradient yields a transonic outflow; the critical solution is a stable attractor.
+  source: external
+- id: P5
+  statement: Conduction acts as a thermostat (Tmax ~ Q^(2/7)); mass-loss rate set by base energy balance like loop base pressure.
+  source: general
+- id: P6
+  statement: Wind speed is inversely correlated with superradial flux-tube expansion; proposed explanation is wave energy collected over a larger surface area in low-expansion tubes.
+  source: external
+- id: P7
+  statement: Turbulence cascade scaling laws give inertial-range rates only; actual dissipation via collisional or kinetic processes (Landau damping, ion-cyclotron resonance, etc.) is not specified.
+  source: general
+assumptions:
+- id: A1
+  statement: Heating rate parameterized as efficiency times Poynting flux over loop length, Q ~ E rho VA^2 v_perp / L, with AC/DC set by Theta = tauA/tauph.
+- id: A2
+  statement: Filling factor of photosphere magnetically connected to corona ~0.1 in active regions and ~0.01 in quiet Sun/coronal holes.
+- id: A3
+  statement: Illustrative loop models assume Q ~ L^-3 and B ~ 1/L.
+reasoning:
+- from:
+  - P1
+  - E8
+  to: C1
+  note: Shock dissipation scalings and prior modelling show acoustic flux is spent low.
+- from:
+  - P1
+  - P2
+  - A2
+  to: C2
+  note: Energy budget comparison of available Poynting flux to required flux.
+- from:
+  - E1
+  - E2
+  - E4
+  to: C3
+  note: Review of 3D simulations plus observational hints of braiding and reconnection; caveat of coarse resolution.
+- from:
+  - P3
+  - E3
+  to: C4
+  note: Single-loop simulations; unresolved competition AC vs DC.
+- from:
+  - A1
+  - E8
+  to: C5
+  note: Efficiency scaling with Re^-1.
+- from:
+  - P7
+  - P6
+  - E8
+  to: C6
+  note: Self-consistent 1D model reproduces latitudinal wind structure.
+- from:
+  - P4
+  - P5
+  to: C7
+  note: Polytropic analysis; fast-wind speeds hard to explain by observed pressure gradients.
+- from:
+  - P4
+  to: C8
+  note: Reviewed proposals, not tested here.
+- from:
+  - P5
+  to: C9
+  note: Small filling factor of jets limits their mass contribution.
+- from: []
+  to: C10
+  note: Reviewed idea; mechanism for suprathermal tails unidentified.
+predictions:
+- id: F1
+  statement: Different heating frequencies on sub-resolution strands imply different amounts of >3 MK emission; hot plasma is a key discriminator.
+  discriminates:
+  - magnetic_reconnection
+  - turbulent_dissipation
+  observable: faint high-temperature (>3 MK) emission measure
+- id: F2
+  statement: Simulations resolving both small-scale driving and cross-field footpoint tangling will determine whether AC or DC heating dominates.
+  discriminates:
+  - braiding_thinning
+  - turbulent_cascade
+  observable: not stated
+- id: F3
+  statement: Heating-rate scaling with field strength and loop length (Q ~ B/L^2 vs B/L) discriminates braiding from Alfven-wave heating.
+  discriminates:
+  - braiding_thinning
+  - turbulent_dissipation
+  observable: synthetic vs observed EUV/X-ray emission patterns
+- id: F4
+  statement: Footpoint-stressing models require finite time between events for energy buildup.
+  discriminates:
+  - braiding_thinning
+  observable: loop evolution, emission measure distribution
+diagnostics:
+- id: D1
+  quantity: FIP bias
+  result: Coronal low-FIP enhancement ~2-4, depends strongly on structure; fractionation likely closely related to heating mechanism
+  discriminates:
+  - wave_pressure
+- id: D2
+  quantity: Frozen-in heavy-ion charge states and FIP patterns in slow wind
+  result: Differ between slow-wind sources; used to argue for reconnection, but wave/turbulence models predict similar patterns
+  discriminates:
+  - interchange_reconnection
+  - turbulent_dissipation
+- id: D3
+  quantity: Unequal species temperatures, differential flows, temperature anisotropy, non-Maxwellian distributions in situ
+  result: Consistently seen at kinetic scales; useful diagnostics of heating processes
+  discriminates:
+  - ion_cyclotron_resonance
+  - landau_damping
+- id: D4
+  quantity: High-temperature (>3 MK, e.g. Fe XIX) emission
+  result: Pervasive weak hot emission suggests infrequent heating
+  discriminates:
+  - magnetic_reconnection
+- id: D5
+  quantity: Nonthermal velocity and loop bulk flows
+  result: Do not match simple uniform-heating models
+  discriminates: []
+limitations:
+- by: author
+  statement: Many heating theories predict similar observables in accessible regimes; multiple mechanisms are consistent with current data.
+- by: author
+  statement: Coarse 3D simulations suppress AC waves and turbulence; single-loop simulations omit cross-field tangling.
+- by: author
+  statement: Scaling laws are highly averaged in space and time and omit order-unity factors; they do not describe the micro-scale dissipation.
+- by: author
+  statement: Selective review; flares and CMEs excluded.
+- by: extractor
+  statement: Review paper; most items restate others' results without new data; strengths of claims reflect the authors' synthesis.
+missing: []
+overflow:
+- field: claims
+  dropped: 4
+  kinds: Taylor relaxation / helicity-constrained heating from twisted fields (magnetic_relaxation); flux-cancellation-powered DC heating (flux_cancellation, reconnection at chromospheric footpoints); coronal rain from footpoint-concentrated steady heating (thermal_instability); X-ray luminosity-flux scaling implying magnetic heating
+- field: evidence
+  dropped: 3
+  kinds: in-situ turbulence spectra over 9 orders of magnitude; observed low-corona AR outflows ~100 km/s matched by slow-wind models; cool-star mass-loss vs luminosity trend

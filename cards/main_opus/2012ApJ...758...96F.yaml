@@ -1,0 +1,362 @@
+schema_version: '0.2'
+card_id: 2012ApJ...758...96F
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: fast_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot atmosphere, magnetically dominated region above cS = vA layer up to z = 1.9 Mm
+    parameters: 5 mHz driving, 900 G axis field, kx = 1.37 Mm^-1
+  quantitative: true
+  hedge: assert
+  statement: Fast acoustic waves from the high-beta region convert to Alfven waves in a 3D sunspot; conversion is efficient at inclinations above about 40 degrees and azimuths 50-120 degrees, and is absent where field and propagation lie in one plane.
+  loc:
+    sec: 6, 7
+    fig: 7, 8
+    eq: ''
+    page: 13-15
+  quote_sha256: 5abdf2d94845d555560dcec7a67064f6a37e8373a775884c5df2da7bf3e6d9c8
+- id: C2
+  process:
+  - from: fast_wave@photosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot, cS = vA layer
+    parameters: inclination about 25 degrees, low azimuth
+  quantitative: true
+  hedge: assert
+  statement: Fast-to-slow conversion is most efficient at inclinations around 25 degrees and low azimuths, decreasing strongly above 60 degrees azimuth, consistent with homogeneous-field theory.
+  loc:
+    sec: 6, 7
+    fig: '8'
+    eq: ''
+    page: 13-15
+  quote_sha256: 4cbfb5580afeb33f6e5362d4e9916aad370e1c51ab0fbc3982a497c0e80a89c0
+- id: C3
+  process:
+  - from: fast_wave@chromosphere
+    arrow: wave_reflection
+    to: fast_wave@photosphere
+  - from: fast_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot side where field orientation opposes propagation (azimuth 90-180 degrees)
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Downward-propagating Alfven waves appear where field orientation opposes wave propagation, because there the Alfven wave couples better with downgoing fast waves reflected by Alfven-speed gradients.
+  loc:
+    sec: Abstract, 4
+    fig: 4, 5
+    eq: ''
+    page: 1, 10
+  quote_sha256: 3998219642461e14756b74f71a3f39e927a43ec251f6a311209c793e614295fe
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: sunspot chromosphere (0.4 Mm above cS = vA to 1.9 Mm)
+    parameters: Alfven vs upward slow-mode acoustic energy
+  quantitative: true
+  hedge: assert
+  statement: Alfven energy in the chromosphere is comparable to upward slow-mode acoustic energy (total slow about twice Alfven), and exceeds it by more than 7 times at 47 degrees inclination and azimuth around 90 degrees.
+  loc:
+    sec: '7'
+    fig: '8'
+    eq: ''
+    page: 15-16
+  quote_sha256: 9bc7e4b624e72373cc2b4b753065adf44959a4c7777d652f740bb6f0151eeb1c
+- id: C5
+  process:
+  - from: slow_wave@chromosphere
+    arrow: wave_reflection
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: central and left part of sunspot
+    parameters: steep chromospheric temperature rise near axis
+  quantitative: false
+  hedge: assert
+  statement: Upward slow waves are partially reflected by the steep chromospheric temperature increase, strongest near the sunspot axis, producing downward slow-mode flux.
+  loc:
+    sec: 3, 7
+    fig: 1, 2, 5
+    eq: ''
+    page: 7, 15
+  quote_sha256: 6a5eb2b68fc62da725ef04d60b6cae5574ca336acd2bb117b10437ab3ecfec6a
+- id: C6
+  process:
+  - from: fast_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: annular region around sunspot at inclination about 45 degrees
+    parameters: incident waves from all directions
+  quantitative: false
+  hedge: suggest
+  statement: With waves incident from all directions on the Sun, efficient Alfven conversion is expected all around a sunspot at suitable inclination; near 45 degrees only upward Alfven waves would appear.
+  loc:
+    sec: '7'
+    fig: '6'
+    eq: ''
+    page: '16'
+  quote_sha256: cbec1020654d0237b90ce06c75d79ba8cf79280aaf9d99ba86050ba4ade14ac7
+evidence:
+- id: E1
+  kind: simulation
+  statement: Linear 3D MHD simulation of a 5 mHz acoustic-gravity wave driven at z = -5 Mm in a magnetostatic sunspot model (900 G axis field), domain to z = 1.9 Mm; incident wave splits above cS = vA into slow, fast and Alfven modes; no Alfven power along the azimuth-0 plane.
+  uncertainty: Resolution 150 km horizontal, 50 km vertical; stationary after about 10 min.
+  loc:
+    sec: 2, 3
+    fig: '1'
+    eq: 1-3
+    page: 3-8
+  quote_sha256: 7ee2edcf4c00de84f11f21d784a2bf2bf196e8bd326e3c07f69d324afe77f13d
+- id: E2
+  kind: analysis
+  statement: Ratio of magnetic to velocity perturbation is about 1 for the perpendicular projection everywhere, confirming Alfvenic nature; longitudinal and transverse projections separate slow and fast modes reliably only below 50 degrees inclination.
+  uncertainty: Projections are asymptotic, strictly valid only where vA >> cS.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: 8-9
+  quote_sha256: e78921125323944e652ec998d4e66f51025ae1bc6a28b578f63b39eaf9bad0fd
+- id: E3
+  kind: analysis
+  statement: Phase shift between perpendicular velocity and magnetic perturbations is about 180 degrees (upward) for azimuths 0-90 degrees and negative (downward) at some azimuths 90-180 degrees.
+  uncertainty: ''
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: '10'
+  quote_sha256: 9c9535bc52b5fbe20f6164cc421dcae4c794f09e926aac3d841ccde6adaff27a
+- id: E4
+  kind: simulation
+  statement: 'Vertical energy fluxes (units 1e6 erg cm^-2 s^-1): upward acoustic flux mostly, negative near axis from reflection; Alfven flux grows with inclination away from azimuth 0, highest near Y boundaries and comparable to highest acoustic flux; negative magnetic flux at X boundaries from reflected fast wave.'
+  uncertainty: ''
+  loc:
+    sec: '5'
+    fig: 5, 6
+    eq: 4, 5
+    page: 10-12
+  quote_sha256: 780a572e1b16e62f7c37dc1e35c359fc3b56923fe40cdda4522e50a3971dee4c
+- id: E5
+  kind: simulation
+  statement: 'Wave energies vs inclination and azimuth: slow-mode maximum at about 25 degrees inclination, azimuth 0; Alfven energy efficient above 40 degrees, azimuth 50-120, maximum near 47 degrees and azimuth about 100, shifted to higher inclination than homogeneous-field theory.'
+  uncertainty: Alfven maximum lies near the domain boundary; true maximum may be at higher inclination.
+  loc:
+    sec: '6'
+    fig: 7, 8
+    eq: 6-8
+    page: 12-14
+  quote_sha256: 1c052010e2159b3fecfa224c183e12ff5ed513701d2b972f8a6f53ef7dfa5d8c
+- id: E6
+  kind: analysis
+  statement: Total upward slow-mode acoustic energy in the upper atmosphere is about two times the Alfven energy; acoustic dominates at 25 degrees, Alfven dominates more than 7 times at 47 degrees, azimuth about 90.
+  uncertainty: Domain size limits both horizontal coverage of high inclinations and vertical extent of conversion.
+  loc:
+    sec: '7'
+    fig: ''
+    eq: ''
+    page: 15-16
+  quote_sha256: abf4d859824eab162a975e36b203c79f220cd92ea372154e0cefc6e61e7bae87
+premises:
+- id: P1
+  statement: Fast-to-slow conversion of high-beta acoustic waves to low-beta slow waves near cS = vA is well understood theoretically and numerically and matches helioseismic absorption and phase data.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: ce03e9b56b177e56cadba9f6b8a4ff91dd2dae6ead17e63e90f055bc7014a7a2
+- id: P2
+  statement: Fast-to-Alfven conversion occurs only when propagation is not in the plane of stratification and field, requiring 3D analysis.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: d7e4685f3e99b8062dc60777132501d8a03166f8d178e5e7390e1d60edb62d5e
+- id: P3
+  statement: In homogeneous fields, Alfven conversion is most efficient at inclinations 30-40 degrees and azimuths 60-80 degrees.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: e8dbc38cae19b19dfd63152bca36de1dae435dec16fb2834a87502f8ae1c491b
+- id: P4
+  statement: Fast-Alfven interaction spreads over many scale heights, over 20 at 5 mHz, spanning the whole chromosphere at helioseismic frequencies.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 7
+    fig: ''
+    eq: ''
+    page: 2, 16
+  quote_sha256: c6c35eec1991b6e3a8815e5632738c0b5884047c7f032f0989d838095bdb0cae
+- id: P5
+  statement: Alfven reflection at the transition region depends on the distance between fast reflection point and transition region; Alfven flux reaching the corona increases when this distance is small.
+  source: external
+  card_ref: null
+  loc:
+    sec: '7'
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: 04654ca478e64e6fdb663131df8e1c1618b16853c9f0c3eb60eca2e6069f1f1a
+- id: P6
+  statement: Previous 2.5D sunspot simulations obtained conversion efficiency only on selected 2D planes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: d053af796825ed4f2bd4bbfc1521e979134a502445b97dacfe3929044852f8a5
+assumptions:
+- id: A1
+  statement: Linear regime (small driving amplitude) on a non-twisted, azimuthally symmetric magnetostatic sunspot with 900 G axis field.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 7ac54be84bf96fff5931729cdfdb8bb5730f6fbf57513dd52fcf1f82d52672de
+- id: A2
+  statement: Mode identification by projecting perturbations on three characteristic directions assumes wavevector in the xz plane; bending in y is neglected.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 1-3
+    page: '4'
+  quote_sha256: 03f27cc4a7b35971af271c0bfed62a1bde62adf64db95c9711b5b814032b6215
+- id: A3
+  statement: Wave energies estimated assuming equipartition between kinetic and other energies.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 6-8
+    page: '5'
+  quote_sha256: 80e12041c4d0f9f5dada2bcaa6c18121caf4ba3246ef045a86d34f4413565e54
+- id: A4
+  statement: Single frequency 5 mHz and single horizontal wavenumber driving; top at 1.9 Mm with absorbing layer, no transition region or corona.
+  loc:
+    sec: 2, 7
+    fig: ''
+    eq: ''
+    page: 3-4, 17
+  quote_sha256: c9cff681d1081504c73c78fcfe707fb91f59ade48a777a7cbab0ae5ebd49dcda
+reasoning:
+- from:
+  - P2
+  - P3
+  - P6
+  - A1
+  - A2
+  - E1
+  - E2
+  - E5
+  to: C1
+  note: Full 3D simulation with validated Alfven projection maps conversion efficiency vs inclination and azimuth.
+- from:
+  - P1
+  - E1
+  - E5
+  to: C2
+  note: Slow energy distribution compared with homogeneous-field theory.
+- from:
+  - E3
+  - E4
+  to: C3
+  note: Phase shift and flux sign show downward Alfven waves on the side opposing propagation, interpreted via reflected fast waves.
+- from:
+  - A3
+  - E4
+  - E5
+  - E6
+  - P4
+  to: C4
+  note: Energy comparison in the computed domain; author argues domain limits underestimate Alfven energy.
+- from:
+  - E1
+  - E4
+  to: C5
+  note: Interference pattern and negative acoustic flux near axis where temperature gradient is steeper.
+- from:
+  - E4
+  - E5
+  to: C6
+  note: Extrapolation from directional dependence to stochastic incidence on the Sun.
+predictions:
+- id: F1
+  statement: In an annulus around sunspots at about 45 degrees inclination, Alfven waves should be only upward; near the umbra-penumbra boundary upward and downward Alfven waves coexist.
+  discriminates:
+  - mode_conversion
+  observable: propagation direction of Alfvenic oscillations around sunspots
+- id: F2
+  statement: Stronger realistic sunspot fields would lower conversion and reflection layers and might give higher Alfven flux at the top.
+  discriminates:
+  - mode_conversion
+  observable: Alfven energy flux in simulations with stronger fields
+diagnostics: []
+limitations:
+- by: author
+  statement: Axis field of 900 G is well below a mature sunspot, chosen to keep the time step manageable.
+- by: author
+  statement: Domain top at chromosphere excludes the transition region and corona; only a small fraction of the over-20-scale-height Alfven conversion occurs in the box.
+- by: author
+  statement: Horizontal size prevents measuring energy at higher inclinations where Alfven dominance is expected.
+- by: author
+  statement: Mode projections are asymptotic; slow and fast modes mix above 50 degrees inclination.
+- by: extractor
+  statement: No dissipation or heating is computed; relevance to coronal energy budget is not addressed beyond chromospheric wave energy.
+- by: extractor
+  statement: Single frequency and wavenumber; no comparison with observations.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

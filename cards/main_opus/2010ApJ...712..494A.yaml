@@ -1,0 +1,526 @@
+schema_version: '0.2'
+card_id: 2010ApJ...712..494A
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: closed coronal loops
+    parameters: 1.5D MHD; loop length 100 Mm, area expansion >=600, photospheric rms azimuthal velocity >1.6 km/s for mean T >1 MK
+  quantitative: true
+  hedge: suggest
+  statement: Torsional Alfven waves driven at loop footpoints can produce and maintain a >1 MK corona through nonlinear mode conversion to longitudinal modes that steepen into shocks, but only in a narrow parameter regime.
+  loc:
+    sec: Abstract; 3.1; 3.2; 4
+    fig: 3, 8
+    eq: ''
+    page: 1, 10, 12, 24-25
+  quote_sha256: d06639cac7896700dcca16ab621fa3ce01b9554a314f8efd752faddc2c66740e
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loops
+    parameters: loop length >80 Mm and area ratio >500 required, independent of photospheric amplitude and field
+  quantitative: true
+  hedge: assert
+  statement: '[…] >500) loops; thin or short loops lack heating because nonlinearity (v_phi/v_A) and hence wave dissipation is too small, not because energy flux is lacking.'
+  loc:
+    sec: Abstract; 3.3.3; 3.3.4
+    fig: 2, 6, 7
+    eq: '19'
+    page: 1, 23-24
+  quote_sha256: 2105b327bc4f05bcbf1e2e167195a8a583517d8d2000aae950f7c0a8055489d5
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coronal loops
+    parameters: photospheric velocity above a critical value (~2.2 km/s for 100 Mm, expansion 1000; lower for longer periods, shorter/thinner loops)
+  quantitative: true
+  hedge: assert
+  statement: Above a critical photospheric velocity amplitude (a few km/s), the large wave momentum lifts long spicules of cool matter into the loop, shortening the corona and disrupting energy balance so the corona collapses.
+  loc:
+    sec: Abstract; 3.2.1; 4
+    fig: 3, 5, 6, 7 (panels f, h)
+    eq: 13, 14
+    page: 1-2, 14-16, 26
+  quote_sha256: a96fab1742253992ccb541c2937b0b8c2f6407938c6439b40b9df78a8653a812
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@transition_region
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed loop acting as resonant cavity
+    parameters: monochromatic 300 s (longitudinal) waves; not seen for white-noise driver
+  quantitative: true
+  hedge: suggest
+  statement: For 300 s monochromatic waves, loop resonances trapping reflected Alfven waves raise transmission into the corona, giving the hottest coronae even at ~0.2 km/s amplitude; this resonant damping is absent for random driving.
+  loc:
+    sec: 3.3.1; 4
+    fig: '4'
+    eq: 16-18
+    page: 18-20, 27
+  quote_sha256: bea390caebf9b2648b11bf0fee52b8d8b6984687a27927effc38ac89b686a54e
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loops
+    parameters: long period (>=100 s) vs short period (<=50 s) longitudinal waves
+  quantitative: true
+  hedge: assert
+  statement: Long-period waves produce strong shocks and hot (2-5 MK) nanoflare-like events raising mean temperature, while short-period waves keep the corona stable via many weak shocks; efficient heating requires both, most efficient at 100-150 s.
+  loc:
+    sec: 3.2; 3.3.1; 4
+    fig: '3'
+    eq: ''
+    page: 12, 16-18, 27
+  quote_sha256: c6e8e94c6ec78f7d54164f2aaf8ce3d5dcd81d26c63ff05c55b952ae102b7a59
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: active region vs quiet Sun loops
+    parameters: active region loops low expansion; quiet Sun loops long, expanding, kG bright points
+  quantitative: false
+  hedge: suggest
+  statement: Alfven wave heating produces uniformly heated loops with hot downflows, fitting quiet Sun loops; since it works only in strongly expanding loops, active region loops may not be heated by Alfven waves.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 26-27
+  quote_sha256: ae01912ddbeafbada8ba93784839c517fd94f3cde9df6ab68d25143e9d92ee89
+- id: C7
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: loop footpoints
+    parameters: photospheric field 1-2.3 kG
+  quantitative: true
+  hedge: suggest
+  statement: 'The photospheric field strength (1-2.3 kG) is not crucial: coronal properties and the critical velocity are similar, so kG patches in quiet Sun and polar regions impose no energy limitation for Alfven wave heating.'
+  loc:
+    sec: 3.3.2; 4
+    fig: '5'
+    eq: ''
+    page: 20-21, 25
+  quote_sha256: 02cfc4f151962620ef6f77df97b9deb7b6828243003e81dea4b38a407a286716
+- id: C8
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_instability
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: coronal loops
+    parameters: low-amplitude long-period monochromatic driving only
+  quantitative: false
+  hedge: suggest
+  statement: Catastrophic-cooling-like thermal instability with limit cycles appears only for low-amplitude long-period monochromatic driving; other coronal collapses are caused by long spicules, without condensation.
+  loc:
+    sec: 3.2.1; 4
+    fig: ''
+    eq: ''
+    page: 16, 26
+  quote_sha256: 2dae65f16140989d76d45595fd9b8335704c967080d98f177c9557e07145caf4
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Parameter survey: mean coronal temperature >1 MK only for 100 Mm loops with expansion >=600 and rms photospheric azimuthal velocity >1.6 km/s (random driver); 80 Mm and 60 Mm loops never exceed 1 MK on average; expansion 500 max 7.4e5 K; expansion 300 gives no stable corona.'
+  uncertainty: 568 min runs; heating rate estimated from RTV scaling law
+  loc:
+    sec: 3.2; 3.3.3; 3.3.4
+    fig: 3, 5, 6, 7
+    eq: '12'
+    page: 12, 21-23
+  quote_sha256: 0cd959f5c41f621eced5beccf10d90ebff6223539e977007110be16425213b37
+- id: E2
+  kind: simulation
+  statement: 'Critical photospheric velocity for collapse: ~2.2 km/s (100 Mm, expansion 1000, any field 1-2.3 kG); ~1.7 and ~1.3 km/s for expansion 600, 500; ~1.1 and ~0.6 km/s for 80 and 60 Mm; 2.8 and 1.8 km/s for 100 s and 200 s monochromatic waves.'
+  uncertainty: stable corona defined as lasting >60% of run (~5.7 h)
+  loc:
+    sec: 3.2.1; 3.3.3; 3.3.4
+    fig: 3h, 5h, 6h, 7h
+    eq: ''
+    page: 14-15, 21, 23
+  quote_sha256: 2f284a01e75da1d4ad13cec08a1510eb14b6cca88561b431a883699b150d6fef
+- id: E3
+  kind: simulation
+  statement: A million-degree corona requires v_phi/v_A >~0.3 in the corona; for short loops the highest value for stable coronae is ~0.1, insufficient for efficient mode conversion; v_phi/v_A scales with area expansion.
+  uncertainty: time-averaged along loop
+  loc:
+    sec: 3.2; 3.3.3; 3.3.4
+    fig: '2'
+    eq: '19'
+    page: 13, 22-24
+  quote_sha256: 56fb878319ab81fac8db554b4033478daf751b65e6d580075826f27ef72d61ab
+- id: E4
+  kind: simulation
+  statement: Mean coronal temperatures agree well with the RTV scaling law, mainly for short periods and low amplitudes, indicating uniform heating; deviation grows with amplitude as spicules inject chromospheric material.
+  uncertainty: agreement degrades near critical velocity
+  loc:
+    sec: '3.2'
+    fig: '1'
+    eq: '12'
+    page: '13'
+  quote_sha256: 54883add2e014b6c9a55906661c16866cbf4d4f2f7b9f4a03a00d225d1cac3e3
+- id: E5
+  kind: analysis
+  statement: 'Energy balance gives a saturation maximum: H_max ~3e-5 erg/cm^3/s and L ~8e9 cm yield n_max ~5e8 cm^-3 at T_m ~6e5 K, roughly matching critical values found.'
+  uncertainty: order-of-magnitude estimate
+  loc:
+    sec: 3.2.1
+    fig: ''
+    eq: 13, 14
+    page: '15'
+  quote_sha256: 7f6e10e1c6036058087c80a210ae8eaefa8043a6007782e77aa5643871bac82d
+- id: E6
+  kind: simulation
+  statement: Power spectrum for 300 s monochromatic waves (~0.75 km/s) shows a resonance pattern from corona to chromosphere; estimated resonant periods ~590/m s match the Alfven wave periods.
+  uncertainty: resonance estimate approximate; only for monochromatic driver
+  loc:
+    sec: 3.3.1
+    fig: '4'
+    eq: '18'
+    page: 19-20
+  quote_sha256: 339f456e25ac1fc440b29c53f989e6af9cdfac82ae781ac28de4df46f07a379b
+- id: E7
+  kind: simulation
+  statement: Long-period (>=100 s) waves give maximum temperatures 2-5 MK and higher density; temperatures >1 MK reached for 0.9-1.6 km/s with 100-150 s waves; 300 s waves at 0.25 km/s give the same magnetic energy input as 100 s waves at 1.3 km/s.
+  uncertainty: monochromatic driver
+  loc:
+    sec: 3.2; 3.3.1
+    fig: '3'
+    eq: ''
+    page: 12, 17-18
+  quote_sha256: b2e60d75ea051397ade366e9019db12b077c83874e3646cf02262d07b8dccc3a
+- id: E8
+  kind: simulation
+  statement: Stronger photospheric field (2.3 vs 1 kG) gives hotter, denser corona at 1.2-2.2 km/s (e.g., 1.1e6 K and 5.5e8 cm^-3 vs 7.4e5 K and 2.5e8 cm^-3 at ~2 km/s) but similar critical velocity.
+  uncertainty: three field values
+  loc:
+    sec: 3.3.2
+    fig: '5'
+    eq: ''
+    page: '20'
+  quote_sha256: c25e70545fe3eb6bef917141bfb16d9611c89498c70758d3c29041950da08a26
+premises:
+- id: P1
+  statement: Alfven waves are easily generated by photospheric convective motions and can carry sufficient energy into the corona to balance radiative and conductive losses, given a dissipation mechanism.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4
+    fig: ''
+    eq: ''
+    page: 3-4, 24
+  quote_sha256: 7e7f40c791c0bdb12aff0c69261c9f95fb7cd3bb2dee7409aba2fba6a680f634
+- id: P2
+  statement: Mode conversion of Alfven waves to longitudinal modes that steepen into shocks efficiently heats the corona in open and closed regions and can drive the solar wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 358ec4922f93fcf54a5d3ea46726dd00d4bb5ed141e0eb87c375fa41b5b4fb17
+- id: P3
+  statement: Alfven wave heating yields a dynamic, uniformly heated corona with steep power-law heating-event distributions (index >2) and hot downflows, distinguishable from nanoflare-reconnection heating (shallow power laws, hot upflows).
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 3.1; 4
+    fig: ''
+    eq: ''
+    page: 4, 11, 27
+  quote_sha256: 67c2b28066346110e4cfe0a26494b9785a7b8fe181c57177e63823d00cca9f69
+- id: P4
+  statement: Observations of transverse spicule motions, coronal velocity fluctuations and periodic H-alpha line broadening in a bright point indicate Alfvenic (possibly kink) waves with 100-500 s periods.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: 4a1113ac2288765c989ccbbcdba9844b2ed425f7c9a80bfe1a61a90e95f0d968
+- id: P5
+  statement: Velocity gradients from stratification and expansion introduce a local cut-off period for torsional Alfven waves (~50 s estimated here); longitudinal waves have a cut-off ~200 s.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.3.1
+    fig: ''
+    eq: '15'
+    page: 17-18
+  quote_sha256: acc564598d2aa49d23344975f800689fc224d8a8ab8050503f940b0bb07ee1a6
+- id: P6
+  statement: Loops act as resonant cavities; transmission into the corona peaks at resonant periods 2Lc/(m v_A,c).
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.3.1
+    fig: ''
+    eq: 16, 17
+    page: '19'
+  quote_sha256: 6ba3be67845a72f0cf60684a7930c30c45e8d16e4ce280bbc21a0d680c1cd17a
+- id: P7
+  statement: Observational evidence suggests active region loops are heated toward footpoints with hot upflows, while quiet Sun shows hot downflows.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 26-27
+  quote_sha256: dda0ae8411aa603f08cad4a23b7bd2f77282eb606c103d52df8802fd65a892bf
+- id: P8
+  statement: Less than ~10% (or up to >50% in low-beta) of reconnection energy may go into Alfven waves; generation by reconnection is controversial.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 9c08a6276e219b37c7cb3687630a745c4c1313811c8fae364ade698311c80013
+assumptions:
+- id: A1
+  statement: 1.5-dimensional MHD along a flux tube; Alfven and fast modes degenerate; heating uniform across the tube radius (no multi-thread heating).
+  loc:
+    sec: 2.2; 4
+    fig: ''
+    eq: '1'
+    page: 7, 10, 26
+  quote_sha256: 6ef87fa5d82dced418d1f2ad4ea704f36e268b2adf4f7018bc2a23bce784ae9b
+- id: A2
+  statement: Inviscid, perfectly conducting fully ionized plasma with Spitzer conduction and optically thin radiative losses (optically thick approximation below 4e4 K); a constant heating term maintains initial temperature.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: 6, 11
+    page: 7-9
+  quote_sha256: d7f4b3472358aef20a951095bdd9801e8cd7644cc9a66d14e2ec51fb51211d41
+- id: A3
+  statement: Alfven waves are generated by a torque at the photosphere with a white-noise (random) spectrum, mimicking convective buffeting, or monochromatic for period study.
+  loc:
+    sec: 2.1; 2.2
+    fig: ''
+    eq: 9, 10
+    page: 6, 8
+  quote_sha256: 7ce3fd161762cfabb38516fdcaedbced14e1937a509b9f3eb4e2953c14d6fdfe
+- id: A4
+  statement: Initial density falls as h^-4 above 800 km from emerging-flux simulations; beta = 1 at photosphere; rigid wall boundary with 2 Mm sub-photospheric region.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: ''
+    page: 9-10
+  quote_sha256: bf8a0af3db0efff348764f0aa9fa79090f54c5b26d65bd28d2551b03fcfd4991
+- id: A5
+  statement: Volumetric heating rate estimated from the RTV scaling law since the coronal temperature fits it.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: '12'
+    page: '13'
+  quote_sha256: d2df0b69a1b77d6fb7dc1dd9783c63d1fcb72a8d012078c2315cd767b35553e6
+- id: A6
+  statement: A stable corona is defined as one lasting more than 60% of the 568 min simulation.
+  loc:
+    sec: 3.2.1
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: be377aeef210b85903a838352dd8ddb07dc9b2c8627421831c664d31b919290a
+reasoning:
+- from:
+  - P1
+  - P2
+  - A1
+  - A2
+  - A3
+  - E1
+  - E4
+  to: C1
+  note: Survey shows >1 MK coronae from mode-conversion shock heating only in a narrow parameter region.
+- from:
+  - E1
+  - E3
+  - A1
+  to: C2
+  note: Same magnetic energy input but insufficient nonlinearity (v_phi/v_A) in thin/short loops means no dissipation; few shocks fit in short loops.
+- from:
+  - E2
+  - E5
+  - E4
+  - A6
+  to: C3
+  note: Heating rate saturates; long spicules of cool matter shorten the corona and break energy balance above critical amplitude.
+- from:
+  - E6
+  - E7
+  - P6
+  to: C4
+  note: Resonance pattern and matching resonant periods explain anomalous efficiency of 300 s waves.
+- from:
+  - E7
+  - E4
+  - P5
+  to: C5
+  note: Long periods give hot events, short periods give uniform stable heating.
+- from:
+  - C2
+  - E4
+  - P3
+  - P7
+  to: C6
+  note: Uniform heating and thick-loop requirement combined with observed footpoint heating in active regions.
+- from:
+  - E8
+  - E2
+  to: C7
+  note: Field strength changes coronal values only modestly and not the critical velocity.
+- from:
+  - E2
+  - E7
+  to: C8
+  note: Limit cycles only in low-amplitude long-period cases; other collapses without condensation.
+predictions:
+- id: F1
+  statement: Alfven wave heated loops should show uniform heating, steep power-law (index >2) distributions of heating events and hot downflows, unlike nanoflare-reconnection heating.
+  discriminates:
+  - mode_conversion
+  - shock_dissipation
+  - magnetic_reconnection
+  observable: heating-event intensity statistics; Doppler shifts of hot lines; heating distribution along loops
+- id: F2
+  statement: Active region loops (low expansion) should not be heated by Alfven waves; quiet Sun long expanding loops should be.
+  discriminates:
+  - mode_conversion
+  observable: loop expansion factor and length vs heating in active region and quiet Sun
+- id: F3
+  statement: Whether short/thin loops can be heated via multiple threads heated at different times should be tested in at least 2.5D models.
+  discriminates:
+  - mode_conversion
+  observable: multi-dimensional simulations
+diagnostics:
+- id: D1
+  quantity: Doppler shift of hot lines (hot upflows vs downflows)
+  result: Alfven wave heating gives hot downflows (quiet Sun-like); footpoint/uniform nanoflare heating gives hot upflows (active region-like)
+  discriminates:
+  - mode_conversion
+  - magnetic_reconnection
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '27'
+  quote_sha256: ad0ea1211142abd227d6ad510d8b375b4e492fff9fd3544c6488784bdc407749
+- id: D2
+  quantity: power-law index of heating-event intensity distribution
+  result: steeper than 2 for Alfven wave heating
+  discriminates:
+  - mode_conversion
+  - magnetic_reconnection
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 843385928dc207fb1a908316eb0bb473638db46871a2c83e17623492dba335ec
+limitations:
+- by: author
+  statement: 1.5D model assumes heating uniform across the tube; multi-thread heating cannot be represented, so heating of short and thin loops cannot be fully rejected.
+- by: author
+  statement: Observed loop lengths refer to the visible corona; model coronal lengths are 50-80 Mm, so the 80 Mm threshold must be interpreted with care.
+- by: author
+  statement: Cut-off period estimate relies on a questionable approximation for thick flux tubes.
+- by: author
+  statement: Resonant periods estimated only approximately; resonances and coronal rain to be studied in future work.
+- by: author
+  statement: Stable corona definition (~5.7 h) contrasts with observed dynamic loops.
+- by: extractor
+  statement: Only linearly polarized torsional waves and mode conversion/shocks; turbulent cascade, phase mixing and resonant absorption are not modeled; heating rate inferred via RTV scaling rather than directly.
+missing:
+- field: observations
+  reason: not_stated
+overflow: []

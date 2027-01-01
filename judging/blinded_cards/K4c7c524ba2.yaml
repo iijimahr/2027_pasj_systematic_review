@@ -1,0 +1,245 @@
+blind_id: K4c7c524ba2
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: global corona and wind to 20 Rsun, cycle 23 minimum and maximum
+    parameters: Poynting flux ~1e5 erg cm^-2 s^-1; R = 0.1; 2.5D axisymmetric
+  quantitative: true
+  hedge: assert
+  statement: An Alfven-wave-driven wind model (wave pressure plus turbulent dissipation heating) reproduces the observed fast/slow speed bimodality and breadth, which a thermally driven polytropic model cannot; an additional acceleration beyond thermal is needed.
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: global wind, open field lines
+    parameters: polytropic gamma = 1.05
+  quantitative: true
+  hedge: assert
+  statement: A thermally driven polytropic wind gives a positive correlation between terminal speed and coronal source temperature, against observations, and only a weak, narrow (~100 km/s) bimodality.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal base of open field lines
+    parameters: base density 3e8 cm^-3, dv 30 km/s, Fh 5e4
+  quantitative: true
+  hedge: suggest
+  statement: The AW model reproduces the observed anti-correlation of terminal speed with coronal source temperature (Spearman -0.89), probably due to different radial heating distributions or strongly temperature-dependent conduction.
+- id: C4
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@transition_region
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: global wind over cycle 23 (19 synoptic maps)
+    parameters: fixed base density, dv 30 km/s, Fh 5e4
+  quantitative: true
+  hedge: assert
+  statement: Because the surface field enters the input Poynting flux, AW-model mass and angular momentum loss correlate with the solar cycle (mass loss ~75% variation), unlike the polytropic model, which varies weakly or anticorrelates.
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: global wind
+    parameters: parameter study, CR 1975 and 1919
+  quantitative: true
+  hedge: assert
+  statement: Mass loss rises exponentially with input transverse velocity, heating flux and Poynting flux and sublinearly (~0.5) with base density, fitted by a single scaling law; more energy at the base gives more mass loss.
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: global wind
+    parameters: constant rotation, f = 0.004
+  quantitative: true
+  hedge: assert
+  statement: The average Alfven radius follows an open-flux scaling law consistent with polytropic results, so angular momentum loss scaling is relatively independent of the wind-driving model.
+evidence:
+- id: E1
+  kind: simulation
+  statement: At 20 Rsun the AW model gives a bimodal speed distribution with slow ~350 km/s and fast ~800 km/s components (cycle maximum); the polytropic model spans ~100 km/s with maximum ~280 km/s, at similar mass loss.
+  uncertainty: two Carrington rotations; 2.5D axisymmetric
+- id: E2
+  kind: simulation
+  statement: 'Terminal speed vs coronal source temperature: Spearman +0.86 in polytropic model, -0.89 in AW model (speed 810 to 300 km/s); in AW model the correlation turns positive above 1.04-2 Rsun depending on map.'
+  uncertainty: cause of shift height not identified
+- id: E3
+  kind: simulation
+  statement: Open flux in AW model 2.81-3.29e22 Mx (higher at maximum) vs 1.36-1.37e22 Mx in polytropic model; streamers smaller in AW model.
+  uncertainty: not stated
+- id: E4
+  kind: simulation
+  statement: Parameter study (~60 runs) gives mass-loss scaling law with fitted coefficients; mass loss positively correlated with surface field strength, opposite to polytropic models.
+  uncertainty: fit coefficient errors given, e.g. c = 0.46 ± 0.024, d = 0.19 ± 0.04
+- id: E5
+  kind: simulation
+  statement: Over cycle 23, AW mass loss 2.1-3.5e-14 Msun/yr (mean 2.8e-14) vs observed 2.3-3.1e-14; polytropic 1.65-2.1e-14 with at most 30% variation; AW Alfven radius 3-4.8 Rsun, smaller than in situ spacecraft-based 12-16.6 Rsun.
+  uncertainty: quasi-static sequence of 19 maps
+- id: E6
+  kind: simulation
+  statement: With only axisymmetric field components, AW mass loss variation drops to ~25% and resembles polytropic trends; including non-axisymmetric components better matches observed in situ speed histograms.
+  uncertainty: quadrature addition approximation
+premises:
+- id: P1
+  statement: Polytropic winds need low coronal density to match interplanetary density; an additional energy and momentum source is required for a low-density fast wind.
+  source: external
+- id: P2
+  statement: Footpoint convective shaking generates Alfven waves that propagate up, are partially reflected and drive turbulence that dissipates wave energy in the corona.
+  source: external
+- id: P3
+  statement: Kolmogorov-type dissipation requires counter-propagating waves, produced by partial reflection on coronal inhomogeneities.
+  source: external
+- id: P4
+  statement: Observed terminal wind speed anticorrelates with coronal source temperature.
+  source: external
+- id: P5
+  statement: Energy deposition beyond the critical point is important for the observed velocity distribution.
+  source: external
+- id: P6
+  statement: Angular momentum loss relates to mass loss through the Alfven radius (one-dimensional magnetic rotator theory).
+  source: general
+assumptions:
+- id: A1
+  statement: WKB Alfven wave transport with Kolmogorov-type dissipation, constant reflection coefficient 0.1, and dissipation length 0.025 Rsun at base scaling as B^-1/2.
+- id: A2
+  statement: Ad hoc exponential heating term with 1 Rsun scale height added to represent low-corona heating of other origin.
+- id: A3
+  statement: Inner boundary at top of transition region with fixed density, pressure and Br; outward wave amplitude fixed; inward wave zero.
+- id: A4
+  statement: 2.5D axisymmetry with non-axisymmetric surface energy folded in by quadrature addition per l mode; PFSS initial field.
+- id: A5
+  statement: Polytropic comparison model uses gamma = 1.05 and a hot coronal base; comparison made at similar mass loss.
+- id: A6
+  statement: Conduction blends Spitzer collisional and free-streaming collisionless forms with transition at 5 Rsun.
+reasoning:
+- from:
+  - P1
+  - P2
+  - P3
+  - A1
+  - A5
+  - E1
+  - E3
+  to: C1
+  note: At matched mass loss, only the model with wave pressure and dissipation yields bimodality and breadth.
+- from:
+  - P4
+  - E2
+  - A5
+  to: C2
+  note: Thermally driven model gives wrong sign of speed-temperature correlation.
+- from:
+  - P4
+  - E2
+  - A6
+  to: C3
+  note: AW model gives right sign; attributed tentatively to heating distribution or conduction.
+- from:
+  - E5
+  - E6
+  - A4
+  to: C4
+  note: Cycle dependence arises from Poynting flux tied to surface field; axisymmetric-only test isolates this.
+- from:
+  - E4
+  - A2
+  - A3
+  to: C5
+  note: Parameter scan fit to single law.
+- from:
+  - P6
+  - E4
+  - E5
+  to: C6
+  note: Fitted open-flux law compatible with earlier polytropic laws.
+predictions:
+- id: F1
+  statement: Mass and angular momentum loss should be positively correlated with the solar cycle and with surface field strength if wind energy enters via Poynting flux; polytropic driving predicts weak or anti-correlation.
+  discriminates:
+  - wave_pressure
+  - thermal_pressure_acceleration
+  observable: cycle-dependent solar mass loss and angular momentum loss rates
+diagnostics:
+- id: D1
+  quantity: terminal wind speed vs coronal source temperature correlation
+  result: AW model -0.89 (matches observed anti-correlation); polytropic +0.86
+  discriminates:
+  - thermal_pressure_acceleration
+  - wave_pressure
+  - turbulent_dissipation
+- id: D2
+  quantity: wind speed distribution at 0.1 AU (bimodality, breadth)
+  result: AW bimodal ~350/~800 km/s; polytropic narrow ~100 km/s
+  discriminates:
+  - thermal_pressure_acceleration
+  - wave_pressure
+limitations:
+- by: author
+  statement: 2.5D axisymmetric; lacks full 3D topology of surface field.
+- by: author
+  statement: Average Alfven radius (3-4.8 Rsun) smaller than in situ spacecraft-based estimates (12-16.6 Rsun); maximum mass loss higher than observed.
+- by: author
+  statement: Reason for height of the sign change in speed-temperature correlation not identified; disentangling map complexity and surface energy needs more simulations.
+- by: author
+  statement: Polytropic and AW cycle runs have different parameters so absolute amplitudes cannot be compared directly.
+- by: extractor
+  statement: Dissipation is prescribed phenomenologically (fixed reflection coefficient, ad hoc heating term), so the heating mechanism itself is assumed, not tested.
+missing: []
+overflow: []

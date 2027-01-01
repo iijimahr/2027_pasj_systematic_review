@@ -1,0 +1,224 @@
+blind_id: Kaaeebe754f
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: fast_wave@photosphere
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet-Sun magnetic network flux tube (2D slab)
+    parameters: transverse boundary driving 750 m/s, P = 24 s or 240 s
+  quantitative: false
+  hedge: assert
+  statement: Transverse displacement of a network flux tube at its base generates fast and slow waves inside the tube and acoustic waves at the tube/field-free interface, which then propagate into the ambient medium.
+- id: C2
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: network flux tube, edge to interior, beta ~ 1 layer and low-beta chromosphere
+    parameters: heights up to 1200 km
+  quantitative: true
+  hedge: assert
+  statement: Compressions at the tube edge (beta >= 1) are converted near beta ~ 1 into field-guided longitudinal (slow, acoustic-like) waves in the low-beta interior, which steepen into shocks and heat the chromosphere by more than 500 K.
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: slow_wave@photosphere
+  - from: slow_wave@photosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: network flux tube
+    parameters: driving velocity < 1 km/s
+  quantitative: true
+  hedge: assert
+  statement: Transverse driving with velocities below 1 km/s is sufficient to produce strong shocks in the chromospheric part of the flux tube; weak shocks occur already at Mach number about 0.2.
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: vortex_flow_ke@photosphere
+  - from: vortex_flow_ke@photosphere
+    arrow: upward_propagation
+    to: vortex_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: network flux tube interface (beta > 1)
+    parameters: impulsive driving, half period of P = 240 s, 750 m/s
+  quantitative: false
+  hedge: assert
+  statement: Impulsive transverse driving creates a pressure dipole at the tube interface that generates vortical motions which grow and propagate upward; a shock then forms at about 900 km with heating above 400 K.
+- id: C5
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: network flux tube
+    parameters: linear regime
+  quantitative: false
+  hedge: assert
+  statement: Longitudinal wave generation here occurs by mode conversion in the linear regime due to the spatial variation of beta, unlike earlier thin-tube results where it arose from nonlinear transverse-longitudinal mode coupling most efficient near beta ~ 0.2.
+- id: C6
+  process:
+  - from: fast_wave@photosphere
+    arrow: upward_propagation
+    to: fast_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: flux tube core (beta < 1)
+    parameters: Alfven speed ~10 to ~100 km/s over 0-1200 km
+  quantitative: true
+  hedge: assert
+  statement: Near the tube axis the transverse motion launches a fast mode propagating upward at the Alfven speed, with wavelength increasing with height as the Alfven speed rises from about 10 to 100 km/s.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 2D ideal adiabatic MHD simulation of a single flux sheet (about 200 km wide, 1530 G central field) in a 1200 km x 1200 km box, 5 km mesh, driven by horizontal boundary motion.
+  uncertainty: Equilibrium without driving maintained with residual flows of a few m/s over >10000 steps.
+- id: E2
+  kind: simulation
+  statement: 'Impulsive case: pressure enhancement and depletion (about +-10% relative) on opposite sides of the tube at 82 s, vortex growing upward, then field-aligned upflows forming a shock near 900 km with temperature enhancement above 400 K at 136 s.'
+  uncertainty: Single run; no error estimate.
+- id: E3
+  kind: simulation
+  statement: 'Periodic case (P = 24 s): acoustic waves propagate isotropically outside the tube from its bottom edge; slow modes inside steepen while travelling at about 8 km/s and produce heating above 500 K near 1000 km; weak shocks at Mach number about 0.2.'
+  uncertainty: Single run; no error estimate.
+- id: E4
+  kind: simulation
+  statement: Fast-wave front in normal velocity shows wavelength increase with height and an asymmetry because Alfven speed is largest on the axis.
+  uncertainty: Qualitative from color contour plot.
+premises:
+- id: P1
+  statement: Network bright points show steady emission, symmetric line profiles and long-period (7-20 min) oscillations, unlike internetwork bright points, and their heating mechanism is not identified.
+  source: external
+- id: P2
+  statement: Internetwork bright points form in upward-propagating acoustic shocks meeting downflowing gas.
+  source: external
+- id: P3
+  statement: Thin flux tube studies found nonlinear transverse-longitudinal mode coupling in the photosphere at Mach numbers as low as 0.2, with shock onset around 600 km and maximum efficiency near beta ~ 0.2.
+  source: external
+- id: P4
+  statement: 2D potential-field studies showed strong fast-slow mode coupling where magnetic and gas pressures are comparable (magnetic canopy).
+  source: external
+- id: P5
+  statement: A network element consists of smaller flux tubes rooted in intergranular lanes that expand and merge at about 600 km, becoming nearly uniform above about 1000 km.
+  source: external
+- id: P6
+  statement: Network bright points (proxies of magnetic elements) show observed footpoint motions, motivating transverse driving.
+  source: external
+assumptions:
+- id: A1
+  statement: '2D slab geometry: quantities independent of y; kink, sausage and torsional Alfven waves excluded.'
+- id: A2
+  statement: Inviscid adiabatic fluid; non-adiabatic effects (radiation, conduction) neglected; fully ionized hydrogen.
+- id: A3
+  statement: Initial state is a non-potential magnetostatic flux sheet with sharp interface to field-free gas; temperature depends only on height.
+- id: A4
+  statement: Driving is a uniform horizontal velocity of the whole lower boundary, sinusoidal (impulsive half-period of 240 s or periodic 24 s), standing in for subsurface turbulent buffeting.
+- id: A5
+  statement: Domain limited to 1200 km height; driver time constants chosen to avoid top-boundary reflections.
+reasoning:
+- from:
+  - E1
+  - E3
+  - E4
+  - A4
+  to: C1
+  note: Boundary transverse driving produces fast modes in the core and acoustic waves at the interface in the simulation.
+- from:
+  - E3
+  - P4
+  - A1
+  - A2
+  to: C2
+  note: Edge compressions enter the low-beta interior as slow acoustic-like waves (identified by their ~8 km/s propagation), steepen and heat.
+- from:
+  - E2
+  - E3
+  to: C3
+  note: Both driving cases at 750 m/s produced shocks and heating, so sub-km/s driving suffices.
+- from:
+  - E2
+  - A4
+  to: C4
+  note: Pressure dipole at interface in impulsive run generates upward-moving vortex.
+- from:
+  - P3
+  - E3
+  to: C5
+  note: Contrast with thin-tube nonlinear coupling results.
+- from:
+  - E4
+  to: C6
+  note: Fast front speed and wavelength follow the Alfven speed profile.
+predictions:
+- id: F1
+  statement: Vortex formation should appear as simultaneous upward and downward motions on opposite sides of flux tubes.
+  discriminates:
+  - wave_excitation
+  observable: Opposite-sign Doppler velocities on the two sides of network flux tubes
+- id: F2
+  statement: Acoustic waves generated at one tube interface propagate isotropically and should impinge on and excite waves in neighboring flux tubes.
+  discriminates:
+  - wave_excitation
+  - mode_conversion
+  observable: Wave excitation in neighboring network flux tubes
+diagnostics: []
+limitations:
+- by: author
+  statement: 2D slab geometry cannot treat kink and sausage modes; a 3D treatment is needed.
+- by: author
+  statement: Torsional Alfven waves are neglected though they would couple to fast and slow modes.
+- by: author
+  statement: Height range restricted to 1200 km by the time step; energy transport to the corona not estimated.
+- by: author
+  statement: Non-adiabatic effects neglected; single flux tube only.
+- by: author
+  statement: Conditions for vortex formation are unclear beyond a suggestion that long periods compared to Alfven travel time favor it.
+- by: extractor
+  statement: No quantitative energy flux or heating rate is compared with chromospheric radiative losses; heating is given as temperature perturbations only.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

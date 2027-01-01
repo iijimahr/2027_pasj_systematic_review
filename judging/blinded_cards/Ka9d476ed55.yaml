@@ -1,0 +1,235 @@
+blind_id: Ka9d476ed55
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@subsurface
+    arrow: wave_excitation
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: near-surface layers, quiet Sun to plage-like mean fields
+    parameters: initial vertical field 0, 10, 50, 100 G; z ~ 0-100 km
+  quantitative: true
+  hedge: assert
+  statement: Internal gravity waves are naturally excited by convective overshooting of granular upwellings into the stable layer, with similar spectra and considerable flux regardless of mean field strength; kG fields in intergranular lanes do not affect generation.
+- id: C2
+  process:
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: lower atmosphere where plasma beta > 1
+    parameters: heights up to beta = 1 (~600-1100 km depending on field)
+  quantitative: true
+  hedge: assert
+  statement: In the high-beta lower atmosphere the IGW energy flux exceeds the acoustic flux by an order of magnitude, and the mechanical flux exceeds the Poynting flux by several orders, so IGWs are a major part of the wave energy budget there.
+- id: C3
+  process:
+  - from: gravity_wave@photosphere
+    arrow: wave_reflection
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: upper photosphere near and below the mean beta = 1 layer
+    parameters: stronger mean fields (50, 100 G); predominantly vertical field above beta = 1
+  quantitative: true
+  hedge: suggest
+  statement: With stronger mean field the IGW energy (mechanical and Poynting) is directed downward in the upper layers, so the wave energy is redirected and confined to near-surface regions and does not reach higher layers.
+- id: C4
+  process:
+  - from: gravity_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: layers above plasma beta = 1
+    parameters: predominantly vertical fields (imposed by top boundary)
+  quantitative: true
+  hedge: suggest
+  statement: No upward Poynting flux is found in the IGW regime for strong-field models, so IGWs do not mode-couple to Alfven waves across beta = 1 with vertical fields and may not directly or indirectly heat layers above beta < 1.
+evidence:
+- id: E1
+  kind: analysis
+  statement: Vertical-velocity phase spectra between 100 and 140 km show the same IGW-regime distribution (downward phase, i.e. upward energy) in all four models.
+  uncertainty: 4 h of data at 30 s cadence; horizontal homogeneity assumed; geometric heights.
+- id: E2
+  kind: analysis
+  statement: Between 560 and 600 km, non-magnetic and 10 G models show upward-propagating IGWs, while 50 G and 100 G models show downward-propagating IGWs (positive phase difference).
+  uncertainty: Acoustic-gravity propagation boundaries used; full MAG dispersion not considered.
+- id: E3
+  kind: analysis
+  statement: Mechanical flux spectra in the IGW region are upward (~1-10 W m^-2 in the given range) at 360 km in all models; at 700 km they are downward for stronger fields.
+  uncertainty: Propagation boundary loses meaning at 700 km for strong fields.
+- id: E4
+  kind: analysis
+  statement: Poynting flux spectra in the IGW/gravito-Alfven regime are upward at 360 km but downward at 700 km, more so for stronger fields; barely any upward Alfven waves.
+  uncertainty: Poynting fluxes are orders of magnitude smaller than mechanical; full MAG dispersion not considered.
+- id: E5
+  kind: simulation
+  statement: Mean plasma beta = 1 lies at z ~ 1100, 800 and 600 km for 10, 50, 100 G; fields above it are mainly vertical; IGWs propagate unhindered to ~1000 km for weak field vs ~700 km for strong field.
+  uncertainty: Single snapshot; vertical field partly a consequence of the top boundary condition.
+- id: E6
+  kind: simulation
+  statement: Horizontally averaged vertical mechanical flux falls from ~1e6 to ~1e3 W m^-2 with height, similar in all models, with some downward scatter near 0.6 Mm; observed fluxes near the surface (~1e4-1e5 W m^-2) are about an order of magnitude lower, less so higher up.
+  uncertainty: Linear wave flux, not total energy flux; variable Brunt-Vaisala frequency means wave energy is not strictly conserved.
+- id: E7
+  kind: simulation
+  statement: Horizontally averaged Poynting flux (~1e3-1e1 W m^-2) is downward below z = 0 and net upward just above; strong-field models show a broad downward component near and below beta = 1, mainly from the IGW regime.
+  uncertainty: Cannot map time-domain flux to a specific wave type.
+- id: E8
+  kind: simulation
+  statement: Hot convective material overshoots ~0-100 km above the surface in all models and is identified as the IGW launching region; added field changes only the intergranular lanes.
+  uncertainty: Single snapshot profiles shown.
+premises:
+- id: P1
+  statement: IGWs in the solar atmosphere are generated by convective overshooting at the convective/stable interface, consistent with reported observations.
+  source: external
+- id: P2
+  statement: A previous simulation found quiet-Sun IGWs likely mode-couple to slow magneto-acoustic waves and are largely reflected; conversion to Alfven waves was speculated unlikely for vertical fields.
+  source: external
+- id: P3
+  statement: Acoustic-wave fluxes are insufficient by a factor of 10 to balance radiative losses.
+  source: external
+- id: P4
+  statement: Observed IGW energy fluxes are ~20800 W m^-2 at 250 km falling to 5000 W m^-2 at 500 km, or lower (4100-8200 at 380 km, 700-1400 at 570 km) when atmospheric transmission is considered.
+  source: external
+- id: P5
+  statement: The plasma beta = 1 surface is where magneto-atmospheric mode coupling can occur.
+  source: general
+- id: P6
+  statement: The linear wave energy flux gives the leading-order contribution to the conserved pseudoenergy flux.
+  source: external
+- id: P7
+  statement: The quiet-Sun average flux density is ~35 G.
+  source: external
+- id: P8
+  statement: Poynting flux is likely converted into thermal and bulk kinetic energy by magnetic dissipation and the Lorentz force.
+  source: external
+assumptions:
+- id: A1
+  statement: Medium treated as locally horizontally homogeneous; spectral analysis at geometric heights.
+- id: A2
+  statement: Linear wave energy flux (pressure-velocity plus Poynting term) used, assuming weak fluctuations and no strong background flows.
+- id: A3
+  statement: Acoustic-gravity dispersion relation and propagation boundaries used rather than the full MAG dispersion relation, valid mainly in high beta.
+- id: A4
+  statement: Uniform initial vertical field; top and bottom boundaries force vertical field; lateral boundaries periodic.
+- id: A5
+  statement: Alfven speed limiter of 40 km/s assumed not to affect the IGW part of the spectrum.
+- id: A6
+  statement: Grid resolution of 80 km horizontally is sufficient to capture the emergent IGW spectra.
+reasoning:
+- from:
+  - P1
+  - E1
+  - E8
+  - A1
+  to: C1
+  note: Identical low-height phase spectra across field strengths plus overshoot structure locate generation in granular upwellings, not lanes.
+- from:
+  - E3
+  - E6
+  - E7
+  - P3
+  - P4
+  - A2
+  to: C2
+  note: Simulated mechanical flux spectra/averages in IGW regime exceed acoustic and Poynting fluxes in the high-beta layer.
+- from:
+  - E2
+  - E3
+  - E5
+  - P2
+  - P5
+  to: C3
+  note: Downward phase and flux appear above heights that drop with the beta = 1 level as field increases.
+- from:
+  - E4
+  - E7
+  - A4
+  - P5
+  - P8
+  to: C4
+  note: No upward Poynting flux in IGW regime for strong vertical field implies no coupling to upward Alfven waves, hence no heating route above beta = 1.
+predictions:
+- id: F1
+  statement: Quiet-Sun IGWs (mean field ~35 G, beta = 1 near 900 km) should be detectable up to ~900 km with multi-height velocity observations (~40x40 Mm, 3 h, cadence < 60 s, resolution ~300 km).
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+  observable: multi-height v-v phase spectra in k_h-omega diagram
+- id: F2
+  statement: Observed IGW spectra from the same lines should differ between internetwork and plage regions.
+  discriminates:
+  - wave_reflection
+  observable: IGW phase/flux spectra vs mean field strength
+- id: F3
+  statement: IGWs are likely undetectable in chromospheric observations above beta = 1.
+  discriminates:
+  - mode_conversion
+  - upward_propagation
+  observable: IGW signal in chromospheric lines
+- id: F4
+  statement: With predominantly horizontal fields, coupling to low-beta gravito-Alfven waves may be possible and allow propagation to upper layers.
+  discriminates:
+  - mode_conversion
+  observable: IGW behavior in inclined-field regions
+diagnostics:
+- id: D1
+  quantity: sign of v-v phase difference in IGW regime of k_h-omega diagram
+  result: same (upward energy) at 100-140 km for all fields; downward propagation at 560-600 km for 50 and 100 G
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+- id: D2
+  quantity: sign of Poynting flux spectrum in IGW regime
+  result: downward at 700 km, stronger for stronger fields; no upward component for strong fields
+  discriminates:
+  - mode_conversion
+- id: D3
+  quantity: IGW propagation properties vs mean field strength in upper photosphere
+  result: depend on average field; proposed as diagnostic of average field
+  discriminates:
+  - wave_reflection
+limitations:
+- by: author
+  statement: Analysis on geometric heights rather than constant optical depth hampers comparison with observations.
+- by: author
+  statement: Grid resolution effect on IGW spectra not studied; boundary-condition effects not studied; periodic lateral boundary limits wavelengths.
+- by: author
+  statement: Top boundary forces vertical field, so inclined/horizontal-field coupling to gravito-Alfven waves is not tested.
+- by: author
+  statement: Full MAG dispersion relation not considered; linear wave flux is not the total wave energy flux and is not strictly conserved with varying N and time-dependent background.
+- by: author
+  statement: Time-domain fluxes cannot be uniquely attributed to specific wave types.
+- by: extractor
+  statement: Domain extends only ~1.3 Mm above the surface; chromospheric heating conclusion is an extrapolation. No energy balance against chromospheric losses is computed.
+missing:
+- field: observational evidence (new)
+  reason: not_stated
+overflow: []

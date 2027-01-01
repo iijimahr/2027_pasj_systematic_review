@@ -1,0 +1,65 @@
+arrow: footpoint_stressing
+band: upper
+sub_questions:
+  - id: Q1
+    question: "existence: do footpoint motions stress the coronal field (build free energy, currents, current sheets) in coronal structures?"
+  - id: Q2
+    question: "sufficiency: is the energy injected and dissipated by footpoint stressing enough to heat active-region / closed coronal loops?"
+  - id: Q3
+    question: "driver regime: how do injection and heating depend on the driver time scale (slow DC-like vs fast AC-like) and the driver pattern (vortex arrangement)?"
+disagreements:
+  - claims: ["Kda73f57b6b:C5", "Kf1ef36d745:C7"]
+    relation: different_variant
+    note: "C5 rejects quasi-static braiding on observable scales and a diffusive random-walk granular driver with D ~ 250 km^2/s (heating 10-40x too small), while C7 concerns time-correlated 300 s random driving in a simulated arcade and only the injected (not dissipated) energy."
+  - claims: ["Kda73f57b6b:C5", "K188c8d64ba:C1"]
+    relation: different_variant
+    note: "C5 rules out braids visible at arcsec scales and a specific diffusion-driven model, whereas C1 finds a loop heating-flux scaling consistent with a footpoint-shuffling reconnection model that does not require observable braids."
+  - claims: ["Kda73f57b6b:C5", "K9e678e2234:C1"]
+    relation: different_context
+    note: "C5 concerns heating adequacy of active-region loops, C1 concerns whether shuffling produces current sheets and interchange reconnection at open-closed boundaries; existence of stressing is not disputed by C5."
+  - claims: ["Kf1ef36d745:C1", "Kf4be55e7c8:C1", "K086e78f5e3:C8"]
+    relation: different_context
+    note: "L3 compares driver time scales and L2 compares vortex arrangements; both show regime dependence of storage versus steady dissipation rather than opposite conclusions."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Two independent simulation lines (L2 reduced-MHD/vortex boxes, L3 3D resistive arcade) with different set-ups agree that prescribed footpoint motions build free magnetic energy, currents and current sheets; rated down because the driving is prescribed (the process is an input, not a measured outcome), set-ups are idealized (no gravity, conduction, radiation), and the only observational line (L4) is an indirect scaling consistency. The observational refutation (L1) addresses only large observable braids, not stressing itself."
+    decisive_claims:
+      - {claim: "Kf1ef36d745:C8", why: "Shows that even short-time-scale random driving builds currents and magnetic energy exceeding kinetic energy in a 3D arcade, i.e. stressing occurs across driver regimes in a computed field."}
+      - {claim: "K9e678e2234:C1", why: "Independent group: photospheric shuffling in reduced MHD drives a turbulent state with many field-aligned current sheets and component reconnection, demonstrating the stressing-to-current-sheet pathway."}
+      - {claim: "K086e78f5e3:C8", why: "Vortex-driven runs show steadily rising magnetic energy and twisted regions growing to box size, a direct computed signature of free-energy storage."}
+    outweighed_claims:
+      - {claim: "Kda73f57b6b:C5", why: "Its soft X-ray image constrains only braids at scales of a few arcsec or larger; it does not test stressing at sub-resolution scales, so it bears on a specific variant rather than on existence."}
+    would_change_if: "Observations at sub-arcsec resolution showing no misalignment, no current concentrations and no free-energy build-up in loops whose footpoints are being shuffled, or realistic simulations with full energy balance in which the field relaxes faster than it is stressed."
+    self_confidence: medium
+    self_confidence_reason: "Existence is shown only in simulations with prescribed drivers, so the verdict is clear within the dossier but the evidence is indirect."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Slow, time-correlated driving (~300 s, ~1.2 km/s) in a simulated arcade injects Poynting flux comparable to, though slightly below, active-region requirements; a quasi-static diffusive random-walk granular driver (D ~ 250 km^2/s) yields heating 10-40x too small. Even in the favourable simulation the heating efficiency is below 5%, so sufficiency of dissipated energy is not shown."
+    evidence_certainty: very_low
+    certainty_reasons: "Rated down for indirectness (injection rather than heating in Kf1ef36d745:C7; heating flux inferred from 1D hydrostatic fits in K188c8d64ba:C1), imprecision (single random realization, approximate benchmark, poorly constrained beta), missing energy-balance physics in the simulations, and inconsistency between the analytic estimate of L1 and the simulated injection of L3. No line measures the injected flux directly."
+    decisive_claims:
+      - {claim: "Kf1ef36d745:C7", why: "Only quantitative comparison of computed injected energy against an active-region requirement; shows slow driving can come close, but it is a single realization and measures injection, not dissipation."}
+      - {claim: "Kda73f57b6b:C5", why: "Quantitative energetic estimate that a specific diffusion-driven random-walk variant falls 10-40x short; content holds within its premised diffusion constant."}
+    outweighed_claims:
+      - {claim: "K188c8d64ba:C1", why: "The scaling match (lambda ~ -1) is consistent with a shuffling-reconnection law but beta is poorly constrained and alternatives are not excluded; it addresses scaling, not absolute sufficiency."}
+    would_change_if: "Simulations with gravity, conduction and radiation and realistic observed driver spectra that compute the dissipated heating relative to loop losses, or measurements of the photospheric horizontal Poynting flux into active-region loops compared with radiative and conductive losses."
+    self_confidence: low
+    self_confidence_reason: "I hesitated between contested and depends_on_context because C5 and C7 both concern random driving of active-region loops but differ in driver correlation and in injection versus heating."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Slow (DC-like) driving yields more Poynting flux and heating than fast (AC-like) driving at matched amplitude, with a consistent trend over three time scales and in resistive versus ideal/viscous runs; rated down because both claims come from one line (L3) and one idealized arcade with AC dissipation possibly underresolved. L2 independently shows strong dependence on driver pattern (vortex arrangement), which supports regime dependence in general but is a different variant."
+    decisive_claims:
+      - {claim: "Kf1ef36d745:C1", why: "Controlled comparison of three driver time scales at fixed amplitude: heating for the longest time scale is almost an order of magnitude larger than for the shortest."}
+      - {claim: "Kf4be55e7c8:C1", why: "Same line, resistive DC run reaches higher temperatures and larger thermal line widths than the AC run; confirms the trend in synthesized diagnostics but is not independent."}
+      - {claim: "K086e78f5e3:C8", why: "Independent line showing that storage versus steady turbulent dissipation depends on vortex arrangement and handedness, so driver pattern matters as well as time scale."}
+    outweighed_claims:
+      - {claim: "Kf4be55e7c8:C5", why: "Concerns observational discriminators (Doppler frequency) rather than the heating comparison and is untested against data."}
+    would_change_if: "Higher-resolution or different-model simulations in which AC dissipation (phase mixing, resonant absorption) is resolved and closes the gap, or observations of Doppler frequency spectra that associate heating with high-frequency driving."
+    self_confidence: medium
+    self_confidence_reason: "The comparison is clear within the dossier but rests on one research line and one geometry."
+overall_note: "In the upper band, footpoint stressing is shown to build coronal free energy and current sheets in independent idealized simulations, with slow driving favoured over fast driving in one line; whether it supplies enough heating is unresolved, with a diffusive random-walk variant estimated far too weak and the most favourable simulation only near the requirement for injection."

@@ -1,0 +1,298 @@
+blind_id: K6beec9fca6
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- observation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@subsurface
+    arrow: small_scale_dynamo
+    to: magnetic_energy@photosphere
+  - from: magnetic_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_energy@corona
+  - from: magnetic_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: magnetically open ambient corona incl. coronal holes (48x48 Mm box up to 222 Mm)
+    parameters: flux imbalance 3-24 G; small-scale dynamo strength varied via inflow horizontal field
+  quantitative: true
+  hedge: assert
+  statement: Brightness of the magnetically open corona is primarily determined by the total energy input (Poynting flux) from photospheric magnetic activity such as the small-scale dynamo, rather than by differences in coronal dissipation.
+- id: C2
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_energy@corona
+  - from: magnetic_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open-field regions
+    parameters: spatially averaged EUV 193 brightness
+  quantitative: true
+  hedge: assert
+  statement: Magnetically open regions can be as bright as quiet regions when the small-scale dynamo is strong; the open corona is darker when the dynamo is weaker.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open vs closed regions
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Open regions let more energy flux (mainly Alfven-wave Poynting flux) escape to space instead of heating the corona, so the open simulated corona tends to be darker than closed regions.
+- id: C4
+  process:
+  - from: magnetic_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: z = 4-100 Mm
+    parameters: flux imbalance
+  quantitative: true
+  hedge: suggest
+  statement: Dissipation per unit energy input decreases with larger flux imbalance, so unipolar regions are less dissipative, but this effect is much smaller than the variation of energy input.
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: interchange_reconnection
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere and low corona of open regions
+    parameters: photospheric rms Bz
+  quantitative: false
+  hedge: speculate
+  statement: The positive correlation of Poynting flux per unit field strength with photospheric magnetic energy may be caused by interchange reconnection in the chromosphere and low corona.
+- id: C6
+  process:
+  - from: convective_ke@subsurface
+    arrow: small_scale_dynamo
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal holes
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: 'Coronal holes form under two conditions: the field is connected to space, and the photospheric magnetic energy is relatively weak.'
+- id: C7
+  process:
+  - from: magnetic_energy@corona
+    arrow: upward_propagation
+    to: magnetic_energy@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: global open flux
+    parameters: EUV threshold, spatial resolution, source surface height
+  quantitative: true
+  hedge: suggest
+  statement: A large amount of open flux may be hidden in bright or small open regions not classified as coronal holes; the open flux problem arises from both extrapolation assumptions (source surface height) and photospheric measurement biases.
+- id: C8
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: bright open regions / active region upflows
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Bright but open regions may already be observed as coronal upflows, which have been discussed as possible slow-wind sources.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Sixteen 3D radiative MHD runs (flux imbalance 3, 6, 12, 24 G x four dynamo strengths) give realized photospheric field strengths spanning the quiet-Sun range.
+  uncertainty: Small-scale field proxies strongly depend on spatial resolution; real Sun speculated at intermediate dynamo strength.
+- id: E2
+  kind: simulation
+  statement: Synthesized EUV 193 intensity shows a clear positive correlation with photospheric rms vertical field and only weak correlation with flux imbalance.
+  uncertainty: Averages over full domain and last 2 h of each run.
+- id: E3
+  kind: simulation
+  statement: Upward Poynting flux at 4 Mm divided by field strength shows almost no correlation with flux imbalance but a positive correlation with photospheric rms Bz; normalized dissipation shows a clear negative correlation with flux imbalance.
+  uncertainty: Large dispersion; dissipation is numerical viscous plus resistive heating integrated 4-100 Mm.
+- id: E4
+  kind: simulation
+  statement: Classifying open pixels by synthesized EUV 193 intensity gives ROC AUC 0.89 with optimal threshold 19.9 DN/s/pix; misclassification is largest for strong dynamo or small imbalance.
+  uncertainty: Overlap of open/closed intensity distributions.
+- id: E5
+  kind: simulation
+  statement: Rebinning to 12x12 Mm pixels lowers the ratio of coronal-hole area to true open area from 1.03 to 0.93 and of coronal-hole flux to true open flux from 0.91 to 0.79 over 448 patches.
+  uncertainty: Values depend on magnetic structures and statistics of the region; not absolute.
+- id: E6
+  kind: observation
+  statement: In synoptic maps 2010-2021, the PFSS maximum field-line height classifies coronal holes well (AUC 0.93) while photospheric field strength does not (AUC 0.48) but classifies active regions (AUC 0.91).
+  uncertainty: Depends on PFSS assumptions and rebinning (~36 Mm pixels).
+- id: E7
+  kind: observation
+  statement: Changing the EUV threshold changes coronal-hole open flux by a factor of 2; higher resolution raises flux estimates by several tens of percent.
+  uncertainty: Threshold range 20-125 DN/s/pix; latitude cuts 10, 30, 50 deg.
+- id: E8
+  kind: observation
+  statement: PFSS open flux with source surface 2.5 Rsun is several times smaller than in-situ open flux; 1.3 Rsun matches magnitude but over-predicts cycle variability; scaling factors 1.0, 1.9, 2.7 for 1.3, 1.8, 2.5 Rsun.
+  uncertainty: Assumes time-constant source surface height.
+premises:
+- id: P1
+  statement: Coronal holes are dark because open field lets energy flux escape to accelerate the wind instead of heating the corona.
+  source: external
+- id: P2
+  statement: Coronal heating models often assume input energy flux proportional to local field strength, consistent with Alfven-wave excitation and propagation.
+  source: external
+- id: P3
+  statement: Coronal holes show a lower rate of flux emergence, hence lower energy input.
+  source: external
+- id: P4
+  statement: Interchange reconnection, depending strongly on photospheric magnetic energy, supplies significant energy flux to the corona and solar wind in a previous solar wind simulation.
+  source: external
+- id: P5
+  statement: Open flux estimates from surface fields, extrapolation and in-situ data disagree (open flux problem).
+  source: external
+- id: P6
+  statement: Magnetic energy in inflow at the bottom boundary sets the realized quiet-Sun small-scale dynamo strength.
+  source: external
+- id: P7
+  statement: Photospheric field measurements have systematic biases, especially near the poles.
+  source: external
+assumptions:
+- id: A1
+  statement: No empirical heating; only numerical viscous/resistive diffusion dissipates energy; waves resolved from surface to corona.
+- id: A2
+  statement: Semi-transparent top boundary at 222 Mm without solar wind acceleration region; no inward Alfven waves and zero conductive flux, expected to make the corona darker than real.
+- id: A3
+  statement: Transition region numerically broadened by enhanced conduction while keeping coronal energy balance.
+- id: A4
+  statement: Periodic horizontal boundaries conserve net flux; super-radial expansion near 70 Mm keeps interplanetary field ~1 G.
+- id: A5
+  statement: Open regions in observations identified with a potential-field source-surface model (zero current, spherical source surface).
+- id: A6
+  statement: Coronal holes defined as pixels below an EUV 193 intensity threshold (mostly 20 DN/s/pix), after limb-brightening correction with constant scale height.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - A1
+  - A2
+  to: C1
+  note: Brightness tracks Poynting flux which tracks photospheric field energy; dissipation fraction varies less.
+- from:
+  - E1
+  - E2
+  to: C2
+  note: Strong-dynamo open runs reach quiet-Sun EUV levels.
+- from:
+  - P1
+  - E2
+  to: C3
+  note: Simulation reproduces darker open corona; energy escapes through top boundary.
+- from:
+  - E3
+  to: C4
+  note: r_diss negative correlation with imbalance, but smaller spread than energy input.
+- from:
+  - E3
+  - P4
+  to: C5
+  note: Correlation of Sz/B with photospheric energy explained by analogy with prior solar wind simulation.
+- from:
+  - C1
+  - C3
+  - P3
+  - E6
+  to: C6
+  note: Combines open topology with weak photospheric magnetic energy.
+- from:
+  - E4
+  - E5
+  - E7
+  - E8
+  - P5
+  - P7
+  - A5
+  to: C7
+  note: Threshold/resolution sensitivity of CH flux and PFSS source-surface dependence.
+- from:
+  - C2
+  - C7
+  to: C8
+  note: Bright open regions linked to observed upflows from literature.
+predictions:
+- id: F1
+  statement: Spectroscopic upflow observations might provide better indicators of open-field regions than brightness; to be tested.
+  discriminates:
+  - interchange_reconnection
+  - mass_energy_advection
+  observable: coronal Doppler upflows in bright regions
+- id: F2
+  statement: Source surface height is likely lower than 2.5 Rsun but 1.3 Rsun over-predicts the time variability of open flux.
+  discriminates: []
+  observable: PFSS vs in-situ open flux over the solar cycle
+diagnostics:
+- id: D1
+  quantity: dissipation per unit energy input (r_diss) vs Poynting flux per field strength
+  result: energy input varies much more than dissipation fraction across runs
+  discriminates:
+  - upward_propagation
+  - ohmic_dissipation
+- id: D2
+  quantity: EUV 193 intensity as open-field indicator
+  result: AUC 0.89 in simulation; threshold- and resolution-dependent
+  discriminates: []
+limitations:
+- by: author
+  statement: Top boundary overestimates outgoing energy flow (no reflected waves or conductive flux), making the simulated corona darker than real; solar wind acceleration region excluded.
+- by: author
+  statement: Small-scale field proxies depend strongly on resolution; real-Sun dynamo strength is speculated.
+- by: author
+  statement: Observational open-field identification depends on PFSS assumptions; appropriate EUV threshold is nontrivial.
+- by: author
+  statement: Quiet-Sun internetwork magnetic energy is generally uniform, which tempers the weak-photospheric-energy condition.
+- by: extractor
+  statement: Dissipation is numerical (viscous/resistive); specific dissipation mechanism (waves vs reconnection) not separated.
+missing: []
+overflow: []

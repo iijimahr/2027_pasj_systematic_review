@@ -1,0 +1,60 @@
+bibcode: 2024ApJ...975..289I
+question: 'Which of the coronal heating models in Mandrini et al. (2000) (DC: stressing, reconnection, current layers, turbulence, Taylor relaxation; AC: resonance, resonant absorption, AC current layers, AC turbulence) best reproduces the observed scaling F_H ∝ B_base^β L_half^λ of warm active-region loops.'
+context:
+  phenomenon: warm (1-1.5 MK) active-region coronal loops, 18 loops in 10 ARs
+  conditions: L_half = 24-107 Mm, B_pho ~76-1000 G; steady 1D hydrostatic loop model with exponential heating E0 exp(-(s-s0)/sH); non-flaring loops
+alternatives:
+- label: Reconnection ∝ vA (E. N. Parker 1983 reconnection heating model, DC)
+  arrows:
+  - footpoint_stressing
+  - braiding_thinning
+  - magnetic_reconnection
+  predicted_signature: β = 1, λ = −1
+- label: Stochastic buildup / critical angle / critical twist / current layers / current sheets / Taylor relaxation (DC)
+  arrows:
+  - footpoint_stressing
+  - braiding_thinning
+  - magnetic_relaxation
+  - ohmic_dissipation
+  predicted_signature: β = 2, λ = −1 or 0
+- label: Reconnection ∝ vA⊥ / Turbulence (DC) with constant dissipation coefficients, with closure, with closure + spectrum
+  arrows:
+  - turbulent_cascade
+  - turbulent_dissipation
+  predicted_signature: β = 3/2 to 2.1, λ = −1/2 to −1.1 (e.g. 5/3, −1/3)
+- label: Resonance / Resonant absorption (AC)
+  arrows:
+  - resonant_absorption
+  predicted_signature: β = 0 or −1, λ = −1 or 0
+- label: Current layers (AC) / Turbulence (AC)
+  arrows:
+  - turbulent_cascade
+  - turbulent_dissipation
+  predicted_signature: β = 1, λ = 0 (current layers AC); β = 5/3, λ = −1/3 (turbulence AC)
+discriminants:
+- quantity: power-law indices β, λ of heating flux F_H vs coronal-base field B_base and loop half-length L_half
+  kind: combined
+  how_measured: Hinode/EIS Fe XII 196.64/Fe XIII 196.54 (Te) and Fe XIII 203.83+203.79/202.04 (ne) along loops; Bayesian fit of sH, E0 with Aschwanden & Schrijver (2002) hydrostatic approximations; L_half from AIA 193; B from HMI; minimize r over β, λ
+  why_it_discriminates: Different heating models predict different power-law indices (Mandrini et al. 2000), so the best-fitting β, λ identify the model.
+- quantity: heating scale height ratio sH/L_half
+  kind: combined
+  how_measured: Bayesian estimate of sH from EIS Te(s), ne(s), compared with DC/AC simulations of van Wettum et al. (2013)
+  why_it_discriminates: AC and DC heating mechanisms give different heating distributions along a loop (DC concentrated low, AC waves reaching higher).
+result:
+  favored: Reconnection ∝ vA (E. N. Parker 1983 reconnection heating model, DC)
+  disfavored: []
+  strength: suggestive
+  caveats: 2σ range of β cannot be sufficiently constrained because field strengths are similar; few loops with strong field; sH/L_half comparison with van Wettum et al. (2013) cannot decide AC vs DC and those simulations cover only short loops (H ~15 Mm); hydrostatic model, Γ=1 and G'=1 assumptions; filling factor may be underestimated at EIS 2" resolution.
+  what_would_settle_it: Analyze loops with different field strengths (quiet-region weak-field loops, stronger-field loops); numerical computations over a larger parameter space; EUVST high-resolution observation to resolve loop substructures.
+evidence:
+- loc: Abstract
+  quote_sha256: 39114a600a3ce9992c7fafdb0ac0e5879a8ace375502508f968d1a1abad66e59
+- loc: Sec. 4.5
+  quote_sha256: 3a97d629f9125bf1b4ae6f2e5c69612e940175f20419aa378ecda5ddb437aaae
+- loc: Sec. 4.5
+  quote_sha256: d248f8d21bf429805a332ce9d1a1c0847276bc2efd53dbe235665d3e4f8f2c5b
+- loc: Sec. 5.2
+  quote_sha256: 1f4dc0f5650968c31ca6f665837677872ac4dcdb8da8d2bd449712e6f4a5af10
+- loc: Sec. 1
+  quote_sha256: 62b7fd4e0efe8a6e6b733e5d3ef750f120d1ae515c65466ddb3d5692a59f6120
+note: 'Second question: AC vs DC via sH/L_half = 0.21 ± 0.07 compared with van Wettum et al. (2013) Joule/braiding DC (0.077), MHD turbulence DC (0.089) and Alfvén-wave AC (0.30): inconclusive. Measured β = 1.04 (+0.18/−0.36), λ = −0.99 (+0.04/−0.05). Also shows imaging-based densities underestimate E0 and F_H by ~an order of magnitude; heating concentrated near loop base.'

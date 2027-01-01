@@ -1,0 +1,407 @@
+schema_version: '0.2'
+card_id: 2012A&A...538A..70V
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: closed coronal loop
+    parameters: Lc = 6 Mm, epsilon ~ 0.02, chi0 = 0.02-48
+  quantitative: true
+  hedge: assert
+  statement: Low-frequency Alfven fluctuations injected by photospheric shear are transmitted into the coronal loop cavity, amplified by trapping, and dissipated by turbulence, heating the corona.
+  loc:
+    sec: Abstract; 5
+    fig: '1'
+    eq: ''
+    page: 1, 11
+  quote_sha256: 879ca0b9d387bf3760d8bc37fc47d1509dcd7200ac5db85e3dfb61c1c0ef7d36
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: closed coronal loop, open (leaky) boundaries
+    parameters: chi0 < 1 and chi0 > 1; 3-layer model
+  quantitative: true
+  hedge: assert
+  statement: 'Leakage of coronal energy back down through the transition region always plays a substantial role: the dissipation time never becomes much shorter than the leakage time, so coronal energy and dissipation are systematically lower than in line-tied models.'
+  loc:
+    sec: Abstract; 5.4
+    fig: 11, 12, 13
+    eq: ''
+    page: 1, 13
+  quote_sha256: 3ecaf1ff01f5a8d430f8248c87416494c33f9b8d18f3f4c4cbd4c47d1f357699
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: closed coronal loop
+    parameters: weak turbulence chi0 ~ 0.2, chi_L ~ 11
+  quantitative: true
+  hedge: assert
+  statement: In weak turbulence, opening the boundaries reduces coronal heating by a factor ~10 relative to the line-tied model, and including the chromosphere reduces it by a further factor ~5.
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: ''
+    page: 8-9
+  quote_sha256: d6ecd35e85196c78ab3b92f21d1257f12b0d7d9fe5eea6ec4edd14b2074fdc41
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: closed coronal loop
+    parameters: 3-layer model, all chi0
+  quantitative: true
+  hedge: assert
+  statement: The heating rate is roughly given by the classical expression D ~ z_TR^2 / t_ac (input energy at the transition region divided by coronal Alfven crossing time), within a factor ~5, owing to compensating effects.
+  loc:
+    sec: '5.4'
+    fig: '12'
+    eq: 46, 50
+    page: 13-14
+  quote_sha256: cff35a5271259c713e5c4e2e937684583fb2ac06720c8a2d1300c62f35cd2326
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: closed coronal loop
+    parameters: 3-layer model
+  quantitative: true
+  hedge: assert
+  statement: The coronal spectrum has an inertial range with ~5/3 slope plus a large-scale peak where trapped resonant modes inhibit nonlinear coupling; the dissipation time is the Kolmogorov time lengthened by Vac/u.
+  loc:
+    sec: 5.3, 5.4
+    fig: 6, 14
+    eq: '49'
+    page: '13'
+  quote_sha256: d9751c7b6dbb7780af4745e4c07bc07fae37a6e265fef96b6ad8d6e9c761df59
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_cascade
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromospheric footpoint of loop
+    parameters: 3-layer model, chi0 from 0.04 to 4.8
+  quantitative: true
+  hedge: suggest
+  statement: Chromospheric turbulence modifies and reduces the input to the corona, lowering the strong-turbulence dissipation plateau of the 3-layer model; chromospheric dissipation itself remains negligible in weak turbulence.
+  loc:
+    sec: 4.2, 5.2
+    fig: 7, 12
+    eq: ''
+    page: 10, 12
+  quote_sha256: ac6f68959311d6972dcef8ea8f5a710854d84b682ccce0b177ea7fce63a88af0
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: closed coronal loop
+    parameters: 3-layer model
+  quantitative: true
+  hedge: assert
+  statement: The coupling between chromospheric input and coronal cavity is close to the zero-frequency resonance; the coronal energy level best fits the resonant scaling for all turbulence strengths.
+  loc:
+    sec: 5.1, 5.4
+    fig: '11'
+    eq: '45'
+    page: 12-13
+  quote_sha256: 86c92914ed44abd9e04741b4b93c1fb60efcd46c02eec9d7124b14ca798de8c5
+evidence:
+- id: E1
+  kind: simulation
+  statement: Shell-model reduced MHD runs for closed, 1-layer and 3-layer loop models over chi0 from 0.02 to 48 (27 runs), Lc = 6 Mm, epsilon ~ 0.02.
+  uncertainty: epsilon ~10 times larger than realistic hot loops (0.003) for numerical cost; Lc and epsilon fixed
+  loc:
+    sec: '2.4'
+    fig: '3'
+    eq: ''
+    page: 5-6
+  quote_sha256: 4f0f15bea11dda265d536fe371051ceb29a4bed78c73e5b56707c01d1bf4fe88
+- id: E2
+  kind: simulation
+  statement: In weak turbulence (chi0 ~ 0.2), the net coronal energy flux oscillates around zero in open models; dissipation drops by ~10 (1-layer) and a further ~5 (3-layer) relative to closed.
+  uncertainty: single parameter set per model
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: ''
+    page: 8-9
+  quote_sha256: e27e199a410e25efd01369e1a527ce2b48f55056c007602778315fa0b36d0a5a
+- id: E3
+  kind: simulation
+  statement: Dissipation time stops decreasing at chi0 ~ 1; the plateau corresponds to tL ~ 10 tD in the 1-layer model and tL ~ tD in the 3-layer model.
+  uncertainty: not stated
+  loc:
+    sec: '5.3'
+    fig: '13'
+    eq: ''
+    page: '13'
+  quote_sha256: 75b8ed40980819b28e8ac1a2374421b4a7cd0fe254ff42282edcf6c6276c6c33
+- id: E4
+  kind: simulation
+  statement: Measured dissipation time agrees with 1/(ku)(Vac/u) for all chi0 in the 3-layer model; fit is poorer for 1-layer and fails for closed model.
+  uncertainty: not quantified
+  loc:
+    sec: '5.3'
+    fig: '14'
+    eq: '49'
+    page: '13'
+  quote_sha256: 3c422dac3fc3ae97dddb0e3bc3b6108142ef772e3891d2a19b385e1869c7ee95
+- id: E5
+  kind: simulation
+  statement: Spectral slopes ~1.7 in corona and ~1.8 in chromosphere at large chi0; coronal spectra show a large-scale hump absent in chromosphere.
+  uncertainty: not stated
+  loc:
+    sec: '4.3'
+    fig: '9'
+    eq: ''
+    page: '10'
+  quote_sha256: 98165a4f60a9a14297de90dd966b345b12d0d66c3dc6ec70e6c3d047fb149a2b
+- id: E6
+  kind: simulation
+  statement: D/D_H0 for 3-layer runs deviates from unity by at most a factor 5; the explicit leakage-based prediction (Eq. 51) is much worse.
+  uncertainty: factor up to 5
+  loc:
+    sec: '5.4'
+    fig: '12'
+    eq: 50, 51
+    page: '14'
+  quote_sha256: 25d65c3877cfdda91358c5df2d459f5a180dcf1d9a6a891fe665e43f1ee02b14
+- id: E7
+  kind: analysis
+  statement: Hydrostatic two-temperature loop models place most solar loops in the weak turbulence regime (chi0 < 1) and most hot loops at epsilon ~ 0.003.
+  uncertainty: turnover time fixed at 1000 s; simple isothermal-layer model
+  loc:
+    sec: 2.4; Appendix A
+    fig: 3, A.1
+    eq: ''
+    page: 5-6, 14
+  quote_sha256: a097c1b806cd0577b6acad3bb154a10f3770e6be9d9680cb035f8706d8f72f97
+- id: E8
+  kind: simulation
+  statement: Coronal and chromospheric frequency spectra show peaks near resonant frequencies n/tac and low-frequency bumps at the leakage time and twice the chromospheric crossing time.
+  uncertainty: peaks close to but not exactly at resonances
+  loc:
+    sec: '4.3'
+    fig: '10'
+    eq: ''
+    page: '11'
+  quote_sha256: 5072835328a21808e226cd5c9c6db2a12c94f8c4a6e61697f5cdd4a65fb38d9d
+premises:
+- id: P1
+  statement: The transition region acts as an asymmetric transmitting/reflecting barrier for low-frequency Alfven waves, making the coronal loop a resonant cavity.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: '3'
+    page: '2'
+  quote_sha256: 0808ffce66c22d38e20185b0b72c2f9766e4d4c60a950cc45ee29d126d036e20
+- id: P2
+  statement: Leakage time is tL = Lc/Va0, much longer than the coronal Alfven crossing time.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: '4'
+    page: '2'
+  quote_sha256: 15c01a8a34dc76cbc4adf9550ab3dd3ec043894d38155e93df893979a67b8c1a
+- id: P3
+  statement: In strong turbulence with negligible leakage, the heating rate is D = E0/tac, independent of dissipation details.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: '46'
+    page: '8'
+  quote_sha256: 6453a94bc3f094a4b87e278565ac162ff72321b8c3a37d4759559d8c1bae97f6
+- id: P4
+  statement: Shell models of turbulence reproduce power-law spectra and intermittency close to direct MHD simulations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: f854a0b9a390ab2003b0bc76586223dbc69825b32ca0e2bbe8bc80fa957dc832
+- id: P5
+  statement: Turbulent dissipation in some simulations is highly intermittent, so the dissipation time can be orders of magnitude longer than the turnover time.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 2abe8419287fa24156fc53bc8535db138010c5de166fd0a92bd6a53fd8bba6d5
+assumptions:
+- id: A1
+  statement: Piece-wise constant Alfven speed in three layers (chromosphere, corona, chromosphere) with uniform axial field; low frequencies see the transition region as a sharp jump.
+  loc:
+    sec: '2.1'
+    fig: '2'
+    eq: '2'
+    page: 2-3
+  quote_sha256: b814ef3201868ea5b13ea2dd64769fea061a1731b2a8e22eb9af4230de30e21c
+- id: A2
+  statement: Reduced MHD with perpendicular nonlinear coupling replaced by a shell model; parallel propagation linear.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: 14-17
+    page: 3-4
+  quote_sha256: 55d3ab0a4fbc9e4234c56ee6f00fd5316d7a9429c23e0b28c8ff8a0c67307a6a
+- id: A3
+  statement: Forcing by time-constant (DC) Alfven wave input at one footpoint only, distributed over three perpendicular scales, infinite correlation time.
+  loc:
+    sec: 2.3, 2.4
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: b938262de6629c455e2a83a104137c0cbd688fb9595f63befbf08079761b0f7d
+- id: A4
+  statement: Incompressible dynamics, low plasma beta; density structure transverse to field neglected.
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 5ad66d6bf89ccab5ad0d94d25d24399794fb6c93f451c0c9d35a2c76f083758e
+- id: A5
+  statement: Fixed coronal length 6 Mm and epsilon ~ 0.02; viscosity equal to magnetic diffusivity.
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 6e2abdf23ae9fbd2b4a44a0768a23700c53f7d522f7fcc52599eb947aff9ef10
+reasoning:
+- from:
+  - P1
+  - A1
+  - A2
+  - A3
+  - E1
+  to: C1
+  note: Model of injection, trapping and turbulent dissipation implemented and run.
+- from:
+  - P2
+  - E2
+  - E3
+  to: C2
+  note: Comparison of open vs line-tied models shows leakage limits energy even when chi_L > 1.
+- from:
+  - E2
+  to: C3
+  note: Direct comparison of runs Dcl, D1L, D.
+- from:
+  - P3
+  - E6
+  to: C4
+  note: Classical expression matches within factor 5 due to compensating leakage, resonance and long dissipation time.
+- from:
+  - E4
+  - E5
+  - P5
+  to: C5
+  note: Large-scale hump and Vac/u-delayed cascade time explain long dissipation time.
+- from:
+  - E5
+  - E3
+  to: C6
+  note: 3-layer plateau below 1-layer/closed attributed to chromospheric turbulence.
+- from:
+  - E8
+  - P1
+  to: C7
+  note: Energy fits resonant (zero-frequency) scaling, frequency spectra dominated by low frequencies.
+predictions:
+- id: F1
+  statement: Leakage-based explicit law predicts D proportional to 1/Va0, contrary to the expectation that dissipation grows with B0; this law is rejected by the simulations.
+  discriminates:
+  - turbulent_dissipation
+  - wave_reflection
+  observable: Dependence of heating rate on photospheric field strength
+- id: F2
+  statement: Heating rate per unit mass approx. z_TR^2 / t_ac, with z_TR the transition-region input amplitude.
+  discriminates:
+  - turbulent_dissipation
+  observable: Transition-region Alfvenic amplitude and loop length vs heating rate
+diagnostics: []
+limitations:
+- by: author
+  statement: Dependence on Alfven speed contrast epsilon and loop length Lc postponed to later study; epsilon chosen ~10 times larger than realistic for numerical reasons.
+- by: author
+  statement: Relation between photospheric input U0 and chromospheric/transition-region input z_TR and coronal velocity is poorly known, preventing improved prediction.
+- by: author
+  statement: Origin of quasi-periodic oscillations (leakage time vs chromospheric crossing) not fully established.
+- by: author
+  statement: Effect of photospheric turbulence correlation time not explored (T_f infinite).
+- by: extractor
+  statement: Shell model and piece-wise constant atmosphere; input only at one footpoint; no compressive effects or thermodynamic feedback.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

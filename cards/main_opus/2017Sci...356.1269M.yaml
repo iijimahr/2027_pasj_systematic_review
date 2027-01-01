@@ -1,0 +1,505 @@
+schema_version: '0.2'
+card_id: 2017Sci...356.1269M
+variant: heavy
+paper_type:
+- simulation
+- observation
+origin_type:
+- large_computation
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: periphery of network / plage flux concentrations
+    parameters: high-beta photosphere, kG vertical flux next to weak horizontal granular-scale flux
+  quantitative: false
+  hedge: assert
+  statement: Convective motions distort the field where strong vertical flux concentrations interact with weak horizontal granular-scale fields, building up strong local magnetic tension.
+  loc:
+    sec: main text
+    fig: '2'
+    eq: ''
+    page: ''
+  quote_sha256: baeb4e4700a600981b3aed153a708e23e00db234e7e720ab96b7d5bfa6441039
+- id: C2
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: ion_neutral_damping
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: cold pockets above photosphere, lower chromosphere
+    parameters: partially ionized; cooling by shock wakes or flux expansion
+  quantitative: false
+  hedge: assert
+  statement: Ambipolar diffusion lets the high-tension, weakly buoyant horizontal field move up into the low-beta chromosphere and concentrates currents at the bubble edges, further amplifying the tension.
+  loc:
+    sec: main text; 2B
+    fig: 2, S3
+    eq: S2
+    page: ''
+  quote_sha256: 850a415636b46c020090be2f9a76d6774565f6f3f5f710661bde4b164473d723
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere
+    parameters: flows ~100 km/s, heights up to 10 Mm, lifetime 2-10 min
+  quantitative: true
+  hedge: assert
+  statement: Tension is violently released in the upper chromosphere by field straightening (whiplash), squeezing plasma so pressure gradients accelerate it along the field to ~100 km/s, forming type II spicules.
+  loc:
+    sec: main text
+    fig: 2E-H
+    eq: ''
+    page: ''
+  quote_sha256: 2e4903c3d24de5139eb4caff602ae8f39432bbea6d44121a3ede27d992e72dda
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: spicules and lower corona
+    parameters: mean amplitude 20 km/s, periods ~30-150 s
+  quantitative: true
+  hedge: assert
+  statement: The whiplash also generates Alfvenic transverse waves that propagate rapidly upward, with mean energy flux ~10^3 […], comparable to observations.
+  loc:
+    sec: main text; 2D
+    fig: S5, S6
+    eq: ''
+    page: ''
+  quote_sha256: f2c5484bae39e7dbe8a087f05b0d539f5ddfafe6877bda96aadca0f20d3f7f7b
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spicule body
+    parameters: heating to >2x10^4 K within 2 min, ~10^18 J per event
+  quantitative: true
+  hedge: assert
+  statement: Whiplash-driven currents are dissipated by ambipolar diffusion, heating spicular plasma from chromospheric to at least transition-region temperatures within 2 minutes, about 10^18 J per event.
+  loc:
+    sec: main text; 2E
+    fig: '3'
+    eq: ''
+    page: ''
+  quote_sha256: 904ea7472910ac108eb6d5cc15cd6a8e8a1796ef5f028f323c079e9d6b8a3910
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loops connected to spicules
+    parameters: up to 2 MK
+  quantitative: true
+  hedge: suggest
+  statement: Spicule-associated currents penetrate into the corona and are dissipated by Joule heating; connected loops reach 2 MK, with heat spread by conduction, flows, shocks and evaporation.
+  loc:
+    sec: main text; 2E
+    fig: 2, 4
+    eq: ''
+    page: ''
+  quote_sha256: 7c5fd556c6e0a20e714b4f6a29c90c98103503df10278e6e644682c3054a70f0
+- id: C7
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spicules
+    parameters: assumed spicule width 300 km
+  quantitative: true
+  hedge: suggest
+  statement: Spicules may substantially energize the outer atmosphere by supplying hot plasma to the corona, about 10^10 kg per event, though much plasma falls back at chromospheric temperatures.
+  loc:
+    sec: main text; 2E
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 0ad00b7a9b96b3684e428039026802797dcef643e34c539d419cfa055887e3da
+- id: C8
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: fast_wave@photosphere
+  - from: fast_wave@photosphere
+    arrow: shock_dissipation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: granule boundaries under horizontal field
+    parameters: nearly horizontal magneto-acoustic shocks
+  quantitative: false
+  hedge: assert
+  statement: 'A second, less frequent driver: granular buffeting launches nearly horizontal magneto-acoustic shocks; the shock and ambipolar diffusion in its cold wake amplify and release tension, accelerating plasma to Alfvenic speeds.'
+  loc:
+    sec: 2C
+    fig: S4
+    eq: ''
+    page: ''
+  quote_sha256: d5839763d5dbf2d22e86b4bec2340ec11184d30e4faecb2e1118f8b33927f4e9
+- id: C9
+  process:
+  - from: alfven_wave@corona
+    arrow: resonant_absorption
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: outer atmosphere
+    parameters: not simulated
+  quantitative: false
+  hedge: possible
+  statement: Dissipation of the generated waves, e.g. through resonant absorption and subsequent KH instability, could heat the outer atmosphere substantially but is not resolved by the simulation.
+  loc:
+    sec: main text; 2D
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 9f1d794726e8b205e3726962607bf0c1ffa63efe0b203f1dad7dbeba4a7f895d
+evidence:
+- id: E1
+  kind: simulation
+  statement: 2.5D radiative MHD with ambipolar diffusion produces many spicule-like jets near strong flux, with ~100 km/s flows, heights up to 10 Mm, lifetimes 2-10 min; TR apparent motion ~40-45 km/s along the spicule.
+  uncertainty: single 2.5D run; one example spicule detailed
+  loc:
+    sec: main text; 2F
+    fig: 1, 3
+    eq: ''
+    page: ''
+  quote_sha256: 8aa0a4cb80fea7519ce78c2668146ed6239e4f4aac7aef449d01afa3d1f18cce
+- id: E2
+  kind: simulation
+  statement: Identical model without ambipolar diffusion gives only slow (<40 km/s) spicules below 5 Mm not heated to TR temperatures; with it, fast (>40 km/s) spicules up to 10 Mm.
+  uncertainty: comparison of two 2.5D runs
+  loc:
+    sec: 2A
+    fig: S2
+    eq: ''
+    page: ''
+  quote_sha256: 360cb8673993227c1798bc633b93fd61732df4536eaf9ad38a5fff8304a15cec
+- id: E3
+  kind: simulation
+  statement: Ambipolar diffusion exceeds artificial diffusion by 3-5 orders of magnitude in extended chromospheric regions at ~12 km resolution; resolution better than 40 km found necessary.
+  uncertainty: not stated
+  loc:
+    sec: 1A
+    fig: S1
+    eq: ''
+    page: ''
+  quote_sha256: 9d74abb34f97e9e99be4dfdfdc6a3b4aadd14697577c8d180b33bde0664ccc7a
+- id: E4
+  kind: analysis
+  statement: Transverse wave peak flux ~[…] (peak amplitude ~50 km/s); lifetime-averaged ~1 kW m^-2 and ~0.3 kW m^-2 with ~20 km/s.
+  uncertainty: estimate from kinetic energy times Alfven speed; 2.5D waves only
+  loc:
+    sec: 2D
+    fig: S6C-E
+    eq: ''
+    page: ''
+  quote_sha256: d4d377d54df6b6dd2eb8d5676401d03365093d6850e2f34519fa9c68993b4a39
+- id: E5
+  kind: simulation
+  statement: Spicule plasma is heated above 10^4 K within two minutes despite expansion; ambipolar heating is stronger at spicule tops where density is lower; total lifetime at higher temperatures ~8 min.
+  uncertainty: event-to-event variation stated
+  loc:
+    sec: 2E
+    fig: '3'
+    eq: ''
+    page: ''
+  quote_sha256: 575aee970425dc7d8965a37ffa63a23a2ffeaffe202eafa3f14da3c2e88303bf
+- id: E6
+  kind: observation
+  statement: Synthetic Ca II 8542, Mg II h, Si IV profiles reproduce short-lived blueward excursions (RBEs) and Doppler shifts observed with ground-based and space spectrographs; Fe IX 171 shows a faint blue-shifted component at 1-20% intensity.
+  uncertainty: qualitative agreement; coronal signal hard to resolve with current spectrographs
+  loc:
+    sec: main text; 2F
+    fig: '4'
+    eq: ''
+    page: ''
+  quote_sha256: 141440e0639fb055d27dbc40caa7756f1ea0e6fbf557c202abda57f9b49905ca
+- id: E7
+  kind: simulation
+  statement: Loops connected to spicules are heated to up to 2 MK by Joule dissipation of currents (artificial diffusion in the model) spread by conduction.
+  uncertainty: coronal dissipation is by artificial diffusion
+  loc:
+    sec: 2E
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 97a974693e239b15db6388084a27e3957c8f83d7c6540f88dca74437e5127a3d
+premises:
+- id: P1
+  statement: Type II spicules accelerate cool plasma at up to 150 km/s, much is heated to TR temperatures, and they fall back after 5-10 min.
+  source: external
+  card_ref: null
+  loc:
+    sec: main text
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: fe416bd29d2ab650ff3f612ac28ad54df1739a53a3a57f49010d3dd52c325c3c
+- id: P2
+  statement: Spicules carry a large flux of Alfvenic waves […].
+  source: external
+  card_ref: null
+  loc:
+    sec: main text
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: f3c76b1f5843b1d1665cfc675a44617e5f686ca5917bd233c4e9b48ac3250f2a
+- id: P3
+  statement: Weak horizontal fields are typically not buoyant enough to emerge through the sub-adiabatic photosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: main text; 2B
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 3986be64d127729664059e21bdc80f0d4dd7fcf7fbb22b80087083c71f0f5d9f
+- id: P4
+  statement: Weak horizontal flux emerges continuously on granular scales around network and plage.
+  source: external
+  card_ref: null
+  loc:
+    sec: main text
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: e2e41b30f5edd00323ba661dd8b70e21b35576aaee73df9d42878405503f8918
+- id: P5
+  statement: Earlier 3D models without ambipolar diffusion produced at most two spicule-like features, driven by flux injected at the lower boundary, not matching observations.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2A
+    fig: ''
+    eq: Table S1
+    page: ''
+  quote_sha256: fa3b2502b433d18e3b6382bf2c41f2786602fc2cafd49fc800d6d7c0c61f1061
+- id: P6
+  statement: Ion-neutral slippage (ambipolar diffusion) lets field move through neutrals and dissipates magnetic energy, largest in the coldest chromosphere.
+  source: general
+  card_ref: null
+  loc:
+    sec: main text
+    fig: ''
+    eq: S1
+    page: ''
+  quote_sha256: 501689d8636d80332533bba7de6249dd230700b52ea57ef7018714a8e0902bfe
+assumptions:
+- id: A1
+  statement: 2.5D domain (96 Mm wide, -2.5 to 40 Mm) with non-LTE radiation, conduction, generalized Ohm's law with Hall and ambipolar terms.
+  loc:
+    sec: 1A
+    fig: ''
+    eq: S1
+    page: ''
+  quote_sha256: 7384dc6bc795a2a37ba480a4df04c8630bc43eab714dff7474eb1d5ff6d647ce
+- id: A2
+  statement: 'Initial field: two opposite-polarity plage-like regions connected by loops up to ~50 Mm; mean photospheric |B| ~190 G; no flux injected at bottom.'
+  loc:
+    sec: 1A
+    fig: '1'
+    eq: ''
+    page: ''
+  quote_sha256: f1c2f10d45c93ba1bfe1ce05fb20ecffd6bf843cd80459963d46058b4b456af2
+- id: A3
+  statement: 2.5D limitation assumed not to affect results, supported by collimated flows and similar tension-driven jets in earlier 3D runs.
+  loc:
+    sec: 2A
+    fig: S6
+    eq: ''
+    page: ''
+  quote_sha256: ed115e98c514ac70b7a04e01fbed0af36b01694b2e8e9683ed1b3decddb33669
+- id: A4
+  statement: Spicule width of 300 km in all directions assumed for mass supply estimate.
+  loc:
+    sec: main text
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: b88e066ee86de4616fc18881d448416dc3e0d76cf6f1373595b5ad0e58fa9a8f
+- id: A5
+  statement: EUV emission synthesized optically thin under ionization equilibrium with photospheric abundances.
+  loc:
+    sec: 1B
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: da33e87af46d9c08ed66943eacf99d9288fadda27b1d6f34b2222c8261113177
+reasoning:
+- from:
+  - P4
+  - E1
+  to: C1
+  note: Simulation shows tension build-up at strong/weak flux interfaces.
+- from:
+  - P3
+  - P6
+  - E2
+  - E3
+  to: C2
+  note: Without ambipolar diffusion no fast spicules; ambipolar diffusion resolved above artificial diffusion.
+- from:
+  - E1
+  - E2
+  - E6
+  - P1
+  - A3
+  to: C3
+  note: Simulated jets match observed type II spicule properties.
+- from:
+  - E4
+  - P2
+  to: C4
+  note: Transverse velocity times Alfven speed gives flux comparable to observations.
+- from:
+  - E5
+  - E6
+  - P1
+  to: C5
+  note: Ambipolar Joule heating explains Ca II fading and Mg II/Si IV persistence.
+- from:
+  - E7
+  to: C6
+  note: Hot loops associated with spicules in the model.
+- from:
+  - A4
+  - E1
+  to: C7
+  note: Volume and density give mass per event.
+- from:
+  - E1
+  to: C8
+  note: Example event in Fig. S4.
+- from:
+  - E4
+  - P2
+  to: C9
+  note: Not simulated; cited prior work.
+predictions:
+- id: F1
+  statement: Spicules should occur near network and plage, especially at the periphery of strong flux regions where weak flux interacts.
+  discriminates:
+  - ion_neutral_damping
+  - magnetic_force_acceleration
+  observable: spatial distribution of type II spicules / RBEs relative to flux concentrations
+- id: F2
+  statement: Spicules should show a short cool phase (<1.5 min in Ca II) followed by longer visibility in Mg II and Si IV, from ambipolar heating.
+  discriminates:
+  - ion_neutral_damping
+  observable: multi-line thermal evolution of spicules
+- id: F3
+  statement: Spicules produce a faint blue-shifted secondary component in coronal lines at 1-20% of total intensity.
+  discriminates:
+  - mass_energy_advection
+  observable: coronal line asymmetry correlated with spicules
+- id: F4
+  statement: On the Sun the whiplash should produce both torsional and kink waves with periods ~30-150 s.
+  discriminates:
+  - magnetic_force_acceleration
+  observable: transverse oscillations in spicules
+diagnostics:
+- id: D1
+  quantity: Doppler shift (blueward excursions) in chromospheric and TR lines
+  result: synthetic RBE Doppler shifts agree very well with observations in Ca II 8542 and Mg II
+  discriminates:
+  - magnetic_force_acceleration
+  loc:
+    sec: 2F
+    fig: '4'
+    eq: ''
+    page: ''
+  quote_sha256: e527f9f57c6e346713e2bd172ac4bfc8b48c512beb29a10cf8acd16a321d5a95
+- id: D2
+  quantity: multi-line visibility / thermal evolution (Ca II vs Mg II vs Si IV)
+  result: short Ca II phase then long Mg II/Si IV visibility reproduced
+  discriminates:
+  - ion_neutral_damping
+  loc:
+    sec: main text
+    fig: '3'
+    eq: ''
+    page: ''
+  quote_sha256: 038292fc05be8a0e6a528de0c252972cc8c6aa5bc41d437d08c4b14aabff04a4
+- id: D3
+  quantity: coronal line asymmetry (blue-shifted secondary component)
+  result: faint component at 1-20% intensity in Fe IX 171
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: 2F
+    fig: '4'
+    eq: ''
+    page: ''
+  quote_sha256: c12957d35d99f9b2bbd6da928955b163f5e2685b97a5f48abcce617a8290e2f7
+limitations:
+- by: author
+  statement: Simulation is 2.5D; 3D with required physics and resolution not feasible.
+- by: author
+  statement: Wave dissipation (resonant absorption, KH) not resolved; coronal current dissipation uses artificial diffusion.
+- by: author
+  statement: Much spicular plasma falls back at chromospheric temperatures; heating varies event to event.
+- by: author
+  statement: Coronal counterpart signal is faint and hard to resolve with current spectrographs.
+- by: extractor
+  statement: Comparison with observations is qualitative for one example spicule; no statistics of spicule occurrence rate versus observations given.
+missing: []
+overflow: []

@@ -1,0 +1,340 @@
+schema_version: '0.2'
+card_id: 2024A&A...686A.279S
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet Sun, small-scale EUV jets near an active region
+    parameters: 23 jets, width ~0.3 Mm, T ~1.7 MK
+  quantitative: true
+  hedge: suggest
+  statement: Small-scale quiet-Sun coronal jets carry thermal energy fluxes of (0.74-2.96)e5 erg cm^-2 s^-1, of the same order as the quiet-Sun coronal heating requirement, so they can account for a significant part of the local energy demand.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: 5-6
+    page: 11-12
+  quote_sha256: bd0256c2bc6dc147bc5294f4889d1659f80541e60f672d26fc56b47364e63368
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: whole 136 x 136 Mm2 quiet-Sun field of view
+    parameters: observation window ~67 min
+  quantitative: true
+  hedge: assert
+  statement: Summed energy of the 23 identified jets (~3e25 erg) is a very small fraction of the ~2e29 erg needed to heat the whole observed quiet-Sun region during the observation, so the jets cannot heat the whole region.
+  loc:
+    sec: '4'
+    fig: '1'
+    eq: ''
+    page: '12'
+  quote_sha256: 8fe0be013e37308d7afe2ea3bb41c462095ce3294077e6cb437874b80db9bc13
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet-Sun small-scale jets
+    parameters: repeated blobs along jets
+  quantitative: false
+  hedge: possible
+  statement: Repeated blobs (plasmoids) in most jets may be signatures of quasi-periodic magnetic reconnection like that seen in flares.
+  loc:
+    sec: Abstract; 4
+    fig: 3-6
+    eq: ''
+    page: 1, 11
+  quote_sha256: 60ca913f65c76cb86d6371395eb8a05e7dc2a81a8e2fbfa0f9364525cfe9e46a
+- id: C4
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: base of hybrid jet R15 in weak opposite-polarity region
+    parameters: patches > 10 G
+  quantitative: false
+  hedge: possible
+  statement: A hybrid jet base lies in a weak opposite-polarity region; flux cancellation is cited as the usual trigger, and the hybrid behaviour may come from field changes during the first reconnection.
+  loc:
+    sec: '3.3'
+    fig: '5'
+    eq: ''
+    page: 8-9
+  quote_sha256: bbec870181744033093eb81a61277916ab1f991e54df80311c723a78226d0fc3
+- id: C5
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: quiet-Sun small-scale jets
+    parameters: projected velocities 20-170 km/s
+  quantitative: true
+  hedge: assert
+  statement: Kinetic energy of the jets is usually one to two orders of magnitude below their thermal energy, except for a few intense jets with inverted-Y shapes.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: 7-8
+    page: '11'
+  quote_sha256: 03bae0bb264c62cf2fc3c018316ce6431580a20e0122a1191fe6ad645224c27b
+evidence:
+- id: E1
+  kind: observation
+  statement: 23 small-scale jets identified in a high-cadence (6 s) EUV imager sequence of a quiet-Sun region; classified as unidirectional, bidirectional and hybrid, most with repeated blobs and some with inverted-Y shapes.
+  uncertainty: Not all jets identified; strong background and transient jets missed.
+  loc:
+    sec: 2; 3
+    fig: '1'
+    eq: ''
+    page: 3, 9
+  quote_sha256: 6d3db869e9a03e1ed91fe865f613beaa1200f55c4d6b6ee403d33579cd2df01e
+- id: E2
+  kind: analysis
+  statement: DEM analysis of EUV imager data gives typical jet width ~0.3 Mm (mean 0.37), temperature ~1.7 MK (mean 1.69), electron density >=1e9 cm^-3, and velocities 20-170 km/s (mean 70).
+  uncertainty: Projected velocity; jets only a few pixels in the lower-resolution imager; DEM range restricted to 5.6<=logT<=6.5.
+  loc:
+    sec: '4'
+    fig: 7a-c
+    eq: 1-3
+    page: '11'
+  quote_sha256: 1ca9d45bf7720871e263b8fbb129ee3d1f6f90ce751ce6918122fce5f6a5fb70
+- id: E3
+  kind: analysis
+  statement: Thermal energy fluxes of the 23 jets are (0.74-2.96)e5 erg cm^-2 s^-1; most jets have energies 1e23-1e24 erg, marginally below typical nanoflare energy.
+  uncertainty: Assumes cylinder geometry, isothermal homogeneous plasma, filling factor 1.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: 4-6
+    page: '11'
+  quote_sha256: 2cb0bf84289b91c8b993baebbc23e628a11d5e5e06c8a8551d1166b8d4277e72
+- id: E4
+  kind: analysis
+  statement: Kinetic energy fluxes vary widely (about 3e3 to 1.9e7 erg cm^-2 s^-1 across jets) due to strong velocity dependence.
+  uncertainty: Kinetic energy heavily affected by projection effect and may not be accurate.
+  loc:
+    sec: 3.1; 4
+    fig: ''
+    eq: 7-8
+    page: 7, 11
+  quote_sha256: d52fcb7d1be801dd85c2251dbe426da1d8b6323cf0c67fb07c3b31ae9981e361
+- id: E5
+  kind: analysis
+  statement: Frequency distributions of thermal and kinetic energy follow power laws with slopes -1.57 and -1.20, roughly consistent with a composite flare frequency distribution.
+  uncertainty: Small sample of 23 jets; rough approximation.
+  loc:
+    sec: '4'
+    fig: 7d
+    eq: ''
+    page: '11'
+  quote_sha256: 8c57bf375c83b4f8d3ca04b7b36677c772a31ca50dfda9b3384949d6837f9aab
+- id: E6
+  kind: analysis
+  statement: Total energy of 23 jets ~3e25 erg versus ~2e29 erg required to heat the 136 x 136 Mm2 region over the observation.
+  uncertainty: Only part of all jets counted.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 8004e27fbe3c89abff850cba54273804ce331bfb2a941074e834eebfda2386dd
+- id: E7
+  kind: observation
+  statement: Hybrid jet base located in a weak opposite-polarity region surrounded by patches above 10 G in line-of-sight magnetograms.
+  uncertainty: Magnetogram resolution 0.5 arcsec.
+  loc:
+    sec: '3.3'
+    fig: 5g-h
+    eq: ''
+    page: 8-9
+  quote_sha256: 51be935986f8d3772a5fcda3eaf2888ded188d00b9295505e02954903c1f709e
+- id: E8
+  kind: analysis
+  statement: No significant differences in energetics among unidirectional, bidirectional and hybrid jets.
+  uncertainty: 23 samples.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 5004b210eb83a7bb9916f1eeb0f6c06039cc7e1ccbfa5cb3229adbc14c848b5a
+premises:
+- id: P1
+  statement: Quiet-Sun coronal heating requires about 3e5 erg cm^-2 s^-1 (conduction 2e5, radiation 1e5, solar wind <5e4).
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.1; 4
+    fig: ''
+    eq: ''
+    page: 7, 12
+  quote_sha256: d503341955351cd3e11102464544f46a29fef22db7b58b115a3b2bf1ce375b9a
+- id: P2
+  statement: Bidirectional jets indicate magnetic reconnection through their double outflows.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 6c67450b078cd59068b8ef7f282787e013a34df7f920bf494135ac3f884a6766
+- id: P3
+  statement: Flux cancellation in opposite-polarity regions usually triggers quiet-region coronal jets.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 893e19f1e40f7b828d3e5e1cf6693d5be1fd3add039bc0f616c5f88e38f6dc5d
+- id: P4
+  statement: Typical nanoflare energy is ~1e24 erg.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: a8628cce45cebcd76ccd7d27a42f46026aa02c2d40ae29ab0771e0306d12107e
+- id: P5
+  statement: Quasi-periodic reconnection has been observed in solar flares.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 74ab1c95f821cde6a8ad8e8c85bf6362a0dd45f84f175ebcb7a741562cc53a42
+assumptions:
+- id: A1
+  statement: Jets are elongated cylinders viewed perpendicular to their motion, so LOS depth equals jet width.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 2e5ab8c98a3be271b6660d6b27f3c7948031f324a0ea7de0300033b0d6d6e191
+- id: A2
+  statement: Jet plasma is isothermal and homogeneous; density from EM increase over pre-event value with filling factor of unity.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 3-4
+    page: '5'
+  quote_sha256: ee75e7047eb24683f3ae050f00162596e4fe0a705d301fead19c66251396f006
+- id: A3
+  statement: Thermal energy flux assumes total thermal energy is dissipated through jet surface over its lifetime.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '5'
+    page: '5'
+  quote_sha256: 5c20381890c63283677c06b79a5e40377978a64db96b27f35cc69607ae49513d
+- id: A4
+  statement: Unidentified jets are inferred to have similar thermal energy fluxes to those measured.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 6bc287948635a819bf507672c2a4bb134a4d04ee3d7fb05c979d92facd0de70e
+reasoning:
+- from:
+  - E2
+  - E3
+  - P1
+  - A1
+  - A2
+  - A3
+  to: C1
+  note: Measured thermal energy flux per jet compared to the quiet-Sun heating requirement; comparable order gives local significance.
+- from:
+  - E6
+  - P1
+  - A4
+  to: C2
+  note: Summed energy of identified jets compared to total demand over region and time; very small fraction, though unidentified jets would add more.
+- from:
+  - E1
+  - P5
+  to: C3
+  note: Repeated blobs interpreted by analogy with quasi-periodic reconnection in flares.
+- from:
+  - E7
+  - P2
+  - P3
+  to: C4
+  note: Opposite-polarity base and cited cancellation trigger; hybrid motion attributed to reconfiguration during first reconnection.
+- from:
+  - E3
+  - E4
+  - E8
+  to: C5
+  note: Direct comparison of kinetic and thermal energies per jet.
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: Projected velocity makes kinetic energy estimates inaccurate; total energy not reported as Ek + Eth.
+- by: author
+  statement: Power-law fits rest on a small sample of 23 jets.
+- by: author
+  statement: Many jets were not identified due to background emission, transience or overlap.
+- by: author
+  statement: Dissipation mechanisms of jet energy are not investigated and left for future work.
+- by: extractor
+  statement: Thermal energy flux is defined by assuming loss through jet surface over lifetime; it is energy content, not demonstrated heating of surrounding corona.
+- by: extractor
+  statement: Single 67-min observation of one quiet-Sun region near an active region.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

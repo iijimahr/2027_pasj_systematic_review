@@ -1,0 +1,310 @@
+schema_version: '0.2'
+card_id: 2012ApJ...754L...4T
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: warm (~1 MK) quasi-static active region loop footpoint
+    parameters: log T = 5.8-6.2; no flaring or microflaring over ~5 h
+  quantitative: true
+  hedge: suggest
+  statement: Blue-shifted upflows along a quiescent warm active-region loop are interpreted as evidence of chromospheric evaporation filling quasi-static coronal loops.
+  loc:
+    sec: Abstract; 4
+    fig: 4, 5
+    eq: ''
+    page: 1, 6-7
+  quote_sha256: cce0f9c263122e0d3fc45767428ff0b576a9a183bdccfb162430b4e7ac35d072
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: warm active region loop
+    parameters: multi-stranded impulsive (nanoflare) coronal heating with conduction-driven evaporation
+  quantitative: true
+  hedge: suggest
+  statement: The observed flows do not match the multi-stranded impulsive coronal heating picture, which predicts redshift-dominated emission near 1 MK and upflow speed increasing with temperature; short low-energy events could reconcile the upflow temperature but not the trend.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 8ac386862fdb15e5edd6531c254eac0183d17a9e6b56d425dbe0aa08fcb25588
+- id: C3
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: loop footpoints (heating low in the atmosphere)
+    parameters: evaporation at ~1 MK
+  quantitative: false
+  hedge: possible
+  statement: The observation is consistent with heating deposited at loop footpoints low in the atmosphere, raising pressure and driving evaporation that appears as ~1 MK blueshifts.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: a1cc9e6b3a077f74da274e227147bb0eb1af0c8e243ea00457ee6e00af9dd5b8
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: compressional_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: warm loop footpoints
+    parameters: type II spicules
+  quantitative: false
+  hedge: possible
+  statement: The upflows could possibly be consistent with chromospheric material pumped into the corona by type II spicules and heated.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: e3fbe2fca9916bfe5c816f660ce8b553765f9a3639817dc94fb406273069b586
+evidence:
+- id: E1
+  kind: observation
+  statement: Loop footpoint blue-shifted at about 20 km/s in Fe VIII, 13 km/s in Fe X, 8 km/s in Fe XII and 4 km/s in Fe XIII; upflow speed decreases with temperature.
+  uncertainty: Line-of-sight speeds are lower limits; Doppler reference uses quiet-Sun Fe VIII set to zero shift.
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '6'
+  quote_sha256: 95d4c3575c48429b468dd80abda5a02aeb0b58930e42c0be5b2ae3795905785b
+- id: E2
+  kind: observation
+  statement: Upflow velocity also decreases with height along the loop; whole loop blue-shifted in Fe VIII with both footpoints visible, only one footpoint visible in hotter lines.
+  uncertainty: Not quantified.
+  loc:
+    sec: '3'
+    fig: 4, 5
+    eq: ''
+    page: 5-6
+  quote_sha256: d511ab4ff50da6032c46214dc4da1f8347cc32222a62670077d855e617b77c53
+- id: E3
+  kind: observation
+  statement: Loop visible in lines at log T 5.8-6.2 but not discernible at higher temperature; loop intensity only 10-20% above background.
+  uncertainty: Spectrometer resolution about 3-4 arcsec; imager shows the apparent single loop is several flux tubes.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: 71cff61375fe0ee4cd704bc380b0203e5a1db9aed6e5538102bbf349c53895de
+- id: E4
+  kind: observation
+  statement: Imager data over about 5 hours show no major structural change and no flaring or microflaring, so the loop is taken as quasi-static; small intensity variations near footpoint.
+  uncertainty: Co-alignment by eye, accurate to about 7-8 arcsec.
+  loc:
+    sec: '2'
+    fig: '2'
+    eq: ''
+    page: 3-4
+  quote_sha256: e9b2265d8e544ae29d4815e1987d25ab4c2f6e6af69f2fa868745473e006bd80
+- id: E5
+  kind: analysis
+  statement: A 3 arcsec offset between intensity and velocity peaks is attributed to the tilted instrumental point spread function; averaging across loop width keeps the blueshift, so it is judged real.
+  uncertainty: Instrumental PSF effect acknowledged.
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '6'
+  quote_sha256: ea10ac5179590387fadd67df550f202c3d036d4b6f6fce0f4f5ceec5d481eb49
+- id: E6
+  kind: observation
+  statement: Density-sensitive Mg VII 280/278 ratio indicates very low electron density in the upper part of the loop.
+  uncertainty: Qualitative; no values given.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: '5'
+  quote_sha256: 89f908a3ea9a78dde08e390bc19ab8a8f22ffb65f272caa74cb2f0649d9809f4
+premises:
+- id: P1
+  statement: Previous warm-loop observations show predominantly redshifts near 1 MK, interpreted as radiatively cooling and condensing plasma.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: e4e66fd9b2a3ab08c64f7c7865e2a849123ae3d42d2fc152d820c434fedc6a6d
+- id: P2
+  statement: Warm-loop density, filling factor and temperature distribution appear consistent with impulsive heating models.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: deb31bc9e8d003688cd6655334d224e9064c23cd44029e6d7ffab1eb5bd910a6
+- id: P3
+  statement: Impulsive multi-strand heating predicts high-velocity evaporative upflows seen in hot lines such as Fe XVII, with heating in the corona and downward conduction.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4
+    fig: ''
+    eq: ''
+    page: 2, 7
+  quote_sha256: dc07a5cd6375893aa527587cb2449ca1a48587d60f5428b71b7f479889b6ba9a
+- id: P4
+  statement: Blueshifted emission at ~1 MK in loops has been argued to be among the best evidence for footpoint heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 255b413b52e856e1367b8f87287ba8717c2177b9c00057660986853085da770a
+- id: P5
+  statement: No cross-field conduction in the corona, so the problem reduces to heating of individual loops.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 3dda4b97c407965005f60df941f808cdff64fc1a3ba28f35864eaf9bb8de4886
+assumptions:
+- id: A1
+  statement: Quiet-Sun Fe VIII at the bottom 30 raster rows has zero Doppler shift and serves as wavelength reference.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 8cc0936143bc2dad8e7cb84629fee642b9298b893a5b2e6bc2863daa5b45947b
+- id: A2
+  statement: Blueshift is interpreted as plasma upflow into the loop rather than other line-shift sources.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: ae16a4d5a25645806f33d68e1341f01823119d8c02ad7fa0a1b848bf183f6965
+- id: A3
+  statement: Heating-event properties in impulsive models are ad hoc, so model flow signatures can change with event energy and duration.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 99af6024ec02243ced23dbd4b5ceacd0d3f278283c34c81c6f2aef6ed8e28ed2
+reasoning:
+- from:
+  - E1
+  - E2
+  - E4
+  - E5
+  - A1
+  - A2
+  to: C1
+  note: Persistent blueshifts at footpoints of a quiescent loop read as evaporative filling.
+- from:
+  - P1
+  - P3
+  - E1
+  - A3
+  to: C2
+  note: Impulsive coronal heating predicts redshift-dominated warm emission and upflow speed rising with T; observed blueshift with speed falling with T contradicts it.
+- from:
+  - P4
+  - E1
+  to: C3
+  note: Low-lying heating drives evaporation visible at ~1 MK, matching blueshifts.
+- from:
+  - E1
+  to: C4
+  note: Mass pumped up by spicules would also produce upflows; stated only as possibly consistent.
+predictions:
+- id: F1
+  statement: Impulsive multi-strand coronal heating predicts upflow velocity increasing with temperature and redshift-dominated emission at Fe VIII temperatures; the observed opposite trend argues against it.
+  discriminates:
+  - thermal_conduction
+  - chromospheric_evaporation
+  observable: Doppler shift versus line formation temperature in warm loops
+diagnostics:
+- id: D1
+  quantity: Doppler shift versus formation temperature at loop footpoint
+  result: blueshift 20, 13, 8, 4 km/s for Fe VIII, X, XII, XIII (decreasing with T)
+  discriminates:
+  - chromospheric_evaporation
+  - thermal_conduction
+  - mass_energy_advection
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '6'
+  quote_sha256: 66104ce206559015a50b7e19e4841365c4820fa832ef8e1cd314b544ea633659
+- id: D2
+  quantity: Mg VII 280/278 density-sensitive line ratio
+  result: low electron density in upper loop
+  discriminates: []
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: '5'
+  quote_sha256: 5b3e6d5d29bf2ff30b2873f98b66ff28c6595868f7f71766d33dfaaf4f980cd2
+limitations:
+- by: author
+  statement: Measured speeds are line-of-sight lower limits.
+- by: author
+  statement: Doppler derivation is non-trivial and non-unique; tilted PSF offsets velocity and intensity peaks.
+- by: author
+  statement: More observations and theory needed before conclusions on warm-loop heating.
+- by: author
+  statement: Apparent single loop at spectrometer resolution comprises several flux tubes; footpoints of three loops may overlap along line of sight.
+- by: extractor
+  statement: Single loop in a single raster; no statistics over multiple loops.
+- by: extractor
+  statement: Spicule and footpoint-heating alternatives are not discriminated from each other.
+missing:
+- field: simulation or model comparison computed in the paper
+  reason: not_stated
+overflow: []

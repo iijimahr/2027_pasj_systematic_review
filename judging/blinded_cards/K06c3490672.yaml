@@ -1,0 +1,262 @@
+blind_id: K06c3490672
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: sausage_wave@photosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: five photospheric solar pores in a decaying active region
+    parameters: ~5 min periods; heights ~100-500 km
+  quantitative: true
+  hedge: assert
+  statement: Solar pores guide propagating magnetoacoustic sausage-mode waves upward, with energy flux ~30 kW/m2 at ~100 km falling to ~2 kW/m2 at ~500 km, making them efficient conduits of wave energy toward the outer atmosphere.
+- id: C2
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: sausage_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: pores and surroundings
+    parameters: periods ~5 min
+  quantitative: false
+  hedge: suggest
+  statement: The detected velocity oscillations have ~5 min periods consistent with the global p-mode spectrum coupled to magnetic structures.
+- id: C3
+  process:
+  - from: sausage_wave@photosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: pores 2-4 (surface mode), pores 1 and 5 (body mode)
+    parameters: ''
+  quantitative: true
+  hedge: suggest
+  statement: Cross-sectional structuring of the energy flux reveals both surface-mode (edge-enhanced flux) and body-mode (uniform flux) sausage waves in different pores.
+- id: C4
+  process:
+  - from: sausage_wave@photosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: pores vs non-pore region
+    parameters: Ld from exponential fit of energy flux vs height
+  quantitative: true
+  hedge: assert
+  statement: Energy flux decays with height with damping length averaging ~268 km across pores, the same order as the photospheric scale height (~170 km) and far shorter than coronal damping lengths.
+- id: C5
+  process:
+  - from: sausage_wave@photosphere
+    arrow: resonant_absorption
+    to: alfven_wave@photosphere
+  - from: sausage_wave@photosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: surface-mode pores
+    parameters: Ld ~260 km (surface) vs ~282 km (body)
+  quantitative: true
+  hedge: speculate
+  statement: Surface-mode sausage waves have slightly shorter damping lengths than body modes and are hypothesised to dissipate energy more readily via magnetic twist, electric resistivity and/or resonant absorption.
+- id: C6
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: non-pore region with inclined/horizontal field
+    parameters: Ld ~210 km
+  quantitative: true
+  hedge: possible
+  statement: The non-pore region with weaker, more inclined field shows the most rapid decay (Ld ~210 km), possibly because it cannot efficiently guide magnetoacoustic waves upward.
+evidence:
+- id: E1
+  kind: observation
+  statement: Line-bisector Doppler velocities at 10-90% line depth (log tau ~ -0.33 to -3.29) show clear ~5 min oscillations; RMS velocities are <100 m/s inside pores vs ~300-500 m/s in surrounding quiet Sun.
+  uncertainty: 90 min of data (355 scans, 14.6 s cadence); single slit crossing the pores.
+- id: E2
+  kind: analysis
+  statement: Spectropolarimetric inversions of time-averaged (~2 min) Stokes I and V give height-dependent field strength, temperature and density; pores have stronger field and lower temperature; field strengths agree with space-based magnetograms.
+  uncertainty: 'Mean reduced chi2: 0.85 (I) and 1.96 (V); optical depth to geometric height conversion uncertain.'
+- id: E3
+  kind: analysis
+  statement: Sound speeds ~9 km/s away from pores and lower inside; Alfven speeds in pores ~5-30 km/s; tube speeds are higher within pore boundaries at all heights.
+  uncertainty: Derived from inversion outputs; no error bars given.
+- id: E4
+  kind: analysis
+  statement: Energy flux map (density x tube speed x mean square velocity) shows ~30 kW/m2 at ~100 km dropping to ~2 kW/m2 at ~500 km in pores; flux enhanced at pore edges for pores 2-4, central in pore 1, uniform in pore 5.
+  uncertainty: Non-pore flux may be inflated by convective overshoots rather than guided waves.
+- id: E5
+  kind: analysis
+  statement: 'Exponential fits to average energy flux vs height give damping lengths: non-pore 210 km; pores 1-5: 276, 258, 265, 256, 288 km (body-mode pores average ~282 km, surface-mode ~260 km).'
+  uncertainty: Uncertainties are standard deviations across each pore; body-mode pores have smallest spread; authors note the difference is small.
+- id: E6
+  kind: analysis
+  statement: Photospheric scale height estimated from 500 km span over 2.96 in log optical depth is ~170 km.
+  uncertainty: Single estimate.
+- id: E7
+  kind: observation
+  statement: Field inclination is nearly vertical in pores, increasingly inclined away from them, and roughly horizontal beyond 43 Mm along the slit; non-pore flux there falls more rapidly with height.
+  uncertainty: Inclination from magnetograms at 250-300 km height.
+- id: E8
+  kind: observation
+  statement: Coronal EUV loops connect to the pores, but the transition-region EUV image shows no pronounced pore structures.
+  uncertainty: Qualitative image comparison.
+premises:
+- id: P1
+  statement: Strong magnetic concentrations such as pores are ideal conduits for transporting wave energy upward.
+  source: external
+- id: P2
+  statement: Simulations predict that cooling-driven downflows in pores rebound into upward magnetoacoustic waves carrying energy into the chromosphere.
+  source: external
+- id: P3
+  statement: Earlier pore observations found sausage waves of 3-7 min periods propagating to the transition-region base, with flux ~35 kW/m2 dropping three orders of magnitude over ~800 km.
+  source: external
+- id: P4
+  statement: Surface modes appear more prevalent than body modes in pores, especially larger ones, and are expected to carry more energy flux.
+  source: external
+- id: P5
+  statement: Doppler shifts at different line-depth percentages of the Si I line map to specific optical depths.
+  source: external
+- id: P6
+  statement: Slow magnetoacoustic wave energy flux is density times group velocity times mean square velocity, with group velocity given by the tube speed in the thin flux tube approximation.
+  source: general
+- id: P7
+  statement: Coronal slow-wave damping lengths are ~3700-4800 km, while theory with classical conduction predicts longer damping lengths than observed.
+  source: external
+- id: P8
+  statement: Magnetic twist and the interplay of resistivity with resonant absorption can strongly affect the damping of surface sausage modes.
+  source: external
+assumptions:
+- id: A1
+  statement: Inversions assume LTE and vertical hydrostatic equilibrium; geometric heights derived per pixel from optical depth.
+- id: A2
+  statement: A ~2 min time-averaged inversion represents the background atmosphere.
+- id: A3
+  statement: Group velocity equals the thin-flux-tube tube speed; observed oscillations are treated as propagating slow magnetoacoustic waves.
+- id: A4
+  statement: Edge-enhanced flux across a pore indicates surface modes; uniform flux indicates body modes.
+- id: A5
+  statement: Wave energy scales with amplitude squared so energy flux decays as exp(-2h/Ld).
+- id: A6
+  statement: Stokes Q and U are neglected because pore fields are predominantly vertical.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - P1
+  - P6
+  - A1
+  - A3
+  to: C1
+  note: Bisector RMS velocities combined with inverted density and tube speed yield height-resolved energy flux concentrated in pores.
+- from:
+  - E1
+  - P3
+  to: C2
+  note: Oscillation periods of ~5 min match the p-mode spectrum.
+- from:
+  - E4
+  - P4
+  - A4
+  to: C3
+  note: Edge vs uniform flux structure interpreted as surface vs body modes.
+- from:
+  - E5
+  - E6
+  - P7
+  - A5
+  to: C4
+  note: Exponential fits give Ld comparable to the scale height, implying decay governed by stratification; contrasted with coronal values.
+- from:
+  - E5
+  - P8
+  - A4
+  to: C5
+  note: Slightly shorter Ld in surface-mode pores plus theoretical damping mechanisms suggest more ready dissipation.
+- from:
+  - E5
+  - E7
+  - E3
+  to: C6
+  note: Weaker, inclined field and lower tube speed outside pores linked to fastest flux decay.
+predictions:
+- id: F1
+  statement: Higher-resolution 2D spectropolarimetric mapping should resolve the energy structuring of pores more clearly and test surface vs body mode attribution.
+  discriminates:
+  - resonant_absorption
+  - ohmic_dissipation
+  observable: spatial energy flux distribution across pore cross-section
+- id: F2
+  statement: Measured lower-atmosphere damping lengths provide a benchmark for numerical MHD wave models.
+  discriminates:
+  - upward_propagation
+  observable: energy flux damping length vs height
+diagnostics:
+- id: D1
+  quantity: cross-sectional distribution of wave energy flux
+  result: edge-enhanced in pores 2-4 (surface mode), uniform/central in pores 1 and 5 (body mode)
+  discriminates:
+  - resonant_absorption
+- id: D2
+  quantity: energy flux damping length vs scale height
+  result: Ld ~256-288 km in pores, 210 km outside; H ~170 km
+  discriminates:
+  - upward_propagation
+  - resonant_absorption
+  - ohmic_dissipation
+limitations:
+- by: author
+  statement: Difference in damping lengths between surface and body modes is small and based on only five pores; larger statistical studies needed.
+- by: author
+  statement: Optical-to-geometric height conversion is uncertain; magneto-hydrostatic equilibrium not implemented.
+- by: author
+  statement: Non-pore energy fluxes may reflect convective overshoots rather than guided waves.
+- by: author
+  statement: Why pores 1 and 5 show body modes remains unexplained; sub-photospheric drivers need study.
+- by: extractor
+  statement: Wave mode (slow sausage) and propagation are assumed in the flux formula rather than shown by phase analysis between heights; only heights up to ~500 km are sampled.
+- by: extractor
+  statement: Decay of energy flux is not separated into dissipation vs other losses; dissipation mechanisms are hypothesised only.
+missing:
+- field: measured phase lags between heights
+  reason: not_stated
+overflow: []

@@ -1,0 +1,502 @@
+schema_version: '0.2'
+card_id: 2021MNRAS.500.4779M
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    - 3b
+    region: single open flux tube from a polar kilogauss patch (fast wind above coronal hole)
+    parameters: photospheric transverse velocity ~1 km/s rms; 1-27 Rsun
+  quantitative: true
+  hedge: assert
+  statement: Continuous Alfvenic wave generation at the photosphere reproduces the hot corona and fast solar wind simultaneously through dissipation of Alfven waves in a full 3D compressible model.
+  loc:
+    sec: Abstract; 3; 4
+    fig: 1, 2
+    eq: ''
+    page: 1, 3, 7
+  quote_sha256: 5b48103055228b3bbd32ad4ec0df65a11966c85b3b9a12ba56bb949cb7f4703c
+- id: C2
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_cascade
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_dissipation
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: solar wind acceleration region, s > 1.3 Rsun
+    parameters: field-aligned current dissipation dominant above 1.01 Rsun
+  quantitative: true
+  hedge: assert
+  statement: Alfven wave turbulence driven by counter-propagating waves is the dominant heating mechanism in the solar wind acceleration region; phase mixing contributes much less there.
+  loc:
+    sec: Abstract; 3; 4
+    fig: 4, 5, 7
+    eq: 18, 28, 29
+    page: 1, 4-7
+  quote_sha256: 08c288bbc538d4e2f2120be8fa7aacbc4dc981c61d434f085480cf8cdbaea373
+- id: C3
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: slow_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: solar wind acceleration region (s ~ 4 Rsun)
+    parameters: density fluctuations 10-20%; reflection up to 50x background
+  quantitative: true
+  hedge: suggest
+  statement: Parametric decay of outward Alfven waves generates density fluctuations and inward waves; the fluctuations raise the reflection rate up to 50 times, controlling the turbulent heating rate.
+  loc:
+    sec: 3; 4
+    fig: 2d
+    eq: ''
+    page: 3, 7
+  quote_sha256: e34246f69e9993bb52cb6768c2637a3e0e535dc10bdd0af3bb176447b783a186
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere and lower transition region, s < 1.03 Rsun
+    parameters: Q_perp ~ Q_par below 1.005 Rsun
+  quantitative: true
+  hedge: suggest
+  statement: Below the lower transition region, shock heating is also important, as dissipation of perpendicular current and vorticity is comparable to field-aligned dissipation.
+  loc:
+    sec: Abstract; 3; 4
+    fig: '4'
+    eq: '19'
+    page: 1, 5, 7
+  quote_sha256: bc74e61444795217cc3003af7144ea1308386f736873291a78b0e21d1ff059ae
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_cascade
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: chromosphere / lower transition region, s < 1.02 Rsun
+    parameters: growth rates gamma_PM ~ gamma_AT
+  quantitative: true
+  hedge: suggest
+  statement: In the chromosphere and lower transition region, phase mixing and Alfven turbulence contribute comparably to cascading, so these layers cannot be described by Alfven turbulence alone; cascade likely contributes to chromospheric heating.
+  loc:
+    sec: 3; 4
+    fig: 5a, 7
+    eq: 28, 29
+    page: 6-7
+  quote_sha256: f9663d154e0b98a3b2736673c9fe027ce49c94ad58b5df315a1a30a8faba5041
+- id: C6
+  process:
+  - from: alfven_wave@transition_region
+    arrow: ohmic_dissipation
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: upper transition region, 1.03-1.3 Rsun
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: The upper transition region is heated by decay of turbulent structure formed below, not by active turbulent cascade or phase mixing; this heating is likely overestimated by numerical diffusion.
+  loc:
+    sec: 3; 4
+    fig: 5b, 5c
+    eq: ''
+    page: 6-7
+  quote_sha256: 1e70ed1a41feb08272c2809f0b2a29d80af250ced216d70c53ba9d645977a4be
+- id: C7
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: lower and upper transition region
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Conduction acts as a heating term in the lower transition region (balanced by radiation), while in the upper transition region conductive loss balances mechanical heating; above 1.3 Rsun plasma cools adiabatically.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: c2cace27458935d9eefc0aec4f00791768ba2aadb174694e12e079784e83d718
+- id: C8
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - 3b
+    region: open flux tube, fast wind
+    parameters: mass loss 2.4e-14 Msun/yr; 530 km/s at 27 Rsun
+  quantitative: true
+  hedge: assert
+  statement: Including the transition region and lower atmosphere allows the solar mass loss rate to be derived self-consistently, giving a typical value of 2.4e-14 Msun/yr.
+  loc:
+    sec: Abstract; 3; 4
+    fig: '2'
+    eq: ''
+    page: 1, 3, 7
+  quote_sha256: a000665ce2e99e8665bcd2cf08e161ffbc4693ddeaf016028a6fb82f61c37e68
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Quasi-steady state: wind exceeds sound (Alfven) speed at 3.3 (16.2) Rsun and reaches 530 km/s at 27 Rsun; maximum temperature 1.3 MK at 5.3 Rsun; mass loss 2.4e-14 Msun/yr.'
+  uncertainty: averaged over cross-section and 125 min; single flux tube; periodic lateral boundaries
+  loc:
+    sec: '3'
+    fig: 1, 2
+    eq: ''
+    page: '3'
+  quote_sha256: 069111ba2d7976011d8605ab3c414ed4b6ae85bf936fe143b5081a2ec0babe50
+- id: E2
+  kind: simulation
+  statement: Transverse velocity rms rises from 3 to 180 km/s at 5.3 Rsun then decreases; velocity and magnetic fluctuations are in equipartition above 1.03 Rsun, violated below due to non-WKB effects.
+  uncertainty: time and cross-section averages
+  loc:
+    sec: '3'
+    fig: 2c
+    eq: ''
+    page: '3'
+  quote_sha256: 6651c30309bd1d7e7ee35d39cf6b612bc6b73ce0f6fe28c4832e026e2a5abe41
+- id: E3
+  kind: simulation
+  statement: Density fluctuations of 10-20% appear near 4 Rsun; estimated reflection rate due to them up to 50 times that from the smooth Alfven-speed gradient; amplitude consistent with radio scintillation.
+  uncertainty: reflection rate estimated with an analytic formulation
+  loc:
+    sec: '3'
+    fig: 2d
+    eq: ''
+    page: '3'
+  quote_sha256: 455c96e24ce3d38d1dc0fda2553d14367734cc64875df82574671b06f0b11d54
+- id: E4
+  kind: analysis
+  statement: Hyperdiffusive numerical dissipation splits heating into field-aligned (Q_par) and perpendicular (Q_perp) parts; Q_par dominates above 1.01 Rsun and Q_par+Q_perp matches total heating within factor 2 there; below 1.005 Rsun Q_perp ~ Q_par but their sum is ~4 times below total.
+  uncertainty: factor 2 agreement above 1.01 Rsun; factor ~4 deficit below, attributed to WENO/minmod switching
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: 15-19
+    page: 4-5
+  quote_sha256: aa8a47da8eb4a3e6a32b5da8c4fa7e5eedce8923b493daa406c0b7d618911b64
+- id: E5
+  kind: analysis
+  statement: Elsasser spectra at 5 Rsun show the inward spectrum much flatter than the outward one, consistent with imbalanced turbulence; at 1.005 Rsun the two spectra are similar.
+  uncertainty: spectra at four heights only
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: 20, 21
+    page: 5-6
+  quote_sha256: 3532a4f2bb0619ad5caad4907c854a7d3035f6ef8c4baeb5401413d6d78a9bc0
+- id: E6
+  kind: analysis
+  statement: Energy-containing scale 0.5-0.9 of box width; Alfven timescale comparable to or shorter than nonlinear time, 50 times shorter at the transition region; alignment angle sine 0.5-0.7 throughout.
+  uncertainty: approximate quenching factor and timescale estimates
+  loc:
+    sec: '3'
+    fig: '6'
+    eq: 22-25
+    page: 5-6
+  quote_sha256: f641393912babd2af11aab072e08497ee7ad20219ef816b891b56ce3a5e8fd2b
+- id: E7
+  kind: analysis
+  statement: Growth rates of phase mixing and Alfven turbulence are comparable below 1.02 Rsun; turbulence dominates above; phase mixing becomes efficient near 4 Rsun but remains much smaller.
+  uncertainty: rough growth-rate estimates
+  loc:
+    sec: '3'
+    fig: '7'
+    eq: 28, 29
+    page: '6'
+  quote_sha256: bde259cb5d320b1a782d35219e34e60506810f8cf24474d9b10c0c072657ae99
+- id: E8
+  kind: simulation
+  statement: 'Cooling budget: radiation dominates below 1.01 Rsun; in 1.01-1.03 Rsun radiation cools while conduction heats; in 1.03-1.3 Rsun conduction loss balances mechanical heating; above 1.3 Rsun adiabatic cooling.'
+  uncertainty: assumes statistical energy balance in quasi-steady state; averaged over 125 min
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: 9a8518dd57c744bf8be536c5c016d49dfc1e316a4f6aa5cc1d1a7329585fd40d
+premises:
+- id: P1
+  statement: Photospheric convection is the energy source of the corona and wind; Alfven waves can reach the corona because slow waves dissipate in the chromosphere and fast waves refract.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 8854ee4e67fecf6195203e9bff1bf15b46254c398071184a159b4ea3a91c61ad
+- id: P2
+  statement: 'Competing Alfven damping mechanisms: shock steepening, phase mixing in inhomogeneous Alfven speed, and turbulence from counter-propagating waves; the dominant one is not known.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 42650e85541652e72abf92d1b98472c88a0d9b696628f60f65d6d3faa0c8c768
+- id: P3
+  statement: Earlier 1D and 2D models produced the corona and wind by wave injection but neglected or simplified turbulence.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 67922c0cb751049cc8b4085f6e0bd6389e56d5b47b946bcf6145d992be2cdd0c
+- id: P4
+  statement: Phenomenological turbulent heating rate scales with Elsasser amplitudes over the energy-containing scale, quenched when Alfven time is shorter than nonlinear time.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 22, 24
+    page: 5-6
+  quote_sha256: a4d6c2b23786f6ff603b9feef3a2bf2f0f0d6c020126785e667fd6c1cb1b373b
+- id: P5
+  statement: Parametric decay of Alfven waves generates density fluctuations and inward waves, as found in earlier wind simulations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 4c38bf20cbab9f79483c0149880f7e64908048a26a0b45702c62670f6c409a87
+assumptions:
+- id: A1
+  statement: Single slender super-radially expanding flux tube (6 Mm wide, 1-27 Rsun) with periodic lateral boundaries and fixed bottom field; initial potential field from 1800 G patch, mean 6 G.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 7-9, 14
+    page: 2-3
+  quote_sha256: 190611395f8b8da72802d127f60e81ae869600b9cf547142adc8ac1000b46cb6
+- id: A2
+  statement: No explicit dissipation; all heating from numerical dissipation, which behaves as hyperdiffusion calibrated by test runs.
+  loc:
+    sec: 2; 3; Appendix
+    fig: ''
+    eq: 17, A3, A4
+    page: 2, 4, 9
+  quote_sha256: d122c3cc52ef6a74b9c3b8bbccffafc7d22fd12a704313792899e450c79d7794
+- id: A3
+  statement: Waves driven by a localized translational volume force with white-noise spectrum 1e-3 to 2e-2 Hz, tuned to ~1 km/s rms photospheric transverse velocity; no convection zone or torsional motions.
+  loc:
+    sec: 2; 4
+    fig: ''
+    eq: '13'
+    page: 2, 8
+  quote_sha256: 3c6fdb96f3d46541fcc0fb7bb0aef02695fe750c7e2e7207237bc9c9eaea1199
+- id: A4
+  statement: Spitzer conduction with quenching above 5 Rsun to mimic collisionless effects; combined optically thick/thin radiative cooling with height-dependent optical depth.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 10-12
+    page: '2'
+  quote_sha256: 5274ef21866af4f281ae8be2c65276ce667f12b7bdfeebb55add7becef589721
+- id: A5
+  statement: Field-aligned current/vorticity dissipation is read as turbulence/phase mixing and perpendicular dissipation as including shocks.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 18, 19
+    page: '5'
+  quote_sha256: 00d7c7ea715c6e01ac713cc435f6cbb5453cc89249b041f29fc18219bf458c66
+reasoning:
+- from:
+  - P1
+  - A1
+  - A3
+  - E1
+  - E2
+  - E8
+  to: C1
+  note: Wave injection alone yields 1.3 MK and 530 km/s fast wind in quasi-steady balance.
+- from:
+  - E4
+  - E5
+  - E6
+  - E7
+  - A2
+  - A5
+  to: C2
+  note: Q_par dominance, imbalanced Elsasser spectra and growth rates point to counter-propagating-wave turbulence above 1.3 Rsun.
+- from:
+  - E3
+  - P5
+  - E6
+  to: C3
+  note: Density fluctuations from parametric decay boost reflection, supplying inward waves needed for turbulence.
+- from:
+  - E4
+  - A5
+  to: C4
+  note: Q_perp comparable to Q_par in lowest layer implies shock heating, with reduced reliability.
+- from:
+  - E5
+  - E7
+  to: C5
+  note: Similar Elsasser spectra and comparable growth rates in chromosphere.
+- from:
+  - E5
+  - E7
+  - A2
+  to: C6
+  note: Outward spectrum decays without cascade in upper TR; numerical diffusion dominates.
+- from:
+  - E8
+  to: C7
+  note: Cooling-term budget by height.
+- from:
+  - E1
+  - A1
+  to: C8
+  note: Mass flux emerges self-consistently because the chromosphere is included.
+predictions:
+- id: F1
+  statement: Higher spatial resolution would reduce upper-TR heating, possibly down to shock heating level, and may raise the Poynting flux into the corona, making the wind hotter, heavier and slower (speculated).
+  discriminates:
+  - turbulent_dissipation
+  - shock_dissipation
+  observable: resolution dependence of heating rate and wind properties
+- id: F2
+  statement: 1D, 2D and 3D models may show different dependences of mass flux on photospheric velocity amplitude or field structure.
+  discriminates:
+  - turbulent_dissipation
+  - shock_dissipation
+  observable: mass loss rate vs photospheric velocity fluctuation
+- id: F3
+  statement: Model results are to be compared with near-Sun in-situ probe observations in future.
+  discriminates:
+  - turbulent_cascade
+  observable: in-situ wind and fluctuation properties near the Sun
+diagnostics:
+- id: D1
+  quantity: Elsasser spectra imbalance (E- flatter than E+)
+  result: imbalanced turbulence in wind; balanced in chromosphere
+  discriminates:
+  - turbulent_cascade
+  - phase_mixing
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: '21'
+    page: '5'
+  quote_sha256: 3058048fe0f5ccb48a9c1c8a3b65267f4ef32ac3870dbcd0e15f5af1045839ff
+- id: D2
+  quantity: fractional density fluctuation
+  result: 10-20% near 4 Rsun, consistent with radio scintillation
+  discriminates:
+  - parametric_decay_instability
+  loc:
+    sec: '3'
+    fig: 2d
+    eq: ''
+    page: '3'
+  quote_sha256: 0e456ec0fcce483f8150e589fc95cf81f5c2841073a45c125e685e721f243746
+- id: D3
+  quantity: alignment angle between counter-propagating Elsasser fields
+  result: sine 0.5-0.7, larger than reduced-MHD results, attributed to scattering by density fluctuations
+  discriminates:
+  - turbulent_cascade
+  loc:
+    sec: '3'
+    fig: 6c
+    eq: '25'
+    page: '6'
+  quote_sha256: 9ab8f030afe28d7f83c49962922ccc7c10b37401de161f93aa702b14b4810735
+- id: D4
+  quantity: velocity-magnetic fluctuation equipartition (Alfvenicity)
+  result: equipartition above 1.03 Rsun; violated below
+  discriminates: []
+  loc:
+    sec: '3'
+    fig: 2c
+    eq: ''
+    page: '3'
+  quote_sha256: c92228697ab6c6cf436894b3b1447f90419ba8225dfe7cfe07503a3962223cf1
+limitations:
+- by: author
+  statement: Single flux tube with periodic boundaries excludes dissipation between tubes and reconnection with neighbouring or emerging flux.
+- by: author
+  statement: No convection zone; artificial translational forcing ignores torsional motions; field structure fixed by bottom boundary and potential initial field.
+- by: author
+  statement: Only fast wind over polar region; slow wind not addressed.
+- by: author
+  statement: 'Insufficient resolution: numerical dissipation overestimated, upper-TR heating unreliable; lower-layer heating decomposition off by ~4.'
+- by: author
+  statement: Why 1D/2D/3D give similar mass flux despite different mechanisms is unresolved.
+- by: extractor
+  statement: Mechanism attribution relies on splitting numerical hyperdiffusion into field-aligned and perpendicular parts; shocks and phase mixing are not separately isolated.
+missing: []
+overflow: []

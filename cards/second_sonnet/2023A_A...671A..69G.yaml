@@ -1,0 +1,296 @@
+schema_version: '0.2'
+card_id: 2023A&A...671A..69G
+variant: heavy
+paper_type:
+- observation
+- simulation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: sausage_wave@chromosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: plage / enhanced network, small bright features about the beam size at mm continuum formation heights (about 1250-1560 km in simulation)
+    parameters: ALMA Band 3 and 6; 193 and 293 observed features
+  quantitative: true
+  hedge: suggest
+  statement: Temperature and size of small bright magnetic features oscillate predominantly in anti-phase, suggesting compressible fast-sausage modes; horizontal velocity oscillations may be kink waves.
+  loc:
+    sec: 4.4, 5
+    fig: Fig. 10
+    eq: ''
+    page: 10-11
+  quote_sha256: 3881b0e4ff6ba5b832a833da48228ee96779fd5ff17a6de13bc9dac7bc158fab
+- id: C2
+  process:
+  - from: sausage_wave@chromosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: same
+    parameters: energy flux 453-1838 W m-2 (Band 3), 3640-5485 W m-2 (Band 6)
+  quantitative: true
+  hedge: suggest
+  statement: First estimate of fast-sausage wave energy flux at ALMA chromospheric heights; it is larger in Band 6 (lower) than Band 3 (higher), a slope of about 12 W m-2 km-1 in the observations.
+  loc:
+    sec: 4.5, 5
+    fig: Table 3
+    eq: Eq. 1
+    page: 10-12
+  quote_sha256: 458f7c7880eeae88852a9add13ae302d5d8183bea3d6cbfa9561c64e85e72cad
+- id: C3
+  process:
+  - from: sausage_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere between Band 6 and Band 3 formation heights
+    parameters: non-simultaneous bands
+  quantitative: true
+  hedge: possible
+  statement: The decrease of wave energy flux with height could suggest damping and wave heating, but non-simultaneous bands and absent propagation statistics prevent a firm conclusion; the mechanism is unidentified.
+  loc:
+    sec: Abstract; 5
+    fig: ''
+    eq: ''
+    page: 1, 11-12
+  quote_sha256: 6541fb7c9f3ab20f44fc59eeda5dcd1d3c3e371f5270054bbb656c36da8ae545
+- id: C4
+  process:
+  - from: sausage_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: radiative losses 1000-10000 W m-2
+  quantitative: true
+  hedge: suggest
+  statement: Against chromospheric radiative losses, these waves alone are unlikely to balance the chromospheric energy budget, though they may contribute as one of many wave modes.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: b6daff384ee4529895793e8f3f45abfbbbc8fe9b38d8aa9653696e71f1ea3802
+- id: C5
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: same features
+    parameters: mean velocity amplitude 2.1-5.0 km/s, periods 37-78 s
+  quantitative: true
+  hedge: speculate
+  statement: Horizontal velocity oscillations of the features may be transverse kink waves; periods and amplitudes lie within ranges reported for spicules, bright points, mottles and fibrils.
+  loc:
+    sec: '5'
+    fig: Table 1, 2
+    eq: ''
+    page: '11'
+  quote_sha256: 17d91253dc4439b28e55cdf86a52decbc4c2e9f60da4c04fa3057374417a2cfd
+evidence:
+- id: E1
+  kind: observation
+  statement: Full-band millimeter brightness temperature time series (2 s cadence, 35-45 min) of a plage region in two bands, with beams of about 2.2x1.7 and 0.84x0.67 arcsec; 193 and 293 oscillating bright features identified automatically.
+  uncertainty: Method underestimates feature size by about 20%; bands are not simultaneous.
+  loc:
+    sec: 2.1, 3, 4.1
+    fig: Fig. 1, Table 1
+    eq: ''
+    page: 2-8
+  quote_sha256: 58dd0da88f09bb3cd58d089ca9184ffd68ee49cbeed50a0e9a7bdac19ee01dff
+- id: E2
+  kind: simulation
+  statement: Synthetic mm maps from a 3D radiation MHD simulation (upper convection zone to corona), at original and ALMA-degraded resolution, yield 24-392 features and similar periods and anti-phase behaviour.
+  uncertainty: Degraded simulation assumes perfect Fourier-space sampling; feature densities differ from observations by a factor 2-3.
+  loc:
+    sec: 2.2, 4
+    fig: Fig. 2, Table 1
+    eq: ''
+    page: 4-9
+  quote_sha256: 2fe4a4933cf5aacfa1aaafd440f79a6159b2e7e1957b43b57405bf10b573cebe
+- id: E3
+  kind: analysis
+  statement: Wavelet analysis gives mean periods 30-99 s for temperature, 37-92 s for size, 37-78 s for velocity; Band 6 periods shorter and oscillations above 100 s absent there.
+  uncertainty: Standard deviations 8-41 s per Table 2.
+  loc:
+    sec: '4.3'
+    fig: Table 2, Fig. 9
+    eq: ''
+    page: 8-10
+  quote_sha256: 0f868a9a8d0eb5e1a024281007f9e48fdcf9d9e773eb191c246ac4bf3ef290af
+- id: E4
+  kind: analysis
+  statement: 'Sausage-mode energy flux from filling factor, radial velocity, phase speed and simulation density: 1838 +/- 429 (Band 3) and 5341 +/- 1448 W m-2 (Band 6) in observations.'
+  uncertainty: Densities taken from simulation; non-unity filling factor and size underestimate may change flux by a factor of order sqrt(2).
+  loc:
+    sec: '4.5'
+    fig: Table 3
+    eq: Eq. 1-4
+    page: 10-11
+  quote_sha256: afa90aa96dd17fe08b5530d5680c5b9b10feb8468999bee87bb5a836bded2762
+premises:
+- id: P1
+  statement: Compressible MHD modes alter density; slow sausage modes show in-phase and fast sausage modes anti-phase relation between cross-sectional area and intensity.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 298d118607e4c7a46cf731bf9f52da3b378ff008e9f5b5071fe2244110765b4e
+- id: P2
+  statement: Mm continuum is thermal bremsstrahlung, so brightness temperature tracks the gas temperature of the formation layer; radiation forms higher inside magnetic features.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 4.2
+    fig: ''
+    eq: ''
+    page: 2, 8
+  quote_sha256: 908bc94918cf3f662457521b068a2e692140e19889518e69d70a97d988287461
+- id: P3
+  statement: Time-averaged wave energy flux through a flux tube is given by a filling-factor formula in density, radial velocity and phase speed.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.5'
+    fig: ''
+    eq: Eq. 1
+    page: '10'
+  quote_sha256: 6bb79bf07e7ed4b8df055873fb3c94c85a92559b173db9f8e530cb045d2907c5
+- id: P4
+  statement: Chromospheric radiative losses are 1000-10000 W m-2.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: e64f8f9ce2dfd69a7f2c6d1374756dad11c42247014d808894b0f0c6f5103653
+assumptions:
+- id: A1
+  statement: Identified small-scale waves are typical at each band and propagate upward through the chromosphere.
+  loc:
+    sec: Abstract
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 46e6c8a864fe42c75eca10774a5e281d7ab938dd503bcf1daf45f296682a8a67
+- id: A2
+  statement: Mass density outside the features is taken from the simulation, not measured.
+  loc:
+    sec: '4.5'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: af7d4efb3296067b8e98ac9f4fb6fa1a51530caed6f9ba7f708454bd8b0a93ff
+- id: A3
+  statement: Features are magnetic flux tube cross sections, supported by magnetic topology of the plage data and by simulation.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 449305c5695744e86eba6826d0fc5008e1f1cb8ada68396e8faa36ace00e8741
+reasoning:
+- from:
+  - P1
+  - E1
+  - E3
+  - E2
+  to: C1
+  note: anti-phase of temperature and size, plus large area perturbations, indicates fast sausage
+- from:
+  - P3
+  - E4
+  - A2
+  to: C2
+  note: energy flux computed per band with Eq. 1
+- from:
+  - E4
+  - A1
+  to: C3
+  note: flux drop with height read as possible damping, with strong caveats
+- from:
+  - P4
+  - E4
+  to: C4
+  note: fluxes compared with radiative losses
+- from:
+  - E3
+  - E1
+  to: C5
+  note: velocity periods and amplitudes agree with known kink-wave ranges
+predictions:
+- id: F1
+  statement: Simultaneous observations of the same target in two ALMA bands would show whether energy flux of the same features decreases with height.
+  discriminates:
+  - upward_propagation
+  - turbulent_dissipation
+  observable: Energy flux of identical features in Band 3 versus Band 6 with propagation statistics
+diagnostics:
+- id: D1
+  quantity: phase difference between temperature and size oscillations
+  result: predominantly anti-phase in observations; small in-phase bump
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '4.4'
+    fig: Fig. 10
+    eq: ''
+    page: '10'
+  quote_sha256: 820990580d13235e77a10a4c3a87c57b641e377c67f2251c02e2465fd7baa29e
+- id: D2
+  quantity: oscillation period distributions in two bands
+  result: periods above 100 s present in Band 3 but absent in Band 6
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '5'
+    fig: Fig. 9
+    eq: ''
+    page: '11'
+  quote_sha256: 2fd036b36523c3e791786d837a0ab9154c2784080be645df50d93575348a15fc
+limitations:
+- by: author
+  statement: Band 3 and Band 6 data not simultaneous, so no strong conclusion on flux decrease or damping.
+- by: author
+  statement: Wave propagation cannot be measured directly; fast-sausage classification is tentative; density from simulation.
+- by: author
+  statement: No direct observational evidence of dissipation of high-frequency wave energy has been found to date; candidate mechanisms act below current resolution.
+- by: author
+  statement: Comparison of ALMA formation heights with other diagnostics is lacking, so energy differences with other studies may reflect height offsets.
+missing:
+- field: predictions (quantitative)
+  reason: not_stated
+- field: corona / solar wind
+  reason: not_stated
+overflow: []

@@ -1,0 +1,261 @@
+blind_id: K7876871917
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: open (coronal hole, streamer-edge) and closed (loop) field lines
+    parameters: injection at supergranular scale 35000 km, dv = 7-10 km/s, T* = 600 s
+  quantitative: true
+  hedge: suggest
+  statement: If turbulence dominates coronal heating and wind acceleration, a ponderomotive force arises in the chromosphere and transition region, peaking at the TR and exceeding gravity, strong enough to create a low-FIP bias.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: open and closed field
+    parameters: injection at granular scale 3500 km, dv = 3 km/s
+  quantitative: true
+  hedge: suggest
+  statement: If energy is injected at granular scales, the ponderomotive acceleration falls below gravity and seems too weak to explain observed low-FIP bias, even though turbulent heating still suffices for the wind.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal holes and loops
+    parameters: dv = 7 km/s, T* = 600 s, L_inj = 35000 km
+  quantitative: true
+  hedge: assert
+  statement: Reflection on background gradients creates counter-propagating Alfven waves whose nonlinear interaction cascades to small scales and dissipates; dv = 7 km/s gives heating close to 1e5 erg/cm2/s, the minimum to power the wind, in coronal holes.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: polar coronal hole vs streamer-edge open field vs loops
+    parameters: cases A and B
+  quantitative: true
+  hedge: suggest
+  statement: Total turbulent heating increases from polar coronal hole to slow, denser wind near the streamer to coronal loops; increased low-coronal heating is one explanation for the denser slow wind originating close to loops.
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: open field along streamer (slow wind) vs closed loops
+    parameters: cases A, B
+  quantitative: true
+  hedge: suggest
+  statement: 'Low-FIP bias is not exclusive to coronal loops: open field near the streamer gives significant bias, and no loop resonances are needed, which questions the necessity of interchange reconnection to explain slow-wind composition.'
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@solar_wind
+  stated: inferred
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: slow solar wind source
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Interchange reconnection releasing loop plasma onto open field is not required to produce slow-wind low-FIP composition, since open-field turbulence alone can fractionate.
+- id: C7
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: all profiles
+    parameters: turbulent velocity v_T
+  quantitative: true
+  hedge: assert
+  statement: 'The turbulent velocity v_T from dissipation-range fluctuations controls fractionation: it must be large enough to prevent gravitational settling, but too large a value kills the low-FIP bias; careful turbulence treatment is needed.'
+evidence:
+- id: E1
+  kind: simulation
+  statement: Global 2.5D MHD wind model with dipole 5 G and uniform heating flux 1e5 erg/cm2/s, from photosphere to 20 Rsun; TR near 1.003 Rsun (2000 km) in coronal holes, up to 1.007 Rsun in streamer core.
+  uncertainty: Single run; prescribed heating function.
+- id: E2
+  kind: simulation
+  statement: 'Shell-model runs (12 cases, 4 geometries x 3 parameter sets): integrated heating e.g. CH1 0.84, CH2 1.8, LO1 20, LO2 10 (1e5 cgs) for case A; work on the wind 0.49-1.0 for open cases A.'
+  uncertainty: Time average over 150000-200000 s, pseudo-steady state.
+- id: E3
+  kind: simulation
+  statement: In coronal holes turbulence is balanced (z+ ~ z-) below the TR and imbalanced above; spectra near -5/3 with inward component flattening to ~-1 higher up; loops have both populations everywhere.
+  uncertainty: Reduced incompressible model.
+- id: E4
+  kind: simulation
+  statement: Phenomenological heating formula generally overestimates the true shell-model heating, except near the TR; reasonable in imbalanced open-wind regions.
+  uncertainty: ''
+- id: E5
+  kind: simulation
+  statement: Ponderomotive acceleration peaks near the TR, its peak growing with TR height; exceeds solar gravity (~2e4 cm/s2) for most cases A and B, falls below for cases C.
+  uncertainty: ''
+- id: E6
+  kind: analysis
+  statement: With constant v_T = 15 km/s, Fe, Mg, Si show low-FIP bias up to a factor 10 or more (smallest loop) in cases A and B; CH2 higher than CH1 and LO1; cases C show no clear bias. With v_T from eq. 14 (8, 12, 5 km/s), A slightly enhanced, B quenched, C starts showing enrichment.
+  uncertainty: Depends strongly on v_T choice.
+premises:
+- id: P1
+  statement: 'FIP effect: low-FIP elements enriched in corona and slow wind relative to photosphere; bias is mass independent and slow wind shows bias close to coronal loops.'
+  source: external
+- id: P2
+  statement: Ponderomotive force from Alfven waves at the top of the chromosphere is a current explanation of FIP fractionation.
+  source: external
+- id: P3
+  statement: Turbulence is likely a fundamental ingredient of coronal heating and solar wind acceleration.
+  source: external
+- id: P4
+  statement: Counter-propagating Alfven waves arise in loops from footpoint driving at both ends and in open field from reflection on gradients or compressible instabilities.
+  source: external
+- id: P5
+  statement: The slow wind's low-FIP bias is often taken as proof of origin in loops via exchange/reconnection in the low corona.
+  source: external
+- id: P6
+  statement: Analytic fractionation formula relating density ratio of species between chromosphere and corona to ponderomotive acceleration, ionization fraction, collision frequencies and a mass-independent turbulent velocity.
+  source: external
+assumptions:
+- id: A1
+  statement: Reduced incompressible Alfven-wave shell model; magnetoacoustic modes, PDI, steepening and shocks neglected.
+- id: A2
+  statement: Background profiles are fixed from a single global MHD run with uniform prescribed heating; not self-consistent with shell-model heating.
+- id: A3
+  statement: Transverse velocity forced at ~100 km above photosphere over three shells with random phases, correlation time 600 s; partially reflective lower boundary.
+- id: A4
+  statement: Proton drag, collisions and turbulent mixing exactly compensate gravity in the chromosphere (fractionation model).
+- id: A5
+  statement: Ion cyclotron frequency much larger than wave frequency, making the ponderomotive force mass independent.
+- id: A6
+  statement: Fractionation integrated between 700 km and 7000 km with ionization from Saha equilibrium and an atomic database.
+reasoning:
+- from:
+  - P2
+  - P6
+  - E5
+  - E6
+  - A1
+  - A3
+  - A5
+  to: C1
+  note: Shell-model wave fields give ponderomotive acceleration above gravity at TR; inserted in fractionation formula gives low-FIP bias comparable with observations.
+- from:
+  - E5
+  - E6
+  to: C2
+  note: Granular-scale injection gives weaker gradients and no clear bias.
+- from:
+  - P3
+  - P4
+  - E2
+  - E3
+  - A1
+  to: C3
+  note: Shell model reproduces cascade and dissipation; heating matched to wind requirement.
+- from:
+  - E2
+  - A2
+  to: C4
+  note: Heating ordering across geometries.
+- from:
+  - P1
+  - P5
+  - E6
+  to: C5
+  note: Open streamer-edge field shows bias similar to loops without resonances.
+- from:
+  - C5
+  - P5
+  to: C6
+  note: Composition does not require loop origin via interchange reconnection.
+- from:
+  - E6
+  - P6
+  to: C7
+  note: Sensitivity of bias to v_T choice.
+predictions:
+- id: F1
+  statement: The amplitude of the ponderomotive force (via observed FIP bias) could constrain the turbulence injection scale of solar wind turbulence models.
+  discriminates:
+  - wave_pressure
+  - turbulent_cascade
+  observable: low-FIP bias in slow wind and loops
+- id: F2
+  statement: Open-field slow wind near streamers can show low-FIP bias without a closed-loop origin.
+  discriminates:
+  - interchange_reconnection
+  - wave_pressure
+  observable: FIP bias of open-field slow wind sources
+diagnostics:
+- id: D1
+  quantity: low-FIP bias (Fe, Mg, Si relative to O)
+  result: up to factor 10 or more in cases A/B; none clear in C; open streamer-edge CH2 higher than CH1 and LO1
+  discriminates:
+  - wave_pressure
+  - interchange_reconnection
+- id: D2
+  quantity: turbulence imbalance z+/z- and spectral slopes
+  result: balanced below TR, imbalanced above in coronal holes; -5/3 and ~-1 slopes
+  discriminates:
+  - wave_reflection
+  - turbulent_cascade
+limitations:
+- by: author
+  statement: 'Lacks self-consistency: shell-model heating much larger in loops than in coronal holes while MHD background heating is homogeneous.'
+- by: author
+  statement: Reduced MHD assumptions (small gradients) not verified in upper chromosphere and TR; compressible couplings, PDI, shocks excluded.
+- by: author
+  statement: Chromosphere modelling very simple; balance of drag, collisions and mixing hard to estimate; shocks and compressible fluctuations not included.
+- by: author
+  statement: Loop resonances triggered by reconnection not reproduced; relative importance of triggers needs further study.
+- by: extractor
+  statement: FIP bias results strongly depend on the chosen turbulent velocity; no direct comparison with specific observations beyond order of magnitude.
+missing: []
+overflow: []

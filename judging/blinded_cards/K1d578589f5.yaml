@@ -1,0 +1,251 @@
+blind_id: K1d578589f5
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: magnetic flux tube (bright point) from photosphere to low chromosphere, beta > 1
+    parameters: uniform torsional, Archimedean and logarithmic spiral drivers; period 240 s; amplitude 10 m/s; 1200 G footpoint
+  quantitative: true
+  hedge: assert
+  statement: Photospheric torsional (vortex/spiral) motions at a flux-tube footpoint excite mainly Alfven waves, which carry up to about 60% of the wave energy flux upward.
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: flux tube, photosphere to low chromosphere
+    parameters: horizontal Gaussian driver mimicking granular buffeting, 240 s
+  quantitative: true
+  hedge: assert
+  statement: A horizontal footpoint driver (granular buffeting) mainly excites the slow kink mode, carrying about 60% of the energy flux, the rest in the parallel component.
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: sausage_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: flux tube, photosphere to low chromosphere
+    parameters: vertical Gaussian driver mimicking granular buffeting / global oscillations, 240 s
+  quantitative: true
+  hedge: assert
+  statement: A vertical footpoint driver mainly excites the fast sausage mode, with 79.3% of the energy flux in the parallel component and 12.5% in the perpendicular component.
+- id: C4
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    region: flux tube footpoint
+    parameters: uniform torsional vs Archimedean vs logarithmic spiral; fixed expansion parameters
+  quantitative: true
+  hedge: suggest
+  statement: The type of spiral driver has minimal impact on the partition of energy flux among wave modes; the logarithmic spiral excites slightly more slow kink and sausage flux.
+- id: C5
+  process:
+  - from: alfven_wave@photosphere
+    arrow: mode_conversion
+    to: kink_wave@photosphere
+  - from: kink_wave@photosphere
+    arrow: mode_conversion
+    to: sausage_wave@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: flux tube interior where Alfven speed is higher
+    parameters: beta > 1, stratified non-uniform field
+  quantitative: false
+  hedge: suggest
+  statement: Weak secondary perturbations (e.g. slow-speed signals with torsional/horizontal drivers, slow kink with torsional drivers) are attributed to mode coupling in the inhomogeneous stratified plasma.
+- id: C6
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: small-scale magnetic structures, quiet Sun
+    parameters: torsional motions assumed potentially ubiquitous
+  quantitative: false
+  hedge: possible
+  statement: Because torsional photospheric motions may be ubiquitous, they have potential for large amounts of Alfven wave excitation in small-scale magnetic structures.
+- id: C7
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@photosphere
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: sausage_wave@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: flux surfaces of radius 156, 468, 936 km
+    parameters: dependence on flux-surface radius
+  quantitative: true
+  hedge: suggest
+  statement: Near the tube axis torsional drivers put less flux into the azimuthal (Alfven) component and more evenly into kink and sausage modes; at larger radii the parallel (sausage) component dominates the perpendicular (kink).
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Horizontal driver: 60% of energy flux in perpendicular component (slow kink), remainder in parallel; perpendicular velocity about 2 times the parallel; azimuthal an order of magnitude smaller.'
+  uncertainty: Mode attribution approximate because of coupling and non-uniform field.
+- id: E2
+  kind: simulation
+  statement: 'Vertical driver: 79.3% of energy flux in parallel component (fast sausage), 12.5% perpendicular; parallel velocity about 20 times perpendicular; a rapidly spatially damped mode attributed to tube expansion.'
+  uncertainty: Single period and amplitude.
+- id: E3
+  kind: simulation
+  statement: 'All torsional drivers: most perturbation in azimuthal velocity, other components an order of magnitude smaller; up to 60% of energy flux in azimuthal component (Alfven).'
+  uncertainty: Available-flux estimate (energy density times speed) used rather than true flux.
+- id: E4
+  kind: simulation
+  statement: 'Flux partition varies with flux-surface radius (156, 468, 936 km): less azimuthal flux near axis; parallel component dominates perpendicular at larger radii.'
+  uncertainty: Three radii only.
+- id: E5
+  kind: analysis
+  statement: Analytic slow-mode cutoff computed over the domain would prevent a 240 s slow mode from propagating in most of the domain, yet propagating modes are seen.
+  uncertainty: Analytic theory does not satisfactorily describe the simulation domain.
+- id: E6
+  kind: simulation
+  statement: 'Linearity of perturbations verified: displacement of flux-surface polygons substantially less than one grid point.'
+  uncertainty: Grid cell 15.6 x 15.6 x 12.5 km.
+premises:
+- id: P1
+  statement: High-resolution observations show vortex-type and spiral motions in the photosphere and higher layers, including magnetic bright points spiralling into downdrafts, fit by logarithmic spirals.
+  source: external
+- id: P2
+  statement: MHD waves are widely considered a key ingredient for atmospheric and coronal heating, but generation, transmission and release are not fully modelled.
+  source: external
+- id: P3
+  statement: Earlier 3D studies found torsional drivers efficiently excite Alfven waves and put most flux in the torsional component.
+  source: external
+- id: P4
+  statement: Footpoint field of 1200 G is typical of magnetic bright points.
+  source: external
+- id: P5
+  statement: The linear wave energy flux expression is widely used and clearer than the true MHD flux for linear perturbations.
+  source: external
+- id: P6
+  statement: No cutoff frequency was found for torsional Alfven waves in thin flux tubes.
+  source: external
+assumptions:
+- id: A1
+  statement: Self-similar, non-potential axisymmetric flux tube in magnetohydrostatic equilibrium on a quiet-Sun semi-empirical background atmosphere.
+- id: A2
+  statement: Domain (2 x 2 x 1.6 Mm) chosen to avoid the beta = 1 layer, so mode conversion there is excluded.
+- id: A3
+  statement: All drivers have the same 240 s period, 10 m/s amplitude and Gaussian spatial profile; spiral expansion parameters chosen arbitrarily.
+- id: A4
+  statement: Perturbations are treated as linear, with no correction for surface movement.
+- id: A5
+  statement: 'Energy flux components are attributed to modes: parallel to fast sausage, perpendicular to slow kink, azimuthal to Alfven; available flux estimated as energy density times characteristic speed.'
+reasoning:
+- from:
+  - P1
+  - P3
+  - A1
+  - A3
+  - A5
+  - E3
+  to: C1
+  note: Driving the footpoint with observationally inspired torsional motions and decomposing flux along flux surfaces shows azimuthal (Alfven) dominance.
+- from:
+  - A5
+  - E1
+  to: C2
+  note: Perpendicular flux dominance and phase speed near tube speed identify slow kink.
+- from:
+  - A5
+  - E2
+  to: C3
+  note: Parallel flux dominance with fast-speed propagation identifies fast sausage.
+- from:
+  - E3
+  to: C4
+  note: Similar partition across three torsional drivers.
+- from:
+  - A1
+  - E1
+  - E3
+  to: C5
+  note: Secondary signals offset from expected speeds attributed to coupling in non-uniform stratified field.
+- from:
+  - P1
+  - C1
+  to: C6
+  note: Ubiquity of observed torsional motions combined with Alfven-dominated excitation.
+- from:
+  - E4
+  to: C7
+  note: Higher magnetic pressure toward the axis reduces azimuthal flux.
+predictions:
+- id: F1
+  statement: Extending the domain into the low corona and varying driver period would allow determination of energy transport where mode conversion matters, and indirect comparison with transition-region heating observations.
+  discriminates:
+  - mode_conversion
+  - upward_propagation
+  observable: wave energy flux reaching transition region and corona
+diagnostics:
+- id: D1
+  quantity: phase speed of decomposed velocity perturbations in time-distance diagrams
+  result: used to identify fast sausage (near fast speed), slow kink (near tube speed) and Alfven (near Alfven speed) modes
+  discriminates:
+  - wave_excitation
+limitations:
+- by: author
+  statement: Domain stops below the beta = 1 layer and the transition region; mode conversion and energy transport to the corona are not studied.
+- by: author
+  statement: Mode decomposition is approximate in non-uniform, stratified, expanding fields; coupling prevents pure separation.
+- by: author
+  statement: Analytic cutoff theory does not satisfactorily describe the domain; effects of individual modes on plasma are hard to separate.
+- by: author
+  statement: Single driver period and amplitude; spiral expansion parameters arbitrary and could affect results.
+- by: extractor
+  statement: No dissipation or heating is computed; only excitation and flux partition. Drivers have very small amplitude (10 m/s) so absolute fluxes are not compared with heating requirements.
+missing:
+- field: heating or dissipation claims
+  reason: not_stated
+- field: observational diagnostics (composition, line widths)
+  reason: not_stated
+overflow: []

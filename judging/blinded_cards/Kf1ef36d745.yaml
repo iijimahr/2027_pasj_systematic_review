@@ -1,0 +1,279 @@
+blind_id: Kf1ef36d745
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: closed corona, potential coronal arcade (active-region-like field, 100 G at base)
+    parameters: random transverse driver ~1.2 km/s; driver time scales ~15, 30, 300 s; Rm ~1e4, Re ~1e3
+  quantitative: true
+  hedge: suggest
+  statement: For the same driver amplitude and complexity, long time scale (DC-like) footpoint motions inject much more Poynting flux and produce more heating than short time scale (wave-like) driving; DC heating is suggested to be more significant than AC heating in the closed corona.
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: wave_unspecified@corona
+  - from: wave_unspecified@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: closed coronal arcade
+    parameters: short time scale drivers T1, T2
+  quantitative: true
+  hedge: suggest
+  statement: Short time scale driving does not inject enough energy to balance active-region losses, though it could heat the Quiet Sun if dissipation were large enough; the dissipation rates may be too generous to AC heating.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: base of arcade and separatrix surfaces
+    parameters: all driver time scales
+  quantitative: true
+  hedge: assert
+  statement: '[…] field is strongest and at separatrix surfaces; most heating is confined near magnetic footpoints.'
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: closed coronal arcade
+    parameters: Rm ~1e4 vs Re ~1e3
+  quantitative: true
+  hedge: assert
+  statement: Ohmic heating is much more significant than viscous heating because perturbed magnetic energy greatly exceeds kinetic energy.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed coronal arcade
+    parameters: weak non-potential component on dominant potential field
+  quantitative: true
+  hedge: assert
+  statement: Heating rates scale with the perturbed magnetic field strength, not the total field strength, so total field is a poor predictor of local heating.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: compressional_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed coronal arcade
+    parameters: ideal and dissipative runs
+  quantitative: false
+  hedge: assert
+  statement: Loop-like structures of enhanced density and temperature form spontaneously for all driving time scales; twist-induced tension compresses flux tubes, raising density and adiabatically temperature.
+- id: C7
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: closed coronal arcade
+    parameters: long time scale T3 driver
+  quantitative: true
+  hedge: assert
+  statement: Long time scale driving injects energy at a rate comparable to, though slightly below, expected active-region requirements despite low driver velocities.
+- id: C8
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: closed coronal arcade
+    parameters: all driver time scales
+  quantitative: false
+  hedge: suggest
+  statement: Even short time scale random driving stresses the field in a DC-like manner, so injecting magnetic complexity matters for all heating studies regardless of driver time scale.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D MHD simulations of a potential arcade (L=10 Mm, B0=100 G, ~1 MK, uniform density, 256^3) driven by random Gaussian transverse flows (mean ~1.2 km/s) with time scales ~15, 30, 300 s; no gravity, conduction or radiation.
+  uncertainty: Single realisation per time scale; random driver; no steady state for longest time scale.
+- id: E2
+  kind: simulation
+  statement: Peak local Poynting flux inflows ~4e4 W/m^2, exceeding active-region needs (1e4 W/m^2), but significant energy also leaves through the boundary; net flux much smaller.
+  uncertainty: Time-averaged in ideal T2 run.
+- id: E3
+  kind: simulation
+  statement: Cumulative injected energy increases with driver time scale; long time scale run is comparable to but slightly below active-region requirement, short ones below.
+  uncertainty: 'Random driver: energy not monotonic; T2 removes energy for t < 250 s.'
+- id: E4
+  kind: simulation
+  statement: Volume-integrated heating for the longest time scale driving is almost an order of magnitude larger than for the shortest, despite similar driver kinetic energy; heating efficiency below 5% in all runs.
+  uncertainty: T3 not in steady state at 2000 s; first 900 s omitted for efficiency; damping-layer losses neglected.
+- id: E5
+  kind: simulation
+  statement: Currents are larger for long time scale driving, vorticities larger for short time scale driving; magnetic energy dominates kinetic energy in all runs.
+  uncertainty: Fluid Reynolds number an order lower than magnetic, suppressing vorticity more.
+- id: E6
+  kind: simulation
+  statement: Mean j^2 decreases with height following the perturbed field, not the background field; short field lines have larger median j^2 and higher temperatures.
+  uncertainty: Zero resistivity below 1 Mm; temperatures arbitrary without loss terms.
+- id: E7
+  kind: simulation
+  statement: Energy flux is everywhere dominated by Poynting flux; enthalpy flux non-negligible at large height; kinetic energy flux very small; injected energy stored mostly in perturbed field near base.
+  uncertainty: Averaged over time and arcade length.
+- id: E8
+  kind: simulation
+  statement: Short time scale driving shows wave-like upward propagating velocity features (fast waves and phase mixing) with flows ~30 km/s comparable to coronal observations; volume kinetic energy similar across time scales.
+  uncertainty: Differences in kinetic energy may be due to random drivers.
+premises:
+- id: P1
+  statement: Heating models are classed AC or DC depending on whether photospheric driving time scales are short or long compared with the Alfven travel time.
+  source: external
+- id: P2
+  statement: Slow footpoint stressing forms current sheets that dissipate with finite diffusivity.
+  source: external
+- id: P3
+  statement: Observed coronal transverse-wave power is dominated by low frequencies, mostly below the natural Alfven frequency of typical loops.
+  source: external
+- id: P4
+  statement: 'Coronal energy requirements: ~1e4 W/m^2 for active regions, lower for Quiet Sun and coronal holes.'
+  source: external
+- id: P5
+  statement: Sinusoidal wave drivers inject enough energy in low-dissipation regimes only at high amplitude.
+  source: external
+- id: P6
+  statement: Phase mixing and resonant absorption can proceed without density structuring if field strength or field-line length varies.
+  source: external
+assumptions:
+- id: A1
+  statement: Driver imposed at the coronal base mimics photospheric flows, assuming part of their energy is transmitted with similar spatial and temporal scales.
+- id: A2
+  statement: Uniform initial density and temperature; gravity, conduction and radiative losses neglected.
+- id: A3
+  statement: Driver kinetic energy held approximately equal across time scales.
+- id: A4
+  statement: Reynolds numbers far smaller than solar (Rm ~1e4, Re ~1e3) with zero resistivity below 1 Mm.
+- id: A5
+  statement: Upper damping layer removes kinetic energy without heating, standing for loss to upper corona and wind.
+reasoning:
+- from:
+  - P1
+  - E1
+  - E3
+  - E4
+  - P3
+  - A3
+  to: C1
+  note: Longer time scale driving builds larger field perturbations, larger Poynting flux and heating; combined with observed low-frequency dominance, DC favored in closed corona.
+- from:
+  - E3
+  - E4
+  - P5
+  - P4
+  to: C2
+  note: Short time scale runs inject too little energy for active regions; AC may be over-favored by equal driver power.
+- from:
+  - E6
+  - E7
+  - A4
+  to: C3
+  note: Perturbed field and currents concentrated near base and separatrices; Ohmic heating proportional to j^2.
+- from:
+  - E5
+  - E4
+  to: C4
+  note: Magnetic energy orders of magnitude above kinetic energy, so resistive dissipation dominates.
+- from:
+  - E6
+  to: C5
+  note: Background field is current-free and does not heat.
+- from:
+  - E1
+  to: C6
+  note: Twist-induced tension compresses flux tubes in ideal runs.
+- from:
+  - E3
+  - P4
+  to: C7
+  note: Cumulative energy compared with active-region requirement curves.
+- from:
+  - E2
+  - E5
+  - P5
+  to: C8
+  note: Random driving tangles field even at short time scales, giving large Poynting flux unlike sinusoidal drivers.
+predictions:
+- id: F1
+  statement: At higher Reynolds numbers heating should become more localised and bursty with more viscous heating from reconnection outflows.
+  discriminates:
+  - ohmic_dissipation
+  - magnetic_reconnection
+  observable: Spatio-temporal intermittency of heating
+- id: F2
+  statement: With a full thermodynamic, gravitationally stratified atmosphere and density structuring, wave heating could be more efficient than found here.
+  discriminates:
+  - phase_mixing
+  - ohmic_dissipation
+  observable: Heating in stratified AC vs DC simulations
+diagnostics:
+- id: D1
+  quantity: coronal transverse velocities (Doppler / plane-of-sky)
+  result: short time scale driving gives ~30 km/s flows like observations, but kinetic energy greatly underestimates available energy and does not track perturbed magnetic energy
+  discriminates:
+  - footpoint_stressing
+  - wave_excitation
+limitations:
+- by: author
+  statement: No chromosphere or transition region; driver at coronal base cannot be mapped directly to photospheric flows.
+- by: author
+  statement: No gravity, conduction, radiation or mass exchange, so temperatures are higher than realistic and somewhat arbitrary.
+- by: author
+  statement: Low Reynolds numbers release energy early in less stressed fields; reconnection in current sheets not accurately resolved.
+- by: author
+  statement: Longest time scale run did not reach a statistically steady state; heating efficiency <5% cannot be maintained.
+- by: author
+  statement: No density structuring, which likely makes wave heating less efficient; wave heating may be underestimated.
+- by: extractor
+  statement: One random realisation per time scale; no ensemble statistics.
+missing: []
+overflow: []

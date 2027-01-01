@@ -1,0 +1,422 @@
+schema_version: '0.2'
+card_id: 2024ApJ...976...21D
+variant: heavy
+paper_type:
+- observation
+- analysis
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: quiet Sun internetwork (quiet patch)
+    parameters: low chromosphere, temperature minimum to Ca II 8542 core height; frequencies below 20 mHz
+  quantitative: true
+  hedge: assert
+  statement: Deposited acoustic flux is insufficient to balance radiative losses in the quiet low chromosphere, covering about one-third of the losses (about half if inversion biases are corrected), though not negligible.
+  loc:
+    sec: '5'
+    fig: '5'
+    eq: ''
+    page: '15'
+  quote_sha256: 7ff2abbe700c6e21ec0c275f474b3f0afe41df407791f4a8d58133ebaf06ee23
+- id: C2
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: weak plage
+    parameters: upper/mid chromosphere, between Ca II 8542 and Mg II k core heights
+  quantitative: true
+  hedge: assert
+  statement: Higher in the plage chromosphere, acoustic fluxes contribute less than 10% of radiative losses and are clearly insufficient, even allowing for attenuation.
+  loc:
+    sec: '5'
+    fig: 10f
+    eq: ''
+    page: '16'
+  quote_sha256: 43f64928faa5bdac5f6bb8188d1923b04fa586da7003ce99059901a5dadf33af
+- id: C3
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet patch, localized pixels
+    parameters: time intervals with strong velocity/temperature perturbations
+  quantitative: true
+  hedge: suggest
+  statement: Locally and transiently, strong perturbations likely linked to shocks bring the acoustic flux to radiative-loss ratio close to unity, so wave energy contributes to localized chromospheric heating.
+  loc:
+    sec: 4.1.4; 5
+    fig: '7'
+    eq: ''
+    page: 9; 16
+  quote_sha256: 605d32cad179888b636545e286688aafd6441c022de31708853b587532ae076b
+- id: C4
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: plage
+    parameters: photospheric field inclination vs low-chromosphere losses
+  quantitative: true
+  hedge: suggest
+  statement: Radiative losses in the plage low chromosphere correlate with photospheric field inclination (r = 0.71), suggesting inclined fields facilitate wave propagation and shock formation; field topology matters for chromospheric losses.
+  loc:
+    sec: 4.2.2
+    fig: '9'
+    eq: ''
+    page: '12'
+  quote_sha256: ec122182578fd45a5540fb207752e52fc7a1bbb2b149936e2e9278ee17632b05
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: plage and internetwork
+    parameters: remaining energy budget
+  quantitative: false
+  hedge: possible
+  statement: The remaining chromospheric energy budget could be explained by additional magnetically mediated processes such as small-scale reconnection, Alfven waves and ion-neutral effects.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: 15-16
+  quote_sha256: 171202c38db512dbe76c369e677718212019408fc7083183b610cc53f5e01f93
+- id: C6
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: radiative_cooling
+    to: radiation@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: weak plage
+    parameters: upper chromosphere loss distributions
+  quantitative: true
+  hedge: suggest
+  statement: Upper-chromosphere radiative losses in plage are narrow and spatially uniform, suggesting more uniform energy deposition, possibly due to a more uniform magnetic field there.
+  loc:
+    sec: '5'
+    fig: '10'
+    eq: ''
+    page: '16'
+  quote_sha256: 4c01daa28c1ec1e46393c8332030c07b5b3486f54aa3a67d6afdfb60d3dd36da
+evidence:
+- id: E1
+  kind: analysis
+  statement: NLTE inversions of Na I D1 and Ca II 8542 spectra give quiet-patch acoustic fluxes of 1.1, 0.6 and 0.04 kW m^-2 at temperature minimum, Na D1 core and Ca 8542 core heights (attenuation coefficient unity).
+  uncertainty: standard deviations ±0.5, ±0.4, ±0.02 kW m^-2; possibly underestimated by 30% to 80%
+  loc:
+    sec: 4.1.2
+    fig: '4'
+    eq: '4'
+    page: '8'
+  quote_sha256: 8d518013f086d1ac105543085f727c0002a0026c162ed48bd3b918fc9da34988
+- id: E2
+  kind: analysis
+  statement: Quiet-patch low-chromosphere radiative losses have median about 2.8 kW m^-2; deposited acoustic flux median about 0.9 kW m^-2, about 33% of losses; a few patches reach unity.
+  uncertainty: loss uncertainty about 14% (IBIS mode); weak correlation with |BLOS| (r = 0.32)
+  loc:
+    sec: 4.1.3
+    fig: '5'
+    eq: ''
+    page: '8'
+  quote_sha256: 82ecd4c2010b92911d0b6dbaf7a84ed22be34bc10c0f29905f9d53678e0757d9
+- id: E3
+  kind: observation
+  statement: Phase difference between the two line-core velocities is flat below 5 mHz and rises up to about 11 mHz, consistent with evanescent then upward-propagating waves; time delay 18 s.
+  uncertainty: height separation from phase (130 km) disagrees with inversion estimate (370 km)
+  loc:
+    sec: 4.1.1
+    fig: '3'
+    eq: ''
+    page: '6'
+  quote_sha256: 7928d21379593a42487f26e28dd093867d4170fd8c3d4b70a23731f46be9951e
+- id: E4
+  kind: observation
+  statement: At one location a velocity perturbation of about 6.8 km/s gives wave energy flux about 8.1 kW m^-2, comparable to the loss perturbation of about 7.9 kW m^-2; such strong oscillations are rare (10% of pixels exceed 4 km/s).
+  uncertainty: single location; within uncertainties
+  loc:
+    sec: 4.1.4
+    fig: '7'
+    eq: ''
+    page: 9-10
+  quote_sha256: c65eb312defa26210062657887d3f004728d2477b7933a540b3b7bd928d4dc42
+- id: E5
+  kind: analysis
+  statement: In plage, median ratio of deposited acoustic flux to losses between Na and Ca core heights is about 0.3-0.5; between Ca 8542 and Mg II k it is about 0.07, with most pixels below 30%.
+  uncertainty: fewer than 10% of pixels exceed unity, some possibly spurious; bad fits excluded by chi^2 threshold
+  loc:
+    sec: 4.2.3
+    fig: '10'
+    eq: ''
+    page: '13'
+  quote_sha256: 51936c8b36604186b5ae2d73606e62b5b10c0e59efe5ae6504a09c0488eb7b33
+- id: E6
+  kind: observation
+  statement: Plage low-chromosphere losses correlate weakly with photospheric field strength but more strongly with field inclination (r = 0.71 in one inversion mode).
+  uncertainty: considerable scatter; magnetograms at about 10 min cadence vs 26 s spectral rasters
+  loc:
+    sec: 4.2.2
+    fig: '9'
+    eq: ''
+    page: '12'
+  quote_sha256: 47d750d80c2b6e4e05579bb5ff4a9f6446674b74342cce4b5628bab864fabed0
+- id: E7
+  kind: simulation
+  statement: Inverting synthetic spectra from a 3D radiative MHD quiet-Sun simulation recovers 70% of acoustic flux at temperature minimum but only 20% at Ca 8542 core height; losses are recovered with r > 0.8, slightly overestimated.
+  uncertainty: model-dependent; spatial resolution and straylight effects not investigated; magnetic effects on attenuation not explored
+  loc:
+    sec: '4.3'
+    fig: '11'
+    eq: ''
+    page: '14'
+  quote_sha256: fc9d9b1a79cc1c2bc3108affb66bd4535a84868ed6af4efa242e99a7689811bb
+premises:
+- id: P1
+  statement: The quiescent chromosphere radiates on average 2, 0.3 and 4 kW m^-2 (low, upper, whole chromosphere).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 789fbe1e8365ab116c1f0265ef34a57ace458a746442def365e41e6ed5aa0d31
+- id: P2
+  statement: Acoustic waves generated by convection grow in amplitude with height due to falling density and steepen into shocks.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 968862fe0c5cd7ce61082401f1ff4e172f55c6521525b7aa145f92d93f6abb89
+- id: P3
+  statement: Previous estimates of acoustic flux relative to chromospheric losses disagree, ranging from roughly sufficient to an order of magnitude short.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 6c13f708f73ba001668eb96630db49042711e26cc278ca17998f2d38b66df982
+- id: P4
+  statement: Small-scale reconnection between emerging and ambient quiet-Sun fields has been considered as supplementary energy but appears too infrequent.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 8615e60c8f71c4befa6dd7b710560d2696175fa040b9907a6627f4c15128f996
+- id: P5
+  statement: Acoustic cutoff frequency is reduced along inclined magnetic fields by the cosine of the inclination.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: b908eaa4452b92bf5b59202ac34fb7f9d8cc1f312cf7af80071d6a36f69f6858
+- id: P6
+  statement: Inversions yield meaningful parameters in oscillating atmospheres, recovering dominant wave power peaks.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 05a5b5d42283d75413d01757118ea9cea18915d6d1539b5c66fcb4663f73b422
+assumptions:
+- id: A1
+  statement: Acoustic waves propagate exclusively vertically; flux estimated from velocity power, density and group velocity.
+  loc:
+    sec: 5; 3.4
+    fig: ''
+    eq: '4'
+    page: '16'
+  quote_sha256: 90e61c008f29ddedc18cdea3febe32a17290619aedfe21cd77aa8f72b88ddcc5
+- id: A2
+  statement: Attenuation coefficient set to unity in observational flux estimates; bias assessed separately with a simulation.
+  loc:
+    sec: 4.1.2
+    fig: ''
+    eq: '4'
+    page: '8'
+  quote_sha256: 9bd7405bf55c157f1023ceaac6375eb16653cd60a76e64940d58aec93916ec83
+- id: A3
+  statement: Inversions return hydrostatic-equilibrium models; heights from column mass assume hydrostatic equilibrium.
+  loc:
+    sec: 4.1.1
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 5e371d2af50d090b555c0eb4df33f2badec926159a3f6291cb5ec3af12469196
+- id: A4
+  statement: Radiative losses computed from Ca II, Mg II and H Lyman-alpha only (Fe II omitted), so they are lower limits.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '16'
+  quote_sha256: ed913faaa397c89f7a37b4837b861eb17003891fc971d876f273d978c7952724
+- id: A5
+  statement: Hydrogen treated in LTE in the inversions, with few-percent effect on cooling rates.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 66717c133cdd9595243d79e08306e3a385f3d6a3f9c6b2b4d97fd9d752f76c9b
+- id: A6
+  statement: Acoustic flux integrated only between cutoff frequency and 20 mHz.
+  loc:
+    sec: 4.1.2
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 7d816ff9a74d24e9f5c263ebbcb8a65fe4b2e842b377921e0fef76ddbd07e0b5
+reasoning:
+- from:
+  - P1
+  - P2
+  - E1
+  - E2
+  - E3
+  - E7
+  - A1
+  - A2
+  - A6
+  to: C1
+  note: Deposited flux (difference of flux at two heights) is compared with integrated losses; even after simulation-based bias correction the ratio stays below unity.
+- from:
+  - E5
+  - E7
+  - A4
+  to: C2
+  note: Upper-layer losses are well constrained per simulation, and attenuation corrections would not raise flux enough; losses are lower limits, strengthening the shortfall.
+- from:
+  - E4
+  - P2
+  to: C3
+  note: Synchronous increase in losses with a strong velocity/temperature perturbation and comparable energy flux suggests shock heating locally.
+- from:
+  - E6
+  - P5
+  to: C4
+  note: Inclination lowers the cutoff, enabling more wave flux; correlation of losses with inclination is interpreted as field topology influencing wave propagation and dissipation.
+- from:
+  - C1
+  - C2
+  - P4
+  to: C5
+  note: The shortfall leaves room for other magnetically mediated mechanisms; listed as possibilities without new evidence.
+- from:
+  - E5
+  to: C6
+  note: Narrow, uniform upper-layer loss distributions interpreted as uniform deposition.
+predictions:
+- id: F1
+  statement: Multi-height spectropolarimetry from photosphere to chromosphere, coordinated with UV spectra, should constrain wave fluxes and losses more tightly.
+  discriminates:
+  - shock_dissipation
+  - upward_propagation
+  observable: multi-line spectropolarimetry plus Mg II h and k intensities
+diagnostics:
+- id: D1
+  quantity: ratio of deposited acoustic flux to radiative losses
+  result: median ~0.33 quiet low chromosphere; ~0.3-0.5 plage low; ~0.07 plage upper
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: 4.1.3; 4.2.3
+    fig: 5; 10
+    eq: ''
+    page: 8; 13
+  quote_sha256: f2206532b86385a9f7d1c4f3eefdb019e85a50429f844ec569fb4e6453dd2105
+- id: D2
+  quantity: phase difference between line-core velocities vs frequency
+  result: flat below 5 mHz, increasing to ~11 mHz (upward propagation)
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: 4.1.1
+    fig: '3'
+    eq: ''
+    page: '6'
+  quote_sha256: 3804f8171113bdefab661d5352a38e1786fb222d0c8eb9d4cdc27753baacddbc
+- id: D3
+  quantity: correlation of radiative losses with photospheric field inclination
+  result: r = 0.71 (IBIS mode), weaker with field strength
+  discriminates:
+  - upward_propagation
+  - shock_dissipation
+  loc:
+    sec: 4.2.2
+    fig: '9'
+    eq: ''
+    page: '12'
+  quote_sha256: fcf74a986cde2f3fc313e7b819c56d13912c2dcf0d54b139187c590e22e7bbb5
+limitations:
+- by: author
+  statement: Inversions may underestimate acoustic flux by ~30% (temperature minimum) to ~80% (Ca 8542 height) and slightly overestimate losses; the simulation test is illustrative and model-dependent.
+- by: author
+  statement: Joint visible + UV inversions fit poorly in parts (Ca 8542 wings); differences between inversion modes must be interpreted with caution.
+- by: author
+  statement: Fe II losses omitted, so losses are lower limits; obliquely propagating waves could add a small amount of flux.
+- by: author
+  statement: No reliable magnetic field data for the quiet patch; magnetic effects on attenuation not explored; only about 13 min of joint data inverted.
+- by: extractor
+  statement: Frequencies above 20 mHz (high-frequency waves) are excluded; non-acoustic mechanisms are not tested directly, only named.
+missing:
+- field: predictions (beyond instrumentation outlook)
+  reason: not_stated
+overflow: []

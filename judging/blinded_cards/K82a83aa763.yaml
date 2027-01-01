@@ -1,0 +1,148 @@
+blind_id: K82a83aa763
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun network boundaries near disk center
+    parameters: EUV microflares, lifetime 48 s - 49 min, area 1.2 - 88 Mm^2
+  quantitative: false
+  hedge: suggest
+  statement: EUV microflares concentrate at magnetic cancellation sites on network boundaries; newly emerged intranetwork elements move apart, interact with network fields, and reconnection produces the microflares, consistent with a converging-flux picture.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: quiet Sun corona
+    parameters: detected EUV microflares, upper-limit energy 1e27 erg
+  quantitative: true
+  hedge: assert
+  statement: Upper-limit energy flux from detected EUV microflares is ~2e4 erg s^-1 cm^-2, a factor ~15 below the quiet-Sun coronal heating requirement, so detected microflares alone are insufficient.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet Sun corona
+    parameters: events below detection limit (nanoflares, picoflares)
+  quantitative: false
+  hedge: possible
+  statement: A sea of smaller events below the detection limit may supply the remaining heating; alternative wave or braiding mechanisms are also mentioned as possibilities.
+evidence:
+- id: E1
+  kind: observation
+  statement: 10794 microflares visually tracked in a 960 x 1068 arcsec quiet region over 24 h in EUV 171 A images; occurrence rate 1.72e-2 Mm^-2 day^-1, i.e. 4.4e3 per hour over the whole Sun.
+  uncertainty: Manual identification, 3-sigma intensity threshold; detection limit 48 s and 1.2 Mm^2; no error given on rate.
+- id: E2
+  kind: observation
+  statement: Mean brightness 1.7 I0, mean area 9.6 Mm^2, mean lifetime 3.6 min; over 80% have lifetimes below 5 min; mutual positive correlations of brightness, area, lifetime after sort-group averaging.
+  uncertainty: Correlations diffuse for individual events; sort-grouped in 20 bins with 1-sigma bars.
+- id: E3
+  kind: observation
+  statement: Microflares form network patterns matching magnetic network, rarely occur in unipolar network or weak intranetwork fields.
+  uncertainty: Based on two randomly selected regions over ~7.5 h with ±15 G contours.
+- id: E4
+  kind: observation
+  statement: 'Case study: a microflare (7.4 I0, 5.2 Mm^2, 12 min) lies on a cancellation site where unsigned flux decreased by 2.0e18 Mx; microflare-rich window shows cancelling pairs (rate 4.8e-3 Mm^-2 hr^-1) versus emerging, separating elements in a microflare-poor window (2.4e-4).'
+  uncertainty: Few typical cases; no statistical association test across all events.
+- id: E5
+  kind: analysis
+  statement: 'Energy flux estimate: 4.4e3 events per hour times upper-limit 1e27 erg gives ~2.0e4 erg s^-1 cm^-2 versus required 3e5.'
+  uncertainty: Rough; event energy assumed at upper limit, not measured.
+premises:
+- id: P1
+  statement: Quiet-Sun coronal heating requires about 3e5 erg s^-1 cm^-2.
+  source: external
+- id: P2
+  statement: If the flare energy power-law index is steeper than -2, small events dominate heating; reported indices range -2.7 to -1.5.
+  source: external
+- id: P3
+  statement: Converging opposite polarities create a null point that rises into the corona and forms a bright point by reconnection.
+  source: external
+- id: P4
+  statement: Footpoint motions could form many small current sheets heating the corona by Ohmic dissipation (nanoflare idea).
+  source: external
+- id: P5
+  statement: Earlier quiet-Sun EUV flare-like events had energy flux far below heating requirements (factor ~300) or ~10% of radiative output.
+  source: external
+assumptions:
+- id: A1
+  statement: Each microflare energy is taken at the upper limit 1e27 erg for the flux estimate.
+- id: A2
+  statement: Occurrence rate in the field of view extrapolates uniformly to the whole Sun.
+- id: A3
+  statement: Spatial coincidence of microflares and flux cancellation is interpreted as reconnection between emerged and pre-existing fields.
+reasoning:
+- from:
+  - E3
+  - E4
+  - P3
+  - A3
+  to: C1
+  note: Spatial association of microflares with cancelling network boundaries plus emergence in intranetwork interpreted as emergence-cancellation-reconnection.
+- from:
+  - E1
+  - E5
+  - P1
+  - A1
+  - A2
+  to: C2
+  note: Rate times upper-limit energy compared with requirement.
+- from:
+  - C2
+  - P2
+  - P5
+  to: C3
+  note: Deficit attributed to undetected smaller events; no direct evidence.
+predictions:
+- id: F1
+  statement: Higher-resolution observations should reveal whether microflare-void areas are truly event-free or detection-limited, and whether smaller events close the energy gap.
+  discriminates:
+  - magnetic_reconnection
+  observable: EUV brightening occurrence below current detection limits
+diagnostics: []
+limitations:
+- by: author
+  statement: Whether void areas are truly microflare-free or detection-limited cannot be determined.
+- by: author
+  statement: Energy estimate is rough, using an upper-limit energy per event.
+- by: author
+  statement: Correlation of brightness, size and lifetime may hamper detection of the smallest events.
+- by: extractor
+  statement: No thermal energy measured per event (no DEM/temperature), and magnetic association shown only for a few cases, not statistically.
+- by: extractor
+  statement: Single day of data; manual visual identification may introduce selection bias.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

@@ -1,0 +1,65 @@
+arrow: mode_conversion
+band: footpoint
+part: "3/3"
+sub_questions:
+  - id: Q1
+    question: "existence: does mode conversion / coupling between wave types operate in the photosphere-chromosphere-transition region (in at least some structures)?"
+  - id: Q2
+    question: "sufficiency: does the converted energy flux matter for heating or acceleration (is a significant fraction of the energy transferred into modes that carry or dissipate it)?"
+  - id: Q3
+    question: "variant / location: where do fast waves seen higher up originate (conversion at the low equipartition layer below the transition region versus conversion near coronal null points)?"
+disagreements:
+  - claims: ["Kf841c34c5d:C7", "Kf841c34c5d:C2"]
+    relation: different_context
+    note: "Same paper: low-layer slow-to-fast conversion exists but its fast waves are reflected and trapped below the transition region, so fast waves at the null are attributed to conversion at the equipartition surface around the null; complementary, not conflicting."
+  - claims: ["Kf841c34c5d:C3", "Ka32b7b1937:C1"]
+    relation: different_variant
+    note: "Negligible fast-to-Alfven conversion for a vertical driver versus nonlinear ponderomotive Alfven-to-magnetoacoustic conversion for a torsional driver; different direction of conversion and different driver."
+  - claims: ["K64271b2b47:C2", "Kea92ee1474:C3"]
+    relation: different_variant
+    note: "Speculative kink-to-Alfvenic transformation in smooth fields versus unavoidable Alfven-fast-slow mixing in non-symmetric fields; different modes, no conflict."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up for several independent lines with different methods that agree: nonlinear flux-tube simulation (L4), 3D stratified null-point simulation with flux decomposition (L6), a general symmetry derivation (L7), and multi-fluid dispersion analysis (L3). Rated down because none is tested against observations; the only observational line (L5) is indirect and speculative."
+    decisive_claims:
+      - {claim: "Kea92ee1474:C3", why: "Analytic derivation shows pure Alfven waves are consistent only in planar or axisymmetric 2D fields, so mixing with fast and slow modes is unavoidable in realistic fields; general and independent of a particular model setup."}
+      - {claim: "Kf841c34c5d:C2", why: "3D nonlinear simulation with decomposed slow and fast energy fluxes shows conversion at the equipartition layer directly in the computed fields."}
+      - {claim: "Ka32b7b1937:C1", why: "Nonlinear simulation quantifies growth of magnetoacoustic kinetic energy from torsional Alfven waves via the ponderomotive force (peak ratio ~0.25)."}
+      - {claim: "K5f99e34954:C3", why: "Three-fluid dispersion relation gives a fast-ion-cyclotron crossover with analytic checks, showing a coupling channel in the low funnel; linear and local, but an independent method."}
+    outweighed_claims:
+      - {claim: "K4b1bf6fd71:C4", why: "Umbral-flash lane geometry only resembles an external model; mode conversion is inferred, not measured."}
+      - {claim: "K64271b2b47:C2", why: "Speculative statement with no coupling calculation."}
+    would_change_if: "Observations resolving the wave modes above and below the equipartition layer that show no transfer, or calculations showing the coupling vanishes for realistic 3D fields."
+    self_confidence: high
+    self_confidence_reason: "Independent theoretical and numerical lines agree, and no claim argues that conversion does not occur."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Significant (~25% of Alfven energy into magnetoacoustic waves) for nonlinear torsional pulses in strong-field tubes (Ka32b7b1937:C1), and coupling strength grows with transverse field (K472cc97784:C4); small for slow-to-fast conversion at the low equipartition layer, whose fast waves are trapped below the transition region (Kf841c34c5d:C2), and negligible for fast-to-Alfven conversion with a vertical driver (Kf841c34c5d:C3)."
+    evidence_certainty: low
+    certainty_reasons: "Rated down for indirectness (no energy budget connects the converted flux to heating requirements), imprecision (the 25% figure is a peak ratio, and one judge notes conflicting heating statements in K472cc97784:C4), and lack of any observational test. The two quantitative lines differ in driver and regime, so the split is plausible rather than contradictory."
+    decisive_claims:
+      - {claim: "Ka32b7b1937:C1", why: "Only quantitative estimate of converted energy fraction; nonlinear, single idealized run."}
+      - {claim: "Kf841c34c5d:C2", why: "Shows the converted fast flux at the low equipartition layer is a small fraction and reflected, so it cannot contribute to coronal heating in that setup."}
+      - {claim: "Kf841c34c5d:C3", why: "Driver comparison shows Alfven flux generated by conversion is negligible for vertical driving."}
+    outweighed_claims:
+      - {claim: "K472cc97784:C4", why: "Trend of heating and outflow with transverse field is reported, but the energy partition is not directly quantified and the heating/outflow statements are internally inconsistent per one judge."}
+      - {claim: "K5f99e34954:C3", why: "Identifies a crossover frequency but computes no transferred energy."}
+    would_change_if: "A simulation with realistic broadband driving that budgets the converted flux against chromospheric and coronal losses, or observations of compressive wave flux generated from Alfvenic waves."
+    self_confidence: medium
+    self_confidence_reason: "The claims are sparse and differ in setup, so I hesitated between depends_on_context and insufficient_evidence."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ""
+    evidence_certainty: very_low
+    certainty_reasons: "Only one line (L6) addresses it, in one idealized simulation; the refuting claim has no support items of its own and rests on the reflection result C2. Rated down for single-line reliance and no observational test."
+    decisive_claims:
+      - {claim: "Kf841c34c5d:C7", why: "Fast waves at the null are attributed to conversion on the surrounding equipartition surface because low-layer fast waves are reflected (C2) and flux changes near the null pair up."}
+      - {claim: "Kf841c34c5d:C2", why: "Computed near-total reflection of low-layer fast waves at the transition region supports that they do not reach the null."}
+    outweighed_claims: []
+    would_change_if: "A simulation with a different null geometry or transition region showing transmission of low-layer fast waves, or an independent line tracing fast waves at nulls back to the low chromosphere."
+    self_confidence: low
+    self_confidence_reason: "The question rests entirely on one simulation, and the refute claim has no evidence items of its own."
+overall_note: "In this part, independent theory and simulations agree that wave mode coupling occurs in the lower atmosphere, but how much energy is transferred depends strongly on driver and field geometry, and no claim tests conversion or its energetic importance observationally."

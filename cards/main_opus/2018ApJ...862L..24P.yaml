@@ -1,0 +1,314 @@
+schema_version: '0.2'
+card_id: 2018ApJ...862L..24P
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun and active regions, loop footpoints
+    parameters: two opposite-polarity sources of flux F approaching at speed v0 in a uniform horizontal overlying field B0
+  quantitative: true
+  hedge: suggest
+  statement: Three-dimensional reconnection driven by photospheric flux cancellation may be a ubiquitous mechanism releasing heat in the chromosphere and powering coronal loops.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 63a20945172f08f29d9829e6a8885067ce22dd9cb7122ed98ca20800887a433b
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun and active-region chromosphere
+    parameters: 'QS: v0=1 km/s, F=1e18 Mx, B0=10 G, MA0=0.1; AR: F=1e19 Mx, B0=100 G, MA0=0.01; d=0.4 d0, alpha=0.1'
+  quantitative: true
+  hedge: assert
+  statement: Estimated heating per unit area is 5e6 erg cm^-2 s^-1 in the quiet Sun and 5e7 in active regions, sufficient for the respective chromospheres.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '12'
+    page: '7'
+  quote_sha256: 96e8a4a0f99c7346df53ca4a914bd7450d4c723e534a339c3b66e2887721dea5
+- id: C3
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: upward_propagation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: corona above active regions / quiet Sun
+    parameters: 10-20% leakage of chromospheric energy release
+  quantitative: true
+  hedge: possible
+  statement: If 10-20% of the energy released in the chromosphere leaks to higher levels, it would suffice to heat the corona.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: b16b07150a5997ea08b7f8ff00f5ea2ded46046648e1b224c36b6cfaf657c391
+- id: C4
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@photosphere
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: cancellation sites
+    parameters: max reconnection height ~0.6 d0, d0 = 6 (F19/B1)^(1/2) Mm
+  quantitative: true
+  hedge: assert
+  statement: The interaction distance sets the maximum reconnection height, so cancellation releases energy in the photosphere for small flux, the chromosphere for intermediate flux, and higher for larger flux or weaker overlying field.
+  loc:
+    sec: '3'
+    fig: 4b
+    eq: '5'
+    page: '7'
+  quote_sha256: 6932f4b6c848514231444e66c0ab401ada546eb09dbb827c7a59699e33fc8143
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Analytic potential-field model of two equal opposite sources in a horizontal field: null/separator height zS^2 = d^(2/3) d0^(4/3) - d^2, peaking at (4/27)^(1/4) d0 (~0.6 d0) at d=(1/3)^(3/4) d0.'
+  uncertainty: idealized axisymmetric configuration; horizontal overlying field only
+  loc:
+    sec: '2.2'
+    fig: 4a
+    eq: '5'
+    page: '4'
+  quote_sha256: 98e9338c3d8f6f1b303561a01b5036e52cb827a53657772e6f32d4d174f51da3
+- id: E2
+  kind: theory
+  statement: Energy conversion rate for fast reconnection at the separator derived as a function of v0, B0, d0, Alfven Mach number and separation; numerically dW/dt = 5e22 v4 B1 F18 MA0 erg/s for d=0.4 d0, alpha=0.1.
+  uncertainty: reconnection rate alpha assumed 0.01-0.1; 0.4 of inflowing energy converted to heat
+  loc:
+    sec: 2.4, 3
+    fig: ''
+    eq: 10-12
+    page: 6-7
+  quote_sha256: 11b5df8d2c0efdf4222dac464984c70fbdbcac4e3723b3de8db2109e5b960a04
+- id: E3
+  kind: analysis
+  statement: 'Comparison of estimated heating with requirements: QS chromosphere/corona need 4e6 and 3e5, AR need 2e7 and 1e7 erg cm^-2 s^-1; model gives 5e6 (QS) and 5e7 (AR).'
+  uncertainty: order-of-magnitude parameter choices; swept area l0=1e8 cm over 1e3 s assumed
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: 6-7
+  quote_sha256: d66842d27af409bcb5b5504f5441ac401e44f9a52ac1c1d8231d8e0355af094c
+- id: E4
+  kind: theory
+  statement: Maximum reconnection height lies in the photosphere for F < 2e17 Mx (B0=10 G) or F < 2e18 Mx (B0=100 G) and in the chromosphere for 2e17-3e18 Mx (10 G) or 2e18-3e19 Mx (100 G).
+  uncertainty: horizontal overlying field; heights much larger for inclined fields
+  loc:
+    sec: '3'
+    fig: 4b
+    eq: ''
+    page: '7'
+  quote_sha256: bc3fc7a3757d766b754fffe0d0dd1c46ab34f5b3d9fd330fd2942d2810501f74
+- id: E5
+  kind: observation
+  statement: High-resolution (0.15 arcsec) magnetograms reveal mixed polarity at loop footpoints that appear unipolar at 1 arcsec, with cancellation at about 1e15 Mx/s.
+  uncertainty: single active-region example shown
+  loc:
+    sec: '1'
+    fig: '1'
+    eq: ''
+    page: 1-2
+  quote_sha256: b22f6836408c701069bc61d514937240ff2bb03d0a6aa9c8bc280270e967cf59
+- id: E6
+  kind: analysis
+  statement: Energy propagates along field lines linked to the reconnection site up to 1.4-1.5 d0, which stays within photosphere and chromosphere for F < 4e17 Mx (10 G) or 4e18 Mx (100 G).
+  uncertainty: horizontal field assumption
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: f7473b2c3b442377c7145d969fae646910f53dfbdc61f2ad96fe9a508dfcdc04
+premises:
+- id: P1
+  statement: Quiet-Sun tracking of 1e15-1e18 Mx features finds […], an order of magnitude above earlier measurements.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 31c44885f57f2bb38cfdc9cf274789762459e1f26bf09655f903faaa3689e0a5
+- id: P2
+  statement: Flux cancellation can liberate magnetic energy through reconnection; X-ray bright points are produced mainly by flux cancellation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: e142fc66bc47ddd135f030ca1ef0b38815d188fa527ac5bbdc22094f122d98b4
+- id: P3
+  statement: Heating of coronal loops may often be concentrated near their footpoints.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 1ff57c3e36804d2d8f57ed57ba7daddad1436a57e4b3adfea87cd80e537160cf
+- id: P4
+  statement: Cancellation near footpoints of loops hosting nanoflares was found to provide sufficient energy to heat the corona above 5 MK.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b25aa57ec69a19c209092b3fa80a34d4c960e546edaf85f30613767f0fc58ffa
+- id: P5
+  statement: Fast reconnection (Petschek-type with slow shocks, Hall-mediated collisionless, or plasmoid-unstable) gives inflow speeds of 0.01-0.1 of the Alfven speed, with about 0.4 of inflowing magnetic energy converted to heat.
+  source: general
+  card_ref: null
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: ccf605797404945129fedb67e52651fddd93e08331161f25c788b52d02babe75
+- id: P6
+  statement: 'Reconnection driven by emergence or cancellation produces different phenomena depending on height: Ellerman bombs, UV bursts, explosive events, blinkers, bright points and jets.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: a7c1754072dcaf78167b47f9c5359b342cafd006298ef639569fd222518a7878
+assumptions:
+- id: A1
+  statement: Overlying field is uniform and horizontal; inclined fields deferred.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '1'
+    page: '4'
+  quote_sha256: dd53382599224c27d832f346e457653877490a9dc483c93780b1589f863f19d1
+- id: A2
+  statement: Equal flux sources aligned with the overlying field (alpha=0) for the detailed analysis.
+  loc:
+    sec: '2.2'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: 9632a3e3c1b793b972ea730ceedd06bf0557862f5098fed667f9f4f917625e22
+- id: A3
+  statement: Steady-state fast reconnection at the separator current sheet with inflow speed a fixed fraction of the inflow Alfven speed.
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: '11'
+    page: '6'
+  quote_sha256: a713c4ee0401922b72896bf7e423ecacee7b79f6f3be4645d9118a9c77f6ed8c
+- id: A4
+  statement: Typical parameters d = 0.4 d0, alpha = 0.1, swept area 1e16 cm^2 in 1e3 s for the heating estimate.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: 6-7
+  quote_sha256: 500f2f4b437b0f2952b21188ed005dfd3627ffdbfc19a8c21fcfd668b1ec7785
+reasoning:
+- from:
+  - E1
+  - A1
+  - A2
+  to: C4
+  note: The topology analysis gives null height scaling with d0, hence with F and B0, placing release at different layers.
+- from:
+  - E2
+  - E3
+  - P5
+  - A3
+  - A4
+  to: C2
+  note: Fast-reconnection energy rate with typical parameters is compared with chromospheric heating requirements.
+- from:
+  - E3
+  - C2
+  to: C3
+  note: Coronal requirements are smaller than the chromospheric release, so a 10-20% leak would suffice.
+- from:
+  - P1
+  - P2
+  - P3
+  - P4
+  - E5
+  - C2
+  - C4
+  to: C1
+  note: Ubiquity of cancellation plus sufficient estimated energy supports cancellation-driven nanoflares as a general mechanism.
+predictions:
+- id: F1
+  statement: 'Energy release height should scale with flux and overlying field: photospheric for small flux, chromospheric for intermediate, higher for large flux or weak field.'
+  discriminates:
+  - flux_cancellation
+  - magnetic_reconnection
+  observable: height of cancellation-associated brightenings versus cancelling flux and ambient field
+- id: F2
+  statement: Heating should be focussed near loop bases where mixed-polarity cancellation occurs.
+  discriminates:
+  - flux_cancellation
+  - braiding_thinning
+  observable: co-location of loop footpoint brightenings with cancelling mixed-polarity flux in high-resolution magnetograms
+diagnostics: []
+limitations:
+- by: author
+  statement: Overlying field assumed horizontal; inclined fields to be treated in future and would give much larger heights.
+- by: author
+  statement: Outline model only; needs computational experiments to study the nature of energy release and its propagation along loops.
+- by: extractor
+  statement: Coronal heating relies on an assumed 10-20% leakage that is not computed.
+- by: extractor
+  statement: Energy estimates use single order-of-magnitude parameter choices without error ranges.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

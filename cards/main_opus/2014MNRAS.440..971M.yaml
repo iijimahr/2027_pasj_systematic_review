@@ -1,0 +1,526 @@
+schema_version: '0.2'
+card_id: 2014MNRAS.440..971M
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    - 3b
+    region: polar coronal hole open flux tube
+    parameters: 2.5D MHD from photosphere to >7 AU; white-noise transverse driving 2.2 km/s rms, 50-4000 s; ~1e9 erg/cm2/s injected
+  quantitative: true
+  hedge: assert
+  statement: Alfven waves injected at the photosphere, without assumed corona or wind, self-consistently produce a hot corona with a sharp transition region and a transonic fast wind (~600 km/s at 20 Rsun) broadly consistent with observations.
+  loc:
+    sec: Abstract; 3; 8
+    fig: '3'
+    eq: ''
+    page: 1, 6-7, 18
+  quote_sha256: f9700b742dc6506599e0548a91d804fc2f107c52c1aff4a8957ddd88a4b75c5f
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere below the transition region
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: 'Below the transition region the dominant heating is shock heating: nonlinearly steepened Alfven waves form fast (switch-on) and slow (switch-off) shocks; at most 2/3 of the magnetic heating comes from shock regions.'
+  loc:
+    sec: '6.1'
+    fig: 10, 11, 13a
+    eq: ''
+    page: '15'
+  quote_sha256: e88d1226234c1f75cad0f405aca10ac3538d627a31e63bc6eea5685f251395ac
+- id: C3
+  process:
+  - from: fast_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal bottom just above the transition region
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: At the coronal bottom, curved wedge-shaped Alfven waves generated when chromospheric fast shocks collide with the transition region carry large current density and are the main heating, rather than MHD turbulence.
+  loc:
+    sec: 6.2; 7; 8
+    fig: '12'
+    eq: ''
+    page: 15-16, 19
+  quote_sha256: fca22f1727a3234c63c75d3566a5e5a7fa3ac84440f6c79d88979ca0722f316c
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: phase_mixing
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: just above concave transition region
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: The concave transition region creates horizontal Alfven-speed gradients, so phase mixing just above it may also stimulate coronal heating.
+  loc:
+    sec: 6.2; 7
+    fig: ''
+    eq: ''
+    page: 15-16
+  quote_sha256: 52c195d924033e11ccfdf44731a338c3db8c2af4077aa56c2f49cb3c490741c7
+- id: C5
+  process:
+  - from: fast_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal bottom ~30 Mm
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Acoustic/shock heating is also important near 30 Mm, from shocks formed in the chromosphere and injected into the coronal bottom.
+  loc:
+    sec: '6.2'
+    fig: '10'
+    eq: ''
+    page: '15'
+  quote_sha256: f30c9b4c28869434be7daf0ec3bba21458fb6b9283c1ec671ec6ac3394b091f9
+- id: C6
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: ohmic_dissipation
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: solar wind acceleration region (r - Rsun > 1 Rsun)
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: In the wind acceleration region heating is dominated by incompressible dissipation of magnetic energy (incompressible exceeds compressible above 21 Mm), but the specific mechanism cannot be distinguished.
+  loc:
+    sec: 6.3; 8
+    fig: 13a
+    eq: ''
+    page: 15, 19
+  quote_sha256: 5e39bc0da2e63e5140382d0d0ea9d43591e90cd2e83e288fb323996b07845c19
+- id: C7
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_cascade
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: solar wind
+    parameters: higher radial resolution than earlier run; 2.5D
+  quantitative: false
+  hedge: assert
+  statement: The anisotropic turbulent cascade seen in the earlier lower-resolution run disappears with finer radial resolution; no Kolmogorov-like spectrum is achieved, and 3D may be needed.
+  loc:
+    sec: 4.3; 7; 8
+    fig: ''
+    eq: ''
+    page: 11, 16-19
+  quote_sha256: c488ec2f561946b9c1c1dec1dc67e2c4d6ffb738f50bae2b3ff59a05fcc90860
+- id: C8
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: above sonic point to Alfven point
+    parameters: sonic point ~2 Rsun height, Alfven point ~17 Rsun height
+  quantitative: true
+  hedge: assert
+  statement: The wind is accelerated by wave pressure as well as gas pressure; above the sonic point the Alfven wave pressure gradient exceeds the gas pressure gradient, becoming comparable again near the Alfven point.
+  loc:
+    sec: '3'
+    fig: '6'
+    eq: ''
+    page: '8'
+  quote_sha256: 91efcdc793add3a1ce5c1f6c2a55891dec526ed6348a5f57303d81aa9ddc58e6
+- id: C9
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: TR rise speeds <= ~60 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Switch-on fast shocks from steepened Alfven waves lift the transition region in spicule-like up-and-down motions, but at most ~60 km/s, too slow for >100 km/s fast spicules, so other mechanisms are needed for those.
+  loc:
+    sec: 4.2; 7
+    fig: '8'
+    eq: ''
+    page: 11, 18
+  quote_sha256: 7bb8ed3e02e88f9d473eba7c0f2e68688ddad0e93e1eb1a6b5cd029635e4d811
+- id: C10
+  process:
+  - from: slow_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona to ~15 Rsun
+    parameters: density fluctuation ~0.8 at 10 Rsun
+  quantitative: true
+  hedge: suggest
+  statement: Slow-mode waves from shocks and nonlinear mode conversion / parametric decay create large density fluctuations that, with the gradual Alfven-speed change, reflect Alfven waves; compressibility may thus affect heating indirectly.
+  loc:
+    sec: 4.3; 6.3
+    fig: '9'
+    eq: ''
+    page: 11, 16
+  quote_sha256: acf2884a476c898d59f6e68f2116045a00b367a26d731c1c9794ed1d1e07b7c8
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Time-averaged profiles: sonic point at ~2 Rsun height, Alfven point ~17 Rsun height, wind ~600 km/s at 20 Rsun; transition region at ~14 Mm, somewhat higher than observed; velocity, density, temperature compared with UV spectroscopy, coronagraph and scintillation data.'
+  uncertainty: 100-min averages along flux-tube axis; standard deviations shown.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: 6-8
+  quote_sha256: 60df425f5c8f3bb947a6a644566141a7a3e0b642304a1e9853374310dfd2fab8
+- id: E2
+  kind: simulation
+  statement: Transverse velocity amplitude is about twice the observed non-thermal broadening; partly because the second transverse component is small.
+  uncertainty: Projection reduction factor 2^-1/2 suggested.
+  loc:
+    sec: '3'
+    fig: 3d
+    eq: ''
+    page: '8'
+  quote_sha256: fea0a5ae8141882990533b61a281b2ac1a95967c8bcc6098b7d4a57780ae19de
+- id: E3
+  kind: simulation
+  statement: Alfven wave energy flux is well above 1e5 erg/cm2/s and dominates except near 3 Mm, where enthalpy flux is comparable through mode conversion, and above ~7 Rsun, where kinetic flux exceeds it.
+  uncertainty: Fluxes normalized by area at coronal base.
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: 19-22
+    page: 8-9
+  quote_sha256: 9743779d4678e90fa65f11ce41d6c04e76dfb4b50b7d6d60889fe5facda20635
+- id: E4
+  kind: simulation
+  statement: 'Energy balance: below TR radiative loss is balanced by mechanical heating; at the coronal bottom conductive and wind losses balance mechanical heating; above 1 Rsun height conduction loss is balanced by magnetic (Qa) heating.'
+  uncertainty: Heating estimated from numerical dissipation; averaged 100 min and over 0.8-1.2 of height.
+  loc:
+    sec: '6'
+    fig: '10'
+    eq: ''
+    page: '14'
+  quote_sha256: 07bbd3dcff591ac6fc382e603995b53a4c2c9747a525a5eb37ea66a2860d65cb
+- id: E5
+  kind: simulation
+  statement: Snapshots show high Qa co-located with a fast shock and with converging flow in the chromosphere; switch-off slow shocks also present.
+  uncertainty: High Qa also without convergence, probably low resolution; relative importance of fast vs slow shocks not determined statistically.
+  loc:
+    sec: '6.1'
+    fig: '11'
+    eq: ''
+    page: '15'
+  quote_sha256: 4d0ccfe2fe8b9f3e57649578f64ced778732f4a8df291dcdfa46333d6350ca72
+- id: E6
+  kind: simulation
+  statement: 'Time series of fast shock collision with the transition region: refraction, out-going Alfven wave with wedge shape and large current density without velocity convergence.'
+  uncertainty: Low Mach numbers make resulting shocks hard to see.
+  loc:
+    sec: '6.2'
+    fig: '12'
+    eq: ''
+    page: '15'
+  quote_sha256: 68caf49af17336bdeb43a582b2317eb7712d96f0252ee28bca00d3914b9f53be
+- id: E7
+  kind: analysis
+  statement: Test simulations of linear waves show Qa is an excellent measure of dissipation for Alfven waves and for fast waves in low beta, but underestimates slow-wave dissipation.
+  uncertainty: 2D Cartesian tests, 128x64 grid, beta 0.1 and 5.
+  loc:
+    sec: 5; App. B1
+    fig: B1
+    eq: 23-28
+    page: 13-14, 22
+  quote_sha256: dc541db7c5cf8f02761cacf45c90e2ac8b97a271afb1ebcf13a5c6f7c30fd875
+- id: E8
+  kind: simulation
+  statement: 'Resolution test: Poynting flux to 10 Mm changes by less than 50% across three grid resolutions.'
+  uncertainty: Simplified run without radiation and conduction, single sinusoidal pulse.
+  loc:
+    sec: App. A
+    fig: A1
+    eq: A3
+    page: 20-21
+  quote_sha256: 1ac39a498d5f73967d49747011e24aa3abe19c31c4e4f24f3059d84fb730a697
+premises:
+- id: P1
+  statement: Propagating Alfven waves have been observed in the solar atmosphere and are plausible carriers of energy in open field regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 0ff7295f5ea7b56d9acc4b3ae29f2c8f0409c7d9f8102888aac77e5757f4731d
+- id: P2
+  statement: In 1D, nonlinear steepening of Alfven waves and shock formation dominate wave dissipation; switch-on fast shocks occur in the higher chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 6.1
+    fig: ''
+    eq: ''
+    page: 1, 15
+  quote_sha256: e32e60b9638c8d973292edb87b593a9ae13f31f3f6fe4d45ded913a66e27de42
+- id: P3
+  statement: Self-consistent corona-wind models must include radiative cooling, conduction and enthalpy flux of the wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 39d4dbb7a5401b82e73f9bdc44ccd3207ca71976198995b58e566e1791071fdb
+- id: P4
+  statement: Interaction of outward and reflected Alfven waves triggers the MHD turbulent cascade.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 81769182e410b815b2dba032f6b2c2ace9f57c2cb2f737d5cdb0c9f9b7826caa
+- id: P5
+  statement: Kilogauss flux concentrations exist even in polar coronal holes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 89550e614035d4beb8a34f2e2cbc865073ba4062288bd13678f45b068c3d610a
+- id: P6
+  statement: Phase mixing in horizontally inhomogeneous media enhances Alfven wave dissipation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6.2'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 3586cfab52dd6e5a1de2326c9b86ad8549aa8e5e7efb489454ab3f5acab426dd
+assumptions:
+- id: A1
+  statement: Single-fluid ideal MHD from photosphere to interplanetary space, with gravity, classical field-aligned conduction and parametrized radiative cooling; no explicit viscosity or resistivity, dissipation via shocks and numerical errors.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 1-14
+    page: 2-4
+  quote_sha256: 7149b6e99babe0e31b6960e8dc910a15a91d14fd6e2a1b419fafc1465c98b078
+- id: A2
+  statement: 2.5D with translational symmetry; only shear Alfven (one transverse component) driving, no torsional or kink driving; no solar rotation.
+  loc:
+    sec: 2; 7
+    fig: ''
+    eq: ''
+    page: 2, 18
+  quote_sha256: 98641ce809433030c2bbaa2afea9848a3ad8529d07efc7c0bffd7dc0aa7b763a
+- id: A3
+  statement: Single kilogauss flux tube expanding to ~3 G below 4 Mm (weaker than typical ~10 G polar field for computational reasons), potential-field initial structure, no non-magnetic atmosphere.
+  loc:
+    sec: '2'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: d2ba9601e5e6cf031ccc9c249d87059b9d03cc4412c91e0ddd8c79d2404804fa
+- id: A4
+  statement: White-noise boundary spectrum with total power (2.2 km/s)^2, about twice the observed photospheric velocity.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 15-18
+    page: '6'
+  quote_sha256: 3d483367849bd09ca9b3977e9ae743706b1b97089ae3b4fd14ab0970a980b619
+- id: A5
+  statement: Heating decomposed into Qn (adiabatic + hydrodynamic shocks) and Qa (numerical viscous/resistive dissipation), and Qa further into compressible (div v < 0) and incompressible parts.
+  loc:
+    sec: 5; 6.3
+    fig: 13a
+    eq: 24-28
+    page: 13-15
+  quote_sha256: 75d109de5c5abc3b57a310fc4b942e6a02ed30f69460a148e5c3815194e10d3b
+reasoning:
+- from:
+  - P1
+  - P3
+  - A1
+  - A2
+  - A3
+  - A4
+  - E1
+  - E3
+  to: C1
+  note: Ab initio run reaches quasi-steady hot wind; profiles compared with observations.
+- from:
+  - P2
+  - E5
+  - E7
+  - A5
+  to: C2
+  note: Spatial coincidence of Qa with shocks and converging flows identifies shock heating.
+- from:
+  - E6
+  - E4
+  - A5
+  to: C3
+  note: Heating event analysis at TR collisions; replaces earlier turbulence interpretation.
+- from:
+  - P6
+  - E6
+  to: C4
+  note: TR concavity gives horizontal VA gradients enabling phase mixing (interpretive).
+- from:
+  - E4
+  to: C5
+  note: QAS component peaks near 30 Mm.
+- from:
+  - E4
+  - E7
+  - A5
+  to: C6
+  note: Incompressible part of Qa dominates above 21 Mm.
+- from:
+  - P4
+  to: C7
+  note: Finer radial grid removes cascade signature; spectrum not Kolmogorov-like.
+- from:
+  - E3
+  to: C8
+  note: Pressure-gradient force decomposition (Fig. 6).
+- from:
+  - P2
+  to: C9
+  note: Time-distance diagrams show TR lifted by fast shocks; speeds compared with observed fast spicules.
+- from:
+  - P4
+  to: C10
+  note: Reflected-wave signatures in time-distance diagram with large density fluctuations.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: Non-thermal line broadening (transverse velocity amplitude)
+  result: Simulated transverse amplitude about twice observed values.
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '3'
+    fig: 3d
+    eq: ''
+    page: '8'
+  quote_sha256: fea0a5ae8141882990533b61a281b2ac1a95967c8bcc6098b7d4a57780ae19de
+- id: D2
+  quantity: Transition-region / spicule rise speed
+  result: Up to ~60 km/s, below >100 km/s of fast spicules.
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: '7'
+    fig: '8'
+    eq: ''
+    page: '18'
+  quote_sha256: 73dad21a69b87adbfb1731677fb9468ead8961c0fcf197684cf8e7ce96e3b1de
+limitations:
+- by: author
+  statement: Heating is measured from numerical dissipation larger than in the real Sun; resolution dependence needs further study (shock heating argued robust via Rankine-Hugoniot).
+- by: author
+  statement: Current density in wedge-shaped Alfven fronts and phase-mixing heating may depend on resolution and could weaken with more grid points.
+- by: author
+  statement: 2.5D cannot capture 3D turbulence; torsional and kink modes not included.
+- by: author
+  statement: Single fluid used even where protons and electrons decouple; classical conduction everywhere; temperature regarded as electron temperature.
+- by: author
+  statement: No non-magnetic atmosphere below the canopy; field at TR weaker than typical polar values; boundary amplitude twice observed.
+- by: extractor
+  statement: Comparison with observations is visual overlay; no quantitative goodness-of-fit is reported.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

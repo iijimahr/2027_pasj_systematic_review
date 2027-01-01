@@ -1,0 +1,410 @@
+schema_version: '0.2'
+card_id: 2023A&A...669A..47P
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet-Sun partially ionized photosphere/chromosphere, 2D
+    parameters: pulse amplitude A = 10 km/s, width 0.05-0.2 Mm, launched at y0 = 0.3 Mm; B0y = 30 G, B0z = 0-10 G
+  quantitative: true
+  hedge: suggest
+  statement: Large-amplitude impulsively generated, linearly coupled Alfven and magnetoacoustic waves are damped by ion-neutral collisions and can significantly heat the chromosphere.
+  loc:
+    sec: Abstract; 4
+    fig: 10; 11
+    eq: ''
+    page: 1; 12
+  quote_sha256: 5cad21b1c08cde5af44f1be8e96a0c2183d1a184753454d63dae58b586173254
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: partially ionized chromosphere, 2D
+    parameters: small pulse amplitude A = 1 km/s, y0 = 0.3 Mm
+  quantitative: true
+  hedge: assert
+  statement: Small-amplitude waves damped by ion-neutral collisions negligibly change the chromospheric temperature and drive only slow flows.
+  loc:
+    sec: Abstract; 3.3; 4
+    fig: '3'
+    eq: '22'
+    page: 1; 6; 12
+  quote_sha256: 1c3f3d2de01f57fd1314f31c35c7e7ee848abf75c9b27f1a8b7c384aa85c53da
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere to low corona up to 20 Mm
+    parameters: A = 10 km/s; time-averaged upflow ~0.7-1.5 km/s at y = 20 Mm
+  quantitative: true
+  hedge: possible
+  statement: Large-amplitude waves generate plasma outflows that grow with height into the low corona and may eventually become a source of the solar wind; outflow speed increases with pulse amplitude.
+  loc:
+    sec: 3.4; 4
+    fig: 9; 10
+    eq: '23'
+    page: 9-10; 12
+  quote_sha256: 44f30b7e1bf531052a158ef2d764b55e3288f9eeb113d43db82a565517bf36ed
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: wave_unspecified@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: B0y = 30 G; B0z = 0-10 G sets linear coupling strength; A = 10 km/s, y0 = 0.3 Mm
+  quantitative: true
+  hedge: assert
+  statement: A larger transverse field strengthens the coupling between Alfven and magnetoacoustic waves, transferring more energy to magnetoacoustic waves; this deposits less heat but raises the outflow velocity.
+  loc:
+    sec: 3.4; 4
+    fig: 11; 5
+    eq: ''
+    page: 11; 12
+  quote_sha256: 8e05c9752bfe0cd07e8585bffe76c59223490210691705831d6758684fe79fac
+- id: C5
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere/chromosphere
+    parameters: A = 10 km/s, B0y = 30 G; launch height y0 0.3-0.8 Mm
+  quantitative: true
+  hedge: assert
+  statement: Heating is maximal for pulses launched near the middle-to-top of the photosphere and drops for higher launch heights because the ionization degree grows with height, weakening ion-neutral thermalization of magnetoacoustic waves.
+  loc:
+    sec: 3.4; 4
+    fig: '11'
+    eq: 24-25
+    page: 11-12
+  quote_sha256: 4e29f8b82ef5af9360ffecc45e539253ccfb903c38e40416f0c12f2384e05393
+- id: C6
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: A = 1 km/s, B0z = 0 G vs A = 10 km/s, B0z = 5 G
+  quantitative: true
+  hedge: suggest
+  statement: From ion-neutral velocity drifts, Alfven waves dominate heating for small amplitude without transverse field, whereas magnetoacoustic waves dominate for large amplitude with a 5 G transverse field.
+  loc:
+    sec: 3.3; 3.4
+    fig: 4; 8
+    eq: ''
+    page: 7; 9
+  quote_sha256: b3da5f3c73009a3beb8984d091775dcb9c1ebdd3ad30670f1752c9f1d46921f2
+- id: C7
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere to low corona
+    parameters: all simulated cases
+  quantitative: false
+  hedge: assert
+  statement: The simulated flow magnitudes are small and substantially lower than observed inflows and outflows; the numerical results do not fully fit observations.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: bb1d45452bf535821823cdfe2266a950e8d1d27fcdbc4c01edf37c12390860b6
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Small-amplitude case (A = 1 km/s, B0z = 5 G): maximum relative ion temperature perturbation ~0.08 and time-averaged value ~0.07 in the lower corona; vertical velocity max ~6 km/s, time-averaged downflow ~-0.06 km/s up to 20 Mm.'
+  uncertainty: Not stated; 2D, values read from plots.
+  loc:
+    sec: '3.3'
+    fig: '3'
+    eq: 22-23
+    page: '6'
+  quote_sha256: 69617ca2db3deb6a4b1a304feee7d4a8004080d127e2fad68bbba6040ee3abcc
+- id: E2
+  kind: simulation
+  statement: 'Large-amplitude case (A = 10 km/s, B0z = 5 G): max relative ion temperature perturbation ~1.3 (vs ~1 for pure Alfven earlier); vertical ion velocity up to ~70 km/s; downflow below ~5-7 Mm turning into outflow reaching ~1.1 km/s at 20 Mm.'
+  uncertainty: Not stated; values read from plots.
+  loc:
+    sec: '3.4'
+    fig: '10'
+    eq: ''
+    page: '10'
+  quote_sha256: e04dbcea384941eefe208c67f90506521c3530f8ad590ddd7660b74d848ade74
+- id: E3
+  kind: simulation
+  statement: 'Time-averaged outflow at 20 Mm decreases with transverse field: ~1.5 km/s (0 G), ~1.1 km/s (5 G), ~0.7 km/s (10 G); downflows ~-1.2 to -0.8 km/s near 2 Mm.'
+  uncertainty: Not stated.
+  loc:
+    sec: '3.4'
+    fig: '9'
+    eq: '23'
+    page: '9'
+  quote_sha256: 832c2b9438393f92bc12b33a2cf558f7728790f7e7abe61cf2127049ee2f3cf3
+- id: E4
+  kind: simulation
+  statement: Height- and time-averaged heating H peaks for launch height y0 = 0.4 Mm (H ~0.2) and is minimal at y0 = 0.8 Mm; H decreases with increasing transverse field.
+  uncertainty: H about half the earlier pure-Alfven value attributed to half pulse width.
+  loc:
+    sec: '3.4'
+    fig: '11'
+    eq: 24-25
+    page: '11'
+  quote_sha256: c0e2bee1739a8d2762d53fa5717927186e331db8fef3136d1c6ec11e6dff817f
+- id: E5
+  kind: simulation
+  statement: Ion-neutral velocity drifts are tiny below 0.5 Mm (strong coupling) and grow with height; for small amplitude they rise from ~1e-4 to ~1e-2 km/s with B0z; for large amplitude ~1 km/s, with vertical drift reaching 15 km/s for B0z = 5 G.
+  uncertainty: Not stated.
+  loc:
+    sec: 3.3; 3.4
+    fig: 4; 8
+    eq: ''
+    page: 6-7; 9
+  quote_sha256: b37c6e49950a748a8d8368324d49ba1f46766df046b5dff64700771f9bb47c4f
+- id: E6
+  kind: simulation
+  statement: Upward waves partially reflect near y ~0.8 Mm (low chromosphere); pulse splits into counter-propagating waves damped by ion-neutral collisions; peak vertical velocity grows with B0z for small amplitude (3, 6, 10 km/s for 0, 5, 10 G).
+  uncertainty: Propagation speeds estimated from time-distance plots.
+  loc:
+    sec: '3.3'
+    fig: 2; 5
+    eq: ''
+    page: 5-7
+  quote_sha256: 62bb6c10de27c94d0c0dc2f0b5ba7e0b54adc130ca40e9b37cbc85be668c0efc
+- id: E7
+  kind: simulation
+  statement: Changing pulse width from 0.05 to 0.2 Mm increases the relative temperature about sevenfold; transverse and vertical peak velocities vary over 7.7-40 and 20-72 km/s with width.
+  uncertainty: Not stated.
+  loc:
+    sec: 3.4; 4
+    fig: '7'
+    eq: ''
+    page: 8; 12
+  quote_sha256: 72ef9773d0c79b1a7a5c381029eb34b8c3a88c56c2b9f1293a761577262ad09e
+premises:
+- id: P1
+  statement: Alfven and magnetoacoustic waves each heat the chromosphere and drive outflows via ion-neutral collisions in two-fluid models, but rates were insufficient for observations.
+  source: external
+  card_ref: null
+  loc:
+    sec: Abstract; 1
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 91c489c798c9f9de7932ca08986384e8c8a8a372e77e440daa3876c07e527e88
+- id: P2
+  statement: The ionization degree is ~1e-4 at the temperature minimum and grows with height in the chromosphere, justifying a two-fluid model.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: d39397648ae7c3ed35b4febd4b1035d4d59e224e3e10773c90d573b5792318b8
+- id: P3
+  statement: Ion-neutral collisional damping of Alfven waves is significant in the chromosphere; short-period photospheric Alfven waves may not reach the corona; damping is weaker for stronger fields and longer periods.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 23145354c57601d2a7c2f4d38b9df1ed71a00e2d5190d1373765c6519bf1d11a
+- id: P4
+  statement: Observations found Alfven wave dissipation in the chromosphere, likely by ion-neutral collisions, with large-amplitude waves raising temperature by up to 5%.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 91f5397fa55ec7f4ea487cfc422e10a9774c32b2df02a54de430835085a4774d
+- id: P5
+  statement: A nonzero transverse magnetic field component linearly couples Alfven and magnetoacoustic waves; they decouple when it vanishes.
+  source: general
+  card_ref: null
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 6f6c3fce5f9dc31984c5dd3c0661d3409bea455d3b43e6b490e8dc890bf85644
+- id: P6
+  statement: Nonlinear Alfven waves can drive magnetoacoustic waves by the ponderomotive force.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b4f0afaaf6a9bb438e42d1b93d727bd93c3c9ad1abdc8ceec490f9c154ab5e76
+assumptions:
+- id: A1
+  statement: Two-fluid model (ion+electron fluid and hydrogen neutral fluid) coupled by ion-neutral collisions with classical cross section; helium neglected.
+  loc:
+    sec: 2; 2.1
+    fig: ''
+    eq: 1-12
+    page: 2-3
+  quote_sha256: 44840b88a32e31e4b8064785ac89e4073e1a7e9fc5ae048d6f8b98c41546cfe5
+- id: A2
+  statement: Ionization, recombination, radiation, viscosity, thermal conduction and resistivity are neglected.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: e8880aae5708505468a02adec549ea686468c429b1a58b5d824e7cfb2d08e637
+- id: A3
+  statement: Background is a magnetohydrostatic equilibrium with semi-empirical quiet-Sun temperature, uniform vertical field 30 G plus transverse 0-10 G.
+  loc:
+    sec: '2.2'
+    fig: '1'
+    eq: 13-18
+    page: 3-4
+  quote_sha256: c086d248cfb3e1b3b818f2c11c28a438bf49b5588d49a56139c6168de3a8f7e7
+- id: A4
+  statement: Waves are excited by a single Gaussian pulse in transverse ion and neutral velocities at t = 0.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: '21'
+    page: '4'
+  quote_sha256: 74f259cf5ecb76844e85ff9ecc2a50934319631218b39bba96be2250d4cba4b9
+- id: A5
+  statement: 2D box 0.16 Mm wide, -0.5 to 60 Mm high, with a stretched upper grid to absorb reflections.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: d2b576505171de67ffdad6dbab71520e19b484801602b87532937890873a9371
+reasoning:
+- from:
+  - P1
+  - P2
+  - A1
+  - A3
+  - A4
+  - E2
+  - E7
+  to: C1
+  note: Large-amplitude pulses produce order-unity relative ion temperature increases via ion-neutral heating terms.
+- from:
+  - E1
+  - A4
+  to: C2
+  note: Small-amplitude pulses give only ~0.07-0.08 relative temperature perturbations and weak flows.
+- from:
+  - E2
+  - E3
+  - P4
+  to: C3
+  note: Time-averaged vertical velocity turns from downflow to growing outflow with height; related to solar wind origin.
+- from:
+  - P5
+  - E4
+  - E3
+  to: C4
+  note: Heating H decreases with B0z, explained by stronger coupling moving energy to magnetoacoustic waves.
+- from:
+  - P2
+  - E4
+  to: C5
+  note: H vs launch height peaks near photosphere top; higher ionization above reduces collisional thermalization.
+- from:
+  - E5
+  to: C6
+  note: Relative size of transverse vs vertical ion-neutral drift indicates which wave type heats.
+- from:
+  - E3
+  - E2
+  to: C7
+  note: Time-averaged flows of ~1 km/s compared qualitatively to observations.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: ion-neutral velocity drift (transverse vs vertical components)
+  result: Transverse drift dominates for small amplitude, B0z = 0 (Alfven heating); vertical drift dominates (15 km/s) for large amplitude, B0z = 5 G (magnetoacoustic heating)
+  discriminates:
+  - ion_neutral_damping
+  - mode_conversion
+  loc:
+    sec: 3.3; 3.4
+    fig: 4; 8
+    eq: ''
+    page: 7; 9
+  quote_sha256: 59bcaab5413d3da487aa2b5ca878ad5f9ff4c02d4404cb483c018bcdabcad215
+limitations:
+- by: author
+  statement: Numerical results do not fully fit observational data and further investigations are required; flow magnitudes are substantially lower than observed.
+- by: author
+  statement: Nonideal and nonadiabatic effects, ionization/recombination, radiation, conduction, viscosity and resistivity are omitted; neutral helium is neglected though it may significantly affect Alfven wave damping.
+- by: extractor
+  statement: Single impulsive pulse in 2D with a narrow (0.16 Mm) box; heating is reported only as relative ion temperature perturbation, not compared with chromospheric energy losses.
+- by: extractor
+  statement: 'Internal inconsistency: Fig. 11 shows heating decreases with B0z, while the conclusions state that B0z = 10 G heats the chromosphere more significantly; and flows are said both to be ''in the observed ranges'' and ''substantially lower than observed''.'
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

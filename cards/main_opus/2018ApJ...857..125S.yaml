@@ -1,0 +1,346 @@
+schema_version: '0.2'
+card_id: 2018ApJ...857..125S
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: braiding_thinning
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: pair of expanding, merging magnetic flux tubes (1 kG footpoints) in the lower atmosphere up to 2 Mm
+    parameters: counter-rotating vortex drivers, amplitude 1 km/s, period 30 s
+  quantitative: false
+  hedge: assert
+  statement: Interacting counter-rotating photospheric vortex motions in merging flux tubes stress the field and reorganise it into many short-lived thin magnetic substructures, turning a monolithic tube into a multi-threaded one.
+  loc:
+    sec: 3.2, 4
+    fig: '3'
+    eq: ''
+    page: 4, 7
+  quote_sha256: 27951a40eb924eb4fb6768655765f5718990c742c99e4b8855d1298e1b610915
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: upward_propagation
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: merged flux tube, chromosphere
+    parameters: substructures <= 0.4 Mm wide, vertical velocity ~1 km/s
+  quantitative: true
+  hedge: suggest
+  statement: The magnetic substructures coincide with vertical-velocity peaks of about 1 km/s and act as waveguides transporting energy and momentum upward.
+  loc:
+    sec: 3.2, 4
+    fig: '3'
+    eq: ''
+    page: 4, 8
+  quote_sha256: e2fad9a8473b0d1f5d68ce37f590e0614f380fbf4dbca4163126afbc587ae15e
+- id: C3
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: merge point of tubes (plasma-beta ~1), upper chromosphere z ~1.3 Mm
+    parameters: peak T ~60,000 K at t = 360 s
+  quantitative: true
+  hedge: assert
+  statement: Superposition of the interacting torsional perturbations grows until it exceeds the sound and Alfven speeds, forming shocks that heat the local plasma by about an order of magnitude to roughly 60,000 K.
+  loc:
+    sec: 3.3, 3.4
+    fig: 4, 7
+    eq: ''
+    page: '6'
+  quote_sha256: 5cad29c5370594ab6a16a4e7d4f92de818b1f75cea338c139557ce029d63fa31
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: merged flux tube centre
+    parameters: shock speed ~50 km/s
+  quantitative: true
+  hedge: possible
+  statement: The shocks propagate upward at about 50 km/s as conduits of momentum and energy, offering a possible new way to drive spicules or chromospheric jets and to supply energy and mass upward.
+  loc:
+    sec: 1, 4
+    fig: '5'
+    eq: ''
+    page: 2, 8
+  quote_sha256: aa0f5513a21f41659ec5e6414fe31028ac4c8927bad73797ef4543696ca45cad
+- id: C5
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: upward_propagation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: upper chromosphere, z = 1.2 Mm
+    parameters: plane-integrated total energy at t = 360 s
+  quantitative: true
+  hedge: possible
+  statement: Interacting photospheric vortex motions are a potentially efficient mechanism for energy transfer from lower to upper atmosphere; plane-integrated energy in the upper chromosphere rises by up to about 20%.
+  loc:
+    sec: 3.4, 4
+    fig: '6'
+    eq: 3-5
+    page: 6, 8
+  quote_sha256: df9a9fb2a0301df9efa009303990bbe37f55b4cac9c339ef53a341e3578cee17
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D ideal MHD run of two identical axisymmetric 1 kG flux tubes in a stratified model atmosphere, merging at z ~0.8 Mm; domain 4 x 2.8 x 2 Mm with 100x100x200 cells, run to 400 s.
+  uncertainty: Numerical asymmetries arise from the grid; stated to remain small. No significant boundary reflections reported.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: 1-2
+    page: 2-4
+  quote_sha256: 4c1d4fe635dc4462a2abb3e135194c970fdc3ab0a873778050efec117766aab5
+- id: E2
+  kind: simulation
+  statement: Snapshots show thin magnetic substructures (width <= 0.4 Mm) forming and disappearing sporadically, visible in field strength but hardly in density, drifting away from the merged-tube centre.
+  uncertainty: Not stated quantitatively.
+  loc:
+    sec: '3.2'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: 2738cac5aaf3d054f9738240c0c0e1fedb7a434e07683e21a3748faaf6a74a7c
+- id: E3
+  kind: analysis
+  statement: 'Comparison of advection (v x B) and diffusion (eta J) terms of Ohm''s law: advection is several orders of magnitude larger, so field reorganisation is ideal.'
+  uncertainty: Uses a conservative estimate of eta; numerical diffusion is small but non-zero.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: 4-6
+  quote_sha256: ad9a86df087e625cd2dbce0b3cb41c237f8a9f8d8809df48710b99e012c7a471
+- id: E4
+  kind: simulation
+  statement: Time series of Alfvenic and sonic Mach numbers at the domain centre (z = 1 Mm) shows growth beyond unity (shock) and later separation into magnetic and hydrodynamic shock fronts at t ~300 s.
+  uncertainty: Point not at lowest shock formation height.
+  loc:
+    sec: '3.3'
+    fig: '4'
+    eq: ''
+    page: '6'
+  quote_sha256: 8335babf0b8f259cef00d8314f1f87cb53bbec38a9fd50965d69c1fc09e98c26
+- id: E5
+  kind: simulation
+  statement: Height profile of plane-integrated internal, kinetic and magnetic energies at t = 360 s; kinetic and magnetic energy peak near the lower boundary; total energy at z = 1.2 Mm up ~20%.
+  uncertainty: Localised shock energy is averaged out in plane integration.
+  loc:
+    sec: '3.4'
+    fig: '6'
+    eq: 3-5
+    page: '6'
+  quote_sha256: bf268a384cb7ba88d2c5e7350145be70acb49be3217a3918abe40e76fddd71b4
+- id: E6
+  kind: simulation
+  statement: 'Cross-section at z = 1.3 Mm, t = 360 s: shock interior is low-density and hot (~6e4 K), with enhanced density at the shock edge; temperature near tube edge stays near initial.'
+  uncertainty: Asymmetries in the profile are numerical.
+  loc:
+    sec: '3.4'
+    fig: '7'
+    eq: ''
+    page: 6-7
+  quote_sha256: beda23673c69f368016842c8c4506987d4df272ac8b75150b14c0ad4aaf861ae
+- id: E7
+  kind: simulation
+  statement: Vertical velocity map shows a high-velocity upflow region in the domain centre; shocks propagate upward at about 50 km/s.
+  uncertainty: Not stated.
+  loc:
+    sec: 1, 3.3, 4
+    fig: '5'
+    eq: ''
+    page: 2, 7, 8
+  quote_sha256: 98290e447fd3af3fed41274ab9e10e800ab75b4c1267d87b7a08be9ff571c791
+premises:
+- id: P1
+  statement: Photospheric vortex motions are observed frequently, are more numerous than thought, and can supply mass and energy to the upper atmosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 236f18b15c0c82f054c75e5324c2e388a4ecc9da2f551293497cdb3b2aeb794c
+- id: P2
+  statement: Vortex motions in a single expanding flux tube excite fast, slow and Alfven waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: cb5a84e9d0dd2f5b688706a95ba325b7d5d1989eace8a05ca03a8967cdea9b72
+- id: P3
+  statement: Torsional motions can be reflected at the transition region and damped, producing heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 997db9794664f40f735fd4ad2e84e65e7bcf90792e194810adee5be50d74a0c0
+- id: P4
+  statement: 2D studies of merging flux tubes found chromospheric shocks and wave dissipation that can contribute to heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: c7e35731d8c18d2fefc124d7a8747df7d41c125806abef72572c42ba48065757
+- id: P5
+  statement: Spicules are observed to be multi-threaded and to split and merge; their driving mechanism is unsettled.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 4
+    fig: ''
+    eq: ''
+    page: 2, 8
+  quote_sha256: ccf4f96600dab963113563e52d830928007ea0ae95197974dd30f5adbba11d1a
+- id: P6
+  statement: Stable networks of flux tubes are observed in relative pressure balance for extended periods.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: 82d6646839ce4f48416f94aea7168da7019ff9f7863c233aaec14fe0772a3730
+assumptions:
+- id: A1
+  statement: Ideal MHD with background/perturbation split; artificial diffusivity added only for numerical stability.
+  loc:
+    sec: 2, App. A
+    fig: ''
+    eq: A1-A9
+    page: 2, 8
+  quote_sha256: b2d294687653918b2559e1808c6ac420551f11a440f359ca4f8fe17419fcdb24
+- id: A2
+  statement: Non-force-free equilibrium held by analytic background forcing terms representing unmeasured small-scale forces; their added energy is small.
+  loc:
+    sec: 2, App. B
+    fig: ''
+    eq: B17-B19
+    page: 3, 9
+  quote_sha256: 2a5f0a3f927c475e535f192fbb42b713f4f2be21ad5c7c77e592b9a2e05ba66a
+- id: A3
+  statement: Temperature and density along tube axis follow a standard semi-empirical 1D quiet-Sun model; domain stops at 2 Mm, below the transition region.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 07e741893621910f1be4f983b0eb14909f89f34b13b3955db72b8dd94a993450
+- id: A4
+  statement: Drivers are equal-magnitude, opposite-rotation torsional velocity perturbations at the tube axes with 30 s period and 1 km/s amplitude.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 1-2
+    page: '4'
+  quote_sha256: f835acd93504a902c2c89bcb35461f1230b80df2668dcf64476fb07eba90be73
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - A1
+  - A4
+  to: C1
+  note: Substructures appear in field strength from vortex interaction; Ohm's law comparison shows ideal advection, not diffusion, reorganises the field.
+- from:
+  - E2
+  - P5
+  to: C2
+  note: Co-location of substructures with vz peaks interpreted as waveguides; linked to observed multi-threaded spicules.
+- from:
+  - E4
+  - E6
+  - A4
+  - P4
+  to: C3
+  note: Mach numbers exceeding unity at merge point show shock formation; temperature profile shows localised heating.
+- from:
+  - E7
+  - E4
+  - P5
+  to: C4
+  note: Upward 50 km/s shock and upflow region interpreted as a spicule-driving mechanism.
+- from:
+  - E5
+  - E6
+  - P1
+  to: C5
+  note: Integrated energy increase in upper chromosphere taken as evidence of efficient energy transfer upward.
+predictions:
+- id: F1
+  statement: Magnetic substructures formed this way would be hard to identify in intensity maps despite enhanced velocity and field perturbations.
+  discriminates:
+  - braiding_thinning
+  observable: fine structure in magnetic field / velocity vs intensity
+diagnostics: []
+limitations:
+- by: author
+  statement: Numerical asymmetries arise from grid representation, stated to remain small.
+- by: author
+  statement: Small non-zero numerical diffusion exists in the code.
+- by: author
+  statement: Plane-integrated energy averages out the localised shock energy.
+- by: extractor
+  statement: Domain ends at 2 Mm below the transition region, so claimed energy transport into the corona is not simulated directly.
+- by: extractor
+  statement: Single idealised configuration (one driver period, amplitude, symmetric tubes); no parameter study or comparison with radiative losses.
+- by: extractor
+  statement: Ideal MHD without radiation, conduction or partial ionisation in the chromosphere.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

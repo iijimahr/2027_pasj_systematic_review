@@ -1,0 +1,216 @@
+blind_id: Kb2f14eed57
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@transition_region
+  - from: magnetic_free_energy@transition_region
+    arrow: braiding_thinning
+    to: magnetic_free_energy@transition_region
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region, small-scale cool transition-region loops
+    parameters: 24 explosive events, Si IV 1394 A, 1 h observation
+  quantitative: false
+  hedge: suggest
+  statement: Explosive events in active regions are most probably energy release by magnetic reconnection resulting from braiding of small-scale transition-region loops driven by continuous footpoint motions.
+- id: C2
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region
+    parameters: 20 of 24 events without H-alpha wing counterpart
+  quantitative: true
+  hedge: suggest
+  statement: Most active-region explosive events lack H-alpha wing counterparts, indicating energy release mostly in the upper chromosphere and/or transition region rather than lower down.
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@transition_region
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: propagating loop brightenings in active region
+    parameters: 2 of 24 events
+  quantitative: false
+  hedge: possible
+  statement: Rarely, chromospheric jet-like upflows can trigger explosive events; the cold ejected plasma may be heated by energy release such as reconnection, leaving absorption components in the transition-region line.
+- id: C4
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: propagating loop brightenings
+    parameters: apparent speed 18 km/s
+  quantitative: true
+  hedge: speculate
+  statement: Propagating brightenings at about 18 km/s may result from reconnection in a chain of braiding knots along the loops occurring successively.
+- id: C5
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: loop footpoint conjunction area
+    parameters: events 3 and 4
+  quantitative: false
+  hedge: suggest
+  statement: At loop conjunction areas, no spectra show absorption-seeded profiles typical of low-lying reconnection; if reconnection operates there it occurs higher, in the upper chromosphere/transition region.
+evidence:
+- id: E1
+  kind: observation
+  statement: Automatic detection over ~105,768 Si IV spectra found 103 non-Gaussian (wings > 50 km/s) spectra grouped into 24 events; all are associated with loop brightenings in the 1400 A slit-jaw images.
+  uncertainty: Small field of view; ~1 h sit-and-stare; 17 s cadence; detection thresholds chosen by authors.
+- id: E2
+  kind: observation
+  statement: 'Classification: 2/24 at footpoint conjunction of loops, 16/24 general loop brightenings, 6/24 propagating loop brightenings; in H-alpha +/-35 km/s wings 2/22 bright granular lane, 2/22 dark jet-like features, 18/22 no response.'
+  uncertainty: Two events outside the H-alpha field of view; H-alpha line core not examined because crowded.
+- id: E3
+  kind: observation
+  statement: Loop brightenings 8-10 arcsec long brighten simultaneously at 17 s cadence; EE profiles appear only briefly, then become single Gaussian while the loop stays bright; multiple loop threads visible.
+  uncertainty: Apparent motion not measurable at 17 s cadence.
+- id: E4
+  kind: observation
+  statement: A propagating brightening moved along an S-shaped flux tube at an apparent speed of ~18 km/s, associated with a dark blue-wing jet-like H-alpha feature; Si IV profiles show Fe II and Ni II absorption components.
+  uncertainty: Speed from a single time-slice; projection effects.
+- id: E5
+  kind: observation
+  statement: At a loop conjunction event, H-alpha wing profiles show no significant change during the EE; the wing lightcurves drop ~6% due to an unrelated dark feature.
+  uncertainty: Slit blocking affects the 1400 A lightcurve after peak.
+- id: E6
+  kind: observation
+  statement: Some loop brightenings show a tilted red-blue asymmetry (top redshifted, bottom blueshifted) for under a minute, but not associated with H-alpha features.
+  uncertainty: Transient; authors decline to interpret as twist.
+premises:
+- id: P1
+  statement: Explosive events are believed to be the signature of phenomena that are main contributors to coronal heating, and were first interpreted as bi-directional reconnection jets.
+  source: external
+- id: P2
+  statement: Most explosive events are associated with photospheric magnetic flux cancellation and occur in network lanes.
+  source: external
+- id: P3
+  statement: Absorption components from singly ionised species in Si IV profiles imply the emitting source lies low (dense, below cool overlying plasma); reconnection in the upper chromosphere/transition region cannot produce them.
+  source: external
+- id: P4
+  statement: Footpoint motions braid field lines, leading to reconnection and continuous dissipation of magnetic energy at small scales; 3D MHD models show this as a major source of active-region coronal heating.
+  source: external
+- id: P5
+  statement: Plasmoid instability in fast reconnection can reproduce observed explosive event profiles.
+  source: external
+assumptions:
+- id: A1
+  statement: An H-alpha wing feature with similar structure and evolution as in the 1400 A images is taken as the EE counterpart; absence in H-alpha wings implies the source lies above the chromosphere.
+- id: A2
+  statement: Explosive events are defined as Si IV profiles with enhanced wings beyond 50 km/s on both sides or widths above 3 times the quiet-Sun reference.
+- id: A3
+  statement: Multiple visible loop threads imply a complex loop system favorable for braiding.
+reasoning:
+- from:
+  - E1
+  - E3
+  - A3
+  - P4
+  - P1
+  to: C1
+  note: Association with small-scale loops and partial brightening plus braiding models suggest braiding-driven reconnection.
+- from:
+  - E2
+  - A1
+  to: C2
+  note: Lack of H-alpha wing response for most events places energy release above the chromosphere.
+- from:
+  - E4
+  - P3
+  to: C3
+  note: Dark jet-like upflow plus absorption components indicate cold ejected plasma linked to EEs.
+- from:
+  - E4
+  - A3
+  to: C4
+  note: Intersecting loop threads and propagating brightening interpreted as successive reconnection.
+- from:
+  - E5
+  - P3
+  to: C5
+  note: No absorption-seeded spectra at conjunctions argues against low-lying reconnection there.
+predictions:
+- id: F1
+  statement: Forward modelling of observables (spectral lines, images) from 3D MHD reconnection in braided loops is needed to test whether braiding produces EE profiles.
+  discriminates:
+  - braiding_thinning
+  - magnetic_reconnection
+  observable: synthetic Si IV line profiles and images
+diagnostics:
+- id: D1
+  quantity: Si IV 1394 A line wing enhancement / Doppler shift (> 50 km/s)
+  result: 103 non-Gaussian spectra in 24 events, all in loop brightenings
+  discriminates:
+  - magnetic_reconnection
+- id: D2
+  quantity: Fe II / Ni II absorption components in Si IV profiles
+  result: present only in events tied to propagating brightenings with dark H-alpha jet-like features
+  discriminates:
+  - magnetic_reconnection
+  - mass_energy_advection
+- id: D3
+  quantity: H-alpha +/-35 km/s wing response
+  result: 18 of 22 events show none
+  discriminates:
+  - magnetic_reconnection
+- id: D4
+  quantity: red-blue asymmetry at 45-55 km/s (tilt along slit)
+  result: transient tilt in one event; twist not concluded
+  discriminates: []
+limitations:
+- by: author
+  statement: Small field of view; only two events at loop footpoints.
+- by: author
+  statement: H-alpha line core not analysed due to crowded features; counterparts there cannot be excluded.
+- by: author
+  statement: 17 s cadence too low to measure apparent motions of most loop brightenings.
+- by: author
+  statement: No forward model of braiding reconnection observables exists for direct comparison.
+- by: author
+  statement: Doppler shift of absorption blends depends on projection angle.
+- by: extractor
+  statement: No magnetograms used here; braiding inferred morphologically, not measured; no energy budget estimated.
+missing:
+- field: quantitative energy flux
+  reason: not_stated
+overflow: []

@@ -1,0 +1,64 @@
+arrow: thermal_conduction
+band: upper
+sub_questions:
+  - id: Q1
+    question: "existence: does field-aligned thermal conduction redistribute heat in the corona and solar wind (along loops, down to the transition region, outward into the wind)?"
+  - id: Q2
+    question: "sufficiency: is the conductive heat flux large enough to matter for the coronal/wind energy budget (as a loss balanced by heating, or as a carrier of energy to the wind and to the lower atmosphere)?"
+  - id: Q3
+    question: "variant: does conduction, through the outward conductive flux or nonlocal electron transport, shape solar-wind properties (terminal speed, suprathermal electrons, charge states)?"
+disagreements:
+  - claims: ["K91cf39c984:C6", "K4c7c524ba2:C3"]
+    relation: different_context
+    note: "The compare claim concerns how deposition height relative to the temperature peak changes the downward conductive share in a 1D wind tube; it qualifies, rather than contradicts, conduction acting downward in open-field models."
+  - claims: ["K2105ee6bab:C4", "K9c2dba0182:C6"]
+    relation: other
+    note: "Same line (L4); the neutral claim that scaling laws capture temperature but not density is about the adequacy of 1D conductive-radiative scaling, not about whether conduction operates, so it does not conflict with conduction smoothing loop temperatures."
+  - claims: ["K2171f1ef5f:C6", "Kf0613be532:C6"]
+    relation: other
+    note: "Same line (L2); the neutral speculative remark that flows dominate oscillations in one dataset does not bear on whether conduction redistributes heat in spicule-connected loops."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ''
+    evidence_certainty: moderate
+    certainty_reasons: "Several independent lines with different set-ups (1D wind tube K91cf39c984, 3D MHD L4, 1D loop shock K4df59ead1f, two-fluid reconnection run K985a4893b5, kinetic transport K9bf5546069) show conductive redistribution consistently. Rated down because almost all evidence is model output in which conduction is an imposed ingredient (indirectness), and the observational lines (K29b29b55ec, K97e69f7c4e) are only consistent with conduction, without a discriminating diagnostic. Rated up somewhat for coherence across very different models and partial observational consistency."
+    decisive_claims:
+      - {claim: "K985a4893b5:C6", why: "Two-fluid simulation resolves electron thermal fronts running far ahead of the compressive disturbance while ion temperature follows density; the species contrast isolates conduction as the cause of redistribution."}
+      - {claim: "K4df59ead1f:C2", why: "Shock jump conditions match Rankine-Hugoniot with gamma = 1.015, a quantitative signature that conduction from the shock front makes it nearly isothermal and heats ambient loop plasma."}
+      - {claim: "K9c2dba0182:C6", why: "3D MHD shows emission much smoother along field lines than the Ohmic heating input, i.e. field-aligned conduction redistributes spatially varying deposition (qualitative, one model)."}
+      - {claim: "K29b29b55ec:C6", why: "Observed microflare evolution (early temperature peak, rising emission measure) is the only direct observational line and is consistent with conductive cooling, although alternatives are not excluded."}
+    outweighed_claims:
+      - {claim: "K2171f1ef5f:C6", why: "Speculative and without diagnostics; it does not deny conduction, it only says flows dominate one oscillation dataset."}
+    would_change_if: "Observations of loop or wind thermal structure that require strongly suppressed field-aligned conduction (e.g. sustained large temperature gradients along loops inconsistent with Spitzer-type flux), or a direct measurement of conductive fronts that fails to match predicted speeds."
+    self_confidence: high
+    self_confidence_reason: "The claims are straightforward and no claim argues against conduction operating."
+  - sub_question: Q2
+    verdict: supported
+    context_split: ''
+    evidence_certainty: low
+    certainty_reasons: "Energy-budget evidence comes from simulations: Kfd9a60c1da shows conductive loss is the term wave heating must balance, and K91cf39c984 shows conduction partitions deposited heat between low corona and wind. Rated down for indirectness (model inputs and artificial diffusion in Kf0613be532), for a modeled heating flux below the cited observed conductive loss (Kfd9a60c1da), and because the only quantitative observational benchmark (~200 J m^-2 s^-1 quiet-corona loss) is cited rather than measured within the dossier."
+    decisive_claims:
+      - {claim: "Kfd9a60c1da:C4", why: "Explicit energy budget of the coronal volume: undriven corona loses internal energy through conduction, and the comparison with the observed quiet-corona conductive loss frames conduction as a major term in the budget."}
+      - {claim: "K91cf39c984:C6", why: "Parameter sweep shows that how much deposited heat is conducted downward controls low-corona density enhancement, demonstrating conduction is energetically significant in partitioning heat."}
+      - {claim: "K2105ee6bab:C4", why: "Across ~67,000 field lines, conductive-radiative scaling laws predict loop temperatures well, implying conduction is a dominant term setting loop temperature, though densities depart."}
+    outweighed_claims:
+      - {claim: "Kf0613be532:C6", why: "Supports conduction spreading Joule heat, but the heating itself comes from artificial diffusivity and no energy partition is given, so it adds little on magnitude."}
+    would_change_if: "A self-consistent model or measurement showing conductive fluxes small compared with radiative and enthalpy terms in the corona, or measured coronal temperature gradients implying conductive fluxes far below the heating requirement."
+    self_confidence: medium
+    self_confidence_reason: "Sufficiency here means energetic importance of a transport term rather than a heating source, and the dossier gives few explicit budgets."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ''
+    evidence_certainty: low
+    certainty_reasons: "Two independent lines (K9bf5546069 nonlocal kinetic transport with in situ charge-state comparison; Ka6eeb155b1 analytic scaling of outward conductive flux with expansion) plus K4c7c524ba2 matching an observed speed-temperature anti-correlation. Rated down for serious method concerns (single iteration, ad hoc collisions, single-height equilibrium), for unresolved alternative explanations (K4c7c524ba2 does not separate conduction from heating distribution), and for lack of a self-consistent terminal-speed solution in Ka6eeb155b1. Rated up slightly because K9bf5546069:C3 is tested against in situ O7+/O6+ data."
+    decisive_claims:
+      - {claim: "K9bf5546069:C3", why: "Kappa-dependent ionization from conduction-generated suprathermal electrons matches binned in situ O7+/O6+ better than Maxwellian, a test against independent data."}
+      - {claim: "K9bf5546069:C2", why: "Kinetic transport calculation shows downward heat transport from the temperature peak produces mild suprathermal tails (kappa 10-25) in the low corona; mechanism-level but approximate."}
+      - {claim: "Ka6eeb155b1:C6", why: "Analytic scaling of outward conductive flux with tube expansion gives lower outer temperature and slower wind for faster expansion, consistent with the observed inverse speed-expansion relation."}
+    outweighed_claims:
+      - {claim: "K4c7c524ba2:C3", why: "Reproduces the observed anti-correlation, but attributes it to either heating distribution or conduction without separating them, and the correlation reverses with source height, so it weakly bears on conduction specifically."}
+    would_change_if: "Charge-state calculations with non-equilibrium ionization and self-consistent electron distributions that match in situ ratios without suprathermal tails, or self-consistent wind models in which outward conduction does not control terminal speed."
+    self_confidence: medium
+    self_confidence_reason: "This sub-question mixes two distinct mechanisms (nonlocal electron tails and outward conductive driving) with few lines each."
+overall_note: "Thermal conduction clearly operates in the corona and wind and is energetically a major transport term, but the dossier's evidence is mostly model output with conduction built in; its specific roles in setting wind speed and suprathermal electron populations rest on few, approximate lines."

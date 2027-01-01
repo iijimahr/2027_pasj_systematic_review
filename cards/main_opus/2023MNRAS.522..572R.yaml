@@ -1,0 +1,444 @@
+schema_version: '0.2'
+card_id: 2023MNRAS.522..572R
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: gravitationally stratified, fully ionized plasma in heating-cooling balance
+    parameters: power-law heating H ~ rho^a T^b and optically thin cooling L ~ rho T^alpha with constant exponents
+  quantitative: true
+  hedge: possible
+  statement: Local balance of power-law heating and radiative cooling with hydrostatic equilibrium gives a linear temperature profile and power-law density and pressure profiles; observed non-exponential density profiles can be attributed to non-adiabatic effects and used to constrain the heating function.
+  loc:
+    sec: 3; 5
+    fig: ''
+    eq: 8-13
+    page: 3-4; 8
+  quote_sha256: 2a982096962fa5208e9a6cdeb9283ad7b00a1e091bfb4c1e3fa97493ca87d0da
+- id: C2
+  process:
+  - from: acoustic_wave@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: isothermal stratified atmosphere
+    parameters: chi = c_T tau_V / H; a = 1, negative b (stable heating scenarios)
+  quantitative: true
+  hedge: assert
+  statement: Thermal misbalance is the primary dispersion source for acoustic-gravity waves below 2 MK and comparable to gravity between 2 and 10 MK.
+  loc:
+    sec: 4.2; 5
+    fig: '1'
+    eq: '30'
+    page: 5-6; 9
+  quote_sha256: ac4daaca27ecbd1d5b7474f88718ca09c5008700396662721ed3665922501e80
+- id: C3
+  process:
+  - from: acoustic_wave@corona
+    arrow: upward_propagation
+    to: acoustic_wave@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: isothermal corona
+    parameters: T < 2 MK; ~1 MK for the 90 min case
+  quantitative: true
+  hedge: suggest
+  statement: Thermal misbalance lowers the acoustic cut-off frequency by up to sqrt(gamma), raising the cut-off period by about 30%; at ~1 MK this gives ~90 min instead of ~70 min, matching reported ~90 min periodicities.
+  loc:
+    sec: 4.3.1; 5
+    fig: '2'
+    eq: '28'
+    page: 6; 9
+  quote_sha256: 9ef65fe5364675d60e0ef1d34f491983f889055b91af9d4716a91bd1a29954af
+- id: C4
+  process:
+  - from: slow_wave@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: coronal loops, isothermal corona
+    parameters: T0 = 1.75 MK, mu = 0.6, b = -3, -5
+  quantitative: true
+  hedge: assert
+  statement: Thermal misbalance damps slow (acoustic) waves in the corona with characteristic damping times of 5-10 min, of the same order as observed wave periods, and shifts their periods by 10-30%.
+  loc:
+    sec: 4.3.1; 5
+    fig: '3'
+    eq: '27'
+    page: 6; 9
+  quote_sha256: 54c9db2bf4f51db03672c4287f4a031dafd785b04da4e756260237230d1ed501
+- id: C5
+  process:
+  - from: gravity_wave@corona
+    arrow: upward_propagation
+    to: gravity_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: isothermal thermally active coronal plasma
+    parameters: chi <= 0.47 (gamma = 5/3)
+  quantitative: true
+  hedge: suggest
+  statement: Thermal misbalance lowers the maximum (Brunt-Vaisala analog) frequency of gravity waves and makes them non-propagating at all angles when chi <= 0.47, i.e. at low coronal temperatures.
+  loc:
+    sec: 4.3.2; 5
+    fig: 1, 6
+    eq: 31, 32
+    page: 7-9
+  quote_sha256: 271c34c72dc330f8b42c2f85958f7bb6dd877c6d2f1c3bd3512ee3a49b432600
+- id: C6
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere (illustrative)
+    parameters: T0 = 5350 K, mu = 1.27, chi << 1
+  quantitative: true
+  hedge: possible
+  statement: Under photospheric conditions with strong heating-cooling, the acoustic cut-off period could increase from 210 s to 270 s; this mainly indicates that radiative processes matter for acoustic waves there.
+  loc:
+    sec: 4.3.1
+    fig: '5'
+    eq: ''
+    page: '7'
+  quote_sha256: 68ebe648784069f12cb93c95ec3fa8fcffe4181c56015f757f228b641be7d836
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Analytic stationary profiles: P0, rho0 power laws and T0 linear in height with index gamma_Q = (a-b+alpha-1)/(alpha-b); isothermal case requires gamma_Q = 1, i.e. a = 1.'
+  uncertainty: valid where a, b, alpha constant; conduction neglected
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 9, 11-13, 17
+    page: 3-4
+  quote_sha256: bb985cf9e394b7b9a54872d9421eaa7c4b1f19d54dc7206d31fe66e28f9fcdef
+- id: E2
+  kind: theory
+  statement: Dispersion relation for acoustic-gravity waves with thermal misbalance; it reduces to the standard relation when tau_V -> infinity and defines a misbalance cut-off N_SQ = c_T/2H.
+  uncertainty: linear, isothermal, fully ionized
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: 26-29
+    page: '5'
+  quote_sha256: 7f6067ae1d4a5bd0d5dc0dfbef34e7763a7ce8d33161c0263606bc2e2934257e
+- id: E3
+  kind: analysis
+  statement: 'chi versus temperature for b = -2 to -5 (a = 1) with database-based cooling: chi << 1 for T < 2 MK, chi ~ 1 for 2-10 MK; negative chi in some ranges (wave amplification) excluded.'
+  uncertainty: depends on chosen heating exponents; heating scenarios chosen for stability
+  loc:
+    sec: '4.2'
+    fig: '1'
+    eq: '30'
+    page: '6'
+  quote_sha256: 27b38f1bb35ae92c6c7cebe4c4c1053e8fd033f64f30f6601962280c17974a89
+- id: E4
+  kind: analysis
+  statement: 'Cut-off period versus temperature: misbalance increases cut-off period up to sqrt(gamma) (~30%) for nearly all temperatures up to 10 MK; at ~1 MK, ~70 min becomes ~90 min.'
+  uncertainty: actual cut-off lies between N_S and N_SQ
+  loc:
+    sec: 4.2; 5
+    fig: '2'
+    eq: '28'
+    page: 6; 9
+  quote_sha256: 95cfcd1f584d15ade6103a207c90975d1d79c0ba92f92a04f5ca5913edf45485
+- id: E5
+  kind: analysis
+  statement: 'Coronal dispersion at 1.75 MK: frequencies with misbalance lie below the no-misbalance case, period variations 10-30% (largest for long waves), damping times 5-10 min.'
+  uncertainty: two heating exponents shown (b = -3, -5)
+  loc:
+    sec: 4.3.1; 5
+    fig: '3'
+    eq: ''
+    page: 6-7; 9
+  quote_sha256: fadc5ac0d0463074ffade7efc309fac678f3cd473503494c43105bf19cc8c769
+- id: E6
+  kind: analysis
+  statement: Dispersion and damping computed for chromospheric conditions (10^4 K, mu = 0.6) and illustrative photospheric conditions (5350 K) where the non-propagating period rises from 210 s to 270 s.
+  uncertainty: photospheric optically thin assumption is rough; illustrative only
+  loc:
+    sec: 4.3.1
+    fig: 4, 5
+    eq: ''
+    page: '7'
+  quote_sha256: f58ab67878f325a3aa28e5012f559eafa5390a8152ed480eb686e7dae0d1fded
+- id: E7
+  kind: theory
+  statement: Gravity-wave oscillation frequency at large k decreases with decreasing chi and becomes imaginary (non-propagating) for chi <= 1/sqrt(2 gamma(gamma-1)) ~ 0.47.
+  uncertainty: isothermal; text gives both T < 2 MK (Fig. 1 discussion) and T0 <~ 1 MK (conclusions)
+  loc:
+    sec: 4.3.2; 5
+    fig: '6'
+    eq: 31, 32
+    page: 8-9
+  quote_sha256: f6729ed0415d8dbc7e3daf8fc3295d0ce26552ca833e03e6ca571739e3fb57a8
+premises:
+- id: P1
+  statement: Optically thin radiative losses are a piecewise power law in temperature with constants from an atomic database, adequate for corona and upper chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '5'
+    page: '3'
+  quote_sha256: ed4502b64cdb0ad86a73a6439aba636dbce170d60dcbb3228392f8ad892903c8
+- id: P2
+  statement: Specific heating mechanisms (current dissipation, Alfven waves/mode conversion, etc.) can be written as power laws of density and temperature with mechanism-dependent exponents.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '6'
+    page: 2-3
+  quote_sha256: 6167418a381fdbae891d195c6d09c22e0813bda9b98ebe2c6a9c2e71426825a1
+- id: P3
+  statement: Thermal misbalance theory relates observable wave parameters to the coronal heating rate and constrains heating exponents via wave stability and observed wave properties.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 2
+    fig: ''
+    eq: ''
+    page: 1-3
+  quote_sha256: b57857200d3a63130c20e63390cd041531fa327f6dfc9a8a2ccb017c9c5b9898
+- id: P4
+  statement: In strongly magnetized plasma, slow waves along the field are well described by hydrodynamic equations (infinite field approximation).
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 8165b34c0f93023f501aa6b06bad909f7bf15c39d1a5550893dbe14a8c867be7
+- id: P5
+  statement: Density structures with ~90 min periods are reported in the solar wind at 1 AU and at 2.5-15 solar radii; a standing shock at the 90 min cut-off period has been proposed to drive them.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 20a1d2c5b7068dfe40e2a3c31e264e7acb99d9485cad212ba992086c0daa91d3
+- id: P6
+  statement: Low-frequency atmospheric gravity waves were found […].
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: d46dbc2e2a208f14c58fa300f141fafa0b6a57c1082b173f0f7253175335a9f0
+- id: P7
+  statement: Isochoric and isobaric thermal stability criteria constrain admissible heating-cooling functions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 14-16
+    page: 3-4
+  quote_sha256: 7070c696265b042760092665d3edda8f001b5596e3807fc16dd4d73ac96190e9
+- id: P8
+  statement: Observed coronal wave periods range from minutes to tens of minutes.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4.3.1
+    fig: ''
+    eq: ''
+    page: 1; 6
+  quote_sha256: 3c183a38f1a66eafe26eb94f641715eabccc4ea80ee090bd968026f0640b4a48
+assumptions:
+- id: A1
+  statement: Plasma is fully ionized and radiation optically thin; magnetic field effects on acoustic/slow waves neglected.
+  loc:
+    sec: 2; 5
+    fig: ''
+    eq: ''
+    page: 2; 9
+  quote_sha256: 9128cd9d3ce2784650bdc078802b10500b0970b7605cddfb0ae3570cb5f717e8
+- id: A2
+  statement: Stationary state has exact local heating-cooling balance with no conductive energy fluxes, excluding thermal non-equilibrium and coronal rain.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '7'
+    page: '3'
+  quote_sha256: d63a4c6a3b07d6d86e354665b6f40fad346062a63672713f9fb84e95cb97d7a5
+- id: A3
+  statement: Exponents a, b, alpha constant over the region; thermal conduction coefficient constant.
+  loc:
+    sec: 2; 3
+    fig: ''
+    eq: ''
+    page: 3-4
+  quote_sha256: 7e43b4cba5db41f513d2f6230aa6836ab2dae1575efe21424b0fdf3882d31447
+- id: A4
+  statement: Wave analysis uses an isothermal atmosphere (a = 1) with negative b so waves are stable/decaying.
+  loc:
+    sec: '4.2'
+    fig: '1'
+    eq: ''
+    page: '5'
+  quote_sha256: 68806173e5528b04cd89cd68a09724f7dc7a4414e0148be47116306273dbf2c7
+- id: A5
+  statement: Uniform gravity, no large-scale flows, stable height profile; linear perturbations.
+  loc:
+    sec: 2; 5
+    fig: ''
+    eq: 18, 19
+    page: 2; 9
+  quote_sha256: 6e6cf35fa87936342ef3c1fff1566938bbddea3c7e805354775e2b3f225cfd8b
+reasoning:
+- from:
+  - P1
+  - P2
+  - P7
+  - A2
+  - A3
+  - E1
+  to: C1
+  note: Combining thermal and hydrostatic balance with power-law heating and cooling yields analytic profiles whose index encodes heating exponents.
+- from:
+  - E2
+  - E3
+  - A4
+  - P1
+  to: C2
+  note: Ratio chi computed versus temperature for stable heating scenarios.
+- from:
+  - E2
+  - E4
+  - P5
+  to: C3
+  note: Misbalance cut-off N_SQ compared with standard cut-off and reported ~90 min periodicities.
+- from:
+  - P4
+  - A4
+  - E5
+  - P8
+  to: C4
+  note: Dispersion relation solved for coronal parameters; damping time compared to observed periods.
+- from:
+  - E7
+  - E3
+  to: C5
+  note: Large-k gravity-wave frequency vanishes below chi threshold, mapped to temperature via Fig. 1.
+- from:
+  - E6
+  - A1
+  to: C6
+  note: Same dispersion relation applied illustratively to photospheric parameters.
+predictions:
+- id: F1
+  statement: Fitting observed non-exponential coronal density/temperature height profiles with the power-law forms gives gamma_Q and thus a constraint relating heating exponents a and b, which may indicate the heating mechanism.
+  discriminates:
+  - ohmic_dissipation
+  - mode_conversion
+  - turbulent_dissipation
+  observable: height profiles of density and temperature (EUV forward modelling, UV spectroscopy, radio, white light)
+- id: F2
+  statement: For plasma at ~1 MK the acoustic cut-off period should be ~90 min rather than ~70 min.
+  discriminates:
+  - upward_propagation
+  observable: periodicity of density perturbations in upper corona / solar wind
+- id: F3
+  statement: Propagating gravity waves should be absent in isothermal coronal plasma below about 1-2 MK where chi <= 0.47.
+  discriminates:
+  - upward_propagation
+  observable: gravity-wave signatures in corona
+diagnostics:
+- id: D1
+  quantity: height profiles of density and temperature (index gamma_Q)
+  result: proposed constraint on heating exponents; no data fitted
+  discriminates:
+  - ohmic_dissipation
+  - mode_conversion
+  - turbulent_dissipation
+  loc:
+    sec: 3; 5
+    fig: ''
+    eq: 9, 12
+    page: 4; 8
+  quote_sha256: aa9175819901ed089b28661618530869682a9ee78ff66309bcde49d87818a5e7
+- id: D2
+  quantity: acoustic cut-off period
+  result: increased by up to sqrt(gamma) (~30%) below 2 MK
+  discriminates: []
+  loc:
+    sec: '5'
+    fig: '2'
+    eq: '28'
+    page: '9'
+  quote_sha256: 1aaa19598d25e9f47fefe9c9bdd0e8ca1353eb5e041a34f55ea3ccd2ff084335
+- id: D3
+  quantity: slow wave damping time
+  result: 5-10 min at 1.75 MK
+  discriminates: []
+  loc:
+    sec: 4.3.1
+    fig: '3'
+    eq: ''
+    page: '6'
+  quote_sha256: 347e2d133a75fed4e6f113e1640ef83148aab7799d613308d619d0645c61ec1e
+limitations:
+- by: author
+  statement: Fully ionized, optically thin model limits applicability to temperatures above about 10^4 K; photospheric and chromospheric results are qualitative only.
+- by: author
+  statement: Height profile assumed stable without large-scale flows; magnetic field and thermal conduction effects need further study, including temperature-dependent conduction and height-dependent gravity.
+- by: author
+  statement: Constant heating/cooling exponents apply only in relatively small regions.
+- by: author
+  statement: Heating mechanisms giving unstable gravity/acoustic waves (e.g., positive b) were left outside consideration.
+- by: author
+  statement: Propagating gravity waves in non-adiabatic plasma need further investigation for non-isothermal profiles.
+- by: extractor
+  statement: The paper does not identify or test a specific heating mechanism; heating is a parametrized power law, so it bears on coronal heating only through proposed seismological constraints.
+- by: extractor
+  statement: Temperature threshold for non-propagating gravity waves is stated inconsistently (below 2 MK vs below ~1 MK).
+missing:
+- field: evidence (observation)
+  reason: not_stated
+- field: evidence (simulation)
+  reason: not_stated
+overflow: []

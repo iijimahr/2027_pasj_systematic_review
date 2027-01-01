@@ -1,0 +1,135 @@
+blind_id: K5b1b24dc33
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: wave_unspecified@corona
+    arrow: resonant_absorption
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: bright low active-region coronal loops at the limb
+    parameters: 0.75-1.0 Hz, ~1% intensity, 20 s windows
+  quantitative: true
+  hedge: suggest
+  statement: Enhanced power near 1 Hz, of order 1% of intensity, appears in coronal green-line emission preferentially on bright loops; the paper concludes MHD waves remain a viable coronal heating mechanism.
+- id: C2
+  process:
+  - from: wave_unspecified@corona
+    arrow: resonant_absorption
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: bright coronal loops
+    parameters: 41% of 1300 on-loop pixels vs 21% of 1100 off-loop pixels above 3 sigma
+  quantitative: true
+  hedge: suggest
+  statement: Comparison of on-loop and off-loop pixel statistics with artificial-data models suggests oscillations are detected where bright loops are present, and are not likely due to image misalignment.
+evidence:
+- id: E1
+  kind: observation
+  statement: Eclipse imaging at 10 Hz for ~140 s through a 3 A filter on the 5303 A coronal green line and a 100 A continuum filter; 2.2 arcsec (~1500 km) resolution.
+  uncertainty: alignment within ~1 arcsec; line/continuum channel misalignment increased noise so only line channel used
+- id: E2
+  kind: analysis
+  statement: Monte Carlo no-effect model (625 realizations) gives at least one 3 sigma peak 22% of the time and a 4 sigma peak ~1%; 4 sigma adopted as discrimination level.
+  uncertainty: real data mean power ~10% higher than model; noise more variable
+- id: E3
+  kind: analysis
+  statement: Injected damped oscillations of ~1% amplitude near 1.25 Hz give 40% of pixels above 3 sigma and 20% above 4 sigma, showing sensitivity to ~1% oscillations.
+  uncertainty: averaged over several tests
+- id: E4
+  kind: observation
+  statement: Over 4400 pixels, 29% have a peak above 3 sigma; in bright-loop region (1300 px) 41%; in region with few loops (1100 px) 21%.
+  uncertainty: 29% overall 'not conclusive on its own'
+- id: E5
+  kind: analysis
+  statement: Shift-induced noise from misalignment concentrates at loop edges and sharp gradients, not on bright loops.
+  uncertainty: 3.5 sigma threshold in no-effect model
+- id: E6
+  kind: observation
+  statement: Peak power concentrated in 0.75-1.0 Hz with loop-to-loop frequency variation; enhanced power ~1% of total intensity.
+  uncertainty: not quantified beyond map inspection
+- id: E7
+  kind: observation
+  statement: Earlier eclipse observation (1998) found no green-line oscillations above 2% of coronal intensity.
+  uncertainty: filter possibly off-band in 1998
+premises:
+- id: P1
+  statement: Oscillations in the ~1 Hz range are predicted from density fluctuations produced by resonant absorption of MHD waves, whose dissipation could heat the corona.
+  source: external
+- id: P2
+  statement: Fast-mode MHD waves with periods 0.1-1 s at ~1% of total power could carry enough energy to heat the corona; being damped, they are quasi-periodic.
+  source: external
+- id: P3
+  statement: Continuum intensity is proportional to coronal density (electron scattering) while green-line intensity scales with density squared, so compressive waves modulate intensity.
+  source: general
+- id: P4
+  statement: Impulsively generated short-period waves likely persist only as quasi-periodic oscillations for a few tens of seconds.
+  source: external
+- id: P5
+  statement: Other eclipse experiments reported white-light oscillations of 0.2-3.5% at 0.01-0.2 Hz, and 6 s oscillations in a CCD experiment.
+  source: external
+assumptions:
+- id: A1
+  statement: Atmospheric transmission variations negligible under near-photometric skies; not included in noise model.
+- id: A2
+  statement: 'Noise model: Poisson-like pixel noise plus realistic random frame shifts reproduces the real-data noise.'
+- id: A3
+  statement: Line-channel intensity fluctuations on bright loops represent real coronal density oscillations rather than instrumental effects.
+- id: A4
+  statement: A 20 s Fourier window balances signal-to-noise against sensitivity to quasi-periodic wavepackets.
+reasoning:
+- from:
+  - E2
+  - E3
+  - E4
+  - E5
+  - A2
+  - A3
+  to: C2
+  note: On-loop fraction of 3 sigma peaks exceeds no-effect model and off-loop fraction; misalignment noise shown to avoid loop interiors.
+- from:
+  - P1
+  - P2
+  - P3
+  - C2
+  - E6
+  to: C1
+  note: Detected ~1 Hz, ~1% power is consistent with predicted wave-heating signature, so MHD wave heating is deemed viable.
+predictions:
+- id: F1
+  statement: If MHD waves heat the corona via resonant absorption, ~1 Hz quasi-periodic intensity oscillations at ~1% level should appear in coronal line emission on loops.
+  discriminates:
+  - resonant_absorption
+  observable: High-cadence coronal green-line intensity power spectra on loops
+diagnostics:
+- id: D1
+  quantity: Fourier power of green-line intensity oscillations at 0.75-2.25 Hz
+  result: Enhanced power at 0.75-1.0 Hz, ~1% of intensity, preferentially on bright loops
+  discriminates:
+  - resonant_absorption
+limitations:
+- by: author
+  statement: Overall 29% fraction of 3 sigma peaks is not conclusive on its own; real noise is more variable and ~10% higher than the model.
+- by: author
+  statement: Line/continuum ratio abandoned due to channel misalignment noise; only line channel analysed.
+- by: author
+  statement: Fourier analysis less sensitive to finite wavepackets than wavelets; further eclipse data needed (2001 attempt failed).
+- by: extractor
+  statement: Only ~20 s of data analysed in detail; detection based on 3 sigma pixel fractions, below the adopted 4 sigma discrimination level; no energy flux or heating rate is derived.
+- by: extractor
+  statement: The link to resonant absorption and heating is taken from prior predictions, not tested; observed intensity oscillation does not identify the wave mode.
+missing: []
+overflow: []

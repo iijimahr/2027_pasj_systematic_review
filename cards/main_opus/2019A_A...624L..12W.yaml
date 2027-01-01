@@ -1,0 +1,333 @@
+schema_version: '0.2'
+card_id: 2019A&A...624L..12W
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: active region corona (loops)
+    parameters: data-driven by observed line-of-sight magnetograms; grid 366 km
+  quantitative: false
+  hedge: assert
+  statement: Energy input into the model corona comes solely from driving the vertical magnetic field by horizontal photospheric motions, inducing currents that heat plasma; the model's success supports field-line braiding and flux-tube tectonics scenarios.
+  loc:
+    sec: 6; Abstract
+    fig: 2, 3
+    eq: ''
+    page: 5, 1
+  quote_sha256: c8574b1df2d39b5fd0abedcc8d2f9b77c2795ff1a26c5b0c2dfe9bbeb6cf373e
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: active region
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: The structure of the observed photospheric magnetic field and its evolution fully govern the appearance of the active-region corona; currents are induced at the correct places, forming EUV loops where observed.
+  loc:
+    sec: '6'
+    fig: '2'
+    eq: ''
+    page: '5'
+  quote_sha256: da02bc0f775d13060c655d07b6e9ba61ff03e0697136b0a887dd01edaf64a4a0
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region loop footpoints
+    parameters: plasma beta about unity
+  quantitative: false
+  hedge: assert
+  statement: The appearance of EUV loops is a direct consequence of energy injection near loop footpoints, at the height where plasma beta is about unity; heat conduction evens out temperature along field lines.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: 3c1deee2b97ecc08446956dd369e6816570db751925376ad9da8d4d2fdf8ef7f
+- id: C4
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: active region core, compact loops
+    parameters: small opposite-polarity patches, time-dependent driving
+  quantitative: false
+  hedge: suggest
+  statement: Small compact transient loops appear only with time-dependent photospheric driving; the field evolution deposits more energy on small scales, and smaller magnetic patches would likely raise energy input.
+  loc:
+    sec: 4; 5; 6
+    fig: 2, 3
+    eq: ''
+    page: 4-5
+  quote_sha256: 40c6aff9b0ccee1a2701a5a7777d74fd83675af66ffd56241955a00281bb74bd
+- id: C5
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: active region core
+    parameters: unresolved small opposite polarities
+  quantitative: false
+  hedge: possible
+  statement: The lack of 5 MK X-ray loops could be due to insufficient resolution preventing opposite polarities from canceling and supplying high energy flux to the corona.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 96f7c8cecebbe3c5d6233372c983a6950fe5c3238c2c48e02c09a2f9a8ddc5d4
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: active region loops
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Heat conduction along the field efficiently redistributes the deposited energy, giving roughly constant temperature and emission along loops despite spatially varying energy input.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: a4489956205563915779264169c3087e508bf7c2a6d59b75aeb926dc632fd47c
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D resistive MHD box 374 x 374 x 80 Mm (1024 x 1024 x 512), bottom boundary vertical field relaxed to an observed magnetogram time series (45 s cadence) plus a granulation velocity driver; field-aligned conduction and optically thin radiative losses.
+  uncertainty: Grid 366 km; only vertical field prescribed; periodic horizontal boundaries; ~30 min of driven evolution.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: 1-2
+  quote_sha256: 1b7d62f81ee55a529eeb8913f3e92f450567b59bf630a58d511031e3a8e8e452
+- id: E2
+  kind: simulation
+  statement: Synthesized 171 A EUV emission qualitatively reproduces long loops (100-200 Mm), fan loops, diffuse emission and a compact transient loop at the same locations and times as observed.
+  uncertainty: Qualitative comparison; peak count rate lower than observed by a factor ~6 (density factor ~2.5).
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: 2-3
+  quote_sha256: 4175075e63f71c6641456b368705c18e9bfdf7bcc39e919eafd634f6fa5c5969
+- id: E3
+  kind: simulation
+  statement: Model loops stand out from a diffuse background with low contrast of 10-30%, as in observations.
+  uncertainty: Diffuse emission attributed to high resistivity in the model.
+  loc:
+    sec: 3; 6
+    fig: '2'
+    eq: ''
+    page: 3, 5
+  quote_sha256: 1c63b7b41f979a2de8f2e0a4672dad73b0cdb4c8289826dfb2756b503c7453e9
+- id: E4
+  kind: simulation
+  statement: Vertically integrated Ohmic heating per particle (2-min average) shows loop features matching the emission, with more spatial variation along field lines than intensity; a compact loop rooted in two small opposite-polarity patches is strongly heated and lives under 10 min.
+  uncertainty: ''
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: 3-4
+  quote_sha256: 81dca21fd37870a346ca06463346d17fe895911a6ac8d55ec8d44b1f4630dad7
+- id: E5
+  kind: simulation
+  statement: The large-scale loop structure (long loops, fans, diffuse emission) is present even before time-dependent driving begins.
+  uncertainty: ''
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 763ac9228bd4381a9111719be58ac80eff13dd5fb535b48aac9fd6bc7cc1917c
+premises:
+- id: P1
+  statement: Earlier 3D models driven by photospheric motions produced a loop-dominated corona, supporting field-line braiding or flux-tube tectonics.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 732c21a6f5526182d8423896d2016a695cb37caffca02725993cfd4c6bec2371
+- id: P2
+  statement: Coronal density scales roughly with heat input to the power 4/7 (loop scaling laws).
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 0a0f10cd4993d7cb2624aaf1d37c976f957919a01e8e5fdb568faf599b5e3bf6
+- id: P3
+  statement: Observations indicate small-scale opposite polarities cause heating of coronal structures.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 4b9265cb619027189fdd9ac094f5b6670bd3ab322b5ba1d9f16e0aae87db278a
+- id: P4
+  statement: Magneto-frictional models give no temperature or density and assume nearly force-free currents, not fully valid above active regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 90d8d2e80ce26f1e8e45fc54c48ff3954155fa2b3c208df3bc0bd119b5549ebb
+assumptions:
+- id: A1
+  statement: Line-of-sight field used as vertical component (near disk center); horizontal field not prescribed.
+  loc:
+    sec: 2; 5
+    fig: ''
+    eq: ''
+    page: 2, 4
+  quote_sha256: 3e9cd91c4c5a97ae7e341486124e143d13878f29e797998b2f8a5d86f6fe099f
+- id: A2
+  statement: Boundary field relaxed toward observations on a 10 min timescale; photospheric velocities from a synthetic granulation driver.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: acb74068841d5e72abc0e15c46458fbae8ca168a3840d0381b5eb1129ae6a21a
+- id: A3
+  statement: Magnetic diffusivity 5e9 m^2 s^-1 (mesh Reynolds ~1) and viscosity 1e10 m^2 s^-1.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b5e667bce3d384daf27cceb128fae226fb763a8ccf9902da799789339e15ef3e
+- id: A4
+  statement: Horizontally periodic boundaries; fan loops reconnect to a periodic image region, mitigated by surrounding quiet Sun.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: 16d505664948409a68cdad23c5d21758b0b60ccf4feedb941fbdecacb787a1d5
+reasoning:
+- from:
+  - P1
+  - E1
+  - E2
+  - E4
+  to: C1
+  note: Only energy source in the model is magnetic driving; qualitative match of synthetic EUV to observations is taken to support braiding/tectonics.
+- from:
+  - E2
+  - E3
+  - E4
+  to: C2
+  note: Loops form where observed at the same time.
+- from:
+  - E4
+  to: C3
+  note: Heating per particle concentrated near footpoints; conduction smooths.
+- from:
+  - E4
+  - E5
+  - P3
+  to: C4
+  note: Compact loops only appear under time-dependent driving.
+- from:
+  - P3
+  - E2
+  to: C5
+  note: Interpretation of a model deficit; not tested.
+- from:
+  - E4
+  to: C6
+  note: Comparison of heating vs emission variation along field lines.
+predictions:
+- id: F1
+  statement: Driving with higher-resolution magnetograms should yield higher energy input, more compact transient hot loops and possibly 5 MK X-ray loops in the core.
+  discriminates:
+  - footpoint_stressing
+  - flux_cancellation
+  observable: synthetic X-ray/EUV emission from models driven by high-resolution magnetograms
+- id: F2
+  statement: Including the horizontal (helical) field component should increase energy input and produce more twisted loops closer to observations.
+  discriminates:
+  - footpoint_stressing
+  observable: loop morphology/twist in vector-magnetogram-driven models
+diagnostics: []
+limitations:
+- by: author
+  statement: Moderate resolution (~1 arcsec) cannot resolve granular-scale magnetic features; few compact loops; no 5 MK loops.
+- by: author
+  statement: Model count rates too low by ~6 (density ~2.5), possibly from too low energy flux; non-linear image scaling used.
+- by: author
+  statement: Only vertical field prescribed, so helicity is missing; loops look more potential than observed.
+- by: author
+  statement: Periodic boundaries affect fan loops.
+- by: extractor
+  statement: Comparison is qualitative (by eye); no quantitative test discriminating braiding from wave heating, though the model contains no explicit wave driver beyond granular motions.
+- by: extractor
+  statement: High resistivity (mesh Reynolds ~1) means dissipation is not at realistic scales.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

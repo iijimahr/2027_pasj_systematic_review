@@ -1,0 +1,161 @@
+blind_id: K72f031c8ee
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region coronal loop rooted in sunspot penumbra edge
+    parameters: single event; loop length ~17 Mm, width < 1.5 Mm; T > 2.5 MK at times
+  quantitative: false
+  hedge: assert
+  statement: The intermittent, recurrent heating of one active-region coronal loop brightening is due to magnetic reconnection occurring in the upper chromosphere, where a magnetic discontinuity (opposite-polarity patch) is detected.
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: same loop brightening
+    parameters: location 5-15 arcsec from sunspot end of loop
+  quantitative: false
+  hedge: suggest
+  statement: The reconnection occurs repeatedly, mainly near the sunspot end of the loop, […], since no photospheric or lower-chromospheric counterpart is seen.
+- id: C3
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loops
+    parameters: qualitative
+  quantitative: false
+  hedge: possible
+  statement: The detected upper-chromospheric discontinuity suggests that magnetic discontinuities may also exist in the corona, consistent with small-scale reconnections within loop strands rather than at photospheric footpoints, as in the braiding (nanoflare) picture.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'A bright loop structure along one active-region coronal loop: length ~17 Mm, width < 1.5 Mm, intensity more than 3 times that of surrounding loops in the 19.3 nm EUV channel.'
+  uncertainty: Single event; sizes estimated from EUV images with 0.6 arcsec sampling; no errors given.
+- id: E2
+  kind: observation
+  statement: The brightening is seen in Lya and 30.4, 17.1, 19.3 nm EUV images (partially in 33.5 and 9.4 nm) but not at all in visible continuum or 160 nm images, placing its origin near/above the He II 30.4 nm formation height.
+  uncertainty: Height inferred from line formation heights; qualitative.
+- id: E3
+  kind: analysis
+  statement: Differential emission measure maps show the loop mainly at 1-2 MK for at least 30 minutes, with occasional temperatures above 2.5 MK at 5-15 arcsec from the sunspot end; the hot portions vary rapidly in time and space and match EUV intensity variations.
+  uncertainty: DEM over log T 5.75-7.25 in 0.1 bins; no error estimates quoted.
+- id: E4
+  kind: observation
+  statement: The brightening appears intermittently and repeatedly at the same position, before, during and after the 6-minute rocket observation, lasting at least 30 minutes.
+  uncertainty: Time cadence 12 s (EUV), 24 s (UV); chromospheric magnetic data only for ~6 minutes.
+- id: E5
+  kind: observation
+  statement: Longitudinal field maps at photosphere, lower, middle and upper chromosphere (from UV spectropolarimetry with the weak-field approximation) show similar structure up to the middle chromosphere, but in the upper chromosphere a negative-polarity patch appears next to the positive sunspot field; the loop brightening lies along this abrupt polarity change.
+  uncertainty: Pixels with V/I above 2 sigma photon noise; spatial resolution 1.1 arcsec; one scan only.
+- id: E6
+  kind: analysis
+  statement: Weak-field-approximation fits of Stokes I and V/I give an upper-chromospheric longitudinal field of about 50 G at the negative-polarity location, increasing toward the lower chromosphere; V/I profiles have opposite shapes on the two polarities.
+  uncertainty: Error bars from photon noise; WFA fits described as excellent.
+premises:
+- id: P1
+  statement: Random photospheric convective motions tangle footpoints of loops, braiding field lines and creating localized discontinuities; the stored energy is released as heat and kinetic energy by small-scale reconnection (nanoflare picture).
+  source: external
+- id: P2
+  statement: High-resolution EUV observations have shown braided loops and intermittent heating on timescales from under a minute to hundreds of seconds.
+  source: external
+- id: P3
+  statement: Inner lobes of Mg II h and k circular polarization probe the upper chromosphere, external lobes the middle chromosphere, and Mn I lines the lower chromosphere.
+  source: external
+- id: P4
+  statement: A photospheric tangential discontinuity at a miniature loop footpoint was previously related to transient loop brightening, with the suggestion that such discontinuities exist higher up.
+  source: external
+- id: P5
+  statement: Earlier chromospheric spectropolarimetry found a strong correlation between electron pressure and longitudinal field in the upper chromosphere, indicating magnetic heating there.
+  source: external
+assumptions:
+- id: A1
+  statement: The weak-field approximation is valid for deriving the longitudinal field from the Mg II and Mn I circular polarization.
+- id: A2
+  statement: Spatial co-location of the brightening with an abrupt polarity change implies reconnection at that discontinuity is the heating cause.
+- id: A3
+  statement: Absence of signatures in continuum/160 nm images means no photospheric or lower-chromospheric energy release.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - A3
+  to: C2
+  note: Hot, intermittent brightening seen only from He II height upward and concentrated near sunspot end implies repeated energy release above the lower chromosphere.
+- from:
+  - E5
+  - E6
+  - A1
+  - A2
+  - P3
+  - E3
+  - E4
+  to: C1
+  note: Opposite-polarity patch only in the upper chromosphere along the brightening, together with intermittent heating to >2.5 MK, is taken as evidence of reconnection at the chromospheric discontinuity.
+- from:
+  - C1
+  - P1
+  - P2
+  - P4
+  to: C3
+  note: Finding a discontinuity above the photosphere is extrapolated to possible coronal discontinuities, consistent with braiding-driven reconnection within strands.
+predictions:
+- id: F1
+  statement: Magnetic discontinuity structures may also exist in the corona; continuous upper-chromospheric/coronal field measurements are needed to follow their evolution with loop brightenings.
+  discriminates:
+  - magnetic_reconnection
+  - braiding_thinning
+  observable: time series of upper-chromospheric and coronal longitudinal magnetic field maps co-aligned with EUV brightenings
+diagnostics:
+- id: D1
+  quantity: height-resolved longitudinal magnetic field (Zeeman circular polarization in Mg II h&k and Mn I)
+  result: opposite-polarity patch (~50 G) only in upper chromosphere, co-spatial with loop brightening
+  discriminates:
+  - magnetic_reconnection
+- id: D2
+  quantity: DEM temperature
+  result: loop 1-2 MK, occasionally >2.5 MK, higher than ambient
+  discriminates: []
+limitations:
+- by: author
+  statement: The 6-minute rocket flight prevented study of the temporal evolution of chromospheric magnetic fields related to the brightening.
+- by: extractor
+  statement: Single event; evidence for reconnection is spatial co-location only (no reconnection outflows, energy budget or line-of-sight-independent field topology shown).
+- by: extractor
+  statement: Only the longitudinal field component is measured; the claimed discontinuity's 3D geometry is not established.
+- by: extractor
+  statement: Whether this mechanism applies to quiescent loop heating generally is not addressed.
+missing:
+- field: energy budget / Poynting flux
+  reason: not_stated
+overflow: []

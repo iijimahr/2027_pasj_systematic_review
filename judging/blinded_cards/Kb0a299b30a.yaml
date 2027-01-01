@@ -1,0 +1,266 @@
+blind_id: Kb0a299b30a
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_emergence
+    to: magnetic_energy@chromosphere
+  - from: magnetic_energy@chromosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: coronal hole boundary, quiet network near granulation boundaries
+    parameters: two consecutive mini-filament eruptions on one day, LOS flux within +/-10 G box
+  quantitative: false
+  hedge: assert
+  statement: Each of two studied mini-filament eruptions began with emergence of small opposite-polarity elements at the polarity inversion area, and cancellation with surrounding flux coincided with the eruption.
+- id: C2
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole boundary
+    parameters: larger mini-filament eruptions (3 of 28)
+  quantitative: false
+  hedge: suggest
+  statement: Larger mini-filament eruptions drive small-scale coronal ejections (eruptive or jet-like) and transfer mass and magnetic flux into the corona; only larger events produce such responses.
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal bright points overlying coronal hole boundary network
+    parameters: 25 smaller MFEs, lengths 4-13 arcsec
+  quantitative: true
+  hedge: suggest
+  statement: Smaller mini-filament eruptions coincide in time and place with brightenings of overlying coronal bright points, suggesting they act as energy sources for localized coronal heating.
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: network boundaries, jet-like brightening at reversed-Y structure
+    parameters: one jet-like event with three simultaneous MF eruptions
+  quantitative: false
+  hedge: suggest
+  statement: The fine-scale eruptions and coronal brightenings likely result from magnetic reconnection triggered by flux cancellation, similar to campfire-like events.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: magnetic_free_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: coronal hole / open field
+    parameters: larger MFEs producing visible ejections
+  quantitative: false
+  hedge: speculate
+  statement: Flux released by larger eruptions in coronal holes may be ejected into the outer corona and contribute to small-scale magnetic flux ropes in the solar wind; smaller ones likely contribute little.
+- id: C6
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: global (extrapolated)
+    parameters: ~1.1e4 MFEs/day, ~1e25 erg/event
+  quantitative: true
+  hedge: assert
+  statement: Estimated global energy input by mini-filament eruptions (~1e29 erg/day) is much smaller than the ~1e32 erg/day needed for coronal heating, though comparable to bright-point needs.
+- id: C7
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - '4'
+    region: global; coronal hole open field
+    parameters: ~1e12 g/event, ~1e16 g/day
+  quantitative: true
+  hedge: suggest
+  statement: Estimated mass supply by eruptions (~1e16 g/day) exceeds solar wind mass loss (~1e14 g/day), but only a small fraction in coronal holes can reach open fields and some eruptions are partial.
+evidence:
+- id: E1
+  kind: observation
+  statement: 28 mini-filament eruptions identified in 7.5 h of high-quality H-alpha imaging (30 arcsec FOV) near polar coronal hole boundaries over 5 days; occurrence rate ~7.7e-3 per h per Mm^2, extrapolated to ~1.1e4 per day globally.
+  uncertainty: Visual identification; assumes uniform distribution over solar surface; seeing-limited data.
+- id: E2
+  kind: observation
+  statement: Two consecutive eruptions show intertwined red- and blueshifts (untwisting), then blueshifted acceleration with fading in 2-5 min; faint 193 A coronal brightening corresponding to an eruptive coronal ejection.
+  uncertainty: Pseudo-Doppler velocity uncertainty ~1.5-2.0 km/s; temporal resolution prevented quantifying untwisting.
+- id: E3
+  kind: observation
+  statement: Footpoint LOS magnetograms show emergence then cancellation of minority-polarity flux for both eruptions, with cancellation coinciding with eruption.
+  uncertainty: Only possible for the largest events; quantitative field evolution beyond data capability for others.
+- id: E4
+  kind: observation
+  statement: Three adjacent mini-filaments erupted simultaneously at the legs and junction of a reversed-Y structure, accompanied by a jet-like 193 A brightening resembling a slender loop activation.
+  uncertainty: Single event; classification as jet-like rather than jet is morphological.
+- id: E5
+  kind: observation
+  statement: All 28 eruptions accompanied enhanced integrated 193 A emission; for six small eruptions the bright point brightening phase matched eruption timing and dimming followed fading of H-alpha flows.
+  uncertainty: Low contrast; dynamic coronal hole background complicates detection.
+- id: E6
+  kind: analysis
+  statement: Mini-filament length versus integrated EUV contrast in overlying bright points shows moderate positive correlation (r = 0.65) after excluding one outlier; most small eruptions have length ~8 arcsec.
+  uncertainty: One outlier excluded; sample size small; no error bars stated.
+- id: E7
+  kind: analysis
+  statement: Scaling thermal and kinetic energy from a previously measured single event by area gives ~1e25 erg per event, ~1e29 erg/day globally, and ~1e16 g/day mass input assuming ~1e12 g per event.
+  uncertainty: Order-of-magnitude scaling assuming similar thickness; not all eruptions full.
+premises:
+- id: P1
+  statement: A single well-observed mini-filament eruption had thermal energy 3.6e24 erg and kinetic energy 2.6e24 erg, size ~5 x 2 arcsec.
+  source: external
+- id: P2
+  statement: Mini-filament eruptions are frequently associated with flux cancellation at footpoints, implicating localized reconnection as trigger.
+  source: external
+- id: P3
+  statement: Small-scale flux ropes in the slow solar wind may originate from interchange reconnection near the surface, and small-scale ejection rates near coronal holes match flux rope rates in situ.
+  source: external
+- id: P4
+  statement: Coronal heating requires ~1e32 erg/day; solar wind mass loss is ~1e14 g/day; bright points require ~1e29 erg/day.
+  source: external
+- id: P5
+  statement: Occurrence rates of X-ray jets, coronal-hole ejections, jetlets and spicules are taken from prior literature for comparison.
+  source: external
+assumptions:
+- id: A1
+  statement: Occurrence is uniform across the solar surface for global extrapolation.
+- id: A2
+  statement: Energy and mass scale with filament area relative to a reference event, assuming similar thickness of 2 arcsec.
+- id: A3
+  statement: Pseudo-Doppler velocities assume the Doppler shift averages to zero over quiet calibration areas.
+- id: A4
+  statement: Spatio-temporal coincidence of eruption and EUV brightening is interpreted as causal energy/mass transfer.
+reasoning:
+- from:
+  - E3
+  - P2
+  to: C1
+  note: Footpoint flux histories show emergence followed by cancellation coincident with eruption.
+- from:
+  - E2
+  - E4
+  to: C2
+  note: Larger eruptions co-occur with coronal ejections/jet-like brightenings; smaller ones lack them.
+- from:
+  - E5
+  - E6
+  - A4
+  to: C3
+  note: Timing coincidence and size-brightness correlation are read as heating of bright points.
+- from:
+  - E3
+  - E4
+  - P2
+  to: C4
+  note: Morphology resembles jets/campfires; cancellation implies reconnection trigger.
+- from:
+  - E2
+  - P3
+  to: C5
+  note: Eruptions in open-field regions could carry flux rope outward; not tracked to in situ.
+- from:
+  - E1
+  - E7
+  - P1
+  - P4
+  - A1
+  - A2
+  to: C6
+  note: Rate times scaled energy per event compared with coronal heating requirement.
+- from:
+  - E1
+  - E7
+  - P4
+  - A1
+  - A2
+  to: C7
+  note: Rate times scaled mass per event compared with solar wind mass loss.
+predictions:
+- id: F1
+  statement: Statistical comparison of global eruption rates with in-situ small-scale flux rope rates should test whether larger eruptions feed solar wind structures.
+  discriminates:
+  - eruption
+  - interchange_reconnection
+  observable: occurrence rate of small-scale flux ropes near the Sun vs MFE rate
+- id: F2
+  statement: Higher-cadence, higher-resolution observations should reveal smaller eruptions and resolve acceleration/untwisting phases, refining energy contributions.
+  discriminates:
+  - eruption
+  observable: H-alpha / EUV high-cadence imaging and spectroscopy
+diagnostics:
+- id: D1
+  quantity: H-alpha pseudo-Doppler velocity pattern
+  result: intertwined red/blue shifts within erupting mini-filaments indicating untwisting flux rope
+  discriminates:
+  - eruption
+- id: D2
+  quantity: integrated EUV contrast vs filament length
+  result: r = 0.65
+  discriminates:
+  - eruption
+limitations:
+- by: author
+  statement: Except for the largest events, quantitative magnetic field evolution is beyond data capability.
+- by: author
+  statement: Individual small coronal ejections cannot be tracked to in-situ observations.
+- by: author
+  statement: Seeing-limited ground-based data; only 7.5 h and central 30 arcsec FOV usable; temporal resolution cannot resolve acceleration phase.
+- by: author
+  statement: Smaller events may produce coronal eruptions undetected due to EUV sensitivity/resolution.
+- by: author
+  statement: Not all eruptions are full; only a small fraction in coronal holes can reach open field.
+- by: extractor
+  statement: Energy per event is scaled from a single reference event rather than measured in this sample; heating inferred from coincidence, no temperature diagnostics.
+missing: []
+overflow: []

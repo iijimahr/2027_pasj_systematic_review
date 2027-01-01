@@ -1,0 +1,247 @@
+blind_id: K601ab332d5
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active-region plage, vertical-field plage locations (|B| > 300 G)
+    parameters: periods 2.0-9.0 min
+  quantitative: true
+  hedge: assert
+  statement: Waves with periods of about 2 to 9 minutes propagate upward from the photosphere into the transition region above vertical-field plage locations.
+- id: C2
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active-region plage
+    parameters: 5.4 mHz; assumed height difference 2 Mm
+  quantitative: true
+  hedge: suggest
+  statement: The propagating waves are interpreted as slow magnetoacoustic waves because the estimated propagation speed (~29 km/s) is close to the sound speed in the plage transition region.
+- id: C3
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: plage, 5927 locations
+    parameters: periods 2-9 min
+  quantitative: true
+  hedge: suggest
+  statement: Almost all plage locations show photosphere-to-transition-region correlation/propagation, so the spatial occurrence of slow-wave propagation in plage is very high, unlike earlier reports of a few percent.
+- id: C4
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: upward_propagation
+    to: slow_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: plage, nearly vertical magnetic field
+    parameters: ~5 min period
+  quantitative: false
+  hedge: suggest
+  statement: Propagation of 5-minute oscillations into the transition region may not depend on magnetic field inclination, since it is seen at nearly vertical field locations.
+- id: C5
+  process:
+  - from: slow_wave@transition_region
+    arrow: shock_dissipation
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: plage
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: No signature of nonlinear behaviour (shocks) of the waves was found.
+- id: C6
+  process:
+  - from: slow_wave@transition_region
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: atmosphere above plage
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: The high occurrence of slow-wave propagation is believed to be important for energy transport and possible heating of the atmosphere above plage.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Normalized Fourier power maps at 11.04, 5.31 and 1.64 mHz for the photospheric UV channel and transition-region slit-jaw channel: very low, uniform power at high frequency (TR slightly lower than photosphere); most power at intermediate frequency, with surroundings marginally above plage; no plage/surrounding difference at low frequency.'
+  uncertainty: 95% confidence via scaling factor m = 8.41 applied to fitted noise.
+- id: E2
+  kind: analysis
+  statement: Wavelet power at both heights is significant over a broad range of periods (photosphere ~2-9 min, TR ~2-8 min), persisting over more than 25 minutes.
+  uncertainty: 95% global wavelet confidence from power-law noise fit; cone of influence excluded; no smoothing applied.
+- id: E3
+  kind: analysis
+  statement: At a sample location, valid phase lags (significant cross power, coherence > 0.6, outside COI) are positive below ~6 min period (upward) and negative beyond ~8 min (downward).
+  uncertainty: 'Selection thresholds: 95% global confidence of cross power, coherence > 0.6.'
+- id: E4
+  kind: analysis
+  statement: '2-D histogram of phase lag vs period from all 5927 plage time series: significant lags for 2-9 min, positive below 7 min; mean lag decreases with period and crosses zero near 9 min; at 4.35 min the peak is 43.56 deg.'
+  uncertainty: 1-sigma spread at 4.35 min given as 34.94 deg (figure) or 39.94 deg (text); 2-D Gaussian fit.
+- id: E5
+  kind: analysis
+  statement: Phase lag of 63.20 +/- 34.90 deg at 5.4 mHz gives, using the upper value (mean + 2 sigma), a travel time of 68.34 s and, over an assumed 2 Mm height difference, a speed of ~29 km/s, above the 15-20 km/s expected for the lower atmosphere.
+  uncertainty: Height difference assumed (lower bound of 2-3 Mm); no temperature measurement.
+- id: E6
+  kind: analysis
+  statement: Power spectra of the photospheric and TR time series (and cross spectra) are well fitted by a power law plus constant, with exponents about -0.8 to -2.1 and reduced chi2 0.70-1.03; exponent -2 (red noise) is rare.
+  uncertainty: Fit chi2 values given per sample.
+- id: E7
+  kind: observation
+  statement: 'The broadband TR slit-jaw channel is dominated by Si IV transition-region emission in plage: mean correlation coefficient 0.75 in plage vs 0.6 in quiet Sun, and phase difference peaking near zero (-1.16 deg) with FWHM ~20 deg.'
+  uncertainty: Correlation spread large in quiet Sun; no well defined correlation in surrounding quiet Sun.
+- id: E8
+  kind: observation
+  statement: Magnetic field inclination within selected plage locations (|B| > 300 G) is very low (nearly vertical), while plage edges reach 70-80 degrees.
+  uncertainty: Inclination from photospheric magnetograph; projection offsets with height possible.
+premises:
+- id: P1
+  statement: MHD waves are proposed to carry sufficient energy from the photosphere to heat the transition region and corona.
+  source: external
+- id: P2
+  statement: White or red noise models misrepresent solar UV/EUV time-series noise and can give false period detections; smoothing can add spurious periodicities.
+  source: external
+- id: P3
+  statement: The Si IV line forms about 2-3 Mm above the photosphere.
+  source: external
+- id: P4
+  statement: Waves are thought to travel at about 15-20 km/s in the lower solar atmosphere.
+  source: external
+- id: P5
+  statement: Earlier work found that only a small fraction (~4%) of locations show good photosphere-TR correlation indicating slow-wave propagation.
+  source: external
+- id: P6
+  statement: One line of prior work holds that p-mode leakage into the upper atmosphere is possible only along inclined fields; another found 5-minute propagation in faculae with nearly vertical fields.
+  source: external
+- id: P7
+  statement: Interaction of p-modes with the magnetic field generates MHD wave modes, and the field guides the waves to coronal heights.
+  source: external
+- id: P8
+  statement: Shocks would produce saw-tooth patterns in intensity or Doppler velocity.
+  source: external
+assumptions:
+- id: A1
+  statement: Height difference between the photospheric UV channel and the TR channel is taken as 2 Mm (lower bound).
+- id: A2
+  statement: Plage is qualitatively assumed hotter than quiet Sun, giving a higher sound speed that can match ~29 km/s.
+- id: A3
+  statement: Positive phase lag indicates upward propagation and negative lag downward propagation.
+- id: A4
+  statement: A pure power law (plus constant) is adopted as the noise model, omitting kappa function contributions.
+- id: A5
+  statement: Locations with |B| > 300 G are taken as vertical-field plage locations.
+- id: A6
+  statement: The upper-photosphere UV channel and the broadband slit-jaw channel represent photosphere and TR heights respectively.
+reasoning:
+- from:
+  - E2
+  - E3
+  - E4
+  - E7
+  - A3
+  - A4
+  - P2
+  to: C1
+  note: Significant common power and coherent positive phase lags between photosphere and TR channel (shown to be TR-dominated) over 2-9 min imply upward propagation.
+- from:
+  - E5
+  - A1
+  - A2
+  - P3
+  - P4
+  to: C2
+  note: Phase lag gives travel time; with assumed 2 Mm separation the ~29 km/s speed exceeds expectations but is argued close to the higher plage sound speed, hence slow waves.
+- from:
+  - E4
+  - P5
+  to: C3
+  note: All 5927 locations used in the histogram show correlation, contrasted with the ~4% fraction of earlier work.
+- from:
+  - E4
+  - E8
+  - P6
+  - A5
+  to: C4
+  note: Long-period (~5 min) propagation detected at nearly vertical field locations argues against an inclination requirement.
+- from:
+  - P8
+  to: C5
+  note: Search for saw-tooth shock signatures in Si IV y-t images found none.
+- from:
+  - C1
+  - C3
+  - P1
+  to: C6
+  note: Ubiquitous upward slow-wave propagation combined with the premise that waves can heat suggests a role in energy transport; not quantified.
+predictions:
+- id: F1
+  statement: If the waves formed shocks, intensity or Doppler time series would show saw-tooth patterns.
+  discriminates:
+  - shock_dissipation
+  observable: saw-tooth intensity / Doppler velocity variation in Si IV
+diagnostics:
+- id: D1
+  quantity: photosphere-TR phase difference vs period
+  result: positive (upward) for 2-9 min, decreasing with period, zero near 9 min; negative mixed beyond ~7-8 min
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+- id: D2
+  quantity: propagation speed vs sound speed
+  result: ~29 km/s, argued close to plage TR sound speed, identifying slow magnetoacoustic waves
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: No temperature measurement; the higher plage sound speed is assumed qualitatively.
+- by: author
+  statement: Estimated speed is higher than the 15-20 km/s expected for the lower atmosphere.
+- by: author
+  statement: Field inclination can introduce projection offsets between heights.
+- by: author
+  statement: Common cross power alone is insufficient to conclude wave propagation.
+- by: extractor
+  statement: Speed uses mean+2 sigma phase and a fixed 2 Mm separation; no wave energy flux is estimated, so the heating relevance is not quantified.
+- by: extractor
+  statement: Single plage observation on one day.
+missing:
+- field: energy flux estimate
+  reason: not_stated
+overflow: []

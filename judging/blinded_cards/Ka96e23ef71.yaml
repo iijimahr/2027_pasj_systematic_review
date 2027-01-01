@@ -1,0 +1,248 @@
+blind_id: Ka96e23ef71
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: network bright points at a quiet-Sun coronal hole boundary
+    parameters: NBP lifetimes 40 s to a few min; flux ~1e17 Mx; E_perp 0.1-1.0 V/cm
+  quantitative: true
+  hedge: suggest
+  statement: Random transverse motions of network bright points at open-field footpoints agitate flux tubes and generate pulse-like transverse (kink, m=1) Alfvenic pulses with individual energies 1e23-1e26 erg, peaking near 7e24 erg.
+- id: C2
+  process:
+  - from: kink_wave@chromosphere
+    arrow: wave_reflection
+    to: kink_wave@photosphere
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: period ~40 s; Alfven speed contrast 10-40; density scale height 200-400 km
+  quantitative: true
+  hedge: assert
+  statement: Alfvenic pulses with ~40 s periods are strongly reflected at the transition region; only 1-10% of their energy is transmitted to the corona.
+- id: C3
+  process:
+  - from: kink_wave@corona
+    arrow: upward_propagation
+    to: kink_wave@solar_wind
+  - from: kink_wave@solar_wind
+    arrow: shock_dissipation
+    to: magnetic_free_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: open field from coronal hole boundary to inner heliosphere
+    parameters: switchback energies 1e22-1e23 erg (six events)
+  quantitative: true
+  hedge: possible
+  statement: Transmitted Alfvenic pulse energy still overlaps with switchback energies, so surface-generated pulses could reach the solar wind with enough energy to generate switchbacks, the morphology forming en route by steepening.
+- id: C4
+  process:
+  - from: kink_wave@photosphere
+    arrow: upward_propagation
+    to: kink_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '4'
+    region: coronal hole boundary filigree vs inner-heliosphere probe switchback patches
+    parameters: filling factor ~8% vs ~6%
+  quantitative: true
+  hedge: suggest
+  statement: The area filling factor of mobile bright points within the filigree is about 8%, comparable to the ~6% switchback filling factor measured in situ, supporting the pulses as switchback seeds.
+- id: C5
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '4'
+    region: coronal hole boundary
+    parameters: upper-bound annihilation energies 1e19-1e25 erg
+  quantitative: true
+  hedge: possible
+  statement: Upper-bound reconnection energies from annihilation of bright-point flux overlap with switchback energies; reconnection remains a strong candidate, mainly as a contributor to the bulk energy flux powering the solar wind.
+- id: C6
+  process:
+  - from: magnetic_free_energy@solar_wind
+    arrow: turbulent_dissipation
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '4'
+    region: mesoscale solar wind
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: The Sun outputs granule-scale excess energy via Alfvenicity rather than mass transfer; the solar wind stores it as switchbacks, which may heat and accelerate the wind.
+evidence:
+- id: E1
+  kind: observation
+  statement: High-resolution H-alpha (0.10 arcsec, 40 s cadence) and magnetograms (0.24 arcsec) of a quiet-Sun coronal hole boundary over ~2 hr; bright points lie within unipolar fields.
+  uncertainty: single region, single day; 40 s cadence vs 130-400 s oscillation periods
+- id: E2
+  kind: analysis
+  statement: Feature tracking yields bright-point fluxes around a few 1e17 Mx and convective electric fields 0.1-1.0 V/cm, both narrowly distributed.
+  uncertainty: only rectilinear motions measured; intensity contrast threshold 0.07
+- id: E3
+  kind: analysis
+  statement: Individual Alfvenic pulse energies 1e23-1e26 erg, peaking at 7e24 erg; implied energy flux ~5 kW/m2, higher than earlier 250-440 W/m2 estimates.
+  uncertainty: lower limit due to equipartition assumption for density
+- id: E4
+  kind: analysis
+  statement: Switchback energies estimated from six in-situ events are 5e21-3e23 erg (magnetic), doubled to include kinetic energy.
+  uncertainty: simple bending-length scheme; six events only
+- id: E5
+  kind: theory
+  statement: 'Transmission coefficient through a stratified transition layer computed for 40 s period: 1-10% for Alfven speed contrast 10-40 and scale height 200-400 km.'
+  uncertainty: classical linear model with linear temperature and exponential density
+- id: E6
+  kind: analysis
+  statement: Filling factor of mobile bright points within filigree, time averaged over 142 frames, ~8%.
+  uncertainty: error bars from 2-3% intensity threshold for filigree
+- id: E7
+  kind: analysis
+  statement: Upper-bound reconnection energies from complete annihilation of bright-point flux are 1e19-1e25 erg.
+  uncertainty: crude upper bound; assumes all bright points reconnect
+premises:
+- id: P1
+  statement: Network bright point motion driven by magnetoconvection excites flux-tube waves that propagate to the corona and solar wind.
+  source: external
+- id: P2
+  statement: Switchbacks are modulated at supergranular (groups) and granular (individual) scales and are rooted near coronal hole boundaries.
+  source: external
+- id: P3
+  statement: Alfvenic fluctuations steepen in density and field gradients and may give rise to switchbacks.
+  source: external
+- id: P4
+  statement: In situ switchback filling factor is about 6%.
+  source: external
+- id: P5
+  statement: Waves below the critical frequency set by the Alfven speed gradient are reflected.
+  source: external
+- id: P6
+  statement: Switchbacks may heat and accelerate the solar wind nonadiabatically and generate whistler waves regulating heat flux.
+  source: external
+assumptions:
+- id: A1
+  statement: Equipartition between magnetic and turbulent energy density is used to obtain density, giving a lower limit on pulse energy.
+- id: A2
+  statement: Mobile bright points map to switchback-bearing field lines and the rest of the filigree to quiescent open field.
+- id: A3
+  statement: Photospheric motions agitate field lines to excite Alfven waves that travel along open fields and can influence the mesoscale wind, taken as a premise.
+- id: A4
+  statement: All bright-point flux tubes reconnect and fully annihilate over a volume of size d (upper bound).
+- id: A5
+  statement: Pulse duration equals bright-point lifetime and only rectilinear motion is counted.
+reasoning:
+- from:
+  - E1
+  - E2
+  - A1
+  - A3
+  - A5
+  - P1
+  to: C1
+  note: Tracked motions and flux combined into wave energy per pulse.
+- from:
+  - E5
+  - P5
+  to: C2
+  note: Transmission model gives 1-10% for 40 s pulses.
+- from:
+  - E3
+  - E4
+  - C2
+  - P3
+  to: C3
+  note: Reduced transmitted energy still overlaps switchback energies.
+- from:
+  - E6
+  - P4
+  - A2
+  - P2
+  to: C4
+  note: Filling factor comparison Sun vs in situ.
+- from:
+  - E7
+  - A4
+  - E4
+  to: C5
+  note: Upper-bound reconnection energies overlap switchback energies.
+- from:
+  - C3
+  - P6
+  to: C6
+  note: Interpretive picture of energy cycle.
+predictions:
+- id: F1
+  statement: If numerous undetectably small opposite-polarity patches exist, reconnection energies would fall below switchback energies.
+  discriminates:
+  - magnetic_reconnection
+  - wave_excitation
+  observable: distribution of small opposite-polarity patches near bright points
+- id: F2
+  statement: Switchback groups and individual events should carry supergranular and granular modulation from the convective source.
+  discriminates:
+  - wave_excitation
+  observable: spatial/temporal modulation scales of switchbacks in situ
+diagnostics:
+- id: D1
+  quantity: area filling factor of mobile bright points vs switchback filling factor
+  result: ~8% at the Sun vs ~6% in situ
+  discriminates:
+  - wave_excitation
+  - upward_propagation
+- id: D2
+  quantity: individual event energy (pulse vs switchback vs reconnection)
+  result: pulses 1e23-1e26 erg (1-10% transmitted); switchbacks 1e22-1e23 erg; reconnection upper bound 1e19-1e25 erg
+  discriminates:
+  - wave_excitation
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: Torsional motions, expansion and deformation of bright points not measured.
+- by: author
+  statement: Equipartition assumption underestimates density in beta > 1 regions; pulse energy is a lower limit.
+- by: author
+  statement: Reconnection energy is a crude upper bound; actual configuration unknown, more detailed study underway.
+- by: author
+  statement: Switchback morphology must form en route; the Sun provides only seeds.
+- by: extractor
+  statement: Single region and day; switchback energy comparison uses only six events; no direct connectivity between observed sources and in-situ events.
+- by: extractor
+  statement: Energy section numbers in Discussion (2.3-2.5) do not match the printed section numbers (3.3-3.4); generation energy quoted as 1e24-1e25 there vs 1e23-1e26 in results.
+missing: []
+overflow: []

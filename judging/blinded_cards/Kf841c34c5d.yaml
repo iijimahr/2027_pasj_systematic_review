@@ -1,0 +1,242 @@
+blind_id: Kf841c34c5d
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: slow_wave@photosphere
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: axisymmetric dome-spine null configuration, field ~150 G at photosphere under dome
+    parameters: vertical driver, 4 min period, 20 m/s amplitude, 1 Mm radius
+  quantitative: true
+  hedge: assert
+  statement: Most of a p-mode-like vertical velocity perturbation transmits through the Alfven-acoustic equipartition layer as slow (acoustic) waves and passes the transition region largely unaffected.
+- id: C2
+  process:
+  - from: slow_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: wave_reflection
+    to: fast_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: below the transition region (~2 Mm)
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: A small fraction of the driven wave converts to fast waves at the first equipartition layer; these fast waves are almost totally reflected at the transition region by sharp density and Alfven-speed gradients and remain trapped below it.
+- id: C3
+  process:
+  - from: fast_wave@transition_region
+    arrow: mode_conversion
+    to: alfven_wave@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: near transition region
+    parameters: vertical driver
+  quantitative: false
+  hedge: assert
+  statement: Only weak Alfven wave generation occurs near the transition region via fast-to-Alfven conversion; Alfven energy flux remains negligible for vertical driving, in contrast with rotational driving.
+- id: C4
+  process:
+  - from: slow_wave@corona
+    arrow: mode_conversion
+    to: fast_wave@corona
+  - from: fast_wave@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: equipartition layer surrounding coronal null point
+    parameters: current oscillates at twice driver frequency
+  quantitative: true
+  hedge: assert
+  statement: Slow waves undergo secondary mode conversion at the equipartition layer around the null, producing fast waves that focus at the null and cause strong current accumulation oscillating at the second harmonic of the driver.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: around coronal null point
+    parameters: ideal MHD; no resistivity included
+  quantitative: false
+  hedge: possible
+  statement: With finite resistivity, the oscillating currents at the null could produce periodic Joule heating and intensity enhancement; MHD waves could thus be a source of oscillatory current dissipation at nulls.
+- id: C6
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: slow_wave@photosphere
+  - from: fast_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal null points, pre-jet sites, QPP sources
+    parameters: 2-5 min periodicities
+  quantitative: false
+  hedge: speculate
+  statement: Global p-modes, besides oscillatory reconnection, could lead to quasi-periodic energetic events, and the period of intensity enhancements at nulls could be set by the dominant surface wave period.
+- id: C7
+  process:
+  - from: slow_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: null point
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Fast waves observed at null points are indicated to originate not from conversion below the transition region but from conversion in the equipartition surface surrounding the null.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D ideal nonlinear MHD simulation of stratified photosphere-to-corona atmosphere with axisymmetric null (dome radius ~12 Mm, transition region at 2-3 Mm), driven by vertical velocity; snapshots of decomposed slow and fast wave energy-flux amplitudes show transmission, conversion and reflection.
+  uncertainty: Linear to weakly nonlinear regime; ideal MHD, no conduction or radiation
+- id: E2
+  kind: simulation
+  statement: 'Comparison of rotational vs vertical driver: rotational puts most flux in Alfven waves with substantial slow flux; vertical puts most flux in slow waves with negligible Alfven flux; fast power negligible in both.'
+  uncertainty: Single instant shown (~47 min) plus movie
+- id: E3
+  kind: simulation
+  statement: 'Energy flux along three flux surfaces: slow (acoustic) flux dominates; on the surface passing near the null, fast/magnetic flux rises rapidly and slow/acoustic flux falls near s ~ 3 Mm.'
+  uncertainty: Decomposition most accurate in low-beta regions
+- id: E4
+  kind: simulation
+  statement: Time-averaged current density shows strong accumulation around the null, absent with the rotational driver; integrated squared current near the null oscillates at twice the driver frequency.
+  uncertainty: Currents near driver from fast reflection; at ±10 Mm a boundary effect
+premises:
+- id: P1
+  statement: At the Alfven-acoustic equipartition layer, waves partially convert between fast and slow branches depending on attack angle.
+  source: external
+- id: P2
+  statement: Fast waves are refracted toward null points and wrap around them, raising current density there; slow waves follow field lines and rarely reach nulls.
+  source: external
+- id: P3
+  statement: Pre-jet intensity oscillations with periods 1.5-6 min are observed at bases of coronal jets near null topologies.
+  source: external
+- id: P4
+  statement: Rotational driving of the same null configuration put most energy in Alfven waves spreading along the fan with currents at separatrices.
+  source: external
+- id: P5
+  statement: Upward Alfven waves are partly reflected at the transition region; the small escaping fraction matters for heating and wind acceleration.
+  source: external
+assumptions:
+- id: A1
+  statement: Global p-modes are represented by a vertical sinusoidal velocity driver of 4-min period, 20 m/s amplitude over a 1 Mm radius under the dome centre.
+- id: A2
+  statement: Ideal MHD with no resistivity; squared current is used as a proxy for Ohmic heating.
+- id: A3
+  statement: Field-line-geometry-based decomposition uniquely separates slow, Alfven and fast components, most accurately in low beta.
+- id: A4
+  statement: Small driver amplitude keeps the system in the linear to weakly nonlinear regime, considered relevant for pre-jet conditions.
+reasoning:
+- from:
+  - A1
+  - A3
+  - E1
+  - E3
+  to: C1
+  note: Driver nearly parallel to vertical field yields slow-wave transmission.
+- from:
+  - P1
+  - E1
+  to: C2
+  note: Fast waves from first conversion reflect at TR gradients.
+- from:
+  - E2
+  - E3
+  - P4
+  to: C3
+  note: Decomposed fluxes show negligible Alfven flux for vertical driving.
+- from:
+  - P1
+  - P2
+  - E3
+  - E4
+  to: C4
+  note: Secondary conversion near null raises fast flux; currents accumulate and oscillate at 2f.
+- from:
+  - A2
+  - E4
+  to: C5
+  note: Squared current as Ohmic proxy; resistivity not included.
+- from:
+  - P3
+  - E4
+  - C4
+  to: C6
+  note: Periodicity link from surface driver to null currents, extrapolated to QPPs and jets.
+- from:
+  - C2
+  - C4
+  to: C7
+  note: Trapping of first-conversion fast waves implies null fast waves come from secondary conversion.
+predictions:
+- id: F1
+  statement: Current fluctuations should produce intensity enhancement at the second harmonic of the driving period via Joule dissipation; to be confirmed by resistive MHD with synthetic observables.
+  discriminates:
+  - mode_conversion
+  - ohmic_dissipation
+  observable: QPP intensity periods at half the p-mode period near nulls
+- id: F2
+  statement: Period of quasi-periodic intensity enhancements at nulls could be set by the dominant surface wave period.
+  discriminates:
+  - wave_excitation
+  - magnetic_reconnection
+  observable: correlation of null-region QPP periods with photospheric oscillation periods
+diagnostics: []
+limitations:
+- by: author
+  statement: Only linear/weakly nonlinear regime treated; non-ideal terms (resistivity, thermal conduction, radiative losses) not included.
+- by: author
+  statement: Current accumulation near driver is due to fast reflection and at ±10 Mm is a boundary-condition effect.
+- by: author
+  statement: Heating at the null is inferred indirectly from current; actual Joule heating needs resistive simulations.
+- by: extractor
+  statement: Single idealized axisymmetric topology and single driver period; no quantitative heating rate or comparison with observed energy requirements.
+missing:
+- field: diagnostics
+  reason: not_stated
+- field: energy flux values in physical units
+  reason: not_extracted
+overflow: []

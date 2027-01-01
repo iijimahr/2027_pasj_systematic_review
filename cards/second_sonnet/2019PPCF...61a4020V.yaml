@@ -1,0 +1,404 @@
+schema_version: '0.2'
+card_id: 2019PPCF...61a4020V
+variant: heavy
+paper_type:
+- review
+- simulation
+origin_type:
+- review
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: coronal loops / flux tubes driven at photosphere
+    parameters: random boundary shuffling; depends on boundary velocity and field strength
+  quantitative: false
+  hedge: suggest
+  statement: Random shuffling of field lines by the turbulent convection zone spontaneously forms current sheets in the corona, whose fragmented dissipation supplies energy for coronal heating.
+  loc:
+    sec: '3.1'
+    fig: Fig. 5, 6
+    eq: ''
+    page: 7-9
+  quote_sha256: 0fc9903aa26996a09d273b34e0512c434856f60228b8cb303e18da96a5ccc35a
+- id: C2
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_emergence
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: active regions, emerging flux, jets, kink-unstable tubes
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Flux emergence and large-scale instabilities of emerged topologies are another way to drive localized or global coronal volumes into turbulent reconnection.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 7de65ba312c0ecf982f0320cfaa4b86292331c8efe68835454b7b4fc00e454b3
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: generic strongly turbulent plasma (periodic boxes), applied to corona
+    parameters: dB/B > 1; Rm about 3.5e3 to 5e3
+  quantitative: true
+  hedge: assert
+  statement: Strong turbulence, current sheets with waves, and shocks each evolve toward a state of turbulent reconnection in which large-scale magnetic disturbances and unstable current sheets coexist; waves collapse a monolithic current sheet.
+  loc:
+    sec: 2.4, 5
+    fig: Fig. 1-3
+    eq: ''
+    page: '7'
+  quote_sha256: eaf4bd34e5a797f1a642f587356e559b977265519309f3daa4484dba0750faef
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: turbulent reconnecting coronal plasma (test particles)
+    parameters: B=0.01 T, T=100 eV, n=1e9 cm^-3
+  quantitative: true
+  hedge: assert
+  statement: Test electrons gain energy in sudden jumps at unstable current sheets, forming a power-law tail (index about 1.5-2) within sub-second times.
+  loc:
+    sec: 4.1, 4.2
+    fig: Fig. 7, 10
+    eq: '8'
+    page: 11-15
+  quote_sha256: 8a670cc1ff3f6df0cc6d1998dd23f49c7ec1d9e1f431348f987b9cf3c7bdc06e
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: turbulent reconnecting coronal plasma (test particles)
+    parameters: scatterer fraction P > 0.2
+  quantitative: true
+  hedge: suggest
+  statement: Heating of the bulk plasma is primarily due to stochastic interaction of particles with large magnetic disturbances, and is slower than tail formation; the tail forms through synergy of stochastic and systematic Fermi processes.
+  loc:
+    sec: 4.2, 5
+    fig: Fig. 11
+    eq: 6, 7
+    page: 16-17
+  quote_sha256: f94e2beb9615fd3686068909c22dbce87290fe6e2b4c18de9cb1511ced8250db
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: turbulently reconnecting corona
+    parameters: depends on B, scatterer mean free path, volume size
+  quantitative: false
+  hedge: assert
+  statement: Coexisting stochastic and systematic Fermi mechanisms form a new, very efficient energization mechanism; monolithic single-loop, single-sheet or single-shock pictures miss the turbulent state of the corona.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: 00820156d89bbc1120c023976080908bcd22728dc2e02648bbe718104b2b8e1c
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D compressible resistive MHD in a 128^3 periodic box with strong initial Alfven-wave fluctuations spontaneously forms fragmented current filaments; Rm about 3.5e3.
+  uncertainty: Periodic box, moderate resolution; not a realistic coronal setup.
+  loc:
+    sec: '2.1'
+    fig: Fig. 1
+    eq: ''
+    page: 3-4
+  quote_sha256: 6188cc64650b554e452de51f917348c174e1531ecb94b587202df1b5cdd894d6
+- id: E2
+  kind: simulation
+  statement: '3D reduced MHD current-sheet statistics: dissipation rate of current sheets has a power-law tail with index near -1.8; many sheets lack reconnection sites.'
+  uncertainty: ''
+  loc:
+    sec: '2.1'
+    fig: Fig. 2
+    eq: ''
+    page: '4'
+  quote_sha256: a72cd50f5f52ec55c779333f0e87b2cb8e1d4347baa85cff7f22bf4614ba28a0
+- id: E3
+  kind: simulation
+  statement: A 3D MHD sheared current sheet (Rv=Rm=5000) fragments after about 50 Alfven times and is fully destroyed by 400 Alfven times.
+  uncertainty: ''
+  loc:
+    sec: '2.2'
+    fig: Fig. 3
+    eq: ''
+    page: 5-6
+  quote_sha256: 3f2195138f5849f71ea8cc14252b9031199401e53fe7d48aa901b2a67120932d
+- id: E4
+  kind: simulation
+  statement: Line-tied flux tube with random shear boundary motions forms current sheets at random places and times; event-size distributions follow power laws with indices -1.9 to -2.8 in 2D loops.
+  uncertainty: Index range spans different quantities and setups.
+  loc:
+    sec: '3.1'
+    fig: Fig. 5
+    eq: ''
+    page: '8'
+  quote_sha256: a30e0bf1feebc50357ea83b925d938e6bc58534212826624045e3a5581c59403
+- id: E5
+  kind: simulation
+  statement: 'Test electrons tracked in a frozen 3D MHD snapshot: power-law energy distribution index -1.51 with initial temperature roughly doubled by t=0.002 s.'
+  uncertainty: Fixed snapshot, short times, no feedback on MHD, anomalous resistivity included.
+  loc:
+    sec: '4.1'
+    fig: Fig. 7
+    eq: ''
+    page: 11-12
+  quote_sha256: ba3b933e3026d935414bcfdbdcfea16d6a6cc48bceaabf3f032cc582c46bc1d1
+- id: E6
+  kind: simulation
+  statement: Stochastic scatterer grid model (5-15% active points) gives tail index k about 2 matching second-order Fermi k=1+tacc/tesc, tacc about tesc; index stays between 1.5 and 3 over the parameter range.
+  uncertainty: Toy model with prescribed scatterers.
+  loc:
+    sec: '4.2'
+    fig: Fig. 9
+    eq: '7'
+    page: 13-15
+  quote_sha256: 182fa3b0042b43a273e6fdc6b23162813824df06201bb5a76fe08a69755a86f8
+- id: E7
+  kind: simulation
+  statement: Replacing scatterers with unstable current sheets gives much faster acceleration and a softer power law, consistent with PIC results.
+  uncertainty: Prescribed effective energy gain per encounter.
+  loc:
+    sec: '4.2'
+    fig: Fig. 10
+    eq: '8'
+    page: '15'
+  quote_sha256: 576a2934c7eb09ce6899599c950cafd8d341fa8813ce1de97b7d43b9396b0788
+- id: E8
+  kind: simulation
+  statement: 'Mixed scatterer model (fraction P stochastic, 1-P systematic): for P > 0.2 the tail index stays at 2 and a heated bulk coexists with the tail; tail forms in sub-second times.'
+  uncertainty: Same grid-model idealizations; parameters held fixed except P.
+  loc:
+    sec: '4.2'
+    fig: Fig. 11
+    eq: ''
+    page: 16-17
+  quote_sha256: 1a162d9f3475aa8dbcbc5b4b8cbbf95a97c5331941f2fbd5dfdb6a1e88b4d820
+premises:
+- id: P1
+  statement: Spontaneous formation of current sheets by field-line braiding from random photospheric motions was proposed as part of the origin of coronal heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: 7-8
+  quote_sha256: 241a64de8be0a146a7df04495e9d4ffb348b43384434a0bc60d0a92b6932346d
+- id: P2
+  statement: The solar atmosphere is magnetically coupled to the turbulent convection zone, which therefore externally drives turbulence in it.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 3.1
+    fig: Fig. 4
+    eq: ''
+    page: 2, 7
+  quote_sha256: 9322930f2c316eb37290c4f5b141747d815aa2c5daaa7bbb9c009763b69532c9
+- id: P3
+  statement: Monolithic laminar reconnection with steady converging flows is an idealized picture of reconnection.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: d833075b223109583a1ce9f7d0b95c71e810ee52b8746dc786aa904e2afbc322
+- id: P4
+  statement: Stochastic (second-order) and systematic (first-order) Fermi acceleration are the two basic energization mechanisms.
+  source: general
+  card_ref: null
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: '6'
+    page: '12'
+  quote_sha256: 8f7ce66866063fb04b6f9195b9c5a21b9dae7d32daf5a599c112d123fd4cb7be
+- id: P5
+  statement: Observations show the corona to be in a permanently turbulent state (cited, not reviewed).
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 1953450fa114ebf5be80aa26e4202cec74836990004992016ad5adef36c2499d
+assumptions:
+- id: A1
+  statement: Test particles do not feed back on the MHD fields.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 8230ab1e5f0cbcc9d3821421d0ea373fb511d58a5081667b5af685821f2e4d45
+- id: A2
+  statement: Particle energization is modelled by random scatterers on a grid (fraction of active points), either stochastic or current-sheet-like with an effective electric field.
+  loc:
+    sec: '4.2'
+    fig: Fig. 8
+    eq: '8'
+    page: 13-15
+  quote_sha256: 7d4644a17254e93422e11c78b5a175045c374508d248258141a9e36392167a9d
+- id: A3
+  statement: Particles are tracked in a fixed MHD snapshot over short times, ignoring wave scattering.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: b35bb7c2f14b36862bb55c33e8fb999f6b57a2104f365715f2802bf9906fd6f7
+- id: A4
+  statement: Periodic boxes with strong initial fluctuations are representative of the turbulent corona.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 4073d26218f60747a623c3392f50f56c9c93a359701f516081cf1d88c84e46f6
+reasoning:
+- from:
+  - P1
+  - P2
+  - E4
+  to: C1
+  note: Boundary shuffling simulations show current sheet formation and power-law dissipation events.
+- from:
+  - E1
+  - E2
+  - E3
+  - P3
+  to: C3
+  note: Several simulations show fragmentation into coexisting disturbances and current sheets, undermining the monolithic picture.
+- from:
+  - P2
+  - C3
+  to: C2
+  note: Emergence and instabilities are additional drivers into the same state.
+- from:
+  - E5
+  - E7
+  - A2
+  - A3
+  to: C4
+  note: Test-particle results show jumps at current sheets and power-law tails.
+- from:
+  - E6
+  - E8
+  - P4
+  - A2
+  to: C5
+  note: Stochastic scatterers give heating; mixed model gives heated bulk plus tail.
+- from:
+  - C3
+  - C4
+  - C5
+  - E8
+  to: C6
+  note: Synergy of the two Fermi processes in turbulent reconnection.
+predictions:
+- id: F1
+  statement: A spacecraft in the corona should find fully developed turbulence and its coupling to the solar wind.
+  discriminates:
+  - braiding_thinning
+  - magnetic_reconnection
+  observable: in situ turbulence near the Sun by Parker Solar Probe
+diagnostics:
+- id: D1
+  quantity: energy distribution of accelerated electrons (power-law index)
+  result: index about 1.5 to 2.1 depending on model
+  discriminates:
+  - particle_acceleration
+  loc:
+    sec: '4'
+    fig: Fig. 7, 9-11
+    eq: '7'
+    page: 11-17
+  quote_sha256: 31863851f24a3cf509290794c07fc7863fda07d049d4405c171707724daa5deb
+- id: D2
+  quantity: probability distribution of current-sheet Ohmic dissipation rate
+  result: power-law tail, index near -1.8
+  discriminates:
+  - ohmic_dissipation
+  - braiding_thinning
+  loc:
+    sec: '2.1'
+    fig: Fig. 2
+    eq: ''
+    page: '4'
+  quote_sha256: 7b90c320fc83b0eb6b8103febd54ae9c1b8ade214cba66148354ddd25580a3d6
+limitations:
+- by: author
+  statement: Numerical simulations are still far from realistic, and cannot follow large-scale shocks for long times.
+- by: author
+  statement: Feedback of energized particles on the MHD equations is an open problem.
+- by: extractor
+  statement: The paper is a review dominated by the authors' group's own test-particle and grid-model results; no direct coronal heating rate versus observed requirement is given.
+- by: extractor
+  statement: Solar wind acceleration is not addressed.
+missing:
+- field: predictions
+  reason: not_stated
+- field: solar wind acceleration
+  reason: not_stated
+overflow: []

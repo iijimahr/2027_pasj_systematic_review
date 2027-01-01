@@ -1,0 +1,319 @@
+blind_id: K16ee71f6f4
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@transition_region
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun and equatorial coronal hole, supergranular scale (~20 Mm)
+    parameters: small emerging dipoles advected to supergranular boundaries
+  quantitative: false
+  hedge: suggest
+  statement: Transition-region Doppler and emission patterns are consistent with convection-driven emergence, advection and reconnection of small dipoles with network flux (magnetic carpet) as a significant, possibly dominant, energy supply to the outer atmosphere.
+- id: C2
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@transition_region
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole (open, magnetically unbalanced)
+    parameters: large MRoI, net flux imbalance
+  quantitative: false
+  hedge: suggest
+  statement: In coronal holes, emerging dipoles reconnect with open same-polarity boundary flux, releasing energy mostly as kinetic outflow seen as correlated 100,000 K and 600,000 K blue shifts, which becomes a tributary to the solar wind.
+- id: C3
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coronal hole and quiet Sun supergranular interiors
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Part of the reconnection energy evaporates cool chromospheric material into the newly created field topology, loading it with mass.
+- id: C4
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun (closed, balanced field)
+    parameters: small MRoI, near-zero mean field
+  quantitative: false
+  hedge: suggest
+  statement: In the closed quiet Sun, reconnection beneath overlying arcades releases energy mostly as evaporative mass loading and thermal heating, explaining few C IV blue shifts and brighter network.
+- id: C5
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun coronal funnels at bright network vertices
+    parameters: 'funnels: field angle >= 35 deg at 2 Mm'
+  quantitative: true
+  hedge: suggest
+  statement: Proximity of quiet-Sun C IV blue shifts to funnels suggests mass and energy are supplied to funnels by magnetic-carpet-driven exchange reconnection; vertex blue shifts may be small-scale analogs of plumes.
+- id: C6
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: supergranular cells
+    parameters: net flux on supergranular scale
+  quantitative: false
+  hedge: suggest
+  statement: Net magnetic flux on the supergranular scale […], while global topology (open or closed) decides whether ejecta heat the corona or feed the solar wind.
+- id: C7
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun vs coronal hole
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Prevalent transition-region red shifts may arise from radiative cooling and fall of ejected material that cannot escape in closed regions ('coronal drizzle'); downward acoustic waves may also contribute.
+- id: C8
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    - '4'
+    region: polar coronal holes at solar minimum
+    parameters: strong polar flux imbalance
+  quantitative: false
+  hedge: speculate
+  statement: Excess imbalance of polar magnetic field at minimum may act as a kinetic energy reservoir for the very high speed wind at high latitudes.
+- id: C9
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: supergranular network
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Spicules, mottles, blinkers and explosive events are united by this one reconnection-driven mechanism, with spectral output modified by supergranular and global magnetic topology.
+evidence:
+- id: E1
+  kind: observation
+  statement: C IV blue shifts > 3 km/s cover 21% of coronal-hole pixels vs 4% in quiet Sun; C IV and Ne VIII emission in the coronal hole drop by ~30-40% relative to the quiet Sun.
+  uncertainty: Doppler accuracy ~±1 km/s after wavelength recalibration; single raster per region.
+- id: E2
+  kind: analysis
+  statement: 92% of large […] equal or larger amplitude, vs 5% in the quiet Sun; strongest C IV blue shifts occur in the darkest coronal-hole regions.
+  uncertainty: Statistical correspondence in supergranular interiors; no temporal evolution (rasters ~20 h).
+- id: E3
+  kind: analysis
+  statement: 'Strong C IV blue shifts lie on the interior side of supergranular boundaries: mean distance 6.7 Mm, only 8% within 2 Mm.'
+  uncertainty: Boundaries from watershed segmentation thickened to 9 arcsec.
+- id: E4
+  kind: analysis
+  statement: Extrapolated funnels (field angle >= 35 deg at 2 Mm) contain ~65% of strong Ne VIII blue shifts in the quiet Sun but only ~35% in the coronal hole; C IV blue shifts lie just outside funnels.
+  uncertainty: ±5% for coalignment errors; linear force-free extrapolation.
+- id: E5
+  kind: analysis
+  statement: Most C IV blue shifts and the global Ne VIII blue-shift pattern coincide with magnetically unbalanced regions (MRoI > 100 Mm); balanced closed regions show Ne VIII red shift (~1 km/s), localized funnel blue shifts and doubled emission.
+  uncertainty: MRoI is a crude openness measure; partly from a companion analysis.
+- id: E6
+  kind: observation
+  statement: Supergranular boundaries show pervasive red shifts (Si II ~2 km/s; C IV stronger by ~1 km/s on boundaries than interiors); red shift ~7 km/s with no cellular contrast in balanced regions.
+  uncertainty: Si II interior blue shift of ~1 km/s comparable to ±1 km/s uncertainty.
+premises:
+- id: P1
+  statement: Turbulent convection carries small bipoles to the photosphere where their annihilation shapes the outer-atmosphere field and supplies energy to corona and wind (magnetic carpet).
+  source: external
+- id: P2
+  statement: Emerging bipoles are advected to supergranular boundaries (15-35 Mm cells); prolonged convective dredging imposes a net polarity on a supergranule.
+  source: external
+- id: P3
+  statement: Energy released by annihilated small dipoles has been postulated as the simplest and most efficient source of the ~100 W/m^2 for the 2e6 K corona and for loading and accelerating the solar wind.
+  source: external
+- id: P4
+  statement: Reconnection energy can evaporate chromospheric material into the reconnected topology.
+  source: external
+- id: P5
+  statement: Magnetic-carpet-driven exchange reconnection loads and accelerates mass in polar plumes; funnel models explain quiet-Sun Ne VIII blue shifts at network vertices.
+  source: external
+- id: P6
+  statement: Slow wind shows low-FIP element enhancement by several times while fast wind shows little fractionation.
+  source: external
+assumptions:
+- id: A1
+  statement: Si II intensity watershed segmentation (thickened to 9 arcsec) represents supergranular boundaries.
+- id: A2
+  statement: Blue shift interpreted as outflow; Ne VIII rest wavelength taken as 770.420 A.
+- id: A3
+  statement: Magnetic Range of Influence and 20 Mm smoothed field serve as proxies for open (large MRoI) vs closed (small MRoI) topology.
+- id: A4
+  statement: Quiet-Sun boundary flux closes with opposite polarity on nearby supergranules, so interior arcades cannot open.
+- id: A5
+  statement: Idealized cartoon models of supergranular cells from prior work represent coronal-hole and quiet-Sun topology.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E5
+  - P1
+  - P2
+  - P3
+  - A3
+  - A5
+  to: C1
+  note: Spatial statistics of blue shifts vs network and flux balance interpreted via magnetic carpet cartoons.
+- from:
+  - E2
+  - E3
+  - E5
+  - A2
+  - A5
+  to: C2
+  note: Coupled C IV-Ne VIII blue shifts in cell interiors of open unbalanced regions taken as reconnection-driven outflow feeding wind.
+- from:
+  - P4
+  - A5
+  to: C3
+  note: Cartoon interpretation citing prior reconnection-evaporation models; no direct evidence of evaporation.
+- from:
+  - E1
+  - E5
+  - A4
+  to: C4
+  note: Few C IV blue shifts and brighter emission in closed balanced regions explained by thermal release under arcades.
+- from:
+  - E4
+  - P5
+  to: C5
+  note: 65% of quiet-Sun Ne VIII blue shifts in funnels with C IV blue shifts adjacent.
+- from:
+  - E5
+  - A3
+  to: C6
+  note: 'Probabilistic argument: annihilation likelihood rises with flux imbalance.'
+- from:
+  - E6
+  to: C7
+  note: Red shifts on boundaries and in balanced regions; speculative.
+- from:
+  - P6
+  - C2
+  to: C8
+  note: Extrapolation to heliosphere; no data presented.
+- from:
+  - C1
+  to: C9
+  note: Asserted unification; beyond scope of the data.
+predictions:
+- id: F1
+  statement: Location, lifetime and strength of coronal-hole blue shifts depend on the advected dipole's magnitude, its size relative to boundary field, and cell flux imbalance.
+  discriminates:
+  - interchange_reconnection
+  - flux_cancellation
+  observable: time-resolved TR Doppler with magnetograms
+- id: F2
+  statement: Contrast in FIP fractionation between fast and slow wind is tied to open (kinetic) vs closed (thermal) delivery of mass and energy.
+  discriminates:
+  - interchange_reconnection
+  - magnetic_reconnection
+  observable: FIP bias of wind vs source topology
+diagnostics:
+- id: D1
+  quantity: transition-region Doppler shift (C IV, Ne VIII) and its spatial correlation
+  result: coupled blue shifts in open unbalanced coronal-hole interiors (92%), sparse in quiet Sun (5%)
+  discriminates:
+  - interchange_reconnection
+  - magnetic_reconnection
+- id: D2
+  quantity: magnetic flux imbalance (MRoI, 20 Mm smoothed field)
+  result: blue shifts coincide with MRoI > 100 Mm
+  discriminates:
+  - interchange_reconnection
+- id: D3
+  quantity: FIP bias
+  result: speculated link to open vs closed energy delivery; not measured
+  discriminates:
+  - interchange_reconnection
+limitations:
+- by: author
+  statement: Rasters take ~20 hours, so temporal evolution of TR plasma and relation to EUV corona cannot be studied.
+- by: author
+  statement: Dependence of blue shifts on dipole properties cannot be tested with the available observations.
+- by: author
+  statement: Nesting of closed region in the coronal hole has several possible explanations, unresolved without extrapolation or longer monitoring.
+- by: author
+  statement: Cannot distinguish radiative-cooling downflows from downward acoustic waves for the red shifts.
+- by: extractor
+  statement: Energy content of the proposed reconnection is not quantified against coronal or wind energy requirements; support is morphological and statistical.
+- by: extractor
+  statement: Two rasters only (one quiet Sun, one coronal hole), observed in different years.
+missing:
+- field: quantitative energy flux estimates
+  reason: not_stated
+overflow: []

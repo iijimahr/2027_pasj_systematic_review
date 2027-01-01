@@ -1,0 +1,324 @@
+schema_version: '0.2'
+card_id: 2022MNRAS.515.5094G
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: 2D potential arcade with a null point in the upper chromosphere (1.6 Mm), quiet-Sun network or active-region-like
+    parameters: pressure pulse amplitude 8.5, width 0.3 Mm, field ~100 G near base
+  quantitative: true
+  hedge: assert
+  statement: A pressure pulse launched in the upper chromosphere steepens into a shock because density drops with height; the shock goes into the corona and lifts cold dense chromospheric plasma behind it as a collimated jet at about 20-30 km/s to 8-9 Mm.
+  loc:
+    sec: 3.2, 4
+    fig: Figs. 3, 6, 10
+    eq: ''
+    page: 7, 13
+  quote_sha256: 6751ae92894489a20f54e0b347b8f14c7c19736d9ef878ce8f606f5edaef1820
+- id: C2
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: same simulation
+    parameters: oscillation period ~450 s versus acoustic cut-off ~350 s at 1.6 Mm
+  quantitative: true
+  hedge: assert
+  statement: The wake of the pulse oscillates near the local acoustic cut-off frequency and, nonlinearly, produces quasi-periodic secondary shocks that repeatedly lift chromospheric plasma into the lower corona, with a period longer than the cut-off period.
+  loc:
+    sec: 3.4, 4
+    fig: Fig. 9
+    eq: '30'
+    page: 10-11, 13
+  quote_sha256: 097b4a39db5a7b260c9786f14d1187d515a432b0df3949588a0dd85fdbff06f0
+- id: C3
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: ion_neutral_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: plasma above and around the jet, heights 3-9 Mm
+    parameters: temperature ~1e5 K above the jet versus ~1e4 K inside
+  quantitative: true
+  hedge: possible
+  statement: Plasma above the jet is hotter than inside it; this heating may come from ion-neutral collisions where ion and neutral velocities differ most, and may explain jets disappearing from cool lines and appearing in hot transition-region lines.
+  loc:
+    sec: 3.5, 4
+    fig: Figs. 5, 10
+    eq: 12, 13
+    page: 11, 13
+  quote_sha256: 42597a00586b8d64a0fc19c049841ce65f082efea008b10d7e98873c9b9fd953
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromospheric null point
+    parameters: pulse placed at the null by assumption
+  quantitative: false
+  hedge: speculate
+  statement: The pressure pulse is presumed to be a post-reconnection signal at the null point; its excitation is not simulated.
+  loc:
+    sec: 1, 2.4, 4
+    fig: ''
+    eq: ''
+    page: 2, 6, 13
+  quote_sha256: ed085f18a16b0b2bf7b4b81f6086e36ab7d539ea74462486d53eb1d0b0149557
+- id: C5
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: same simulation, pulse at 2.2 Mm above the transition region
+    parameters: Run#2, field ~684 G at base
+  quantitative: false
+  hedge: assert
+  statement: When the pulse starts above the transition region, in low-density plasma, it does not steepen into a shock and no jet forms.
+  loc:
+    sec: 3.2, 4
+    fig: Fig. 4
+    eq: ''
+    page: 7, 13
+  quote_sha256: 3de47a990888c1d0cba6d22e12ffddcac23c01e30c653e19d51e10258815200a
+evidence:
+- id: E1
+  kind: simulation
+  statement: 2D two-fluid (ion+electron and neutral) MHD runs on a 10 km grid of a stratified atmosphere from the photosphere to 60 Mm with a potential arcade null at 1.6 Mm (Run#1) or 2.2 Mm (Run#2), perturbed by a Gaussian pressure pulse.
+  uncertainty: 2D only (Alfven waves excluded); no ionization or recombination; ionization fraction in the corona about 0.1, too high; pulse amplitude chosen, not derived.
+  loc:
+    sec: 2, 3.1
+    fig: Figs. 1, 2, Table 1
+    eq: 1-29
+    page: 2-6
+  quote_sha256: f74c2075b63948fec0f12362b621e7006ff751afb03cff4d49758bb88d5c36e4
+- id: E2
+  kind: simulation
+  statement: Run#1 shows a shock reaching 8-9 Mm at about 170 km/s with a cold jet at about 30 km/s and 1e4 K trailing to 6 Mm by 90 s; ions and neutrals co-move in the jet body.
+  uncertainty: Shock weakens with height; mass loss through side boundaries about 0.1%.
+  loc:
+    sec: 3.2, 3.3, 3.5
+    fig: Figs. 3, 5, 6, 10
+    eq: ''
+    page: 7-11
+  quote_sha256: 095905c05dbeef8b41a719943c99b11c891f82a3d5deb22ae0a1fb954bc98f34
+- id: E3
+  kind: simulation
+  statement: Ion-neutral velocity difference is large around and above the jet and near zero along the jet path; temperature there is about 1e5 K.
+  uncertainty: Heating shown only qualitatively and not budgeted; attributed to collisions without an energy accounting.
+  loc:
+    sec: 3.3, 3.5
+    fig: Figs. 5, 10
+    eq: 12, 13
+    page: 8-11
+  quote_sha256: ff33ed36cf24c7429ba7bd9806157bbd90a5aeb8589bd8e1336f07e4f579f02a
+- id: E4
+  kind: simulation
+  statement: A control run with a straight 10 G vertical field and the same pulse gives a lower jet (about 7 Mm versus 9 Mm), shorter period (350 s versus 450 s) and no inverted-Y shape.
+  uncertainty: Single control run; field strength differs.
+  loc:
+    sec: 3.3, 3.5
+    fig: Fig. 7
+    eq: ''
+    page: 8-11
+  quote_sha256: 3d3b6f66d8c8f75e697730d4bddea70724b9c2182cf8f14e9c96ab6e5e68cdf8
+- id: E5
+  kind: simulation
+  statement: Magnetic field barely changes over 600 s; pulse and jet travel along field lines without altering them.
+  uncertainty: Reconnection is not modelled; field is potential and static to first order.
+  loc:
+    sec: '3.6'
+    fig: Fig. 11
+    eq: ''
+    page: '12'
+  quote_sha256: 19bbed941759e369e3f36b601309ba062d9731b2b782e739559c65281fed2c80
+premises:
+- id: P1
+  statement: Inverted-Y shaped chromospheric jets are observed and are commonly associated with magnetic reconnection signatures.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 3.5
+    fig: ''
+    eq: ''
+    page: 2, 11
+  quote_sha256: e8601f6d8ebb52b2c53bff5e51563e55fa8b15edf98b1af66e1965ba9a409f2a
+- id: P2
+  statement: Magnetic null points are common in the chromosphere and corona, roughly one per supergranular cell above 1.5 Mm.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 3.1
+    fig: ''
+    eq: ''
+    page: 2, 6
+  quote_sha256: 5a92633abcd02f568bf3fd3bdcb7219dedc0132875456d549f9280b5b7e8071d
+- id: P3
+  statement: A single-fluid simulation of a pressure pulse at a null of a potential arcade gives jets resembling some spicules.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: a4fe0cce07e88443bc85a360f111cfea337ff88433879529b853fc677b96f819
+- id: P4
+  statement: A significant fraction of neutrals must be included to describe the lower atmosphere realistically.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 3f1e4bb13d4426b3407aed3c6c5dba1001c76e647293d84ebe266040b3f6ed21
+- id: P5
+  statement: Rebound (secondary) shocks are a classical model for spicule jet formation; the period of secondary shocks grows with initial pulse amplitude.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.4, 4
+    fig: ''
+    eq: ''
+    page: 10-11, 13
+  quote_sha256: aea0c36d8e16dfd1ba83cbdb2faf6ab70f52d10d47a38033eedf95ce36dfa573
+assumptions:
+- id: A1
+  statement: Initial atmosphere is a hydrostatic semi-empirical model with equal ion and neutral temperatures and a current-free potential arcade with a null.
+  loc:
+    sec: 2.2, 2.3
+    fig: Figs. 1, 2
+    eq: 15-25
+    page: 3-5
+  quote_sha256: a4c8edfcf47b5c78f0fb6da270f333e0bb5b0f2197d37cde9fa194c10a4021f9
+- id: A2
+  statement: Pressure pulses placed at the null are taken to mimic a post-reconnection event; reconnection itself is not computed.
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: '27'
+    page: '6'
+  quote_sha256: f7538aed6699d99342931ea627e30da565d360da334198d4b48c95b59706d688
+- id: A3
+  statement: Two-dimensional geometry with no transverse components; Alfven waves are removed.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 6a6f955d750be2c271cb6701d9565dd0068c9d4dc2c9a0e4a5f9697da975ae72
+- id: A4
+  statement: Ion-neutral momentum cross-section is constant with relative velocity; ionization and recombination are neglected.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '11'
+    page: '3'
+  quote_sha256: f74c2075b63948fec0f12362b621e7006ff751afb03cff4d49758bb88d5c36e4
+reasoning:
+- from:
+  - A1
+  - A2
+  - E1
+  - E2
+  to: C1
+  note: Density stratification steepens the imposed pulse into a shock; material lags behind and is lifted.
+- from:
+  - E1
+  - P5
+  - A1
+  to: C2
+  note: Chromospheric oscillation after the pulse becomes nonlinear and launches repeated shocks.
+- from:
+  - E3
+  - E2
+  - A4
+  to: C3
+  note: Large ion-neutral drift where heating appears suggests collisional heating; no direct energy budget.
+- from:
+  - A2
+  - P1
+  to: C4
+  note: Reconnection is only the presumed origin of the pulse.
+- from:
+  - E1
+  - E2
+  to: C5
+  note: Run#2 contrasts with Run#1 by pulse location relative to the transition region.
+predictions:
+- id: F1
+  statement: Inverted-Y jets arise from reconnection in the chromosphere rather than the corona; this needs observations and simulations.
+  discriminates:
+  - magnetic_reconnection
+  - shock_dissipation
+  observable: height of inverted-Y jet bases
+- id: F2
+  statement: Jets heated by ion-neutral collisions may vanish from cool chromospheric lines and then appear in hot transition-region lines.
+  discriminates:
+  - ion_neutral_damping
+  observable: multi-line jet imaging (cool and hot lines)
+diagnostics:
+- id: D1
+  quantity: ion minus neutral vertical velocity difference
+  result: large around and above the jet, near zero along the jet path
+  discriminates:
+  - ion_neutral_damping
+  loc:
+    sec: '3.3'
+    fig: Fig. 5
+    eq: ''
+    page: 8-9
+  quote_sha256: f9bb03d92876153944e0f2e8df222c1907e2340e99c082d46d1cd1af0f90d869
+- id: D2
+  quantity: oscillation period of jet recurrence
+  result: about 450 s above the transition region versus cut-off about 350 s at the pulse height
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: '3.4'
+    fig: Fig. 9
+    eq: '30'
+    page: 10-11
+  quote_sha256: 6fa16f1524147fd6813145fc0b76eaded8a1ead7f14487354f245fb75aefb322
+limitations:
+- by: author
+  statement: Ionization fraction in the corona is somewhat too high; low corona is not as strongly ionized as in other models.
+- by: author
+  statement: Heating by ion-neutral collisions needs simulations with variable ionization and recombination to be detailed.
+- by: extractor
+  statement: The pulse (the energy source) is imposed by hand, so the energy source of the jet is not tested; heating is not quantified against any coronal heating requirement.
+missing: []
+overflow: []

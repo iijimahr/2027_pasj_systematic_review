@@ -1,0 +1,424 @@
+schema_version: '0.2'
+card_id: 2024A&A...683A..61S
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: expanding coronal loop in stratified atmosphere; weak-structuring field lines
+    parameters: acoustic driver 300 m/s, period 370 s; k_perp 1.5-6 Mm^-1
+  quantitative: true
+  hedge: assert
+  statement: Driven photospheric acoustic waves split into slow and fast magnetoacoustic modes at the equipartition layer, and fast waves convert to Alfvén waves near the fast-mode reflection height (double mode conversion), as in thick flux tube models.
+  loc:
+    sec: 3.1, 3.2, 4
+    fig: 5, 7
+    eq: ''
+    page: 5-9, 12
+  quote_sha256: 4d572bbe8e5349057f24fd7b0e77c62f61d6a0402cee9d5b417feb18dcc8d3f8
+- id: C2
+  process:
+  - from: fast_wave@chromosphere
+    arrow: mode_conversion
+    to: kink_wave@chromosphere
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: loop with strong transverse magnetic gradients
+    parameters: smooth Gaussian field 273 G on axis, ~10 G ambient
+  quantitative: false
+  hedge: assert
+  statement: Transverse structuring absorbs and refracts fast magnetoacoustic waves (Fourier scattering) so they become tube waves of a magnetic cylinder, and the loop […] into the corona.
+  loc:
+    sec: 3.1, 4
+    fig: '6'
+    eq: ''
+    page: 6, 12
+  quote_sha256: 8a2db19688f9cdc6d4f5378bc2a1a39e36e680cf96d9a55da03531d3c2b086d2
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: transition region where transverse gradients are strong (near loop axis)
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Where transverse gradients are strong, Alfvén wave reflection at the transition region is significantly reduced, while reflection is much greater where structuring is weak.
+  loc:
+    sec: 3.1, 4
+    fig: '5'
+    eq: ''
+    page: 5, 12
+  quote_sha256: 5f5f74f843067ee4b322c95c14bd0302df9bf41fdbaac5c3605e3b2821a307d3
+- id: C4
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: loop apex, driver located 7 Mm outside loop
+    parameters: loop apex 31 Mm above photosphere
+  quantitative: true
+  hedge: assert
+  statement: For drivers outside the loop, nearly 40% (over a third) of the total wave energy flux at the apex lies inside the loop, divided roughly equally among slow, fast and Alfvén modes; the loop acts as an energy duct.
+  loc:
+    sec: 3.3, 4
+    fig: 8, 10
+    eq: '10'
+    page: 11-12
+  quote_sha256: 1dbdcce6cf486f31704a8f7aa6ae0495ba21e6ba67a6f7cab8662c88607e14e0
+- id: C5
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: loop; driver at loop axis vs outside
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: A footpoint driver centred in the loop delivers more total energy flux to the corona, but mainly as slow modes; the flux inside the loop is dominated by the hydrodynamic (acoustic) part, with Poynting flux below 0.1% for external drivers in the lower atmosphere.
+  loc:
+    sec: 3.2, 3.3
+    fig: 7, 9
+    eq: 10-13
+    page: 9-12
+  quote_sha256: 4f80f4029b5ee6201bd8b39ee9c4923abb9faa7620a22b6fc2e4ae37ce814453
+- id: C6
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: photosphere and chromosphere around a continuous waveguide
+    parameters: plasma-beta not much below unity
+  quantitative: true
+  hedge: suggest
+  statement: In the photosphere and chromosphere most wave energy flux lies outside the loop even for a driver inside it; lateral wave leakage is suggested to be ubiquitous for waveguides with continuous transverse gradients.
+  loc:
+    sec: 3.3, 4
+    fig: '9'
+    eq: ''
+    page: 10, 12
+  quote_sha256: df8b26d11f4f2f3ed073366361e790eaf1af5940220911d52fa48f583c659a9c
+- id: C7
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  - from: fast_wave@chromosphere
+    arrow: mode_conversion
+    to: kink_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: coronal loops
+    parameters: driver period 370 s (p-mode range)
+  quantitative: false
+  hedge: suggest
+  statement: Decayless transverse loop oscillations may be driven by acoustic waves outside the loop via Fourier scattering and mode conversion, explaining their periodicity matching interior acoustic modes.
+  loc:
+    sec: Abstract, 4
+    fig: ''
+    eq: ''
+    page: 1, 12-13
+  quote_sha256: b074add8651bfc38994df0e4ed2532bd49130ea42316589889e46319043aa678
+- id: C8
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Driven acoustic waves interact non-linearly with the transition region to produce periodic jet-like features that may act as waveguides and resemble propagating disturbances.
+  loc:
+    sec: '4'
+    fig: 5, 6
+    eq: ''
+    page: '13'
+  quote_sha256: 99f8b4cf90ed587bb6f0ccf6ea1789c2a787bd54fbb1915e0da4e1be51f695ca
+evidence:
+- id: E1
+  kind: simulation
+  statement: '3D ideal MHD simulation of a straightened expanding loop (photosphere to photosphere, apex 31 Mm) with three localised Gaussian acoustic-gravity drivers: centred and inclined 15 deg, shifted 7 Mm vertical, shifted 7 Mm inclined 20 deg toward loop.'
+  uncertainty: grid 192 x 256 x 768; perturbations from difference with undriven run; four driving periods
+  loc:
+    sec: 2.1-2.3
+    fig: 1-3
+    eq: 1-6
+    page: 2-4
+  quote_sha256: 830f3448daa48a0ea7a59f8207f13fe78a6f14c97138b881a22fbf34cef257a2
+- id: E2
+  kind: analysis
+  statement: Horizontal wavenumbers measured by Fourier transform peak at 1.5-6.0 Mm^-1, giving fast-mode reflection heights spanning 1.5 Mm in the chromosphere.
+  uncertainty: time and space dependent
+  loc:
+    sec: '3.1'
+    fig: '4'
+    eq: ''
+    page: '5'
+  quote_sha256: 8452cbd8f51db35822f6360e919e18defe220f564e65296257e243880f116731
+- id: E3
+  kind: simulation
+  statement: Time-distance maps of decomposed velocities show slow-to-fast conversion near beta = 1, fast-to-Alfvén conversion near z_refl, and less pronounced Alfvén reflection at the transition region near the loop axis.
+  uncertainty: decomposition only valid above equipartition layer (except Alfvén component)
+  loc:
+    sec: '3.1'
+    fig: 5, 6
+    eq: 7-9
+    page: 5-7
+  quote_sha256: 75b7e9253f5d01f6a20295a164e738835006751e8a94b212ac55d7038df98e7b
+- id: E4
+  kind: simulation
+  statement: Alfvén-mode potential flux inside the loop appears for all driver positions; at the apex on the strongest-gradient field line it is roughly 50% of the total wave energy flux for shifted drivers.
+  uncertainty: pure modes do not exist in non-uniform plasma; potential fluxes are proxies
+  loc:
+    sec: '3.2'
+    fig: 7, 8
+    eq: 11-13
+    page: '9'
+  quote_sha256: c8f3ac9fe2eabadf781bfbe498f805bf346ac15a97d0fa2a7413d4ad7aae0827
+- id: E5
+  kind: simulation
+  statement: 'Integrated total flux inside vs outside loop: lower atmosphere only a few percent absorbed for external drivers, with Poynting flux < 0.1% inside; at apex over a third (nearly 40%) inside; slightly less absorbed for inclined driver.'
+  uncertainty: loop boundary defined by a proxy field line; integrated over final driving period
+  loc:
+    sec: '3.3'
+    fig: 9, 10
+    eq: '10'
+    page: 10-12
+  quote_sha256: b5f8925fda86412893304a5bfcf167ae3b45011bf3c64e897e9c97b5bc389ccd
+premises:
+- id: P1
+  statement: Acoustic waves in sunspot atmospheres convert at the equipartition layer to fast and slow modes; fast waves reflect near the fast-mode reflection height and partly convert to Alfvén waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 05e4510d6d151a68f3eab5b7033123340286d9aac94c2af2786a1c49c4913666
+- id: P2
+  statement: Transverse structuring channels Alfvén waves into the corona, enhances Poynting flux at height, and reduces Alfvén reflection at the transition region.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: f9e879190b499a8e97b23e1ff9b0c97ac363f7b1ff87dc9d6a989f1368412c09
+- id: P3
+  statement: Transverse coronal motions with periods matching interior acoustic resonances are observed, and p-mode-like acoustic drivers can produce transverse loop oscillations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: c055ca93e43a0d89e9ff0a01c328969ece3f80abc919f6de143b0d364b562425
+- id: P4
+  statement: The surface constantly generates waves through granular buffeting.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 4618899cf23c91804980ca248156b44bfb74ce85f0f1eb8315aa466a5bda04fb
+assumptions:
+- id: A1
+  statement: Ideal MHD (no dissipation, no partial ionisation) with a hydrostatic closed-loop background relaxed numerically.
+  loc:
+    sec: 2.1, 2.2
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 09904696542b8d219c5ccacf42dfdab0dad6c5c2ed72a1a3b96545be0739b8de
+- id: A2
+  statement: Driver is an analytical gravity-acoustic wave solution localised by a Gaussian with 2 Mm width.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: 1-6
+    page: 3-4
+  quote_sha256: 5e3929bd3422ae2f14888915850df795712fd052115a5c47bd054aa681531bf2
+- id: A3
+  statement: Mode identification uses projection on field-aligned, normal and azimuthal directions as proxies for slow, fast and Alfvén modes.
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: 7-9
+    page: '4'
+  quote_sha256: 27c4592750850edf1718c484e937e926a0af035b6d8168535fa75305f675d875
+- id: A4
+  statement: Mode energy fluxes estimated as ram pressure times group speed ('potential' flux).
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: 11-13
+    page: '8'
+  quote_sha256: 591167199dd71c512107beb368345bc6e5ce17a90f073121d2bf1b9b276f8037
+- id: A5
+  statement: The loop boundary is defined by the field line rooted at the FWHM of the field profile.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: fbbb7e40548369417877680354df0d9dd6b0268c78d22e54838d0daf4d19fc4f
+- id: A6
+  statement: Non-linear Alfvén generation from slow waves is assumed less important than linear conversion since driver amplitude is small.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: 5-6
+  quote_sha256: 5eb25bb26297c875404a71ffe47c5cc6bb1484843dff8b5977ea2fb98674aa0e
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - P1
+  - A3
+  to: C1
+  note: Decomposed time-distance maps and potential fluxes reproduce known double mode conversion on weakly structured field lines.
+- from:
+  - E3
+  - E4
+  - P2
+  - A3
+  - A4
+  to: C2
+  note: Alfvén and fast components inside the loop share wave fronts for all drivers, interpreted as Fourier scattering into tube waves guided upward.
+- from:
+  - E3
+  - P2
+  to: C3
+  note: Near-constant Alfvén phase speed above z_refl and weaker reflection signatures near the axis.
+- from:
+  - E5
+  - E4
+  - A5
+  to: C4
+  note: Energy flux integration inside the proxy loop boundary at apex vs base.
+- from:
+  - E4
+  - E5
+  to: C5
+  note: 'Comparison of drivers: centred driver yields more but slow-mode flux.'
+- from:
+  - E5
+  - A5
+  to: C6
+  note: Low-atmosphere flux mostly outside the loop even for centred driver.
+- from:
+  - C2
+  - C4
+  - P3
+  to: C7
+  note: External acoustic waves can produce Alfvénic loop motions with p-mode periodicity.
+- from:
+  - E3
+  to: C8
+  note: Non-linear signatures at transition region in time-distance maps.
+predictions:
+- id: F1
+  statement: Decayless loop oscillations can be excited by acoustic waves outside the loop, with periods matching interior acoustic modes.
+  discriminates:
+  - mode_conversion
+  - wave_excitation
+  observable: periodicity of decayless kink oscillations relative to p-mode periods; driver location
+- id: F2
+  statement: Periodic jet-like features at the transition region produced by acoustic waves should be detectable and resemble propagating disturbances, enabling seismology.
+  discriminates:
+  - shock_dissipation
+  observable: periodic jets / propagating disturbances in transition region observations
+diagnostics: []
+limitations:
+- by: author
+  statement: Pure slow, fast and Alfvén modes cannot be identified in the non-uniform model; decomposition and potential fluxes are proxies valid only above the equipartition layer.
+- by: author
+  statement: Exact explanation of fast-mode dominance on intermediate field lines is difficult; multiple factors may contribute.
+- by: author
+  statement: Smooth transverse profile may trap less energy than discontinuous flux tube boundaries.
+- by: author
+  statement: Interaction with the transition region is deferred to a future study.
+- by: extractor
+  statement: 'Ideal MHD: no dissipation or heating is computed; energy flux delivery only.'
+- by: extractor
+  statement: Single loop geometry, single driver period and amplitude.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

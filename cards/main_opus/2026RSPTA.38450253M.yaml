@@ -1,0 +1,381 @@
+schema_version: '0.2'
+card_id: 2026RSPTA.38450253M
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coronal plume footpoints in an equatorial coronal hole
+    parameters: sulfur (mid-FIP, 10.36 eV) vs nitrogen; plasma at 0.1-0.15 MK
+  quantitative: false
+  hedge: suggest
+  statement: The sulfur fractionation observed in plumes is interpreted as the ponderomotive force of Alfven waves acting on plasma in the upper and mid-chromosphere, preferentially lifting ions.
+  loc:
+    sec: Abstract; 5
+    fig: ''
+    eq: ''
+    page: 1, 15
+  quote_sha256: 04454a58afaede0bd9eea6f4335301196efac24d5eea34987c193bf3e0f8e6bc
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: interchange_reconnection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: plume footpoints with mixed-polarity patches (plumelets)
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Reconnection between open field and small closed loops at plume bases, which sustains plumes via jetlets, naturally excites Alfvenic perturbations that supply the wave amplitudes needed for fractionation.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: a695df3a67dcc56a310d2f5078c818e3ab66bd444a5a22e8f9bff10c042daba7
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: plume vs interplume coronal hole
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: The Alfvenic amplitudes are absent in interplume regions, which explains why coronal hole plasma generally lacks fractionation while plume footpoints are fractionated.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: c4c88767b55693a90d16eebb7ac7688acf0cc57289c31d78f2deec723f746608
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: mid-chromosphere below plumes
+    parameters: torsional Alfven waves
+  quantitative: false
+  hedge: possible
+  statement: Torsional Alfven waves, a fraction of the reconnection-generated perturbations, can penetrate deeper into the mid-chromosphere and provide a natural explanation for the sulfur (mid-FIP) enhancement.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: ee354a6124c419a9bed71bf6c4668d728d11bfdaa8db87ff2007d5f5e4ef6d1d
+- id: C5
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: plume footpoints
+    parameters: fractionation onset within ~6 h of plume appearance
+  quantitative: true
+  hedge: assert
+  statement: Sulfur becomes fractionated at plume footpoints when plumes are present, remaining photospheric before plume formation; fractionated plasma is co-located with strong magnetic footpoints.
+  loc:
+    sec: 4.2; 5
+    fig: 5, 6
+    eq: ''
+    page: 12, 13
+  quote_sha256: 8dfce8886233a7d360208c8a39f95c219ec839623205110b7faba26104eee7d7
+evidence:
+- id: E1
+  kind: observation
+  statement: 'EUV spectrometer S/N FIP bias maps: across the full field of view the bias is 0.8-1.0 (photospheric); the Plume 1 footpoint shows 1.1-1.5 during its decay phase.'
+  uncertainty: pixels with relative intensity uncertainty >50% excluded; ~12 arcsec binned pixels; values are lower limits due to assumed density
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: '3'
+    page: '10'
+  quote_sha256: feefd7495302958f5893e033dae756814d737906a1a4cf3f0cf54e9ccf258351
+- id: E2
+  kind: observation
+  statement: At the Plume 2 footpoint the bias is ~1.0 before the plume appears and rises to values up to 1.5 when the plume is present; Plume 1 pixels typically ~1.2, up to 2.0.
+  uncertainty: fractionated pixels defined by R - dR/2 > 1
+  loc:
+    sec: '4.2'
+    fig: 6a
+    eq: ''
+    page: '12'
+  quote_sha256: ea8591a6016d58488329745067facd35a3d7ace3e27724e58e74777f0d3e136f
+- id: E3
+  kind: analysis
+  statement: Uncertainty-weighted mean FIP bias in both plumes is ~1.2, occasionally 1.3; no time variation within uncertainties during plume lifetime; at P2 it rose from ~0.9 to ~1.2 within six hours of plume appearance.
+  uncertainty: within measurement uncertainties; plume timing uncertain by ~2 h; 9 rasters, 2 plumes
+  loc:
+    sec: 4.3; 5
+    fig: 6b
+    eq: '4'
+    page: 13, 14
+  quote_sha256: 07b4179a1b4efd6779e62eaf2252780fcc37c4864b7e225eebd249421858d9f6
+- id: E4
+  kind: observation
+  statement: Photospheric magnetograms show that during plume activity the flux density distribution at footpoints extends above 50 G, averaging ~220 G above that threshold; the plume with larger fractionated area had a larger, stronger flux concentration (>100 G).
+  uncertainty: values below 10 G dominated by noise (~8.3 G)
+  loc:
+    sec: 2.3; 5
+    fig: 2b
+    eq: ''
+    page: 7, 13
+  quote_sha256: 111eadbbe083cb5c9f6d0fca6aaf0cddac2d8cd97d61c491548f7fc853e518d2
+- id: E5
+  kind: analysis
+  statement: Assuming 1e9 instead of 1e10 cm^-3 electron density raises the FIP bias by ~10-20%, with peaks near 1.4 or more; the density sensitivity is dominated by one nitrogen line.
+  uncertainty: density not measured; dense range 1e9-1e10 cm^-3 explored
+  loc:
+    sec: 4.3; App. B
+    fig: 8, 9
+    eq: ''
+    page: 13, 19
+  quote_sha256: 2759ed88b56ca9cf2be119bab4b005d8564861f9080e5c8474aa4c44612064e6
+- id: E6
+  kind: observation
+  statement: Fractionated areas align with enhanced low-transition-region emission at plume footpoints; plumes visible in ~1 MK emission; ~0.63 MK emission of Plume 1 varies in time, suggesting thermal evolution.
+  uncertainty: qualitative
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: ''
+    page: '12'
+  quote_sha256: 6b4b1713eb2bd32fe732c4b998067d249e475ca2940616e43f25e5bd9fd4fd98
+premises:
+- id: P1
+  statement: 'Ponderomotive force model: Alfven waves refracting in the chromospheric density gradient exert an upward force preferentially on ions (low-FIP), scaling with the gradient of transverse wave electric energy and peaking near the top of the chromosphere.'
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 5
+    fig: ''
+    eq: ''
+    page: 3, 13
+  quote_sha256: 8fca89149551051b26254eeb7dbd71a9c65679ae9064dd82110d0b376ff5cf0a
+- id: P2
+  statement: '[…], favored by coronal Alfven waves leaking through the transition region, chromospheric reconnection, or photospheric mode conversion.'
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 5
+    fig: ''
+    eq: ''
+    page: 3, 13-15
+  quote_sha256: f4166ae0801f26808b3a4c4ae46fa7d32acf7a9a43efe8b01bae747fb6276de1
+- id: P3
+  statement: Plumes consist of plumelets formed by reconnection of open field with small closed loops in mixed-polarity patches; resulting jetlets collectively sustain plumes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 228a9b6d0ae321e38333baaaef5f265f4b8e3141955bb5a0d26e0e46fb71e389
+- id: P4
+  statement: Coronal hole plasma and the fast wind are generally photospheric in composition; coronal hole boundaries show enhanced FIP bias linked to slow wind via interchange reconnection.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 9db971bf5ded40439cfc47883e98df4e89855c544611baa4a87cdab208f0a0d5
+- id: P5
+  statement: In quiescent (non-flaring) conditions, upward waves alone do not generate a significant ponderomotive force.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 13c00dbdcdb6c8ff503da7434636e9d4c10d42e80ac0d59e716bae4b80a3d622
+- id: P6
+  statement: Earlier plume composition studies with low-FIP elements reached conflicting results; a prior study found Si enhanced over S by 1.1-1.3 and possible time evolution of FIP bias over plume lifetime.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 5
+    fig: ''
+    eq: ''
+    page: 2, 15
+  quote_sha256: f8c9956bacb272594496dd4b774f4ed16b41948fa156eac7ad2c669c758c73bf
+- id: P7
+  statement: In the fast solar wind sulfur is near photospheric (possible 1.1-1.3); larger values up to ~2 occur in slow wind and energetic particles.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: a404e87cd4f55adc9b63838bec74941a085ce3cf3445602c6781eb913f2190ba
+assumptions:
+- id: A1
+  statement: Fixed electron density of 1e10 cm^-3 (upper bound for coronal hole transition region), making FIP bias values conservative lower limits.
+  loc:
+    sec: 3; App. B
+    page: 9, 18
+  quote_sha256: 3e07cf412ab96715bffe652864dfef711234ce871b3ef94c16072a7fc39c5212
+- id: A2
+  statement: Nitrogen (high-FIP) is unfractionated, so the S/N ratio gives the sulfur FIP bias directly.
+  loc:
+    sec: '1'
+    eq: '2'
+    page: '2'
+  quote_sha256: de28fd80d2331b9fb7f4e9bdb010298a35738b921dabc71585247b50a891bd61
+- id: A3
+  statement: All selected lines, including the low-temperature nitrogen line, are optically thin.
+  loc:
+    sec: '3'
+    page: '8'
+  quote_sha256: 29ca7bc511f2ace14864ff4742b86cffad927db9c05e268c8e68a4756287102b
+- id: A4
+  statement: Linear combination ratio coefficients optimized with typical DEMs are adequate given similar contribution functions of the lines (peaking 0.08-0.15 MK).
+  loc:
+    sec: '3'
+    fig: '4'
+    page: '8'
+  quote_sha256: 3bd959236bc1ec3140acacad8197f7d4377b9264fbf2c463cf2d5cd1c36c20ea
+- id: A5
+  statement: Pixels with R - dR/2 > 1 are considered reliably fractionated; values below 1 are attributed to the density assumption, not inverse FIP.
+  loc:
+    sec: '4.2'
+    page: '12'
+  quote_sha256: c6bc745c47f1e9b43c514a7b1c8cb6718b61f43f9849180da72061809dcf6c11
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - A1
+  - A2
+  - A5
+  to: C5
+  note: Bias above unity by more than uncertainty only at plume footpoints and only when plumes are present; conservative density makes this a lower limit.
+- from:
+  - C5
+  - P1
+  - P2
+  - E4
+  to: C1
+  note: Observed mid-FIP fractionation at strong-field plume footpoints matched to ponderomotive model predictions of mid-chromospheric Alfven wave forcing.
+- from:
+  - P3
+  - P2
+  - P5
+  to: C2
+  note: Plumelet reconnection is argued to excite Alfvenic perturbations at chromospheric heights, providing the needed amplitudes since upward waves alone are insufficient.
+- from:
+  - C2
+  - P4
+  - E1
+  to: C3
+  note: Interplume lacks the reconnection-driven waves, hence photospheric composition (0.8-1.0).
+- from:
+  - P2
+  - C2
+  to: C4
+  note: Torsional component reaches mid-chromosphere where sulfur is fractionated.
+predictions:
+- id: F1
+  statement: Combined mid-FIP and low-FIP enhancements could serve as an indirect proxy for presence and transport of Alfven waves in the mid-chromosphere.
+  discriminates:
+  - wave_pressure
+  observable: mid-FIP and low-FIP FIP bias in plume footpoints
+- id: F2
+  statement: The most pronounced changes in fractionation must occur during early plume formation or decay, within a few hours.
+  discriminates:
+  - wave_pressure
+  observable: time-resolved FIP bias at plume formation/decay
+- id: F3
+  statement: Plumes with more dynamic evolution or changing magnetic configuration may show stronger time variability of FIP bias, if bias is modulated by Alfven wave occurrence and amplitude.
+  discriminates:
+  - wave_pressure
+  - interchange_reconnection
+  observable: FIP bias variability vs plume dynamics in larger samples
+- id: F4
+  statement: Chromospheric observations of Alfven wave energy and polarization at plume footpoints should correlate with coronal FIP bias.
+  discriminates:
+  - wave_pressure
+  observable: chromospheric wave energy, polarization vs FIP bias
+diagnostics:
+- id: D1
+  quantity: S/N FIP bias (mid-FIP sulfur vs high-FIP nitrogen) at 0.1-0.15 MK
+  result: ~1.2 (up to 1.3 mean; pixels up to 2.0) at plume footpoints; 0.8-1.0 elsewhere and before plume formation
+  discriminates:
+  - wave_pressure
+  loc:
+    sec: '4'
+    fig: 5, 6
+  quote_sha256: 5e79b1566c2c1ca0e64d6aee4029ed2bb123ab22442fb7f494d86891d9624a04
+- id: D2
+  quantity: FIP bias temporal evolution
+  result: constant within uncertainties during plume lifetime; rise ~0.9 to 1.2 within ~6 h of plume onset
+  discriminates:
+  - wave_pressure
+  loc:
+    sec: '5'
+    fig: 6b
+  quote_sha256: 8a72d4190c56247eab49e78c4bfcb59f0ac3aa7b0a40568047a51dd05de33cbb
+- id: D3
+  quantity: Implied Si to high-FIP ratio
+  result: if sulfur is enhanced as observed, prior Si/S of 1.1-1.3 implies Si up to 1.7
+  discriminates: []
+  loc:
+    sec: '5'
+    page: '15'
+  quote_sha256: d81ac5e1aee4705f0f515678d86cc3211e99c30982a6813e30853113c9ae7b6d
+limitations:
+- by: author
+  statement: 'No direct chromospheric wave diagnostics: cannot quantify wave energy, gradients, polarization, or identify dominant wave sources.'
+- by: author
+  statement: Electron density not measured (density line at window edge); fixed density makes values lower limits; precise FIP bias not derived.
+- by: author
+  statement: No connectivity with in-situ measurements; cannot link plume composition to solar wind.
+- by: author
+  statement: Only two plumes; Plume 1 footpoint outside field of view in second set; larger sample needed for temporal trends.
+- by: extractor
+  statement: The wave-driven interpretation is consistency with a model, not a test against alternative fractionation mechanisms.
+missing:
+- field: simulation evidence
+  reason: not_stated
+overflow: []

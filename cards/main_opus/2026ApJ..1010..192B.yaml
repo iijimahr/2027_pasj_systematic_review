@@ -1,0 +1,402 @@
+schema_version: '0.2'
+card_id: 2026ApJ..1010..192B
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: velocity_filtration
+    to: thermal_energy@transition_region
+  - from: thermal_energy@transition_region
+    arrow: velocity_filtration
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: collisionless gravitationally stratified atmosphere, boundary at top of chromosphere
+    parameters: T0 = 1e4 K, Delta T = 1e6 K, At = 1e-3, alpha/proton = 0.1, n0,p = 1e12 cm^-3
+  quantitative: true
+  hedge: assert
+  statement: Intermittent stochastic heating at the chromospheric top plus gravitational filtering yields non-exponential densities and temperatures rising monotonically with height for electrons, protons and alpha particles, with no additional heating above the boundary.
+  loc:
+    sec: 3.5, 4
+    fig: 3, 4
+    eq: 45-48
+    page: 13, 18
+  quote_sha256: 3f8184292ecd447183748fa636f967d2d747c6cfcbc88a04a406e1e52323cc19
+- id: C2
+  process:
+  - from: thermal_energy@transition_region
+    arrow: velocity_filtration
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: multispecies (e, p, alpha) stratified atmosphere
+    parameters: single- and multi-temperature cases
+  quantitative: true
+  hedge: assert
+  statement: 'Total potential, density and temperature orderings across species are fixed: alpha particles are most strongly stratified and hottest, protons least stratified and coolest, electrons intermediate, independent of the heating temperature distribution.'
+  loc:
+    sec: 2.4, 3.3.2, 3.5
+    fig: 1, 3, 4
+    eq: 25, 26, 58
+    page: 5, 10, 13
+  quote_sha256: 1f8c4b36de8e544c2cf7e660c8bc36c72efcf5f05c21d3b1c5417e13d45d20f2
+- id: C3
+  process:
+  - from: gravitational_energy@transition_region
+    arrow: particle_acceleration
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: stratified collisionless plasma
+    parameters: alpha abundance f; single-temperature bounds m_p g/2e <= E < 4 m_p g/3e
+  quantitative: true
+  hedge: assert
+  statement: Alpha particles enhance the self-consistent ambipolar electric field above the classical electron-proton value, which is the minimum field compatible with charge neutrality; the field is bounded by an alpha-dominated limit.
+  loc:
+    sec: 2.4, 3.3.2
+    fig: ''
+    eq: 17-21, 55-57
+    page: 4, 10
+  quote_sha256: fb53ef3c7015ddbed7cf07fbd1d72e9e04e8a6c30d9be7b68a4618b25ca3c9aa
+- id: C4
+  process:
+  - from: gravitational_energy@transition_region
+    arrow: particle_acceleration
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: transition region in multi-temperature model
+    parameters: same as Fig. 3
+  quantitative: true
+  hedge: assert
+  statement: The ambipolar field splits into a dominant gravitational term and a thermoelectric term from species-dependent temperature gradients created by gravitational filtering; the thermoelectric term causes the non-monotonic field and its pronounced maximum.
+  loc:
+    sec: 3.4, 3.6
+    fig: '5'
+    eq: 62-64
+    page: 10, 13-14
+  quote_sha256: 16614ee0e8ef2b3086c56872922276888dae43da83670b9e7809a9b9a2c5e341
+- id: C5
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: velocity_filtration
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: small alpha abundance fb << 1
+  quantitative: true
+  hedge: assert
+  statement: 'Species-dependent transition-region widths follow, inversely proportional to each species'' total-potential gradient: alpha particles transit over the shortest distance (scale ~6 times smaller), protons the widest.'
+  loc:
+    sec: 3.7, 3.8
+    fig: '3'
+    eq: 85, 97-100
+    page: 15, 17
+  quote_sha256: d101bd27ee46212bc62b07d7fbb911ad7340af86de4532240c878acac42e57ac
+- id: C6
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: velocity_filtration
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: solar corona and wind (helium depletion)
+    parameters: collisionless limit
+  quantitative: false
+  hedge: suggest
+  statement: Preferential alpha-particle depletion with height is qualitatively consistent with observed coronal helium depletion, but the strong species-dependent stratification is a prediction of the collisionless limit, not an established property.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '18'
+  quote_sha256: 5e43103a891c30a3d80cf5ea94668407cdb8daad1f673c52891bf474a353378b
+evidence:
+- id: E1
+  kind: theory
+  statement: Analytical derivation from Liouville's theorem and charge neutrality of the multispecies ambipolar field; composition enters via G(f) = (1+8f)/(1+3f), between 1 and 8/3.
+  uncertainty: Exact within collisionless, stationary, plane-parallel model; electron mass neglected and m_alpha ~ 4 m_p in simplified forms.
+  loc:
+    sec: 2.3, 2.4
+    fig: ''
+    eq: 11, 17-21
+    page: 3-4
+  quote_sha256: 60443aef1eb05f1eaa8e27f31f9fe58b952e4c609696fd481496064196ffc351
+- id: E2
+  kind: simulation
+  statement: 'Numerical (4th-order Runge-Kutta) single-temperature solution: near-linear total potentials obeying the ordering; first-order analytical potential agrees excellently with numerics over the domain.'
+  uncertainty: Small deviations near upper limit where normalized potentials approach unity. Tb = 1e6 K, f = 0.1, n = 1e9 cm^-3.
+  loc:
+    sec: '2.6'
+    fig: 1, 2
+    eq: '42'
+    page: 6-8
+  quote_sha256: 27d22541750c115e95b5f46507f823b8c49ef1480cf64ea1b93fa4b6e0fcfd57
+- id: E3
+  kind: simulation
+  statement: 'Numerical multi-temperature solution: two-stage density decrease (rapid in lower transition region, flatter above) and monotonically rising effective temperatures; alpha transition significantly sharper.'
+  uncertainty: Single parameter set (exponential gamma(T), At = 1e-3, Delta T = 1e6 K).
+  loc:
+    sec: '3.5'
+    fig: 3, 4
+    eq: 47, 48, 66
+    page: 11-13
+  quote_sha256: 1a2d5235e619c1228b93fb3ba5b197b097dc342e209b553efc995e5cb7b47726
+- id: E4
+  kind: simulation
+  statement: 'Decomposition of numerical electric field: gravitational term dominates with an extended plateau; thermoelectric term changes sign across the transition region and produces the total-field maximum.'
+  uncertainty: Qualitative description of figure; no numbers given in text.
+  loc:
+    sec: '3.6'
+    fig: '5'
+    eq: 63, 64, 68-71
+    page: 13-14
+  quote_sha256: b55c33979b07d820411de81f0792ed0488b83e53390dc2f0ae5e26612726a8bf
+- id: E5
+  kind: theory
+  statement: Perturbative solution in small alpha abundance keeps full multi-temperature dependence; zeroth order equals the classical field independent of heating parameters; first order matches numerics almost exactly.
+  uncertainty: Valid for fb << 1; zeroth order deviates near top of transition region.
+  loc:
+    sec: '3.7'
+    fig: '6'
+    eq: 73, 80, 90
+    page: 14-16
+  quote_sha256: 8f9463e32d3c5c9f60588d39760c5a0301145ad21c900596f2d549e6561fe6a0
+- id: E6
+  kind: theory
+  statement: Transition-region width per species Delta z_s ~ (kB T0 / K_s) ln(<T>/T0), giving Delta z_alpha < Delta z_e < Delta z_p.
+  uncertainty: Assumes near-linear total potentials across the transition region.
+  loc:
+    sec: '3.8'
+    fig: ''
+    eq: 97-100
+    page: '17'
+  quote_sha256: d87adca5a770d201a8dad44e9626b6ee4cbffd614560f0e733399488aafae4a6
+premises:
+- id: P1
+  statement: Solar atmosphere and wind show significant non-Maxwellian velocity distributions in spectroscopy and in situ.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 6d8c6b17642b367699cc86c4d881513c19b076bb690c9e3468f8fb464f470c2a
+- id: P2
+  statement: Earlier kinetic models with stochastic heating at the chromospheric top and gravitational filtering reproduce observed density and temperature structure of the upper atmosphere (electron-proton plasma).
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 3.5
+    fig: ''
+    eq: ''
+    page: 2, 12
+  quote_sha256: d38f4a95e0a93358037b2fa5b2afc4e7e9534569e291494ea8f55fc3906f80c6
+- id: P3
+  statement: Alpha particles constitute several percent of coronal ions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: c4512f6281efa1d5bc5a1781cc727f226c87889df9385f107b5b58a21ce4a5a5
+- id: P4
+  statement: Classical electron-proton Pannekoek-Rosseland electrostatic potential for a stratified plasma.
+  source: general
+  card_ref: null
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: '13'
+    page: '4'
+  quote_sha256: a95e460f9495b2d67adf3a23e5947f094011c5c62299b26f599c7f6dade4daca
+- id: P5
+  statement: Observations and simulations indicate most heating events reach below 1e6 K, hotter ones increasingly rare, motivating an exponential heating-temperature distribution; its detailed form has minor influence.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.5'
+    fig: ''
+    eq: '66'
+    page: 11-12
+  quote_sha256: 632fa8a86248930aa4f10b89ef724b851f14d6753e8a427a7b885f9d2873c18b
+- id: P6
+  statement: For a multi-temperature electron-proton plasma, charge neutrality implies equal response functions, recovering the classical field.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.3.1
+    fig: ''
+    eq: '52'
+    page: '9'
+  quote_sha256: 767c078deb578c11489cd576499cc4ee95dbec0ad6ca089254977e5483819a3f
+- id: P7
+  statement: Helium abundance relative to hydrogen varies in corona and wind, with significant depletion in some coronal structures.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '18'
+  quote_sha256: c2f38908cba2789235aad410932fc9db765bb4b719c05e05dec369d874dd66a8
+assumptions:
+- id: A1
+  statement: Collisionless, stationary plasma of electrons, protons and alpha particles; Coulomb collisions neglected.
+  loc:
+    sec: 2.1, 4
+    fig: ''
+    eq: ''
+    page: 2, 18
+  quote_sha256: 2487763be338b467ae1ac007475a1d33bcf242893a5e19ed0c9d4c2f1d37043f
+- id: A2
+  statement: Plane-parallel (Cartesian) geometry with uniform vertical magnetic field and constant surface gravity.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: 1, 2
+    page: '2'
+  quote_sha256: 49dd315763e2f19fbcfb14c92e5e00a87bd614099dc24996a14a4c0cbfb97dbd
+- id: A3
+  statement: Local charge neutrality everywhere.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: '10'
+    page: '3'
+  quote_sha256: 80c40a1f4cda5c45e117bb1db248f1dd19164c15b9daa170937d86249fa235c4
+- id: A4
+  statement: Boundary at chromospheric top with intermittent heating events faster than the plasma relaxation time, giving a stationary superposition of Maxwellians.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: 43-45
+    page: '8'
+  quote_sha256: 1633148cdf31b64cd73e432384fa4158c82b601c113d7b889237e48439b26b2e
+- id: A5
+  statement: 'Regime of infrequent, strong heating: At << 1 and Delta T >> T0, with exponential gamma(T).'
+  loc:
+    sec: '3.5'
+    fig: ''
+    eq: 66, 67
+    page: '12'
+  quote_sha256: 44702ce5ee9afc3a4fe89f26b2d064fb808f46e39f43c2857973f19a656758a5
+reasoning:
+- from:
+  - P2
+  - A1
+  - A4
+  - A5
+  - E3
+  to: C1
+  note: Superposed Maxwellian populations mapped by Liouville's theorem in gravity lose low-energy particles with height, raising temperature without local heating.
+- from:
+  - E1
+  - E2
+  - E3
+  - A3
+  to: C2
+  note: Bounds on the ambipolar field fix the ordering of total potentials, hence densities and (via filtering) temperatures.
+- from:
+  - E1
+  - P3
+  - P4
+  - A3
+  to: C3
+  note: Charge-neutrality derivative gives field depending on composition via G(f) bounded between e-p and alpha-dominated limits.
+- from:
+  - E4
+  - A3
+  to: C4
+  note: Multi-fluid momentum balance splits the field; species-dependent temperature gradients from filtering yield thermoelectric part.
+- from:
+  - E5
+  - E6
+  to: C5
+  note: Alpha total-potential gradient ~6 times larger gives shorter filtering scale and narrower transition.
+- from:
+  - P7
+  - C2
+  - A1
+  to: C6
+  note: Strong alpha stratification compared qualitatively with helium depletion, with caveat on collisionless limit.
+predictions:
+- id: F1
+  statement: Species-dependent transition-region widths, with alpha particles transitioning over the shortest distance and protons the widest.
+  discriminates:
+  - velocity_filtration
+  observable: relative transition-region widths / temperature profiles of He2+, protons, electrons
+- id: F2
+  statement: Alpha particles hotter than electrons, electrons slightly hotter than protons in the transition region and above.
+  discriminates:
+  - velocity_filtration
+  observable: species temperatures T_alpha > T_e > T_p vs height
+diagnostics:
+- id: D1
+  quantity: helium (alpha) abundance relative to hydrogen vs height
+  result: model predicts preferential alpha depletion with height, qualitatively consistent with observed helium depletion
+  discriminates:
+  - velocity_filtration
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: '18'
+  quote_sha256: 62b340ca631e3fc7f9c43298050fa46060e05feb447c5136823a65ab3c26a022
+- id: D2
+  quantity: species temperature ordering
+  result: T_p < T_e < T_alpha
+  discriminates:
+  - velocity_filtration
+  loc:
+    sec: 3.3.2
+    fig: '4'
+    eq: '58'
+    page: '10'
+  quote_sha256: 3077ea69b7567148ad42143361fdf0fa308acdbb3667642f37314021aaa7abcd
+limitations:
+- by: author
+  statement: Coulomb collisions neglected; they may reduce the alpha-proton scale-height difference by an amount not determinable here.
+- by: author
+  statement: Narrow alpha transition is not an established observational property; current observations do not constrain relative species transition widths.
+- by: author
+  statement: Small-potential expansion invalid in the multi-temperature case; perturbative solution requires small alpha abundance.
+- by: extractor
+  statement: Origin of the stochastic heating events at the chromospheric top is not modelled; heating is imposed at the boundary.
+- by: extractor
+  statement: Plane-parallel static geometry without outflow; no direct quantitative comparison with observed profiles in this paper.
+missing:
+- field: observational evidence
+  reason: not_stated
+overflow: []

@@ -1,0 +1,374 @@
+schema_version: '0.2'
+card_id: 2022A&A...661A..59D
+variant: heavy
+paper_type:
+- observation
+- simulation
+- analysis
+origin_type:
+- new_instrument
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@chromosphere
+  - from: magnetic_energy@chromosphere
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: active region, flux emergence site beneath arch-filament system
+    parameters: upper chromosphere, ALMA Band 3 resolution ~1.2 arcsec
+  quantitative: true
+  hedge: assert
+  statement: Small-scale emerging loops interacting with the overlying magnetic canopy form current sheets, and dissipation of these currents heats the upper chromosphere in the active region.
+  loc:
+    sec: Abstract; 5
+    fig: ''
+    eq: ''
+    page: 1, 10
+  quote_sha256: 1e0b95269cf7be6434536361df0dfd48ce246f1a9cd56c44c35f1921be32bf7e
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region chromosphere
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Current-sheet dissipation is at least a locally dominant source of atmospheric heating that produces brightenings in chromospheric diagnostics within active regions.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: c80226e8f54a886f148fe6d70efa278d1a0ca164535e294a6782a27641d0607f
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: simulated flux emergence region
+    parameters: effective magnetic Prandtl number Pm > 1 in simulation
+  quantitative: true
+  hedge: assert
+  statement: In the simulation, loop interaction drives flows through the Lorentz force that dissipate viscously (about two thirds) besides direct Joule heating (about one third); in the real chromosphere (Pm < 1) resistive heating should dominate.
+  loc:
+    sec: 4.3; 5
+    fig: '6'
+    eq: ''
+    page: 9, 11
+  quote_sha256: 2c69f313f748124806ce750dfedb74da4dbe29bff4f331492f71f7dc72b60f1a
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: loop interaction at coronal heights
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: If the same loop interaction occurs at coronal heights, it may produce temperatures above 1 MK and campfire-like EUV signatures.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 802c26770e5b8fc57f7a2523876cd016f33a7c3862d3b0e8a24bf79803a3a612
+evidence:
+- id: E1
+  kind: observation
+  statement: Millimeter (3 mm) brightness temperature shows elongated patches enhanced by ~3000 K over quiet-Sun values, reaching ~10^4 K, between opposite-polarity patches; recurring brightenings of several hundred K lasting tens of seconds to minutes, without clear periodicity.
+  uncertainty: ALMA resolution ~1.2 arcsec; noise rms ~20 K
+  loc:
+    sec: '4'
+    fig: 2C
+    eq: ''
+    page: '6'
+  quote_sha256: 61768e543425842f47e98d83be12e2f1bd2928939f24ef72e3d3688f3263e563
+- id: E2
+  kind: analysis
+  statement: Non-LTE inversions give integrated chromospheric radiative losses (H, Ca II, Mg II lines within 3 mm contribution function) of 2.6-4.9 kW m^-2, mean ~4 kW m^-2, inside the 9 kK contours; about twice the canonical ~2 kW m^-2.
+  uncertainty: Temperature uncertainty ~50 K for log tau in [-4,0], up to ~600 K at log tau = -6; limited by ALMA resolution; single spectral scan
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: '5'
+    page: '7'
+  quote_sha256: f4b56140ac268e969745a443d70d55554ef8ed8def6532cef950a1cdf8f758e8
+- id: E3
+  kind: observation
+  statement: Chromospheric transverse field averages ~480 G (max 1060 G) inside the warm region, tracing near-horizontal tops of emerging loops that coincide with higher temperatures.
+  uncertainty: ~70 G at log tau = -5
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: bd2ce5d2c4d395f528c44afc06eccffb424bd8e3e3092785158c143143a10050
+- id: E4
+  kind: analysis
+  statement: A magnetohydrostatic extrapolation shows high-T_b patches coincide with the interaction region between the short emerging loops and the overlying system, where current sheets must exist; direct correlation of T_b with j^2/rho was inconclusive.
+  uncertainty: Spurious currents from inversion noise and disambiguation; height scales differ between methods
+  loc:
+    sec: '4.2'
+    fig: '4'
+    eq: 1-3
+    page: 8-9
+  quote_sha256: 5ce7dcb547802cf2402c42a49ab42408d4f8040a3e51858f7d541225ecc34e03
+- id: E5
+  kind: simulation
+  statement: A 3D radiative MHD simulation of flux emerging into a plage/filament field gives viscous plus resistive heating within the 3 mm contribution function of mean 12 kW m^-2 (max 184 kW m^-2) where T_b > 10 kK, in thin strands of the interaction region.
+  uncertainty: Single snapshot; numerical diffusivity; no ion-neutral or non-equilibrium ionization
+  loc:
+    sec: '4.3'
+    fig: '6'
+    eq: ''
+    page: '9'
+  quote_sha256: ef25dcd33f8d0337b194bbe9f538a8537e90a8edb086db4aaa84aa51f800ddcc
+- id: E6
+  kind: simulation
+  statement: Simulated radiative losses, degraded to the observed resolution, give mean 6 ± 2 kW m^-2 where T_b > 9 kK, similar to the observational inversion values; at full resolution they exceed 100 kW m^-2 in some pixels.
+  uncertainty: Approximate resolution degradation by Gaussian convolution
+  loc:
+    sec: '4.3'
+    fig: '8'
+    eq: ''
+    page: '9'
+  quote_sha256: 6ec6a7e3caebbc17ff35e58143b57087f2fa8b403221cda2dc6e5df9cac01f45
+- id: E7
+  kind: simulation
+  statement: The 3 mm contribution function peaks at locations of high j^2/rho where the loop systems meet at an angle; its formation height varies significantly across the emergence region, and CF-weighted j^2/rho shows filamentary structure similar to the synthetic emission.
+  uncertainty: Emission may be a weighted average of multiple strands along the line of sight
+  loc:
+    sec: '4.3'
+    fig: 6D, 7
+    eq: '4'
+    page: '9'
+  quote_sha256: 2f7cb7a28c4890d00af02b472550b4084355b5e80745e3482153fafa4f6ab562
+premises:
+- id: P1
+  statement: Magnetic fields guide Poynting flux generated by convective motions into the outer atmosphere; conversion to heat is by wave dissipation or by dissipation of currents from slow field evolution, with unclear relative contributions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: a7e3c3d06c39d251f00d06d43171b648bad1a4b7de660c6c51fec243a70345ab
+- id: P2
+  statement: Canonical average chromospheric losses are 4 kW m^-2 (quiet Sun) and 20 kW m^-2 (active region), much larger than coronal losses.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 5f667828e022db9b4b9e6fb90f7a0932729cbe42b9fe8831b13e7ab184e4fbc9
+- id: P3
+  statement: Acoustic waves may or may not dominate quiet-Sun chromospheric heating, but active regions require other energy sources.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 5ebeafe8d7e63f0189fd918c0982c623fffe61de931622b497c594b98272b6e0
+- id: P4
+  statement: The mm continuum is optically thick in the chromosphere with opacity from electron-proton collisions, providing a temperature diagnostic.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 3583799dc1239e9583b52a0414234fef9c12ffbc2179cc3b5f3d2ae373809795
+- id: P5
+  statement: Numerical diffusivity larger than physical values only marginally affects the total dissipation rate, which is set mainly by photospheric Poynting flux input.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: b7405ef9a4646ad70f15c34c3e1e8fa880e8a9cc17dbc342040943d99cfbafa6
+- id: P6
+  statement: The chromospheric magnetic Prandtl number is well below unity, so in the real chromosphere dissipation is mostly through currents.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 6ffd98eef2603fd830aa3609790f00f1cafaaaca7ef86aaf9b01df7d0f35b2bb
+assumptions:
+- id: A1
+  statement: Radiative energy losses are used as a proxy for the heating rate, which cannot be observed directly.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 30a0e0a4af5819d9a4240674d6da6e16f6454f5f6d2b1cc6a0890ba72681e098
+- id: A2
+  statement: Each pixel is treated independently (1.5D) with hydrostatic equilibrium for the height scale in the inversions.
+  loc:
+    sec: 3.1.2; 4.1
+    fig: ''
+    eq: ''
+    page: 4, 7
+  quote_sha256: 1338a9aa9953f3e6043e31ad2829d52c68e4a18ace1c85a36bd6633f1bc6b90d
+- id: A3
+  statement: The coronal field is modelled as a magnetohydrostatic equilibrium of Lorentz force, pressure gradient and gravity.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: '1'
+    page: 4-5
+  quote_sha256: 33a30bace4e0e007360b8b00cbeaca212c47088639f491f7101e401db404c21d
+- id: A4
+  statement: Gaussian convolution with 1.2 arcsec FWHM approximates the interferometer beam when comparing simulation and observation.
+  loc:
+    sec: 4.3; 5
+    fig: 5E
+    eq: ''
+    page: 9-10
+  quote_sha256: 4995a408f0c832d52c12d22ff5363548eaabff589707ff59408d6ecc5fcff1d3
+- id: A5
+  statement: Polarization is assumed Zeeman-dominated, neglecting the Hanle effect; filling factor unity in the Milne-Eddington inversions.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: a2ffd40946490485e1e38062fbd4f0663348c3bb8a9fafa4e5855fd465cf83b5
+reasoning:
+- from:
+  - E1
+  - E3
+  - E4
+  - A3
+  to: C1
+  note: Observed hot mm patches sit where emerging horizontal loops meet the overlying canopy, where the extrapolation implies current sheets.
+- from:
+  - E2
+  - E5
+  - E6
+  - E7
+  - A1
+  - A4
+  - P2
+  to: C1
+  note: The simulation with current-sheet heating reproduces observed radiative losses at matched resolution and the mm emission morphology.
+- from:
+  - C1
+  - P3
+  - E6
+  to: C2
+  note: Quantitative agreement in losses is taken to validate current dissipation as at least locally dominant.
+- from:
+  - E5
+  - P5
+  - P6
+  to: C3
+  note: Simulation partition of viscous vs resistive heating, reinterpreted for physical Pm < 1.
+- from:
+  - C1
+  to: C4
+  note: Extrapolation of the same topology to coronal heights, referring to other simulations.
+predictions:
+- id: F1
+  statement: Loop interaction at coronal heights should produce > 1 MK temperatures and small EUV brightenings.
+  discriminates:
+  - flux_tube_interaction
+  - magnetic_reconnection
+  observable: EUV brightenings over interacting emerging loops
+- id: F2
+  statement: Longer spectropolarimetric time series should show whether full-emission Ca II 8542 line-core profiles occur at enhanced heating sites, as in the simulation.
+  discriminates:
+  - ohmic_dissipation
+  observable: Ca II 8542 line-core emission profiles
+diagnostics:
+- id: D1
+  quantity: mm brightness temperature (3 mm continuum)
+  result: ~10^4 K, enhanced by ~3000 K over the quiet Sun at the loop interaction site
+  discriminates:
+  - ohmic_dissipation
+  loc:
+    sec: '4'
+    fig: 2C
+    eq: ''
+    page: '6'
+  quote_sha256: 5480c4f229d4bf5a361b7d2b46d7e1e2837dd420a7fad1592c0f45d89261ac11
+- id: D2
+  quantity: chromospheric radiative losses (heating proxy)
+  result: ~4 kW m^-2 mean observed; 6 ± 2 kW m^-2 simulated at matched resolution
+  discriminates:
+  - ohmic_dissipation
+  loc:
+    sec: 4.1; 4.3
+    fig: 3, 8
+    eq: '5'
+    page: 7, 9
+  quote_sha256: 742eaf836b81f5e5d683489a07382f0a057cecb3f8e4c0258fcf9a8bfe6d80e6
+- id: D3
+  quantity: chromospheric transverse magnetic field
+  result: ~480 G average, co-spatial with high temperatures
+  discriminates:
+  - flux_emergence
+  - flux_tube_interaction
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: ''
+    page: '7'
+  quote_sha256: c67ccb5f289ac8a1933f1a6e4c44e19e83f1759ba3a4bd3d818590f9326e36c1
+limitations:
+- by: author
+  statement: Estimates limited by the ~1.2 arcsec mm resolution; heating occurs on unresolved scales.
+- by: author
+  statement: Only a single spectropolarimetric scan; dynamics cannot be investigated.
+- by: author
+  statement: The observed mm emission cannot be unambiguously linked to current sheets from the data alone; j^2/rho vs T_b correlation was inconclusive.
+- by: author
+  statement: Simulation lacks ion-neutral interactions and non-equilibrium ionization; uses numerical diffusivity with Pm > 1.
+- by: author
+  statement: Height integration of the mm contribution function mixes several layers along the line of sight.
+- by: extractor
+  statement: A single active-region target and a single simulation snapshot; generality to other regions is not tested.
+missing: []
+overflow: []

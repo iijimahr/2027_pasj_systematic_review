@@ -1,0 +1,409 @@
+schema_version: '0.2'
+card_id: 2020ApJ...900..120S
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: open flux tube (coronal hole), weak chromospheric field B = 4 G (high merging height)
+    parameters: vconv/csph >~ 4.2 (B/Bph)^1/2
+  quantitative: true
+  hedge: assert
+  statement: When Alfven-wave nonlinearity in the chromosphere exceeds a critical value, the energy flux transmitted into the corona saturates near 1e5 erg/cm2/s; additional photospheric input is lost below the transition region.
+  loc:
+    sec: 4.1, 5.2
+    fig: 7, 8
+    eq: 28-29
+    page: 7, 14
+  quote_sha256: 9c105f9b966a4e73c41a47b6bfa1a016749730061f568037a874fd6d9883acdd
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: wave_unspecified@chromosphere
+  - from: wave_unspecified@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere around the flux-tube merging height
+    parameters: f_inertia/f_restoring ~ 1, B = 4 G
+  quantitative: true
+  hedge: assert
+  statement: Highly nonlinear torsional Alfven waves make the flux-tube inertia comparable to the Lorentz restoring force, producing counter-rotation that 'fractures' the tube, i.e., chromospheric intermediate shocks whose Poynting flux stays below the transition region until dissipated.
+  loc:
+    sec: 4.2, 5.1
+    fig: 9, 10, 12, 15-17
+    eq: 24-26
+    page: 7-8, 10-14
+  quote_sha256: 8695081da3bed4d9798ddfa1644cf06390c1554de4cf51df3669266240f8f67c
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - '4'
+    region: open flux tube to 0.5 AU, B = 29 G vs 4 G
+    parameters: FA0 = 6e8-2e10 erg/cm2/s
+  quantitative: true
+  hedge: assert
+  statement: Solar wind mass loss rate increases monotonically with photospheric energy input for strong chromospheric field (29 G) but is nearly independent of it for weak field (4 G), limited to ~1e-15 Msun/yr.
+  loc:
+    sec: '3.1'
+    fig: '4'
+    eq: ''
+    page: '5'
+  quote_sha256: 809199a1f5bb58b09ace1b0b9e36861504d6c12fae7be7151d36f8ca4d2fe455
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere / spicules
+    parameters: B = 29 G vs 4 G, vconv/csph = 0.07-0.42
+  quantitative: true
+  hedge: suggest
+  statement: Spicule height is set by the strength of slow shocks reaching the transition region and the chromospheric scale height; with weak field, intermediate shocks and slow-shock evanescence make spicules lower and independent of driving amplitude.
+  loc:
+    sec: 3.2, 4.3, 5.3, 5.4.2
+    fig: 5, 6, 13
+    eq: ''
+    page: 5-6, 10, 15-16, 19
+  quote_sha256: 75b4afb339e175884d3ad8a97d4f4e31645f3912bab1f1635e9497daf951ae15
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona and wind, strong field case
+    parameters: (LAf)tc > ~4e28 erg/s
+  quantitative: true
+  hedge: assert
+  statement: With strong field, wind kinetic energy flux saturates when Poynting flux at the chromosphere top exceeds ~4e28 erg/s because enhanced coronal radiative loss dominates; with weak field this saturation is not reached because transmission itself is limited.
+  loc:
+    sec: 5.4.1
+    fig: '20'
+    eq: 32-33
+    page: '18'
+  quote_sha256: a7efdbaa02bc9248ee7664c0abbcca65b7e7dd71b8859e14cbca2ed86c7ec224
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: B/Bph, vconv/csph
+  quantitative: true
+  hedge: assert
+  statement: 'Critical condition: photospheric input above FA,cr = 2.4e12 erg/cm2/s (B/Bph) does not contribute to coronal heating; for given driving, tubes with B/Bph < 0.057 (vconv/csph)^2 cannot guide magnetic energy to the corona.'
+  loc:
+    sec: '5.2'
+    fig: '18'
+    eq: 27-29
+    page: '14'
+  quote_sha256: 125b30386e0105cf423eccd52ad3c7ff984bddab526488a9dbea2f7074ccdb9d
+evidence:
+- id: E1
+  kind: simulation
+  statement: For B = 4 G, photospheric Poynting flux 6e8-2e10 erg/cm2/s (vconv/csph 0.07-0.42) yields transmitted coronal flux ~1e5 erg/cm2/s (area-normalized a few 1e7) without significant increase; for 29 G transmitted flux always increases with input.
+  uncertainty: time-averaged; 1D axisymmetric, linearly polarized
+  loc:
+    sec: '4.1'
+    fig: '8'
+    eq: ''
+    page: '7'
+  quote_sha256: 91fbbcd11c4aa0285366867e1f8e863f0d1101368f60e942d9c94069f5b6e750
+- id: E2
+  kind: simulation
+  statement: Mass loss rate for 4 G limited to ~1e-15 Msun/yr even at largest input, two orders of magnitude below 29 G case; proton flux at 1 AU ~2.1e8 /cm2/s (29 G) vs 0.20e8 (4 G), observed fast wind ~2e8.
+  uncertainty: single flux-tube geometry fph = 1/1600
+  loc:
+    sec: 3.1, 5.4.1
+    fig: '4'
+    eq: ''
+    page: 5, 16
+  quote_sha256: 531d3a89bc020c2a7290b346ace375f570ebf4a2acc15883a694ca797911b409
+- id: E3
+  kind: simulation
+  statement: Reflection at the merging height produces inward Alfven waves below 1 Mm; anti-phase low-frequency torsional oscillation above/below merging height appears in weak-field case, rarely in strong-field case.
+  uncertainty: qualitative from time-slice diagrams
+  loc:
+    sec: 4.1, 4.2
+    fig: 7, 9
+    eq: ''
+    page: 6-7
+  quote_sha256: b0ed0affc90cd42bbe4408252f0540089e86ded8224893984dfcfdf13f0c8e0c
+- id: E4
+  kind: simulation
+  statement: Intermediate shocks identified by characteristic tracking, strong compression and enhanced plasma beta; they form from fast shocks or head-on slow-shock collisions and dissipate via interactions producing bidirectional slow/fast shocks and super-Alfvenic torsional flow.
+  uncertainty: example scenes
+  loc:
+    sec: 4.2, 5.1
+    fig: 12, 15, 16, 17
+    eq: ''
+    page: 8, 13-15
+  quote_sha256: f6796364143d6d2288cef0cd142c89bcf31f83d47a79e761bbe54f378a207c85
+- id: E5
+  kind: analysis
+  statement: 'Scaling fits: f_inertia/f_restoring = 0.28[(vconv/csph)(B/Bph)^-1/2]^0.89; vx/VAx and Bphi/Bx scale with exponents 0.86 and 1.15; vx/VAx = 0.51 (Bphi/Bx)^0.75.'
+  uncertainty: fits to maximum values over limited runs
+  loc:
+    sec: '5.2'
+    fig: '18'
+    eq: 27, 30
+    page: 14-15
+  quote_sha256: fbc45a19078b7fd5e15581a873f61cc3c17c08052e12dc9e1e141f717cd62bcc
+- id: E6
+  kind: simulation
+  statement: 'Shock Mach-number distributions vs density: slow shocks grow with height for 29 G but vanish around rho ~1e-11 g/cm3 (near merging height) for 4 G.'
+  uncertainty: TR crossing shocks undersampled due to 4 s cadence
+  loc:
+    sec: '4.3'
+    fig: '13'
+    eq: 22-23
+    page: 9-10
+  quote_sha256: c68940760a6a06e5f34f85106bb644382608f283bc86ccb67d29c3836b38ebd2
+- id: E7
+  kind: simulation
+  statement: Average spicule height increases monotonically with vconv for 29 G but is almost independent of vconv for 4 G.
+  uncertainty: height from 4e4 K isotherm tracking
+  loc:
+    sec: '3.2'
+    fig: 5, 6
+    eq: ''
+    page: 5-6
+  quote_sha256: a69a958773b7873bdf3d7f0150b13a06e61d6bbfdd7765db89fdc7f23c1e426f
+- id: E8
+  kind: simulation
+  statement: Local-spherically symmetric runs with circularly polarized waves agree qualitatively (upper limit on transmitted flux for 4 G) but the limit is twice higher (FA,cr = 4.8e12 (B/Bph)), allowing observed mass loss levels.
+  uncertainty: 1D approximation
+  loc:
+    sec: 5.4.1, App. C
+    fig: '19'
+    eq: '31'
+    page: 16-17
+  quote_sha256: afadaab1ebf05318d6a3fdfcbf7905983476097f2c020b256dcd628ccb222356
+premises:
+- id: P1
+  statement: Alfven waves exist ubiquitously from chromosphere through corona to interplanetary space and are a promising mechanism for coronal heating, wind acceleration and spicule dynamics.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 41385e14c3dda206d69390c339a9c279fedbd039b94e57cac0c6c5a0ab2c6e4d
+- id: P2
+  statement: Chromospheric field configuration sets Alfven speed profile, reflection efficiency and resonance; expanding tubes increase amplitude leading to dissipation by steepening or nonlinear mode coupling.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 0a8fa38e7f052c11d0434df9f3ffa9e54cbd7dfeb6006509421f432b12f50230
+- id: P3
+  statement: Coronal heating and wind acceleration are sustained by slight transmission of Alfven waves from the chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: fe81b365fa67f42d828872507a15019db9dcaec837aea63b2ce3e0ec1df99d73
+- id: P4
+  statement: Prior wind simulations show mass loss rate saturates because enhanced coronal radiative loss dominates over wind kinetic energy at large Poynting flux.
+  source: external
+  card_ref: null
+  loc:
+    sec: 5.4.1
+    fig: ''
+    eq: 32-33
+    page: 17-18
+  quote_sha256: fd9a6d03ea408aa5ee57979d57446655b551df46879143c09141c94d7f44bbdb
+- id: P5
+  statement: Area-averaged coronal-hole field strengths are 3-36 G near maximum and 1-7 G near minimum; typical horizontal convective velocity ~1.1 km/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.2, 2.4
+    fig: ''
+    eq: ''
+    page: 3, 5
+  quote_sha256: 2a1050331b484825834396b41e6a150c9359e7e5c40b38590ea4bb500bdc5b0b
+assumptions:
+- id: A1
+  statement: 1D axisymmetric flux tube with linearly polarized (torsional) Alfven waves, from photosphere to 0.5 AU.
+  loc:
+    sec: 2.1, 2.2
+    page: 2-3
+  quote_sha256: 0879ce393962744fd0ace8a4fb28d49a204bc6ad186ba62c28cf99effb2385c4
+- id: A2
+  statement: Flux tube expands exponentially until a merging height Hm (8 or 12 Hph, giving B = 29 or 4 G), then vertically, then super-radially; fph = 1/1600.
+  loc:
+    sec: '2.2'
+    eq: 8-11
+    page: '3'
+  quote_sha256: 1f68c3d0f8e5d94bd8e65eb7999b391fc1ce850363b5fad647474f7ff7230a7e
+- id: A3
+  statement: Photospheric convection represented by random broadband toroidal and longitudinal velocity driving (30 min to 20 s, 1/nu spectrum), purely outward Alfven waves at boundary.
+  loc:
+    sec: '2.4'
+    eq: '21'
+    page: '5'
+  quote_sha256: 3a6fbca0baee4a44eaa47f85c06b4081ac5a88b73e20ad2b910e163e7582c311
+- id: A4
+  statement: Empirical radiative cooling formulae and conduction with saturated collisionless flux; ionization degree from tabulation.
+  loc:
+    sec: '2.3'
+    eq: 12-20
+    page: 3-4
+  quote_sha256: d4bd158c53130c69983a32e1dd45cb62dd7c71ca2d0f8ae0386a0da5879518ba
+- id: A5
+  statement: Neglects solar rotation, collisionless effects, partial ionization effects, phase mixing and turbulent dissipation.
+  loc:
+    sec: '5.5'
+    page: '19'
+  quote_sha256: 690f7cdb2947a11db52e04ce764bbe9c12d20b1aca89eabc4dc407554fd22068
+reasoning:
+- from:
+  - A1
+  - A2
+  - A3
+  - E1
+  - E3
+  to: C1
+  note: Comparing transmitted Poynting flux for two merging heights across driving amplitudes shows saturation for weak field.
+- from:
+  - E3
+  - E4
+  - E5
+  - P2
+  to: C2
+  note: Inertia/restoring force ratio reaches unity near merging height for weak field; anti-phase rotation and intermediate shocks identified.
+- from:
+  - E1
+  - E2
+  - P3
+  to: C3
+  note: Mass loss follows transmitted Poynting flux; limited transmission limits mass loss.
+- from:
+  - E6
+  - E7
+  - E4
+  to: C4
+  note: Slow shock evanescence in weak field and reduced centrifugal force/temperature reduce spicule height and its dependence on driving.
+- from:
+  - P4
+  - E2
+  to: C5
+  note: Energy budget at chromosphere top compared with kinetic energy and radiative loss as in prior wind models.
+- from:
+  - E5
+  to: C6
+  note: Scaling fits give critical inertia/restoring ratio ~1, converted into critical input flux and critical field.
+- from:
+  - E8
+  to: C3
+  note: Mass loss discrepancy for 4 G attributed to 1D polarization limitation; qualitative result retained.
+predictions:
+- id: F1
+  statement: Spicule properties (height, speed) should differ with chromospheric field configuration (e.g., quiet region vs coronal hole), testable by future observations.
+  discriminates:
+  - shock_dissipation
+  - mode_conversion
+  observable: spicule height and speed statistics vs magnetic field configuration
+- id: F2
+  statement: Chromospheric intermediate shocks should be observed ubiquitously over a wide range of spatial scales.
+  discriminates:
+  - shock_dissipation
+  observable: intermediate shock signatures (strong compression, sheared toroidal field) in chromosphere
+- id: F3
+  statement: For weak chromospheric field, wind mass loss rate and spicule height become independent of photospheric driving amplitude above vconv/csph ~ 4.2 (B/Bph)^1/2.
+  discriminates:
+  - upward_propagation
+  observable: mass flux and spicule height vs photospheric velocity amplitude and field strength
+diagnostics:
+- id: D1
+  quantity: solar wind proton flux at 1 AU
+  result: ~2.1e8 /cm2/s for 29 G matches observed ~2e8; 0.20e8 for 4 G inconsistent (axisymmetric)
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: 5.4.1
+    fig: '4'
+    page: '16'
+  quote_sha256: b81b700e7cd49638f29a4eb445a4c0dd8b6dad906a16fe88be090beb42d56ef0
+- id: D2
+  quantity: spicule height vs driving amplitude
+  result: increases with vconv for 29 G; nearly constant for 4 G
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: '3.2'
+    fig: '6'
+    page: 5-6
+  quote_sha256: 0d501ca99330e6253e2714ff52330d279e307dcb410d1afba852f422e0319be3
+limitations:
+- by: author
+  statement: 1D approximation (symmetry assumption), single flux tube model and simplified radiation; different geometries could change results.
+- by: author
+  statement: Neglects solar rotation, collisionless effects, phase mixing and turbulent dissipation; partial ionization effects on high-frequency waves not included.
+- by: author
+  statement: Weak-field mass loss inconsistency with observations attributed to linear polarization in axisymmetric 1D; circularly polarized runs raise the limit.
+- by: author
+  statement: Slow-shock Mach number underestimated in corona due to adiabatic assumption; shocks crossing TR undersampled.
+- by: extractor
+  statement: Only two merging heights (field strengths) and a handful of driving amplitudes; critical condition derived from fits to these runs.
+missing: []
+overflow: []

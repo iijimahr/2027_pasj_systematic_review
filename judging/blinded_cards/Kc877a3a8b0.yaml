@@ -1,0 +1,312 @@
+blind_id: Kc877a3a8b0
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: plage periphery (magnetic flux tubes)
+    parameters: Bch 50-400 G; assumes coronal B equals upper-chromospheric B
+  quantitative: true
+  hedge: possible
+  statement: In the plage periphery, the positive correlation of chromospheric radiative loss with chromospheric field strength implies flux tubes can be heated by Alfven wave turbulence, driven at or below the photosphere.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: plage periphery
+    parameters: torsional Alfven waves; Bch 50-400 G
+  quantitative: true
+  hedge: possible
+  statement: Alternatively, the periphery flux tubes can be heated by ion-neutral collisions damping propagating torsional Alfven waves; both options involve waves driven at or below the photosphere.
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: plage periphery
+    parameters: small fraction of horizontal / opposite-polarity field
+  quantitative: true
+  hedge: possible
+  statement: Reconnection could also heat the periphery, but only in the strong-guide-field regime, because the fraction of horizontal or opposite-polarity photospheric field is too small for large-scale anti-parallel fields.
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: wave_unspecified@photosphere
+  - from: wave_unspecified@photosphere
+    arrow: upward_propagation
+    to: wave_unspecified@chromosphere
+  - from: wave_unspecified@chromosphere
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: plage interior, between or at edges of photospheric magnetic patches
+    parameters: heating above linear periphery relation
+  quantitative: true
+  hedge: suggest
+  statement: 'Proposed: granular motions perturb/twist flux tubes; perturbations propagate up and form chromospheric vortices; where tubes interact, superposed vortices create substructures with perpendicular currents dissipated by ion-neutral collisions.'
+- id: C5
+  process:
+  - from: kink_wave@chromosphere
+    arrow: resonant_absorption
+    to: vortex_flow_ke@chromosphere
+  - from: vortex_flow_ke@chromosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: boundaries of flux tubes in plage
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Resonant absorption or Kelvin-Helmholtz instability might contribute to vortex formation at tube boundaries, feeding the proposed ion-neutral dissipation.
+- id: C6
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: plage interior, boundaries of flux domains
+    parameters: all strong patches have same-sign vertical photospheric current
+  quantitative: false
+  hedge: possible
+  statement: Expansion of same-twist flux tubes yields anti-parallel (plus guide-field) fields at domain boundaries in the chromosphere, which can dissipate magnetic energy by ion-neutral collisions or reconnection.
+- id: C7
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: flux_tube_interaction
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: plage between flux tubes
+    parameters: shock flow speed ~50 km/s
+  quantitative: true
+  hedge: possible
+  statement: 'Shock heating from vortex superposition between flux tubes is not supported by the data: no high-speed upflow was seen, though the 26 s cadence may be too slow to detect it.'
+- id: C8
+  process:
+  - from: slow_wave@chromosphere
+    arrow: mode_conversion
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: plage; magnetic nulls, minima, separatrices
+    parameters: ~5 min oscillations
+  quantitative: false
+  hedge: possible
+  statement: Magnetoacoustic energy dissipating at topological features of the field offers another pathway to localize heating in space and time, acting with the mechanisms above.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Plage periphery: Mg II h&k radiative flux correlates with photospheric and chromospheric field strength (r = 0.72, 0.70); linear fit vs Bch gives (2.38 +/- 0.03)e4 erg cm^-2 s^-1 G^-1 over 50-400 G.'
+  uncertainty: B errors 30-40 G at 400 G; Mg II flux error 0.6%; limited 6x6 arcsec FOV; one plage periphery dataset.
+- id: E2
+  kind: observation
+  statement: 'Plage interior: no significant correlation of Mg II flux with Bph or Bch (r = 0.05, 0.16); flux and field stronger than in periphery.'
+  uncertainty: Authors argue lack of correlation is not due to noise given B and flux errors.
+- id: E3
+  kind: observation
+  statement: Interior pixels with flux above twice the residual SD of the periphery linear relation lie at edges of or between strong photospheric magnetic patches, but not always.
+  uncertainty: Alignment by assumed apparent displacement (0-0.3 arcsec); degeneracy between thermal, magnetic structure and projection.
+- id: E4
+  kind: observation
+  statement: Mg II flux shows no significant correlation with horizontal current or chromospheric vertical current, except modest r = 0.53 with JH in the periphery; strong heating appears around a patch with strong photospheric vertical current.
+  uncertainty: Typical currents 5e3 esu s^-1 cm^-2 vs errors 1-3e3; current sheets (tens of km) unresolved.
+- id: E5
+  kind: observation
+  statement: No significant correlation between Mg II flux and the temporal standard deviation of chromospheric field strength, inclination, azimuth or line-of-sight velocity over 104 s.
+  uncertainty: 26 s cadence; expected wave field fluctuations (~5 G) below detection.
+- id: E6
+  kind: observation
+  statement: Regions of strong heating changed shape in about 4 minutes while field and current structures were stable.
+  uncertainty: Few co-temporal maps (1, 2, 6 for plages A, B, C).
+- id: E7
+  kind: observation
+  statement: Photospheric field nearly vertical; chromospheric field relatively uniformly horizontal, directed towards disk center, connecting across a polarity inversion line; all strong photospheric patches have same-sign vertical current.
+  uncertainty: Inclination/azimuth errors ~5 deg; ambiguities resolved by algorithm.
+premises:
+- id: P1
+  statement: Plage chromosphere needs a heating flux of about 6e7 erg cm^-2 s^-1 to balance radiative losses.
+  source: external
+- id: P2
+  statement: In Alfven-wave turbulence models the chromospheric heating rate increases with coronal field strength via enhanced reflection.
+  source: external
+- id: P3
+  statement: Heating by ion-neutral damping of torsional Alfven waves decreases with flux-tube expansion, hence increases with chromospheric field for fixed photospheric field.
+  source: external
+- id: P4
+  statement: Proposed mechanisms differ in heating location and in the sign of correlation of heating with chromospheric field or current (Table 1).
+  source: external
+- id: P5
+  statement: Simulated vortex interaction inside flux tubes gives heating via currents not correlated with chromospheric vertical field.
+  source: external
+- id: P6
+  statement: About 15% of chromospheric radiative loss is in Mg II lines.
+  source: external
+assumptions:
+- id: A1
+  statement: Chromospheric heating balances radiative cooling in steady state (conduction negligible); Mg II h&k flux is a proxy for heating.
+- id: A2
+  statement: He I 1083 nm formation height equals that of Mg II h&k.
+- id: A3
+  statement: Misalignment between heights acts like a projection effect (rigid displacements).
+- id: A4
+  statement: Coronal field equals upper-chromospheric field when interpreting correlation via Alfven turbulence.
+- id: A5
+  statement: 'Inversion: uniform field and microturbulence with height in photosphere, filling factor 1; He I as constant-property slab at 2 arcsec height.'
+reasoning:
+- from:
+  - E1
+  - P2
+  - P3
+  - A1
+  - A4
+  to: C1
+  note: Positive heating-Bch correlation matches the R>0 scaling of Alfven-turbulence heating in Table 1.
+- from:
+  - E1
+  - P3
+  - A1
+  to: C2
+  note: Positive correlation also matches ion-neutral damping of torsional Alfven waves.
+- from:
+  - E7
+  to: C3
+  note: Small fraction of horizontal/opposite-polarity photospheric field excludes large-scale anti-parallel reconnection.
+- from:
+  - E2
+  - E3
+  - P4
+  - P5
+  to: C4
+  note: Excess heating at edges/between patches and no correlation with Bch point to additional localized mechanism; consistent with vortex-interaction simulation.
+- from:
+  - E3
+  - P4
+  to: C5
+  note: Location at tube boundaries matches resonant absorption / KHI vortex scenario.
+- from:
+  - E7
+  to: C6
+  note: Same-sign current implies same twist; expansion creates anti-parallel boundaries.
+- from:
+  - E5
+  to: C7
+  note: Absence of high-speed upflows argues against shock scenario, with cadence caveat.
+- from:
+  - E6
+  to: C8
+  note: Time-varying heating location motivates topology-localized magnetoacoustic dissipation.
+predictions:
+- id: F1
+  statement: Higher-resolution observations should resolve current sheets of tens of km and field fluctuations of a few G expected from the proposed vortex/ion-neutral process.
+  discriminates:
+  - ion_neutral_damping
+  - flux_tube_interaction
+  observable: electric current sheets and magnetic field fluctuations in plage chromosphere
+- id: F2
+  statement: The vortex-interaction shock scenario predicts ~50 km/s upflows in the plage chromosphere.
+  discriminates:
+  - shock_dissipation
+  observable: high-speed upflows at higher cadence than 26 s
+diagnostics:
+- id: D1
+  quantity: correlation of Mg II h&k radiative flux with chromospheric field strength
+  result: r = 0.70 in periphery; no significant correlation in plage interior
+  discriminates:
+  - turbulent_dissipation
+  - ion_neutral_damping
+  - shock_dissipation
+  - ohmic_dissipation
+- id: D2
+  quantity: location of heating relative to photospheric flux concentrations
+  result: edges or between strong patches in plage interior
+  discriminates:
+  - ion_neutral_damping
+  - flux_tube_interaction
+  - shock_dissipation
+- id: D3
+  quantity: correlation of heating with electric current density (JH, JZ,ch)
+  result: no significant correlation except r = 0.53 with JH in periphery
+  discriminates:
+  - ohmic_dissipation
+  - ion_neutral_damping
+- id: D4
+  quantity: temporal standard deviation of chromospheric B and line-of-sight velocity
+  result: no correlation with Mg II flux
+  discriminates:
+  - turbulent_dissipation
+  - shock_dissipation
+limitations:
+- by: author
+  statement: Spatial resolution insufficient to resolve current sheets of a few tens of km; field fluctuations of ~5 G below detection.
+- by: author
+  statement: 26 s cadence may be too long to detect high-speed shock signatures.
+- by: author
+  statement: Alignment between heights has degeneracy between thermal structure, magnetic structure and projection; only general, not individual, relations can be derived.
+- by: author
+  statement: Locating additional heating is necessary but not sufficient to distinguish mechanisms.
+- by: extractor
+  statement: Small FOV (about 6x6 arcsec) and few co-temporal maps from a single region near the limb (mu ~ 0.65).
+- by: extractor
+  statement: Mg II losses are only ~15% of total, used as proxy without a measured conversion per pixel.
+missing: []
+overflow: []

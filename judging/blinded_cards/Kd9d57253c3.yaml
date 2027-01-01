@@ -1,0 +1,214 @@
+blind_id: Kd9d57253c3
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: solar pore in an active region (magnetic waveguide)
+    parameters: 3-min and 5-min bands
+  quantitative: false
+  hedge: suggest
+  statement: Upwardly propagating waves around the pore are driven by p-modes propagating vertically within the pore acting as a waveguide, and the p-modes appear converted to fast modes.
+- id: C2
+  process:
+  - from: sausage_wave@chromosphere
+    arrow: upward_propagation
+    to: sausage_wave@transition_region
+  - from: sausage_wave@transition_region
+    arrow: upward_propagation
+    to: sausage_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: around a pore, TR and low corona
+    parameters: vertical speed 42 +/- 21 km/s
+  quantitative: true
+  hedge: assert
+  statement: Energy from p-modes travels directly upward into the transition region and lower corona as waves first interpreted as running penumbral waves, most likely fast sausage waves.
+- id: C3
+  process:
+  - from: sausage_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: local corona above and near the pore
+    parameters: about 150 W m^-2 in chromosphere; two orders of magnitude lower in EUV filters
+  quantitative: true
+  hedge: possible
+  statement: The estimated wave energy flux (about 150 W m^-2) is on the lower bound required to heat the quiet corona; […].
+- id: C4
+  process:
+  - from: sausage_wave@chromosphere
+    arrow: upward_propagation
+    to: sausage_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: around the pore
+    parameters: field inclination
+  quantitative: false
+  hedge: suggest
+  statement: The occurrence of the waves correlates spatially with less vertically inclined extrapolated fields; the non-symmetric pore field appears integral to their observation.
+- id: C5
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: upward_propagation
+    to: wave_unspecified@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: around the pore
+    parameters: 5-min (3 mHz) band
+  quantitative: false
+  hedge: suggest
+  statement: The 5-minute mode more easily penetrates into the EUV 17.1 nm passband than the 3-minute mode, potentially providing energy into the transition region.
+evidence:
+- id: E1
+  kind: observation
+  statement: Dark wavefronts in H-alpha core propagate radially away from a pore over about 160 degrees, also seen as bright fronts in EUV 30.4 and 17.1 nm co-spatially and co-temporally; none observed to the south or west.
+  uncertainty: Single pore, about one hour of ground-based data
+- id: E2
+  kind: analysis
+  statement: Apparent horizontal speed 17 +/- 0.5 km/s decreasing to 12 +/- 0.5 km/s with distance; apparent phase speeds 10-20 km/s near the pore, about chromospheric sound speed; deceleration seen in all slits including curved ones.
+  uncertainty: +/- 0.5 km/s
+- id: E3
+  kind: analysis
+  statement: No time lag between chromospheric and EUV signals is discernible; with formation-height difference 0.5 +/- 0.25 Mm this gives minimum vertical speed 42 +/- 21 km/s, close to chromospheric fast speed.
+  uncertainty: Lag below cadence assumed; +/- 21 km/s
+- id: E4
+  kind: analysis
+  statement: 'Fourier power maps: 3-minute power in the photosphere is confined inside the pore, tracing its boundary; 5-minute power minimal in the pore body but enhanced at the pore boundary; H-alpha core 3-minute power enhanced where waves occur.'
+  uncertainty: EUV power maps lost spatial structure and gave no conclusions
+- id: E5
+  kind: analysis
+  statement: Linear-regime intensity perturbations indicate density increases at wavefronts; linear MHD energy flux of the fast sausage wave is about 150 W m^-2 in H-alpha core and two orders of magnitude lower in EUV filters, about 100 times less than other chromospheric sausage waves.
+  uncertainty: Influenced by telescope attenuation, changing light levels, viewing angle; optically-thin assumption not valid for H-alpha
+- id: E6
+  kind: analysis
+  statement: Coverage angle of the 3-minute mode in 17.1 nm is about 50% lower than in 30.4 nm; 5-minute mode shows a more defined pattern in 17.1 nm.
+  uncertainty: Could be non-propagation or reduced contrast
+premises:
+- id: P1
+  statement: Running penumbral waves have been suggested to be upwardly propagating field-aligned waves rather than horizontal propagation.
+  source: external
+- id: P2
+  statement: p-mode oscillations can be converted to fast modes.
+  source: external
+- id: P3
+  statement: Strong gradients […].
+  source: external
+- id: P4
+  statement: Fast speed in the chromosphere has been estimated previously, and abundant chromospheric sausage waves carry about 100 times more flux.
+  source: external
+- id: P5
+  statement: Energy flux required to heat the quiet and active corona from prior estimates.
+  source: external
+- id: P6
+  statement: Linearised MHD gives the sausage-wave energy flux as density times squared relative intensity perturbation times phase speed cubed.
+  source: external
+assumptions:
+- id: A1
+  statement: Absence of observable lag means lag is below the EUV cadence, used to derive vertical speed.
+- id: A2
+  statement: Plasma optically thin (intensity proportional to density), true for coronal lines but not for H-alpha.
+- id: A3
+  statement: Phase speed taken as local fast speed dominated by Alfven speed.
+- id: A4
+  statement: Formation height difference between H-alpha core and 30.4 nm is 0.5 +/- 0.25 Mm.
+- id: A5
+  statement: Absence of penumbra means the waves cannot be running penumbral waves, so they are interpreted as upward waves.
+- id: A6
+  statement: Potential-type charge-topology extrapolation approximates the field topology over the relevant heights.
+reasoning:
+- from:
+  - E4
+  - P2
+  to: C1
+  note: 3-min power confined in pore and p-mode-to-fast-mode conversion literature support p-mode driving.
+- from:
+  - E1
+  - E3
+  - A1
+  - A4
+  - A5
+  - P1
+  - P4
+  to: C2
+  note: Co-spatial fronts in chromospheric and EUV channels without lag, plus speed near fast speed, interpreted as upward fast sausage waves.
+- from:
+  - E5
+  - P5
+  - P6
+  - A2
+  - A3
+  to: C3
+  note: Energy flux compared with required coronal heating flux; dissipation mechanism not specified.
+- from:
+  - E1
+  - A6
+  to: C4
+  note: Overlay of wave slits on extrapolated field shows correlation with less vertical fields.
+- from:
+  - E6
+  to: C5
+  note: Clearer 5-min pattern in 17.1 nm implies easier penetration.
+predictions:
+- id: F1
+  statement: Spectropolarimetric and limb (changed line-of-sight) observations needed to test whether the waves occur all around the pore and whether absence is seeing or physical (e.g., cut-off frequency).
+  discriminates:
+  - upward_propagation
+  observable: wave detection around pores vs viewing angle and field inclination
+diagnostics:
+- id: D1
+  quantity: time lag between chromospheric and EUV wave signals
+  result: no discernible lag (below cadence)
+  discriminates:
+  - upward_propagation
+- id: D2
+  quantity: intensity contrast of wavefronts (sign and amplitude)
+  result: dark in H-alpha, bright in EUV, linear regime, implying density increase and magneto-acoustic nature
+  discriminates:
+  - mode_conversion
+limitations:
+- by: author
+  statement: Energy estimates influenced by telescope attenuation, light-level changes and viewing angle; optically-thin assumption invalid for H-alpha.
+- by: author
+  statement: Lag analysis cannot distinguish a lag below cadence from no lag; single wavefront in multiple passbands is a possible alternative interpretation.
+- by: author
+  statement: Whether waves occur unseen elsewhere around the pore and why none observed to south/west is unknown.
+- by: author
+  statement: How much the waves contribute to heating requires further study.
+- by: extractor
+  statement: No dissipation mechanism is identified; heating claim rests only on flux comparison.
+- by: extractor
+  statement: Single pore, about one hour of data; vertical speed uncertainty is 50%.
+missing:
+- field: dissipation mechanism of the waves in the corona
+  reason: not_stated
+overflow: []

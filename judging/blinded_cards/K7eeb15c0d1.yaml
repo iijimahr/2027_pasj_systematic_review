@@ -1,0 +1,196 @@
+blind_id: K7eeb15c0d1
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: polar coronal hole, open weakly expanding field
+    parameters: pulse amplitude 50 km/s launched at 1.75 Mm; heights up to 84 Mm; Si VIII 1445.75 A
+  quantitative: true
+  hedge: assert
+  statement: Large-amplitude nonlinear Alfven waves excited impulsively in the lower atmosphere (pulse amplitude 50 km/s) are the most likely candidates for, and responsible for, the observed non-thermal broadening of a coronal-hole Si VIII line.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: polar coronal hole
+    parameters: pulse amplitude 25 km/s; heights 43.5-72.5 Mm
+  quantitative: true
+  hedge: suggest
+  statement: Alfven waves driven by a smaller 25 km/s pulse only approximately contribute to the observed line width, giving widths below observed values without significant broadening.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: polar coronal hole, fast wind source
+    parameters: undamped, growing waves; inner corona near 20 Mm
+  quantitative: false
+  hedge: possible
+  statement: Undamped and growing pulse-excited large-amplitude Alfven waves may impart momentum to accelerate the fast solar wind in the inner corona.
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: model coronal hole
+    parameters: Av = 50 km/s
+  quantitative: false
+  hedge: assert
+  statement: Being nonlinear, the Alfven wave generates a vertical flow and density perturbations driven by the ponderomotive force.
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: coronal hole, emerging flux next to open field
+    parameters: not modelled
+  quantitative: false
+  hedge: speculate
+  statement: Reconnection between emerging fields and existing open field lines may be one of the most plausible mechanisms to trigger strong transversal velocity pulses that drive Alfven waves; their generation is still a puzzle.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 2.5D ideal MHD simulation of a Gaussian transverse velocity pulse in a stratified open-field coronal-hole model; the Alfven wave accelerates through the transition region where the Alfven speed rises to ~1 Mm/s, then propagates with slightly increased amplitude and nearly constant speed.
+  uncertainty: Transition region resolution 0.04 Mm; no cross-field inhomogeneity; no dissipation.
+- id: E2
+  kind: simulation
+  statement: For Av = 50 km/s, time signatures at 49 Mm show transverse velocity plus induced vertical flow and density perturbations.
+  uncertainty: Not quantified in text.
+- id: E3
+  kind: analysis
+  statement: Synthetic Si VIII 1445.75 A widths for Av = 50 km/s are 353, 358 and 363 mA at 20, 40, 70 Mm versus observed corrected widths ~292, ~334, ~369 mA at ~19.6, 41.3, 71 Mm; alternative method at 15 Mm gives 284 mA versus 291 mA observed at 23 arcsec.
+  uncertainty: Computed width at ~20 Mm exceeds observation; height gradient flatter than observed; instrumental width neglected; xi^2 = 0.5 Vz^2 scaling assumed.
+- id: E4
+  kind: analysis
+  statement: Synthetic Si VIII widths for Av = 25 km/s are ~289, ~290, 291 mA at 43.5, 65.25, 72.5 Mm, below observed FWHM ~362, ~368, ~376 mA from another data set at the same heights.
+  uncertainty: Observed gradient higher than modelled; attributed to differences in plasma and field properties.
+premises:
+- id: P1
+  statement: Non-thermal broadening of spectral lines is observed in polar coronal holes, the source of the fast wind, and radially propagating Alfven waves have been proposed to cause it.
+  source: external
+- id: P2
+  statement: Observed corrected line widths of Si VIII 1445.75 A versus height in a polar coronal hole from a UV spectrometer serve as the comparison data.
+  source: external
+- id: P3
+  statement: Line width relates to temperature, non-thermal velocity and instrumental width via a standard FWHM relation.
+  source: general
+- id: P4
+  statement: The fast solar wind starts accelerating near 20 Mm in magnetic funnels in polar coronal regions.
+  source: external
+- id: P5
+  statement: Resonant conversion from Alfven to acoustic waves where beta approaches unity has been proposed for line-width variation but lacks coronal observational evidence.
+  source: external
+- id: P6
+  statement: Decreasing line width higher in coronal holes has been interpreted as Alfven wave dissipation.
+  source: external
+assumptions:
+- id: A1
+  statement: 2.5D geometry with invariance in z so the Alfven wave decouples from magnetoacoustic waves; ideal MHD with no dissipation.
+- id: A2
+  statement: Current-free, weakly curved open field with fixed magnetic scale height (half-width 75 Mm), Alfven speed ten times sound speed at 10 Mm; empirical temperature profile, constant above 10 Mm.
+- id: A3
+  statement: Single Gaussian velocity pulse of width 1 Mm at 1.75 Mm height with amplitude 25 or 50 km/s.
+- id: A4
+  statement: Non-thermal velocity scaled as xi^2 = 0.5 Vz^2, averaged over +-250 s around wave arrival and over the pulse width; instrumental width neglected.
+- id: A5
+  statement: The vertical axis of the box represents the outward open field of a polar coronal hole.
+reasoning:
+- from:
+  - E1
+  - E3
+  - P1
+  - P2
+  - P3
+  - A1
+  - A4
+  - A5
+  to: C1
+  note: Synthetic line widths from simulated averaged transverse velocity approximately match observed widths at 40 and 70 Mm, so waves are concluded to explain the broadening and thus to exist.
+- from:
+  - E4
+  - P3
+  - A4
+  to: C2
+  note: Smaller-amplitude case gives widths below observation.
+- from:
+  - E1
+  - P4
+  - P6
+  to: C3
+  note: Undamped growth of waves below ~80 Mm plus wind acceleration near 20 Mm suggest momentum deposition; not computed.
+- from:
+  - E2
+  to: C4
+  note: Direct simulation output.
+- from:
+  - A3
+  to: C5
+  note: Speculation on the driver of the imposed pulse; not modelled.
+predictions:
+- id: F1
+  statement: High-resolution spectroscopic observations should search for direct evidence of pulse-excited nonlinear Alfven waves.
+  discriminates:
+  - wave_excitation
+  - upward_propagation
+  observable: line widths / Doppler shifts versus height in coronal holes
+diagnostics:
+- id: D1
+  quantity: non-thermal line width of Si VIII 1445.75 A versus height in polar coronal hole
+  result: 50 km/s pulse reproduces observed widths at 40-70 Mm (358-363 vs 334-369 mA); 25 km/s pulse underestimates widths
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Cross-field inhomogeneities and all dissipative processes are excluded; line-width decrease at greater heights is not addressed.
+- by: author
+  statement: Observed Alfvenic disturbances have amplitudes smaller than 50 km/s, potentially limiting realism; pulse generation mechanism is unknown.
+- by: author
+  statement: Computed width gradient with height is flatter than observed and exceeds observation near 20 Mm.
+- by: extractor
+  statement: No energy flux or momentum deposition is computed, so wind acceleration and heating roles are not quantified; comparison relies on a single pulse and few heights.
+missing:
+- field: energy flux / heating rate
+  reason: not_stated
+overflow: []

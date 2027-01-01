@@ -1,0 +1,457 @@
+schema_version: '0.2'
+card_id: 2008ApJ...677..769H
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@subsurface
+    arrow: wave_excitation
+    to: kink_wave@subsurface
+  - from: kink_wave@subsurface
+    arrow: upward_propagation
+    to: kink_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: small magnetic elements (thin vertical flux tubes) in the convection zone and photosphere
+    parameters: beta = 0.1, 1, 10; p modes below 5 mHz; maximal-flux boundary condition; flux per unit filling factor
+  quantitative: true
+  hedge: assert
+  statement: Buffeting of thin magnetic fibrils by f and p modes in the convection zone excites transverse kink waves that propagate up through the photosphere, giving an energy flux in excess of 1e5 erg cm^-2 s^-1 (per filling factor).
+  loc:
+    sec: Abstract; 5.1; 6.3
+    fig: 2, 3
+    eq: 5.1, 5.2
+    page: 1, 15-16, 21
+  quote_sha256: fa3d1443cf4596829df009477dd60d43e9a562488d31faae645cfa776d6da6a4
+- id: C2
+  process:
+  - from: p_mode_oscillation@subsurface
+    arrow: wave_excitation
+    to: sausage_wave@subsurface
+  - from: sausage_wave@subsurface
+    arrow: upward_propagation
+    to: sausage_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: thin vertical flux tubes in the convection zone
+    parameters: same as C1
+  quantitative: true
+  hedge: assert
+  statement: The same p-mode buffeting excites longitudinal sausage waves on the fibrils, which also carry a large upward energy flux through the photosphere; weaker fields favour sausage over kink waves.
+  loc:
+    sec: Abstract; 5.1
+    fig: '3'
+    eq: '5.1'
+    page: 1, 16
+  quote_sha256: 7a3be26b253d6b9975db6495faaa9a7c079242a4c50955cf0d98fd3b99b691de
+- id: C3
+  process:
+  - from: kink_wave@photosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  - from: sausage_wave@photosphere
+    arrow: upward_propagation
+    to: sausage_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loops and the corona as a whole
+    parameters: beta = 1, filling factor 0.01
+  quantitative: true
+  hedge: possible
+  statement: Upward tube waves driven by p modes may be the source of coronal-loop oscillations and ubiquitous coronal waves; the photospheric flux is more than sufficient, but survival through chromosphere and transition region is not shown.
+  loc:
+    sec: 6; 6.1; 6.3
+    fig: ''
+    eq: ''
+    page: 18-21
+  quote_sha256: 6b303db3f710acf2e5ca86bffed9e2556ab70699ffcf57b728ba136382dd3e50
+- id: C4
+  process:
+  - from: sausage_wave@photosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere and temperature-minimum region
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Because tube-wave cutoff frequencies can be below the non-magnetic acoustic cutoff, flux tubes act as waveguides and field inclination (the ramp effect) may not be required for magnetosonic waves to pass the photosphere.
+  loc:
+    sec: 1; 6.1
+    fig: ''
+    eq: ''
+    page: 2, 19-20
+  quote_sha256: 4fd04686ea26f04dc3b0f848b305cd4146a6b1ce1cf235b0fe16c5719995f963
+- id: C5
+  process:
+  - from: p_mode_oscillation@subsurface
+    arrow: wave_excitation
+    to: wave_unspecified@subsurface
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: solar acoustic cavity
+    parameters: beta = 1, filling factor 0.01
+  quantitative: true
+  hedge: suggest
+  statement: The tube-wave excitation damps the driving p modes significantly, relative to observed line widths, only for the lowest-order modes; damping depends strongly on the surface boundary condition.
+  loc:
+    sec: Abstract; 6.2
+    fig: '7'
+    eq: 5.6, 5.7
+    page: 1, 20-21
+  quote_sha256: b4ea910f37addb6e2174fe9bf378d9c75a506a119abbad4c7cadfd85817dcfc8
+- id: C6
+  process:
+  - from: kink_wave@corona
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: high corona
+    parameters: low beta
+  quantitative: false
+  hedge: speculate
+  statement: Nearly incompressive coronal Doppler oscillations peaking in the p-mode band, identified elsewhere as Alfvenic, may also be fast kink waves, which are nearly incompressive in low-beta plasma.
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 0a99abfe0560f3fe98c4dd7a2e7dda58f9268cd7a1814e0bc6f253358c9f32ec
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Integrated upward energy flux per filling factor (p modes below 5 mHz, maximal-flux condition): beta = 1: sausage 5.82e5, kink 8.88e5 erg cm^-2 s^-1; beta = 0.1: 6.25e4 and 1.65e6; beta = 10: 3.02e6 and 2.22e5.'
+  uncertainty: upper limit by construction (maximal-flux boundary); no error estimates
+  loc:
+    sec: '6.1'
+    fig: ''
+    eq: ''
+    page: 18 (Table 1)
+  quote_sha256: 1ffc9cb34139283b27dc8a6fbece7e924201543a792caf8a9a70cd223b60ecb1
+- id: E2
+  kind: analysis
+  statement: For beta = 1 and filling factor 0.01, global energy rates are 3.5e26 (sausage) and 5.4e26 erg/s (kink), slightly above a loop-oscillation estimate (fc x 3 x 1e25-1e26 erg/s) and several orders above a high-corona estimate (~1e24 erg/s).
+  uncertainty: filling factor and beta assumed typical; theoretical fluxes are maxima at photospheric level
+  loc:
+    sec: '6.1'
+    fig: ''
+    eq: ''
+    page: 18-19
+  quote_sha256: 563a9093c45e90fbd4334369310d6cd0440fc7e745437c5ad41013e6ca83eb3a
+- id: E3
+  kind: theory
+  statement: Flux spectra per mode order follow the p-mode energy spectrum, peaking near 3.2 mHz and falling off on both sides; the spectral match with observed coronal waves holds by construction.
+  uncertainty: dashed parts of curves are extrapolations outside the measured p-mode energy window
+  loc:
+    sec: 5.1; 6.1
+    fig: 2, 3
+    eq: ''
+    page: 14-16, 18
+  quote_sha256: 7a0cd393f4b36230384a2b20953c0ecc10385e6c2600ac03debc9eaa0f5caf90
+- id: E4
+  kind: theory
+  statement: Kink flux decreases and sausage flux increases as surface field strength decreases (beta 0.1, 1, 10 correspond to 1.6, 1.2, 0.53 kG).
+  uncertainty: not stated
+  loc:
+    sec: '5.1'
+    fig: '3'
+    eq: ''
+    page: '16'
+  quote_sha256: edaf62f99eafaa1b0d7754ac0a8453907845b5572f48544492039b4e147feec7
+- id: E5
+  kind: analysis
+  statement: 'Computed p-mode damping rates compared with measured full widths: stress-free boundary gives significant damping only for the f mode, mostly into kink waves; maximal-flux boundary converts more energy into sausage waves, damping important for orders below 5.'
+  uncertainty: strong dependence on boundary condition
+  loc:
+    sec: '6.2'
+    fig: '7'
+    eq: ''
+    page: 20-21
+  quote_sha256: d5c37e82d43ce199bdfcfb92fa3f71a2909af2a49386b29843f87074a1a178f5
+- id: E6
+  kind: theory
+  statement: For beta = 0.1 with stress-free boundary, kink-wave damping has nulls near 5-6 mHz from destructive interference of the downward direct and reflected waves.
+  uncertainty: not stated
+  loc:
+    sec: '5.2'
+    fig: '4'
+    eq: ''
+    page: 16, 18
+  quote_sha256: 1e972c80a6e009a46241ed3738f2eba6b631f25d2d77fe25315c3e78c912745c
+- id: E7
+  kind: observation
+  statement: Measured p-mode energies (degrees 4-150) depend mainly on frequency, peaking at about 2.5e28 erg near 3.2 mHz; fitted with a smooth form used to set mode amplitudes.
+  uncertainty: fit parameters given; extrapolation outside the measured range
+  loc:
+    sec: '5.1'
+    fig: '1'
+    eq: 5.3, 5.4
+    page: 13, 16-17
+  quote_sha256: 4033a9d4e1c950ea008caca60a47054e88a2473dff6511861b7db48de03b741c
+- id: E8
+  kind: theory
+  statement: Tube waves are generated locally in the p-mode cavity and propagate freely up and down the tubes; there are no turning points for the model stratification.
+  uncertainty: within thin-tube, truncated polytrope model only
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '18'
+  quote_sha256: 7dc502d383a9e6cb0b7f0eb73fd3e577cf50facc4c5fa47ec57d7da9afa7b8ad
+premises:
+- id: P1
+  statement: Coronal Doppler oscillations are ubiquitous with a broad peak at 3.5 mHz and weak intensity oscillations, indicating nearly incompressive waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 744052d448e8cc87e314cde944c71fb4d475d33627445cffb79c5e3fc8b7d860
+- id: P2
+  statement: Propagating coronal-loop intensity oscillations are identified as slow waves; sunspot loops peak at 3 minutes, non-sunspot loops at 5 minutes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: eaddd153a1656689f1a30eb7d3ed5cd0787e18a9404f1bf806b6921974aa63a4
+- id: P3
+  statement: A ramp effect, in which inclined field lowers the acoustic cutoff, has been proposed for p-mode leakage into the atmosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 8d0ffd7c922773c9368e1d70c9e5f92a81b3db8b12cf84e84a759accf7aa7e9e
+- id: P4
+  statement: The cutoff frequencies of slow sausage and fast kink tube waves can fall below the non-magnetic acoustic cutoff, so a flux tube can act as a waveguide.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: efda897cfebf6c78c4a1363131825051ad58c1f9f72bae3d35fdaf35d6156711
+- id: P5
+  statement: Observed energy in loop oscillations is about fc x 3 x (1e25-1e26) erg/s; upward wave flux in the high corona is about 10 erg cm^-2 s^-1.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6.1'
+    fig: ''
+    eq: ''
+    page: 18-19
+  quote_sha256: 437a01a561edfe4912b1a8aced0896afe07c7912696dcb21f639e7840128f510
+- id: P6
+  statement: Thin-flux-tube equations describe sausage and kink waves driven by external pressure and transverse motions; low-beta sausage is a slow wave, kink a fast wave with enhanced effective density.
+  source: external
+  card_ref: null
+  loc:
+    sec: 4; 4.1
+    fig: ''
+    eq: 4.1, 4.2
+    page: 7-8
+  quote_sha256: 97e9357bde0ede67952e2dfd210f20daddff6f88fdd8475df8ce3dbc5003f13d
+- id: P7
+  statement: Measured p-mode energies and full line widths as functions of frequency and order.
+  source: external
+  card_ref: null
+  loc:
+    sec: 5.1; 6.2
+    fig: 1, 7
+    eq: ''
+    page: 13, 16, 21
+  quote_sha256: 97d423f2b703dc2fe1335bb7daeed36ff7dc9387b44176c4e250bf81f457abce
+- id: P8
+  statement: A thin tube cannot support temperature or total-pressure differences with its surroundings, so plasma beta is constant with height and the tube flares strongly.
+  source: general
+  card_ref: null
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: 2.4-2.7
+    page: '4'
+  quote_sha256: fae305ac84e347de560f05ab4036e1729eb43ca2a5231ca5b340a6198aacd74a
+assumptions:
+- id: A1
+  statement: Fibril is a thin, straight, untwisted, axisymmetric, vertical potential-field flux tube bounded by a current sheet.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 78a66996bb70c30ad6cd8d689dee32b38c4bb56a6db80fada80cef2985ea35f1
+- id: A2
+  statement: Convection zone modelled as an isentropic polytrope (m = 1.5) truncated at the tau5000 = 1 level, with a vacuum of infinite temperature above.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: 2.1-2.3
+    page: 3-4
+  quote_sha256: 2c1ef339603de2ed113dd1f588725e8405235bf76a0afa135b7d891f63b58c33
+- id: A3
+  statement: The upper atmosphere is represented only by a surface boundary condition; the maximal-flux condition gives an upper limit, and chromospheric/transition-region reflection and absorption are ignored.
+  loc:
+    sec: 4.3; 6.1
+    fig: ''
+    eq: 4.34, 4.35
+    page: 12-14, 19
+  quote_sha256: 093ed489144688971f7e1409ed28e09684c9095e182fa8d0534060e88e5e4c8c
+- id: A4
+  statement: All flux tubes are identical; the solar-surface total is scaled by a filling factor (typical 0.01).
+  loc:
+    sec: 5.1; 6.1
+    fig: ''
+    eq: 5.1, 5.2
+    page: 15, 19
+  quote_sha256: d036e381c71655ec39e73a7122470dd909d1707ebb0aee6d8ef9c732b62d5a81
+- id: A5
+  statement: p-mode amplitudes are set from measured mode energies via a fitted functional form, extrapolated outside the observed range.
+  loc:
+    sec: '5.1'
+    fig: '1'
+    eq: 5.3, 5.4
+    page: 16-17
+  quote_sha256: 194f80e1c5b9317805367bce77ee7f0ec911855fb0c24996b55e5b806a899c72
+- id: A6
+  statement: Linear acoustic plane waves in plane-parallel geometry with constant gravity, propagating in one horizontal direction.
+  loc:
+    sec: 2.1; 3.1
+    fig: ''
+    eq: '3.5'
+    page: 3, 6
+  quote_sha256: ebc74ae7a6357a3d4a1b10e082ed03439ddf6077c6f9dbf1c65af7438917a72a
+reasoning:
+- from:
+  - P6
+  - P8
+  - A1
+  - A2
+  - A5
+  - A6
+  - E1
+  - E3
+  - E8
+  to: C1
+  note: Green's-function solution for driven thin-tube waves gives upward kink flux; summed over modes and scaled by filling factor.
+- from:
+  - P6
+  - A1
+  - A5
+  - E1
+  - E4
+  to: C2
+  note: Same calculation for sausage waves; beta dependence from Table 1 and Fig. 3.
+- from:
+  - P1
+  - P2
+  - P5
+  - A3
+  - A4
+  - E2
+  - E3
+  to: C3
+  note: Photospheric upper-limit flux exceeds observed coronal wave energy and matches spectral shape; transmission left open.
+- from:
+  - P3
+  - P4
+  to: C4
+  note: Argument from known tube-wave cutoff frequencies; not computed in the model.
+- from:
+  - P7
+  - E5
+  - E6
+  to: C5
+  note: Damping rates from energy loss compared with measured line widths.
+- from:
+  - P1
+  - P6
+  to: C6
+  note: Low-beta kink waves are nearly incompressive, so incompressibility alone does not identify Alfven waves.
+predictions:
+- id: F1
+  statement: Coronal wave power spectra should follow the p-mode energy spectrum, a broad peak near 3-3.5 mHz without resonances or nulls.
+  discriminates:
+  - wave_excitation
+  observable: frequency spectrum of coronal Doppler/intensity oscillations
+- id: F2
+  statement: Stronger-field (low-beta) elements should channel more kink than sausage flux, weaker-field elements the reverse.
+  discriminates:
+  - wave_excitation
+  observable: transverse versus longitudinal wave power above magnetic elements of different field strength
+- id: F3
+  statement: Tube-wave excitation contributes to p-mode line widths significantly only for the lowest-order modes.
+  discriminates:
+  - wave_excitation
+  observable: p-mode line widths versus order
+diagnostics:
+- id: D1
+  quantity: p-mode line width (damping rate)
+  result: computed tube-wave damping is significant compared with measured widths only for lowest-order modes
+  discriminates:
+  - wave_excitation
+  loc:
+    sec: '6.2'
+    fig: '7'
+    eq: ''
+    page: '20'
+  quote_sha256: 6cfc8d59ea468ddd95e9297537e8e2eb0274439ef7c5814df189054c1daf2483
+- id: D2
+  quantity: Doppler-velocity versus intensity oscillation amplitude (compressibility)
+  result: weak intensity with strong Doppler indicates near-incompressive waves, consistent with either Alfven or low-beta kink waves
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 4f4c2526028e90e146f2e372cc0bb5f5c1816ca086c5801c489f6ab0b9e2eec4
+limitations:
+- by: author
+  statement: Fluxes are shown only at the photospheric level; whether tube waves survive the chromosphere and transition region into the corona is left to future work.
+- by: author
+  statement: Thin-flux-tube approximation breaks down in the chromosphere where tubes flare and merge into a canopy; atmosphere is truncated.
+- by: author
+  statement: Maximal-flux boundary condition gives an upper limit, not a realistic transmission.
+- by: author
+  statement: Semianalytic method will be of limited use for more realistic atmospheres; numerical simulations needed.
+- by: extractor
+  statement: Agreement of spectral shape with coronal observations is built in by construction and is not independent evidence.
+- by: extractor
+  statement: No dissipation or heating is computed; the paper addresses wave energy supply, not coronal heating directly.
+missing: []
+overflow: []

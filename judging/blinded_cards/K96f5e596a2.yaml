@@ -1,0 +1,195 @@
+blind_id: K96f5e596a2
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: radiation@photosphere
+    arrow: radiative_absorption
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet-Sun chromospheric inter-network, 500-2200 km
+    parameters: blackbody T = 5762 K, 2-2000 THz, vertical B = 0.02 T, collision cross-section varied 5e-20 to 5e-16 m^2
+  quantitative: true
+  hedge: assert
+  statement: Absorption of photospheric blackbody EM radiation through electron-neutral collisions supplies 20-45% of the chromospheric radiative loss flux requirement for plausible parameters.
+- id: C2
+  process:
+  - from: radiation@photosphere
+    arrow: radiative_absorption
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: 500-2200 km
+    parameters: cross-section dependence
+  quantitative: true
+  hedge: assert
+  statement: Chromospheric heating flux from EM absorption peaks at an optimal collision cross-section of 5e-18 m^2, giving 1990 W/m^2; the classical cross-section 5e-19 m^2 gives 880 W/m^2.
+- id: C3
+  process:
+  - from: radiation@photosphere
+    arrow: radiative_absorption
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet chromosphere
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: If EM absorption matters for quiet-chromosphere heating, the electron-neutral cross-section is likely anomalously enhanced by about a factor of 10 over the classical value by micro-turbulence.
+- id: C4
+  process:
+  - from: radiation@photosphere
+    arrow: radiative_absorption
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet chromosphere
+    parameters: long-term (>= 1 month) averages; range of B
+  quantitative: true
+  hedge: suggest
+  statement: The model's predictions (TSI correlated with chromospheric Mg index on monthly scales; chromospheric brightness not decreasing with B) seem to conform with available observations.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Absorption coefficient versus frequency (10-2000 THz) for cross-sections 5e-19 to 5e-16 m^2: absorption decreases with decreasing cross-section and is weaker at high frequencies.'
+  uncertainty: Multiple reflections neglected; cross-section unknown.
+- id: E2
+  kind: theory
+  statement: Absorbed EM flux density is peaked in frequency following the Planck function; decreasing cross-section lowers it and shifts its peak to lower frequency.
+  uncertainty: As above.
+- id: E3
+  kind: theory
+  statement: Volumetric heating rate versus height falls short of the empirical radiative loss of the semi-empirical chromosphere model, decreases rapidly with height, and is maximal for cross-section 5e-18 m^2.
+  uncertainty: Underestimated due to numerical differentiation and neglect of reflected-wave absorption, as stated.
+- id: E4
+  kind: theory
+  statement: 'Total absorbed flux in 500-2200 km versus cross-section: maximum 1990 W/m^2 (~45% of 4280 W/m^2 requirement) at 5e-18 m^2; 880 W/m^2 (~20%) at classical 5e-19 m^2; the reflected-wave term is negligible.'
+  uncertainty: Cross-section uncertain by orders of magnitude due to micro-turbulence.
+- id: E5
+  kind: analysis
+  statement: Code verified by reproducing figures of the original plasma slab study with their parameters.
+  uncertainty: ''
+premises:
+- id: P1
+  statement: High-frequency acoustic wave flux observed in the chromosphere falls short by at least a factor of ten of radiative losses, though this has been challenged as a resolution effect.
+  source: external
+- id: P2
+  statement: Estimates of heating from plausible reconnection models fall short by up to two orders of magnitude of quiet chromosphere and coronal requirements.
+  source: external
+- id: P3
+  statement: The photospheric irradiance spectrum is well approximated by a 5762 K blackbody over 30-1667 THz.
+  source: external
+- id: P4
+  statement: Chromospheric radiative loss requirement is 4280 W/m^2 from a semi-empirical static chromosphere model.
+  source: external
+- id: P5
+  statement: Dissipation coefficients are likely anomalous due to plasma micro-turbulence; laboratory reconnection current sheets show resistivity over an order of magnitude above classical.
+  source: external
+- id: P6
+  statement: Quiet-Sun fields show no predominance of horizontal fields; strongest flux densities are nearly vertical.
+  source: external
+- id: P7
+  statement: Total solar irradiance and chromospheric Mg index correlate with coefficient 0.8 in monthly averages; Ca II K contrast increases weakly with field as B^0.6.
+  source: external
+assumptions:
+- id: A1
+  statement: Photosphere and chromosphere (0-2200 km) are represented by 22 uniform 100 km sub-slabs with semi-empirical temperatures and densities, linearly interpolated.
+- id: A2
+  statement: Uniform vertical magnetic field 0.02 T; propagation along the field; electron cyclotron absorption negligible.
+- id: A3
+  statement: Incident flux is the photospheric blackbody instead of solving radiative transfer; LTE plasma slab model applies.
+- id: A4
+  statement: 'Multiple reflections neglected: each wave reflects at most at one interface.'
+- id: A5
+  statement: Effective cross-section is the sum of classical electron-neutral and turbulent contributions, varied over orders of magnitude.
+- id: A6
+  statement: Equal weights for left- and right-hand polarizations; transition region and corona excluded.
+reasoning:
+- from:
+  - P1
+  - P2
+  - P3
+  - P4
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - E1
+  - E2
+  - E4
+  to: C1
+  note: Integrating absorbed blackbody flux over chromospheric sub-slabs for a range of cross-sections and comparing to the semi-empirical loss requirement.
+- from:
+  - E3
+  - E4
+  - A5
+  to: C2
+  note: Absorbed flux versus cross-section has a maximum within the chromospheric layer.
+- from:
+  - E4
+  - P5
+  to: C3
+  note: Larger heating at enhanced cross-section plus laboratory evidence of anomalous resistivity.
+- from:
+  - P7
+  - A2
+  - A3
+  to: C4
+  note: Torch-from-below picture implies TSI-chromospheric correlation and weak B dependence, matched to cited observations.
+predictions:
+- id: F1
+  statement: Total solar irradiance should correlate well with the chromospheric Mg index on timescales of a month or longer.
+  discriminates:
+  - radiative_absorption
+  observable: TSI vs Mg II index correlation on monthly averages
+- id: F2
+  statement: Chromospheric brightness should not decrease with increasing magnetic field, unlike the photosphere.
+  discriminates:
+  - radiative_absorption
+  observable: Ca II K core contrast vs magnetogram field strength
+- id: F3
+  statement: The electron-neutral collision cross-section in the chromosphere should be about ten times the classical value.
+  discriminates:
+  - radiative_absorption
+  observable: anomalous collision cross-section / resistivity
+diagnostics:
+- id: D1
+  quantity: Correlation of total solar irradiance with chromospheric Mg index
+  result: correlation coefficient 0.8 in monthly averages (cited), consistent with model
+  discriminates:
+  - radiative_absorption
+- id: D2
+  quantity: Chromospheric (Ca II K) brightness contrast vs magnetic field
+  result: weak increase as B^0.6 (cited), consistent with weak B dependence of EM absorption
+  discriminates:
+  - radiative_absorption
+limitations:
+- by: author
+  statement: Uncertainty whether photospheric radiation follows a Planckian distribution and whether absorption is describable by an LTE slab model; non-LTE needed for losses.
+- by: author
+  statement: Volumetric heating rates underestimated by numerical differentiation and neglect of reflected-wave absorption.
+- by: author
+  statement: Collision cross-section is unknown due to incomplete micro-turbulence theory; result range 20-45% reflects this.
+- by: extractor
+  statement: Photospheric radiation is not re-emitted/scattered self-consistently; whether absorbed radiative energy is a net heating beyond radiative equilibrium is not addressed.
+missing: []
+overflow: []

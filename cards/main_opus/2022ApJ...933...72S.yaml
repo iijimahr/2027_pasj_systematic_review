@@ -1,0 +1,503 @@
+schema_version: '0.2'
+card_id: 2022ApJ...933...72S
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: newly opened flux tube at open-closed boundary (pseudostreamer-like null)
+    parameters: reconnection heights Rsun/8 to 4 Rsun; 1D two-temperature hydrodynamics to 30 Rsun
+  quantitative: true
+  hedge: assert
+  statement: Releasing closed-corona plasma into open field necessarily enhances the speed of the reconnected wind stream, because the high-pressure hydrostatic column below the reconnection site drives the under-dense wind above it.
+  loc:
+    sec: '5'
+    fig: 6, 7, 8
+    eq: ''
+    page: '15'
+  quote_sha256: 27644249cfbbb81cd47522376b1d5083fdb69e1ec3e43a4beaa09b8918c960e2
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: slow wind from coronal hole boundaries
+    parameters: baseline slow-wind speed
+  quantitative: false
+  hedge: suggest
+  statement: If the model is accurate, the slower baseline speed of wind from coronal hole boundaries is set by processes independent of interchange reconnection, whose primary effect is intermittent enhancement of slow wind speed.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 7a8e249eebbd6c006e738f1f2cc56b87e251cde6501e743360f49e485f01cb8e
+- id: C3
+  process:
+  - from: thermal_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: coronal hole boundaries vs interiors
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Since fast wind is steady and slow wind is variable, interchange reconnection is interpreted as more common along field lines supporting slow wind, consistent with slow wind originating near coronal hole boundaries.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 40942ccac6f626b06c84b3f7c2c07a27e1ec0ea076e5f6db8e00a6a90c06192a
+- id: C4
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: wave_excitation
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: upward_propagation
+    to: slow_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: newly opened flux tube
+    parameters: Hr = 2 Rsun example; total model time 4e5 s
+  quantitative: true
+  hedge: assert
+  statement: The post-reconnection discontinuity evolves as a Riemann problem into an outward shock and inward rarefaction that reverses at the transition region, forming an N-wave that propagates coherently into the heliosphere at a few times the sound speed.
+  loc:
+    sec: 3.1-3.3, 5
+    fig: 4, 5, 6
+    eq: ''
+    page: 7-9, 15
+  quote_sha256: fd06ca81e89b8ae823bee68198f99f6f1952d329ae87ea91e25489388765bf2b
+- id: C5
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region below the newly opened column
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Reduced downward heat flux lowers transition-region temperature and radiative cooling, so an outward enthalpy and mass flux develops through the transition region, which stalls the rarefaction and creates a weak trailing shock.
+  loc:
+    sec: '3.2'
+    fig: '5'
+    eq: ''
+    page: 8-9
+  quote_sha256: 4895cc5f184f46a149d8e5723de215e10701e346b700aef5a8bdabcc744a9d58
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: around the reconnection site
+    parameters: Hr = 2 Rsun
+  quantitative: false
+  hedge: assert
+  statement: Efficient electron conduction smooths the initial temperature jump, cooling the hydrostatic column and heating the expanding wind, while ion temperature follows compressive and advective changes.
+  loc:
+    sec: '3.1'
+    fig: '4'
+    eq: ''
+    page: '7'
+  quote_sha256: 80571b4c7ec7346e1bc999561e614dfa5eb3b4e89b82f221941c42162e49308f
+- id: C7
+  process:
+  - from: thermal_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: ''
+    parameters: Hr from Rsun/8 to 4 Rsun
+  quantitative: true
+  hedge: assert
+  statement: 'Fluid signatures grow with reconnection height: events near or above 1 Rsun give an obvious velocity and density signature, while events at or below 0.5 Rsun give only a short-lived transient.'
+  loc:
+    sec: '4.1'
+    fig: '7'
+    eq: ''
+    page: '10'
+  quote_sha256: 4dde5704cdabbf9beb4af91a2c419b13e95bd9cbf8143980f45101bccac0c0c2
+- id: C8
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: slow_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: reconnection outflow region
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: In 2D the shock pair bounding the outflow resembles Petschek slow-mode shocks, and the two may be limiting cases of the same phenomenon; the high-speed wedge may provide a framework for switchback formation.
+  loc:
+    sec: 4.3, 5
+    fig: '9'
+    eq: ''
+    page: 14, 16
+  quote_sha256: 8bdb4a9b777581ef064d44dcd06e00af6309a7dd3f029e952c90550b09f7bd5b
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Steady states: a transonic wind accelerated only by thermal pressure gradient (sonic point stabilizes near 7 Rsun) and a hydrostatic closed solution; both have similar transition region and lower corona up to ~20 Mm above it, temperatures ~1e6 K.'
+  uncertainty: hydrostatic state relaxed until coronal mass flux < 1% of wind value; 512 base cells with up to 16 refinement levels
+  loc:
+    sec: '2.2'
+    fig: '1'
+    eq: ''
+    page: 4-5
+  quote_sha256: 8d36cd16cee8360aa0622e1009ed49f69c330e4c3e4b8fc7b43591e220e3ed5a
+- id: E2
+  kind: simulation
+  statement: For reconnection at 2 Rsun the discontinuity splits into an outward shock and inward rarefaction plus ion and electron thermal fronts; ion temperature tracks density, electron fronts extend far ahead.
+  uncertainty: single representative run shown in detail
+  loc:
+    sec: '3.1'
+    fig: '4'
+    eq: ''
+    page: '7'
+  quote_sha256: 0129bafa679a8a729ba29b6a00b341c53cb30bcb60f5223716ce3b54f6dd9ec6
+- id: E3
+  kind: simulation
+  statement: Rarefaction reverses between t = 120 and 480 min, overtakes the leading shock and with a weak trailing shock forms an N-wave; the shock reaches 30 Rsun in a little under 24 hr while the ionization signature has only passed 10 Rsun.
+  uncertainty: timings from snapshots
+  loc:
+    sec: 3.2, 3.3
+    fig: 5, 6
+    eq: ''
+    page: 8-10
+  quote_sha256: 1d3efa350acb74478cfe2de3db0ab6a203971e43f5dd3b19a0a2da4c18e540ce
+- id: E4
+  kind: simulation
+  statement: 'Six runs with reconnection heights Rsun/8 to 4 Rsun: shock strength and speed grow with height because the initial discontinuity is larger; low runs settle quickly to wind solution.'
+  uncertainty: six discrete heights; single heating profile
+  loc:
+    sec: '4.1'
+    fig: '7'
+    eq: ''
+    page: '10'
+  quote_sha256: 94504cfde05086432e67b817c869ec3140abbd88fe4612d4a4e693a24c4c98e3
+- id: E5
+  kind: simulation
+  statement: 'Synthetic time series at r = 21 Rsun: higher events arrive earlier and last longer (4 Rsun event spans ~12-30 hr; Rsun/8 event ~20-22 hr); transient flow speed within the N-wave is systematically above ambient; ionization signatures lag by several hours.'
+  uncertainty: electron heat front arrival not resolved
+  loc:
+    sec: '4.2'
+    fig: '8'
+    eq: ''
+    page: 11-13
+  quote_sha256: efe676dfc9de440886459e3cb0796cc02533319d4f70fda071b4d0da019de257
+- id: E6
+  kind: simulation
+  statement: Steady wind O7+/O6+ is ~0.11, rising to up to 0.5 after reconnection in the most extreme case; the 0.25 Rsun run peaks at 0.2, compared with an observed range 0.05-0.2.
+  uncertainty: oxygen only; ionization decoupled from radiative losses
+  loc:
+    sec: '4.2'
+    fig: 7, 8
+    eq: ''
+    page: '13'
+  quote_sha256: 5dfcc904596d47161b16b3aee5532ae69e357257597bb9fc61a006f6b4735b1a
+- id: E7
+  kind: simulation
+  statement: 'Ionization signature depends on reconnection height relative to the freeze-in height (~Rsun/3): above it a strong closed-field signature survives; well below it little or no signature remains.'
+  uncertainty: freeze-in height model dependent; Fe expected higher than O
+  loc:
+    sec: '4.1'
+    fig: 2, 7
+    eq: 10, 11
+    page: '10'
+  quote_sha256: 36ae34ad0a31997732cc41c6ded8b36408d8b6e98dbf902049e90d1228b32025
+- id: E8
+  kind: theory
+  statement: Self-similar isothermal analysis of a rarefaction in an expanding flux tube gives linear density varying exponentially with the similarity variable, explaining reversal of the linear-density gradient.
+  uncertainty: lowest-order approximation, inhomogeneous terms assumed small
+  loc:
+    sec: Appendix A
+    fig: ''
+    eq: A6, A7
+    page: '18'
+  quote_sha256: 6e6fa6f5c8f9232d0cf500a596a9ade8da81176ef89e95963bc35e3c8502e950
+premises:
+- id: P1
+  statement: Slow wind has ionization ratios and elemental abundances similar to active regions and inconsistent with coronal holes, suggesting magnetic topology changes matter.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 88a2abd5f223b617920266247631c5abbd15f555f7ebde978292f02f55fcac2a
+- id: P2
+  statement: Plasma from closed domains can escape into open field only through interchange reconnection across the open-closed boundary.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: a7cecc9275d13c51112a1f05c7250288ce9b27fe6576e4c4418c1d18c3ca9acf
+- id: P3
+  statement: Ionization ratios record the temperature history up to a freeze-in height, beyond which they no longer evolve.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 00dcb17d2aceb0164f9649ced829876f1dca22eb565007cc9e3f082cbccadc0c
+- id: P4
+  statement: Fast wind is steady and comes from coronal hole interiors; slow wind is variable and comes from near coronal hole boundaries.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 5
+    fig: ''
+    eq: ''
+    page: 1, 15
+  quote_sha256: 0ca903ecf3dc1aee3d1ca562a832a36c6361f88f8b8524c58514f2d4fe97a49d
+- id: P5
+  statement: Acceleration purely by thermal pressure gradient gives slower wind than direct momentum deposition.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 0dafdb41b277b777f1ff66a30a09879d4ac2993f058af69bfc5a4e57de8df895
+- id: P6
+  statement: Observed in situ O7+/O6+ is typically 0.05-0.2, lower for streams mapped to coronal holes than to active regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 475d48e1e01e29d3232859b93946554bebcc0ee20ad515f64612dbbbd7cd42e5
+- id: P7
+  statement: Petschek reconnection outflows are bounded by a pair of slow magnetoacoustic shocks.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: fcdced80d03c889d075f36e80edced8a42d8e78ee20f310b744c08f2a8c18263
+assumptions:
+- id: A1
+  statement: Field-aligned 1D two-temperature fully ionized hydrodynamics with static, spherically expanding geometry; no cross-field dynamics.
+  loc:
+    sec: 2.1, 2.2
+    fig: ''
+    eq: '7'
+    page: 2-4
+  quote_sha256: 941a38fbbf833fa803907377f4a28079ded89432e2ba02758f0787e5e5675305
+- id: A2
+  statement: Imposed ion heating as a sum of three exponentials; electrons not heated directly; empirical radiative losses cut off below 2e4 K.
+  loc:
+    sec: 2.1, 2.2
+    fig: ''
+    eq: ''
+    page: 3-4
+  quote_sha256: b7abcbb8056f34aa10afc5c1d4ba5973cb9f5570b892fdbd947038507804bad9
+- id: A3
+  statement: Reconnection is emulated by concatenating steady open and closed solutions at the reconnection site; inflow plasma stays steady (slow reconnection rate); flux-tube expansion near the null ignored.
+  loc:
+    sec: '2.4'
+    fig: '3'
+    eq: ''
+    page: '6'
+  quote_sha256: 3a1e3853d2e59beef6fe96cb7ea98ea610a74c814971acc3444904000d753598
+- id: A4
+  statement: Closed-side column taken from a radial hydrostatic solution of unphysical extent; a curved loop would be hotter and denser.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: a59d6630c999438c77828a51f0050996b3ee95c947d6de2bbcf8c9cdcd87a6c6
+- id: A5
+  statement: Oxygen non-equilibrium ionization computed passively, decoupled from energy balance.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '5'
+    page: '3'
+  quote_sha256: 2da27ab56d2907152c93b6d7d352259aef862d15bfed8734754178a893eccd12
+- id: A6
+  statement: Applicability requires a compact reconnection site thinner than the ion mean free path, low plasma beta and Alfven Mach number, and aspect ratio below sqrt(2/beta).
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: 15-16
+  quote_sha256: 9e8c2d5f08a6516a9dc11327f022e40d0979fe589a16ec7c7712ba5c780325e1
+reasoning:
+- from:
+  - P2
+  - A1
+  - A3
+  - A4
+  - E2
+  - E3
+  - E5
+  to: C1
+  note: Pressure jump between hydrostatic column and wind drives shock-rarefaction system whose flows exceed ambient wind speed.
+- from:
+  - P4
+  - P5
+  - E5
+  - C1
+  to: C2
+  note: Reconnection only adds transient enhancements on top of the baseline wind, so baseline slowness must come from elsewhere.
+- from:
+  - P4
+  - C1
+  to: C3
+  note: Variability of slow wind matched to intermittent speed enhancements from reconnection.
+- from:
+  - A1
+  - E2
+  - E3
+  - E8
+  to: C4
+  note: Riemann decomposition and appendix similarity solution explain N-wave formation.
+- from:
+  - A2
+  - E3
+  to: C5
+  note: Energy balance at transition region requires outward enthalpy flux when radiative cooling drops.
+- from:
+  - A1
+  - E2
+  to: C6
+  note: Strong electron conductivity versus weak ion conductivity.
+- from:
+  - E4
+  - E5
+  - E6
+  - E7
+  - P3
+  - P6
+  to: C7
+  note: Comparison across six reconnection heights.
+- from:
+  - P7
+  - E3
+  to: C8
+  note: Analogy of 1D shock pair with Petschek outflow shocks in 2D mapping.
+predictions:
+- id: F1
+  statement: In situ at ~20 Rsun (and scaled to >60 Rsun) an N-wave with enhanced speed, density and ion temperature is followed several hours later by an O7+/O6+ enhancement; this delay is robust across reconnection heights.
+  discriminates:
+  - interchange_reconnection
+  observable: joint near-Sun plasma and remote heavy-ion composition measurements
+- id: F2
+  statement: Signatures are stronger, earlier and longer for higher reconnection sites; reconnection below ~0.25 Rsun leaves little signature in the extended corona.
+  discriminates:
+  - interchange_reconnection
+  observable: amplitude and duration of speed and O7+/O6+ enhancements
+- id: F3
+  statement: Abundance differences between open- and closed-field plasma are likely advected like the ionization signature.
+  discriminates:
+  - interchange_reconnection
+  observable: elemental abundance time series in slow wind
+- id: F4
+  statement: In the closed-field outflow region a pair of downward shocks should rebound from the transition region, driving evaporation and siphon flows.
+  discriminates:
+  - interchange_reconnection
+  - chromospheric_evaporation
+  observable: lower-corona flows beneath the null
+diagnostics:
+- id: D1
+  quantity: O7+/O6+ ionization ratio
+  result: Enhanced (up to 0.5 vs steady ~0.11) when reconnection is above the freeze-in height (~Rsun/3); little signature well below it.
+  discriminates:
+  - interchange_reconnection
+  loc:
+    sec: 4.1, 4.2
+    fig: 7, 8
+    eq: ''
+    page: 10, 13
+  quote_sha256: cde8169b28d3564fa5653f7d43b0809e4aa7a54f810a569ffe0e39c5d3811dee
+- id: D2
+  quantity: time delay between hydrodynamic (shock) and ionization signatures in situ
+  result: Ionization signature arrives several hours after the shock, robust across heights.
+  discriminates:
+  - interchange_reconnection
+  loc:
+    sec: 4.2, 5
+    fig: '8'
+    eq: ''
+    page: 12-13, 15
+  quote_sha256: 51a666c9c5a8f003fb173ef40c82a8477784601a85a804a96e45ad1cd689041d
+limitations:
+- by: author
+  statement: Reconnection is emulated in 1D; flux-tube expansion near the null and cross-field dynamics are ignored.
+- by: author
+  statement: Heating is an imposed exponential profile; more realistic mechanisms deferred.
+- by: author
+  statement: Applicability requires a compact, well-defined reconnection site and static low-beta geometry; may not apply to helmet streamers and the heliospheric current sheet.
+- by: author
+  statement: Relevant heights are model dependent and may change with heating profile and ion species; sensitivity to assumptions remains to be tested.
+- by: author
+  statement: Closed-field outflow region not simulated.
+- by: extractor
+  statement: Freeze-in height stated as ~0.5 Rsun in Fig. 2 caption and ~Rsun/3 in Sec. 4.1.
+missing: []
+overflow: []

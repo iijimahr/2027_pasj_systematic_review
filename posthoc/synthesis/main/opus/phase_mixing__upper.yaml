@@ -1,0 +1,61 @@
+arrow: phase_mixing
+band: upper
+sub_questions:
+  - id: Q1
+    question: "existence: does phase mixing of Alfven waves create small transverse scales (and some dissipation) in coronal structures with cross-field Alfven-speed gradients?"
+  - id: Q2
+    question: "sufficiency: does phase mixing dissipate enough wave energy to heat the corona (active-region loops, open flux tubes)?"
+  - id: Q3
+    question: "frequency regime: for which wave periods does phase mixing develop within coronal structures?"
+disagreements:
+  - claims: ["K16e3087b72:C1", "Kccf52ade1d:C2"]
+    relation: existence_vs_sufficiency
+    note: "The refutation concerns whether phase-mixing dissipation matches active-region radiative losses (~1%), while the support shows partial dissipation and a ~6000 K rise in an open tube without an energy budget against losses; they also differ in structure (closed AR loop vs open tube)."
+  - claims: ["K16e3087b72:C1", "Kc80a202e9b:C4"]
+    relation: existence_vs_sufficiency
+    note: "A qualitative possibility of heating above a concave transition region versus a quantitative shortfall for AR loop heating."
+  - claims: ["Kccf52ade1d:C7", "K16e3087b72:C1"]
+    relation: other
+    note: "C7 compares interpretations of observed nonthermal line broadening (multi-tube kink superposition vs torsional Alfven waves/turbulence) and does not bear on the heating rate; no conflict."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up for several independent simulation lines with different setups that agree: transfer of Alfven flux to higher Fourier modes in a tube ensemble (L3), controlled single-pulse loop runs producing phase-mixing currents (L4), and fine boundary-layer structures in an open tube (L5). Rated down because none is tested against observations and dissipation is numerical or enhanced; the only observational claim (L6) is speculative."
+    decisive_claims:
+      - {claim: "K16e3087b72:C3", why: "Clean, controlled ideal runs varying the period directly show phase-mixing currents forming away from the footpoint for short periods; consistent with theory."}
+      - {claim: "K09bdf15b47:C4", why: "Linear model directly computes decay of the injected Alfven harmonic into neighbouring modes caused by tube structure."}
+      - {claim: "Kccf52ade1d:C2", why: "3D simulation shows fine scales forming in the resonant boundary layer and an internal-energy increase, though attribution to irreversible phase-mixing heating is limited by numerical dissipation."}
+    outweighed_claims:
+      - {claim: "K6d5e92dbad:C6", why: "Phase mixing in switchbacks is inferred only from the sign of a B-V correlation, with no discriminating test; also in the solar wind rather than the corona."}
+      - {claim: "Kda73f57b6b:C7", why: "Neutral statement of model construction: phase mixing is absent only because cross-field gradients are excluded by assumption; no evidential content."}
+    would_change_if: "High-resolution observations or simulations showing that realistic coronal gradients and wave spectra do not produce transverse small scales (e.g. if structuring is too weak or waves are dominated by long periods)."
+    self_confidence: high
+    self_confidence_reason: "Independent simulations directly show the small-scale generation and no claim disputes it."
+  - sub_question: Q2
+    verdict: refuted
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "The decisive refutation is a direct resistive-minus-ideal energy comparison with an observationally constrained driver spectrum and deliberately enhanced resistivity, giving a ~100-fold shortfall; this large margin carries weight. Rated down because it is one line, one loop geometry, with realized amplitudes possibly low (judge concern), and it applies to active-region loops; no claim provides a contrary quantitative budget."
+    decisive_claims:
+      - {claim: "K16e3087b72:C1", why: "Driver reproduces the observed active-region transverse velocity spectrum; integrated dissipation in the boundary shell is about two orders of magnitude below radiative losses even with resistivity 1e10 times Spitzer, a robust margin against the claim of sufficiency."}
+      - {claim: "K16e3087b72:C7", why: "Shows KHI steepens gradients but over a smaller volume, so the conversion rate does not rise substantially; removes an obvious way to close the gap (though no explicit budget is given)."}
+    outweighed_claims:
+      - {claim: "Kccf52ade1d:C2", why: "A ~6000 K volume-averaged rise in 20 min in an open tube is not compared with losses, uses numerical dissipation and does not separate adiabatic contributions, so it does not establish sufficiency."}
+      - {claim: "Kc80a202e9b:C4", why: "Qualitative possibility from transition-region concavity with no dissipation diagnostic."}
+    would_change_if: "Simulations with larger realistic amplitudes, more structured (multi-stranded) loops or higher-frequency power showing dissipation comparable to radiative losses, or a quantitative budget for open-field regions where the refutation does not apply."
+    self_confidence: medium
+    self_confidence_reason: "The refutation is clear and direct but rests on one line and one structure type, so refuted versus depends_on_context (AR loop vs open tubes) was a close call."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Controlled single-pulse runs give a clean frequency dependence consistent with theory, but only one line and one loop geometry address it; no observational test."
+    decisive_claims:
+      - {claim: "K16e3087b72:C3", why: "Varying the period in otherwise identical runs isolates the dependence: short periods phase-mix away from the footpoint, long periods with wavelength comparable to the loop length do not."}
+    outweighed_claims: []
+    would_change_if: "A different geometry or gradient profile in which long-period waves phase-mix efficiently."
+    self_confidence: medium
+    self_confidence_reason: "The result is clear but comes from a single line."
+overall_note: "Phase mixing generating small scales in structured coronal waveguides is supported by several independent simulations, but the one direct energy budget with an observed driver spectrum finds its dissipation about 100 times too small to heat active-region loops."

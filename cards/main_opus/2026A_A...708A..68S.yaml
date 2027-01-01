@@ -1,0 +1,374 @@
+schema_version: '0.2'
+card_id: 2026A&A...708A..68S
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: expanding vertical magnetic flux tube, quiet-Sun chromosphere to low corona (4000 km)
+    parameters: linear torsional Alfven waves, 0.1-300 mHz broadband driver, injected flux 1e7 erg cm^-2 s^-1
+  quantitative: true
+  hedge: assert
+  statement: Only about 1% of the photospherically injected torsional Alfven wave energy flux reaches the corona; the net flux drops by several orders of magnitude with height in both single-fluid and multi-fluid models.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: '6'
+  quote_sha256: 9dbb672a8402d9dde4095ffba63648dcbe003e7500a558b670be3e9e26b0fbb2
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: middle and upper chromosphere, ~1000 km to transition region
+    parameters: low-frequency waves
+  quantitative: false
+  hedge: assert
+  statement: Low-frequency Alfven waves are mainly reflected back toward the photosphere, mostly in the middle and upper chromosphere between ~1000 km and the transition region.
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '6'
+  quote_sha256: f69ce4e78d5fcc9f938a173e8052be618adba9c38a73bc291790943e67f05b24
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: lower chromosphere
+    parameters: high-frequency waves
+  quantitative: false
+  hedge: assert
+  statement: High-frequency Alfven waves are efficiently dissipated; in the lower chromosphere the dissipation is primarily by Ohmic diffusion.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '25'
+    page: '6'
+  quote_sha256: 26d0a308e5e301b35ffadce457945814cb5356f551a8630e08153f0c03eb6c50
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: middle chromosphere (ambipolar dominates above ~1000 km to transition region)
+    parameters: high-frequency waves
+  quantitative: false
+  hedge: assert
+  statement: In the middle chromosphere high-frequency Alfven waves are dissipated by ion-neutral collisions (ambipolar diffusion in the single-fluid description).
+  loc:
+    sec: '3'
+    fig: '7'
+    eq: '25'
+    page: '6'
+  quote_sha256: 6e82ce8b58819879a928b4aaffe5d387eaece6409c69bbd84f81c02111f0c59f
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: narrow layer around 500 km above the photosphere
+    parameters: single-fluid vs multi-fluid
+  quantitative: true
+  hedge: assert
+  statement: Around 500 km the single-fluid model underestimates the ion-neutral (ambipolar/frictional) heating rate by about a factor of two relative to the multi-fluid model, because ion-neutral drifts are only partially captured.
+  loc:
+    sec: '3'
+    fig: 7b
+    eq: ''
+    page: '7'
+  quote_sha256: 279e4839f073bd02474f6a85121816e06f680e39cd8d5125ac893c8f5129c142
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: frequencies > 10 mHz; single-fluid vs multi-fluid
+  quantitative: true
+  hedge: assert
+  statement: The net flux reaching the corona is about 5% larger in the single-fluid model, mainly because the multi-fluid model has higher reflectivity above ~10 mHz due to a frequency-dependent effective density.
+  loc:
+    sec: 3; 4
+    fig: 3, 5, 6
+    eq: ''
+    page: 6-8
+  quote_sha256: a2c081dfd4aee553b471628a57050c106871275fc5441f16591841388ecd1718
+- id: C7
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: photosphere
+    parameters: frequencies above 300 mHz
+  quantitative: false
+  hedge: suggest
+  statement: Very high-frequency Alfven waves are unlikely to be driven in the photosphere with enough energy to matter, since horizontal photospheric motion power decreases rapidly with frequency.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 4d18a3062654d83bd96fc39fc386e245bf702321300c6ed9965e645e4c089e4a
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Horizontally averaged net Alfven wave energy flux versus height in both models: nearly identical; single-fluid up to 15% lower near the photosphere and ~5% higher at coronal heights.'
+  uncertainty: Linear, stationary-state computation; 84 discrete frequencies with random phases.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: '26'
+    page: '6'
+  quote_sha256: ea8ae547bef62a24a3732732eaf5967015c09e089eb4cc9e5760a8b48a2e2530
+- id: E2
+  kind: simulation
+  statement: 'Non-ideal (ambipolar and Ohmic) terms contribute negligibly to the energy flux: about -0.2% (ambipolar, low chromosphere) and +0.05% (Ohmic, upper chromosphere), nothing at coronal heights.'
+  uncertainty: not stated
+  loc:
+    sec: '3'
+    fig: '4'
+    eq: '24'
+    page: '6'
+  quote_sha256: 21be55c260f27bdaf38b8d6f1beddc40a481c0c60e2695ea8ff5cd7a3c8f308b
+- id: E3
+  kind: simulation
+  statement: Reflection, transmission and absorption coefficients versus frequency (0.1-100+ mHz) for both models; absorption indistinguishable; transmission peaks near 5 mHz at ~0.03 and is slightly larger in single-fluid; reflectivity falls faster with frequency above ~10 mHz in single-fluid.
+  uncertainty: not stated
+  loc:
+    sec: '3'
+    fig: 5, 6
+    eq: 31-33
+    page: 6-7
+  quote_sha256: d2f6fea770417816bba9e440b7b6ffbfa5af20bca349447c2dcdea1225b8b90e
+- id: E4
+  kind: simulation
+  statement: Total heating rate versus height nearly superimposed for the two models; ambipolar/frictional heating differs by a factor ~2 only near 500 km.
+  uncertainty: not stated
+  loc:
+    sec: '3'
+    fig: '7'
+    eq: '25'
+    page: '7'
+  quote_sha256: 3d325c46cdc7d2faac9609522afc35aca05280563303bbc08bf3730e96f0675f
+- id: E5
+  kind: theory
+  statement: 'Collision frequencies with neutrals: the most restrictive (neutral helium-ion) has a minimum of ~2 Hz at 500 km, so waves of lower frequency satisfy single-fluid applicability; ambipolar diffusion dominates Ohmic from ~1000 km to the transition region.'
+  uncertainty: Depends on adopted atmospheric model and field strength at tube axis.
+  loc:
+    sec: '2.2'
+    fig: '2'
+    eq: 12, 16
+    page: 3-4
+  quote_sha256: e1b582a6eab1b43e09b505d880ac3f72133a5d1707cac4a944f352fa7fa37def
+premises:
+- id: P1
+  statement: Alfven waves are widely believed to transport energy from the photosphere to the corona through the partially ionized chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: Abstract
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 7f51f35931ba30a6471e48fb077626b13a0cd857ecb599d171c0c29bb451ff02
+- id: P2
+  statement: Torsional Alfven waves have been observed in the photosphere, chromosphere/transition region and corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: a5151286bef5f34eb0139e358f4af75154166f585483a23252db94abd6f94fd9
+- id: P3
+  statement: Earlier theory showed these waves can partly overcome chromospheric reflection and dissipation, providing significant energy input to the corona, and can nonlinearly generate turbulence in coronal tubes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 0c50534ed5d43f8d726a175a047c747b5e5cd85cf72955bc18ea10f1634ac7e4
+- id: P4
+  statement: Multi-fluid results for the same configuration are taken unmodified from prior work.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: b0b9cd751462975956e09e3ef0f0b73e6fc7d2c966265ee908f714189a113d5e
+- id: P5
+  statement: Observed photospheric horizontal-velocity spectra span roughly 0.1-100 mHz and their power decreases rapidly toward higher frequencies.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.4; 4
+    fig: ''
+    eq: ''
+    page: 5, 8
+  quote_sha256: 5ccc330226e7df312960c17afa4911a3d505c92b9ae1debe2dc3d48342ed2b9c
+- id: P6
+  statement: Alfven wave reflection depends on the ratio of wavelength to the scale height of density and field-strength gradients.
+  source: general
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: b066488bc602c162b92b59db7548ce483c1a625baa0db66f1f4a27bf2ca431f4
+assumptions:
+- id: A1
+  statement: Linear, purely torsional Alfven waves in a stationary state; gas pressure terms omitted.
+  loc:
+    sec: 2.2-2.3
+    fig: ''
+    eq: 17-21
+    page: '4'
+  quote_sha256: 8088602a89647c29e3219b0a194f56a36b1144c0c9aa4193116153eb3c22279a
+- id: A2
+  statement: Plane-parallel adapted quiet-Sun semi-empirical atmosphere (H and He, partially ionized, common temperature) up to 4000 km.
+  loc:
+    sec: '2.1'
+    fig: '1'
+    eq: ''
+    page: '2'
+  quote_sha256: fdc82dac4340e6e22548e394e7b3adea96612647309426a2bc7f08a663455d2f
+- id: A3
+  statement: 'Potential, untwisted, axisymmetric flux tube: 1 kG and 100 km radius at photosphere, 10 G and 1000 km in low corona.'
+  loc:
+    sec: '2.1'
+    fig: '1'
+    eq: '1'
+    page: '2'
+  quote_sha256: 29fd85a414a41ab4ae370f40481af9ca565af89a36b5c8dc9f1175f3d72a3730
+- id: A4
+  statement: Single-fluid ion-neutral drift approximated as proportional to Lorentz force (wave frequency << collision frequency, drift << thermal speed).
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: 8-9
+    page: '3'
+  quote_sha256: 6def331c424b7bf4e9f318ebad61f5611a031185fa6ce5cf5728494e79b394d0
+- id: A5
+  statement: Broadband photospheric twist driver 0.1-300 mHz with power-law weighting, injected flux 1e7 erg cm^-2 s^-1; transparent upper boundary.
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: b66666b33770f24778baa15ddcb8635cfc4a098b9dd782f04a3902e62cfc98f9
+reasoning:
+- from:
+  - P4
+  - A1
+  - A2
+  - A3
+  - A5
+  - E1
+  to: C1
+  note: Both models solved for the same driver; flux profile shows ~1% reaches the corona.
+- from:
+  - E3
+  - P6
+  to: C2
+  note: Reflection coefficient dominates at low frequency; reflection location from flux decomposition.
+- from:
+  - E4
+  - E5
+  to: C3
+  note: 'Heating-rate decomposition: Ohmic term dominates low chromosphere.'
+- from:
+  - E4
+  - E5
+  to: C4
+  note: Ambipolar/frictional heating dominates middle chromosphere.
+- from:
+  - E4
+  - A4
+  - E5
+  to: C5
+  note: Discrepancy located where ion-neutral drifts peak and neutral-ion collision frequencies are minimal.
+- from:
+  - E1
+  - E2
+  - E3
+  - P6
+  to: C6
+  note: Non-ideal flux terms ruled out (E2); reflectivity difference explained via frequency-dependent effective density.
+- from:
+  - P5
+  to: C7
+  note: Observed spectral fall-off argues against energetic driving above 300 mHz.
+predictions:
+- id: F1
+  statement: More significant single- vs multi-fluid differences may emerge if frequencies above 300 mHz are included.
+  discriminates:
+  - ion_neutral_damping
+  - wave_reflection
+  observable: not stated
+diagnostics: []
+limitations:
+- by: author
+  statement: '[…] Alfven-wave context studied; shocks and instabilities differ in multi-fluid models.'
+- by: author
+  statement: Highest frequency included is 300 mHz; larger differences may appear at higher frequencies.
+- by: author
+  statement: Linearized equations only; not generally applicable beyond linear Alfven waves.
+- by: extractor
+  statement: No nonlinear effects, compressibility, or coronal turbulence included; corona truncated at 4000 km with transparent boundary, so coronal heating itself is not computed.
+missing:
+- field: diagnostics
+  reason: not_stated
+- field: predictions.observable
+  reason: not_stated
+overflow: []

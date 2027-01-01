@@ -1,0 +1,539 @@
+schema_version: '0.2'
+card_id: 2025ApJ...986L...6M
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: quiescent corona, open field region at 0.1 Rsun above the limb
+    parameters: frequencies up to >10 mHz; fitted photospheric field 1330 G
+  quantitative: true
+  hedge: assert
+  statement: Coronal Alfvenic waves largely originate from horizontal convective motions in the photosphere; this source supplies about 65% of the coronal Alfvenic wave power enhancement / Poynting flux.
+  loc:
+    sec: 4.3, 5
+    fig: 2, 4
+    eq: '5'
+    page: 9-10
+  quote_sha256: 9a2abb2950c3c9c9ff3460203ee0adf30d8dcda9cbb6d3acbcd99b4137bb56ce
+- id: C2
+  process:
+  - from: alfven_wave@transition_region
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: lower atmosphere / transition region of network flux tubes
+    parameters: frequencies below ~4 mHz
+  quantitative: true
+  hedge: suggest
+  statement: The rise of the coronal power enhancement to a peak at 4-5 mHz reflects decreasing reflectivity with frequency; waves below ~4 mHz are substantially reflected in the lower atmosphere, mainly at the steep transition-region Alfven-speed gradient.
+  loc:
+    sec: '4.1'
+    fig: '2'
+    eq: '1'
+    page: '6'
+  quote_sha256: d58a0d7bfb0ab1d0745468400b74357b2505b97070a5845ec0e9f6205dbbb76b
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: partially ionized chromosphere
+    parameters: frequencies above ~10 mHz
+  quantitative: true
+  hedge: suggest
+  statement: The steep decline of coronal power above 10 mHz is largely a signature of Alfvenic wave dissipation in the partially ionized chromosphere via ion-neutral and electron-neutral collisions.
+  loc:
+    sec: '4.1'
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: 92de2ce75589d04d4c541e0eac8c538945fbb274b8ef7920fa07e0df467ffdf5
+- id: C4
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: quiescent corona, open field
+    parameters: narrow peak at 3.54 mHz
+  quantitative: true
+  hedge: possible
+  statement: A narrow peak near 4 mHz can be associated with p-mode mode conversion to Alfvenic waves and contributes about 20% of the power enhancement; mode conversion could still make a significant contribution.
+  loc:
+    sec: 4.2.1, 4.3, 5
+    fig: 2, 4
+    eq: '4'
+    page: 6, 9, 10
+  quote_sha256: 2c4c2180578ce30f7f231d434faff3bd0ce251e34591d2b994ef5fbd24fb6e46
+- id: C5
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: quiescent corona
+    parameters: broad power enhancement around 4 mHz
+  quantitative: true
+  hedge: assert
+  statement: The broad coronal power enhancement is not primarily due to p-mode mode conversion, contrary to earlier interpretations; it is dominated by photospheric-driven waves.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 76f1cde103127dc6786e5e3b52d84525818f26b3df2eb6cf6917c9b6b05e4c25
+- id: C6
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: interchange_reconnection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: network boundaries; spicules and chromospheric/coronal jets
+    parameters: peak at ~6.38 mHz; estimated 5-20 mHz for loop lengths 1.5-8 Mm, B ~20 G
+  quantitative: true
+  hedge: speculate
+  statement: A second narrow peak near 6 mHz (about 15% of the enhancement) has an unknown source, possibly Alfvenic waves excited with spicules/jets, e.g., interchange reconnection between internetwork chromospheric loops and network field.
+  loc:
+    sec: 4.2.2, 4.3
+    fig: 3, 4
+    eq: ''
+    page: 7-9
+  quote_sha256: df38a3833e6de86d0b55db80ac292e061ae87df51012597e90a6ecb3fecff8f7
+- id: C7
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    - '4'
+    region: corona and slow/fast solar wind
+    parameters: reconnection-driven share <20% of coronal wave energy
+  quantitative: true
+  hedge: suggest
+  statement: Reconnection/jet-driven Alfvenic […] recently suggested, providing less than 20% of coronal wave energy; jets may still inject mass and non-electromagnetic energy.
+  loc:
+    sec: Abstract, 5
+    fig: '4'
+    eq: ''
+    page: 1, 10
+  quote_sha256: 0f7abbe47f393f9a4a103b297689f7b0c315c999d89ab3726ae7e5bbd04d3904
+- id: C8
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: open field / solar wind source
+    parameters: coronal perpendicular correlation length ~8 Mm; switchback scales 7-13 Mm
+  quantitative: true
+  hedge: suggest
+  statement: Granulation as the dominant source is consistent with coronal perpendicular correlation lengths (~8 Mm, mapping to ~1.2 Mm at the photosphere) and with the perpendicular scales of switchbacks mapped back to the Sun.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 5828ce2e09036ec8c126ac900a496f69e2b09821ba51a6a2a1bf1a9a2062aef3
+evidence:
+- id: E1
+  kind: observation
+  statement: Coronal Doppler velocity power spectrum from an infrared coronal line in an open field region at 0.1 Rsun above the limb, resolved to frequencies above 10 mHz; consists of a power law, white noise and a broad enhancement with two narrow peaks at ~4 and ~6 mHz.
+  uncertainty: Calculated uncertainties appear larger than variability between sequential estimates, possibly overestimated.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: 3-4
+  quote_sha256: b215f247be301282851e12b4d0eceae07a9e84ee8e1c41b56ddaf167f5b8c20f
+- id: E2
+  kind: observation
+  statement: Doppler velocity fluctuations show no correlation with intensity and include kink and torsional modes, so they are dominated by incompressible Alfvenic fluctuations.
+  uncertainty: Based on prior analysis of the same data set; not re-derived here.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 7a2dc2b3c2b78a7543b8482a1519a375b563563dea2290ad226c12a1ac2dae0b
+- id: E3
+  kind: analysis
+  statement: Bayesian fit of a model (power law + noise + photospheric spectrum times transmission profile + two Gaussians) describes the data well; the photospheric-driven component reproduces the shape of the broad enhancement.
+  uncertainty: 94% highest density interval; model well constrained especially at high frequency; largest uncertainty around the two narrow peaks.
+  loc:
+    sec: 4, 4.1
+    fig: 1, 2
+    eq: '5'
+    page: 5-6
+  quote_sha256: d1790f0cae3b80f0143204bf5ad6deebe7083d6fd8844271ad72ac2d937405f0
+- id: E4
+  kind: analysis
+  statement: Fitted photospheric field strength is 1327 +/- 90 G, close to mean magnetic bright point field strengths (1250-1350 G).
+  uncertainty: 94% HDI 1180-1490 G.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 1475b25a29d29537db05a70177a9c4876a9202fd6562a98fe19be9ade9c79ff3
+- id: E5
+  kind: analysis
+  statement: Narrow peaks centered at 3.54 and 6.38 mHz; both judged genuine because 99% credible intervals of amplitudes exclude zero.
+  uncertainty: 3.54 +0.60/-0.62 mHz and 6.38 +0.48/-0.53 mHz; tails of the first amplitude posterior sensitive to prior.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: '4'
+    page: 6-7
+  quote_sha256: f6c4f900de86987e732abba16d370da96daef36d6c5ca33d66703a6d25895353
+- id: E6
+  kind: analysis
+  statement: A coarse estimate of p-mode power filtered by a mode-conversion transmission profile from a sunspot simulation peaks at 4 mHz, consistent with the observed narrow peak.
+  uncertainty: Simulation is of a sunspot, linear, without partial ionisation or diffusivity; crude estimate.
+  loc:
+    sec: 4.2.1
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: 43e80ada427e566af2e0ef02add5e43741fd1f8587278bd263b4d9c1dd0161dc
+- id: E7
+  kind: analysis
+  statement: 'Posterior fractions of the power enhancement: photospheric-driven 65 +/- 9%, ~4 mHz peak 20 +/- 9%, ~6 mHz peak 15 +/- 5%.'
+  uncertainty: Posterior mean and standard deviation; p-mode and unknown contributions poorly constrained.
+  loc:
+    sec: '4.3'
+    fig: '4'
+    eq: ''
+    page: '9'
+  quote_sha256: e4c13f051a65dc0b15b7b6addd47b3206585c493e1584a8fd1146867c261bbb9
+- id: E8
+  kind: theory
+  statement: Order-of-magnitude estimate of the scaling factor between photospheric and coronal Doppler power (~3090) agrees with the fitted scaling parameter (mean 3243).
+  uncertainty: Many assumptions (densities, coronal field 5 G, amplification <=1.5, line-of-sight correction ~3600).
+  loc:
+    sec: Appendix B
+    fig: ''
+    eq: '21'
+    page: '15'
+  quote_sha256: f558c317466c6a8a7b53fa6141c422cfa0972c38cd8bb186f0cab2790df416a7
+premises:
+- id: P1
+  statement: A model of Alfven waves propagating through a partially ionized lower atmosphere gives a frequency-dependent transmission profile of energy flux, peaking at 1-10 mHz depending on photospheric field, with two orders of magnitude overall reduction.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: '1'
+    page: '2'
+  quote_sha256: 39b4d135071aa277298aeafbdc5846f6ae5b05011947d9ca6a0fcc81d7692214
+- id: P2
+  statement: Partial ionization efficiently damps high-frequency Alfvenic waves; Ohmic diffusion (enhanced by electron-neutral collisions) matters in the lower chromosphere and ion-neutral damping in the mid/upper chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 512abde6c938b1fd5fbf968ba0435be68954d7e6df2970f22762c0b5f015a30a
+- id: P3
+  statement: Steep Alfven-speed gradients at the transition region form a substantial barrier for low-frequency waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b11dce819a16dd0b08c4ef6d6e83c1193c103152201ba22b4736efd24bcdf0b4
+- id: P4
+  statement: Photospheric spectrum of horizontal motions of magnetic bright points, described by a generalized Lorentzian auto-correlation function, normalized to rms velocity 1 km/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: 3, 6
+    page: 4-5
+  quote_sha256: b305311b2ffe9ba8edee586d5674595ad8556cf3e1a61bc7e9f1c9455684a386
+- id: P5
+  statement: Slow and fast magnetoacoustic modes are likely not responsible for coronal heating because they dissipate in the lower atmosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 6b78d830a572911ba195e50546cc3af561184f89d7c30b9380852d500218a597
+- id: P6
+  statement: Coronal Alfvenic waves are ubiquitous and their energy flux appears comparable to that needed for the quiet corona and solar wind (~200 W m^-2).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 141ee1dbc9973be09ce68c6e176d4ea476c6dba617e4f3c9fa7f78b7ad8879b6
+- id: P7
+  statement: Linear fast-to-Alfven mode conversion of p-modes, with acoustic cut-off filtering below the equipartition layer, alters the p-mode spectrum reaching the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: 4.2.1
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 2a69c92a6d146ae1b08f0102a5a93ef84e7498efba9247c4854c832caef9f55c
+- id: P8
+  statement: Chromospheric spicule/fibril Alfvenic waves typically have frequencies of 5-8 mHz (range ~4-30 mHz).
+  source: external
+  card_ref: null
+  loc:
+    sec: 4.2.2
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: eb551761e0b8c7c2772a9f6f3f80fdc395ba21aedcc88c506403154dbd6aba9b
+assumptions:
+- id: A1
+  statement: The coronal spectrum is a sum of a power law (stochastic), white noise, a photospheric-driven component and two empirical Gaussian peaks, i.e., three distinct sources make up the enhancement.
+  loc:
+    sec: 3.1, 4.3
+    fig: ''
+    eq: '5'
+    page: 4, 9
+  quote_sha256: 74ad6e6ba7eb8ed070605740bed3b6b0899106b139b70d3bedb8f7254e1e38da
+- id: A2
+  statement: The transmission profile derived for torsional waves in an isolated network flux tube applies to the observed Alfvenic (kink and torsional) waves.
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: bed4b02103538a0ae15b4b5456503ce3776a002ae78591aa19b99b186f65d1bf
+- id: A3
+  statement: Coronal velocity power is proportional to energy flux via the Poynting flux relation, with a free scaling parameter absorbing density, group speed and line-of-sight effects.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: '2'
+    page: 4-5
+  quote_sha256: f7abe401478715e41b5a740f512202d1a184647914e783e9d49b8e505183b8c5
+- id: A4
+  statement: Little wave damping occurs between the coronal base and the measurement height in the open field region.
+  loc:
+    sec: Appendix B
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: d8e758ea6363a7961ff7591191cd82da07ca045e2bffdc64b7fc2cf0dd433526
+- id: A5
+  statement: Estimate of wave frequencies from interchange reconnection assumes wavelengths equal to chromospheric loop lengths (1.5-8 Mm), density from a semi-empirical model at 1500 km and B ~20 G.
+  loc:
+    sec: 4.2.2
+    fig: '3'
+    eq: ''
+    page: '8'
+  quote_sha256: 6f2fe17cc138749dba0945b48eab867193373565f0a07b95e43cb25162deb319
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - P1
+  - P4
+  - A1
+  - A2
+  - A3
+  to: C1
+  note: Photospheric bright-point spectrum times transmission profile reproduces the broad enhancement, with a plausible fitted photospheric field; dominant share from posterior fractions.
+- from:
+  - E7
+  - A1
+  to: C1
+  note: 65% share of the enhancement taken as share of energy flux.
+- from:
+  - E3
+  - P1
+  - P3
+  to: C2
+  note: Low-frequency rise of the enhancement interpreted via reflection physics in the transmission model.
+- from:
+  - E3
+  - P1
+  - P2
+  to: C3
+  note: High-frequency fall-off interpreted via partial-ionization damping in the transmission model.
+- from:
+  - E5
+  - E6
+  - E7
+  - P7
+  to: C4
+  note: 4 mHz peak consistent with a coarse p-mode conversion estimate; ~20% share.
+- from:
+  - E3
+  - E7
+  to: C5
+  note: Broad enhancement accounted for by photospheric driving, so p-mode conversion is not the primary cause.
+- from:
+  - E5
+  - E7
+  - P8
+  - A5
+  to: C6
+  note: 6 mHz peak matches spicule wave frequencies and estimated interchange-reconnection wave frequencies.
+- from:
+  - E7
+  - C6
+  to: C7
+  note: Reconnection-related share bounded by the minor peaks (<20%).
+- from:
+  - C1
+  to: C8
+  note: Correlation lengths and switchback scales cited as consistent with granulation scales.
+predictions:
+- id: F1
+  statement: Higher-sensitivity data could reveal an additional peak near ~20 mHz from nonlinear longitudinal-to-transverse mode conversion near the equipartition layer.
+  discriminates:
+  - mode_conversion
+  - interchange_reconnection
+  observable: coronal Alfvenic Doppler power spectrum near 20 mHz
+- id: F2
+  statement: The location of the transmission peak depends on photospheric field strength (dissipation weaker, reflection stronger for stronger fields).
+  discriminates:
+  - ion_neutral_damping
+  - wave_reflection
+  observable: frequency of coronal power peak vs underlying photospheric field strength
+- id: F3
+  statement: If reconnection-driven waves lie above 6 mHz, their power is significantly below the low-frequency contribution.
+  discriminates:
+  - magnetic_reconnection
+  - wave_excitation
+  observable: high- vs low-frequency coronal velocity power
+diagnostics:
+- id: D1
+  quantity: coronal Doppler velocity power spectrum shape (Alfvenic)
+  result: broad enhancement peaking at 4-5 mHz with steep decline above 10 mHz, plus narrow peaks at 3.54 and 6.38 mHz
+  discriminates:
+  - wave_excitation
+  - mode_conversion
+  - wave_reflection
+  - ion_neutral_damping
+  - interchange_reconnection
+  loc:
+    sec: '4'
+    fig: 1, 2
+    eq: '5'
+    page: 5-6
+  quote_sha256: 9d096fb2f3742738cce4d39af4f7f23c1cbf899b22f6efa40b704cd833726a3b
+- id: D2
+  quantity: Doppler velocity-intensity correlation (compressibility)
+  result: no correlation; fluctuations incompressible / Alfvenic
+  discriminates: []
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: c5bc69ac2ff6fb3a6228e24204cc2e369d5c8530def87b9f97ddebfe6ee17321
+- id: D3
+  quantity: coronal perpendicular correlation length
+  result: ~8 Mm in corona, ~1.2 Mm when traced to photosphere, consistent with granule scales
+  discriminates:
+  - wave_excitation
+  - magnetic_reconnection
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: d1c3711ef87fa681ce4122577fab20bcf55da65dd4c5af747071c5f09ee4ac4a
+limitations:
+- by: author
+  statement: The transmission model omits mode coupling between slow, fast and Alfven modes, so sources and sinks of Alfvenic waves are missed.
+- by: author
+  statement: The magnetic field model is an isolated flux tube without nulls or fans or complex network structure.
+- by: author
+  statement: The transmission profile does not capture all features of the coronal spectrum; p-mode and unknown-source contributions are poorly constrained.
+- by: author
+  statement: The p-mode conversion estimate uses a linear sunspot simulation without partial ionisation.
+- by: author
+  statement: Poynting flux relation may not strictly apply in the corona if it consists of discrete flux tubes; Doppler power underestimates true amplitudes.
+- by: author
+  statement: Picture likely relevant to quiescent regions, possibly not to active regions.
+- by: extractor
+  statement: Single observation date and single open-field region at one height; energy-flux shares inferred from velocity power rather than measured flux.
+missing:
+- field: heating rate / dissipated energy in corona
+  reason: not_stated
+overflow: []

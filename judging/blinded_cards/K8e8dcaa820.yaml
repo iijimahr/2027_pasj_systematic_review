@@ -1,0 +1,254 @@
+blind_id: K8e8dcaa820
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@subsurface
+    arrow: wave_excitation
+    to: slow_wave@photosphere
+  - from: slow_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@transition_region
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: whole off-limb corona (quiet Sun, coronal holes, active regions), 2005-2015
+    parameters: power enhancement centred at 4.0 +/- 0.1 mHz
+  quantitative: true
+  hedge: suggest
+  statement: The ubiquitous ~4 mHz enhancement in coronal transverse-velocity spectra implies that internal acoustic oscillations, via mode conversion, contribute significantly to exciting coronal Alfvenic waves and provide a basal Poynting flux.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: entire corona
+    parameters: enhancement present in >95% of spectra; magnitude varies 10-15% over cycle
+  quantitative: true
+  hedge: assert
+  statement: Alfvenic waves are present throughout the entire corona, and their oscillatory component's properties vary little over the solar cycle.
+- id: C3
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: lower solar atmosphere
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: 'Excitation of coronal Alfvenic modes at the transition region via mode coupling from acoustic waves circumvents problems of photospheric excitation: low ionisation, ion-neutral damping, ponderomotive coupling losses and transition-region reflection.'
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: quiescent Sun and coronal holes
+    parameters: observed flux 50-80 W m^-2 vs losses 100-200 W m^-2
+  quantitative: true
+  hedge: possible
+  statement: Observed Alfvenic energy flux (50-80 W m^-2) is below coronal radiative losses, but if nonthermal line widths measure total Alfvenic amplitudes the energy requirement outside active regions may easily be met.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: open/quiescent vs active regions
+    parameters: spectral index ~ -1 in open regions, < -1.5 in active regions; 0.1-10 mHz
+  quantitative: true
+  hedge: possible
+  statement: Power-law indices near -1 in open and quiescent regions suggest only energy-containing scales are observed, while ~25% of spectra with indices steeper than -3/2, mostly in active regions, could indicate turbulent cascades at observable frequencies.
+- id: C6
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    region: photosphere
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Alfvenic wave models of heating and wind acceleration that rely solely on horizontal convective motions neglect an additional energy contribution from acoustic-mode conversion.
+evidence:
+- id: E1
+  kind: observation
+  statement: Coronagraph infrared Doppler velocity time series (2005-2015) give power spectra with a power law plus enhancement near 4 mHz in >95% of 305 region-averaged spectra; centre 4.0 +/- 0.1 mHz (s.d. 1 mHz), width ~0.12 decades.
+  uncertainty: Standard errors from bootstrap; small yearly samples; 4.46 arcsec sampling under-resolves amplitudes.
+- id: E2
+  kind: observation
+  statement: Automated detection of transverse oscillations in EUV images gives bivariate frequency-amplitude distribution and a PSD with parabolic profile peaking at 3-4 mHz, whose spectral index above 4 mHz agrees with the coronagraph PSD.
+  uncertainty: Resolution may exclude high-frequency small-displacement waves; peaks above parabola not significant; low-frequency (<0.8 mHz) power possibly underestimated.
+- id: E3
+  kind: observation
+  statement: Globally averaged spectra show the 4 mHz enhancement at all dates with magnitude varying only 10-15%; at its peak the extra power is comparable to the stochastic power-law contribution.
+  uncertainty: Four to several dates across one cycle.
+- id: E4
+  kind: observation
+  statement: 'Power-law index decreases with magnetic complexity: about -1 in open-field regions, steeper than -1.5 in active regions; ~25% of spectra have index < -3/2.'
+  uncertainty: Frequency range limited; index distribution broad, possibly bimodal.
+- id: E5
+  kind: analysis
+  statement: Order-of-magnitude Alfvenic energy flux from imaging amplitudes in quiescent regions and coronal holes is 50-80 W m^-2 (filling factor 0.5, amplitude times sqrt 2).
+  uncertainty: Filling factor unknown; densities from literature; only resolved motions.
+- id: E6
+  kind: analysis
+  statement: 'Model comparison (AIC) with Monte Carlo tests: correct identification of enhanced-spectrum model ~95%, pure power law ~70%; observed preference rate implies all spectra contain the enhancement.'
+  uncertainty: 5000 Monte Carlo runs.
+- id: E7
+  kind: analysis
+  statement: Only 1-7% of ~3000 W m^-2 magneto-acoustic flux at 400 km needs conversion to supply the observed Alfvenic waves, versus up to 30% conversion in theory.
+  uncertainty: Assumes waves at 400 km have not crossed equipartition layer.
+premises:
+- id: P1
+  statement: Wave models show coronal Alfvenic modes can be excited at the transition region by double mode conversion of acoustic modes leaking through magneto-acoustic portals.
+  source: external
+- id: P2
+  statement: The ~4 mHz power enhancement is considered the signature of Alfvenic waves generated by acoustic modes.
+  source: external
+- id: P3
+  statement: Photospheric excitation faces low ionisation, ion-neutral damping, ponderomotive coupling to slow waves in the chromosphere, and transition-region reflection.
+  source: external
+- id: P4
+  statement: Observed transverse amplitudes are smaller than those inferred from nonthermal line widths, hinting at unresolved Alfvenic modes.
+  source: external
+- id: P5
+  statement: Fast-wind Alfvenic spectra break from index ~-1 to inertial scales near 5 mHz at 0.3 AU; strong-field MHD turbulence inertial range expected ~-3/2.
+  source: external
+- id: P6
+  statement: Coronal radiative losses are 100-200 W m^-2; magneto-acoustic flux ~3000 W m^-2 at 400 km; up to 30% of acoustic energy convertible to Alfvenic modes.
+  source: external
+assumptions:
+- id: A1
+  statement: Time series within each 5-degree coronal sector are realisations of the same process.
+- id: A2
+  statement: Observed transverse displacements are treated as Alfvenic (incompressible, tension-restored) hybrid kink/Alfven modes.
+- id: A3
+  statement: Wave polarisation uniformly distributed so true amplitude is sqrt 2 times observed; filling factor 0.5.
+- id: A4
+  statement: Enhanced power in coronagraph spectra arises from the same oscillatory motions resolved in EUV images.
+reasoning:
+- from:
+  - E1
+  - E3
+  - E6
+  - P1
+  - P2
+  - A4
+  to: C1
+  note: Ubiquitous, cycle-invariant enhancement at p-mode frequency comparable to stochastic power taken as basal acoustic-mode source.
+- from:
+  - E1
+  - E2
+  - E3
+  - A1
+  - A2
+  to: C2
+  note: Enhancement found in >95% of spectra across dates.
+- from:
+  - P3
+  - P1
+  - E1
+  to: C3
+  note: Transition-region conversion avoids lower-atmosphere obstacles; broad spectrum observed anyway.
+- from:
+  - E5
+  - P4
+  - P6
+  - A3
+  to: C4
+  note: Observed flux below losses, but unresolved modes may supply the rest.
+- from:
+  - E4
+  - P5
+  to: C5
+  note: Index comparison to turbulence expectations and solar-wind break.
+- from:
+  - C1
+  - E7
+  to: C6
+  note: Acoustic contribution additional to convective buffeting assumed by models.
+predictions:
+- id: F1
+  statement: If acoustic modes excite coronal Alfvenic waves, their signature should be spatially ubiquitous and persist through the solar cycle.
+  discriminates:
+  - mode_conversion
+  - wave_excitation
+  observable: presence and stability of ~4 mHz enhancement in coronal Doppler spectra
+- id: F2
+  statement: Onset of inertial-range turbulent scales in the low corona expected at frequencies higher than currently observable in open/quiescent regions.
+  discriminates:
+  - turbulent_cascade
+  observable: spectral break in coronal velocity PSD
+- id: F3
+  statement: Acoustic modes in other cool magnetised stars may energise their coronae.
+  discriminates:
+  - mode_conversion
+  observable: stellar coronae/wind properties
+diagnostics:
+- id: D1
+  quantity: velocity power spectral density peak frequency
+  result: enhancement at 4.0 +/- 0.1 mHz, matches p-mode frequency, little cycle variation
+  discriminates:
+  - mode_conversion
+  - wave_excitation
+- id: D2
+  quantity: power-law spectral index of Doppler velocity
+  result: ~-1 open, < -1.5 active regions
+  discriminates:
+  - turbulent_cascade
+- id: D3
+  quantity: nonthermal line width vs resolved transverse amplitude
+  result: line widths imply larger amplitudes than resolved motions (from prior work)
+  discriminates:
+  - turbulent_dissipation
+limitations:
+- by: author
+  statement: Frequency range is short; cannot determine whether coronal Alfvenic waves are scale-free.
+- by: author
+  statement: Imaging resolution may exclude high-frequency small-amplitude waves; authors argue consistency of PSDs rules this out.
+- by: author
+  statement: Coronagraph amplitudes are under-resolved; energy flux estimate depends on unknown filling factor.
+- by: author
+  statement: Yearly sample sizes too small to confirm cycle variations of spectral index.
+- by: extractor
+  statement: No direct observational tracing of the conversion path; acoustic origin inferred from frequency coincidence.
+missing:
+- field: simulation evidence
+  reason: not_stated
+overflow: []

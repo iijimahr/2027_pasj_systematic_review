@@ -1,0 +1,213 @@
+blind_id: Kc6d05f542c
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_cascade
+    to: wave_unspecified@solar_wind
+  - from: wave_unspecified@solar_wind
+    arrow: turbulent_dissipation
+    to: thermal_energy@solar_wind
+  - from: thermal_energy@solar_wind
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: polar coronal hole, fast solar wind, solar minimum
+    parameters: Alfvenic injection 64 km/s at r=1.02 Rsun, Br=2 G, domain to 20 Rsun
+  quantitative: true
+  hedge: assert
+  statement: Alfven-wave injection at the coronal base alone reproduces the fast solar wind (T > 1 MK, ~600 km/s) through compressible MHD turbulence, supporting the wave/turbulence-driven model.
+- id: C2
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: slow_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: fast solar wind
+    parameters: f0 = 1e-3 Hz lowest injected frequency
+  quantitative: true
+  hedge: assert
+  statement: The large density fluctuations in the wind originate from the parametric decay instability of outward Alfven waves, shown by spatial correlation of PDI growth rate and density fluctuation amplitude.
+- id: C3
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_reflection
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_cascade
+    to: wave_unspecified@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: fast solar wind
+    parameters: reflection rate with vs. without density fluctuation
+  quantitative: true
+  hedge: assert
+  statement: PDI-generated density fluctuations enhance the reflection rate of outward Alfven waves by a factor of 10 or more, dominating the reflection that triggers turbulence.
+- id: C4
+  process:
+  - from: slow_wave@solar_wind
+    arrow: shock_dissipation
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: fast solar wind
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Ubiquitous local radial-velocity enhancements are interpreted as […] wind heating.
+- id: C5
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_cascade
+    to: wave_unspecified@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: fast solar wind, r = 6-17 Rsun
+    parameters: ''
+  quantitative: true
+  hedge: suggest
+  statement: The turbulence is imbalanced and anisotropic, with structure well described by incompressible/reduced MHD turbulence; summed spectral indices suggest weak-to-strong transition with distance.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Quasi-steady 3D compressible MHD wind: maximum temperature exceeds 1e6 K and terminal radial velocity approaches 600 km/s.'
+  uncertainty: single run; no error estimates given
+- id: E2
+  kind: simulation
+  statement: 'Elsasser perpendicular spectra: outward component flatter than inward (indices about -1.2 vs -2.3 at 6.46 Rsun; -1.4 vs -1.8 at 17.3 Rsun), both approaching -5/3 with distance.'
+  uncertainty: power-law fit in inertial range 2 <= k L/2pi <= 20; only qualitative agreement with theory
+- id: E3
+  kind: simulation
+  statement: Second-order structure functions at 10 Rsun show field-aligned structures, with the minor (inward) component more anisotropic than the major one.
+  uncertainty: assumes isotropy in the perpendicular plane
+- id: E4
+  kind: simulation
+  statement: Fractional density fluctuation is turbulent and discontinuous, locally as large as the mean density; its radial profile correlates with PDI growth rate.
+  uncertainty: correlation shown visually; growth rate from analytic formula
+- id: E5
+  kind: analysis
+  statement: Reflection rate computed with local fluctuations exceeds that computed from averaged background by a factor of 10 or more.
+  uncertainty: two averaging procedures used as proxy for with/without density fluctuation
+- id: E6
+  kind: simulation
+  statement: Inward Elsasser variable shows much finer transverse structure than the outward one, especially at 4-10 Rsun, while outward stays coherent.
+  uncertainty: qualitative from snapshots
+premises:
+- id: P1
+  statement: '[…].'
+  source: external
+- id: P2
+  statement: Density fluctuations are observed to be large near the Sun (1-10 Rsun).
+  source: external
+- id: P3
+  statement: Reduced MHD models cannot account for solar wind heating without density fluctuations.
+  source: external
+- id: P4
+  statement: In reduced MHD, nonlinear interaction requires counter-propagating Alfven waves; the cascade time of one Elsasser field is set by the other.
+  source: general
+- id: P5
+  statement: Observed coronal non-thermal velocity of about 32 km/s sets the injected wave amplitude.
+  source: external
+- id: P6
+  statement: PDI growth rate in an accelerating, expanding wind is reduced by acceleration and expansion terms.
+  source: external
+assumptions:
+- id: A1
+  statement: Ideal MHD with gravity and thermal conduction; no radiative cooling, chromosphere and transition region not solved (inner boundary at coronal base 1.02 Rsun).
+- id: A2
+  statement: Conductive flux strongly quenched beyond 5 Rsun (much stronger than observed) and reduced horizontally, for numerical reasons.
+- id: A3
+  statement: Fixed boundary density, temperature (6e5 K) and Br = 2 G at the base; radial mean field; mass loss rate set by inner boundary.
+- id: A4
+  statement: Injected upward Elsasser fluctuations with f^-1 spectrum over 1-10 mHz and horizontal scale fixed to the 20 Mm domain width.
+- id: A5
+  statement: Narrow-angle spherical approximation symmetrizing theta and phi near the equatorial plane of the coordinate system.
+reasoning:
+- from:
+  - E1
+  - A1
+  - A3
+  - A4
+  to: C1
+  note: Wind heated and accelerated with only Alfvenic injection at base, so wave/turbulence driving suffices.
+- from:
+  - E4
+  - P6
+  to: C2
+  note: Spatial correlation of computed PDI growth rate and density fluctuation amplitude identifies PDI as the source.
+- from:
+  - E5
+  - E4
+  - P3
+  to: C3
+  note: Comparing reflection rates with/without fluctuations shows density fluctuations dominate reflection, which supplies inward waves needed for cascade (P4).
+- from:
+  - E1
+  to: C4
+  note: Velocity enhancements identified as slow-mode waves by analogy with previous 1D simulations.
+- from:
+  - E2
+  - E3
+  - E6
+  - P4
+  to: C5
+  note: Spectral imbalance and anisotropy compared with incompressible turbulence theories.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: Elsasser spectral indices (imbalance) vs radius
+  result: outward flatter than inward; both approach -5/3 with distance
+  discriminates:
+  - turbulent_cascade
+- id: D2
+  quantity: fractional density fluctuation
+  result: locally comparable to mean density, correlated with PDI growth rate
+  discriminates:
+  - parametric_decay_instability
+  - wave_reflection
+limitations:
+- by: author
+  statement: Thermal conduction quenching is much stronger than observed; future runs with full Spitzer-Harm conduction planned.
+- by: author
+  statement: Chromosphere and transition region not included; mass loss rate controlled by inner boundary condition.
+- by: author
+  statement: Agreement of spectra with turbulence theories is only qualitative.
+- by: extractor
+  statement: No quantitative energy budget separating shock heating from turbulent dissipation is given; heating mechanism partition is not quantified.
+- by: extractor
+  statement: Single small horizontal domain (20 Mm at base) and single parameter set.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

@@ -1,0 +1,473 @@
+schema_version: '0.2'
+card_id: 2013ApJ...767..125C
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - '4'
+    region: quiet-Sun open flux tubes feeding low-latitude slow wind
+    parameters: non-potential field enhancement T2 0-1.5 MK
+  quantitative: true
+  hedge: assert
+  statement: Because turbulent heating rate is close to linear in field strength, stronger low-coronal field deposits more heat at the coronal base, raising base pressure and mass loss rate and producing a hotter, denser, slower wind.
+  loc:
+    sec: '4'
+    fig: 7, 10
+    eq: ''
+    page: 7, 9
+  quote_sha256: dac93ee8d90d4b14b702766d21bf54791fca7c00407082e52f5d362073334a2d
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open flux tubes with weak coronal heating
+    parameters: smallest T2 values
+  quantitative: true
+  hedge: assert
+  statement: When coronal heating is weak, the wind is driven mainly by wave pressure rather than gas pressure, giving a fast, low-density wind; such cases (T2 below ~0.25 MK) are ruled out as unrealistic.
+  loc:
+    sec: '4'
+    fig: 7, 8
+    eq: ''
+    page: 7-8
+  quote_sha256: 3052b021cddf97623149946d2d687d0fea4a7b7d68b550fe0be47e89acfdf56b
+- id: C3
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    - 3b
+    - '4'
+    region: 289 quiet-Sun open flux tubes in the ecliptic
+    parameters: T2 = 0, 0.2, 0.5 MK
+  quantitative: true
+  hedge: suggest
+  statement: Wave/turbulence-driven wind models along empirically constrained flux tubes reproduce an empirical anticorrelation between wind speed and expansion factor, agreeing remarkably well at 20 Rsun, and the speed-density anticorrelation agrees with in situ data.
+  loc:
+    sec: '4'
+    fig: 8, 9
+    eq: '2'
+    page: '8'
+  quote_sha256: e4c64d3a524c65f11c62ebd7c48ceba31c11496aefbb9dd82d2cb6acdaa15809
+- id: C4
+  process:
+  - from: solar_wind_bulk_ke@solar_wind
+    arrow: compressional_heating
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '4'
+    region: ecliptic plane, 20 Rsun to 1 AU
+    parameters: time-steady 2D corotating MHD
+  quantitative: true
+  hedge: suggest
+  statement: Corotating stream interactions smear out most of the smallest-scale flux-tube variability, making it difficult for individual granular or supergranular flux tubes to survive to 1 AU.
+  loc:
+    sec: '5'
+    fig: 12, 14
+    eq: ''
+    page: 10-12
+  quote_sha256: 635089737c501118ba716404c3cf11c13843bfbe65024046d5d4bdfa3eb993cf
+- id: C5
+  process:
+  - from: solar_wind_bulk_ke@solar_wind
+    arrow: compressional_heating
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '4'
+    region: low-latitude slow wind at 1 AU
+    parameters: low-frequency magnetic magnitude fluctuations
+  quantitative: true
+  hedge: speculate
+  statement: '[…] longitudinal interaction and evolution of coronal flux tubes.'
+  loc:
+    sec: '6'
+    fig: 15, 17
+    eq: ''
+    page: 13-14
+  quote_sha256: aa459fc69cf01e9a43dfee25d6848c8dc61f63b90c65ed8a48352b7e019d4aef
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '4'
+    region: solar wind at 1 AU
+    parameters: f^-1 range of component spectrum
+  quantitative: true
+  hedge: possible
+  statement: The observed f^-1 component fluctuation spectrum has much more power than the static flux-tube models; if it is of coronal origin it more likely represents propagating waves than passive survival of coronal flux tubes.
+  loc:
+    sec: '6'
+    fig: '17'
+    eq: ''
+    page: 14-15
+  quote_sha256: a56e23bb1359c8d95aa408e10630cffbd5fff33b2843c200e7acc1d3d3db3d5c
+- id: C7
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  - from: thermal_energy@transition_region
+    arrow: radiative_cooling
+    to: radiation@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere / transition region of model flux tubes
+    parameters: T2 = 0.5 MK
+  quantitative: true
+  hedge: possible
+  statement: Strong wave pressure in the upper chromosphere enlarges the scale height so the density reaches the radiative-instability critical value higher; models bifurcate into low and high transition-region groups, a possibly bistable situation.
+  loc:
+    sec: '4'
+    fig: '10'
+    eq: ''
+    page: '9'
+  quote_sha256: 43bc558f260690a386480a5f08d124cde659a2aba0218f42b9e29e0bfde3d04b
+evidence:
+- id: E1
+  kind: analysis
+  statement: High-resolution potential-field extrapolation traced 8727 open field lines from the ecliptic to a quiet-Sun region; neighboring footpoint separations span 5.2 km to 249,000 km (median 40 km, 75% below 100 km); expansion factor varies intermittently with longitude.
+  uncertainty: Magnetogram pixel ~820 km, so field lines oversample the data; single snapshot.
+  loc:
+    sec: '2'
+    fig: 1, 4
+    eq: ''
+    page: '3'
+  quote_sha256: e0d767a08aaee7cca2b675795888f23138f1d6e63a834c3efb5827f8af33c2b4
+- id: E2
+  kind: simulation
+  statement: 'Mean-field 1D models with T2 from 0 to 1.5 MK (61 models, 52 converged): increasing T2 lowers 1 AU speed and raises density, mostly between 0 and 0.5 MK; higher peak coronal temperature corresponds to smaller 1 AU wave amplitude.'
+  uncertainty: 9 models with T2 > 0.9 MK did not converge; energy conservation within 5%.
+  loc:
+    sec: '4'
+    fig: '7'
+    eq: ''
+    page: '7'
+  quote_sha256: 63d6cce72dd7d710833f3560dd1d0133cfb5eac83c84582e128bc575a788d1cc
+- id: E3
+  kind: simulation
+  statement: For T2 below ~0.25 MK peak coronal temperature stays below 1 MK and 1 AU wave amplitude is too high; with T2 > 1-1.5 MK unrealistic, leaving 0.25-0.75 MK. T2 = 0.5 MK gives 1 AU speeds 448-853 km/s; T2 = 0 gives too fast, low-density wind.
+  uncertainty: Speeds a bit higher than observed range.
+  loc:
+    sec: '4'
+    fig: 7, 8
+    eq: ''
+    page: 7-8
+  quote_sha256: 18ef179d7b88adf2ac3ca203fb107178a53295ba708c64f7482371807457cd13
+- id: E4
+  kind: simulation
+  statement: Model speeds vs expansion factor scatter around an empirical-type relation, with speeds at 20 Rsun (about 75% of terminal) agreeing remarkably well; speed-density anticorrelation at 1 AU compares well with about 4700 hourly in situ points.
+  uncertainty: Substantial scatter; models do not reach lowest speeds/highest densities observed.
+  loc:
+    sec: '4'
+    fig: '9'
+    eq: '2'
+    page: '8'
+  quote_sha256: 46eeafe63c9b1e4012817c21fb5c384a5559538684d680e21e4f1e761ca6c156
+- id: E5
+  kind: simulation
+  statement: 'Of 289 models at T2 = 0.5 MK, transition region heights bifurcate: 162 at or below 0.008 Rsun and 127 at or above 0.012 Rsun; the latter have higher peak temperatures (>= 1.3 MK) and lower speeds (<= 600 km/s).'
+  uncertainty: Steady-state models; bistability not tested time-dependently.
+  loc:
+    sec: '4'
+    fig: '10'
+    eq: ''
+    page: '9'
+  quote_sha256: 98f3cd4108d5e42865c93e6ff2f786f810265f7225d4bc907cbc8ce58e989366
+- id: E6
+  kind: simulation
+  statement: '2D corotating MHD from 20 Rsun to 1 AU: narrowest velocity peaks are rapidly smeared; total fluctuation energy density 2-3 times background magnetic energy density vs measured 3-5; models have mostly kinetic fluctuation energy, inconsistent with linear waves and pressure-balance structures.'
+  uncertainty: True solution assumed between low- and high-diffusion models; 1 AU mean speed depends on inner radius but mass flux and Br vary < 1%.
+  loc:
+    sec: 5, 6
+    fig: 12, 13
+    eq: '14'
+    page: 10-13
+  quote_sha256: b9e62f7172deb3a3e9482b746edc6f66a6f53893fa1ecb9dd593cb7f6504695f
+- id: E7
+  kind: simulation
+  statement: Modeled magnetic component variance nearly equals magnitude variance (within 5%), whereas observations show ratio ~10; low-diffusion magnitude spectrum agrees quite well with measured magnitude spectrum, but modeled component spectrum has much less f^-1 power than measured.
+  uncertainty: Spectra very noisy; 9-point smoothing; only 80 degrees resolved.
+  loc:
+    sec: '6'
+    fig: 15, 17
+    eq: ''
+    page: 13-14
+  quote_sha256: bb359224fe8a42e224b4a98edbbf3f4342adf21d93d4a0fc6fa44b1e4f375b69
+- id: E8
+  kind: analysis
+  statement: Relative rms variability of field strength across flux tubes (~0.84 in photosphere to ~0.27 at source surface, unmodified) is similar to the rms Alfvenic fluctuation ratio in the low corona, suggesting static and wave variations are of comparable importance there.
+  uncertainty: Described by the paper as an apples-to-oranges comparison.
+  loc:
+    sec: '3'
+    fig: '6'
+    eq: ''
+    page: '6'
+  quote_sha256: 383064955aeb368c800c1ff973e92259333082233790387fae0b9501039dec67
+premises:
+- id: P1
+  statement: 'Two broad explanations for coronal heating and wind acceleration are debated: wave/turbulence dissipation along open flux tubes, and mass and energy injection from closed fields by reconnection.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 3adfebd9123a7d4ab2a31b0424122129ebc8da9c07368ad7e048dfcdcf269f37
+- id: P2
+  statement: There is an empirical anticorrelation between wind speed and flux-tube expansion factor, whose calibration depends on magnetogram resolution and extrapolation method.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: '3'
+    eq: '2'
+    page: 3-4
+  quote_sha256: fbe50497b3aa9fc4731ba504ba2f5f556ce953126bce1860a01711aa365de408
+- id: P3
+  statement: Photospheric open-field footpoints are fragmented into thin kG flux tubes in intergranular lanes whose horizontal motions constrain the upward Alfven wave energy flux.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 1f032b7726bea602dff80bcb5613c93ed324e295f0cbd3b1fba07028ded29953
+- id: P4
+  statement: Turbulent heating rate is nearly linear in background field strength in upper chromosphere and low corona, exactly so when thin-tube scaling and wave action conservation hold.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 5affda677bdf72dbe067849f729d298c5e8c399dd452b61cd5b039d2e668b2ae
+- id: P5
+  statement: Increased base heating raises coronal base pressure and mass loss rate.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 89d51521776307cbd2afaa650f0590da720233974bf2bf7a58fc0b38bdfe2134
+- id: P6
+  statement: Magnetic flux recycling times in photosphere and corona are 1-10 hours.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 3449d631ee0173c495888ddb72827daa019f457b1dfefdc8341cc8d77183080b
+- id: P7
+  statement: Measured MHD turbulence energy density at 1 AU is about 3-5 times background magnetic energy density, and component variance exceeds magnitude variance by about 10 in slow wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: '15'
+    eq: ''
+    page: '13'
+  quote_sha256: 4bfd3d94e5e4aafc135f59336eebef3cfaec89f32dea8e4555d8acb2cb23d3c7
+assumptions:
+- id: A1
+  statement: Current-free potential field with source surface at 2.46 Rsun from a single magnetogram snapshot represents the open-field geometry.
+  loc:
+    sec: '2'
+    page: 2, 4
+  quote_sha256: ff57674f20481c9e98221c419595f8bd448d3ed073869f02d92c38bef6df2c76
+- id: A2
+  statement: Field strength enhanced by an empirical photospheric thin-tube term (1470 G, 120 km scale height) and a low-coronal non-potential term with free parameter T2.
+  loc:
+    sec: '3'
+    eq: 4-6
+    page: '5'
+  quote_sha256: 832cf11a693427daa4d7224e100d15ca5f00331359134e1ab6427ec9dda773fc
+- id: A3
+  statement: Coronal energization comes from dissipation of MHD turbulence driven by Alfven waves, in one-fluid steady 1D models with non-WKB reflection and wave and gas pressure acceleration.
+  loc:
+    sec: '7'
+    page: '15'
+  quote_sha256: 47122ed669f070af7f022764f23997463cdb129737a9474608755b3c37f401d5
+- id: A4
+  statement: Fixed photospheric Alfven velocity amplitude 0.255 km/s and acoustic flux 1e6 erg s^-1 cm^-2; collisionless heat flux coefficient reduced to 1.
+  loc:
+    sec: '4'
+    page: '6'
+  quote_sha256: 460a550cbd4d0d21c362ab9a29366cde5d1e8019a1135429d4403ef862010af9
+- id: A5
+  statement: Beyond 20 Rsun, time-steady 2D corotating MHD in the ecliptic with polytropic index 1.2 replaces turbulent heating; waves and time dependence excluded; unresolved longitudes interpolated linearly.
+  loc:
+    sec: '5'
+    page: '10'
+  quote_sha256: 4a9e694ae2b3824927b40b46fa6ff5495ade92011b8b2c5bf6d801be4a75deba
+reasoning:
+- from:
+  - P4
+  - P5
+  - A2
+  - A3
+  - E2
+  to: C1
+  note: Varying low-coronal field strength changes base heating, which sets temperature, density and speed.
+- from:
+  - A3
+  - E2
+  - E3
+  to: C2
+  note: With weak heating, less damped waves push the wind by wave pressure; unrealistic properties exclude low T2.
+- from:
+  - P2
+  - P3
+  - A1
+  - A2
+  - A3
+  - A4
+  - E3
+  - E4
+  to: C3
+  note: Models along observed flux tubes compared with empirical relation and in situ data.
+- from:
+  - A5
+  - E1
+  - E6
+  to: C4
+  note: Boundary from 1D models evolved by 2D MHD shows smearing of fine structure.
+- from:
+  - P7
+  - A5
+  - E6
+  - E7
+  to: C5
+  note: Magnitude spectrum matches observations although directional (component) variance is not reproduced.
+- from:
+  - E7
+  - A5
+  to: C6
+  note: Deficit of f^-1 component power in static models implies waves needed.
+- from:
+  - E5
+  - A3
+  to: C7
+  note: Wave pressure sets chromospheric scale height and transition-region location.
+predictions:
+- id: F1
+  statement: Inter-flux-tube variations may contribute to nonthermal widths of coronal lines and radio-scintillation velocity variances otherwise attributed to Alfven waves.
+  discriminates:
+  - turbulent_dissipation
+  observable: nonthermal line widths, radio scintillation velocity variance
+- id: F2
+  statement: Fluctuations at intermediate distances (>~0.05 AU and >~0.28 AU) to be simulated for comparison with inner-heliosphere probes.
+  discriminates: []
+  observable: in situ fluctuation statistics near the Sun
+- id: F3
+  statement: A time-dependent model may show oscillations between the two transition-region states.
+  discriminates: []
+  observable: transition region height variability
+diagnostics:
+- id: D1
+  quantity: ratio of component to magnitude magnetic variance
+  result: Models ~1 vs observed ~10; models reproduce magnitude variance only.
+  discriminates: []
+  loc:
+    sec: '6'
+    fig: '15'
+    page: '13'
+  quote_sha256: b530f8387627961f4e24bb1ab3a38efee70aef5fc939e52a19d9c266cc921bcd
+- id: D2
+  quantity: magnetic and velocity power spectra at 1 AU
+  result: Magnitude spectrum matches; component f^-1 range underpredicted; velocity spectrum ~f^-1 at 20 Rsun steepening to f^-2.
+  discriminates: []
+  loc:
+    sec: '6'
+    fig: 16, 17
+    page: '14'
+  quote_sha256: 94c8773971b7be039d86a47730532f3a076f98232a8fb9f0222cb6af4a756970
+- id: D3
+  quantity: wind speed vs expansion factor and vs proton density
+  result: Model follows empirical anticorrelations; agreement with in situ density-speed is good.
+  discriminates: []
+  loc:
+    sec: '4'
+    fig: '9'
+    page: '8'
+  quote_sha256: 5c0e75915323743e6fc8cc433523b356b4588879c6887028fb7c1328e38b1fde
+- id: D4
+  quantity: partition of fluctuation energy (kinetic, magnetic, thermal)
+  result: Mostly kinetic, inconsistent with linear MHD waves and pressure-balance structures; magnetosonic-like balance of rms B and density (~0.30-0.39).
+  discriminates: []
+  loc:
+    sec: '6'
+    page: '13'
+  quote_sha256: 158fc552a8a6a0b103593a6a761e94c8ec79abf2411175bc957c46fa0f8c83c7
+limitations:
+- by: author
+  statement: Potential-field assumption likely inaccurate; source-surface method removes small-scale structure above 2.46 Rsun, preventing test of alternative expansion formalisms.
+- by: author
+  statement: Single snapshot; evolving magnetic carpet (1-10 hr recycling) not modeled.
+- by: author
+  statement: 2D model is time-steady with no waves or turbulence, covers only 80 degrees at high resolution; polar-field corrections not applied to magnetogram.
+- by: author
+  statement: Little detailed agreement between modeled and observed 1 AU speed time series.
+- by: author
+  statement: Chain of nonlinear feedbacks producing the speed-expansion relation not yet understood.
+- by: extractor
+  statement: Heating mechanism is assumed (A3); the paper does not test it against reconnection-driven alternatives.
+missing: []
+overflow: []

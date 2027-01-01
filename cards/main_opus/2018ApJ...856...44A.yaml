@@ -1,0 +1,438 @@
+schema_version: '0.2'
+card_id: 2018ApJ...856...44A
+variant: heavy
+paper_type:
+- observation
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: kink_wave@chromosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: off-limb spicules (spicule-like flux tube at loop footpoint)
+    parameters: density contrast 50, plasma beta 0.02, kink amplitude 12 km/s at spicule top, ~255 s period
+  quantitative: true
+  hedge: assert
+  statement: A transverse (kink) wave on a spicule rapidly produces transverse-wave-induced Kelvin-Helmholtz rolls, which explain coherent strand-like structure, ragged Doppler sign changes at maximum displacement and enhanced line widths seen in some spicules.
+  loc:
+    sec: '6'
+    fig: 9, 11, 12
+    eq: ''
+    page: '19'
+  quote_sha256: 91c3120c506c8b4ba9b76f75023debcd533981389e45b2b85d815ab82f497cc7
+- id: C2
+  process:
+  - from: kink_wave@chromosphere
+    arrow: resonant_absorption
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: spicule boundary and wake; loop corona
+    parameters: inhomogeneous boundary layer ~200 km
+  quantitative: false
+  hedge: assert
+  statement: Azimuthal Alfven waves from resonant absorption, together with flux-tube inertia, drive the azimuthal counterflow whose shear and wake convergence become unstable to vortices.
+  loc:
+    sec: '4.1'
+    fig: '9'
+    eq: ''
+    page: '9'
+  quote_sha256: 9231ca5f3e0f2b5446e9433aa2370e77b90be7d06a98c47203cf72882cc164ae
+- id: C3
+  process:
+  - from: vortex_flow_ke@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: spicule and overlying loop
+    parameters: twist ~0.2 G (max 0.7 G), propagation speeds up to 325 km/s
+  quantitative: true
+  hedge: assert
+  statement: Height-varying twist from the rolls propagates as azimuthal Alfven waves (twists and currents) along the spicule at Alfvenic speeds, carrying significant energy.
+  loc:
+    sec: 4.1; 4.2.2; 5.4
+    fig: 7, 9
+    eq: ''
+    page: 9-12, 17
+  quote_sha256: f830d95da08a04762d4aaa2c30936110bf59e021e294a2ee155cfff4b25cc4c4
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spicule
+    parameters: flows 5-10 km/s; vs/vA ~ 0.01-0.05
+  quantitative: true
+  hedge: assert
+  statement: The propagating twists non-linearly generate longitudinal ponderomotive forces that drive upward and downward flows of 5-10 km/s.
+  loc:
+    sec: '4.1'
+    fig: '7'
+    eq: ''
+    page: 9-10
+  quote_sha256: 170420373ff586863d0e8332f11d5c461177ec15b993a7390b245461dc11ad03
+- id: C5
+  process:
+  - from: vortex_flow_ke@chromosphere
+    arrow: braiding_thinning
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: spicule (currents peak at footpoint, larger in spicule than corona)
+    parameters: near-ideal code, effective Reynolds/Lundquist 1e4-1e5
+  quantitative: true
+  hedge: possible
+  statement: Rolls reshuffle and twist the field, producing ubiquitous filamentary current sheets, suggesting they can lead to heating; full dissipation of a 0.7 G twist would heat by 0.1-1 MK, but significance against losses is unclear.
+  loc:
+    sec: 4.1; 5.4
+    fig: '6'
+    eq: ''
+    page: 10, 17
+  quote_sha256: d1eebf82b6008e07a91ff245e8220aa4b5388afb8feec4b5318d6d226ea31f95
+- id: C6
+  process:
+  - from: vortex_flow_ke@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: spicule
+    parameters: adiabatic model, no radiative cooling or conduction
+  quantitative: true
+  hedge: suggest
+  statement: In the adiabatic model, intensity variations come from compression and mixing of cool core with hot boundary plasma, not true heating; they fail to reproduce the rise in hotter lines, so an additional heating mechanism must act.
+  loc:
+    sec: 5.4; 6
+    fig: '14'
+    eq: ''
+    page: 17, 19
+  quote_sha256: dbb819c336a2ffa40feec9a71b82f2c46b10a7faa900634c1cf292f574aeb5db
+- id: C7
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: north-limb spicules
+    parameters: 5 cases
+  quantitative: false
+  hedge: suggest
+  statement: Spicules with a fixed Doppler sign change along the axis and incoherent strands match rotation or long-wavelength torsional Alfven waves; those with sign change at maximum displacement and coherent strands match the kink wave model.
+  loc:
+    sec: 2.3; 6
+    fig: 3, 4, 5
+    eq: ''
+    page: 5-6, 19
+  quote_sha256: 15d478409496c7920d3fa8ba92daa27b297dd45255f8dbae4a59f0af52ab2de1
+evidence:
+- id: E1
+  kind: observation
+  statement: Case 1 spicule group (~12 Mm, rising at 25 km/s) shows coherent transverse oscillation of strands over ~3 Mm with period 250 +/- 20 s; Doppler shifts change sign at maximum displacement (average +/-10, max ~15 km/s), with ragged transitions; line width ~12 km/s, 3-5 km/s above background, up to 19 km/s at bright strand.
+  uncertainty: Co-alignment accurate to 0.5 arcsec; oscillation seen for about one period; LOS confusion with other spicules.
+  loc:
+    sec: '2.2'
+    fig: '2'
+    eq: ''
+    page: 3-5
+  quote_sha256: 70fddce183f07514c41ed84abdb79a2245e40e743d788fc0e2ad8635f6567685
+- id: E2
+  kind: observation
+  statement: Case 2 shows outward-propagating transverse displacement with similar features; cases 3-5 show out-of-phase strand motion with Doppler transitions roughly along the spicule axis (one side blue, other red).
+  uncertainty: Qualitative; propagation plots not shown.
+  loc:
+    sec: '2.2'
+    fig: 3, 4
+    eq: ''
+    page: '5'
+  quote_sha256: 5dcc5833f05f0b502bf9e5982eb675d8d24e9c90a95ed08a099e720f33498706
+- id: E3
+  kind: simulation
+  statement: '3D MHD simulation of a kink-oscillating spicule-loop: period ~255 s; vortices form after half a period, first in corona then 10-20 s later at chromospheric level, also at the wake with Rayleigh-Taylor-like fingers.'
+  uncertainty: Near-ideal, no explicit resistivity/viscosity; grid 7.8 km; no gravity, expansion, cooling or conduction.
+  loc:
+    sec: '4.1'
+    fig: '6'
+    eq: ''
+    page: '9'
+  quote_sha256: 448219cd33c3a00aa0678e0f6e329ff421bff7c62b5a07def05deaad8f894db4
+- id: E4
+  kind: simulation
+  statement: Twist of ~0.2 G (max 0.7 G) generates 5-10 km/s field-aligned flows; twists propagate up to 325 km/s; current sheets form throughout, peaking at the footpoint and larger along the spicule than in the corona.
+  uncertainty: Planar cut only; heating estimate assumes full dissipation.
+  loc:
+    sec: 4.1; 4.2.2
+    fig: 6, 7, 9
+    eq: ''
+    page: 9-12
+  quote_sha256: dde3ca7502ba9adb48c78bcc08522fd0f71f1ad4f4bcaee7467565c1a5b7d80e
+- id: E5
+  kind: simulation
+  statement: 'Forward modelling: Mg II k source function is ring-shaped at edges (line optically thick, depth up to ~40 in core); Ca II H weak, optically thin, formed in an edge ring; rolls give opposite Doppler shifts at edges and line width increase of 4-7 km/s; Ca II intensity bursty over 50-100 s.'
+  uncertainty: Strongly dependent on initial conditions; 1.5-D radiative transfer with 50 km smoothing.
+  loc:
+    sec: '4.2'
+    fig: 8, 9, 10, 11
+    eq: ''
+    page: 10-13
+  quote_sha256: 01883d833c093a805871be3112657447b48ef617fc12c5c440c584993d79826e
+- id: E6
+  kind: analysis
+  statement: After degrading to instrument resolution, model reproduces strand-like structure, collective strand behaviour, qualitative Ca II and Mg II variation and ragged Doppler transitions; model displacement, Doppler velocities and line widths are about half the observed.
+  uncertainty: Observed spicule group about twice model size; LOS interference.
+  loc:
+    sec: '5.1'
+    fig: '12'
+    eq: ''
+    page: 14-15
+  quote_sha256: c69f76ed63a5e8c1e53119b047e723d2d6c3fd6b053feb058e65dfddff158f48
+- id: E7
+  kind: analysis
+  statement: Model light curves rise in phase across lines at half the kink period; observed Si IV rise in case 1 is small and in-phase behaviour is unclear.
+  uncertainty: Single event comparison.
+  loc:
+    sec: '5.3'
+    fig: '14'
+    eq: ''
+    page: 16-17
+  quote_sha256: a7280e6b35da88eb55a6d4558ca7521be80f5fc9cf84d575ac2926c6c5b9d3fb
+premises:
+- id: P1
+  statement: Transverse MHD waves carry enough energy to be prime coronal heating candidates; estimates largely rest on spicule observations with amplitudes of tens of km/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 91ae1f5a9beb853524217ca670423a4ba5672bc9a6f5bdaa93b48dae78a908d6
+- id: P2
+  statement: Transverse waves easily trigger the Kelvin-Helmholtz instability, generating a turbulent-like regime in which energy can be dissipated by viscosity and resistivity.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 38d47540d88e2ae5fd30ee6eb6c2b7acf5827685650589bc787c3d03235f9a98
+- id: P3
+  statement: Resonant absorption continues until the global kink mode is damped and can sustain the instability; continuous driving leads to Ohmic heating preferentially near footpoints.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 1796126150d8e40c0a45179d2e0c8cf4c3037f832aa7acfb6263a7ac871ad737
+- id: P4
+  statement: Type II spicules may be generated by ambipolar-diffusion-enhanced Lorentz force producing slow-mode shocks, with Alfvenic perturbations heating to transition region and coronal temperatures.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 5.4
+    fig: ''
+    eq: ''
+    page: 2, 17
+  quote_sha256: 809d749d61f1eff8b321fc4dfa1825c63118a1c0b4c7e42295b6c5f0c5ea7f8f
+- id: P5
+  statement: Type II spicules fade in Ca II H but brighten in hotter lines and coronal filters, interpreted as heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 5.4
+    fig: ''
+    eq: ''
+    page: 1, 17
+  quote_sha256: c66e84869022bea554dac4ce734bdde8fba1a2f05050168b6fe0554ff14453d0
+assumptions:
+- id: A1
+  statement: Transverse motion can be isolated from longitudinal motion; spicule taken initially static at a loop footpoint (generation not modelled).
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 42d831d4cec0a7e231330c1c9d55201c3baaa6783d387b398a532956ff9eef05
+- id: A2
+  statement: Gravity, loop expansion, curvature, radiative cooling and thermal conduction neglected; near-ideal so temperature changes are adiabatic.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: 8-9
+  quote_sha256: 54bf28f19e23afa712393538544444256ef54c65c34fb35c3428cd7302147582
+- id: A3
+  statement: Spicule represented as a dense cold core (50x density, 1/100 temperature) with a ~200 km boundary layer in a 100 Mm loop, plasma beta 0.02.
+  loc:
+    sec: '3.1'
+    fig: '6'
+    eq: 1-3
+    page: 7-8
+  quote_sha256: 6c63bd4c595b71a44fc3ba5119cc49163f6f0ca4fc172169dbb8386a862a0ff8
+- id: A4
+  statement: Kink wave imposed as a fundamental-mode initial velocity perturbation of 33 km/s at apex (12 km/s at spicule top).
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 9599b234ba0f00a4c7c4a22919d48ff955e32eec2bbab5adaa987860b5cb8729
+- id: A5
+  statement: Viewing angle of 135 degrees chosen to match the observed Doppler alternation sequence.
+  loc:
+    sec: '5.1'
+    fig: '12'
+    eq: ''
+    page: '14'
+  quote_sha256: 2ff346bd3fe9db0308c32d794df25007aaf933affe7f429fb62e1b831f22cbfa
+reasoning:
+- from:
+  - P2
+  - A1
+  - A3
+  - A4
+  - E3
+  - E5
+  - E6
+  - E1
+  to: C1
+  note: Simulated kink wave yields rolls whose forward-modelled signatures match case 1 observations.
+- from:
+  - P3
+  - E3
+  to: C2
+  note: Simulation shows azimuthal flows from resonant absorption and inertia becoming unstable.
+- from:
+  - E4
+  to: C3
+  note: Height-varying roll amplitude produces differential twist that propagates.
+- from:
+  - E4
+  to: C4
+  note: Simulated flows and order-of-magnitude vs/vA ~ Bphi/B.
+- from:
+  - E4
+  - P2
+  - P3
+  to: C5
+  note: Currents present; heating inferred from other resistive models; quantity only an upper estimate.
+- from:
+  - A2
+  - E7
+  - P5
+  to: C6
+  note: Adiabatic model gives in-phase, mild hot-line response, unlike the time-lagged hot-line rise usually observed.
+- from:
+  - E1
+  - E2
+  to: C7
+  note: Gedanken models of Doppler time-distance patterns compared with five cases.
+predictions:
+- id: F1
+  statement: Kink-wave-driven rolls should produce in-phase intensity increases across chromospheric and transition region lines at half the kink period, offset by about a quarter period from maximum displacement; a time lag from cool to hot lines indicates actual heating.
+  discriminates:
+  - kelvin_helmholtz_instability
+  - compressional_heating
+  observable: multi-line light curves of oscillating spicules
+- id: F2
+  statement: Roll intrusions (opposite Doppler-shifted strands, herring-bone Doppler patterns) should be observable at the resolution of current UV spectrographs and tunable filter imagers.
+  discriminates:
+  - kelvin_helmholtz_instability
+  observable: Doppler maps of spicules
+- id: F3
+  statement: Torsional Alfven waves in a flux tube would give small Doppler shifts and line widths increasing toward edges unless the source function is ring-shaped.
+  discriminates: []
+  observable: line width profile across spicule
+diagnostics:
+- id: D1
+  quantity: Doppler shift sign-change pattern (time-distance)
+  result: Fixed along axis -> rotation/torsional Alfven; at maximum displacement -> kink mode
+  discriminates:
+  - kelvin_helmholtz_instability
+  loc:
+    sec: '2.3'
+    fig: '5'
+    eq: ''
+    page: 5-6
+  quote_sha256: 34001b030ce7ddb8df249e856275f18c221821e3253c40478ae36dd607ccbf7b
+- id: D2
+  quantity: Nonthermal line width (Mg II k)
+  result: Observed ~3-5 km/s above background; model +4-7 km/s with roll formation
+  discriminates:
+  - kelvin_helmholtz_instability
+  loc:
+    sec: 2.2; 4.2.3
+    fig: 2, 11
+    eq: ''
+    page: 5, 13
+  quote_sha256: c63b44ad0164af37aa149def409c195c25c4d4a8dbcdd0a593bc46d7f0bcbc21
+- id: D3
+  quantity: Phase relation between chromospheric and transition region light curves
+  result: Model in phase (mixing, no heating); observed hot-line response weak in case 1
+  discriminates:
+  - compressional_heating
+  loc:
+    sec: '5.4'
+    fig: '14'
+    eq: ''
+    page: '17'
+  quote_sha256: c38d903e1699c1470372c689c01c00696d14fa7e173212d6636bffa318556989
+limitations:
+- by: author
+  statement: Model is adiabatic and near-ideal; cannot address actual heating or whether it counters radiative and conductive losses.
+- by: author
+  statement: Spicule generation is not modelled; gravity, expansion, cooling and conduction omitted.
+- by: author
+  statement: Forward-modelling results depend strongly on initial conditions; caution against generalising.
+- by: author
+  statement: Model amplitudes and line widths are about half observed; observed structure larger and more complex.
+- by: author
+  statement: Model does not reproduce the preference for fading in cooler lines and appearance in hotter lines.
+- by: extractor
+  statement: Detailed observation-model comparison rests mainly on one spicule case.
+missing: []
+overflow: []

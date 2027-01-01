@@ -1,0 +1,188 @@
+blind_id: Kddf0530516
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot penumbra, transition region / low corona
+    parameters: 180 bright dots, 90 related to penumbral micro-jets
+  quantitative: true
+  hedge: suggest
+  statement: Bright dots related to penumbral micro-jets appear at the jet tops, mostly move inward and appear before the jets, which may indicate reconnection at low coronal/TR heights produces the bright dots.
+- id: C2
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@transition_region
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot penumbra
+    parameters: downward-moving plasma from reconnection site
+  quantitative: false
+  hedge: possible
+  statement: Part of the plasma from the reconnection site may move downward to the TR (inward motion) and finally reach the chromosphere as a ribbon-like brightening, i.e. the micro-jet, explaining its delay and short lifetime.
+- id: C3
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: sunspot penumbra
+    parameters: reconnection between spine and interspine fields in the upper photosphere
+  quantitative: false
+  hedge: suggest
+  statement: The proposed formation is in contrast to formation of micro-jets by photospheric reconnection between differently inclined fields.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: sunspot penumbra
+    parameters: progressive heating of micro-jets to TR temperature
+  quantitative: false
+  hedge: possible
+  statement: Progressive heating of micro-jets up to TR temperature may not explain the inward motion of bright dots, their appearance before the jets and their longer lifetime.
+- id: C5
+  process:
+  - from: gravitational_energy@corona
+    arrow: gravitational_release
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: sunspot penumbra
+    parameters: bright dots
+  quantitative: false
+  hedge: possible
+  statement: Bright dots could originate from low-coronal reconnection and/or from falling plasma; the origin of bright dots not related to micro-jets remains unclear.
+evidence:
+- id: E1
+  kind: observation
+  statement: 180 penumbral bright dots in TR (Si IV) slit-jaw images were analysed; 90 have correlated signatures in chromospheric Ca II H and Mg II k images, 90 do not.
+  uncertainty: Manual identification; one sunspot, about 55 min of coordinated observation.
+- id: E2
+  kind: analysis
+  statement: Bright dots related to micro-jets are generally longer, more elongated and have higher intensity enhancements than unrelated ones; most show negative (sunspot-centre-ward) plane-of-sky velocities.
+  uncertainty: Means and standard deviations given in Fig. 4 (values not legible in text); Gaussian FWHM sizes.
+- id: E3
+  kind: analysis
+  statement: 'Time delay between bright-dot and micro-jet origin is mostly negative: bright dots appear before micro-jets, at their tops.'
+  uncertainty: Micro-jets appear as sudden brightenings; direction and speed hard to determine; 2-sigma contour defines initiation.
+- id: E4
+  kind: observation
+  statement: Micro-jets in Mg II k images show spatial offset from Ca II H micro-jets along the jet direction and appear slightly longer.
+  uncertainty: Lengths from arrows in Fig. 5D.
+- id: E5
+  kind: observation
+  statement: Micro-jet intensity enhancement in chromospheric channels is only a few percent; running-difference images are needed to locate them.
+  uncertainty: Data interpolated to 10.5 s cadence and 0.33 arcsec.
+premises:
+- id: P1
+  statement: Penumbral micro-jets are ubiquitous chromospheric jets of 1-4 Mm, lifetimes up to a minute and apparent speeds over 100 km/s, proposed to arise from reconnection between spine and interspine fields.
+  source: external
+- id: P2
+  statement: TR bright dots above penumbra are ubiquitous, short-lived, move along filaments at 10-40 km/s, and were proposed to result from impulsive reconnection or falling plasma.
+  source: external
+- id: P3
+  statement: Penumbral transient brightenings show TR redshifts and inward motions and were proposed to be triggered by reconnection at low coronal heights with plasma moving downward.
+  source: external
+- id: P4
+  statement: Small magnetic reconnection events have been proposed to occur in the low corona.
+  source: external
+- id: P5
+  statement: Micro-jets were proposed to be progressively heated up to TR temperatures based on spatial offsets between chromospheric and TR signatures.
+  source: external
+assumptions:
+- id: A1
+  statement: Micro-jet brightenings are assumed to propagate outward from the sunspot following earlier convention, though not established by this analysis.
+- id: A2
+  statement: Ca II H forms in the lower chromosphere, Mg II k in the middle chromosphere, and the Si IV slit-jaw passband samples TR at about 60,000-80,000 K.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - P3
+  - P4
+  to: C1
+  note: Bright dots preceding jets, at their tops and moving inward point to an energy release above the jet, at low corona/TR.
+- from:
+  - E3
+  - C1
+  to: C2
+  note: Downward plasma from the reconnection site reaching the chromosphere explains the delay and short life of micro-jets.
+- from:
+  - E3
+  - P1
+  to: C3
+  note: Top-down timing contradicts origin by upper-photospheric reconnection.
+- from:
+  - E2
+  - E3
+  - P5
+  to: C4
+  note: Inward motions, precedence and longer lifetimes of bright dots are inconsistent with progressive heating of the jet.
+- from:
+  - E1
+  - P2
+  to: C5
+  note: Unrelated bright dots lack chromospheric counterparts; origin left open.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: time delay between TR bright dot and chromospheric micro-jet onset
+  result: mostly negative (bright dot first)
+  discriminates:
+  - magnetic_reconnection
+  - mass_energy_advection
+- id: D2
+  quantity: plane-of-sky motion direction of bright dots
+  result: most PMJ-related bright dots move inward, opposite to the jet direction
+  discriminates:
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: Direction and speed of micro-jets could not be determined reliably; outward propagation assumed.
+- by: author
+  statement: Origin of bright dots not related to micro-jets remains unclear.
+- by: extractor
+  statement: Single sunspot, about 55 min, limited field of view; no spectroscopic Doppler or magnetic-field analysis of the reconnection site.
+- by: extractor
+  statement: Energy budget of bright dots or jets relative to penumbral heating is not estimated.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

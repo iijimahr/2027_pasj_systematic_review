@@ -1,0 +1,293 @@
+blind_id: Kf574bb84bc
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: closed coronal loop (straightened flux tube)
+    parameters: B = 0.005-0.02 T, L = 25000-75000 km, driving 1 km/s, 5 min
+  quantitative: true
+  hedge: assert
+  statement: Random footpoint motions stress the loop field; field-aligned current sheets form and dissipate by reconnection, heating the loop and producing small-scale high-speed reconnection jets. Most released magnetic energy goes to heat but a significant part goes to kinetic energy.
+- id: C2
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: loop footpoints, transition between boundary flow and reconnection flow
+    parameters: all five simulated cases
+  quantitative: true
+  hedge: assert
+  statement: Ponderomotive acceleration arises near the loop footpoints where the slow large-scale boundary flow blends with fast reconnection-jet flow; it is directed away from the chromosphere, fluctuates around ~1e3 m/s^2 and often exceeds surface gravity.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: alfven_wave@corona
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loop and its chromospheric footpoints
+    parameters: VA comparable to electron thermal speed
+  quantitative: false
+  hedge: suggest
+  statement: The intermittency of the ponderomotive acceleration is consistent with waves released by reconnection; Alfven waves from coronal energy release are likely to reach the chromosphere and fractionate the plasma before conducted heat drives evaporation.
+- id: C4
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: loop footpoints
+    parameters: case C
+  quantitative: false
+  hedge: suggest
+  statement: Most coronal plasma is probably supplied by chromospheric evaporation driven by downward heat conduction after reconnection events; the ponderomotive acceleration provides only the fractionation, since it is large only over a narrow altitude range.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loops (quiescent corona)
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Ponderomotive acceleration is a by-product of current-sheet coronal heating, occurring ubiquitously in loops; this supports the model in which FIP fractionation is caused by the ponderomotive force of waves of coronal origin acting on chromospheric ions.
+- id: C6
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: loop footpoints
+    parameters: L = 25000, 50000, 75000 km; B = 0.005, 0.01, 0.02 T
+  quantitative: true
+  hedge: suggest
+  statement: Over the limited range tested, ponderomotive acceleration magnitude decreases with loop length and increases with magnetic field strength; shorter or stronger-field loops are more intermittent.
+- id: C7
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: parametric_decay_instability
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere of a 50000 km loop
+    parameters: B = 0.01 T, omega = 0.590 rad/s resonant wave
+  quantitative: true
+  hedge: assert
+  statement: A separate Alfven-wave transport calculation for a resonant coronal wave gives a ponderomotive acceleration spike of ~1e4 m/s^2 at the steep chromospheric density gradient, with parametrically generated slow waves, reproducing observed FIP fractionation.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Horizontally and time-averaged temperature at the loop apex is below the initial 1e6 K, but RMS temperature fluctuations at the apex are ~2e5 K, indicating unsteady heating.
+  uncertainty: time averages over at least 1800 s after ~10 min to reach steady state
+- id: E2
+  kind: simulation
+  statement: 'Two-point correlations along the loop: perpendicular velocity decorrelates from the boundary faster than perpendicular magnetic field, which stays correlated due to elongated current sheets.'
+  uncertainty: single case shown (case C)
+- id: E3
+  kind: simulation
+  statement: Maximum ponderomotive acceleration near the boundaries (only upward-directed sampled) fluctuates around ~1e3 m/s^2, with bursts lasting a few periods of the loop-resonant Alfven wave (~10 s), often exceeding 274 m/s^2.
+  uncertainty: sampling restricted to acceleration away from boundaries; bursts highly intermittent
+- id: E4
+  kind: simulation
+  statement: Maximum ponderomotive acceleration correlates in time with maximum coronal temperature (case C).
+  uncertainty: qualitative correlation, no coefficient given
+- id: E5
+  kind: simulation
+  statement: Perpendicular velocity turbulence intensity varies ~28% (case C) and ~64% (case A) from boundary to apex, while perpendicular magnetic intensity and current density vary ~2%; hence the velocity field causes the acceleration.
+  uncertainty: time-averaged profiles
+- id: E6
+  kind: simulation
+  statement: Perpendicular velocity has a leptokurtic (intermittent) distribution near the apex due to reconnection jets, while magnetic field stays near Gaussian (kurtosis ~3); velocity kurtosis increases for shorter and stronger-field loops.
+  uncertainty: skewness near zero throughout
+- id: E7
+  kind: simulation
+  statement: Probability density of the ponderomotive acceleration at t = 1800 s (case C) shows only a very small part of the loop exceeds surface gravity, near the chromospheric boundaries.
+  uncertainty: single snapshot
+- id: E8
+  kind: theory
+  statement: Alfven-wave transport solution in a model chromosphere gives FIP fractionation Fe/O ~3.7 and Mg/O ~3.2, with S and C less fractionated and He, Ne depleted relative to O.
+  uncertainty: undamped parallel-propagating waves assumed
+premises:
+- id: P1
+  statement: The coronal FIP effect enhances low-FIP (<10 eV) elements by a factor 3-4 over photospheric values; an inverse FIP effect is seen in more active / later-type stars.
+  source: external
+- id: P2
+  statement: The ponderomotive force of Alfvenic waves can explain the FIP effect and its variations, and is the only model also giving inverse FIP; an upward acceleration ~1e4 m/s^2 at the chromospheric density gradient is required.
+  source: external
+- id: P3
+  statement: Differences in He and Ne depletion relative to O favour coronal waves over photospheric waves as the fractionation agent.
+  source: external
+- id: P4
+  statement: Nonthermal mass motions from line widths provide evidence for coronal waves, but the waves and their generation are not yet convincingly directly observed.
+  source: external
+- id: P5
+  statement: Reconnection can release several tens of percent of the magnetic energy as Alfven or magnetoacoustic waves, Alfven waves dominating for beta < 1.
+  source: external
+- id: P6
+  statement: Coronal loop heating by footpoint stressing and explosive reconnection follows the Parker model; the statistically steady state is intermittent MHD turbulence.
+  source: external
+- id: P7
+  statement: Observed strong damping of presumably Alfven waves toward loop apexes implies high-amplitude waves on loops, probably not torsional.
+  source: external
+- id: P8
+  statement: Slow-mode ponderomotive acceleration is one to two orders smaller and does not cleanly separate ions from neutrals.
+  source: external
+assumptions:
+- id: A1
+  statement: Loop represented as a straight square cylinder, periodic in x and y, line-tied at z boundaries representing the upper chromosphere, where Bz, n and T are held fixed.
+- id: A2
+  statement: Footpoints driven by random incompressible eddies of ~1000 km scale, 1 km/s, changing every 5 min.
+- id: A3
+  statement: Ponderomotive acceleration evaluated from the field-aligned gradient of the squared fluctuating electric field (ideal plus resistive), using turbulence rather than identified waves.
+- id: A4
+  statement: Newton cooling enforced near the loop base; conduction and radiation ramped up over ~5 min.
+- id: A5
+  statement: Fractionation is shut off when slow-mode amplitudes exceed the local sound speed (shock turbulence).
+- id: A6
+  statement: Wave transport model uses undamped parallel-propagating Alfven waves at the loop resonant frequency.
+reasoning:
+- from:
+  - P6
+  - A1
+  - A2
+  - E1
+  to: C1
+  note: Driven Parker-type loop yields current sheets, reconnection, jets and unsteady heating.
+- from:
+  - A3
+  - E2
+  - E3
+  - E5
+  - E6
+  to: C2
+  note: Velocity mismatch between boundary eddies and reconnection jets produces the E-field gradient and thus upward acceleration exceeding gravity.
+- from:
+  - P5
+  - E3
+  to: C3
+  note: Intermittency matches waves released by reconnection; Alfven travel time short compared to conduction-evaporation.
+- from:
+  - E4
+  - E7
+  to: C4
+  note: Acceleration large only in narrow altitude range; reconnection events also raise coronal temperature driving conduction and evaporation.
+- from:
+  - P1
+  - P2
+  - P3
+  - C2
+  - C7
+  to: C5
+  note: Acceleration of right sign and magnitude arises naturally from heating, consistent with the coronal-wave FIP model.
+- from:
+  - E3
+  - E6
+  to: C6
+  note: Comparison of cases A-E.
+- from:
+  - P2
+  - A6
+  - E8
+  to: C7
+  note: Transport equations with resonant coronal wave reproduce Fe/O and Mg/O.
+predictions:
+- id: F1
+  statement: FIP fractionation should be produced wherever current sheets and reconnection jets form in response to footpoint motions, i.e. ubiquitously in coronal loops.
+  discriminates:
+  - wave_pressure
+  - magnetic_reconnection
+  observable: FIP bias in loops
+- id: F2
+  statement: Fractionation should be stronger for shorter loops and stronger magnetic field, within the tested range.
+  discriminates:
+  - wave_pressure
+  observable: FIP bias versus loop length and field strength
+diagnostics:
+- id: D1
+  quantity: FIP bias (Fe/O, Mg/O, Si/O, S/O, C/O)
+  result: Model gives Fe/O ~3.7 and Mg/O ~3.2, comparable to solar observations of 3-4
+  discriminates:
+  - wave_pressure
+- id: D2
+  quantity: He/O and Ne/O depletion
+  result: He and Ne depleted relative to O; used to favour coronal over photospheric wave origin
+  discriminates:
+  - wave_pressure
+  - wave_excitation
+- id: D3
+  quantity: Nonthermal line width
+  result: Cited as evidence for coronal waves (not measured here)
+  discriminates: []
+limitations:
+- by: author
+  statement: MHD waves could not be identified directly in the simulations; interpretation is via the velocity field of reconnection jets.
+- by: author
+  statement: Simulated ponderomotive acceleration varies much more than the observed near-constant FIP enhancement; regulating mechanisms (e.g. wave damping, density restructuring) may be missing.
+- by: author
+  statement: Newton cooling near the coronal base may limit the simulations; drift waves need ion gyroradii and are absent; turbulent cascade is limited by resolution.
+- by: author
+  statement: Survey of loop length and field strength is preliminary and limited in range.
+- by: extractor
+  statement: Boundaries represent upper chromosphere, so the chromospheric density gradient itself is not resolved in the 3D runs; the ~1e4 m/s^2 required value comes from a separate 1D wave calculation.
+missing:
+- field: observation
+  reason: not_stated
+overflow: []

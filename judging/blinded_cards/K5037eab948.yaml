@@ -1,0 +1,316 @@
+blind_id: K5037eab948
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere, type 2 spicules
+    parameters: B <= 12.5 and 25 G, current radius R0 = 5 and 1.25 km, T = 8000 K, n ~ 2.6e11 cm^-3
+  quantitative: true
+  hedge: assert
+  statement: A localized Lorentz force from an imposed current system accelerates chromospheric plasma vertically to 66 and 78 km/s in about 100 s within diameters ~80 and 50 km, at the lower end of type 2 spicule speeds.
+- id: C2
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere, type 2 spicules
+    parameters: current localized within diameters ~5-20 km
+  quantitative: true
+  hedge: assert
+  statement: Neutral hydrogen viscosity strongly brakes Lorentz-force-driven spicule acceleration when currents are localized within ~5-20 km; the Lorentz-to-viscous force ratio scales as R0^3, so braking weakens for larger current radii.
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere, spicule acceleration region
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Joule heating during acceleration is almost entirely (97-98%) Pedersen current dissipation, but total viscous heating is about ten times larger than Joule heating.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere, spicule acceleration region
+    parameters: early phase t < 0.5 t0
+  quantitative: true
+  hedge: assert
+  statement: Compressive (and Joule) heating dominates early in acceleration; later, cooling by rarefaction cancels or exceeds viscous heating, so net thermal effect may be cooling.
+- id: C5
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun, possibly coronal holes; not active regions
+    parameters: upper-limit fluxes at density 1e11 cm^-3, Fc = 3e5, 8e5, 1e7 erg cm^-2 s^-1
+  quantitative: true
+  hedge: possible
+  statement: The maximum energy injected into the corona by type 2 spicules (energy flux at top of chromosphere) may largely balance coronal losses in quiet regions, possibly in coronal holes, but not in active regions.
+- id: C6
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: intergranular lanes, quiet Sun
+    parameters: scales <~ 100 km
+  quantitative: false
+  hedge: suggest
+  statement: Emergence of current-carrying magnetic flux in intergranular lanes is proposed as the likely source of non-force-free currents whose Lorentz force accelerates type 2 spicules.
+- id: C7
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: type 2 spicule source regions
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Driving of type 2 spicules by reconnection is unlikely because they occur in apparently unipolar regions and are not observed as bidirectional jets.
+- id: C8
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: corona above spicules
+    parameters: Solution 1 mass flux
+  quantitative: true
+  hedge: assert
+  statement: Model spicule mass flux exceeds the solar wind mass flux at the coronal base by ~10^4, so if spicule energy balances coronal losses essentially all injected mass must return to the chromosphere.
+- id: C9
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere below spicule formation height
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: It is open whether perpendicular currents of emerging flux are dissipated by Pedersen dissipation below spicule formation heights, which would prevent Lorentz-force acceleration; current simulations cannot answer this.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Solution 1 (azimuthal field <= 12.5 G, R0 = 5 km): peak vertical speed 65.6 km/s (124.1 km/s without viscosity), flow within ~80 km diameter, plasma compressed ~100 times within ~20 km at ~23 s; radial speed <= 4.4 km/s.'
+  uncertainty: model-prescribed current; crude, no energy equation
+- id: E2
+  kind: simulation
+  statement: 'Solution 2 (azimuthal field <= 25 G, R0 = 1.25 km): peak vertical speed 77.5 km/s (397.2 km/s without viscosity), flow within ~50 km diameter.'
+  uncertainty: plots not shown; similar to Solution 1
+- id: E3
+  kind: simulation
+  statement: 'Solution 1 energetics: Joule 2.48e20 erg, work to kinetic energy 4.23e21 erg, viscous 2.98e21 erg, compressive -8.16e21 erg; ~95% of expended magnetic energy goes to bulk kinetic energy.'
+  uncertainty: authors call the energy estimates crude (no energy equation)
+- id: E4
+  kind: simulation
+  statement: 'Solution 2 energetics: ~72% of expended magnetic energy to kinetic energy; 97% of Joule heating is Pedersen; Joule plus viscous heating ~6% greater than rarefaction cooling.'
+  uncertainty: crude, no energy equation
+- id: E5
+  kind: simulation
+  statement: Local Joule, viscous and especially compressive heating rates are, for tens of seconds, comparable to or far exceed mean chromospheric heating rates of 0.04-0.2 erg cm^-3 s^-1.
+  uncertainty: local and transient
+- id: E6
+  kind: analysis
+  statement: 'Upper-limit fluxes at the top of the chromosphere: Solution 1 mass flux 1.33e-7 g cm^-2 s^-1, total energy flux 8.88e5 erg cm^-2 s^-1 (70% kinetic, ~15% thermal, ~15% Poynting); Solution 2 total 3.27e5 erg cm^-2 s^-1; required occurrence 1.6e8 and 4.5e8 per 100 s for 1e6 erg cm^-2 s^-1 loss.'
+  uncertainty: upper limits; occurrence frequency vs diameter unknown
+- id: E7
+  kind: analysis
+  statement: Required spicule occurrence to balance quiet Sun, coronal hole and active region losses is ~2.5, 6.6 and 82 times the semi-empirical estimate of ~2e7 spicules on the Sun (Solution 1).
+  uncertainty: observational and model uncertainties, not quantified
+- id: E8
+  kind: theory
+  statement: Dimensionless momentum equation shows Lorentz force proportional to R0 and viscous force to inverse Reynolds number, so their ratio scales as R0^3.
+  uncertainty: holding other parameters fixed
+premises:
+- id: P1
+  statement: Type 2 spicules are the fastest (~50-150 km/s), shortest (~10-150 s) chromospheric flows, with diameters <~200 km, near resolution limits.
+  source: external
+- id: P2
+  statement: Field strengths inferred in spicules at ~1400-5000 km are ~10-25 G, matching the model.
+  source: external
+- id: P3
+  statement: Magnetic flux emerges continually in intergranular lanes, and emerging flux at larger scales carries currents generated below the photosphere with associated plasma acceleration.
+  source: external
+- id: P4
+  statement: MHD simulations show type 2 spicule-like jets in regions of intense currents associated with flux emergence on granulation scales.
+  source: external
+- id: P5
+  statement: Type 2 spicules occur in apparently unipolar regions and are not observed as multi-jet phenomena.
+  source: external
+- id: P6
+  statement: Coronal energy losses are ~3e5, 8e5 and 1e7 erg cm^-2 s^-1 for quiet Sun, coronal hole and active region; solar wind mass flux at coronal base ~1e-11 g cm^-2 s^-1; mean chromospheric heating ~4e6-2e7 erg cm^-2 s^-1.
+  source: external
+- id: P7
+  statement: About 2e7 type 2 spicules exist on the Sun at any time (semi-empirical estimate).
+  source: external
+- id: P8
+  statement: The chromosphere is highly resistive to Pedersen currents due to weak ionization and strong magnetization; flux emergence simulations suggest strong Pedersen dissipation as flux rises.
+  source: external
+assumptions:
+- id: A1
+  statement: Axisymmetric cylindrical geometry, no azimuthal flow, radial flow small compared with vertical flow and sound speed; height-independent velocity with exponential stratification.
+- id: A2
+  statement: Weakly ionized hydrogen plasma at constant temperature 8000 K; viscosity from neutral H collisions; NLTE Saha ionization and multi-fluid Ohm's law.
+- id: A3
+  statement: The accelerating current is prescribed with localized time and radial dependence (t0 = 33.3 s, R0 = 1.25 or 5 km); its source is not specified in the model.
+- id: A4
+  statement: No energy equation; background state uncoupled from spicule; prescribed time dependence forces stability against kink.
+- id: A5
+  statement: Fluxes at the height where density is 1e11 cm^-3 (top of chromosphere) are upper limits to coronal input, and all may contribute to coronal energy balance.
+- id: A6
+  statement: Compression-induced vertical pressure gradients are excluded from contributing to acceleration.
+reasoning:
+- from:
+  - E1
+  - E2
+  - P1
+  - P2
+  - A1
+  - A2
+  - A3
+  to: C1
+  note: Numerical solutions with observed-range field strengths reach type 2 spicule speeds on observed time and spatial scales.
+- from:
+  - E1
+  - E2
+  - E8
+  to: C2
+  note: Speeds drop by factors ~2-5 with viscosity; scaling shows braking strongest for small current radii.
+- from:
+  - E3
+  - E4
+  to: C3
+  note: Volume- and time-integrated heating budget; Joule heating evaluated from Ohm's law is dominated by Pedersen term.
+- from:
+  - E3
+  - E4
+  - E5
+  - A4
+  to: C4
+  note: Time evolution of compressive heating rate changes sign; integrated compressive term negative.
+- from:
+  - E6
+  - E7
+  - P6
+  - P7
+  - A5
+  to: C5
+  note: Compare upper-limit spicule energy flux and required occurrence rates against coronal loss rates and spicule counts by region.
+- from:
+  - P3
+  - P4
+  - P1
+  to: C6
+  note: Analogy of scale and geometry between emerging intergranular flux and spicules, plus larger-scale emergence carrying currents and cited simulations.
+- from:
+  - P5
+  to: C7
+  note: Absence of bipolar context and bidirectional jets argues against reconnection driving.
+- from:
+  - E6
+  - P6
+  - A5
+  to: C8
+  note: Mass flux compared with solar wind mass flux.
+- from:
+  - P8
+  to: C9
+  note: High Pedersen resistivity raises the question; formation heights unknown and adequate simulations do not exist.
+predictions:
+- id: F1
+  statement: If actual current localization radii are much larger than ~5-20 km diameters, viscous braking should be much weaker and higher speeds possible.
+  discriminates:
+  - magnetic_force_acceleration
+  observable: spicule speeds vs width; current scale
+- id: F2
+  statement: The coronal contribution depends on the unknown occurrence frequency of spicules as a function of diameter and energy; required rates are several to ~80 times the estimated count depending on region.
+  discriminates:
+  - mass_energy_advection
+  observable: spicule occurrence statistics by diameter and region
+- id: F3
+  statement: Simulations of flux emergence resolving perpendicular currents, Lorentz force and Pedersen dissipation can test whether emerging-flux currents survive to spicule formation heights.
+  discriminates:
+  - flux_emergence
+  - ion_neutral_damping
+  - magnetic_force_acceleration
+  observable: high-resolution flux emergence simulations; spicule formation heights
+diagnostics: []
+limitations:
+- by: author
+  statement: No energy equation, so heating/cooling estimates are crude and temperature variation is not computed.
+- by: author
+  statement: Restrictions on radial and azimuthal flow prevent reproducing observed horizontal/torsional flows up to ~30 km/s and limit attainable speeds.
+- by: author
+  statement: Background state uncoupled from spicule acceleration; flux-freezing distortion of background field omitted.
+- by: author
+  statement: Highly twisted field may be kink unstable; prescribed time dependence forces stability.
+- by: author
+  statement: Source of the current is not modelled; spicule formation heights unknown.
+- by: extractor
+  statement: Coronal energy input is an upper bound assuming all upward flux at the chromosphere top is deposited in the corona; no coronal dissipation is modelled.
+missing:
+- field: diagnostics
+  reason: not_stated
+- field: observation evidence (new)
+  reason: not_stated
+overflow: []

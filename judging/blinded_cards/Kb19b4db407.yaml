@@ -1,0 +1,201 @@
+blind_id: Kb19b4db407
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: compressional_heating
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: quiet-Sun magnetic network patch at coronal loop footpoints
+    parameters: hot spots ~0.2 arcsec, lifetimes < 100 s
+  quantitative: true
+  hedge: suggest
+  statement: Photospheric hot spots (H-alpha wing enhancements) within network elements are interpreted as sites of convection-driven magnetic field intensification by granular compression, rather than reconnection-driven Ellerman bombs.
+- id: C2
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet-Sun network at base of coronal loops
+    parameters: vh = 4.5 km/s, Bh ~ 50 G, Bz = 1.6 kG, ft ~ 0.36, fa ~ 1e-3
+  quantitative: true
+  hedge: suggest
+  statement: Field intensification coupled with photospheric flows channels a vertical Poynting flux of order 1e6 erg cm^-2 s^-1, comparable to quiet-Sun coronal energy losses; hot spots may mark onset sites of energy injection into the corona.
+- id: C3
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    region: unipolar network patch
+    parameters: no opposite polarity detected in Stokes V/I
+  quantitative: false
+  hedge: suggest
+  statement: The absence of detectable opposite-polarity patches argues against reconnection-driven local heating (Ellerman bombs) as the cause of the hot spots, though hidden parasitic polarity below sensitivity cannot be excluded.
+- id: C4
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: radiative_cooling
+    to: radiation@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: hot spots in network
+    parameters: ~1000 K above quiet Sun at log tau = -1.7
+  quantitative: true
+  hedge: suggest
+  statement: In the authors' interpretation there is no additional local heating at hot spots; wing enhancements result from radiation escaping from deeper, hotter layers during phases of enhanced field strength.
+evidence:
+- id: E1
+  kind: observation
+  statement: Integral-field spectropolarimetry of H-alpha at ~0.1 arcsec and 1.33 s cadence over 66 min detected 161 hot spots with wing intensities >= 1.4 times quiet-Sun in both wings.
+  uncertainty: Event count depends on threshold and grouping kernel (741 events at threshold 1.3; 125/113/102 for larger kernels).
+- id: E2
+  kind: analysis
+  statement: Hot spots have lifetimes generally below 100 s (mean 11.14 s), mean area ~0.55e-2 Mm^2, temporal filling factor ~0.36 and area filling factor ~1e-3 relative to network.
+  uncertainty: Shortest lifetimes limited by cadence, smallest sizes by image scale; filling factors considered lower limits; threshold 1.3 roughly doubles each filling factor.
+- id: E3
+  kind: analysis
+  statement: LTE inversion of H-alpha wings and continuum gives ~1000 K temperature enhancement over quiet Sun at log tau = -1.7 for hot spots, versus ~500 K for network elements.
+  uncertainty: 'Monte-Carlo test: hot spot temperature distribution standard deviation ~125 K; formal fit errors not meaningful; top node fixed at 4500 K; line core not fitted.'
+- id: E4
+  kind: analysis
+  statement: Line bisectors show stronger red-wing asymmetry for hot spots than network and quiet Sun, interpreted as downdrafts.
+  uncertainty: Bisector shifts within about +-0.04 Angstrom; qualitative.
+- id: E5
+  kind: observation
+  statement: Stokes V/I patches around 29 hot spots with lifetimes >= 20 s show polarization signal as strong as or stronger than surrounding network; no opposite polarity seen.
+  uncertainty: Qualitative; V/I averaged to 24 s cadence; H-alpha not very magnetically sensitive.
+- id: E6
+  kind: observation
+  statement: Hot spots occur directly at the base of million-kelvin coronal loops seen in EUV 193 and 211 Angstrom channels; EUV light curves shown alongside hot spot occurrence times.
+  uncertainty: No direct relation between hot spots and coronal emission claimed.
+- id: E7
+  kind: analysis
+  statement: 'Order-of-magnitude estimate: compression of a flux tube from 100 to 50 km radius in ~11 s (4.5 km/s) with Bz = 1.6 kG, Bh ~ 50 G and filling factors gives average vertical Poynting flux ~1e6 erg cm^-2 s^-1.'
+  uncertainty: Assumed radii and Bh; lower threshold would raise estimate four-fold; applies only to intensification phase.
+premises:
+- id: P1
+  statement: Coronal heating is driven by magnetic field rooted in the photosphere; random buffeting by intergranular turbulent motions generates the energy flux.
+  source: external
+- id: P2
+  statement: H-alpha wings form under near-LTE conditions with non-LTE departures below 1%.
+  source: external
+- id: P3
+  statement: '[…], requiring opposite polarity.'
+  source: external
+- id: P4
+  statement: MHD simulations show field strength can be enhanced by compression from converging granules on timescales of 30-100 s.
+  source: external
+- id: P5
+  statement: Reduced density in magnetic concentrations lets radiation escape from deeper, hotter layers (hot-wall effect).
+  source: external
+- id: P6
+  statement: Quiet-Sun internetwork horizontal field ~50 G; quiet-Sun vertical Poynting flux and coronal energy losses are of order 1e6 erg cm^-2 s^-1.
+  source: external
+assumptions:
+- id: A1
+  statement: LTE line formation for H-alpha wings and continuum; simple 4-node temperature model with top node fixed at 4500 K.
+- id: A2
+  statement: Flux tube compressed from 100 km to 50 km radius during the average hot spot lifetime, with flux conservation giving fourfold field increase.
+- id: A3
+  statement: Horizontal field Bh ~ 50 G taken from quiet-Sun internetwork; downdrafts along Bz do not contribute to Poynting flux.
+- id: A4
+  statement: Red-wing asymmetry interpreted as convection-driven downdrafts.
+reasoning:
+- from:
+  - P3
+  - E5
+  - E4
+  - P4
+  - A4
+  to: C1
+  note: No opposite polarity plus red asymmetry (downdrafts) and enhanced polarization favour convective compression over reconnection; lifetimes comparable to simulated compression timescales.
+- from:
+  - E2
+  - E6
+  - E7
+  - A2
+  - A3
+  - P6
+  - P1
+  to: C2
+  note: Estimated Poynting flux from intensification with filling factors matches quiet-Sun coronal losses; hot spots sit at coronal loop footpoints.
+- from:
+  - E5
+  - P3
+  to: C3
+  note: Reconnection interpretation requires opposite polarity, which is not seen, though hidden polarity possible.
+- from:
+  - E3
+  - P2
+  - P5
+  - A1
+  to: C4
+  note: Inverted temperature enhancement explained by radiation from deeper layers in evacuated, intensified flux tubes.
+predictions:
+- id: F1
+  statement: High-quality magnetograms could establish whether opposite polarity is present at hot spots, distinguishing reconnection-driven Ellerman bombs from field intensification.
+  discriminates:
+  - magnetic_reconnection
+  - compressional_heating
+  observable: opposite-polarity flux at hot spot locations in sensitive magnetograms
+- id: F2
+  statement: Whether energy flux from field amplification produces chromospheric signatures distinct from other processes such as waves requires further investigation.
+  discriminates:
+  - upward_propagation
+  - wave_excitation
+  observable: chromospheric signatures above hot spots
+diagnostics:
+- id: D1
+  quantity: Stokes V/I polarity at hot spots
+  result: no opposite polarity; signal as strong or stronger than network
+  discriminates:
+  - magnetic_reconnection
+  - flux_cancellation
+- id: D2
+  quantity: H-alpha line bisector (Doppler asymmetry)
+  result: stronger red-wing asymmetry in hot spots (downdrafts)
+  discriminates:
+  - compressional_heating
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: Absence of high-quality magnetograms; hidden parasitic polarity below sensitivity limits cannot be excluded.
+- by: author
+  statement: Event counts and filling factors depend on threshold and grouping; filling factors are lower limits.
+- by: author
+  statement: Poynting flux estimate covers only the intensification phase; transfer of this energy upward and its chromospheric signatures remain unknown.
+- by: author
+  statement: Hot spots are not claimed to be directly related to coronal emission, only proxies of injection sites.
+- by: author
+  statement: Formal fit errors of the inversion not meaningful; only wings and continuum fitted.
+- by: extractor
+  statement: Poynting flux estimate rests on assumed radii and assumed Bh rather than measured horizontal field; single 66-min dataset of one network patch.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

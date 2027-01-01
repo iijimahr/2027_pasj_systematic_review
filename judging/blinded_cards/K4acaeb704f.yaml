@@ -1,0 +1,176 @@
+blind_id: K4acaeb704f
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal hole plume, south polar region, quiet Sun
+    parameters: 1.02-1.23 Rsun; acceleration 183 +/- 12 m s^-2; sonic height ~1.27 Rsun (extrapolated)
+  quantitative: true
+  hedge: suggest
+  statement: Plumes host a subsonic, accelerating background outflow in the low corona whose mass flux is a large fraction of the global solar wind; this flow is likely the nascent solar wind.
+- id: C2
+  process:
+  - from: slow_wave@corona
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal hole plume above the limb
+    parameters: low plasma-beta; propagation at about the sound speed (~0.8 MK plasma)
+  quantitative: true
+  hedge: assert
+  statement: Propagating quasi-periodic density perturbations in plumes are interpreted as upward slow magnetoacoustic waves travelling at about the sound speed on top of the flowing background.
+- id: C3
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: plume footpoints (sources of periodic perturbations)
+    parameters: periods ~5-9 min; Alfven speed in low corona > 600 km/s
+  quantitative: true
+  hedge: possible
+  statement: If the perturbations were instead repeated supersonic outflows, periodic sources would be needed; periodic reconnection would give Alfvenic speeds, but the observed speeds appear sub-Alfvenic.
+evidence:
+- id: E1
+  kind: observation
+  statement: One day of EUV imager data in six channels of a quiet south polar coronal hole; plume and interplume lines of sight defined and DEM-subtracted to isolate plume emission, giving electron density and temperature versus height.
+  uncertainty: plume DEM obtained by subtracting interplume DEM, which also removes some plume emission; LOS length assumed from a 1 deg half-width chord (24-30 Mm)
+- id: E2
+  kind: analysis
+  statement: Plume DEM has a component near 0.8 MK taken as the plume temperature, while a ~2 MK bump is identical in both lines of sight (background).
+  uncertainty: temperature assignment argued from comparison to on-disk coronal-hole values
+- id: E3
+  kind: analysis
+  statement: Cross-correlation of density perturbations over 95 sub-images shows upward propagation; linear fits give 111 km/s at low and 161 km/s at high altitude; a constant-acceleration fit gives 183 +/- 12 m s^-2 and initial speed 67 km/s.
+  uncertainty: acceleration error +/- 12 m s^-2; speed error propagated from fit parameters and residuals
+- id: E4
+  kind: analysis
+  statement: Perturbation speed exceeds the local sound speed from ~1.05 Rsun and is ~115 km/s above it at 1.23 Rsun; the excess is taken as the background flow speed and is said to agree with Doppler-dimming radial speeds.
+  uncertainty: sound speed from temporally averaged DEM temperature; gamma = 1.67 and mu = 0.6 assumed
+- id: E5
+  kind: analysis
+  statement: Extrapolating the constant-acceleration fit, the flow becomes supersonic at 1.27 Rsun, lower than sonic heights of ~2 Rsun reported elsewhere.
+  uncertainty: extrapolation assumes constant acceleration beyond the observed range
+- id: E6
+  kind: analysis
+  statement: Fourier power of the density perturbation at 50 Mm shows significant peaks at 4.8, 5.9 and 8.9 min above a red-noise level.
+  uncertainty: red-noise model with AR(1); stated 99.9% (caption) / 99% (text) significance
+- id: E7
+  kind: analysis
+  statement: Mass flux of the plume flow estimated as 5.6e11 g/s (8.8e-15 Msun/yr) using ne = 2.1e8 cm^-3 and v = 66.5 km/s at 100 Mm, ~44.1% of the global solar wind; 134.6% if perturbations are repeated supersonic outflows.
+  uncertainty: depends on adopted filling factors (temporal 1, spatial 0.1, coronal-hole area 0.05)
+premises:
+- id: P1
+  statement: MHD waves in a flowing background appear faster than their static phase speed due to the Doppler effect.
+  source: external
+- id: P2
+  statement: Plumes are cool, dense magnetic tubes rooted above the network that guide MHD waves and show propagating intensity disturbances and/or mass flows.
+  source: external
+- id: P3
+  statement: In a low plasma-beta static medium the slow-wave phase speed is the sound speed.
+  source: general
+- id: P4
+  statement: Typical Alfven speed in the low corona exceeds 600 km/s.
+  source: external
+- id: P5
+  statement: Abundance enhancement is unlikely to build up in open coronal-hole fields, so photospheric abundances are used for temperature responses.
+  source: external
+assumptions:
+- id: A1
+  statement: Observed perturbation speed = sound speed (slow-wave speed) + background flow speed; the excess over the mean sound speed is the flow speed.
+- id: A2
+  statement: Propagation follows constant acceleration (2nd-order polynomial), also used for extrapolation.
+- id: A3
+  statement: Plume LOS length is a chord of a single plume with 1 deg half-angular width.
+- id: A4
+  statement: 'Filling factors for mass flux: temporal 1, plume area 10% of coronal hole, coronal hole 5% of the solar surface.'
+- id: A5
+  statement: Isothermal plume at ~0.8 MK; adiabatic index 1.67 and mean molecular weight 0.6.
+reasoning:
+- from:
+  - P1
+  - P3
+  - E3
+  - E4
+  - A1
+  - A5
+  to: C2
+  note: Upward-propagating density perturbations faster than the sound speed are read as slow waves Doppler-shifted by a background flow.
+- from:
+  - E4
+  - E5
+  - E7
+  - A1
+  - A2
+  - A4
+  to: C1
+  note: Excess speed gives an accelerating subsonic flow consistent with Doppler dimming; its mass flux is a large fraction of the global wind, hence nascent solar wind.
+- from:
+  - E6
+  - E7
+  - P4
+  to: C3
+  note: Alternative reading as repeated outflows needs periodic sources; reconnection-driven outflows would be Alfvenic, but measured speeds are well below the coronal Alfven speed.
+predictions:
+- id: F1
+  statement: Propagating density perturbations in plumes can serve as a seismological probe of the gradually accelerating solar wind and constrain low-corona wind models.
+  discriminates:
+  - thermal_pressure_acceleration
+  - mass_energy_advection
+  observable: speed of plume density perturbations minus local sound speed versus height
+- id: F2
+  statement: A height-resolved measurement of the polytropic index would test whether the apparent speed change is due to varying effective sound speed rather than flow.
+  discriminates: []
+  observable: polytropic index gamma versus height
+diagnostics:
+- id: D1
+  quantity: propagation speed of density perturbations relative to sound speed
+  result: supersonic above ~1.05 Rsun, excess ~115 km/s at 1.23 Rsun
+  discriminates:
+  - mass_energy_advection
+- id: D2
+  quantity: outflow speed relative to Alfven speed
+  result: sub-Alfvenic, argued against periodic reconnection jets as source
+  discriminates:
+  - magnetic_reconnection
+- id: D3
+  quantity: mass flux fraction of global solar wind
+  result: ~44.1% (134.6% if repeated supersonic outflows)
+  discriminates:
+  - mass_energy_advection
+limitations:
+- by: author
+  statement: Extrapolated sonic height (1.27 Rsun) is lower than other estimates (~2 Rsun), possibly because constant acceleration does not capture deceleration and re-acceleration at low altitude.
+- by: author
+  statement: Apparent phase-speed variation could instead come from a height-varying polytropic index due to heating/cooling misbalance; not measurable off-limb.
+- by: author
+  statement: Non-equilibrium ionization may affect the measured density and temperature.
+- by: extractor
+  statement: Single plume on a single day; mass flux strongly depends on assumed filling factors; wave speed taken as sound speed without independent check of slow-wave identity.
+missing:
+- field: heating mechanism
+  reason: not_stated
+overflow: []

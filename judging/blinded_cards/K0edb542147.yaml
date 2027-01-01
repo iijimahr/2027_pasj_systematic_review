@@ -1,0 +1,246 @@
+blind_id: K0edb542147
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@transition_region
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun EUV bright points at supergranular vertices
+    parameters: He II 304 A passband (~50,000 K), 12-min cadence, ~1 day
+  quantitative: false
+  hedge: suggest
+  statement: Mass and energy supplied to EUV bright points come primarily from magnetoconvection-forced reconnection, driven by emerging and advected flux at supergranular vertices interacting with the bright point dipole.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: bright points in energetic magnetic environment (large net imbalance, large magnetic range of influence)
+    parameters: smoothed field >~3 G and MRoI >~100 Mm
+  quantitative: true
+  hedge: suggest
+  statement: 'Hot bright points form by a two-stage process: forced reconnection loads mass and energy, and when enough energy is supplied the expanded loop system reconnects with the overlying corona (separator reconnection), raising its temperature.'
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: 'bright point cavities: regions of low net imbalance and locally closed field'
+    parameters: low smoothed field and low MRoI
+  quantitative: false
+  hedge: suggest
+  statement: Regions of locally closed, balanced field and weak quiet-Sun coronal emission cannot supply the additional mass and energy needed to make hot bright points, so cool bright points there do not become hot.
+- id: C4
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: bright point magnetic structure
+    parameters: 3- and 5-minute waves
+  quantitative: false
+  hedge: suggest
+  statement: The same forced reconnection should modify the magnetic topology so that p-modes leak into the closed system, explaining propagating 3- and 5-minute waves seen in bright points.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: flux_cancellation
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: single quiet Sun bright point
+    parameters: ~20-24 h lifetime
+  quantitative: true
+  hedge: assert
+  statement: 'Bright point lifetime is controlled by supergranular evolution: the bright point forms as converging flux concentrations approach and dies as footpoint flux cancels, leaving a unipolar region.'
+- id: C6
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: coronal holes; bright points evolving into plumes
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: In coronal holes, a bright point whose footpoint is eroded by the net imbalance may evolve into a plume, launching compressive waves and dense plasma into the fast solar wind.
+evidence:
+- id: E1
+  kind: observation
+  statement: Pixel-wise intensity distributions of He II 304 A time series show rings of enhanced skewness and kurtosis outlining bright points, spanning supergranular vertices, with enhanced normalized width on the line bisecting the footpoints.
+  uncertainty: Co-alignment within half a pixel; event threshold 10% intensity change; brightenings may be below event threshold (weak event enhancement).
+- id: E2
+  kind: observation
+  statement: Of seven skewness/kurtosis ring locations in one subfield, five have bright coronal emission; two (cavities) have dipoles and 304 A emission but no coronal bright point, and show small MRoI and low net field.
+  uncertainty: Small sample of seven.
+- id: E3
+  kind: observation
+  statement: 'One bright point tracked ~24 h: brightening as opposite flux converges and cancels, detected in 195 A (~1.5 MK) at peak 304 A brightness, then fading as negative flux is cancelled until region is unipolar.'
+  uncertainty: Single case; 6-min EUV cadence, 6-min-averaged magnetograms.
+- id: E4
+  kind: observation
+  statement: 'Pixel lightcurves: apex shows large-amplitude fluctuations near maturity; surrounding quiet Sun shows small brightenings just above mean intensity, attributed to migrating flux elements, raising skewness and kurtosis.'
+  uncertainty: Attribution stated as 'most likely'.
+- id: E5
+  kind: observation
+  statement: Automatically detected hot bright points (171, 195, 284 A, 6-h cadence) lie over regions of many 304 A events and over skewness/kurtosis rings; cavities with few hot bright points coincide with weak coronal emission and few events.
+  uncertainty: 6-hour sampling may miss short-lived hot bright points; active region excluded.
+- id: E6
+  kind: observation
+  statement: The large majority of hot bright points occur where smoothed net field exceeds ~3 G and MRoI exceeds ~100 Mm; very few overlie magnetic neutral lines.
+  uncertainty: Not stated quantitatively (no counts given).
+premises:
+- id: P1
+  statement: Magnetoconvection-driven reconnection supplies the bulk of energy to the chromosphere and transition region via thin spicule-like ejecta at supergranular scales.
+  source: external
+- id: P2
+  statement: Forced reconnection producing new topology locally changes the acoustic cut-off frequency, permitting p-mode leakage, propagation, dissipation and mass transport along inclined field.
+  source: external
+- id: P3
+  statement: He II 304 A passband emission forms near 50,000 K at the upper chromosphere/low transition region, with minor hot-line contamination.
+  source: external
+- id: P4
+  statement: Emergence or cancellation of photospheric flux is not by itself a necessary and sufficient condition for an X-ray bright point.
+  source: external
+- id: P5
+  statement: Quiet-Sun coronal energy and mass input depend on the supergranular-scale magnetic imbalance and range of influence.
+  source: external
+- id: P6
+  statement: Bright point lifetimes of ~20 hours are commonplace.
+  source: external
+assumptions:
+- id: A1
+  statement: Increases in intensity-distribution skewness and kurtosis are interpreted as small impulsive brightenings well above the pixel mean, caused by forced reconnection.
+- id: A2
+  statement: Plasma in adjoining pixels (+-2 pixels) is physically coupled to that in the studied pixel.
+- id: A3
+  statement: 304 A brightenings are the same phenomenon as spicule-like jets, though not confirmed with simultaneous chromospheric observations.
+- id: A4
+  statement: Absence of hot bright points over some rings reflects lack of interaction with the overlying corona rather than missed detections due to 6-h sampling.
+reasoning:
+- from:
+  - P1
+  - E1
+  - E4
+  - A1
+  - A3
+  to: C1
+  note: Ring statistics around bright points attributed to impulsive reconnection by advected flux loading mass and energy.
+- from:
+  - E2
+  - E5
+  - E6
+  - P4
+  - P5
+  - A4
+  to: C2
+  note: Hot bright points only where magnetic environment is energetic; second-stage coronal interaction inferred.
+- from:
+  - E2
+  - E5
+  - E6
+  - P5
+  to: C3
+  note: Cavities coincide with low imbalance and weak corona.
+- from:
+  - P2
+  to: C4
+  note: Wave leakage argued from prior results; no new wave data.
+- from:
+  - E3
+  - P6
+  to: C5
+  note: Single bright point life cycle tied to flux convergence and cancellation.
+- from:
+  - E3
+  to: C6
+  note: Extrapolation of bright point evolution to coronal-hole plumes; speculative.
+predictions:
+- id: F1
+  statement: Enhanced distribution widths at bright point apexes may be the direct signature of stage-two connection with the overlying corona; to be tested.
+  discriminates:
+  - magnetic_reconnection
+  observable: 304 A intensity distribution width at BP apex vs coronal connectivity
+- id: F2
+  statement: Coronal-hole bright points should evolve into plumes as one footpoint erodes, launching compressive waves and dense plasma into the fast wind.
+  discriminates:
+  - mass_energy_advection
+  observable: BP-to-plume evolution and photospheric flux imbalance in coronal holes
+- id: F3
+  statement: Higher-resolution simultaneous photospheric field and chromospheric-coronal observations should reveal forced reconnection and mediated p-mode leakage in bright points.
+  discriminates:
+  - magnetic_reconnection
+  - wave_excitation
+  observable: co-temporal magnetograms and multi-temperature imaging of BPs
+diagnostics:
+- id: D1
+  quantity: skewness and kurtosis of pixel 304 A intensity distributions
+  result: Rings of enhanced values outline all hot bright points; not all rings have hot bright points.
+  discriminates:
+  - magnetic_reconnection
+- id: D2
+  quantity: supergranular-scale net field and magnetic range of influence
+  result: Hot bright points mostly where net field >~3 G and MRoI >~100 Mm.
+  discriminates:
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: No simultaneous H-alpha or Ca II data to link the jets unambiguously with classical spicules.
+- by: author
+  statement: 6-hour synoptic sampling may miss short-lived hot bright points.
+- by: author
+  statement: Whether enhanced apex distribution widths signal stage-two connection remains to be seen.
+- by: author
+  statement: Modest spatial resolution (~5 arcsec elementary unit).
+- by: extractor
+  statement: No energy flux or heating rate is quantified; the reconnection mechanism is inferred from intensity statistics, not directly observed.
+- by: extractor
+  statement: Hot/cold comparison rests on a small subfield sample (seven rings) and one tracked bright point.
+missing: []
+overflow: []

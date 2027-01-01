@@ -1,0 +1,214 @@
+blind_id: Kb6cb00a100
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: kinetic_alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere of sunspots and quiet Sun
+    parameters: ionization > 1e-3, B0 = 100-1000 G, rho_i kx = 0.1, theta = 89 deg
+  quantitative: true
+  hedge: suggest
+  statement: Ohmic dissipation of kinetic Alfven waves by Coulomb collisions can balance the radiative loss of the upper chromosphere, requiring dB/B0 of about 1e-7 to 1e-6 in sunspots and 1e-5 to 1e-4 in quiet regions, which is easily achievable.
+- id: C2
+  process:
+  - from: kinetic_alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: partially ionized chromosphere
+    parameters: ionization > 1e-3; deviation for rho_i kx < 1e-3 in weakly ionized case
+  quantitative: true
+  hedge: assert
+  statement: The ohmic dissipation of kinetic Alfven waves in partially ionized plasma is dominated by electron-ion Coulomb collisions when ionization exceeds 1e-3, so a two-fluid fully ionized model describes it well in the upper chromosphere.
+- id: C3
+  process:
+  - from: kinetic_alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot vs quiet upper chromosphere
+    parameters: B0 = 1000 G vs 100 G
+  quantitative: true
+  hedge: suggest
+  statement: The kinetic Alfven wave dissipation rate is higher in stronger magnetic fields, consistent with the observed hotter upper chromosphere above sunspots.
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: resonant_absorption
+    to: kinetic_alfven_wave@chromosphere
+  - from: kinetic_alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: nonuniform upper chromosphere
+    parameters: conversion efficiency 0.01-0.1 (possibly lower)
+  quantitative: true
+  hedge: suggest
+  statement: Resonant mode conversion of Alfven waves in the nonuniform upper chromosphere can generate kinetic Alfven waves of relative intensity about 1e-5 to 1e-3, enough to meet the heating requirement.
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_cascade
+    to: kinetic_alfven_wave@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere
+    parameters: AW scale ~100 km, -5/3 spectrum, rho_i kx = 0.1
+  quantitative: true
+  hedge: suggest
+  statement: A turbulent cascade from 100 km Alfven waves to kinetic scales gives a conversion efficiency of about 1e-5, yielding kinetic Alfven wave intensities of only about 1e-7 to 1e-6, which is very low.
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere above 1 Mm
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Ion-neutral damping of Alfven waves peaks in the lower chromosphere (0.5-1 Mm); above 1 Mm its heating rate is well below the radiative cooling rate.
+evidence:
+- id: E1
+  kind: theory
+  statement: Three-fluid (electron, ion, neutral) linear dispersion relation for low-frequency, quasi-perpendicular kinetic Alfven waves including Coulomb, electron-neutral and ion-neutral collisions; reduces to the two-fluid case for zero neutrals.
+  uncertainty: Fluid model valid only for rho_i^2 kx^2 << 1; equal temperatures and isothermal index assumed.
+- id: E2
+  kind: analysis
+  statement: Numerical solutions show the parallel phase speed decreases and damping rate increases with perpendicular wavenumber; damping is higher for 1000 G than 100 G, for strongly ionized (T=1e4 K) and weakly ionized (T=6e3 K, ionization 0.02) cases.
+  uncertainty: Single angle theta = 89 deg; two parameter sets.
+- id: E3
+  kind: analysis
+  statement: Three- and two-fluid dispersion relations agree completely for ionization near 1 and their damping rates agree closely even for ionization 0.02; deviation appears for rho_i kx below 1e-3 where ion-neutral collisions dominate transverse-current dissipation.
+  uncertainty: ''
+- id: E4
+  kind: analysis
+  statement: Using semiempirical quiet and active atmosphere models, damping rate vs height from the two models agrees above about 800 km but deviates strongly below about 800 km, especially in sunspots; required wave amplitude for heating balance is 1e-4 to 1e-3 G (sunspot) and 1e-3 to 1e-2 G (quiet).
+  uncertainty: Radiative cooling rate from fitted analytical expression; rho_i kx = 0.1 fixed.
+- id: E5
+  kind: theory
+  statement: Order-of-magnitude estimate of kinetic Alfven wave intensity from turbulent cascade (efficiency ~1e-5) vs resonant mode conversion (efficiency 0.01-0.1, giving 1e-5 to 1e-3).
+  uncertainty: Conversion efficiency may be below 0.01-0.1 because rho_i kz << 1; compensation by larger-scale wave energy argued qualitatively.
+premises:
+- id: P1
+  statement: Upper chromospheric heating is magnetically correlated; sunspots are hotter than surroundings in the upper chromosphere.
+  source: external
+- id: P2
+  statement: Maximum ion-neutral dissipation of Alfven waves occurs at 0.5-1 Mm; above 1 Mm its heating falls below radiative cooling.
+  source: external
+- id: P3
+  statement: Two-fluid theory of kinetic Alfven waves with Coulomb collisions showed their dissipation dominates upper-chromospheric heating in sunspots with rate proportional to B0 squared.
+  source: external
+- id: P4
+  statement: Observed Alfven-wave magnetic fluctuations have relative intensity 0.1-0.01.
+  source: external
+- id: P5
+  statement: Alfven waves convert to kinetic Alfven waves by turbulent cascade in uniform plasma or by resonant mode conversion in nonuniform plasma.
+  source: external
+- id: P6
+  statement: Semiempirical atmosphere models of quiet and active regions give density, temperature and radiative cooling rates vs height.
+  source: external
+assumptions:
+- id: A1
+  statement: Equal temperatures for all species, isothermal polytropic index, neutral mass equal to ion mass, quasi-neutrality.
+- id: A2
+  statement: Uniform ambient magnetic field, linear plane waves, low beta, low frequency compared to ion cyclotron frequency.
+- id: A3
+  statement: Quasi-perpendicular propagation theta = 89 deg and rho_i kx = 0.1 used for heating estimates.
+- id: A4
+  statement: Heating balance set by equating Joule heating rate to radiative cooling rate; thermal conduction ignored.
+- id: A5
+  statement: Alfven waves have typical scale 100 km and a -5/3 turbulent spectrum for the cascade estimate.
+reasoning:
+- from:
+  - E1
+  - E4
+  - A4
+  - P4
+  - P6
+  - E5
+  to: C1
+  note: Required KAW amplitude for heating balance is compared to the achievable amplitude from AW conversion.
+- from:
+  - E1
+  - E3
+  - E4
+  to: C2
+  note: Collision-frequency ratio and model comparison show Coulomb collisions dominate above ionization 1e-3.
+- from:
+  - E2
+  - E4
+  - P1
+  - P3
+  to: C3
+  note: Damping rate rises with B0, matching sunspot brightening.
+- from:
+  - P5
+  - E5
+  - A5
+  to: C4
+  note: Resonant conversion efficiency applied to observed AW amplitudes.
+- from:
+  - P5
+  - E5
+  - A5
+  to: C5
+  note: Cascade across several decades of wavenumber gives small efficiency.
+- from:
+  - P2
+  to: C6
+  note: Cited prior result motivates turning to KAW Coulomb dissipation.
+predictions:
+- id: F1
+  statement: Upper chromospheric heating rate should be stronger in stronger-field regions such as sunspots.
+  discriminates:
+  - ohmic_dissipation
+  - ion_neutral_damping
+  observable: upper chromospheric temperature vs magnetic field strength
+diagnostics: []
+limitations:
+- by: author
+  statement: Two-fluid description fails in the lower sunspot atmosphere where ionization is below 1e-3.
+- by: author
+  statement: Heat conduction driven by steep gradients is not included and may affect the energy balance.
+- by: author
+  statement: Resonant conversion efficiency may be lower than 0.01-0.1 in chromospheric conditions.
+- by: author
+  statement: Fluid model valid only for rho_i^2 kx^2 much less than 1.
+- by: extractor
+  statement: No observational test or simulation; heating sufficiency rests on assumed wave amplitudes and conversion efficiencies, not on measured KAW amplitudes.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

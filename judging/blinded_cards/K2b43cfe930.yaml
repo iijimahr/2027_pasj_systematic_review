@@ -1,0 +1,362 @@
+blind_id: K2b43cfe930
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- review
+- simulation
+origin_type:
+- review
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: polar coronal holes, fast wind
+    parameters: low-frequency (mHz) Alfven waves; e.g. 0.35 mHz, 46 km/s amplitude
+  quantitative: true
+  hedge: assert
+  statement: Resolved low-frequency Alfven wave spectra in 2.5D MHD and multi-fluid models accelerate the fast solar wind to ~800 km/s through momentum transfer and wave pressure gradients.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal holes
+    parameters: empirical hyper-viscosity and hyper-resistivity
+  quantitative: false
+  hedge: assert
+  statement: In wave-driven fluid models, Alfven wave dissipation through resistive and viscous terms provides the energy to heat the solar wind; the dissipation coefficients are empirical.
+- id: C3
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: fast solar wind / coronal holes (local plasma)
+    parameters: heavy ions (O5+, He++); T_perp/T_par ~4-7 saturation
+  quantitative: true
+  hedge: assert
+  statement: Hybrid models show that high-frequency waves in the ion gyroresonant range heat heavy ions anisotropically (perpendicular), producing velocity distributions like those deduced from observations.
+- id: C4
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: multi-ion solar wind
+    parameters: protons vs heavy ions
+  quantitative: false
+  hedge: assert
+  statement: Protons are not significantly heated by ion-cyclotron waves because heavier ions absorb the resonant power, so the driving spectrum must include both low-frequency (non-resonant) and high-frequency Alfven waves.
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open magnetic structures, fast wind
+    parameters: T = 1-2 MK
+  quantitative: true
+  hedge: assert
+  statement: Thermally driven (Parker-type) wind at 1-2 MK yields about 400 km/s slow wind but cannot explain fast wind; an additional momentum source is required.
+- id: C6
+  process:
+  - from: nonthermal_particles@solar_wind
+    arrow: kinetic_instability
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: homogeneous multi-species coronal plasma
+    parameters: heavy-ion beams with drift > local Alfven speed (1.5-2 V_A)
+  quantitative: true
+  hedge: assert
+  statement: Super-Alfvenic heavy-ion beams drive an instability that heats ions perpendicularly faster than a driven wave spectrum constrained by solar wind parameters.
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: solar wind acceleration region
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Reconnection exhausts produce Alfvenic beams that could become super-Alfvenic in lower Alfven-speed regions; remnants might be seen in proton data beyond 0.3 AU.
+- id: C8
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: slow_wave@solar_wind
+  - from: slow_wave@solar_wind
+    arrow: landau_damping
+    to: nonthermal_particles@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3b
+    - '4'
+    region: solar wind plasma (local)
+    parameters: Alfven-cyclotron waves
+  quantitative: false
+  hedge: assert
+  statement: Compressible fluctuations driven by parametric instabilities of Alfven-cyclotron waves generate field-aligned proton beams drifting slightly above the Alfven speed; non-resonant parametric decay also heats ions.
+- id: C9
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: mode_conversion
+    to: fast_wave@solar_wind
+  - from: fast_wave@solar_wind
+    arrow: turbulent_dissipation
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: inhomogeneous solar wind plasma
+    parameters: high-frequency circularly polarized Alfven waves; density inhomogeneity; with/without drift
+  quantitative: true
+  hedge: assert
+  statement: Background density inhomogeneity and ion drift increase ion heating; spectra steepen in high-density regions, indicating enhanced dissipation via Alfven wave refraction and small-scale magnetosonic fluctuations.
+- id: C10
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    - 3b
+    region: fast solar wind, photosphere to 0.3 AU
+    parameters: 1.5D model, observationally constrained photospheric motions
+  quantitative: false
+  hedge: assert
+  statement: A 1.5D model from photosphere to 0.3 AU shows sufficient Alfven wave energy flux reaches the corona to accelerate the solar wind, comparing favorably with radio scintillation and spectroscopic data.
+evidence:
+- id: E1
+  kind: simulation
+  statement: '2.5D MHD coronal-hole model to 40 Rsun: low-frequency (0.35 mHz) Alfven waves give acceleration well above the isothermal Parker solution; higher-frequency waves accelerate mainly below 10 Rsun. Nonlinear longitudinal waves are produced by wave compressions.'
+  uncertainty: isothermal approximation; heating not included explicitly
+- id: E2
+  kind: simulation
+  statement: '3-fluid model with a driven f^-1 Alfven spectrum: magnetic fluctuation spectrum evolves to ~f^-2 (near Kolmogorov) at 18 Rsun, steepening further at high frequency due to dissipation.'
+  uncertainty: hyper-viscosity/hyper-resistivity coefficients
+- id: E3
+  kind: simulation
+  statement: 3-fluid model needs an empirical preferential ion heating term to reproduce faster He++ than proton outflow; equal heating per particle gives slower He++, contrary to observations. Protons can be accelerated and heated by waves alone with larger amplitude; electrons heated via coupling to protons.
+  uncertainty: heating function parameters fitted to observations
+- id: E4
+  kind: simulation
+  statement: '1D hybrid model driven by f^-1 or f^-5/3 Alfvenic spectra: O5+ perpendicular heating saturates at anisotropy ~7 after ~600 inverse proton gyrofrequencies; protons not heated significantly and remain isotropic.'
+  uncertainty: 1D, parallel propagation, homogeneous collisionless plasma
+- id: E5
+  kind: simulation
+  statement: '2D hybrid model: driven spectrum (dB/B0 = 0.06) raises O5+ T_perp/T_par to ~4-5 within ~400 inverse proton gyrofrequencies with no significant net drift; beam drifting at 1.5-2 V_A produces shell-like O5+ distributions.'
+  uncertainty: local box; homogeneous plasma
+- id: E6
+  kind: simulation
+  statement: Relaxation of ion temperature anisotropy by ion-cyclotron instability follows beta^-0.41 (O5+, 1D) and 0.71/beta^0.45 (He++, 2D) scaling, consistent with linear theory and in-situ data.
+  uncertainty: enhanced O5+ abundance (6e-4) used to shorten computation
+- id: E7
+  kind: simulation
+  statement: '2D hybrid with inhomogeneous density: spectral slopes -1.66 (wave) and -1.81 (beam) in low-density regions vs -2.53 and -2.80 in high-density regions.'
+  uncertainty: fits over limited ranges
+- id: E8
+  kind: simulation
+  statement: Hybrid dispersion of multi-ion plasma gives O6+ perpendicular velocity enhanced 20-100 times and He++ 3.5-5 times relative to protons, qualitatively consistent with large heavy-ion line widths in coronal holes.
+  uncertainty: agreement qualitative, weakly damped regime
+premises:
+- id: P1
+  statement: Fast wind (~800 km/s) comes from polar coronal holes and slow wind (~400 km/s, denser) from equatorial regions at solar minimum; heavy ion composition correlates with wind type.
+  source: external
+- id: P2
+  statement: The solar wind is heated and accelerated within 10 Rsun, per remote UV spectroscopy.
+  source: external
+- id: P3
+  statement: Heavy ions in coronal holes are preferentially heated perpendicular (T_perp/T_par > 10), hotter and faster than protons; minor ions in situ flow faster than protons by about the Alfven speed.
+  source: external
+- id: P4
+  statement: Adiabatic expansion would give T_perp < T_par, but T_perp/T_par > 1 is observed, indirectly suggesting ion-cyclotron waves.
+  source: external
+- id: P5
+  statement: Solar wind magnetic fluctuations are Alfvenic with power-law spectra (f^-1 at low and ~f^-5/3 or f^-3/2 at higher frequencies).
+  source: external
+- id: P6
+  statement: A linearized Alfven wave model driven by 3 km/s photospheric motions agrees qualitatively with observed wave amplitudes from the low corona to in situ.
+  source: external
+- id: P7
+  statement: Reconnection produces Alfvenic beams as exhaust.
+  source: general
+- id: P8
+  statement: Theoretical difficulties exist in applying ion-cyclotron resonance to coronal heating; its role is not fully understood.
+  source: external
+assumptions:
+- id: A1
+  statement: Fluid models dissipate waves with hyper-viscosity and hyper-resistivity far above classical values, empirically representing kinetic and turbulent effects.
+- id: A2
+  statement: Waves are driven at the lower coronal boundary with a prescribed broadband f^-1 spectrum, mHz frequencies, amplitude a few percent of V_A.
+- id: A3
+  statement: An empirical ion heating function is added because the observationally constrained Alfven spectrum cannot reproduce preferential heavy ion heating and acceleration.
+- id: A4
+  statement: Hybrid models treat ions as collisionless particles and electrons as a massless fluid, in local boxes of a few hundred ion inertial lengths (expanding box to include expansion).
+- id: A5
+  statement: The 2.5D MHD wave-driven model is isothermal (gamma = 1).
+reasoning:
+- from:
+  - E1
+  - A2
+  - A5
+  - P1
+  to: C1
+  note: Resolved Alfven waves in coronal hole models produce fast-wind speeds above the thermal Parker solution.
+- from:
+  - A1
+  - E2
+  to: C2
+  note: Wave dissipation via resistive/viscous terms supplies heat in fluid models.
+- from:
+  - E4
+  - E5
+  - E6
+  - E8
+  - P3
+  - P4
+  to: C3
+  note: Hybrid runs reproduce perpendicular heavy-ion heating consistent with observed anisotropies.
+- from:
+  - E3
+  - E4
+  - A3
+  to: C4
+  note: Resonant power absorbed by heavy ions leaves protons unheated; low-frequency waves needed for proton acceleration/heating.
+- from:
+  - E1
+  - P1
+  to: C5
+  note: Parker solution at 1-2 MK gives ~400 km/s, not 800 km/s.
+- from:
+  - E5
+  to: C6
+  note: Beam-driven runs heat ions faster than constrained wave spectrum.
+- from:
+  - P7
+  - E5
+  to: C7
+  note: Beam heating requires super-Alfvenic beams; reconnection exhausts could supply them.
+- from:
+  - P5
+  to: C8
+  note: Vlasov theory and hybrid runs of parametric instabilities yield proton beams consistent with observed core+beam distributions.
+- from:
+  - E7
+  to: C9
+  note: Steeper spectra in dense regions interpreted as enhanced dissipation.
+- from:
+  - P6
+  to: C10
+  note: Reviewed 1.5D photosphere-to-0.3 AU model compared to observations.
+predictions:
+- id: F1
+  statement: In-situ measurements close to the Sun of anisotropies, beams and the fluctuation spectrum in the acceleration region will constrain heating and acceleration models.
+  discriminates:
+  - ion_cyclotron_resonance
+  - kinetic_instability
+  - turbulent_cascade
+  - wave_pressure
+  observable: ion/electron velocity distributions (anisotropy, beams) and magnetic fluctuation spectra in inner heliosphere
+- id: F2
+  statement: Full-disk high-cadence EUV observations should constrain the input coronal wave spectrum and give clues on turbulent cascade processes.
+  discriminates:
+  - turbulent_cascade
+  - upward_propagation
+  observable: coronal wave spectrum (MHD frequency range)
+diagnostics:
+- id: D1
+  quantity: ion temperature anisotropy T_perp/T_par
+  result: hybrid models give heavy-ion T_perp/T_par ~4-7 with isotropic protons; observed heavy-ion anisotropy > 10 in coronal holes
+  discriminates:
+  - ion_cyclotron_resonance
+  - kinetic_instability
+- id: D2
+  quantity: differential flow speed of He++/O5+ vs protons
+  result: faster He++ than proton outflow requires preferential ion heating; wave-driven hybrid case gives no significant net drift
+  discriminates:
+  - ion_cyclotron_resonance
+  - wave_pressure
+- id: D3
+  quantity: nonthermal line width / effective temperature
+  result: unresolved Alfvenic motions significantly raise effective proton temperature; smaller relative effect for He++ near the Sun
+  discriminates:
+  - upward_propagation
+- id: D4
+  quantity: magnetic fluctuation spectral slope
+  result: f^-1 driving evolves to ~f^-2 / near -5/3; steeper (-2.5 to -2.8) in dense inhomogeneous regions
+  discriminates:
+  - turbulent_cascade
+  - turbulent_dissipation
+limitations:
+- by: author
+  statement: Fluid models use empirical dissipation coefficients and do not give kinetic details of dissipation.
+- by: author
+  statement: Hybrid models show only limited aspects of resonant dissipation, are local, and do not include electron kinetics.
+- by: author
+  statement: Ion velocity distribution evolution is not modeled from the Sun to 1 AU; electrons are treated only as a fluid.
+- by: author
+  statement: Expanding-box approach requires severe simplifications (lateral expansion only, constant wind speed).
+- by: extractor
+  statement: Review concentrates largely on the author's own model results; slow wind and closed-field sources are barely addressed.
+missing:
+- field: observation evidence (new)
+  reason: not_stated
+overflow:
+- field: premises
+  dropped: 1
+  kinds: closed/open field 2.5D model generating global circulation and north-south asymmetry

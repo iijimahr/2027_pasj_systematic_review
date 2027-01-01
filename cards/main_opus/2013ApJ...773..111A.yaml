@@ -1,0 +1,466 @@
+schema_version: '0.2'
+card_id: 2013ApJ...773..111A
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: active region coronal loops (NOAA 11428), closed field
+    parameters: footpoint rms 1.5 km/s, correlation time 60 s, B_phot = 1400 G, 22 field lines, 77 models
+  quantitative: true
+  hedge: assert
+  statement: Footpoint-driven Alfven waves reflect from Alfven-speed gradients, build to significant coronal amplitudes, and counter-propagating waves interact nonlinearly, cascading to small scales and dissipating as coronal heating in observed active-region loops.
+  loc:
+    sec: 3, 4, 7
+    fig: 2, 3
+    eq: 3, 4
+    page: 3, 4, 10
+  quote_sha256: e2d2c57547dc261b4f3ab17d59896d9b3ebd7ba7a014dc417010f7b69755dce9
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region coronal loops
+    parameters: model f19r2 example; most models
+  quantitative: true
+  hedge: assert
+  statement: The non-radiative Alfven-wave energy flux entering the corona is ~1e7 erg/cm2/s, consistent with coronal requirements, but […] rest dissipates in the photosphere and chromosphere.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: 4, 7
+  quote_sha256: c107e7d58cabe7c4e780a4d618499557c387a53f5fd00ba7086e401dcc39e85a
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active region coronal loops
+    parameters: L >= 1e4 km; p = 0.25-6 dyne/cm2
+  quantitative: true
+  hedge: suggest
+  statement: 'Time-averaged wave heating follows log Q = -2.43 - 0.95 log L5 + 0.19 log p + m log(B/B_TR): heating decreases from loop legs to top, inversely with loop length, increases with pressure; suggested valid for other active regions.'
+  loc:
+    sec: 5.1, 5.2, 7
+    fig: 4, 5
+    eq: 12, 15-22
+    page: 7-8, 10
+  quote_sha256: e61ef42141290dc7bc68759d5ebc3befda18ea661d00c32eafa2de5800a47311
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: longer active-region loops
+    parameters: eta_Q vs L
+  quantitative: true
+  hedge: assert
+  statement: Heating is non-uniform along loops, concentrated near footpoints, with longer loops showing stronger variation; the profile is a natural consequence of the model and matters for loop thermal stability.
+  loc:
+    sec: 5.1, 7
+    fig: '4'
+    eq: 13-16
+    page: 7, 10
+  quote_sha256: 58441d04d7533431879fde7cbc99c912fdcc016633bf55565679f92b48bff91e
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: one coronal loop (F19, L ~ 178 Mm)
+    parameters: boxes 19.4 s x 19.4 s
+  quantitative: true
+  hedge: suggest
+  statement: Heating is intermittent in space and time; strongest events occur where counter-propagating wave packets collide, with event energies 1.3e22-1.4e24 erg, reminiscent of nanoflares, roughly lognormally distributed.
+  loc:
+    sec: '6.1'
+    fig: '6'
+    eq: '25'
+    page: 9-10
+  quote_sha256: d4fcac63805e561593eb0f85698745fed1433d496e652c667d422dfdc4e77aad
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: loop cross-section
+    parameters: resolution ~10% of tube radius
+  quantitative: false
+  hedge: suggest
+  statement: Within the loop cross-section heating occurs in thin ridges and rings near current sheets and shear layers, covering a significant fraction of the cross-section, possibly an artifact of limited resolution and hyperdiffusion.
+  loc:
+    sec: '6.2'
+    fig: '7'
+    eq: 9, 10
+    page: '10'
+  quote_sha256: 8936a024020de5a58b57ff51ae32b76e8f80a90eccc35d2ee4f9ec6da9518ca3
+- id: C7
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: transition region / low corona
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Since modelled chromospheric heating greatly exceeds coronal heating, some of that energy may in reality be injected into the low corona by spicules, possibly altering TR reflection and raising the coronal dissipated fraction.
+  loc:
+    sec: '7'
+    fig: 2f
+    eq: ''
+    page: '11'
+  quote_sha256: 23ea90c24b692eb5264195a93387007c3a4825d7c187d38423a1eafd6462f53d
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D reduced MHD Alfven-wave simulations along 22 field lines traced in a potential-field model of an observed active region, 77 models with different coronal pressures, 3000 s each, perpendicular resolution ~100 km in corona.
+  uncertainty: Only Alfven mode; temperature/density fixed in time; TR as discontinuity; hyperdiffusion; resolution ~1/10 tube radius.
+  loc:
+    sec: 2, 3, 4
+    fig: '1'
+    eq: 3-10
+    page: 2-4
+  quote_sha256: 92aa12feaa110d9b6cc0b4b8e10303f5534fc6e8be19d637f001a4013c6b1224
+- id: E2
+  kind: simulation
+  statement: 'For model f19r2: Alfven speed rises from ~15 km/s (photosphere) to >1000 km/s (low corona); vrms grows from 1.5 to ~35 km/s mainly by density stratification; coronal heating ~1e-3 erg/cm3/s, much smaller than in the lower atmosphere.'
+  uncertainty: Single representative model shown; time average over 200-3000 s.
+  loc:
+    sec: '4'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 0b26b48baf60853f23b26bdac0e51ed9a4304ee952e17e345517af32eae76c8f
+- id: E3
+  kind: simulation
+  statement: Alfven-wave energy flux ~1e9 erg/cm2/s in the photosphere and ~1e7 erg/cm2/s through the TRs; 5-7% dissipated in the corona for most models.
+  uncertainty: Not stated beyond 'most models'.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: 4, 7
+  quote_sha256: b77ef52bbd441b0a685d4e90005d97114e00aa0c90b47007f0c360d585018b37
+- id: E4
+  kind: analysis
+  statement: Coronal heating fits a power law in B(s) with exponent m > 0.5 in most models; heating ratio eta_Q grows with loop length (from ~2 to ~70) and is fitted as a function of L.
+  uncertainty: Fit […]; constraint eta_Q ~ 1 at L = 1e4 km imposed, not simulated.
+  loc:
+    sec: 4, 5.1
+    fig: '4'
+    eq: 12-16
+    page: 4-7
+  quote_sha256: 7aef6090cfd4ad645985d1f0f4aa10debc81d86f27a05393efb35919f6c7d7d1
+- id: E5
+  kind: analysis
+  statement: 'Regression across 77 models: C0 = -2.43, C1 = -0.95 +/- 0.24, C2 = 0.19 +/- 0.12, mean log error < 0.1; adding B_TR does not improve fit (C3 ~ 0.01 +/- 0.17).'
+  uncertainty: 'Real loop-to-loop differences: same L and p give heating differing by factor 2.75 depending on footpoint field.'
+  loc:
+    sec: '5.2'
+    fig: '5'
+    eq: 17-24
+    page: 8-9
+  quote_sha256: 8fca8fa6f673b74dd4b701787a446ee4e198e9480e028deafa1ae26aa9d1b00d
+- id: E6
+  kind: simulation
+  statement: '1128 space-time boxes in loop F19: event energies min 1.3e22, max 1.4e24, mean 2.2e23 erg; roughly Gaussian in log (lognormal).'
+  uncertainty: Low-energy cutoff attributed to limited dynamic range; may become broader / power-law at full resolution.
+  loc:
+    sec: '6.1'
+    fig: '6'
+    eq: '25'
+    page: 9-10
+  quote_sha256: fd1eaadf54fbafa277b1774932af0d4dc4c5a01fe2ac7437e0db71683ec6de7e
+- id: E7
+  kind: simulation
+  statement: Cross-section heating maps show thin ridges and rings near current sheets and shear layers changing rapidly; strong pulse at s ~ 0.4L; wave injection into corona highly intermittent.
+  uncertainty: Possible artifact of resolution and hyperdiffusion.
+  loc:
+    sec: '6.2'
+    fig: '7'
+    eq: ''
+    page: '10'
+  quote_sha256: 1701e76e7dc5049da77d15011d57f4846afe6a948c102d420fe17f0a0ab004d5
+premises:
+- id: P1
+  statement: 'Earlier model: waves generated by granule-scale convective flows in kilogauss photospheric flux tubes as kink-type waves on <100 km scales, reflecting in chromosphere and TR.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: c455e4e60e196b321c275276721eac25fd71c13be3359f9aa28eee5851047228
+- id: P2
+  statement: Earlier application found Alfven wave turbulence dissipation sufficient to produce observed chromospheric and coronal heating rates in active regions, consistent with loop braiding constraints.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 7
+    fig: ''
+    eq: ''
+    page: 1, 10
+  quote_sha256: 88138e7b009af3d56077a137741ef1703cdcd6785aadd4ec5d84fba0500a8208
+- id: P3
+  statement: Alfven waves have been observed at various heights, but their role in coronal heating is not yet demonstrated.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 44522c9cc3e36002f2a4679501eae0eb8ec8824b5ce982d18252a1f9b8fd1f30
+- id: P4
+  statement: Loop thermal stability depends strongly on the heating profile; footpoint-concentrated heating leads to evaporation, condensations and thermal non-equilibrium.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 1679f5ddd469d663209b26aeb852cc5372819613f8189194b52c7e3722f9756b
+- id: P5
+  statement: Observed photospheric bright-point random motions have ~1.5 km/s rms and ~60 s correlation time.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 958c46ec61e28c3fbddcd44069359cf6a5fbe8da54e0e266eb5384e69d0fec91
+- id: P6
+  statement: Required non-radiative energy flux into active-region corona is ~1e7 erg/cm2/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 13cccd5045f7d42d8d2e9b68f0b8cd3d842cd3f3003a633d295b60c2df1ce7ba
+- id: P7
+  statement: Comparison of heating models with EUV observations found heating flux density ~ B/L, i.e. volumetric heating ~ L^-2.
+  source: external
+  card_ref: null
+  loc:
+    sec: '7'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 68a380949c83b80aa776ea66ff140722f7f4443805c8e2ed30167bcf71cdedc0
+assumptions:
+- id: A1
+  statement: 'Reduced MHD: only Alfven mode retained; slow and fast modes filtered; flows along field neglected.'
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 3, 4
+    page: '3'
+  quote_sha256: e44f95c765c13da58fd484632fceaf1cbab34194590c706cf3c67358c1bff6f4
+- id: A2
+  statement: Background temperature and density fixed in time and not in thermal equilibrium with wave heating; coronal pressure is a free parameter.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '6'
+    page: '3'
+  quote_sha256: 1169f8754d90b413f8556b6cd531c209b7bc41daa7c5036dff752fac438ac556
+- id: A3
+  statement: Potential-field (PFSS) background field with photospheric field artificially raised to 1400 G below the TR.
+  loc:
+    sec: 2, 3
+    fig: ''
+    eq: 1, 2
+    page: 2-3
+  quote_sha256: 7c1ffe3d4affde8d2bf43e6051e33093336a12b94510276c4ffc640f446da348
+- id: A4
+  statement: Transition regions treated as discontinuities where waves reflect; no chromosphere-corona energy exchange.
+  loc:
+    sec: 3, 7
+    fig: ''
+    eq: ''
+    page: 3, 11
+  quote_sha256: bb24429a4a82e74cd21a706f40a8495bc4f339c44c838b0b130179225633af69
+- id: A5
+  statement: Dissipation via hyperdiffusion with equal viscous and resistive rates scaling as fourth power of perpendicular wavenumber.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '5'
+    page: '3'
+  quote_sha256: 1c65a39ebe9f96ef09b0727036e16a30c4199532c43d5634f6b8cd2117d780fc
+- id: A6
+  statement: Coronal temperature profile prescribed with peak from RTV scaling, density from hydrostatic equilibrium; short loops assumed uniformly heated.
+  loc:
+    sec: 3, 5.1
+    fig: ''
+    eq: 6, 15
+    page: 3, 7
+  quote_sha256: 6c0adea4638ad4962fcf3823706b2bc2c10b89e3f2a1048e6671996cee9dc75b
+reasoning:
+- from:
+  - P1
+  - P5
+  - A1
+  - A3
+  - A4
+  - A5
+  - E1
+  - E2
+  to: C1
+  note: Driving observed-like footpoint motions in realistic field lines yields reflection, nonlinear counter-propagating interactions, and dissipation.
+- from:
+  - E3
+  - P6
+  to: C2
+  note: Computed flux through TR matches required value, while dissipation is mostly below the corona.
+- from:
+  - E4
+  - E5
+  - A2
+  - A6
+  to: C3
+  note: Fits across 77 models give a parametrized heating formula; generalization to other regions suggested.
+- from:
+  - E4
+  - P4
+  to: C4
+  note: Strong eta_Q dependence on L shows footpoint-concentrated heating in long loops relevant to stability.
+- from:
+  - E6
+  - E7
+  to: C5
+  note: Binning heating in space-time boxes gives nanoflare-like event energies at wave-packet collisions.
+- from:
+  - E7
+  - A5
+  to: C6
+  note: Cross-section maps show sheet-like heating sites; caveat on resolution.
+- from:
+  - E2
+  - A4
+  to: C7
+  note: Large chromospheric heating in model motivates speculation on spicule energy injection; not modelled.
+predictions:
+- id: F1
+  statement: Coronal heating rate scales with position as (B/B_TR)^m and with loop length roughly as L^-0.95 and pressure as p^0.19, weaker L dependence than ~L^-2.
+  discriminates:
+  - turbulent_dissipation
+  observable: loop thermal structure / EUV emission in 3D AR models compared to observations
+- id: F2
+  statement: At full resolution the distribution of heating event energies should broaden and possibly approach a power law.
+  discriminates:
+  - turbulent_dissipation
+  observable: nanoflare energy distribution
+- id: F3
+  statement: Loops at the active-region periphery may be thermally unstable (non-equilibrium) given footpoint-concentrated heating.
+  discriminates:
+  - turbulent_dissipation
+  observable: thermal stability, Doppler shifts and temperature fluctuations of AR loops
+diagnostics:
+- id: D1
+  quantity: heating ratio eta_Q = Q_TR / Q_min along loop
+  result: ~2 for short loops to ~70 for long loops; increases with loop length
+  discriminates:
+  - turbulent_dissipation
+  loc:
+    sec: '5.1'
+    fig: 4b
+    eq: '13'
+    page: '7'
+  quote_sha256: 0ac3672b74665e23053e08835c88d0ff7aa69d733bf5d5348fbaadb3db0ebc25
+- id: D2
+  quantity: Doppler shift measurements (planned)
+  result: not yet used; proposed as future constraint
+  discriminates: []
+  loc:
+    sec: '7'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: a09892696b16449f548a09eb6294bf73d2a33944d75896e2b15ac58dd6674e11
+limitations:
+- by: author
+  statement: 'Model not suitable for thermally unstable loops: temperature, density fixed; no mass flows.'
+- by: author
+  statement: TR treated as discontinuity; no conduction or mass exchange between chromosphere and corona.
+- by: author
+  statement: Low-energy cutoff of event distribution and broad cross-section heating may be artifacts of limited resolution and hyperdiffusion.
+- by: author
+  statement: Coronal plasma response to heating events not addressed.
+- by: author
+  statement: Real loop-to-loop differences (factor 2.75 at same L and p) not captured by the formula.
+- by: extractor
+  statement: Only 5-7% of wave energy dissipated in the corona; sufficiency of coronal heating relies on earlier work rather than this paper's thermal balance.
+- by: extractor
+  statement: Single active region; generalization to other regions is suggested, not tested.
+missing:
+- field: direct observational comparison of heating
+  reason: not_stated
+overflow: []

@@ -1,0 +1,459 @@
+schema_version: '0.2'
+card_id: 2019ApJ...883..148R
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: closed coronal loop (Cartesian line-tied box), two corotating photospheric vortices
+    parameters: L ~ 40,000 km, vortex scale ~1000 km, u ~ 1 km/s, B0 = 200 (200 km/s), hyperdiffusion n = 4
+  quantitative: true
+  hedge: assert
+  statement: Two corotating vortices create flux tubes with antiparallel azimuthal fields that reconnect and merge; afterwards an inverse cascade, sustained by Poynting flux exceeding ohmic dissipation, steadily stores magnetic energy and spreads twist.
+  loc:
+    sec: 5.1, 6
+    fig: 2, 3, 4, 5
+    eq: 16, 17
+    page: 7-11, 19
+  quote_sha256: 9db0dcd9b81d0969d989092f1c0717d27bb1756a3a60df3ad0f3ae4ca94ca71b
+- id: C2
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: closed loop, two counter-rotating vortices
+    parameters: B0 = 200, Re4 = 5e19
+  quantitative: true
+  hedge: assert
+  statement: With counter-rotating vortices the flux tubes cannot reconnect; the inverse cascade saturates because expanding tubes de-center from their vortices, reducing the velocity-field correlation and hence Poynting flux until it balances ohmic dissipation.
+  loc:
+    sec: 5.2, 6
+    fig: 6, 7, 8, 9
+    eq: '17'
+    page: 11-14, 19-20
+  quote_sha256: ae15d3a73c997a9abb35a7c330f64a405a03c3238f5d0cf4f49a983d09ea77ba
+- id: C3
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: turbulent_cascade
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: closed loop with space-filling corotating vortices (4 or 16)
+    parameters: run C standard diffusion Re = 800, f = 14; runs D-F f = 35, 7, 1.8
+  quantitative: true
+  hedge: assert
+  statement: 'Space-filling vortices yield a turbulent heated corona: a direct cascade forms current sheets dissipated ohmically, Poynting flux balances dissipation on average, and dissipation is bursty with skewed peaks.'
+  loc:
+    sec: 5.3, 5.4, 6
+    fig: 10, 11, 12, 13
+    eq: ''
+    page: 14-18, 20
+  quote_sha256: 52c6e4cb4f5928ce120898ae86dc6da482e7d731ee61b47860be3826d7ec1522
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: line-tied closed loops, especially X-ray/EUV bright active-region loops
+    parameters: f = l_c B0 / (L u_ph) >~ 1.8; hot loops f ~ 50
+  quantitative: true
+  hedge: suggest
+  statement: An inverse cascade of energy and twist (helicity condensation) does not develop for loops with f >~ 1.8, including bright active-region loops; a hierarchy of loops exists where it occurs at different rates or is inhibited.
+  loc:
+    sec: 5.4, 6
+    fig: '13'
+    eq: 18, 19
+    page: 17-18, 20-21
+  quote_sha256: c435fbe307adc069ef797ad6154bc7ccb34937059eeab68626d58d297f531878
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: closed corona driven by corotating vortices
+    parameters: nonlinear stage
+  quantitative: false
+  hedge: suggest
+  statement: In the nonlinear stage field lines stay distorted and never return to a laminar, kink-unstable state, suggesting a mechanism for a corona of marginally kink-unstable flux tubes (MHD avalanches) is lacking.
+  loc:
+    sec: '6'
+    fig: '10'
+    eq: ''
+    page: '20'
+  quote_sha256: 7efba8d27d5dd9204f86e9312308e725ef2c5b51c8c1d4ffd99e83a3189a1f1b
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: CME source regions with photospheric rotations
+    parameters: single or two corotating vortices
+  quantitative: false
+  hedge: speculate
+  statement: Energy stored by the inverse cascade can feed large events; expanding non-equilibrium twisted bundles could destabilize a pre-CME region without requiring kink instability.
+  loc:
+    sec: Abstract, 6
+    fig: ''
+    eq: ''
+    page: 1, 20-21
+  quote_sha256: 11fcb247a11fdc904829d9535d0aa0ee7f055a11702dae81db75741540c698d7
+- id: C7
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: long or weak-field loops
+    parameters: f = tau_p/tau_A <~ 3
+  quantitative: false
+  hedge: possible
+  statement: For f below about 3, time variation of photospheric cells cannot be neglected and could substantially reduce Poynting flux and helicity injection, so constant-velocity results may not apply.
+  loc:
+    sec: 5.4, 6
+    fig: ''
+    eq: '19'
+    page: 18, 20
+  quote_sha256: bc039e5dcbfb6389f469d904af45c961c658571ec448c7adce0cdc3fdc02d2a3
+- id: C8
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: closed corona
+    parameters: vortex arrangement and handedness
+  quantitative: false
+  hedge: suggest
+  statement: 'Dynamics depend strongly on vortex arrangement and handedness: higher energy releases can occur where more energy is stored (one or two corotating vortices), versus steady turbulent heating otherwise.'
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '21'
+  quote_sha256: 1f0a401565e7a513802f572955b04056280eb3e22846833234fbb470891dc99b
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Run A (two corotating vortices): reconnection between tubes starts ~12-15 tA, tubes merge by ~22.5 tA; twisted region grows to box size by ~548 tA; magnetic energy rises steadily while kinetic energy stays roughly constant; Poynting flux on average above ohmic dissipation, no strong kink dissipative peak.'
+  uncertainty: 1024x512x208 grid; single realization; viscous dissipation negligible.
+  loc:
+    sec: '5.1'
+    fig: 2, 3, 4, 5
+    eq: 15-17
+    page: 7-11
+  quote_sha256: 5904dcd373b1b489b637992fcdd918988c0e18214fba2dd917e480e4202cc28e
+- id: E2
+  kind: simulation
+  statement: 'Run B (counter-rotating): kink instability goes nonlinear ~38-40 tA with a large dissipative peak; limited inverse cascade stops by ~347 tA; magnetic energy then fluctuates around a mean, and average Poynting flux equals average ohmic dissipation.'
+  uncertainty: Run to ~650 tA; single realization.
+  loc:
+    sec: '5.2'
+    fig: 6, 7, 8, 9
+    eq: ''
+    page: 11-14
+  quote_sha256: 439bd8166ceb3c5e463d151fb3aaa314c21f01b2701f53a976241080e6e99143
+- id: E3
+  kind: simulation
+  statement: 'Run C (four space-filling corotating vortices, standard diffusion): collective kink near 58 tA merges four tubes into two with a big dissipative peak near 60 tA; then statistically steady turbulence with many current sheets, kinetic energy much less than magnetic, Poynting flux balancing dissipation, bursty skewed dissipation; no inverse cascade.'
+  uncertainty: 512^2 x 208 grid, Re = 800; injection wavenumber ~2 may limit room for inverse cascade.
+  loc:
+    sec: '5.3'
+    fig: 10, 11, 12
+    eq: ''
+    page: 14-17
+  quote_sha256: 213d81f25d5fb07d97c0a461e87dbfdd400d220ba9bd2256b0ae88b2b99080ec
+- id: E4
+  kind: simulation
+  statement: 'Runs D-F (16 vortices, f = 35, 7, 1.8): magnetic energy spectra show no inverse cascade; ratio of energy at n=1 to n=4 rises for lower f, e.g. 3.2% for B0 = 1000 and 9.1% for B0 = 50.'
+  uncertainty: Spectra normalized; three runs only.
+  loc:
+    sec: '5.4'
+    fig: '13'
+    eq: '18'
+    page: 17-18
+  quote_sha256: 601aec3ff7e03f9d893a13421385d30882ac8ec84ae6de9ead1c67fc22371fb4
+- id: E5
+  kind: theory
+  statement: 'Energetic argument: Poynting flux scales as delta b at the injection scale while spectral (cascade) flux scales with a higher power, so field intensity self-regulates to a critical value where injection equals cascade flux; also S scales with sqrt(E_M) times the boundary velocity-field correlation.'
+  uncertainty: Scaling from prior turbulence analysis; constants omitted.
+  loc:
+    sec: 5.2, 5.3
+    fig: ''
+    eq: '17'
+    page: 14, 17
+  quote_sha256: 8d8f2fea2fb7ae223e99ddc47764628951d970765b8f973bce5be3900b5e228c
+- id: E6
+  kind: analysis
+  statement: Parameter f estimated ~50 for typical hot coronal loops (B0 ~ 2000 km/s, L ~ 40,000 km, l_c ~ 1000 km, u ~ 1 km/s) and ~1.25 for other vortex-driven helicity simulations, which show inverse cascades.
+  uncertainty: Order-of-magnitude estimates.
+  loc:
+    sec: '5.4'
+    fig: ''
+    eq: '18'
+    page: '17'
+  quote_sha256: caeb6f35eb602c06368fe6bb6ddb4b6b0dff68af346880e8579aaf77ea94c482
+premises:
+- id: P1
+  statement: Simulations of footpoint shuffling by random photospheric motions show turbulent dynamics transferring energy to small scales, forming field-aligned current sheets with impulsive, intermittent nanoflare-like dissipation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 12088708c7dbea64e9071fb5c07b8ad8b2a2fbb9fd46b30beef8c73c23096d81
+- id: P2
+  statement: A single photospheric vortex twists field lines until internal kink instability dissipates ~90% of stored energy (~1e25 erg, micro-flare); in the nonlinear stage twist stays ~180 degrees and an inverse cascade expands the twisted region, releasing ~2e25 erg events on interaction.
+  source: external
+  card_ref: null
+  loc:
+    sec: 4, 6
+    fig: ''
+    eq: ''
+    page: 6, 19
+  quote_sha256: 67288d2bf645f1eeaab189aa68e1567403c5831d6d8ffb9d3290a04bec0bd9e2
+- id: P3
+  statement: 'Interaction of two flux tubes depends on the sign of the curl of the azimuthal field: same sign allows reconnection of azimuthal field lines, opposite sign does not.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: d0b803eb4032f838da3f31ea6250e21aa5987b8184d2682bca38bc30b9a9c212
+- id: P4
+  statement: Prior parametric study of line-tied reduced MHD loops found an inverse cascade only for the lowest f ~ 1.8; line-tying inhibits inverse cascades in hot loops.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.4'
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: 28b3596b551477e45c31821512e868a27fc86700b7ca30eaf585f7e1796dc4ce
+- id: P5
+  statement: Fully compressible simulations show significant radiative emission only for high f (>~30), and rapidly changing boundary velocity (tau_p/tau_A <~ 3) strongly decreases Poynting flux and emission.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.4'
+    fig: ''
+    eq: ''
+    page: '18'
+  quote_sha256: d2f3233503af410090d4ad1fab078f7ed0ad42ba68dfe8ad128dd93f9c3de306
+- id: P6
+  statement: Isolated photospheric vortices are observed in intergranular lanes and between supergranular cells; photospheric rotations are detected in CME source regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: 19, 21
+  quote_sha256: 821ee69fbf5fa708bca428e1e6caa3a8d44dc814a18d4ab9ac7e66411cfdbd9f
+- id: P7
+  statement: Reduced MHD applies to low-beta plasma with strong guide field; compressible simulations with conduction and radiation keep dynamics in the reduced MHD regime.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 30469f8afb9dcf1452ab47efe1383fe4bb47af984c2b4e35b926e71aa7ad4ef4
+assumptions:
+- id: A1
+  statement: Cartesian reduced MHD box with strong uniform axial field, constant uniform density, no curvature, line-tied at both plates.
+  loc:
+    sec: 2, 6
+    fig: ''
+    eq: 1, 2
+    page: 2-3, 21
+  quote_sha256: f32180f2ba26f51a27867cf219dec19a0115cc8b2bc506a83c0f08edb5dbf1ef
+- id: A2
+  statement: Boundary forcing is time-independent vortical velocity at the top plate only (bottom plate motionless), rms 1/2 in units of 1 km/s.
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: 7-12
+    page: 4-5
+  quote_sha256: 00b933a60485ad83bad54647785ca636decd35b04cb3a48b4ee0316cde6bd3da
+- id: A3
+  statement: Hyperdiffusion (n = 4) used to suppress large-scale numerical diffusion, except run C with standard diffusion.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 5, 6
+    page: 3-4
+  quote_sha256: adeb14e61725cd7419fd01b245083dcb1aeec6927b7d65a17a036c502f38ca49
+- id: A4
+  statement: 'Loop parameters: L ~ 40,000 km, convective scale ~1000 km, B0 = 200 (200 km/s) in runs A-C.'
+  loc:
+    sec: 2, 5.1
+    fig: ''
+    eq: ''
+    page: 3, 7
+  quote_sha256: 075b02eac0e557fe7cc9221c925150260982c72128df8d255e2bee5a024d3da4
+- id: A5
+  statement: Separated (not adjacent) corotating vortices are expected to behave like run A after kink and inverse cascade bring them into contact (hypothesis, not simulated).
+  loc:
+    sec: 5.1, 6
+    fig: ''
+    eq: ''
+    page: 7, 19
+  quote_sha256: 2367587c45b74129d6a01e1bdae53fb08f1170fda600e22a20d4ba78556a1822
+reasoning:
+- from:
+  - P3
+  - E1
+  - A1
+  - A2
+  to: C1
+  note: Antiparallel azimuthal fields reconnect; S > J surplus feeds inverse cascade.
+- from:
+  - P3
+  - E2
+  - E5
+  to: C2
+  note: No reconnection; de-centering reduces correlation and Poynting flux to balance dissipation.
+- from:
+  - P1
+  - E3
+  - E4
+  - E5
+  to: C3
+  note: Space-filling forcing reaches statistically steady turbulent state with direct cascade and current-sheet dissipation.
+- from:
+  - P4
+  - P5
+  - E4
+  - E6
+  to: C4
+  note: No inverse cascade for f >= 1.8 in runs D-F; hot loops have f ~ 50.
+- from:
+  - E3
+  - E1
+  to: C5
+  note: Nonlinear fields never return to laminar kink-unstable state.
+- from:
+  - P2
+  - P6
+  - E1
+  to: C6
+  note: Stored energy from inverse cascade plus expansion could destabilize CME region (speculative).
+- from:
+  - P5
+  to: C7
+  note: Constant-velocity forcing valid only when tau_p > tau_A.
+- from:
+  - E1
+  - E2
+  - E3
+  to: C8
+  note: Comparison across vortex arrangements.
+predictions:
+- id: F1
+  statement: Inverse cascade of energy and twist (helicity condensation) should not operate in loops with f >~ 1.8, especially bright active-region loops; it may only appear in long or weak-field loops.
+  discriminates:
+  - magnetic_relaxation
+  observable: twist/helicity distribution vs loop length and field strength
+- id: F2
+  statement: Coronal regions above corotating vortex pairs can accumulate magnetic energy over time and produce larger releases; counter-rotating or space-filling vortices yield steady turbulent heating.
+  discriminates:
+  - magnetic_relaxation
+  - ohmic_dissipation
+  observable: photospheric vortex handedness and arrangement vs coronal energy release statistics
+diagnostics: []
+limitations:
+- by: author
+  statement: 'Geometry simplified: Cartesian, no curvature; curvature alone can lead to flux tube expansion.'
+- by: author
+  statement: Boundary velocity constant in time; for f <~ 3 time variation could substantially reduce Poynting flux and helicity injection.
+- by: author
+  statement: Dynamics at varying vortex separation not simulated; left for future work.
+- by: author
+  statement: Run C injection wavenumber ~2 may limit room for inverse cascade.
+- by: extractor
+  statement: No thermodynamics or radiation (incompressible reduced MHD), so heating is inferred from ohmic dissipation only; no direct observational comparison.
+- by: extractor
+  statement: Each configuration is a single run; statistical robustness not assessed.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

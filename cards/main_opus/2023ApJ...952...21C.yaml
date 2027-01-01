@@ -1,0 +1,359 @@
+schema_version: '0.2'
+card_id: 2023ApJ...952...21C
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: expanding volume of an emerging bipolar region (photosphere-chromosphere into low corona)
+    parameters: single-fluid MHD with perpendicular (ambipolar/Cowling) resistivity; same initial plasma beta in FI and PI
+  quantitative: true
+  hedge: assert
+  statement: Perpendicular resistivity from partial ionization reduces the adiabatic cooling of the expanding emerging field, but does not heat the plasma above the nominal background values, so it is not a generic atmospheric heating mechanism in this case.
+  loc:
+    sec: 3.4; 4
+    fig: 13, 14
+    eq: '6'
+    page: 10, 12
+  quote_sha256: 2e6d34ddb11a6a210e8dc8b19d39632c4964fce1ec4fe19d4ff4f73d2bc93dd9
+- id: C2
+  process:
+  - from: bulk_flow_ke@photosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: apex of emerging flux tube
+    parameters: PI vs FI
+  quantitative: false
+  hedge: assert
+  statement: With partial ionization, the emerging field slips through the plasma and carries less dense plasma to and above the solar surface, so its apex is lighter and expands into the atmosphere earlier than in the fully ionized case.
+  loc:
+    sec: 3.1; 4
+    fig: '2'
+    eq: ''
+    page: 5, 12
+  quote_sha256: 7be7f081bf4e6459d12309309924731d12eecfa26c053296eb4ceacf38bf92f3
+- id: C3
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    region: emerging bipolar region
+    parameters: PI tube has same beta but larger B0 (7882 G vs 3150 G)
+  quantitative: true
+  hedge: suggest
+  statement: The emerged flux into the atmosphere is a little larger in the partially ionized run, but this is attributed mainly to its larger initial field strength; partial ionization alone does not determine the flux transferred above the surface.
+  loc:
+    sec: 3.3; 4
+    fig: 10, 11, 12
+    eq: 22-24
+    page: 8-9, 12
+  quote_sha256: 5308b70a48802ad8d3455ebdd8fef23cbdcda29edf003abd96a29462ce5726c9
+- id: C4
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    region: flux tube axis below the photosphere
+    parameters: PI case
+  quantitative: true
+  hedge: assert
+  statement: In the partially ionized case the tube axis stays about 2 Mm below the photosphere (failed axis emergence), because ion-neutral collisions there act as a deceleration without decoupling the ions.
+  loc:
+    sec: 3.1; 4
+    fig: 2, 4
+    eq: ''
+    page: 5, 12
+  quote_sha256: 5f1608357cbe0f39a7a40441e5bcb315ee6dc5902e38584548991e136f85fbf9
+- id: C5
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: polarity inversion line of emerging bipolar region
+    parameters: Poynting flux at z = 1.2 Mm, FI and PI
+  quantitative: true
+  hedge: assert
+  statement: After the bipolar region emerges, the shear term of the Poynting flux overtakes the emergence term and becomes dominant in both runs; the difference is larger in the partially ionized case than in the same-beta fully ionized case.
+  loc:
+    sec: '3.3'
+    fig: 7, 8, 9
+    eq: 20, 21
+    page: '7'
+  quote_sha256: a5c6ae5a65eb3fb291f6035eee38d7753a325f47a46ecf764b518db11948c73c
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: flux rope above emerging region; low corona to ~57 Mm
+    parameters: no ambient field; torus instability plus tether-cutting (FI case)
+  quantitative: false
+  hedge: assert
+  statement: Partial ionization does not prevent shearing and reconnection along the polarity inversion line from forming flux ropes that erupt; reconnection jets beneath the rope form a hot column, leaving a post-flare loop.
+  loc:
+    sec: 3.4; 4
+    fig: '15'
+    eq: ''
+    page: 10, 12-13
+  quote_sha256: 95dda13b93079d875b0591e5277194351cd4f38c96b3765959dfdfc063ff4547
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Temperature along height at the domain center when the field has expanded into the corona: inside the expanding volume the PI run rises to about 3000 K, still below the nominal background; the FI run is cooler due to adiabatic expansion.'
+  uncertainty: single snapshot per run (t=2782 s / 3042 s); no error estimate
+  loc:
+    sec: '3.4'
+    fig: '14'
+    eq: ''
+    page: '10'
+  quote_sha256: 4f64df560a750a889f1eb580bef923c148e653a231b0ea7813b1f36bcb89741f
+- id: E2
+  kind: simulation
+  statement: 'Height-time profiles: both tube axes rise alike until ~25 min; afterwards the FI axis reaches the photosphere while the PI axis stays ~2 Mm below; PI field expands above the photosphere earlier.'
+  uncertainty: not stated
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '5'
+  quote_sha256: fc9f30e1ebdf92d20a1e392bf245eba32a6e038e2e6d43fb67a301064d589df2
+- id: E3
+  kind: simulation
+  statement: 'Sub-photospheric cross-sections: PI tube adopts a spindle-like shape with more vertical than horizontal expansion; photospheric polarities are more circular and compact in PI, with more pronounced magnetic tails in FI.'
+  uncertainty: qualitative
+  loc:
+    sec: 3.1, 3.2
+    fig: 3, 4, 5
+    eq: ''
+    page: '5'
+  quote_sha256: c53fa9502a7008d554723e79dd6d8a9ef7b3256f2afcedb6ccf88332e5bfa168
+- id: E4
+  kind: simulation
+  statement: 'Normalized field components at the photosphere: a larger fraction of the field emerges in FI; Bz dominates in PI, the axial By dominates in FI, and the azimuthal component is second in FI but weakest in PI.'
+  uncertainty: not stated
+  loc:
+    sec: '3.2'
+    fig: '6'
+    eq: ''
+    page: '7'
+  quote_sha256: 8188b879151db811fb063576216e97d55b653500e20db97f52cfd6d8986de4df
+- id: E5
+  kind: simulation
+  statement: 'Poynting flux at z = 1.2 Mm split into emergence and shear terms: emergence term first larger, shear term later dominant; oscillations after ~80 min due to eruptions; shear-minus-emergence larger in PI than same-beta FI, but larger still in an FI run with the same initial B.'
+  uncertainty: not stated
+  loc:
+    sec: '3.3'
+    fig: 7, 8, 9
+    eq: 20, 21
+    page: 7-8
+  quote_sha256: 481bba32653ef2976e1a91287a1265c64a807bb427746d186d58fb2df898f68f
+- id: E6
+  kind: simulation
+  statement: 'Normalized in-plane and vertical emerged flux: PI larger before ~53 min, FI larger later; maximum vertical flux above the photosphere similar in both (slightly larger in FI). Axial-field energy fraction higher in PI, attributed to initial conditions; an extra FI run with PI-equal B gives earlier and higher values.'
+  uncertainty: extra run not shown
+  loc:
+    sec: '3.3'
+    fig: 10, 11, 12
+    eq: 22-24
+    page: 8-9
+  quote_sha256: 803bec67d34a67511ab3f790bb6ffbecdc0c8a9e81989d0056f97fed267d7c28
+- id: E7
+  kind: simulation
+  statement: 'First FI eruption at ~82.6 min: cool dense flux-rope core at z = 25-30 Mm with a hot vertical column of bidirectional reconnection jets from z ~ 3 Mm beneath; by ~86.9 min the rope has left the domain, leaving a growing post-flare loop.'
+  uncertainty: shown for FI only; PI eruptions deferred to future work
+  loc:
+    sec: '3.4'
+    fig: '15'
+    eq: ''
+    page: '10'
+  quote_sha256: 5159c05ff1e7f3e03e82c9ef0ac8cec1530864c20cb5af6dc6576dae49a6873a
+premises:
+- id: P1
+  statement: The photosphere and chromosphere are partially ionized, containing neutrals as well as ions and electrons.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 3f872329235d8be8331ab98749a1ab6c6e1bc1313d0c60d97f7a461f07f5f28a
+- id: P2
+  statement: Earlier 2.5D/3D partially ionized emergence models found perpendicular resistivity dissipates cross-field currents, yields force-free coronal fields, and lifts less chromospheric material.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 59f166e6697b9165924d355c0ad4f9f8291d5b63b5a0cad27f2de6aaf5b5ed78
+- id: P3
+  statement: A 2.5D model with ionization-recombination found reduced rise of the tube axis, up to 89% less lifted material, and reduced free magnetic energy supplied to the corona, disfavouring unstable coronal structures.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 6d0b8cb2a54f0e369021ac72b16295a310def5c56e3b998748d4ef27478e42b3
+- id: P4
+  statement: Partial ionization via induced perpendicular resistivity has been proposed as an important heating mechanism in the solar atmosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 23545af0b9b705976f6ddd8b7c2a32dc315a96dfd903fe98afca1ed69c6d265d
+- id: P5
+  statement: Successive eruptions in the same setup arise from torus instability combined with tether-cutting reconnection; eruptions may be confined if the rope's free energy is small.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 02695e2e33239a44d0977bd02bde6f6cdc467eab849f6e0db4bfd51474b5e44c
+assumptions:
+- id: A1
+  statement: Single-fluid MHD with perpendicular resistivity from ambipolar diffusion; Hall term neglected; constant uniform resistivity and viscosity rather than collision-based values.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: 3, 6
+    page: '2'
+  quote_sha256: c0aa86c574afcb7ee8fcbc4c231994ffe3a1bd16f0c348c13fc2c6b334948239
+- id: A2
+  statement: Ionization from Saha (below photosphere) and modified Saha (above); internal energy includes the hydrogen ionization energy.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '9'
+    page: '3'
+  quote_sha256: 162d42ed4a68fe5dc4508eb2e4f2f927aa8aad5109450de77d8d7ff143a2bde6
+- id: A3
+  statement: Prescribed tanh temperature profile (6360 K to 0.95 MK) in hydrostatic equilibrium over an adiabatic interior; isothermal corona.
+  loc:
+    sec: '2.2'
+    fig: '1'
+    eq: '10'
+    page: '3'
+  quote_sha256: ba640974f560a6d93d504752ecde72a695b3d8accdbadaf7b02b590df8b00a0d
+- id: A4
+  statement: Twisted buoyant flux tube 2.3 Mm below the photosphere with equal initial plasma beta (18.4) in both runs, implying different B0.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: 14-19
+    page: '4'
+  quote_sha256: cd18aaba4463727d63c1a7c30449e6c0a6bbab5c3b96fe63210b1fe3977b9e9e
+- id: A5
+  statement: No pre-existing ambient field in the atmosphere; closed bottom, open top and x boundaries, periodic y.
+  loc:
+    sec: 2.2; 3.4
+    fig: ''
+    eq: ''
+    page: 3, 10
+  quote_sha256: 7976b795091d3fd689186dc873cf593020703f524d681483aeef72649fa68e4d
+reasoning:
+- from:
+  - P4
+  - A1
+  - E1
+  to: C1
+  note: Comparing PI and FI temperature inside the expanding volume, PI only offsets adiabatic cooling, never exceeding background, so ion-neutral dissipation is not heating here.
+- from:
+  - P2
+  - A1
+  - E2
+  to: C2
+  note: Slippage from ion-neutral collisions lets field rise without dense plasma, so the apex is lighter and expands earlier.
+- from:
+  - A4
+  - E6
+  to: C3
+  note: Larger emerged flux/axial energy in PI traced to its larger initial B; extra FI run with same B confirms.
+- from:
+  - P3
+  - E2
+  - E3
+  to: C4
+  note: Axis stalls ~2 Mm below the surface in PI; interpreted as collisional deceleration without decoupling.
+- from:
+  - E5
+  to: C5
+  note: Shear term of Poynting flux dominates after emergence.
+- from:
+  - P3
+  - P5
+  - E5
+  - E7
+  to: C6
+  note: Eruptions occur despite PI, contradicting the 2.5D expectation that PI hinders unstable structures.
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: Eruption onset and evolution in PI vs FI, and the PI effect on recurrent eruptions, are deferred to a forthcoming paper.
+- by: author
+  statement: The flux-amount comparison is confounded by different initial field strengths at equal beta.
+- by: author
+  statement: Constant resistivity is used instead of collision-frequency-based values, to isolate the perpendicular resistivity term.
+- by: extractor
+  statement: No ambient coronal field or convection; heating conclusion is for one emerging-flux configuration and the authors qualify it 'at least in this case'.
+- by: extractor
+  statement: No comparison with observations.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

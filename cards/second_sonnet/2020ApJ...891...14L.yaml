@@ -1,0 +1,224 @@
+schema_version: '0.2'
+card_id: 2020ApJ...891...14L
+variant: heavy
+paper_type:
+- analysis
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@corona
+    arrow: interchange_reconnection
+    to: magnetic_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: global corona, boundaries of open and closed flux near the streamer belt, 1 to 19 Rsun
+    parameters: idealized differential-rotation simulation, 2.5-2.8 rotations
+  quantitative: true
+  hedge: assert
+  statement: Slip-back mapping identifies and quantifies interchange reconnection between open and closed flux; in the test simulation it is the dominant process of flux transfer (CCO, COO, OCC classes, fluxes ~1e20 Mx) and covers under 2% of the boundary area.
+  loc:
+    sec: 3.1, Table 1
+    fig: 4, 5
+    eq: ''
+    page: 11-16
+  quote_sha256: 2b5059b19b94708aaf16298663e6e99ce558aae460bfac12e21c65e791eabcc5
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: helmet streamer, southern coronal hole boundary
+    parameters: one OCC flux tube analysed
+  quantitative: false
+  hedge: suggest
+  statement: Interchange reconnection in the example occurs at a generalized separator at the intersection of separatrix surfaces in the streamer, within strong current density, where closed, open and disconnected lines meet.
+  loc:
+    sec: '3.3'
+    fig: '7'
+    eq: ''
+    page: 17-18
+  quote_sha256: 9829c8512feb339f06d857dc3734ead45cf679ad4c84fc641cc8978122020cf8
+- id: C3
+  process:
+  - from: magnetic_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - 3b
+    - '4'
+    region: slow solar wind source regions
+    parameters: not tested in this paper
+  quantitative: false
+  hedge: speculate
+  statement: The method can locate interchange reconnection sites, so it could later test whether highly variable slow solar wind originates there; this hypothesis is not tested here.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '20'
+  quote_sha256: bfffce6e134332bffe289bc4bfc0cf9de863890a09b3273f55d229e42f011b10
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Slip-back maps over 550-600 code units (2.5-2.8 rotations) of a 3D MHD run with accelerated differential rotation: 54% of boundary area stays open, 42% stays closed, under 2% shows interchange reconnection, 0.01% opening via wind advection.'
+  uncertainty: Mesh 101x101x181; mapping on 0.25 degree grid; area fractions are those of an idealized, sped-up (x10) differential-rotation run.
+  loc:
+    sec: '3.1'
+    fig: 4, 5
+    eq: ''
+    page: '11'
+  quote_sha256: 3d2a8aad27022b61487d7c66fd1f6d19b4393ed55af77a0d063aada838e4b218
+- id: E2
+  kind: analysis
+  statement: Magnetic fluxes of reconnected classes at lower and upper boundaries (Table 1), e.g. CCO about 2e20 Mx, OCC about 2e20 Mx; fluxes agree between boundaries to two significant digits.
+  uncertainty: Accurate to two significant digits for large fluxes; accuracy decreases for smaller fluxes; DOO and DOC likely have significant errors.
+  loc:
+    sec: 3.1, 3.2
+    fig: ''
+    eq: ''
+    page: 13-16
+  quote_sha256: 359a282f479363745a87b64d6e270652b31b383e4292536eaa1a9538d3654e07
+- id: E3
+  kind: analysis
+  statement: Footpoint slippage in OOO and CCC regions is smooth without jumps (except one streak of 122-145 degrees longitude), taken to mean almost no reconnection there and some numerical diffusion.
+  uncertainty: Slippage can also come from tracing errors, velocity interpolation (about 2% change per step), resistive and numerical diffusion; the last two are not separated.
+  loc:
+    sec: '3.2'
+    fig: '6'
+    eq: ''
+    page: 14-17
+  quote_sha256: 1313780de770c704708406de96f7cea61283cb80b0fbd80171d38006eb974866
+- id: E4
+  kind: simulation
+  statement: Field-line structure around one OCC flux tube shows past and present reconnection fronts, an open hyperbolic flux tube, and a generalized separator in strong current density.
+  uncertainty: Qualitative; single example.
+  loc:
+    sec: '3.3'
+    fig: '7'
+    eq: ''
+    page: '17'
+  quote_sha256: 516d4ce3479b1be8105d5bd19359926dafb96ccd5f8938497f69e3b8456f4165
+premises:
+- id: P1
+  statement: Reconnection can be quantified by changes of magnetic connectivity (slippage of plasma relative to field lines), tied to enhanced parallel electric field in a nonideal region.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: c38548136ca623062fcc1739224756fe083f11ca175be8acb4ddd6b8ca61f7ea
+- id: P2
+  statement: One class of slow-wind theory has the wind arising quasi-statically from large expansion factor regions; another says it is dynamic and involves open-closed reconnection and plasma exchange; whether topology changes matter is controversial.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 9667131d63b0b9bb42d8bcb899ee6b1389036f3458ae610bcffed2a57639e2f5
+- id: P3
+  statement: Separatrix surfaces and quasi-separatrix layers near the streamer belt favor reconnection and are hypothesized as a slow-wind source.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 7266c1ce92b5b96ab9be78e21dba3f4a00f1e7198bab3bf0147e460bfe122283
+- id: P4
+  statement: In ideal MHD the slip-back mapping is the identity; deviations indicate reconnection or diffusion.
+  source: general
+  card_ref: null
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: 6, 7
+    page: '6'
+  quote_sha256: d6983cd455a599ed0e20e1c6581afefa68b03465e18f05a236b328579c3b9ccc
+assumptions:
+- id: A1
+  statement: Reconnection effects are identified from changes of connection type only; trivial classes (CCC, OOO) do not exclude reconnection among lines of the same type.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: a44f48074caf03401eb08bf40c4c4907bf18d6783cbae94009db2e2df8844e96
+- id: A2
+  statement: A single-reconnection scenario is used to interpret the classes, although multiple events may give the same result.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 43eebaf0c71147240b1c4762afb8231bb101f46f762a5560b4299079617579ed
+- id: A3
+  statement: Open versus disconnected status at the helmet-streamer core is conditional on the upper boundary radius (19 Rsun used).
+  loc:
+    sec: 2.2, 3.1
+    fig: ''
+    eq: ''
+    page: 7, 11
+  quote_sha256: c1ae16e448af2fcb2952a9c93c6c6426b72674353aaa4472b492ca8783161b82
+reasoning:
+- from:
+  - P1
+  - P4
+  - A1
+  to: C1
+  note: Connectivity changes from slip-back mapping classify and quantify interchange reconnection.
+- from:
+  - E1
+  - E2
+  - E3
+  to: C1
+  note: Class areas and fluxes show interchange classes dominate flux transfer; smooth slippage elsewhere.
+- from:
+  - E4
+  - P3
+  to: C2
+  note: Separator geometry in strong current density identified as the reconnection site.
+- from:
+  - P2
+  - E1
+  to: C3
+  note: Method could be used to test the dynamic slow-wind origin; not done here.
+predictions:
+- id: F1
+  statement: Highly variable solar wind should originate at interchange reconnection sites identified by the extended mapping, a test planned with MHD models and solar wind measurements.
+  discriminates:
+  - interchange_reconnection
+  observable: in situ wind measurements traced to interchange reconnection regions in MHD models
+diagnostics: []
+limitations:
+- by: author
+  statement: Current implementation needs footpoint tracking, not possible near polarity inversion lines or with flux emergence; generalization is deferred.
+- by: author
+  statement: Resistive and numerical diffusion cannot be separated; multiple reconnection events may look like one.
+- by: author
+  statement: Test uses an idealized run with differential rotation sped up tenfold and a polytropic model; low resolution causes numerical diffusion.
+- by: extractor
+  statement: No wind property (speed, composition) is computed; the link to slow wind acceleration is a motivation, not a result.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

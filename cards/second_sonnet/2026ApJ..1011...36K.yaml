@@ -1,0 +1,354 @@
+schema_version: '0.2'
+card_id: 2026ApJ..1011...36K
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: emerging flux tube meeting antiparallel ambient open coronal field
+    parameters: tube B0=6300 G, ambient 10 G, domain 64.6 Mm cube
+  quantitative: true
+  hedge: assert
+  statement: Emerging twisted flux pushes against oppositely directed ambient coronal field and forms an extended current sheet at the interface, storing free energy there.
+  loc:
+    sec: '3.1'
+    fig: Fig. 1
+    eq: ''
+    page: '4'
+  quote_sha256: 604999649ff52094af9430fe69db42f7a27bfe74dd356aa3c2c8ebfb4dce68d2
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: interface current sheet, jet spire along open field
+    parameters: standard jet at ~50 min
+  quantitative: false
+  hedge: assert
+  statement: Reconnection in the interface current sheet drives bidirectional outflows; the upward branch forms a standard jet.
+  loc:
+    sec: '3.1'
+    fig: Fig. 1
+    eq: ''
+    page: '4'
+  quote_sha256: 4e350f43d4828881f90615f2b7130d98641741eef14644aecd61f4edc8232dc2
+- id: C3
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: polarity inversion line of emerged flux, low atmosphere
+    parameters: four blowout jets in 144 min
+  quantitative: true
+  hedge: assert
+  statement: Continued photospheric shearing drives reconnection along the polarity inversion line, producing repeated flux ropes that erupt as blowout jets.
+  loc:
+    sec: '3.2'
+    fig: Fig. 2
+    eq: ''
+    page: 4-5
+  quote_sha256: b455a83945ab46d4d0cad853b7b1592f76c98d5af36e6c972718773a2473fbf8
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed-field region at open/closed boundary
+    parameters: sheets 10-20 Mm fragment to clusters <1 Mm
+  quantitative: true
+  hedge: assert
+  statement: The large-scale current sheet fragments into a hierarchy of rare, intermittent sheet-like structures with power-law distributed volumes; eruptions increase their number and strength.
+  loc:
+    sec: 4.4, 5
+    fig: Fig. 6, 7
+    eq: ''
+    page: 11, 13
+  quote_sha256: 6c86ed6ca4d8577450336d21161b6df3230303b531267df0f32c7425d0fa164c
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: turbulent_cascade
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal sub-volume
+    parameters: 1-10 Mm slope -1.62; <1 Mm slope -4.29
+  quantitative: true
+  hedge: suggest
+  statement: Large-scale magnetic energy spectrum is Kolmogorov-like, steepening at small scales, interpreted as reconnection-mediated structuring rather than a single inertial range.
+  loc:
+    sec: 4.2, 5
+    fig: Fig. 4
+    eq: ''
+    page: 8, 13
+  quote_sha256: 373cddaf43ef5bbb73f4a7376f8f4792c16cceb1856e8e268f6d0fa0800930d4
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: strong-current clusters (filling factor ~1% of current population)
+    parameters: cluster energies 1e20-1e25 erg, index -1.56; u=3-5 erg cm-3 gives ~10 MK without losses
+  quantitative: true
+  hedge: suggest
+  statement: Intense sheet-like current clusters dissipate Ohmically in an intermittent power-law distribution of events, providing a natural site for impulsive coronal heating.
+  loc:
+    sec: 4.4, 5
+    fig: Fig. 8
+    eq: W_j, (2)
+    page: 12-14
+  quote_sha256: 1b7ff68c0316fd395c4aaa690fcf5f47ca35cc6d23977663b329dae206f0405f
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: boundary between closed and open field, jet spire
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: The closed-field domain continuously supplies plasma to the open-field region by reconnection between the two systems, and strong current sheets are advected upward along open field.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: 5-6
+  quote_sha256: c7f3b0737b58cc8ed8aec20709376f3ad8294759a3250b5dac34f4ad96e72d86
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D resistive MHD run with convection zone to corona, 420^3 grid, 144 min, recurrent eruptive flux emergence with four blowout jets.
+  uncertainty: Uniform large resistivity eta=0.01 for stability; Lundquist number far below solar; no resolution or resistivity scan.
+  loc:
+    sec: '2'
+    fig: Fig. 2
+    eq: ''
+    page: 3-5
+  quote_sha256: e6bbcb48b4c07393980a0f4e7c7a485fc6ed29b2b515c52608182753adf7b028
+- id: E2
+  kind: analysis
+  statement: Parallel current histogram has a Gaussian core and two power-law tails (index -1.45 and -3.82); about 0.4% of positive values lie in the steepest tail.
+  uncertainty: Single snapshot (t=122.8 min) mainly shown; indices representative of resolution and resistivity.
+  loc:
+    sec: '4.1'
+    fig: Fig. 3
+    eq: ''
+    page: 6-7
+  quote_sha256: e34fc43146e42e7ffd8017b0dbd64d698d797c45d498f556813770dbfe281db5
+- id: E3
+  kind: analysis
+  statement: Coronal magnetic energy spectrum has slope -1.62 at large scales and -4.29 at small scales.
+  uncertainty: Hann window on non-periodic domain; one snapshot.
+  loc:
+    sec: '4.2'
+    fig: Fig. 4b
+    eq: ''
+    page: 7-8
+  quote_sha256: dc5751ff88edd0c65f2f6383ea30b71fa3e94da656f13e965c5a7db94ebdef5c
+- id: E4
+  kind: analysis
+  statement: Box-counting fractal dimension is 2.02 for the strongest currents (sheet-like) and 2.98 for the weak currents (space-filling), nearly constant in time.
+  uncertainty: Largest scales above 100 boxes excluded from fit.
+  loc:
+    sec: '4.3'
+    fig: Fig. 5
+    eq: (1)
+    page: 9-10
+  quote_sha256: ab87fae001731ee7c7eae32ff5f5e5e24da6a8c5f6aa398e61c01edcf8d5163e
+- id: E5
+  kind: analysis
+  statement: Cluster volumes follow a power law (index -1.8); Ohmic energy per cluster follows a power law (index -1.56) over 1e20-1e25 erg, with lifetimes assumed ~100 Alfven times.
+  uncertainty: Lifetime assumption is an estimate; clusters with fewer than 10 grid points and the single large flux rope cluster excluded.
+  loc:
+    sec: '4.4'
+    fig: Fig. 7, 8a
+    eq: ''
+    page: 11-12
+  quote_sha256: 7af974f856a3bf12e5f4a2a08ed64d4097c112a45f407b297c81afca4778b78f
+premises:
+- id: P1
+  statement: Newly emerged field meeting pre-existing ambient field forms a current sheet whose reconnection heats and accelerates particles and produces collimated outflows (jets).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 7e4e5d119b6c9bf6fbed5f7621337b5231d8d479a8889880352a36da526dedf5
+- id: P2
+  statement: At very high Lundquist number extended current sheets undergo tearing, break into plasmoids and become MHD turbulent within a few hundred Alfven times.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 50fb631c5d9c37c6f2202478d6ec8925da8abe914dab465352fe584e52a77f01
+- id: P3
+  statement: A potentially reconnecting current sheet requires high J_par/B above a grid-resolution limit.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: a407494186bee1518528429144ddbfeda9b96d1144fbe393defaeb562d086024
+assumptions:
+- id: A1
+  statement: Fully ionized plasma with uniform resistivity eta=0.01 (dimensionless), viscous and Joule heating included.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 998ee3ae4de58ae1da7990860c843fe9f51d8b7331c9bee9f4ffc2dda547f78c
+- id: A2
+  statement: Ambient coronal field is antiparallel to emerging field to promote reconnection (10 G, tilted 11 degrees).
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 377d1cdccdfdc4fbd0b8ac9ffa8dc21024a206dd91423c95df1792efe184a92b
+- id: A3
+  statement: Current-sheet regions are identified by the parallel current; cluster lifetime is taken as ~100 Alfven times for Ohmic energy estimate.
+  loc:
+    sec: '4.4'
+    fig: ''
+    eq: W_j
+    page: 12-13
+  quote_sha256: 0c9bf5fe94b50f6757c76b299a0b673246493ef243e56e242d0a57316a770872
+reasoning:
+- from:
+  - P1
+  - E1
+  - A2
+  to: C1
+  note: Simulated emergence forms interface sheet.
+- from:
+  - E1
+  - P1
+  to: C2
+  note: Outflow of reconnection forms the jet.
+- from:
+  - E1
+  to: C3
+  note: Shearing along PIL forms repeated flux ropes in the run.
+- from:
+  - P2
+  - E2
+  - E4
+  - E5
+  - P3
+  to: C4
+  note: Non-Gaussian tails, D_f~2 and power-law clusters indicate fragmented sheet network.
+- from:
+  - E3
+  to: C5
+  note: Spectral break read as reconnection-mediated structuring.
+- from:
+  - E4
+  - E5
+  - A3
+  to: C6
+  note: Clusters' Ohmic energies and filling factor suggest impulsive localized heating.
+- from:
+  - E1
+  to: C7
+  note: Plasma supply from closed to open region seen in the run.
+predictions:
+- id: F1
+  statement: Test-particle simulations in the simulated fields should show heating and acceleration controlled by the hierarchy of coherent structures.
+  discriminates:
+  - particle_acceleration
+  - ohmic_dissipation
+  observable: particle energy distributions in the evolving fields
+diagnostics:
+- id: D1
+  quantity: fractal dimension of strong parallel-current structures
+  result: Df about 2 (sheet-like) for strongest, about 3 for weak
+  discriminates:
+  - plasmoid_formation
+  - braiding_thinning
+  loc:
+    sec: '4.3'
+    fig: Fig. 5
+    eq: ''
+    page: '9'
+  quote_sha256: 702fe1ca05b4c5586adf849d1f0ef0ba801bc885741ebe4248923efcf836f1f9
+- id: D2
+  quantity: magnetic energy spectral slope
+  result: -1.62 at 1-10 Mm, -4.29 below 1 Mm
+  discriminates:
+  - turbulent_cascade
+  - plasmoid_formation
+  loc:
+    sec: '4.2'
+    fig: Fig. 4b
+    eq: ''
+    page: '8'
+  quote_sha256: 73dd9f0d25ea7e29605312a3ac9c9871c532caa8fd1b7084d1531bc05662955d
+limitations:
+- by: author
+  statement: Fixed large uniform resistivity chosen for stability; quantitative indices are representative of this resolution and resistivity, not converged.
+- by: author
+  statement: MHD only; no kinetic response of particles; radiative and conductive losses not treated.
+- by: extractor
+  statement: Single simulation run with one parameter set; most statistics from one snapshot.
+- by: extractor
+  statement: Heating claim rests on assumed lifetime and lossless temperature estimate; no comparison with observed coronal energy budget.
+missing:
+- field: premises
+  reason: not_extracted
+overflow: []

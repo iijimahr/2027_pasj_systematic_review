@@ -1,0 +1,228 @@
+blind_id: Kcbc915ae2c
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: kink_wave@chromosphere
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: short closed coronal loop (30 Mm), active region / coronal bright point
+    parameters: inclined driver, 300 s period, 500 m/s, 15 deg inclination
+  quantitative: true
+  hedge: assert
+  statement: 'An inclined p-mode-like footpoint driver excites two types of decayless transverse oscillations in one short loop: a ~5 min driven propagating kink wave and shorter-period (tens of seconds) kink eigenmodes.'
+- id: C2
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: kink_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: short coronal loops
+    parameters: driver period much longer than kink eigenperiod
+  quantitative: false
+  hedge: suggest
+  statement: The driven excitation is a new mechanism for decayless oscillations, partly similar to the self-oscillatory model since the long-period driver acts quasi-steadily, but also exciting a driven 5-min regime.
+- id: C3
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: kink_wave@corona
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: closed coronal structures
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Linking […] coronal wave heating; if enough p-mode energy reaches the corona it could balance radiative loss and accelerate the solar wind.
+- id: C4
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: transition region of short loop
+    parameters: cut-off ~100 s
+  quantitative: true
+  hedge: assert
+  statement: The long-period driven transverse motion is attenuated by a kink-wave cut-off in the stratified lower atmosphere (~100 s), while a driver above the cut-off frequency shows amplitude increasing with height.
+- id: C5
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: slow_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: short coronal loop
+    parameters: 15 deg inclination
+  quantitative: true
+  hedge: assert
+  statement: The inclined driver also excites longitudinal slow waves propagating near the sound speed (~90 km/s), which may raise the power of higher kink harmonics.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D ideal MHD simulation (with anisotropic thermal conduction, no explicit resistivity/viscosity) of a 30 Mm straight loop with chromosphere, broadened transition region and corona, uniform 42 G field; inclined 5-min velocity driver at one footpoint.
+  uncertainty: Resolution 47 km horizontally; convergence study stated; chromosphere thicker and transition region broadened artificially.
+- id: E2
+  kind: analysis
+  statement: Wavelet analysis of transverse velocity at the apex shows periods 305.2 s, 76.3 s and 41.6 s; a further 54.0 s period appears at the loop legs.
+  uncertainty: 95% significance level in wavelet spectra.
+- id: E3
+  kind: simulation
+  statement: Impulsive initial-perturbation runs give eigenperiods 71.5, 53.7 and 41.7 s for harmonics 1-3, close to the driven-run periods; period ratios P1/P2 = 1.33, P1/P3 = 1.72, attributed to strong density stratification.
+  uncertainty: Not stated beyond closeness of values.
+- id: E4
+  kind: simulation
+  statement: Apex transverse velocity amplitude ~0.06 km/s before ~600 s, then ~0.04 km/s; 5-min component has nearly constant wavelet power; short-period oscillations damp somewhat yet one persists over ten cycles.
+  uncertainty: Amplitude smaller than observed; attributed to driver choice and transition-region cut-off.
+- id: E5
+  kind: simulation
+  statement: Transverse velocity perpendicular to the driver is much smaller than along it, and cross-section velocity shows a dipole-like pattern, identifying m = 1 kink modes.
+  uncertainty: Not stated.
+- id: E6
+  kind: simulation
+  statement: With a fully horizontal driver (90 deg), the fundamental kink mode has more power than the third harmonic, unlike the 15 deg case where the third harmonic dominates.
+  uncertainty: Cause not determined.
+- id: E7
+  kind: simulation
+  statement: Longitudinal perturbation propagates at ~90 km/s near the coronal sound speed, reaching the apex after ~240 s and oscillating with ~280 s period; transverse signals travel near the Alfven speed (peak ~1000 km/s).
+  uncertainty: Not stated.
+- id: E8
+  kind: simulation
+  statement: A run with driver frequency above the cut-off shows transverse amplitude increasing with height to the apex instead of attenuating.
+  uncertainty: Not stated.
+premises:
+- id: P1
+  statement: Observations show decayless transverse oscillations in short loops with short periods scaling with loop length, and in coronal bright points with 1-8 min periods peaking near 5 min without length correlation.
+  source: external
+- id: P2
+  statement: Enhanced power at ~3 mHz in coronal velocity spectra implies transverse waves may be excited by p-modes.
+  source: external
+- id: P3
+  statement: '[…]; transverse waves can also arise from p-modes via mode conversion.'
+  source: external
+- id: P4
+  statement: Kink waves in a stratified loop experience a cut-off; waves with longer periods reach the corona with significant amplitude damping.
+  source: external
+- id: P5
+  statement: Damping of kink oscillations by resonant absorption, Kelvin-Helmholtz instability and turbulence is established; decayless oscillations require persistent energy input.
+  source: external
+assumptions:
+- id: A1
+  statement: Mono-periodic 5-min driver localized in the loop with a Gaussian profile represents p-modes.
+- id: A2
+  statement: Thick chromosphere treated as an extended boundary; transition region artificially broadened to several Mm.
+- id: A3
+  statement: Straight loop with gravity g(z) = g_sun sin(pi z/L) and uniform 42 G field.
+- id: A4
+  statement: Excited amplitude scales linearly with driver amplitude, so a larger driver velocity or inclination would increase loop amplitude.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E5
+  - A1
+  - P1
+  to: C1
+  note: Periods matching the driver and matching independently computed eigenperiods identify driven and eigenmode kink oscillations, both appearing decayless.
+- from:
+  - E2
+  - E4
+  - P5
+  to: C2
+  note: Driver period far exceeds eigenperiods, yet eigenmodes are excited; persistent driving sustains amplitude.
+- from:
+  - C1
+  - P2
+  to: C3
+  note: Energy-source role is a hypothesis; no energy flux or heating computed (future work).
+- from:
+  - E4
+  - E8
+  - P4
+  - A2
+  to: C4
+  note: Attenuation in lower atmosphere vs amplification for above-cut-off driver.
+- from:
+  - E6
+  - E7
+  to: C5
+  note: Comparison of 15 vs 90 deg inclination links longitudinal waves to harmonic power.
+predictions:
+- id: F1
+  statement: Coexistence of a ~5-min driven oscillation and short-period kink eigenmodes should be observable in one long-lived short loop with high-cadence high-resolution EUV imaging.
+  discriminates:
+  - wave_excitation
+  observable: transverse oscillation periods in a single short loop
+- id: F2
+  statement: Decayless oscillations with ~5 min periods should not scale with loop length, unlike eigenmodes; scatter around the period-length relation peaks near 4-5 min.
+  discriminates:
+  - wave_excitation
+  observable: period vs loop length distribution
+- id: F3
+  statement: With broadband p-mode driving, the driven oscillation period distribution would be broad, closer to observations.
+  discriminates:
+  - wave_excitation
+  observable: period histogram of decayless oscillations
+diagnostics:
+- id: D1
+  quantity: oscillation period vs loop length scaling
+  result: eigenmodes scale with L/phase speed; driven 5-min oscillations independent of L
+  discriminates:
+  - wave_excitation
+- id: D2
+  quantity: kink harmonic period ratios
+  result: P1/P2 = 1.33, P1/P3 = 1.72, deviating from 2 and 3 due to stratification
+  discriminates: []
+limitations:
+- by: author
+  statement: Simulated velocity amplitude is smaller than observed.
+- by: author
+  statement: Broadened transition region reduces kink-wave reflection; a steeper one may block upward propagation; alternative mechanisms for 5-min coronal power (mode conversion, inclined field, wave guiding) need study.
+- by: author
+  statement: Cause of stronger third harmonic is unknown.
+- by: author
+  statement: Energy analysis not done; left for future work.
+- by: author
+  statement: Standard seismology may be invalid if oscillations are driven rather than eigenmodes.
+- by: extractor
+  statement: Ideal MHD without explicit dissipation; heating is not computed, so heating claims are untested here.
+missing:
+- field: energy flux / heating rate
+  reason: not_stated
+overflow: []

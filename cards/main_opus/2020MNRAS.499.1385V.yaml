@@ -1,0 +1,344 @@
+schema_version: '0.2'
+card_id: 2020MNRAS.499.1385V
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  - from: thermal_energy@transition_region
+    arrow: radiative_cooling
+    to: radiation@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: active region transition region (plage and sunspot)
+    parameters: burst radiative energies ~1e22-1e26 erg; observed energy range only
+  quantitative: true
+  hedge: assert
+  statement: Impulsive transition-region bursts in the observed energy range supply only about 10-25% of the power required to sustain the active-region corona, so they are not sufficient to solve coronal heating.
+  loc:
+    sec: Abstract; 3
+    fig: ''
+    eq: 2, 3
+    page: 1, 8
+  quote_sha256: 3b476bd1055459faa21b58f5143ec0b22ac369d468f2a8e8cea6a562ae9f8e76
+- id: C2
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region (plage)
+    parameters: power law extrapolated down to 1e21 erg; radiative = thermal energy parity assumed
+  quantitative: true
+  hedge: possible
+  statement: If the power-law distributions extend down to 1e21 erg and radiative and thermal energy are at parity, such bursts could provide 25-50% of the energy required for coronal heating, a major contribution.
+  loc:
+    sec: Abstract; 3; 4
+    fig: ''
+    eq: ''
+    page: 1, 8, 9
+  quote_sha256: 29bdf3c2cf363784d81f53087cdc6c037da66f985ca3e666297aec56f6996ed8
+- id: C3
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: plage vs sunspot-dominated active regions
+    parameters: minimum lifetime 60 s or 110 s, 3-7 sigma thresholds
+  quantitative: true
+  hedge: assert
+  statement: 'The observed target influences the power-law index: sunspot-dominated regions always give index below 2, while plage regions often give index above 2 in the 1e23-1e26 erg range.'
+  loc:
+    sec: Abstract; 3; 4
+    fig: '5'
+    eq: ''
+    page: 1, 7
+  quote_sha256: 38f540baac6da7dbe53deefa7d548eb349d5211766347cd01fce9d3778be8e41
+- id: C4
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: active region transition region
+    parameters: minimum lifetime of three time-steps; cadence 3-21 s
+  quantitative: true
+  hedge: suggest
+  statement: Cadence is an important factor in the derived power-law index; the highest-cadence data return index above 2, so small low-energy events may matter more than lower-cadence data indicate.
+  loc:
+    sec: 3; 4
+    fig: '6'
+    eq: ''
+    page: 8, 9
+  quote_sha256: 36c8506e0deb4cb5ebc0bb108e847a65524ed46396fa171c7f05188b6ae62c13
+evidence:
+- id: E1
+  kind: observation
+  statement: Automated detection of impulsive brightenings in 12 high-cadence transition-region and upper-chromosphere slit-jaw image datasets of active regions; radiative energies of detected events span 1e22 to 1e26 erg.
+  uncertainty: Below ~1e23 erg the distribution departs from a power law, attributed to observational limits (resolution, detection limit).
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: '5'
+  quote_sha256: da3c5265f2e79c2f8700702a7ef2a89286188acd3c6c01d29a52803c0657b1c9
+- id: E2
+  kind: analysis
+  statement: 'Power-law index stays stable with detection threshold for one sunspot dataset: 1.59 to 1.56 (transition-region channel) and 1.62 to 1.45 (chromospheric channel) from 3 to 7 sigma.'
+  uncertainty: Quoted errors ~0.05-0.11.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: ''
+    page: '6'
+  quote_sha256: 7a67385bc3e2b7ffa3e14e716bdaddf30b164d12af8bf69f7a833a1f83826d34
+- id: E3
+  kind: analysis
+  statement: With 60 s minimum lifetime, 4 of 12 (3 sigma) and 2 of 10 (5 sigma) datasets give index above 2 in the transition-region channel; with 110 s this falls to 3 of 10 and 0 of 9.
+  uncertainty: Some short datasets have too few events (N/A).
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 0344b4e810595663aea3c7c5919c652b27309173d91e5abc6937c401aebe9eea
+- id: E4
+  kind: analysis
+  statement: Using a minimum lifetime of three time-steps and 3 sigma threshold, 9 of 12 datasets give index above 2 (range ~1.93-2.33); two same-FOV plage datasets at 3 s and 5 s cadence give index above 2 for all thresholds.
+  uncertainty: Index errors 0.01-0.07 per dataset.
+  loc:
+    sec: '3'
+    fig: '5'
+    eq: ''
+    page: '8'
+  quote_sha256: a0211097327fecab828edd6b711ea9e73ec0721ac515ec2f9b906ae771ece768
+- id: E5
+  kind: analysis
+  statement: Total radiative power from bursts per dataset is ~2e5 to 3e6 erg cm-2 s-1 over the observed energy range, and ~8e5 to 6e6 erg cm-2 s-1 when extended to 1e21 erg, versus 1e7 required.
+  uncertainty: Conversion from single line to total radiative output has typical error of 40%.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 2, 3
+    page: '8'
+  quote_sha256: cab5d4a08f51b2d98644022b617f6744980830efa34b37174c25647ce44b55a2
+- id: E6
+  kind: analysis
+  statement: Combining all datasets at 60 s minimum lifetime gives index well below 2; combining only datasets allowing sub-35 s lifetimes gives index above 2.
+  uncertainty: Not stated beyond low noise in the combined distribution.
+  loc:
+    sec: '3'
+    fig: '6'
+    eq: ''
+    page: '8'
+  quote_sha256: 81b7d13a0d61c822aa2306e0f3b4ee4d4f9abedb4eef6839c61feefe17eb4d89
+- id: E7
+  kind: analysis
+  statement: Detection algorithm tested on synthetic data recovered 98 of 100 injected bursts, with recovered energy histograms similar to the true ones.
+  uncertainty: Two missed bursts were overlapping.
+  loc:
+    sec: '2.3'
+    fig: '2'
+    eq: ''
+    page: '5'
+  quote_sha256: a791af53c87ed0d6434a89438edc3331e25e9ffe51fa126eeb057ec4ebf3fe8f
+premises:
+- id: P1
+  statement: Heating the active-region upper atmosphere requires about 1e7 erg s-1 cm-2.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 0b597b0edf9701603f9f6cbdc23ab0645c86a279ae6ad6c3c4e74ffd01505a70
+- id: P2
+  statement: For small reconnection events to dominate heating, the frequency-energy power-law index must exceed 2; below 2 large flares dominate.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b1319fddb2a477130b13d99903ca5eef0b0521ebdecfb5c5ad61eb23660984e6
+- id: P3
+  statement: Nanoflare events with energies below ~1e24 erg must be probed to judge the relevance of reconnection to coronal heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 32dec57be0c9ba5d6d4a9fc47a4ee13ec9cee5b0bc16ea83a54a8fb805620371
+- id: P4
+  statement: Transition-region line flux is linearly related to coronal line flux and total radiative losses, so the Si IV line is a proxy for radiative losses.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.1; 3
+    fig: ''
+    eq: '3'
+    page: 3-4, 8
+  quote_sha256: f1e21ca0866ff81715f8b723128a6ac42850e9cdd3ada5db170f34c91bcdadfc
+- id: P5
+  statement: About 60% of the transition-region slit-jaw channel intensity comes from the Si IV 1394 line.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: d95fdedd6a3817837950ee5999ffba1ee88b6105d23a01021310fc4891e4e81a
+- id: P6
+  statement: Most prior observational power-law indices do not provide enough energy to compensate radiative losses.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 3581e1ee7e66822c1888cfed55250c9f03dee30b95f978554d2199bca56e1843
+assumptions:
+- id: A1
+  statement: Impulsive bursts are taken as observational signatures of magnetic reconnection.
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 407b90effac3b67133f3e1ad7018988cf701464e0496b15ca8f6538c2113645d
+- id: A2
+  statement: Radiative energy release of bursts is at parity with thermal energy deposited (used for the coronal heating estimate).
+  loc:
+    sec: Abstract; 3
+    fig: ''
+    eq: ''
+    page: 1, 8
+  quote_sha256: c6b2384ba82585007dae473d01293cbc2696e943b9f04d26f564efabf621eced
+- id: A3
+  statement: The power law can be extrapolated below the observed minimum energy down to 1e21 erg.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 352d496a19202389120524a42a3a09835928006fb1b3ba34025e63bc6e52982c
+- id: A4
+  statement: Power-law index fitted only above the low-energy tail-off and for minimum area above 3 pixels.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 2eb75703488ee09214aebfeb33885502222ce0a0f95109b1d9544bee925054a9
+reasoning:
+- from:
+  - P1
+  - P4
+  - P5
+  - E1
+  - E5
+  - A1
+  - A2
+  to: C1
+  note: Burst energies converted to total radiative power via line-to-total relation and compared with 1e7 erg cm-2 s-1 requirement.
+- from:
+  - E5
+  - A2
+  - A3
+  - P2
+  - E4
+  to: C2
+  note: Extrapolating steep (index above 2) distributions to 1e21 erg raises total power to 25-50% of requirement.
+- from:
+  - E3
+  - A4
+  - P2
+  to: C3
+  note: Comparison of fitted indices across sunspot vs plage datasets.
+- from:
+  - E4
+  - E6
+  - E2
+  - E7
+  to: C4
+  note: Shorter minimum lifetime (higher cadence) raises index above 2; detection robustness supports the trend.
+predictions:
+- id: F1
+  statement: Analysis of the highest-cadence transition-region imaging should reveal steeper (index above 2) distributions and more energy in small impulsive bursts.
+  discriminates:
+  - magnetic_reconnection
+  observable: frequency-energy power-law index of transition-region bursts at few-second cadence
+- id: F2
+  statement: Future high-sensitivity UV spectroscopy could confirm whether brightenings in plage regions account for coronal heating.
+  discriminates:
+  - magnetic_reconnection
+  observable: O VI and other UV line burst statistics in active-region plage
+diagnostics:
+- id: D1
+  quantity: frequency-energy power-law index of impulsive bursts
+  result: below 2 in sunspot regions; above 2 in many plage regions and at highest cadence (9 of 12 datasets)
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: 3; 4
+    fig: 4, 5, 6
+    eq: ''
+    page: 6-9
+  quote_sha256: 6c2fb5f1ae3e6d4dd250080ca230a216e07597983e45162e0e5612e95a851fb5
+- id: D2
+  quantity: total radiative power of bursts relative to coronal heating requirement
+  result: typically 10-25% (observed range); 25-50% extrapolated to 1e21 erg
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 2, 3
+    page: '8'
+  quote_sha256: e5c6a8ad41458d6338882888c47175583a7d04450ca5748206ef5c05597e08d9
+limitations:
+- by: author
+  statement: Low-energy drop-off below ~1e23 erg likely caused by spatial and temporal resolution and detection limits; instrument sensitivity strongly affects low-energy detections.
+- by: author
+  statement: Only 12 of several hundred candidate datasets analysed.
+- by: author
+  statement: Lower intensity thresholds may count non-burst fluctuations as bursts in the dynamic transition region.
+- by: author
+  statement: Radiative-loss conversion carries ~40% typical error.
+- by: extractor
+  statement: Only radiative energy is measured; thermal energy deposited and the reconnection nature of bursts are assumed, not shown.
+- by: extractor
+  statement: Discussion text says ~25% and that extension to 1e21 erg would give parity, which differs from the 25-50% stated in the abstract and results.
+missing:
+- field: theory or simulation evidence
+  reason: not_stated
+overflow: []

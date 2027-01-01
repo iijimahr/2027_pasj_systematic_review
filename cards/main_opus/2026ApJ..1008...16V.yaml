@@ -1,0 +1,422 @@
+schema_version: '0.2'
+card_id: 2026ApJ..1008...16V
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - 3b
+    region: global corona and inner heliosphere, idealized tilted dipole
+    parameters: inner boundary lower transition region (50,000 K) to 24 Rsun; Poynting flux per field strength 1e6 W m^-2 T^-1
+  quantitative: true
+  hedge: suggest
+  statement: Low-frequency, reflection-driven incompressible Alfven turbulence, used to heat the corona and accelerate the wind in a 3D multi-ion global model, produces bimodal fast (~800 km/s) and slow (~360 km/s) wind.
+  loc:
+    sec: Abstract; 2.2; 4
+    fig: '1'
+    eq: 18-25
+    page: 1; 8-9; 15
+  quote_sha256: d984c89c3b79cb3f683e85af7631d57f438a1d942364d7192e38477db58ba185
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: kinetic_alfven_wave@corona
+  - from: kinetic_alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: fast wind from coronal holes away from the Sun and the current sheet; slow wind
+    parameters: oxygen ions O5+, O6+, O7+ vs protons; stochastic heating at ion gyroscale
+  quantitative: true
+  hedge: assert
+  statement: Stochastic heating at ion gyroscales heats oxygen ions more than mass-proportionally in the fast wind and less in the slow wind; the higher oxygen temperature in the fast wind directly results from the higher turbulence level there.
+  loc:
+    sec: 4; 5
+    fig: 2, 3
+    eq: 41-52
+    page: 16-17; 22-23
+  quote_sha256: ea51c66a61b94072aaf8ab3fb226cbabfbc38ca464f59a1040ba94ed54d600be
+- id: C3
+  process:
+  - from: kinetic_alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: polar coronal hole (remote sensing) and fast wind at 1 AU (in situ)
+    parameters: O5+ temperature along magnetic north axis; fast wind > 500 km/s, solar minimum
+  quantitative: true
+  hedge: assert
+  statement: 'Even with a dipole field, the model reproduces heavy-ion preferential heating: the rapid rise of O5+ perpendicular temperature agrees with coronagraph-spectrometer results within error bars beyond 2 Rsun, and fast-wind oxygen temperatures at 1 AU agree qualitatively.'
+  loc:
+    sec: Abstract; 4.1; 5
+    fig: 4, 5
+    eq: ''
+    page: 1-2; 18-21; 22
+  quote_sha256: 372b2f9398149d1047fa713b8d6e991ccb5a2547e9b56ea37e34c95522a3cdd2
+- id: C4
+  process:
+  - from: kinetic_alfven_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: very close to the Sun and near the heliospheric current sheet
+    parameters: Landau and transit-time damping at proton gyroscale; high proton beta near current sheet
+  quantitative: false
+  hedge: assert
+  statement: Very close to the Sun and near the current sheet electron heating is important, while parallel proton heating matters only very close to the current sheet where proton beta is high; perpendicular stochastic ion heating dominates elsewhere where fluctuations are large.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: 44-47
+    page: 16-18
+  quote_sha256: ad9e8c17d59013612ce910bc262f57e066f1e9d891cb8efb1c80258b999d16aa
+evidence:
+- id: E1
+  kind: simulation
+  statement: Steady-state 3D solution shows fast wind of almost 800 km/s and slow wind of 360 km/s with a current sheet atop the helmet streamer.
+  uncertainty: idealized dipole (5.6 G, 15 deg tilt); no errors stated
+  loc:
+    sec: '4'
+    fig: '1'
+    eq: ''
+    page: '15'
+  quote_sha256: 69ad79ab10426a3b0609af7fc9656771737ceb14a9bdb9ad3b17b1685ef92494
+- id: E2
+  kind: simulation
+  statement: Proton temperature peaks at about 3 MK near 10 Rsun in the fast wind; in the helmet streamer it peaks at ~2.75 MK within 1 Rsun of the photosphere.
+  uncertainty: model values only
+  loc:
+    sec: '4'
+    fig: '2'
+    eq: ''
+    page: '16'
+  quote_sha256: 3026b8e13b303c4fea05c42e46fe075f420dabb8ebd744986e638b4d9741c792
+- id: E3
+  kind: simulation
+  statement: Oxygen-to-proton temperature ratios peak at 67.9 (O5+, 2.95 Rsun), 61.8 (O6+), 58 (O7+) over the pole; at 21 Rsun they are ~40 in fast wind and 11.5, 5.2, 1.96 in slow wind; 1.0 in the helmet streamer.
+  uncertainty: model values only
+  loc:
+    sec: '4'
+    fig: '2'
+    eq: ''
+    page: '16'
+  quote_sha256: 482a769359e253dc4fd287b1fa0c70d6178b38a288950f13433b14038a7dc840
+- id: E4
+  kind: simulation
+  statement: 'Turbulent velocity amplitude map: perpendicular stochastic ion heating dominates where fluctuations are significant, giving high ion temperatures in fast wind and lower in slow wind.'
+  uncertainty: qualitative from map
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: 16-17
+  quote_sha256: b6e7b01f55204bb6dbaf603286825b9b8e0c182de5bafc8bd4f40b7daca9923e
+- id: E5
+  kind: observation
+  statement: Model O5+ temperature along the polar axis reproduces the very rapid rise derived from coronagraph-spectrometer polar hole data (1996-1997, via an empirical line-formation model) and agrees within error bars for r > 2 Rsun.
+  uncertainty: observational error bars; observations from a different epoch than the idealized simulation
+  loc:
+    sec: '4.1'
+    fig: '4'
+    eq: ''
+    page: 18-19
+  quote_sha256: 1236040bb41f710377daa0c96a0210493ba45b657182846ecf849b6f8436f1ac
+- id: E6
+  kind: observation
+  statement: 'Histograms of proton and O5+, O6+, O7+ temperatures in fast wind (>500 km/s) at 1 AU from five rotations in 2009 versus model: model spans a broader range with peaks at 5-6 MK and ~1 MK; observations peak narrowly at ~3 MK.'
+  uncertainty: only 5.4% of dataset used; fast wind scarce; 2-hr averages; thermal speed along look direction only
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: ''
+    page: 20-21
+  quote_sha256: dfd8a7fcf7f19d370c1201681cdd3c99aa0ca47c6f576ae26845f2a599cced8c
+- id: E7
+  kind: simulation
+  statement: 'Charge-state density ratios near 21 Rsun: O6+/p 7.66e-4 (fast) and 3.93e-4 (slow); O5+/O6+ 3.4e-3 (fast), 3.1e-3 (slow); O7+/O6+ ~0.01 (fast), 0.69 (slow).'
+  uncertainty: compared qualitatively with in situ measured values
+  loc:
+    sec: '4'
+    fig: '1'
+    eq: ''
+    page: 15-16
+  quote_sha256: a56f6162b293f0a8366cad9f242845377795687d26f058bab724afe9a2826fcd
+premises:
+- id: P1
+  statement: Observations show minor ions are hotter and flow faster than protons in the solar wind; turbulence theories can explain many of these phenomena.
+  source: external
+  card_ref: null
+  loc:
+    sec: Abstract
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 84b7a2c1567a397070b4c557fb1aef8fc0782a0266cfc7a86677e17e0682f769
+- id: P2
+  statement: Counter-propagating fluctuations cascade to the proton gyroscale where the cascade becomes kinetic Alfven waves dissipated by stochastic heating, Landau and transit-time damping; the remainder heats electrons.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: aaa7af0da9049d084f1c1c25eefb662d962a872d0153c40d2f9b86aa71c77e8f
+- id: P3
+  statement: Cascade time includes an alignment angle scaling as lambda^(1/4).
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: 26, 29, 35
+    page: 10-11
+  quote_sha256: 605c55d19961a060b097247292e90aecc63be00ab00fe53b80d640f17efaad1e
+- id: P4
+  statement: Stochastic ion heating rate depends exponentially on normalized velocity fluctuation at the ion gyroscale for parallel beta below ~1.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: '41'
+    page: '12'
+  quote_sha256: 47faa3de094b511f9a39a943c54e4e9d6e79d7d9bc89966f4c551f2651ff8dca
+- id: P5
+  statement: Phenomenological turbulent dissipation rate depends on counter-propagating energy density and transverse correlation length.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: '21'
+    page: '9'
+  quote_sha256: b2b4359d8c536da18bb69b9dd63a8193e92ba99b62ce5e8b36f5b57ff6af6574
+- id: P6
+  statement: Empirical modelling of coronal-hole O5+ line profiles gives ion temperatures without assumptions on heating and acceleration.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: '4'
+    eq: ''
+    page: '19'
+  quote_sha256: 4a31b5afceaa2605e6d09c2776bbab60779eeac49570de047f7feedc6d5b3661
+- id: P7
+  statement: O7+/O6+ is expected higher and O5+/O6+ lower in hotter, denser, slower plasma.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: '1'
+    eq: ''
+    page: '16'
+  quote_sha256: 2d12ee4087b5030169a3258c39dd6f599435e756d1c4802415ae0ad7d40846a3
+- id: P8
+  statement: Differential streaming strongly affects the stochastic heating damping rate.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: bba0dac03b915ad999113139e15d99124815af8f57176bd3aeaec8da2465a941
+assumptions:
+- id: A1
+  statement: Single-fluid MHD with common bulk velocity for all species (no differential streaming), separate ion densities and temperatures.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '1'
+    page: '5'
+  quote_sha256: dbf9b81a081b9e888923c4a2572bc6a0132ccd92ec3195e0f46564d3b104695e
+- id: A2
+  statement: All dissipated turbulence energy goes into electron and ion heating.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: '25'
+    page: '9'
+  quote_sha256: ee580471edf10a9ca0784aa4758099b94bf3358e7b6d30681451dd15b88c5dec
+- id: A3
+  statement: Minor ions get no Landau/transit-time heating and are heated only stochastically; the fraction of cascade power dissipated at minor-ion gyroscales is negligible.
+  loc:
+    sec: 2.3; 5
+    fig: ''
+    eq: 44, 51
+    page: 12-13; 22
+  quote_sha256: 69b46773ab2e5822753537470020521c345a093d51a24634bc5f2b20211d3814
+- id: A4
+  statement: Inner boundary in lower transition region at 50,000 K with proton density overestimated by an order of magnitude; transition region artificially broadened.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: e4ba440da975c1d5461e85a7994fa9ad0c58f116c2a4539aa3830907e3d2b188
+- id: A5
+  statement: Idealized tilted dipole (5.6 G, 15 deg), prescribed outward Alfven-wave Poynting flux, zero inward wave at the boundary, correlation length ~ B^-1/2.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: 14-15
+  quote_sha256: 8db6151a54a7984c36084abad2ecfee60e5ec9fb386d94b31dc14fb784b829e6
+- id: A6
+  statement: Electron heat flux transitions from collisional to collisionless form around 5 Rsun; reflection coefficient is capped.
+  loc:
+    sec: 2.1; 2.2
+    fig: ''
+    eq: 11-14
+    page: 7; 9
+  quote_sha256: f48013f65770c3288ce40b31eb0ec505f6f3880cd68b429d79963cacab2c66a0
+reasoning:
+- from:
+  - P5
+  - A2
+  - A4
+  - A5
+  - A6
+  - E1
+  to: C1
+  note: Turbulence transport with reflection and phenomenological dissipation plus wave pressure drives a bimodal wind in the 3D model.
+- from:
+  - P2
+  - P3
+  - P4
+  - A3
+  - E3
+  - E4
+  to: C2
+  note: Multi-ion energy partition gives stochastic ion heating that scales with turbulence amplitude, higher in fast wind.
+- from:
+  - P1
+  - P6
+  - E5
+  - E6
+  - C2
+  to: C3
+  note: Model oxygen temperatures compared with remote-sensing and in situ fast-wind data.
+- from:
+  - P2
+  - E4
+  to: C4
+  note: Partition of heating among electrons, parallel protons and perpendicular ions mapped in the domain.
+predictions:
+- id: F1
+  statement: Heavy-ion to proton temperature ratios should be more than mass-proportional in fast wind and less than mass-proportional in slow wind, tracking turbulence amplitude.
+  discriminates:
+  - turbulent_dissipation
+  - landau_damping
+  observable: ion-to-proton temperature ratio versus wind type and distance
+- id: F2
+  statement: Simulations with realistic magnetic maps should be compared with spectroscopic and in situ ion temperatures, including slow wind, to assess the model.
+  discriminates:
+  - turbulent_dissipation
+  observable: spectral line widths and in situ heavy-ion temperatures
+diagnostics:
+- id: D1
+  quantity: O5+ perpendicular temperature from UV line profiles (coronal hole)
+  result: model agrees within error bars for r > 2 Rsun and reproduces rapid rise
+  discriminates:
+  - turbulent_dissipation
+  loc:
+    sec: '4.1'
+    fig: '4'
+    eq: ''
+    page: '19'
+  quote_sha256: b346ca39c6055d9b8972d2a7e647063de0cb6fb6e079930042cfb2838159a097
+- id: D2
+  quantity: in situ O5+, O6+, O7+ and proton temperatures at 1 AU (fast wind)
+  result: same temperature range; model broader, peaks 5-6 MK vs observed ~3 MK
+  discriminates:
+  - turbulent_dissipation
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: ''
+    page: '21'
+  quote_sha256: 99ba10b7c437bfcaf6b47c1f805d96e3064eeb14f89dd660f84446200a957eae
+- id: D3
+  quantity: ion-to-proton temperature ratio (mass-proportional heating test)
+  result: more than mass-proportional in fast wind (~40 at 21 Rsun), less in slow wind
+  discriminates:
+  - turbulent_dissipation
+  loc:
+    sec: 4; 5
+    fig: '2'
+    eq: ''
+    page: 16; 22
+  quote_sha256: 20f5e585750c80b16d8ad74b1f77370c77806a83e91c36eeb5f5833be9aa9e94
+- id: D4
+  quantity: oxygen charge-state ratios O5+/O6+, O7+/O6+
+  result: bimodal; O7+/O6+ ~0.01 fast, 0.69 slow, consistent with measured values
+  discriminates: []
+  loc:
+    sec: '4'
+    fig: '1'
+    eq: ''
+    page: 15-16
+  quote_sha256: 247708cc21d6c7b501034749f18c00b3032d5ba78c265008c416aec94f2f25ca
+limitations:
+- by: author
+  statement: Idealized dipole magnetic field; realistic magnetograms needed, especially for slow wind comparison.
+- by: author
+  statement: Differential streaming is excluded although it strongly affects damping rates.
+- by: author
+  statement: Landau and transit-time damping and parallel heating for heavy ions are not included, which may matter near the current sheet.
+- by: author
+  statement: Observational comparison uses data from different epochs and only 5.4% of the in situ dataset because fast wind was scarce.
+- by: author
+  statement: Ionization-recombination effects on ion pressure equations are deferred to future work.
+- by: extractor
+  statement: The turbulent heating and acceleration are imposed model ingredients; agreement tests the energy-partition prescription rather than the heating source itself.
+- by: extractor
+  statement: At 1 AU the model temperature peak (5-6 MK) is about twice the observed (~3 MK), yet described as reproducing the observations; the grid ends at 24 Rsun and how 1 AU values were obtained is not stated.
+missing:
+- field: evidence (theory)
+  reason: not_stated
+overflow: []

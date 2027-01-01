@@ -1,0 +1,434 @@
+schema_version: '0.2'
+card_id: 2015ApJ...811..106H
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: quiet Sun / enhanced network
+    parameters: two models, unsigned field ~135 G and ~50 G
+  quantitative: true
+  hedge: assert
+  statement: Convective and photospheric motions braid the initially potential field, building gradients into current sheets; Joule dissipation in these sheets self-consistently maintains a corona above 1 MK.
+  loc:
+    sec: 2; 4
+    fig: ''
+    eq: ''
+    page: 3; 15-16
+  quote_sha256: fc7cde2e359b9b5c76ac386589254840513f34cad651f7e2706cdd2a1bfd7bd8
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: low plasma-beta regions above ~1 Mm
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Joule heating near current sheets dominates the energetics of the low plasma-beta atmosphere, from about 1 Mm above the photosphere up into the high corona.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '16'
+  quote_sha256: 7792abd887d2240395d03fef56a8d98cd28e9921263fd3557ee4d81b56526972
+- id: C3
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: ohmic_dissipation
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: upper chromosphere, transition region, lower corona
+    parameters: heating scale height ~ magnetic energy scale height
+  quantitative: true
+  hedge: assert
+  statement: Heating roughly follows magnetic energy density, so heating per particle peaks in the upper chromosphere, transition region and low corona; widely separated opposite polarities give a larger heating scale height in the corona.
+  loc:
+    sec: 2.3; 4
+    fig: '6'
+    eq: ''
+    page: 6; 16
+  quote_sha256: 8e3f9b41e75bbcc9f076157c87df876adcddb7fc8e65dbf40f6fbd86c12cf5bd
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region and corona
+    parameters: more pronounced at higher resolution
+  quantitative: false
+  hedge: suggest
+  statement: Some current sheets fragment in time into smaller sheets, producing spatially intermittent heating; this is more pronounced in the higher-resolution model.
+  loc:
+    sec: 3.2; 4
+    fig: 15, 17
+    eq: ''
+    page: 13; 19
+  quote_sha256: d2ecbd3725f4a64119e70b05dc1cb1bbda0f7abf3b7d9c6d8101a95cb9469fbb
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: closed loops
+    parameters: small shear angles
+  quantitative: false
+  hedge: assert
+  statement: Heating events occur at current sheets with small field-direction angles, inconsistent with a secondary-instability picture requiring larger shear; no large topology changes or obvious bidirectional jets are seen.
+  loc:
+    sec: '3.1'
+    fig: '9'
+    eq: '3'
+    page: 8-11
+  quote_sha256: 2ba7dbcedf9669a0efd440498e0294a1d0c8ba3bf51b24f51f2fa1ada5b93d6f
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region and corona
+    parameters: lifetimes 1-7 min
+  quantitative: true
+  hedge: assert
+  statement: Heating is episodic and recurrent at fixed locations; local events last ~2 min (model A) and ~1 min (model B), with co-moving lifetimes below ~5 min, while total energy input is nearly constant over an hour.
+  loc:
+    sec: 3.2; 4
+    fig: 11, 14, 18
+    eq: ''
+    page: 13-15; 19
+  quote_sha256: 7409704b07235652d76c10ca454ab1cdcf32eb3c9880c145206cedc639041d22
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open / quasi-open long loops
+    parameters: twisted field, fan-shaped tops
+  quantitative: false
+  hedge: suggest
+  statement: Along open or long loops, twisted field produces dissipation fingers reaching ~7 Mm, possibly analogous to QSL fan regions; heating stays high while the field is twisted.
+  loc:
+    sec: '3.1'
+    fig: 12, 13
+    eq: ''
+    page: '11'
+  quote_sha256: b9a8aea198f3168b790e1c1cd492ac7fbad86cce5061f95459604a2f23700beb
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Time-averaged vertical Poynting flux above photosphere: 12 kW m^-2 at 300 km, 1.5 kW m^-2 at 1 Mm, 500 W m^-2 at 3.5 Mm, ~100 W m^-2 at 10 Mm (model A).'
+  uncertainty: Highly time variable; components largely opposite in sign.
+  loc:
+    sec: '2.1'
+    fig: '3'
+    eq: 1, 2
+    page: '4'
+  quote_sha256: 219b62eb5154b95b888d40f00dc4f94fb2a23d08de49ea5e01c3168aaa69d794
+- id: E2
+  kind: simulation
+  statement: After ~15 min the total Joule dissipation is nearly constant and balanced by total radiative losses above 1.3 Mm.
+  uncertainty: Single run per model; systematic flux subduction over the run.
+  loc:
+    sec: '2.1'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: 7ff833cd1c025993a1995560037e0dc1501cdb3c747af922bbe76d9ba9732c84
+- id: E3
+  kind: simulation
+  statement: 'Joule heating scale height ~ magnetic energy scale height: ~1300 km (A) and ~1600 km (B); 650-ish km above z = 0.5-0.9 Mm per sec 2.3; scatter up to 8 orders of magnitude at a given height.'
+  uncertainty: Values quoted differ between sections (1300/1600 km vs 650 km).
+  loc:
+    sec: 2.1; 2.2; 2.3
+    fig: 1, 4
+    eq: ''
+    page: 3-6
+  quote_sha256: 55f1924579e4d14492441bc9d3c68fbdaf9ad5bc1b327cd2ac67d418d73ff2fb
+- id: E4
+  kind: simulation
+  statement: Maximum average Joule dissipation per unit mass is ~10x higher in model A than B, presumably due to ~3x stronger mean field and different topology.
+  uncertainty: Attribution hedged by authors.
+  loc:
+    sec: '2.3'
+    fig: '6'
+    eq: ''
+    page: '6'
+  quote_sha256: 4ff430cef9665eee5396bbfbc285df4179b68102f22e059fb8c3196d85b89992
+- id: E5
+  kind: simulation
+  statement: 'Current sheet thickness set by grid-scaled resistivity: ~120 km (A), ~80 km (B); total dissipation per sheet independent of resolution.'
+  uncertainty: Real coronal sheets expected far thinner (cm or less).
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: 7-8
+  quote_sha256: a586f56cdd302ad24aca0727366122c6fd88661aa98883c31961ada91801d104
+- id: E6
+  kind: simulation
+  statement: Strongest local heating peaks at ~2 Mm (A) and ~3.5 Mm (B), peak ~50 MW/kg, lasting 100-200 s and recurring ~9 times per hour in A; velocity along field correlates with heating events.
+  uncertainty: Lifetime mixes intrinsic lifetime and crossing time (~30 s).
+  loc:
+    sec: '3.2'
+    fig: 14, 15
+    eq: ''
+    page: '13'
+  quote_sha256: 43aee371a4ff850e26966fb9441a8d444f4bff378bc559d7229d57a22a62fc9f
+- id: E7
+  kind: analysis
+  statement: 'Auto-covariance lifetimes of dissipative events: 2-7 min (A) and 1-5 min (B); co-moving upper limits 7 and 4 min in TR and corona.'
+  uncertainty: Depends on cell size; background cells bias toward overestimates (upper limits).
+  loc:
+    sec: '3.2'
+    fig: 16, 17, 18
+    eq: ''
+    page: '15'
+  quote_sha256: 07c247adf106f695455542982fa7d186cb9d25b44f7d99fc93813ba1bd1b158c
+- id: E8
+  kind: simulation
+  statement: Histograms of Joule heating at 2 Mm reach a steady distribution within ~1000 s; by-eye slopes 1.75 (A) and 1.3 (B).
+  uncertainty: Slope depends on bin size; power-law index not reliable.
+  loc:
+    sec: '2.3'
+    fig: '7'
+    eq: ''
+    page: '7'
+  quote_sha256: 8cdeab695936ea64e9624652bad5009c1dab6a77cdaeedb98a6bb0a997f2c9b8
+premises:
+- id: P1
+  statement: Acoustic wave power is insufficient to heat chromosphere or corona except perhaps in very weak field regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: ebc99ee3c0f37f27f2ed58d763a6e61d97ad087563e6d4a72fab3f662f9144a0
+- id: P2
+  statement: Coronal heating models divide into AC (wave) and DC (slow stress buildup, nanoflare) classes, each facing constraints.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 093b3b902956d498a3f5c6a3c01d5ac10a817f0fa7e826c3fa1e22c2e001dd13
+- id: P3
+  statement: Small-scale current sheets release stored energy by reconnection, simplifying topology; total dissipation is insensitive to resolution.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 3.1
+    fig: ''
+    eq: ''
+    page: 2; 8
+  quote_sha256: 4ad5db0c003113ca49a619c141f80a209e07e4da3dd89ca4a0df00f9d55e8b35
+- id: P4
+  statement: Nanoflares must have an energy distribution index > 2 to dominate heating; observational estimates are inconclusive.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: f540ac5c5747ca2a676e649f57cdbf8471bd66a4cf517ac72e6924c8d630d6b6
+- id: P5
+  statement: About 300 W m^-2 is required to heat the quiet corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 1b0d32e89e15c591f532de5e41d30727eea3d65214437a29fd2766d0b77d0908
+assumptions:
+- id: A1
+  statement: Large-scale evolution is insensitive to microscopic details of how magnetic energy is thermalized (MHD with artificial resistivity/viscosity).
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 7ea296a8e374a554eb54cdae95ecc21b99ad00a417e73461cce391263f6abd23
+- id: A2
+  statement: Resistivity scales with grid size so current sheets are resolved over a few grid zones.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 74b3866bd80b25e8b9e50dec6fe8bc7e08be757f074ac0c18486620a4d9c7512
+- id: A3
+  statement: No new flux is injected at the bottom boundary; initial field is a potential extrapolation of semi-random poles.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: f1697df6999da4ef6b9c90e07fafc602168e50cf95bbc2c09e77bc293462cb7f
+- id: A4
+  statement: Artificial heating applied below 2000 K to avoid equation-of-state problems.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 77da15feb27960e88d0aa2773cc1021c251d17df709835994f8a894cd8002c3e
+- id: A5
+  statement: Events move <10 km/s so a 4 Mm box bounds single-event co-moving lifetime.
+  loc:
+    sec: '3.2'
+    fig: '18'
+    eq: ''
+    page: '15'
+  quote_sha256: cb833750e1c57d28fc974701fb2073be433d42f45d0d4ba206c22ef1af3421de
+reasoning:
+- from:
+  - E1
+  - E2
+  - A1
+  - A3
+  to: C1
+  note: Upward Poynting flux from convective stressing balances Joule dissipation and radiative losses in quasi-steady state, maintaining a hot corona.
+- from:
+  - E3
+  - E4
+  to: C2
+  note: Joule heating tracks magnetic energy density and dominates above ~1 Mm.
+- from:
+  - E3
+  - E4
+  to: C3
+  note: Ratio of magnetic to pressure scale heights sets location of peak heating per particle; topology sets magnetic scale height.
+- from:
+  - E5
+  - E6
+  - E7
+  - A2
+  to: C4
+  note: Higher-resolution model shows more sporadic, narrower peaks, attributed to fragmentation.
+- from:
+  - P3
+  - E5
+  to: C5
+  note: Field-line angles across sheets measured directly in snapshots (eq. 3).
+- from:
+  - E6
+  - E7
+  - A5
+  to: C6
+  note: Fixed-volume time series and auto-covariance give lifetimes and recurrence.
+- from:
+  - E6
+  to: C7
+  note: Visual inspection of twisted, fan-shaped field around heating finger.
+predictions:
+- id: F1
+  statement: Unipolar plage regions should still peak in heating per particle in upper chromosphere/TR but with high heating extending to large heights.
+  discriminates:
+  - ohmic_dissipation
+  observable: height distribution of heating in plage vs quiet Sun
+- id: F2
+  statement: Measuring injected energy flux from photospheric observations will be difficult because Poynting flux is highly variable and needs all vector components.
+  discriminates:
+  - footpoint_stressing
+  observable: photospheric vector velocity and magnetic field
+diagnostics:
+- id: D1
+  quantity: heating-event lifetime (auto-covariance width)
+  result: 1-7 min; co-moving < ~5 min
+  discriminates:
+  - ohmic_dissipation
+  loc:
+    sec: 3.2; 4
+    fig: '18'
+    eq: ''
+    page: 15; 19
+  quote_sha256: 36d3d70b19551cbb5a1a22649a8ac81ca8b296171773d1d0b7c81031cb3d751e
+- id: D2
+  quantity: velocity along the magnetic field
+  result: peaks correlated with heating events; temperature/density correlation weaker
+  discriminates:
+  - ohmic_dissipation
+  loc:
+    sec: '3.2'
+    fig: 14, 15
+    eq: ''
+    page: '13'
+  quote_sha256: b1d537a1235d9071290c2f56b2ef6acf5ec1dfd11fe54ad6e12f7f9b5f1faab3
+limitations:
+- by: author
+  statement: Insufficient spatial resolution and microphysics to model reconnection in high fidelity; cannot rule out a significant AC contribution.
+- by: author
+  statement: Current sheet thickness set by numerical resolution; real sheets far thinner.
+- by: author
+  statement: Power-law slopes of heating histograms depend on bin size and are not reliable.
+- by: author
+  statement: Systematic subduction of field; heating would decline over longer times without flux replacement by local dynamo or emergence.
+- by: author
+  statement: Results most representative of quiet Sun / enhanced network.
+- by: extractor
+  statement: No synthetic observables or direct comparison to observations; follow-up deferred.
+missing:
+- field: observational validation
+  reason: not_stated
+overflow: []

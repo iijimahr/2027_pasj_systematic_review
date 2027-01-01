@@ -1,0 +1,277 @@
+blind_id: Kea1eec756f
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@transition_region
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: network lanes, mainly coronal holes; seen everywhere outside active regions
+    parameters: jet speeds 80-250 km/s, lifetimes 20-80 s, widths <= 300 km
+  quantitative: true
+  hedge: suggest
+  statement: Small-scale high-speed network jets are prevalent in the chromosphere and transition region and […].
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: network footpoints in coronal holes
+    parameters: recurrence ~2-15 min; speeds near local Alfven speed
+  quantitative: false
+  hedge: possible
+  statement: Footpoint brightenings, occasional inverted-Y shapes, recurrence and speeds close to the Alfven speed suggest some jets result from repeated reconnection between small loops and background open network flux; unresolved sources or other mechanisms are also possible.
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: network jets
+    parameters: simulated Lorentz-force jets 66-397 km/s vs pressure-driven < 60 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Because pressure-driven jet models hardly exceed 60 km/s while a Lorentz-force-driven model reaches 66-397 km/s, magnetic forces must play an important role in generating and accelerating the observed high-speed jets; flux emergence may also contribute.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: thermal_pressure_acceleration
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: network jets
+    parameters: pressure-driven models < 60 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Existing pressure-driven and reconnection-driven upflow models produce speeds mostly below 60 km/s, inconsistent with the observed 80-250 km/s jets, so these models need updating.
+- id: C5
+  process:
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: network jets in coronal hole
+    parameters: wave amplitude ~20 km/s, Alfven speed 150 km/s, filling factor 1
+  quantitative: true
+  hedge: possible
+  statement: Jets carry transverse (Alfven) waves of ~20 km/s amplitude with energy flux 4-24 kW/m2, enough to drive the wind (~700 W/m2) if more than ~3% is transmitted to the corona; how much is dissipated is unknown.
+- id: C6
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere and transition region of coronal holes
+    parameters: steady model flows of a few km/s vs observed intermittent 80-250 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Prevalent intermittent high-speed network jets may challenge time-steady wind models whose mass flux comes from slow evaporative upflows of a few km/s; such steady low-speed outflows have never been imaged.
+- id: C7
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: network transition region
+    parameters: temperatures at least ~1e5 K
+  quantitative: false
+  hedge: assert
+  statement: Many network jets reach at least ~1e5 K and produce filamentary intensity and line-width structures, so they contribute significantly to transition region emission and must be included in transition region models.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Space-time analysis of 63 jets in a high-cadence (10 s) far-UV slit-jaw sequence near the limb in a coronal hole: apparent speeds mostly 80-250 km/s (mean 155, s.d. 62), lifetimes mostly 20-80 s (mean 50, s.d. 24), lengths 4-10 Mm, some ~15 Mm; widths ~300 km near resolution.'
+  uncertainty: Minimum lifetime 20 s limited by cadence; widths at ~250 km resolution limit; projection effects small near limb.
+- id: E2
+  kind: observation
+  statement: Jets originate from small bright regions in the network, sometimes with footpoint brightenings, a few with inverted-Y shape, recurring at the same location on ~2-15 min timescales, with no obvious downward component.
+  uncertainty: Inverted-Y found only for a few jets; source regions may be unresolved.
+- id: E3
+  kind: observation
+  statement: Si IV line at the lower part of a recurring jet complex shows strong blue-wing enhancement (red-blue asymmetry -0.31 over 20-70 km/s, upflow ~31% of network intensity); in the upper swaying jets the profile is nearly symmetric (asymmetry ~-0.04).
+  uncertainty: Line-of-sight projected velocities; profiles averaged over 9 pixels.
+- id: E4
+  kind: observation
+  statement: In swaying jet tops the Si IV non-thermal width averages ~21 km/s (unresolved wave amplitude) and the Doppler fluctuation rms ~5 km/s (resolved), total ~22 km/s.
+  uncertainty: Interpreting Doppler fluctuations as kink rather than Alfven waves changes total amplitude by only 1 km/s; ionization equilibrium assumed for thermal width.
+- id: E5
+  kind: analysis
+  statement: Mass loss rate of jets (2.8-36.4)e12 g/s if all jet mass escapes, about 2-24 times the solar wind mass loss rate (1.2-1.9e12 g/s).
+  uncertainty: Very rough spatial filling factor ~1%, temporal ~0.1, spicule densities assumed; some plasma may fall back.
+- id: E6
+  kind: analysis
+  statement: Alfven wave energy flux carried by jets 4-24 kW/m2, using amplitude ~20 km/s, jet speed 150 km/s as Alfven speed and density (6.2-40.4)e-14 g/cm3.
+  uncertainty: Jet speed taken as lower limit of Alfven speed; volume filling assumed.
+- id: E7
+  kind: observation
+  statement: Si IV intensity and line-width maps show filamentary structures associated with many network jets in slit-jaw movies.
+  uncertainty: Enhanced widths may be from jet superposition, transverse motions, or both depending on viewing angle.
+premises:
+- id: P1
+  statement: Coronal holes are the large-scale source of the fast solar wind; mass and energy feeding the wind must pass through the chromosphere and transition region.
+  source: external
+- id: P2
+  statement: Upper transition region lines in coronal holes show 5-10 km/s blue shifts interpreted as nascent solar wind in network funnels; weak blue-wing enhancements imply 50-100 km/s upflows possibly supplying heated mass.
+  source: external
+- id: P3
+  statement: Type-II spicules move upward at 50-110 km/s off-limb; network jets are likely their on-disk, transition-region counterparts.
+  source: external
+- id: P4
+  statement: Time-steady wind models rely on mass flux from upper-TR evaporation driven by downward conduction and radiative losses, giving flows of only a few km/s.
+  source: external
+- id: P5
+  statement: In many wind models, counter-propagating Alfven waves in the transition region produce Alfvenic turbulence that accelerates the wind; Alfven waves are likely volume filling.
+  source: external
+- id: P6
+  statement: Reconnection-driven wind model involving open network field and surrounding low-lying loops has been simulated but gives outflows only ~30 km/s.
+  source: external
+- id: P7
+  statement: Observed TR emission at 1e4-2e5 K far exceeds that from conduction-dominated models.
+  source: external
+assumptions:
+- id: A1
+  statement: All jet mass is assumed to escape into the wind for the mass loss estimate; jets assumed to have spicule densities.
+- id: A2
+  statement: Transverse motions interpreted as Alfven waves; non-thermal width attributed to unresolved waves where line profiles are symmetric.
+- id: A3
+  statement: Jet speed (150 km/s) taken as a lower limit and proxy of the Alfven speed; wave filling factor unity.
+- id: A4
+  statement: Ionization equilibrium for Si IV thermal width (formation temperature ~1e4.9 K).
+- id: A5
+  statement: Apparent motions are mostly mass flows rather than thermal or ionization fronts or shocks, supported by blue-wing asymmetries.
+reasoning:
+- from:
+  - P1
+  - P2
+  - P3
+  - E1
+  - E3
+  - E5
+  - A1
+  - A5
+  to: C1
+  note: Prevalent fast upflows from wind source regions with mass flux exceeding wind requirement.
+- from:
+  - E1
+  - E2
+  to: C2
+  note: Morphology, footpoint brightening, recurrence and Alfvenic speeds indicate loop-open-field reconnection for some jets.
+- from:
+  - E1
+  to: C3
+  note: Only Lorentz-force-driven simulations reach observed speeds.
+- from:
+  - E1
+  - P6
+  to: C4
+  note: Model speeds < 60 km/s vs observed 80-250 km/s.
+- from:
+  - E4
+  - E6
+  - P5
+  - A2
+  - A3
+  to: C5
+  note: Wave energy flux exceeds wind requirement if transmission > ~3%.
+- from:
+  - P4
+  - E1
+  to: C6
+  note: Intermittent fast upflows contrast with steady slow model flows.
+- from:
+  - E3
+  - E7
+  - P7
+  to: C7
+  note: Jets seen in Si IV at ~1e5 K and linked to filamentary TR structures.
+predictions:
+- id: F1
+  statement: Tracing jets to coronal temperatures with high-resolution pure coronal-line observations is needed to evaluate their contribution to coronal heating and the wind.
+  discriminates:
+  - mass_energy_advection
+  observable: High-resolution imaging/spectroscopy in Fe IX/X lines
+- id: F2
+  statement: Successful solar wind models must reproduce or account for intermittent high-speed network upflows.
+  discriminates:
+  - mass_energy_advection
+  - chromospheric_evaporation
+  observable: Upflow speeds and intermittency in TR
+- id: F3
+  statement: Downflows following jets would indicate mass returning rather than feeding the wind.
+  discriminates:
+  - mass_energy_advection
+  observable: Downward motions in TR/off-limb images after jets
+diagnostics:
+- id: D1
+  quantity: Si IV non-thermal line width
+  result: ~21 km/s in swaying jets, attributed to unresolved Alfven waves; strongly enhanced at jets
+  discriminates:
+  - upward_propagation
+- id: D2
+  quantity: red-blue asymmetry of Si IV profiles (Doppler shift)
+  result: -0.31 over 20-70 km/s at jet base (upflows); ~-0.04 at swaying tops
+  discriminates:
+  - mass_energy_advection
+- id: D3
+  quantity: Doppler shift fluctuation rms
+  result: ~5 km/s, resolved transverse wave amplitude lower limit
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: True contribution to wind mass flux cannot be determined without sufficiently sensitive coronal observations; some spicule plasma may fall back.
+- by: author
+  statement: Fraction of wave energy dissipated is unknown.
+- by: author
+  statement: Jet widths and source regions near or below resolution; lifetimes below 20 s not detectable.
+- by: author
+  statement: Some apparent motions might be thermal evolution, ionization changes or shock propagation.
+- by: author
+  statement: Heating of jets to coronal temperatures cannot be assessed with available moderate-resolution EUV imaging.
+- by: extractor
+  statement: Spatial filling factor (~1%) is a very rough estimate and dominates the mass-flux uncertainty.
+missing: []
+overflow: []

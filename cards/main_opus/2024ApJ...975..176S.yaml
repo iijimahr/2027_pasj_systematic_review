@@ -1,0 +1,302 @@
+schema_version: '0.2'
+card_id: 2024ApJ...975..176S
+variant: heavy
+paper_type:
+- theory
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: upward_propagation
+    to: wave_unspecified@photosphere
+  - from: wave_unspecified@photosphere
+    arrow: upward_propagation
+    to: wave_unspecified@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: magnetic vortex tubes in the lower solar atmosphere (photospheric conditions)
+    parameters: solid-body rotation v0,phi = 0.1 r; amplitude ratio v0,phi = 1 to 100 times wave amplitude; m = 0, +-1, +-2
+  quantitative: true
+  hedge: assert
+  statement: A background rotational flow increases the vertical Poynting flux carried by MHD modes in a straight flux tube relative to a static tube; for non-axisymmetric modes the increase exceeds 1000% when the flow is 100 times the perturbation.
+  loc:
+    sec: Abstract; 3.3; 4
+    fig: 10, 11
+    eq: '42'
+    page: 1, 13
+  quote_sha256: fe25694d8a9d3bb8f702b3d18b40a4b58465a4f44663c76368184c8d19b9cb48
+- id: C2
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: upward_propagation
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: untwisted straight vortex tube
+    parameters: B0 purely vertical; zero-order equilibrium term
+  quantitative: false
+  hedge: assert
+  statement: A rotating equilibrium in an untwisted tube produces zero vertical Poynting flux by itself; vortex tubes need magnetic twist to self-generate upward Poynting flux, so vertical flux in weakly twisted tubes must come from perturbations such as MHD waves.
+  loc:
+    sec: 3.2; 4
+    fig: ''
+    eq: 32, 33
+    page: 6, 14
+  quote_sha256: de645e08f48ebce7b67c8f49c9d04e985ee1612c2d358745bd31ce8c02d2bf24
+- id: C3
+  process:
+  - from: wave_unspecified@photosphere
+    arrow: upward_propagation
+    to: wave_unspecified@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: ensemble of vortex tubes rooted in intergranular lanes
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Although the percentage increase is a large increase of a small number, the cumulative wave Poynting flux in many vortex tubes on the Sun may transport a significant energy flux to the upper atmosphere.
+  loc:
+    sec: '3.3'
+    fig: '11'
+    eq: ''
+    page: '13'
+  quote_sha256: f658756a10198996a12868e8e31df29d08f33cf07ecf406a352cea0412af4eed
+- id: C4
+  process:
+  - from: kink_wave@photosphere
+    arrow: upward_propagation
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: rotating flux tube
+    parameters: m = +-1 superposition with equal amplitudes
+  quantitative: false
+  hedge: assert
+  statement: 'The rotational flow forbids an azimuthally standing kink mode: superposed m = 1 and m = -1 modes with different phase speeds yield a circularly polarised kink mode whose displacement rotates about the axis.'
+  loc:
+    sec: '3.3'
+    fig: '6'
+    eq: ''
+    page: '10'
+  quote_sha256: 100840bd10367a3f74b71629134fef7ceeeffe43ebc36f9d40c72e2cdc797e32
+evidence:
+- id: E1
+  kind: theory
+  statement: Analytic expression for the field-aligned Poynting flux of MHD modes of any azimuthal wavenumber in a straight untwisted tube with rotational flow, written in terms of eigenfunctions PT and xi_r; reduces to earlier static-tube kink (m=1) and sausage (m=0) formulas.
+  uncertainty: Ideal MHD, linear eigenfunctions with second-order cycle-averaged terms; gravity, expansion, non-ideal terms neglected.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: 36, 42-49
+    page: 6-7
+  quote_sha256: f83b3c832e1659c4560d83219ce1b92cb58ba083bef3c4b4afcd9bbeef5e7297
+- id: E2
+  kind: theory
+  statement: Zero-order term of the Poynting vector for the background rotating equilibrium has only an azimuthal component; vertical component requires azimuthal field (twist) together with flow.
+  uncertainty: Exact within the model.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: 32, 33
+    page: '6'
+  quote_sha256: ae111b2eb6fe3ecb9b08d3c3ff3a18e079c5b8897b2e2db269d25894f38f84e6
+- id: E3
+  kind: simulation
+  statement: 'Numerical eigensolutions (dispersion diagram) for sausage, kink and fluting modes in a rotating photospheric tube: m>0 modes have increased phase speed, m<0 reduced; for m<0 slow modes and the fast surface kink mode are absorbed into flow-modified continua in the long-wavelength limit.'
+  uncertainty: Single equilibrium (ci=1, ce=1.5, vAi=2, vAe=0.5, density ratio ~0.567), flow amplitude 0.1; nondimensional units.
+  loc:
+    sec: '3.1'
+    fig: '1'
+    eq: 23, 24
+    page: 4-5
+  quote_sha256: 14a2c097c186e3ff42db5863779898336a66cc0e879528961e23e0bbd6189f91
+- id: E4
+  kind: simulation
+  statement: '2D maps of Sz for slow body modes (m = 0, +-1, +-2 and superpositions) at amplitude ratios flow/wave = 100 to 1: sausage mode largely unaffected; non-axisymmetric modes show azimuthal asymmetry and swirling Sz patterns for flow 5-20 times the wave, plus null points of Sz.'
+  uncertainty: Single snapshot (t = 177 arbitrary units); equal amplitudes assumed for superposed modes.
+  loc:
+    sec: '3.3'
+    fig: 3-9
+    eq: ''
+    page: 8-13
+  quote_sha256: 5b9f4b5296e3b34d853b1d117eac6879ff3256d39b4a5dfb2791a531c7dce8e7
+- id: E5
+  kind: simulation
+  statement: 'Maximum Sz with vs without rotational flow for each mode: sausage mode unchanged except for one order of magnitude increase at strongest flow; non-axisymmetric modes increased, more for higher |m| and stronger flow, up to >1000%.'
+  uncertainty: Same eigenvalue pair compared with and without flow; increase is of a small number.
+  loc:
+    sec: 3.3; 4
+    fig: 10, 11
+    eq: '42'
+    page: 13-15
+  quote_sha256: 7aedbb7b17c8ce9bf946360deac5fd63b5a93b105047a01c8928d91c0bef1f56
+- id: E6
+  kind: analysis
+  statement: 'Mapping of amplitude ratios to physical units: observed rotational flows of ~0.2-13 km/s imply wave perturbation amplitudes ~0.01-0.2 km/s; a prior simulation''s 420% transition-region Poynting flux increase (~3e5 erg cm^-2 s^-1) corresponds to amplitude ratio 10-20.'
+  uncertainty: Contribution of waves to that simulated increase is unclear.
+  loc:
+    sec: 3.3; 4
+    fig: ''
+    eq: ''
+    page: 8, 15
+  quote_sha256: 508a2135463c82dfe6abf45099f094d1f04db24bd035b20fff5df136276a18fb
+premises:
+- id: P1
+  statement: MHD waves generated at the photosphere can transport energy to the corona, but face difficulties reaching it.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '1'
+  quote_sha256: 29f4667347c8398a3f619def2a98d35511a919deef84d1203b1c1bd75c8cad54
+- id: P2
+  statement: Magnetic vortex tubes (tornadoes, spinning jets) are ubiquitous and may act as waveguides channelling increased energy flux to the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: 1-2
+  quote_sha256: 9db1f068f693aba19a65645e17a5056787bb4db3487ece930cb8a35ee79d3d57
+- id: P3
+  statement: Using bulk Alfven wave formulas overestimates the true energy flux of transverse kink waves in structured tubes; static-tube energy-flux expressions exist for kink and sausage modes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: 51ecb585ba5d284266374c19d7b32a1f5282b7c3d3e73185cabbe145b5df091e
+- id: P4
+  statement: A background rotational flow Doppler-shifts continua and modifies eigenfunctions of MHD modes in flux tubes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: 89da233475a98801e98ecc5dec96950cdc2e0e955baa48709b5454e929a90b2e
+- id: P5
+  statement: 'Observed rotational flow amplitudes: ~1-4 km/s photospheric bright points, 5-13 km/s chromospheric swirls, 0.23-0.48 km/s photospheric sinks.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    page: '8'
+  quote_sha256: 1af20854ebc7ddfe36867a67b6f1660cbedfdc9172a6ba88f3f9fc1349f9f7b9
+- id: P6
+  statement: Second-order, cycle-averaged products of first-order quantities give wave energy flux.
+  source: general
+  card_ref: null
+  loc:
+    sec: '3.2'
+    page: '6'
+  quote_sha256: e45f63447fcdc28c6300926acf41d57cc467488d5678b76fcc2bce36ae56df60
+assumptions:
+- id: A1
+  statement: Straight, untwisted flux tube with purely vertical field and solid-body rotation v0,phi = A r.
+  loc:
+    sec: '2'
+    eq: '1'
+    page: '2'
+  quote_sha256: 5e0662ed8be04b1c8bd6b7097f2b18f2c370df936638da104b662fe0b1b84ce2
+- id: A2
+  statement: Ideal MHD; gravity, flux-tube expansion and non-ideal terms neglected; local analysis.
+  loc:
+    sec: '2'
+    page: '3'
+  quote_sha256: 67b46f7ca92e2177a49116a3c8d8eb48191fe57fc928dbdcca38fe39ef5a6bec
+- id: A3
+  statement: Flow subsonic and sub-Alfvenic, avoiding flow-driven instabilities and nonlinear regime; only trapped modes considered.
+  loc:
+    sec: '3.1'
+    page: '4'
+  quote_sha256: d79c1f383d01ef021f2a7c7b3fa8037e2eee053462eae1f40d2453c63462d782
+- id: A4
+  statement: Wave amplitude freely scaled relative to the flow; superposed +-m modes have equal amplitude.
+  loc:
+    sec: '3.3'
+    fig: '6'
+    page: 8-9
+  quote_sha256: 9c1f2f963f3a8fc8611efb3692e277a8d923e8f277fac6ec1af9e9c5ff0ae7dd
+- id: A5
+  statement: Pressure balance achieved by temperature increasing toward the tube boundary.
+  loc:
+    sec: '2'
+    eq: 25, 26
+    page: '4'
+  quote_sha256: c5757f6ef065a561f4f160b708a452c7cdb513c1347da770b3681f8dc66199ba
+reasoning:
+- from:
+  - A1
+  - A2
+  - P6
+  - E2
+  to: C2
+  note: Zero-order Poynting vector of untwisted rotating equilibrium has no z-component; general twisted expression shows twist needed.
+- from:
+  - P3
+  - P4
+  - A1
+  - A2
+  - A3
+  - A4
+  - E1
+  - E3
+  - E4
+  - E5
+  to: C1
+  note: Derived Sz expression evaluated with numerical eigenfunctions with and without flow; maxima compared.
+- from:
+  - P2
+  - P5
+  - E5
+  - E6
+  to: C3
+  note: Large relative increase applied to many vortex tubes; physical-unit mapping via observed flows and prior simulation.
+- from:
+  - E3
+  - E4
+  - A4
+  to: C4
+  note: Different phase speeds of +-m modes break standing pattern.
+predictions:
+- id: F1
+  statement: Swirling/asymmetric Sz and velocity patterns should be measurable in simulations and detectable in observations when flow exceeds ~10 times the wave amplitude.
+  discriminates:
+  - upward_propagation
+  observable: Velocity (correlation tracking) and vector magnetic field in lower atmosphere vortices; mode decomposition
+- id: F2
+  statement: Vertical Poynting flux in weakly twisted vortex tubes should be attributable to wave perturbations, not the background rotation.
+  discriminates:
+  - upward_propagation
+  - footpoint_stressing
+  observable: Separation of measured Sz into background and perturbed components (pitch angle B0,phi/B0,z)
+diagnostics: []
+limitations:
+- by: author
+  statement: Gravity, flux tube expansion, non-ideal effects and magnetic twist neglected; twist (pitch angle) to be studied in future.
+- by: author
+  statement: Only magnetic (Poynting) energy flux considered; thermal energy of waves could be significant.
+- by: author
+  statement: Separating background and wave contributions in measured Sz is difficult; wave contribution to simulated tornado flux increase is unclear.
+- by: author
+  statement: Equal amplitudes for +-m modes assumed, whereas in reality they are likely unequal.
+- by: extractor
+  statement: No dissipation or heating computed; energy reaching the corona is not quantified; results in nondimensional units for a single equilibrium.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

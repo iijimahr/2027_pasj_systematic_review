@@ -1,0 +1,265 @@
+blind_id: Kad972c7b90
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: emerging active region, closed loops rooted at sunspot periphery
+    parameters: 3D MHD coronal model driven by radiation-MHD flux emergence (1.7e22 Mx); constant resistivity 1e10 m2/s
+  quantitative: true
+  hedge: assert
+  statement: Energy input is driven by horizontal convective motions advecting the emerging field; the upward Poynting flux heats coronal plasma through Ohmic dissipation of induced currents, forming loops above 1 MK.
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: sunspot periphery
+    parameters: upward Poynting flux enhanced by factor 5-10 versus quiet Sun or spot centre
+  quantitative: true
+  hedge: assert
+  statement: Loop formation is triggered by increased upward Poynting flux at footpoints in the photosphere, where small flux elements are advected into the spot; only the periphery, with both moderate field and horizontal motion, provides enough Poynting flux.
+- id: C3
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: emerging loop
+    parameters: coronal density about 1e9 cm-3
+  quantitative: true
+  hedge: assert
+  statement: Heat conduction carries coronal Ohmic energy down to the chromosphere and drives evaporation upflows that fill the loop, raising its pressure; energy is ultimately radiated near the footpoints.
+- id: C4
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: compressional_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: loop apex
+    parameters: formation phase t=14.5 min
+  quantitative: true
+  hedge: assert
+  statement: Converging evaporation flows at the loop top do compressional work nearly equal to the Ohmic heating there; in the cooling phase decompression from magnetic expansion is the dominant cooling agent at the apex.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: upper part of emerging loop
+    parameters: Ohmic heating ~1e-3 W m-3 nearly constant along loop
+  quantitative: true
+  hedge: assert
+  statement: Interaction of rising emerging field with ambient field builds currents in the upper loop, making Ohmic heating nearly constant along the loop, unlike the exponential drop with height in mature active-region models.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: upward_propagation
+    to: magnetic_free_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: loop footpoints, coronal base
+    parameters: 30 s lag ~ Alfven crossing time, loop length ~40 Mm, vA ~2000 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Poynting flux enhancement at one footpoint propagates up to the coronal base and, along the loop within about an Alfven crossing time, raises Poynting flux at the other footpoint's coronal base but not down to its photosphere, making heat input symmetric.
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: emerging loop envelope
+    parameters: spatially inhomogeneous heat input
+  quantitative: false
+  hedge: assert
+  statement: Spatially inhomogeneous, changing heat input produces new strands in a growing envelope; EUV fragmentation arises because temperature and density structures are not cospatial, so a 1D model is insufficient.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Synthesized 193 A emission shows individually identifiable loops above 1 MK appearing within about 5 min, rooted at spot periphery; the first loop rises 10 Mm in 20 min (about 10 km/s) and expands horizontally from a 5 Mm thin tube.
+  uncertainty: Grid 576 km horizontally; limited resolution may suppress multiple early loops (stated in footnote).
+- id: E2
+  kind: simulation
+  statement: Along the loop spine, Ohmic heating rises at t~14 min, temperature exceeds 1 MK and later 2.5 MK; evaporation upflows fill the loop; after t>16 min heating drops and plasma drains after ~20 min.
+  uncertainty: Fieldline traced assuming frozen-in field; numerical diffusion speed ~1 km/s over 10 Mm.
+- id: E3
+  kind: simulation
+  statement: Ohmic heating rises to nearly 1e-3 W m-3 in the hot coronal part, implying about 1e4 W m-2 energy flux into the loop, consistent with observed active-region requirements; viscous heating is about two orders smaller.
+  uncertainty: Coronal part length 20-30 Mm assumed for the flux estimate.
+- id: E4
+  kind: simulation
+  statement: 'Energy budget: initiation phase heat balanced by radiation; formation phase Ohmic heating dominates and conduction carries it down; cooling phase decompression and advection dominate at the apex.'
+  uncertainty: Single fieldline at three times.
+- id: E5
+  kind: simulation
+  statement: Vertical Poynting flux is enhanced by at least 5-10 in a ring around spots at z=0.32 Mm, and another factor about 3 at loop footpoints at the coronal base.
+  uncertainty: About 70% of small-scale kinetic energy lost in mapping; Poynting flux possibly underestimated by up to factor 2.
+- id: E6
+  kind: simulation
+  statement: At the right footpoint the photospheric Poynting flux increases by more than 6 MW/m2 over 12 min, modulated at about 4 min; the left footpoint rises only at 1-2 Mm, lagging about 30 s.
+  uncertainty: Averages over fixed rectangles chosen per height.
+- id: E7
+  kind: simulation
+  statement: Downflows at 1e4-1e5 K and upflows at 1e6 K would produce TR redshifts and coronal blueshifts.
+  uncertainty: Qualitative comparison with observations.
+- id: E8
+  kind: simulation
+  statement: Magnetic tube cross section contracts vertically and expands horizontally from t=14 to 22 min; 193 A emission becomes fragmented into strands while temperature and density remain smoother.
+  uncertainty: Visual inspection of midplane cuts.
+premises:
+- id: P1
+  statement: In the closed active-region corona heat input is most probably related to photospheric tangling of field by braiding or flux-tube tectonics, inducing coronal currents that are dissipated.
+  source: external
+- id: P2
+  statement: Earlier 3D models driven by granulation-like motions produce a million-K loop-dominated corona via Ohmic dissipation and match TR redshifts and variability.
+  source: external
+- id: P3
+  statement: Such models deposit energy predominantly in quantities of about 1e17 J, consistent with nanoflare predictions.
+  source: external
+- id: P4
+  statement: AC energy input by Alfven wave turbulence in reduced MHD was found sufficient to heat hot loops.
+  source: external
+- id: P5
+  statement: Coronal loop footpoints are observed in the sunspot periphery (penumbra), not the umbra.
+  source: external
+- id: P6
+  statement: Loop temperature scales with energy input to the power 2/7 (static loop scaling).
+  source: external
+assumptions:
+- id: A1
+  statement: Constant resistivity set so the grid magnetic Reynolds number is of order unity (1e10 m2/s).
+- id: A2
+  statement: Coronal model is driven at its bottom by photospheric density, temperature and field from a separate flux-emergence simulation, interpolated to a coarser grid at 25 s cadence.
+- id: A3
+  statement: Energy equation includes field-aligned Spitzer conduction, optically thin radiative losses, Ohmic and viscous heating; no wave heating.
+- id: A4
+  statement: Energy input into the coronal part is evaluated from the u x B Poynting term only, since the resistive term drops fast with height.
+- id: A5
+  statement: Fieldlines are traced assuming frozen-in plasma.
+reasoning:
+- from:
+  - P1
+  - P2
+  - A1
+  - A3
+  - E2
+  - E3
+  - E5
+  to: C1
+  note: Braiding-driven Ohmic heating in the model reproduces hot loops with an energy flux matching observational requirements.
+- from:
+  - E5
+  - E6
+  - P5
+  to: C2
+  note: Poynting flux enhancement localized at spot periphery coincides with loop footpoints and precedes loop appearance.
+- from:
+  - E2
+  - E4
+  - E7
+  to: C3
+  note: Energy budget terms along the fieldline show downward conduction and evaporation-driven filling.
+- from:
+  - E4
+  to: C4
+  note: Compression term comparable to Ohmic at apex in formation; negative compression in cooling.
+- from:
+  - E3
+  - E4
+  to: C5
+  note: Ohmic heating flat along loop contrasted with exponential drop in mature-region models.
+- from:
+  - E6
+  to: C6
+  note: 30 s lag equals Alfven crossing time, read as signal transmission between footpoints.
+- from:
+  - E8
+  to: C7
+  note: Non-cospatial temperature and density lead to fragmented EUV emission.
+predictions:
+- id: F1
+  statement: Higher-resolution runs resolving granulation should produce finer coronal structures and possibly higher coronal density (up to factor 2), with small-scale intergranular fields altering footpoint Poynting flux.
+  discriminates:
+  - footpoint_stressing
+  - braiding_thinning
+  observable: Fine-structure and density of newly forming EUV loops
+- id: F2
+  statement: Emerging loops should show TR redshifts and coronal blueshifts during formation.
+  discriminates:
+  - chromospheric_evaporation
+  observable: Doppler shifts in TR and coronal lines
+diagnostics:
+- id: D1
+  quantity: Doppler shift (TR vs coronal lines)
+  result: TR downflows (redshift) and coronal upflows (blueshift) predicted, consistent with observations
+  discriminates:
+  - chromospheric_evaporation
+  - thermal_conduction
+limitations:
+- by: author
+  statement: About 70% of small-scale kinetic energy is lost in mapping to the coronal grid; energy input reduced by at most a factor 2, coronal density possibly too low by up to factor 2.
+- by: author
+  statement: Limited spatial resolution plays a role; preliminary higher-resolution runs show multiple early loops.
+- by: author
+  statement: The two simulations are coupled one-way; a single model from interior to corona is not yet feasible.
+- by: author
+  statement: Flux-emergence simulation lacks a proper penumbra.
+- by: extractor
+  statement: Constant, large resistivity tied to grid; heating rate distribution may depend on numerical dissipation. AC wave heating not representable at this resolution.
+missing: []
+overflow: []

@@ -1,0 +1,197 @@
+blind_id: K90a336955d
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region sunspot penumbra to superpenumbra
+    parameters: periods ~260-290 s; 176 dynamic fibrils
+  quantitative: true
+  hedge: assert
+  statement: Dynamic fibrils around a sunspot are driven by slow magnetoacoustic waves that propagate upward and steepen into shocks in the chromosphere; the paper calls this direct observational evidence.
+- id: C2
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: slow_wave@photosphere
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: sunspot penumbra (running penumbral waves)
+    parameters: dominant period 263 s (waves) vs 287 s (fibril); mean phase lag -64 deg
+  quantitative: true
+  hedge: suggest
+  statement: Periods of a multi-parabola fibril and of running penumbral waves agree, and the fibril lags the waves, linking fibrils to slow waves commonly attributed to upward leakage of photospheric p-modes.
+- id: C3
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot surroundings with varying field inclination
+    parameters: inclination 0-90 deg; acoustic cutoff frequency
+  quantitative: true
+  hedge: suggest
+  statement: Fibrils in more vertical fields have larger decelerations and shorter periods, those in more horizontal fields the opposite, suggesting regulation by the inclination-dependent acoustic cutoff frequency.
+- id: C4
+  process:
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region, chromosphere to transition region and corona
+    parameters: EUV 304, 171, 193, 211, 131 A responses
+  quantitative: false
+  hedge: possible
+  statement: Fibril signatures appear from the chromosphere through transition region to corona, implying a potential contribution to energy transport and heating, possibly via shocks transporting energy upward to be dissipated.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Statistics of 176 fibrils (132 single, 44 multiple parabola) from H-alpha imaging: mean deceleration 120 +/- 43 m/s^2 (45-235), max velocity 15.9 +/- 4.5 km/s (8.7-31.5), max length 1.13 +/- 0.48 Mm, duration 270 +/- 63 s.'
+  uncertainty: Plane-of-sky projected values; 1 sigma spreads; 45 s cadence, 0.165 arcsec/pixel.
+- id: E2
+  kind: analysis
+  statement: 'Spearman correlations: deceleration vs max velocity 0.71, deceleration vs duration -0.55, length vs duration 0.69, max velocity vs length 0.70; decelerations below solar gravity explained by motion along inclined fields.'
+  uncertainty: Moderate to strong correlations; projection effects.
+- id: E3
+  kind: observation
+  statement: Wavelet analysis gives dominant period 287 s for a six-parabola fibril and 263 s for adjacent running penumbral waves, which propagate outward to the fibril starting points.
+  uncertainty: Above global 95% confidence level; single representative event.
+- id: E4
+  kind: analysis
+  statement: Wavelet cross-power phase differences between fibril and penumbral waves range -135 to 5 deg, mean -64 deg (fibril lags); illustrative phase speed ~20 km/s for 1 Mm distance.
+  uncertainty: Distance is illustrative; stated as estimate, not true wave speed.
+- id: E5
+  kind: analysis
+  statement: Deceleration decreases with field inclination (rho = -0.45) and period increases with inclination (rho = 0.28).
+  uncertainty: Weak to moderate correlations; inclination from photospheric vector magnetograms.
+- id: E6
+  kind: observation
+  statement: Time-distance diagrams show fibril responses in EUV 304, 171, 193, 211 and 131 A bands; Doppler proxy shows blueshift on rise and redshift on fall.
+  uncertainty: 171 A features weak or ambiguous due to resolution and background.
+- id: E7
+  kind: analysis
+  statement: Initial fibril velocities exceed the local chromospheric sound speed, allowing shock formation.
+  uncertainty: Qualitative statement; sound speed value not given.
+premises:
+- id: P1
+  statement: Prior 1D MHD simulations show photospheric oscillations leak into the chromosphere along inclined flux tubes and steepen into shocks that drive jet-like motions with parabolic trajectories.
+  source: external
+- id: P2
+  statement: Convective motions near flux concentrations can excite slow magnetoacoustic waves whose amplitude grows with height until they shock.
+  source: external
+- id: P3
+  statement: Long-period waves propagate preferentially in strong inclined fields, short-period waves in weaker or vertical fields.
+  source: external
+- id: P4
+  statement: Running penumbral waves are chromospheric signatures of upward slow waves along inclined fields, commonly attributed to p-mode leakage.
+  source: external
+- id: P5
+  statement: Shock-driven jets produce a positive deceleration-maximum velocity correlation; chromospheric shocks can lift the transition region and drive disturbances into the corona.
+  source: external
+assumptions:
+- id: A1
+  statement: Single-parabola periods estimated from P = 2 vmax / a of an idealized shock model.
+- id: A2
+  statement: Photospheric vector field inclination represents field relevant to fibrils.
+- id: A3
+  statement: H-alpha +/-0.6 A wing intensity difference used as line-of-sight velocity proxy.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E7
+  - P1
+  - P5
+  to: C1
+  note: Parabolic kinematics, supersonic initial speeds and deceleration-velocity correlation match shock-driven model.
+- from:
+  - E3
+  - E4
+  - P4
+  to: C2
+  note: Period agreement and phase lag tie fibrils to running penumbral (slow) waves.
+- from:
+  - E5
+  - P3
+  - A1
+  - A2
+  to: C3
+  note: Inclination dependence of deceleration and period matches cutoff-regulated wave propagation.
+- from:
+  - E6
+  - P5
+  to: C4
+  note: Multi-layer responses plus prior simulations imply possible energy transport and heating.
+predictions:
+- id: F1
+  statement: Better-resolved observations may reveal smaller fibrils in umbrae; detailed fibril-shock relation observations needed to complete the picture.
+  discriminates:
+  - shock_dissipation
+  observable: high-resolution chromospheric imaging and spectroscopy of fibrils and shocks
+- id: F2
+  statement: Alfvenic waves carried by fibrils may be an important energy-transport channel to investigate.
+  discriminates:
+  - upward_propagation
+  observable: transverse oscillations of dynamic fibrils
+diagnostics:
+- id: D1
+  quantity: H-alpha wing Doppler proxy
+  result: blueshift in rising phase, redshift in falling phase
+  discriminates:
+  - shock_dissipation
+- id: D2
+  quantity: phase difference between fibril oscillation and running penumbral waves
+  result: mean -64 deg (fibril lags waves)
+  discriminates:
+  - upward_propagation
+  - shock_dissipation
+limitations:
+- by: author
+  statement: Limited spatial and temporal resolution may miss smaller fibrils, especially in umbrae.
+- by: author
+  statement: Single-parabola periods rely on idealized shock relation; multi-parabola events have only two or three cycles, so periods are approximate.
+- by: author
+  statement: Inclination from photospheric magnetograms, not chromospheric field; may explain weak correlations.
+- by: author
+  statement: 171 A coronal counterparts weak or ambiguous.
+- by: extractor
+  statement: No energy flux or heating rate quantified; heating contribution is only qualitative; period-phase link shown for one representative event.
+missing:
+- field: energy flux estimate
+  reason: not_stated
+overflow: []

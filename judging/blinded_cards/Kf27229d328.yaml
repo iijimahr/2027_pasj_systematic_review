@@ -1,0 +1,166 @@
+blind_id: Kf27229d328
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: polar coronal hole boundary, off-limb spicules (likely type II)
+    parameters: high-frequency waves, period ~45 s, 89 spicules
+  quantitative: true
+  hedge: assert
+  statement: Transverse (Alfvenic) waves along spicules are a mix of upward (59%), downward (21%) and standing (20%) waves, with upward waves dominant at low heights and standing waves at greater heights.
+- id: C2
+  process:
+  - from: kink_wave@transition_region
+    arrow: wave_reflection
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spicules in coronal hole
+    parameters: TR at spicule top
+  quantitative: false
+  hedge: speculate
+  statement: Upward waves are likely produced near the surface below the spicule, and downward waves arise from reflection of upward waves at the transition region at the spicule top, giving partially standing waves.
+- id: C3
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: spicules in coronal hole
+    parameters: high-frequency waves (P < 100 s)
+  quantitative: true
+  hedge: suggest
+  statement: The observed high-frequency waves carry ~2.5e5 erg/cm2/s (filling factor one), enough in principle for coronal heating, but most likely do not reach […].
+- id: C4
+  process: []
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: spicules
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Because of superposition of upward and downward waves, observed phase speed may differ greatly from the local Alfven speed, making seismology of the spicular environment problematic.
+evidence:
+- id: E1
+  kind: observation
+  statement: Automated detection on 1.6 s cadence Ca II H off-limb images over ~53 min found 96 spicules, 89 analysed; classified by phase speed (>500 km/s taken as standing).
+  uncertainty: standing-wave threshold chosen as 500 km/s; line-of-sight superposition caused 7 rejections
+- id: E2
+  kind: observation
+  statement: Median phase speed over whole length 270 km/s, increasing with height and exceeding 1000 km/s at greater heights; phase speed high early, lower mid-life, higher again late in spicule life.
+  uncertainty: median 270 ± 30 km/s; footpoint position along line of sight unknown so heights mixed; inclination effect ~10%
+- id: E3
+  kind: observation
+  statement: Median amplitude 55 km, period 45 s, velocity amplitude 7.4 km/s (8.1 km/s from fit of period vs amplitude).
+  uncertainty: amplitude 0.077 ± 0.072 arcsec, period 45 ± 30 s, velocity 7.4 ± 3.7 km/s (standard deviations)
+- id: E4
+  kind: analysis
+  statement: Poynting flux estimated ~2.5e5 erg/cm2/s assuming density 1e10 cm-3 and filling factor one.
+  uncertainty: filling factor unknown
+- id: E5
+  kind: observation
+  statement: Individual spicules show upward waves from the bottom and downward waves from the top forming a standing wave in the middle.
+  uncertainty: example cases
+premises:
+- id: P1
+  statement: Alfven waves propagating along field lines are a candidate to carry energy to large distances and heat the corona; generation, propagation and dissipation must all be shown.
+  source: external
+- id: P2
+  statement: The transition region has a high reflection coefficient for Alfven waves; low-frequency waves are more efficiently reflected but carry more energy flux into the corona.
+  source: external
+- id: P3
+  statement: Quiet-Sun field ~10 G and density ~1e10 cm-3 give Alfven speeds comparable to the measured phase speed.
+  source: external
+- id: P4
+  statement: Energy flux of order 1e5 erg/cm2/s or more is needed for coronal heating.
+  source: external
+assumptions:
+- id: A1
+  statement: Waves with phase speed above 500 km/s are classified as standing, since chromospheric Alfven speed is expected to be lower.
+- id: A2
+  statement: Plasma density roughly proportional to observed intensity to estimate Alfven speed increase with height.
+- id: A3
+  statement: Sinusoidal oscillation assumed for velocity amplitude; density 1e10 cm-3 for energy flux.
+- id: A4
+  statement: Observed spicules are at open-field footpoints in the coronal hole and mostly type II.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E5
+  - A1
+  to: C1
+  note: Phase-speed classification of wave packets gives occurrence rates and height dependence.
+- from:
+  - E2
+  - E5
+  - P2
+  - A2
+  to: C2
+  note: Phase speed above 15 arcsec too high for Alfven speed increase; superposition of reflected waves explains it, also time dependence.
+- from:
+  - E3
+  - E4
+  - P2
+  - P4
+  - C2
+  to: C3
+  note: Flux sufficient in principle, but reflection at TR limits transmission.
+- from:
+  - E2
+  - C2
+  to: C4
+  note: Superposition makes measured phase speed not equal local Alfven speed.
+predictions:
+- id: F1
+  statement: Numerical models of Alfvenic disturbances on spicules must reproduce the upward-wave dominance (three times more than downward) and the height/time dependence of phase speed.
+  discriminates:
+  - wave_reflection
+  - upward_propagation
+  observable: ratio of upward to downward waves, phase speed vs height and time
+diagnostics:
+- id: D1
+  quantity: transverse wave phase speed and propagation direction
+  result: median 270 km/s, increasing with height; 59/21/20% up/down/standing
+  discriminates:
+  - wave_reflection
+  - upward_propagation
+limitations:
+- by: author
+  statement: Method requires at least a half period within spicule lifetime, so only short-period (<100 s) small-amplitude waves are measured; low-frequency waves carrying more energy are missed.
+- by: author
+  statement: Spicule inclination neglected (~10% effect) and footpoint location along line of sight unknown, mixing heights.
+- by: author
+  statement: Filling factor of waves cannot be assessed, so energy flux is uncertain.
+- by: author
+  statement: The time-dependence scenario is speculative; upward dominance seems at odds with high TR reflection coefficient.
+- by: extractor
+  statement: Dissipation of waves is not addressed; no direct evidence of heating.
+missing:
+- field: claims.process (C4)
+  reason: not_stated
+overflow: []

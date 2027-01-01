@@ -1,0 +1,201 @@
+blind_id: Kfad51826a7
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: type II spicule, field-aligned 1D loop of 20 Mm
+    parameters: ad hoc acceleration 2 km s^-2 and heating of chromospheric plug, calcs A and B
+  quantitative: true
+  hedge: assert
+  statement: If type II spicule plasma is injected into the corona while heated in a field-aligned flow, heating-driven over-pressure accelerates the hot plasma, so coronal lines are blueshifted by ~50-90 km/s relative to chromospheric lines.
+- id: C2
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: type II spicules
+    parameters: comparison with existing limb and disk observations
+  quantitative: true
+  hedge: possible
+  statement: Observational evidence for the predicted 60-90 km/s differential Doppler shifts is currently weak, but data uncertainties do not yet allow a 50 km/s difference to be tested; the spicule mass-supply hypothesis is neither confirmed nor excluded.
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: type II spicules
+    parameters: conditional on future high-resolution spectra
+  quantitative: false
+  hedge: possible
+  statement: If future observations do not show the large relative Doppler shifts, the claimed velocity correspondence between spicules and transition-region/coronal shifts cannot be explained by a 1D field-aligned heated flow.
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: braiding_thinning
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: type II spicules with apparent speeds > 50 km/s
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: 'An alternative avoids the Doppler problem: fast type II spicules may be line-of-sight superpositions of warped current sheets modulated by Alfvenic fluctuations, in which case the flow calculations are largely irrelevant.'
+- id: C5
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: radiative_cooling
+    to: radiation@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: spicule plug, upper chromosphere to TR
+    parameters: Balmer continuum photoionization, non-equilibrium ionization
+  quantitative: false
+  hedge: assert
+  statement: Results are sensitive to radiative losses; photoionization by Balmer continuum and non-equilibrium ionization raise hydrogen ionization, letting more energy propagate into the low corona instead of being radiated by the chromosphere.
+evidence:
+- id: E1
+  kind: simulation
+  statement: In calculation A the forced plug expands outwards to ~35 km/s, then extra heating's over-pressure accelerates coronal plasma to ~90 km/s; in B upflows reach ~120 km/s and a cool (~3e4 K) dense plug is driven behind an upward shock.
+  uncertainty: parameters arbitrary in physical terms; no long cool spicule-like structures produced
+- id: E2
+  kind: simulation
+  statement: Synthetic line profiles averaged over 2.175 Mm show coronal line blueshifts exceeding chromospheric and transition-region ones by 50-80 km/s in A and ~100 km/s in B; other heating choices are qualitatively similar.
+  uncertainty: optically thin, vertical viewing, 10 km/s turbulent width added; intensities exceed low-resolution observations
+- id: E3
+  kind: simulation
+  statement: 'Compared with instantaneous ionization equilibrium, Delta n = 1 transitions are brighter during heating: enhanced relative to Delta n = 0 by factors 3.1 (C IV) and 2.5 (Si IV).'
+  uncertainty: rate coefficients agree within 0.2 dex, excursions up to factor 2
+- id: E4
+  kind: simulation
+  statement: Forcing deeper produces warmer chromospheres with no fast outflow; forcing higher produces insignificant chromospheric dynamics.
+  uncertainty: qualitative
+- id: E5
+  kind: observation
+  statement: Reported cool spicule components show 50-100 km/s apparent and ~50 km/s line-of-sight velocities; coronal counterparts 50-150 km/s from weak blue-wing components near instrumental limits.
+  uncertainty: viewing geometry, radiative transfer, instrumental broadening and signal-to-noise limit precision
+premises:
+- id: P1
+  statement: Spectral analyses imply a net downflow of heat conduction and enthalpy from corona to chromosphere; transition-region lines are mostly redshifted.
+  source: external
+- id: P2
+  statement: Type II spicules move at ~100 km/s and fade in a way suggesting heating; they correlate statistically with coronal counterparts, suggesting significant energy deposition.
+  source: external
+- id: P3
+  statement: A multi-dimensional MHD scenario explains spicules by Lorentz-force compression from emerging flux, field-aligned pressure-gradient flow and Joule heating on many field lines.
+  source: external
+- id: P4
+  statement: Earlier work proposed that spicule material heated to coronal temperatures could supply and maintain the corona, and that transition-region downflows are returning spicular material.
+  source: external
+- id: P5
+  statement: 3D radiation MHD with convective driving and Ohmic dissipation finds heating per unit mass concentrated toward the transition region and low corona.
+  source: external
+assumptions:
+- id: A1
+  statement: Spicule is a thin field-aligned flow modelled in 1D single-fluid hydrodynamics along a 20 Mm semicircular loop.
+- id: A2
+  statement: Acceleration and heating are imposed ad hoc on a tracked plug (2 km s^-2; heating factors 3 then 30 or 100).
+- id: A3
+  statement: Optically thin radiative losses with time-dependent ionization, ad hoc non-LTE treatment of hydrogen n=2 and Balmer photoionization.
+- id: A4
+  statement: Line profiles computed for vertical viewing, averaged over 2.175 Mm, with 10 km/s turbulent broadening.
+- id: A5
+  statement: Initial state heated at fixed per-particle rates to give a 1 MK corona, starting from a semi-empirical chromosphere model.
+reasoning:
+- from:
+  - P2
+  - A1
+  - A2
+  - E1
+  - E2
+  to: C1
+  note: Field-aligned heated plug expands by over-pressure; synthetic lines show differential blueshifts across calcs and other heating choices.
+- from:
+  - E2
+  - E5
+  to: C2
+  note: Predicted shifts compared with reported velocities; observational uncertainties too large to test.
+- from:
+  - E2
+  - A1
+  to: C3
+  note: Conditional falsification of 1D flow interpretation; twisted field (pitch-angle cosine) or multi-field-line MHD could reconcile.
+- from:
+  - P3
+  to: C4
+  note: Alternative interpretation cited, not modelled.
+- from:
+  - A3
+  - E4
+  to: C5
+  note: Tests of treatment of radiation losses.
+predictions:
+- id: F1
+  statement: Coronal emission accompanying heated type II spicule flows should be blueshifted by ~50-90 km/s (up to ~100) relative to chromospheric lines; absence would falsify the 1D heated-flow picture.
+  discriminates:
+  - mass_energy_advection
+  - braiding_thinning
+  observable: differential Doppler shifts of chromospheric, TR and coronal lines (high-resolution UV spectrograph)
+- id: F2
+  statement: Rapidly heated outflows enhance Delta n = 1 transitions relative to Delta n = 0 in Li- and Na-like ions (C IV, Si IV) by factors ~2.5-3.
+  discriminates:
+  - mass_energy_advection
+  observable: C IV 312/1548 and Si IV 457/1393 intensity ratios
+diagnostics:
+- id: D1
+  quantity: differential Doppler shift between chromospheric and coronal lines
+  result: 60-90 km/s predicted; not yet observed but observations uncertain
+  discriminates:
+  - mass_energy_advection
+  - thermal_pressure_acceleration
+- id: D2
+  quantity: Delta n = 1 / Delta n = 0 line ratios (non-equilibrium ionization)
+  result: enhanced by 3.1 (C IV) and 2.5 (Si IV) during heating
+  discriminates:
+  - mass_energy_advection
+limitations:
+- by: author
+  statement: Forcing parameters are arbitrary; model does not produce long cool spicule-like structures.
+- by: author
+  statement: 1D, single field line; real system may involve many field lines with mixed plasma, and twisted fields would reduce line-of-sight Doppler shifts by the pitch-angle cosine.
+- by: author
+  statement: Non-LTE radiative transfer beyond scope; results sensitive to radiation loss treatment.
+- by: author
+  statement: Existing observational velocity measurements too uncertain; no observational data analysed for line-ratio test.
+- by: extractor
+  statement: The heating mechanism itself is not specified; paper tests consequences of imposed heating, not its origin.
+missing:
+- field: claims.heating_mechanism
+  reason: not_stated
+overflow: []

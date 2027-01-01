@@ -1,0 +1,432 @@
+schema_version: '0.2'
+card_id: 2014ApJ...782...81V
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - 3b
+    - '4'
+    region: global corona and heliosphere, open and closed field
+    parameters: Poynting flux proportional to B, (S_A/B) = 1.1e6 W m^-2 T^-1
+  quantitative: true
+  hedge: assert
+  statement: 'Coronal heating and wind acceleration are modelled by low-frequency Alfven wave turbulence: outward waves partially reflect on Alfven-speed gradients and field-aligned vorticity, and counter-propagating waves drive the nonlinear cascade and dissipation.'
+  loc:
+    sec: Abstract; 2.1; 4
+    fig: ''
+    eq: 11-14
+    page: 1; 5; 15
+  quote_sha256: 3b4fdab59546beb978161117d6f8806ceae36a614e5d7879205cedceeb776787
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: near active regions
+    parameters: CR2107, synthesized EUV vs EUV imager observations
+  quantitative: false
+  hedge: assert
+  statement: Enhanced reflection by strong magnetic fields near active regions intensifies dissipation and the synthesized EUV emission enough to better match observed active-region emission than the previous model.
+  loc:
+    sec: Abstract; 3.2
+    fig: 3, 4, 5
+    eq: ''
+    page: 1; 15
+  quote_sha256: 4c76c566f88061e3e7600725732c7b2f2583f89cba9317fd99a51f68cc34ee9c
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: kinetic_alfven_wave@corona
+  - from: kinetic_alfven_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: close to the Sun and around the heliospheric current sheet
+    parameters: partition from imported damping-rate formulas
+  quantitative: true
+  hedge: assert
+  statement: Turbulent dissipation is apportioned to electrons and parallel ions by linear Landau and transit-time damping of kinetic Alfven waves; electron heating matters near the Sun and the current sheet, parallel ion heating near the current sheet (high beta).
+  loc:
+    sec: 3.1; App. B
+    fig: '2'
+    eq: B1, B2, B5, B6
+    page: 14; 17-18
+  quote_sha256: b58cc879c1c47c716f3259931e859777e600be816b219772bec625a70f5b48a7
+- id: C4
+  process:
+  - from: kinetic_alfven_wave@corona
+    arrow: kinetic_instability
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: polar coronal holes, lower corona away from Sun and current sheet
+    parameters: h_S = 0.17
+  quantitative: true
+  hedge: assert
+  statement: Perpendicular ion heating by stochastic heating dominates in the lower corona away from the Sun and the current sheet, producing significant perpendicular ion temperature in polar coronal holes.
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: B4
+    page: '14'
+  quote_sha256: 33fa7dcdc7cf1f2f40a19f7ef907e348101fcde01c2959c008d8faaa14735f69
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: global
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Alfven wave pressure provides additional solar wind acceleration in the momentum equation.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: 2, 24
+    page: '4'
+  quote_sha256: 89e81cdbd07439a206acca6113df6f0435c5c38a0ea1bcca92509164bdc9a636
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: apex of closed field lines
+    parameters: uncorrelated waves from two footpoints
+  quantitative: false
+  hedge: assert
+  statement: Near closed-loop apexes, waves from the two footpoints form balanced turbulence with negligible reflection, which yields elevated temperatures.
+  loc:
+    sec: Abstract; 2.1
+    fig: ''
+    eq: '13'
+    page: 1; 5
+  quote_sha256: 51cc8f1fd827f6707f385a24c6bb331899d6090cd6455cba49ab5b12b4ef18c2
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: fast_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: ''
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Allowing correlation between counter-propagating Alfven waves implies a non-conservative energy transfer to compressible magnetosonic modes; this term is omitted to keep energy conservation.
+  loc:
+    sec: 2.2.3
+    fig: ''
+    eq: 30-32, 42
+    page: 9-11
+  quote_sha256: 4ab17454fa75102c869c005ee6b8a2ded6ecab6090ba394e04b056a2e25608c7
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Meridional slices of three temperatures and heating fractions: temperatures equal near the Sun via collisions, diverging further out; perpendicular ion heating dominates in the lower corona, parallel ion heating near the current sheet, electron heating near the Sun and the current sheet.'
+  uncertainty: Partition assumes minor wave exponentially small, not true in balanced turbulence.
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '14'
+  quote_sha256: 84c23219f3e2c05d24e2ebc4db990393708260e239dcfeb99db1e04e721d63f1
+- id: E2
+  kind: simulation
+  statement: Synthesized EUV images (171, 195, 284 A) from the new model capture active-region emissivity better than the previous model, compared with images from two spacecraft on 2011 March 7.
+  uncertainty: Qualitative visual comparison; steady state on synoptic map vs single-time observation; polar coronal holes somewhat narrower than observed.
+  loc:
+    sec: '3.2'
+    fig: 3, 4
+    eq: ''
+    page: '15'
+  quote_sha256: e249a81c9f0814bafc4293d16b283b126bbc28ccf843bf95319a31c680cec78f
+- id: E3
+  kind: simulation
+  statement: Synthesized images in six EUV channels (94-335 A) compared with EUV imager observations; active regions well captured.
+  uncertainty: Qualitative comparison only.
+  loc:
+    sec: '3.2'
+    fig: '5'
+    eq: ''
+    page: '15'
+  quote_sha256: 3bc51aa42f34624ffcd65bebd61fd61081a3e104ad57a38d0de3face97353253
+- id: E4
+  kind: theory
+  statement: Derived wave energy equations with reflection rate set by Alfven-speed gradient and field-aligned vorticity, conserving total energy; dissipation rate Gamma = (2/L_perp) sqrt(w_opposite/rho).
+  uncertainty: Reflection coefficient assumed small and bounded by dissipation rate.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: 26, 36-39
+    page: 7-10
+  quote_sha256: 53dce788b2a6651097e28ec5e18138f0131b9d173a4ccdfa36e762b02d6c14aa
+- id: E5
+  kind: theory
+  statement: For strongly imbalanced turbulence, dissipation rate equals the reflection rate (local dissipation) and becomes independent of the perpendicular correlation length.
+  uncertainty: Applicability to moderately imbalanced turbulence in TR and chromosphere less certain.
+  loc:
+    sec: App. A
+    fig: ''
+    eq: A3-A5
+    page: 16-17
+  quote_sha256: d3a3fe86cbf38c2c11f2d3e167c6155b1438a29289dd8858a3e9ff08b4036524
+- id: E6
+  kind: simulation
+  statement: The full reflection model did not give the desired EUV image quality due to numerical inaccuracy in Alfven-speed gradients; the image comparison uses the local-dissipation model instead.
+  uncertainty: ''
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: A4, A5
+    page: '14'
+  quote_sha256: 1c266580344ba98dd912f39e3e88887f6ce219b696e432b1d92f5de58f568570
+premises:
+- id: P1
+  statement: Chromospheric magnetic field fluctuations carry more than enough energy to heat the corona to 1 MK, and such waves are ubiquitous in the transition region and low corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 0be0226a2e0ddb641dd98af23ba11e40e34a467b73a5e0e35650a71bb64f7e9d
+- id: P2
+  statement: Counter-propagating waves, produced by reflection on gradients, are essential for the incompressible cascade and hence coronal heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 6dfb69f5d15774328e855fd0ddba754b5974b002afcf2a6705023a820220c237
+- id: P3
+  statement: Perpendicular ion temperatures exceed parallel ones in coronal holes; ion temperatures are anisotropic in the inner heliosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: edb5e218335c163118e91788b2d3b109173a1782719a40f72199bc25ef876d0a
+- id: P4
+  statement: Partition of dissipated energy via Landau/transit-time damping of KAWs and nonlinear stochastic ion heating, using approximate damping-rate formulas from prior theory.
+  source: external
+  card_ref: null
+  loc:
+    sec: App. B
+    fig: ''
+    eq: B1-B7
+    page: 17-18
+  quote_sha256: b3df52e98823488e8f1d6362e179fd57419b978113410b0f4b292dd8c5089731
+- id: P5
+  statement: Inner-boundary velocity amplitude ~15 km/s is compatible with observed turbulent velocities.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.4.1
+    fig: ''
+    eq: '46'
+    page: '13'
+  quote_sha256: 84caae7d770020c84c80c4495cafc5df625e897d2b934a67e823c76facff9f78
+assumptions:
+- id: A1
+  statement: Outgoing wave Poynting flux at the inner boundary proportional to field strength; returning waves absorbed.
+  loc:
+    sec: 2.4.1
+    fig: ''
+    eq: '46'
+    page: '13'
+  quote_sha256: c983664d49e22fc91cffaaf6542950263e03ed575a18565bb0e2632594a246a0
+- id: A2
+  statement: Transverse correlation length scales as B^-1/2 with an adjustable constant.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '12'
+    page: '5'
+  quote_sha256: c5f355aa151e7766e3ec29d95e379251f63ded2987c4cb841add80115759c090
+- id: A3
+  statement: Waves from the two footpoints of closed loops are uncorrelated, so reflection is negligible in balanced turbulence.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '13'
+    page: '5'
+  quote_sha256: d0bcbbc28a7f937462b5740abc0ffb457692bec14649b42badb898ab7dd1d6ce
+- id: A4
+  statement: Inner boundary at 50,000 K with density overestimated by an order of magnitude; transition region artificially broadened.
+  loc:
+    sec: 2.4; 2.4.1
+    fig: ''
+    eq: ''
+    page: 12-13
+  quote_sha256: 5a9484d3000bede35c680dbee423c5aed7c937ef1ec28c0e588a7f08bd929736
+- id: A5
+  statement: Surface reflection by transverse density gradients and compressible mode conversion are neglected.
+  loc:
+    sec: 2.2.3
+    fig: ''
+    eq: 28, 42
+    page: 8; 11
+  quote_sha256: 9f24aa5de132edca4c2492368697e64a43a3b0e13083433514429079ff9c6bed
+- id: A6
+  statement: Spitzer heat flux near the Sun transitions to collisionless heat flux beyond ~5 Rsun.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: 8-10
+    page: 4-5
+  quote_sha256: e5279add82baa095734604fad006912af3bdea7e801bf587fbe264ade924a6ac
+reasoning:
+- from:
+  - P1
+  - P2
+  - E4
+  - A1
+  - A2
+  to: C1
+  note: Model built from reduced MHD derivation; wave flux from boundary is reflected, cascades and dissipates into heating.
+- from:
+  - E2
+  - E3
+  - E6
+  to: C2
+  note: Improvement of active-region emission over previous model attributed to stronger reflection near strong fields.
+- from:
+  - P4
+  - E1
+  to: C3
+  note: Imported damping-rate formulas yield spatial heating fractions.
+- from:
+  - P3
+  - P4
+  - E1
+  to: C4
+  note: Stochastic heating formula produces perpendicular ion heating in coronal holes.
+- from:
+  - E4
+  to: C5
+  note: Wave pressure included as momentum source.
+- from:
+  - A3
+  - E5
+  to: C6
+  note: Balanced turbulence uses original dissipation rate at loop apexes.
+- from:
+  - E4
+  - A5
+  to: C7
+  note: Derivation shows non-closure without compressible turbulence; term dropped.
+predictions:
+- id: F1
+  statement: Correctness of coronal heating can be tested by comparing simulated and observed multi-wavelength EUV images; in-situ 1 AU comparison deferred to companion paper.
+  discriminates:
+  - wave_reflection
+  - turbulent_dissipation
+  observable: synthesized vs observed EUV images; 1 AU solar wind parameters
+- id: F2
+  statement: Surface reflection at steep transverse density gradients (loop and streamer boundaries) would enhance heating there.
+  discriminates:
+  - wave_reflection
+  observable: heating/emission at loop and streamer boundaries
+diagnostics:
+- id: D1
+  quantity: Ti_perp, Ti_parallel, Te (temperature anisotropy)
+  result: Ti_perp enhanced in polar coronal holes by stochastic heating; temperatures equal near Sun
+  discriminates:
+  - kinetic_instability
+  - landau_damping
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '14'
+  quote_sha256: 33fa7dcdc7cf1f2f40a19f7ef907e348101fcde01c2959c008d8faaa14735f69
+- id: D2
+  quantity: multi-wavelength EUV emission morphology
+  result: active-region emission better reproduced with enhanced reflection; coronal holes slightly narrower than observed
+  discriminates:
+  - wave_reflection
+  loc:
+    sec: '3.2'
+    fig: 3, 4, 5
+    eq: ''
+    page: '15'
+  quote_sha256: f2afc484bcb0116dc7b528e6b5d941ca9845399954f983a901ad7303cc0be551
+limitations:
+- by: author
+  statement: Full reflection model gave numerical inaccuracy in Alfven-speed gradients; EUV comparison uses the simplified local-dissipation model.
+- by: author
+  statement: Steady state on a synoptic map cannot reproduce time-dependent activity; polar extrapolation may distort high latitudes; coronal holes narrower than observed.
+- by: author
+  statement: Heating partition assumes minor wave exponentially small, introducing uncertainty in balanced turbulence.
+- by: author
+  statement: Spitzer conduction is not valid in part of the transition region; ignored.
+- by: author
+  statement: Adjustable parameters (correlation length, stochastic heating, heat conduction) could be made more self-consistent.
+- by: extractor
+  statement: EUV comparison is qualitative (visual) without quantitative metrics.
+- by: extractor
+  statement: Wave heating is assumed as the model premise, so the comparison tests consistency rather than discriminating against other mechanisms.
+missing:
+- field: solar wind acceleration results
+  reason: not_stated
+overflow: []

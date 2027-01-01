@@ -1,0 +1,82 @@
+arrow: thermal_pressure_acceleration
+band: upper
+sub_questions:
+  - id: Q1
+    question: "existence: does the gas-pressure gradient of the heated corona accelerate (or help accelerate) the solar wind?"
+  - id: Q2
+    question: "sufficiency: is thermal-pressure acceleration enough to produce the observed wind speeds (slow and fast wind, bimodality), or is additional momentum input / extended heating needed?"
+  - id: Q3
+    question: "regime: does the location of heat deposition relative to the sonic (critical) point control the outcome, with subsonic heating setting mass flux and supersonic heating raising terminal speed?"
+disagreements:
+  - claims: ["Kac04d5e117:C3", "K90bebea63e:C4"]
+    relation: same_context_conflict
+    note: "Both (same line L1) model a slow streamer-belt wind driven by thermal pressure after acoustic/slow-wave shock heating in the low corona; one finds 1 AU speeds of 222-251 km/s below the observed 300-450 km/s, the other finds 312 km/s within the streamer tracer range, though with different model choices (one- vs two-fluid, expansion parameters)."
+  - claims: ["K4c7c524ba2:C2", "K9e2f0a187d:C2", "Kb1115598bc:C5"]
+    relation: different_variant
+    note: "The refutation concerns a polytropic (gamma = 1.05) thermally driven wind with implicit heating, whereas the supporting claims solve explicit (turbulent) heating with gas-pressure acceleration; the refutation also addresses sufficiency for bimodality rather than whether pressure acceleration occurs."
+  - claims: ["K4c7c524ba2:C1", "K0b93beff6b:C7", "Kc99ca24904:C7"]
+    relation: other
+    note: "Not a conflict: all reproduce fast/slow structure when wave-driven heating (with or without wave pressure) is included; K4c7c524ba2:C1 argues extra acceleration beyond thermal is needed, while the others attribute the structure to heating distribution, leaving thermal vs wave-pressure partition unresolved."
+  - claims: ["Kfdeb5855e4:C6", "K0b93beff6b:C7", "Kc12c654132:C8", "Ka6eeb155b1:C6"]
+    relation: different_variant
+    note: "A model without turbulent heating gives the wrong speed-expansion trend, while models with turbulent/conductive heating distributions reproduce the observed anticorrelation; the difference is the heating variant, not the pressure-acceleration step."
+  - claims: ["Kd3b5bd9e29:C2", "Kf9c82d5170:C4"]
+    relation: different_context
+    note: "Larger speed errors are reported specifically at mid-latitudes, while global reproduction of bimodal speed refers to the overall wind; mid-latitude errors may stem from field extrapolation or tomography."
+  - claims: ["Kac04d5e117:C5", "Kf085efefd5:C3"]
+    relation: different_variant
+    note: "Acoustic N-wave heating alone fails the proton flux for non-radial expansion, whereas Alfven-wave heating plus wave pressure reproduces fast-wind fluxes; different energy source and momentum input."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ''
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up because several independent lines with different methods (L1 1D-3D wave-driven MHD models, L3 1D steady models, L5 analytic theory, L10 1D hydrodynamics of interchange-released plasma, L11 an order-of-magnitude pressure estimate from observed base parameters, L13 turbulent-heating wind model) all find the gas-pressure gradient doing acceleration or support, and some of these models are tested against independent wind and coronal observations. Rated down for indirectness: in models the pressure term is part of the assumed momentum equation, and in most wind models it acts together with wave pressure without a quantified partition; no direct measurement of the force balance is in the dossier."
+    decisive_claims:
+      - {claim: "Kf085efefd5:C3", why: "A forward 1D MHD run from a cool static atmosphere self-consistently heats to 1e6 K and drives a transonic wind whose speed, density, temperature and proton flux agree with several independent remote-sensing and in situ measurements; pressure acceleration emerges rather than being imposed (though wave pressure also acts)."}
+      - {claim: "K460037c4de:C6", why: "Independent estimate with observed coronal-hole base parameters shows thermal pressure about three times wave pressure near 1.15-1.5 Rsun, and the inferred mass flux matches an independent estimate; direct evidence that the thermal gradient dominates support low in the corona."}
+      - {claim: "K9e2f0a187d:C2", why: "Independent line in which wave pressure is excluded and gas pressure alone drives the wind through a sonic point near 2.7 Rsun to ~240 km/s at 10 Rsun, consistent with in situ median values."}
+      - {claim: "K0b93beff6b:C7", why: "Independent line (L3) with fixed wave input and only expansion varied reproduces the fast/slow bimodality and the observed speed-expansion anticorrelation, with pressure-driven Parker-type solutions."}
+      - {claim: "K985a4893b5:C1", why: "Independent 1D hydrodynamic line shows that the pressure of released closed-corona plasma drives faster transient wind streams, a distinct context where pressure acceleration operates."}
+    outweighed_claims:
+      - {claim: "K4c7c524ba2:C2", why: "Its failure applies to a polytropic thermally driven model; it bears on sufficiency of a specific variant, not on whether pressure gradients accelerate the wind (the same paper's preferred model includes thermal acceleration)."}
+    would_change_if: "Inferred momentum budgets from measured density, temperature (electron and ion) and outflow profiles in the inner corona showing that the pressure-gradient force is negligible compared with wave or other forces in the acceleration region."
+    self_confidence: high
+    self_confidence_reason: "No claim argues that pressure gradients do not act; only the magnitude and partition are disputed."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Thermal-pressure acceleration alone appears sufficient for slow wind speeds of ~250-400 km/s when heating is confined to the subsonic corona (marginal for the observed slow wind), but not for the fast wind or the observed bimodality; reproducing fast wind (~600-800 km/s) requires heating extended beyond the sonic point and, in most models, additional wave-pressure acceleration."
+    evidence_certainty: low
+    certainty_reasons: "Two lines test thermal-only driving against observations (L7 polytropic, L1 N-wave model) with direct, quantitative mismatches; other lines reach fast wind only with extended heating and wave pressure acting together, so the share due to thermal pressure is not isolated (judges repeatedly flag the unresolved partition). Rated down for indirectness of force attribution, for an unresolved conflict within line L1 on the slow wind, and for tuning of heating parameters; not rated up because no independent measurement separates the forces."
+    decisive_claims:
+      - {claim: "K4c7c524ba2:C2", why: "Quantitative test: a thermally driven polytropic wind gives a positive speed-source-temperature correlation (+0.86) opposite to observations and only a narrow ~100 km/s spread with maximum ~280 km/s, showing simple thermal driving cannot produce the observed speed structure."}
+      - {claim: "Kac04d5e117:C3", why: "Tested against observed streamer-belt speeds: thermal pressure after low-coronal N-wave damping gives 222-251 km/s at 1 AU and too-slow profiles over 2-30 Rsun, while wave pressure cannot help because waves damp below 1.5 Rsun."}
+      - {claim: "Kb1115598bc:C5", why: "Parameter survey shows a purely thermally driven wind saturates near ~400 km/s and that faster wind requires heating moved into the supersonic region, defining the context split."}
+      - {claim: "Kf085efefd5:C3", why: "Fast wind ~800 km/s is reproduced and tested against multiple observations only with Alfven-wave energy and momentum transfer, showing what is needed beyond subsonic thermal driving."}
+    outweighed_claims:
+      - {claim: "K90bebea63e:C4", why: "Its slow-wind thermal-driving success (312 km/s) is at the lower edge of observations, rests on tuned base parameters, and the model fails the streamer temperature (judges low/very_low with serious coherence concerns), so it does not overturn the tested shortfall in Kac04d5e117:C3."}
+      - {claim: "K2265773c0c:C6", why: "Asserts gas-dynamic expansion forms the wind without any calculation or observational test."}
+      - {claim: "K01fb810d10:C5", why: "Qualitative perturbative remark that steady outflow equilibria are possible; no wind solution or speed comparison."}
+      - {claim: "Kf30bbc5011:C3", why: "Shows only that a heating rate exceeds what a fluid model needs for acceleration; wind acceleration is not computed and amplitude and fast-mode fraction are assumed."}
+      - {claim: "K65ada9afd0:C6", why: "Reaches >500 km/s with gas and magnetic (turbulent) pressure combined, so it does not isolate thermal sufficiency."}
+    would_change_if: "A self-consistent model with realistic extended proton/electron heating but no wave-pressure term that reproduces fast-wind speeds and the bimodality, or measurements of inner-corona temperature and pressure profiles showing pressure gradients alone account for the observed fast-wind acceleration."
+    self_confidence: medium
+    self_confidence_reason: "The split between subsonic-heated thermal driving and extended heating plus wave pressure is clear, but the within-line slow-wind conflict and unquantified force partition made the boundary uncertain."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ''
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up because independent lines with different methods (L1 1D and multi-D parameter studies, L3 grid of steady models, L5 analytic energy-balance theory, L6 analytic conduction scaling) agree that subsonic deposition raises mass flux while supersonic deposition raises terminal speed, and because this ordering reproduces the observed speed-expansion anticorrelation in tested models. Rated down because the evidence is model-internal, relies on Parker-type assumptions shared across lines, and the fits use tuned heating coefficients."
+    decisive_claims:
+      - {claim: "K0b93beff6b:C5", why: "A 9x9 grid of steady models shows mass loss controlled by base amplitude and terminal speed by the damping (correlation) length that places deposition above the critical point; a systematic, controlled scan."}
+      - {claim: "Ke111bb465f:C3", why: "Controlled runs show added energy deposited only below ~2-3 Rsun raises coronal density fourfold while terminal speed barely changes, directly diagnosing the subsonic regime."}
+      - {claim: "Kc12c654132:C1", why: "Independent analytic theory gives Mdot ~ P_AW/vesc^2 and U_inf ~ vesc from energy balance, with a fuller solution recovering the heuristic within 5%, providing a physical basis for the regime split."}
+      - {claim: "Kc12c654132:C8", why: "Same line as C1; with a power-law heating coefficient it reproduces the observed expansion-speed anticorrelation and near-Sun probe profiles, a partial observational test (though tuned)."}
+      - {claim: "Ka6eeb155b1:C6", why: "Independent analytic scaling shows faster expansion lowers outer coronal temperature through conduction and so gives slower thermally driven wind, consistent with the observed inverse relation."}
+    outweighed_claims:
+      - {claim: "Kfdeb5855e4:C6", why: "Its opposite speed-expansion trend arises in a model that omits turbulent heating, i.e. without a realistic deposition profile; it supports the importance of where heat goes rather than contradicting the regime picture."}
+      - {claim: "K53c58187e0:C6", why: "Non-monotonic dependence on driver frequency is consistent with deposition location controlling the outcome but is model-internal and does not test the regime split directly."}
+    would_change_if: "Observations linking measured heating profiles (e.g. ion and electron temperature gradients beyond the sonic point) to wind speed and mass flux that fail to show the predicted correspondence, or models with realistic heating in which supersonic deposition does not raise terminal speed."
+    self_confidence: medium
+    self_confidence_reason: "The claims agree, but they are model studies with shared theoretical framing, so I hesitated between moderate and low certainty."
+overall_note: "Thermal-pressure acceleration of the wind by the heated corona is well supported as operating in the upper band and as setting slow-wind-like speeds; whether it alone is sufficient depends on where heat is deposited, and tested models indicate it is not enough for fast wind or the observed bimodality without extended heating and, in most models, wave pressure."

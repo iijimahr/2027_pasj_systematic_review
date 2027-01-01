@@ -1,0 +1,398 @@
+schema_version: '0.2'
+card_id: 2021RSPTA.37900176K
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun, local-dynamo magneto-convection
+    parameters: mean photospheric |B| ~110 G; effect above ~200 km
+  quantitative: true
+  hedge: assert
+  statement: Ambipolar diffusion reduces vorticity in the upper (chromospheric) layers by dissipating vortical perturbations and converting their energy into thermal energy of the plasma.
+  loc:
+    sec: 3(a)
+    fig: '3'
+    eq: ''
+    page: '8'
+  quote_sha256: 590a3e19816905846ffc1a7d71487edad327c950f0a49d295383591169ba91b0
+- id: C2
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: upward_propagation
+    to: vortex_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun, vertical magnetic flux concentrations
+    parameters: Hall effect included; vorticity excess up to factor 2 above 500 km
+  quantitative: true
+  hedge: suggest
+  statement: The Hall effect enhances vorticity above 500 km by up to a factor of two, by forming more vertical, long-lived flux tubes that act as funnels propagating vortical motions to upper layers.
+  loc:
+    sec: 3(a), 3(b), 4
+    fig: 3, 5, 6, 7
+    eq: ''
+    page: 8, 11, 17
+  quote_sha256: ce599a60120e5ed58bdbd8490ab9fca8c141f110571bfedb1f4317addbd425f1
+- id: C3
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: upward_propagation
+    to: vortex_flow_ke@chromosphere
+  - from: vortex_flow_ke@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun chromosphere
+    parameters: joint Hall and ambipolar effects
+  quantitative: false
+  hedge: possible
+  statement: Jointly, Hall and ambipolar effects can increase the efficiency of transporting vorticity to the chromosphere and dissipate it there; they are potential mechanisms for vortex and Alfven-wave dissipation.
+  loc:
+    sec: 3(a), 4
+    fig: ''
+    eq: ''
+    page: 8, 17
+  quote_sha256: 57d22cc76b2ea5c14f043827624faa361b3c6eeb9d73f9206bd7d25faf11e3f1
+- id: C4
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_energy@chromosphere
+  - from: magnetic_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: shear component of ideal Poynting flux
+  quantitative: true
+  hedge: assert
+  statement: The shear component of the Poynting flux (horizontal motions on vertical tubes) is smaller than the emerging component, but more affected by non-ideal effects; ambipolar diffusion strongly reduces it by converting magnetic into thermal energy.
+  loc:
+    sec: 3(a), 4
+    fig: '4'
+    eq: 3.5, 3.6
+    page: 9, 17
+  quote_sha256: a6f91fda663585f490342fd6a220d0370d82f64c3c43aa6202a7a197284d770c
+- id: C5
+  process:
+  - from: vortex_flow_ke@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: walls of a long-lived vertical flux tube
+    parameters: height ~0.56-0.98 Mm (~600 km)
+  quantitative: true
+  hedge: suggest
+  statement: Ambipolar dissipation of vortices at about 600 km, enhanced in a cool zone around a long-lived flux tube, can contribute to the chromospheric energy budget; after several heating events chromospheric temperature rises for a significant time.
+  loc:
+    sec: 3(c), 4
+    fig: 8, 9
+    eq: ''
+    page: 16, 18
+  quote_sha256: e699caee571359756067c0e6efb1a7cd87fa9732f12a04462d4364ed1601c28a
+- id: C6
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: magnetic_force_acceleration
+    to: vortex_flow_ke@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: magnetized, partially ionized photosphere/chromosphere
+    parameters: Hall term scaled by 1/ion fraction; Hall parameter 0.01-1 above 200 km
+  quantitative: false
+  hedge: possible
+  statement: The Hall term in the induction equation parallels the Lorentz-force term of the vorticity equation and is enhanced by the inverse ion fraction, so it can contribute to vorticity generation in magnetized partially ionized plasma.
+  loc:
+    sec: 3(b), 4
+    fig: ''
+    eq: 3.10, 3.11
+    page: 13, 17
+  quote_sha256: 39fc55dd282a93cb2d19799b02955f276544c7d7aafccabfd081549dbd54c9a9
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Power-ratio maps of the vorticity proxy Qz (height vs frequency) between runs: ambipolar run shows a vorticity deficit above 200 km (200-500 km band peaking at high frequency; above 500 km at low frequency); Hall run shows excess above 500 km up to factor 2.'
+  uncertainty: 2 hours of saturated-dynamo time in each run; horizontally averaged power; single model setup.
+  loc:
+    sec: 3(a)
+    fig: '3'
+    eq: 3.1-3.3
+    page: 7-8
+  quote_sha256: 053000754ec19d3a8fa1bce7c8ff9a2ca116e609355b3c1fb95b801d6422227d
+- id: E2
+  kind: simulation
+  statement: 'Power of magnetic field strength B behaves like Qz: deficit with ambipolar diffusion and excess with Hall in upper layers, at low frequencies; an additional high-frequency depression near 500 km when Hall acts.'
+  uncertainty: not stated
+  loc:
+    sec: 3(a)
+    fig: 3 (bottom)
+    eq: ''
+    page: '8'
+  quote_sha256: faa18eeef4295ecf9ff8b6a2003b86ba8c3cc708a6759f6460c98061e944b162
+- id: E3
+  kind: simulation
+  statement: 'Space-time averaged amplitudes of the shear and emerging Poynting-flux components vs height: shear component smaller than emerging (similar between 100-400 km); ambipolar reduces and Hall enhances both, more so the shear component.'
+  uncertainty: averaged over horizontal coordinates and time
+  loc:
+    sec: 3(a)
+    fig: '4'
+    eq: 3.5, 3.6
+    page: 8-9
+  quote_sha256: 7e33fe52a4b950b31ad71bb2d5eb07d7932edb0716bb240d316cb0d624989e18
+- id: E4
+  kind: simulation
+  statement: Average vertical and horizontal field components are weaker in the upper layers with ambipolar only and stronger with Hall; BH/Bz shows more horizontal field with ambipolar only and more vertical field with Hall.
+  uncertainty: horizontally and time averaged; differences only above surface
+  loc:
+    sec: 3(b)
+    fig: '5'
+    eq: ''
+    page: 10-11
+  quote_sha256: 8215715413a1b4af7189be6fb9372304b3e743ebfb299faba09a67c62901d3c7
+- id: E5
+  kind: simulation
+  statement: Hall run shows few strong, circular, long-lived (traceable ~2 h) flux concentrations with vortex tubes connecting the domain vertically; ambipolar-only run shows horizontal fibril-like structures and vertical structures lasting only several minutes.
+  uncertainty: visual inspection of snapshots; plasma beta mostly 1-100 in upper domain
+  loc:
+    sec: 3(b)
+    fig: 6, 7
+    eq: ''
+    page: 11-13
+  quote_sha256: e5a7ea902be5eaaeb2cc90e9e6a58609694cb1382f45560046b3b769bb81a150
+- id: E6
+  kind: simulation
+  statement: 'Tracking one long-lived flux tube at 0.56 Mm: max field 50-150 G (about 20 G at 0.98 Mm), ~200 s oscillations; vorticity peaks nearly co-temporal with field peaks; Hall coefficient and ambipolar heating peak together; spiral vorticity and field-aligned incompressible perturbation; cool surrounding zone with ambipolar heating; temperature rises after heating events.'
+  uncertainty: single structure; curves smoothed over 200 s; semi-automatic detection with thresholds 100 G and Qz 0.0005 s^-2
+  loc:
+    sec: 3(c)
+    fig: 8, 9
+    eq: ''
+    page: 13-16
+  quote_sha256: 1c9b01493868d07460218777d75fafa0f0e9fe68410b7c817340e673f6ef25d3
+- id: E7
+  kind: analysis
+  statement: 'Time and spatial scales of ambipolar and Hall effects: tau_A exceeds 0.01 s above ~1 Mm, tau_H almost everywhere above photosphere; spatial scales reach 10^3-10^4 m at the top, comparable to grid size.'
+  uncertainty: scales are extremely short below photosphere and not shown
+  loc:
+    sec: '2'
+    fig: '2'
+    eq: '2.6'
+    page: 5-6
+  quote_sha256: 25ab64746427fc88ed29d52e595c1f5c1d599bafb9c226ac2af8ab131b23db43
+- id: E8
+  kind: theory
+  statement: 'Poynting flux decomposition with non-ideal terms: Hall term is non-dissipative and only redistributes electromagnetic energy, increasing the ideal flux; ambipolar term is dissipative and decreases it. Hall contribution mimics the ideal one.'
+  uncertainty: not stated
+  loc:
+    sec: 3(a)
+    fig: ''
+    eq: 3.7-3.9
+    page: 9-10
+  quote_sha256: 5982ff087502eb07ce468d0f12f4a15c836c108ef4a54a1230e45605cc75d235
+premises:
+- id: P1
+  statement: Observed magnetic swirls extend from photosphere to transition region and low corona and were suggested as energy channels to the corona and contributors to chromospheric energy budget.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 51453e77c48130724b551d55a94ab7767f6f6ebe188e8eef769eac0d0a946008
+- id: P2
+  statement: Ambipolar diffusion is a promising chromospheric heating mechanism that dissipates non-compressible (Alfvenic) perturbations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: ca7fdd05c9c61dabbe13d36c78adc90c3c4a0c3e73c39d2e02c969ea53f38510
+- id: P3
+  statement: Non-magnetic vorticity is generated by the baroclinic term; in magnetic regions magnetic tension dominates.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 3(b)
+    fig: ''
+    eq: ''
+    page: 2, 11
+  quote_sha256: 54369d4c7cac0848fdd5b78eb1468036b18e1309d2a852d17429cffb8587642a
+- id: P4
+  statement: Magnetic field concentrations act as funnels for propagating vorticity to upper layers.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3(b)
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 10f48e9a3ea5036a964bd7d90bf31ed0ae1003ba36f24f0d6009be28fd48e14e
+- id: P5
+  statement: Quiet Sun covers most of the surface and holds average fields of 100-130 G, similar to the simulation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 0cc61024d1fb6d0bdacd797f7e00583205b3fd238c8b4cd34361bc374d3397a5
+- id: P6
+  statement: Heating low in the atmosphere efficiently raises temperature, whereas heating higher (e.g. in shocks) goes largely into ionization.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '18'
+  quote_sha256: c4e6aad9cb5f39d87c8529d1122efbc446da9c04704ab29216dfd7bfd91907e2
+- id: P7
+  statement: Incompressible field-aligned perturbations (curl of velocity along the field) can be associated with Alfven waves and are closely related to vorticity.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3(a)
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 601907994d3dfc2abb86af4666c4495d812b0dacb950056c06edaa2f42a3e678
+assumptions:
+- id: A1
+  statement: Single-fluid partial ionization with generalized induction equation including battery, Hall and ambipolar terms.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 2.1-2.4
+    page: '3'
+  quote_sha256: 7e48dee4f21b2e8ae2d13c7f5e8798d6f1d2177d7f847fd7a43db9f105f433c4
+- id: A2
+  statement: Instantaneous ionization (Saha equilibrium) via precomputed EOS tables.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 6822a9d0613a4f76a1312dac0183b4591c8db8faaf66a929db564e8abdb0966d
+- id: A3
+  statement: Grey LTE radiative losses.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: b546b267b34475f03c61ccc59cc592bc949b3248938bb6e5a1e29467f877fda4
+- id: A4
+  statement: Field generated by a battery-seeded local dynamo in saturated regime; domain -0.95 to 1.4 Mm, 5.8 x 5.8 Mm, 20 km x 14 km grid.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: c70d5ac30a83ef348990326ec2a0ef7e66613a19ef08ef20dcb7e500b9954442
+- id: A5
+  statement: Q-criterion (Qz) is used as a proxy for vorticity.
+  loc:
+    sec: 3(a)
+    fig: ''
+    eq: '3.1'
+    page: '6'
+  quote_sha256: 79cf8d3006229f749c4650d5fdd1af7613e0bac7787d7db03a223e5b5e5c9f9c
+- id: A6
+  statement: Battery term contribution to Poynting flux neglected as small; ion fraction and molecular weights taken constant when comparing equations.
+  loc:
+    sec: 3(a), 3(b)
+    fig: ''
+    eq: 3.7, 3.11
+    page: 9, 12
+  quote_sha256: e45097161ad4b9311e129b87c871f1ed688fd89de962e65afeb29b3ff284fdb1
+reasoning:
+- from:
+  - E1
+  - P2
+  - P7
+  - A5
+  to: C1
+  note: Vorticity deficit in ambipolar run, maximum at high frequency/small scales, interpreted as dissipation into heat.
+- from:
+  - E1
+  - E4
+  - E5
+  - P4
+  to: C2
+  note: Hall run produces more vertical, long-lived flux tubes; these funnel vorticity upward, explaining the vorticity excess.
+- from:
+  - C1
+  - C2
+  - E1
+  to: C3
+  note: Combining enhancement by Hall and dissipation by ambipolar effect.
+- from:
+  - E3
+  - E8
+  to: C4
+  note: Poynting flux decomposition shows shear component most affected; ambipolar term dissipative.
+- from:
+  - E6
+  - P6
+  to: C5
+  note: Single tracked flux tube shows ambipolar heating at walls and subsequent temperature rise; low-altitude heating efficient.
+- from:
+  - E7
+  - P3
+  - A6
+  to: C6
+  note: 'Equation comparison: Hall term equivalent to Lorentz-force vorticity source, scaled by inverse ion fraction.'
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: Conclusions are preliminary, from a single set of models with one magnetic setup (local dynamo) and one code.
+- by: author
+  statement: Only one long-lived magnetic feature analyzed in detail; more statistics needed on why such structures form more often with Hall effect.
+- by: author
+  statement: Non-ideal spatial scales reach the grid size at some locations.
+- by: extractor
+  statement: Upper boundary at 1.4 Mm; no corona, so energy transport to the corona is not addressed. No direct comparison with observations.
+- by: extractor
+  statement: Heating is inferred from energy-equation terms and temperature episodes; total chromospheric heating rate versus losses not quantified.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

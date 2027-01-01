@@ -1,0 +1,254 @@
+blind_id: K2e23e6ca12
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet-Sun chromosphere, transversally inhomogeneous structures (spicules/fibrils)
+    parameters: single-fluid partially ionized plasma; AL c7 model; wavelengths 300-1100 km
+  quantitative: true
+  hedge: assert
+  statement: In a partially ionized chromospheric plasma, the damping length of phase-mixed shear Alfven waves is several orders of magnitude shorter than in a fully ionized plasma, owing to the large dissipative coefficients including Cowling resistivity.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere / transition region, quiet Sun
+    parameters: ionization degree mu = 0.518-0.657 (heights 1916-2150 km in AL c7); wavelength 400 km; steepest Alfven-speed profile; velocity amplitude 2.5 km/s
+  quantitative: true
+  hedge: assert
+  statement: Phase-mixed Alfven waves of 400 km wavelength with the steepest inhomogeneity provide heating sufficient to balance quiet-Sun chromospheric radiative losses for ionization degrees 0.518-0.657, so phase mixing in partially ionized plasma is a viable heating mechanism.
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: full range of ionization degree mu = 0.5001-0.9036
+  quantitative: true
+  hedge: assert
+  statement: Damping is weakest for nearly neutral or nearly fully ionized plasma and strongest near ionization degree about 0.6, where viscosity, resistivity and ambipolar diffusion are at their combined maximum; a balanced neutral/ion population is needed.
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: four transverse Alfven-speed profiles; lambda ~ 400 km
+  quantitative: true
+  hedge: assert
+  statement: Any transverse inhomogeneity shortens the damping length, and the steepest Alfven-speed gradient gives the heaviest damping and up to 2.5 times the heating of the homogeneous case.
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere to corona
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Damping within 1 Mm could explain a large amount of chromospheric heating, with the remaining wave energy propagating on to the corona.
+- id: C6
+  process:
+  - from: alfven_wave@transition_region
+    arrow: phase_mixing
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: top of chromosphere / transition region temperature rise
+    parameters: heights 1916-2150 km
+  quantitative: false
+  hedge: possible
+  statement: The height-temperature domain where phase-mixing heating exceeds losses matches where temperature rises steeply, so the temperature increase at transition-region level could be attributed to phase mixing.
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: phase_mixing
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: corona
+    parameters: classical coronal dissipative coefficients
+  quantitative: false
+  hedge: assert
+  statement: Under coronal conditions, phase-mixing damping lengths are of order the solar radius because transport coefficients are very small, a key drawback of the mechanism there.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Analytical weak solution: amplitude decays as exp(-z^3/Lambda1^3 - z/Lambda2), where Lambda1 is the classical phase-mixing term and Lambda2 arises from Cowling (ambipolar) resistivity and depends on ionization degree.'
+  uncertainty: Neglects products of dissipative coefficients; only a qualitative indication per the paper.
+- id: E2
+  kind: analysis
+  statement: 'Ratio of fully to partially ionized damping lengths versus wavelength: approximately an order of magnitude reduction in damping length at mu = 0.6381, larger at shorter wavelengths; ratio independent of wavelength near full ionization.'
+  uncertainty: Weak solution; fully ionized comparison keeps chromospheric temperature.
+- id: E3
+  kind: simulation
+  statement: 'Numerical (strong) solution with a sinusoidal driver: at ionization degree near 0.6381, nearly all wave energy is dissipated within 1 Mm for all Alfven-speed profiles; steepest profile damps most.'
+  uncertainty: 1 Mm reference distance chosen somewhat arbitrarily due to domain size; lambda ~ 400 km.
+- id: E4
+  kind: simulation
+  statement: Including products of dissipative coefficients (strong solution) decreases the damping length by a factor 1.4-2.5; the weak solution underestimates damping by up to a factor 5 at long wavelengths.
+  uncertainty: Comparison within the same simplified model.
+- id: E5
+  kind: simulation
+  statement: Heating rate (Ohmic, Cowling and viscous) versus ionization degree for 400 km waves on the steepest profile varies by more than an order of magnitude, peaking at mu = 0.576, and exceeds the quiet-chromosphere loss of 4.3 kW/m2 for mu = 0.518-0.657.
+  uncertainty: Back-reaction on coefficients and ionization neglected; stated to be an upper limit.
+- id: E6
+  kind: simulation
+  statement: Steepest inhomogeneous profile produces up to 2.5 times the heating of the homogeneous profile and about 2 times that of the shallower profiles, maximum near mu = 0.6; ratio approaches unity toward fully neutral or fully ionized limits.
+  uncertainty: ''
+- id: E7
+  kind: simulation
+  statement: For homogeneous and sinusoidal profiles damping results are almost identical, so damping there is due to neutrals rather than the inhomogeneity.
+  uncertainty: ''
+premises:
+- id: P1
+  statement: Phase mixing of Alfven waves in a transverse Alfven-speed gradient builds small transverse scales so dissipation becomes effective; damping length scales inversely with the cube root of the magnetic Reynolds number.
+  source: external
+- id: P2
+  statement: In the corona, phase-mixing damping lengths are of order a few solar radii unless dissipative coefficients are orders of magnitude larger than classical values.
+  source: external
+- id: P3
+  statement: Ambipolar diffusion greatly enhances wave damping in strongly magnetized photospheric and chromospheric regions; up to 80% of the Poynting flux of waves in a stratified tube can be dissipated.
+  source: external
+- id: P4
+  statement: The ion-to-neutral number density ratio varies from 1e-4 in the photosphere to 1e2 in the upper chromosphere (semi-empirical atmosphere model).
+  source: external
+- id: P5
+  statement: Quiet-Sun chromospheric radiative losses are about 4.3 kW/m2 and about 20 kW/m2 in active regions.
+  source: external
+- id: P6
+  statement: Transverse density enhancements exist in spicules and fibrils (seen in magnetoconvection simulations), and propagating Alfvenic waves in them are widely observed; Alfven-speed and inhomogeneity scales are taken from such studies.
+  source: external
+assumptions:
+- id: A1
+  statement: Single-fluid description valid for wave frequencies much smaller than collision frequencies; partial ionization enters only via generalized Ohm's law (Cowling resistivity).
+- id: A2
+  statement: Cold, incompressible, linear plasma with uniform vertical field; gravity neglected; dissipative coefficients independent of height.
+- id: A3
+  statement: Collision cross-sections taken constant; plasma is pure hydrogen; field strength B0 = 1000 exp(-z/660 km) G used for coefficients.
+- id: A4
+  statement: Prescribed transverse Alfven-speed profiles varying by a factor 3 (10-30 km/s) over 300 km, with a monochromatic sinusoidal driver at the base.
+- id: A5
+  statement: Velocity amplitude 2.5 km/s taken from observations; back-reaction of heating on coefficients and ionization neglected.
+reasoning:
+- from:
+  - P1
+  - P2
+  - A1
+  - E1
+  - E2
+  to: C1
+  note: Large chromospheric transport coefficients, especially Cowling resistivity, add a damping term absent in the corona, giving much shorter damping lengths.
+- from:
+  - E3
+  - E5
+  - P5
+  - A5
+  to: C2
+  note: Computed heating rate compared with quiet-Sun radiative loss defines an ionization range where the mechanism suffices.
+- from:
+  - E2
+  - E3
+  - E5
+  to: C3
+  note: Both weak and strong solutions show minimum damping at the ionization limits and maximum near mu ~ 0.6.
+- from:
+  - E3
+  - E6
+  - A4
+  to: C4
+  note: Comparing four transverse profiles isolates the effect of gradient steepness.
+- from:
+  - E3
+  to: C5
+  note: Finite damping within 1 Mm leaves residual wave energy; stated without computation of the transmitted flux.
+- from:
+  - E5
+  - P4
+  to: C6
+  note: Ionization range mapped to heights/temperatures in a semi-empirical model coincides with the steep temperature rise.
+- from:
+  - P2
+  to: C7
+  note: Motivating prior result restated in conclusions.
+predictions:
+- id: F1
+  statement: Phase-mixing heating should be concentrated at heights where ionization degree is about 0.52-0.66 (about 1.9-2.2 Mm in the semi-empirical model), where the temperature rises steeply.
+  discriminates:
+  - phase_mixing
+  - ion_neutral_damping
+  observable: height of heating / temperature rise relative to ionization degree
+- id: F2
+  statement: Short-wavelength Alfven waves should be damped within about 1 Mm in the chromosphere, while longer-wavelength waves survive to the corona.
+  discriminates:
+  - phase_mixing
+  - upward_propagation
+  observable: wavelength dependence of Alfvenic wave amplitude with height
+diagnostics: []
+limitations:
+- by: author
+  statement: Weak solution neglects products of dissipative coefficients, which are not small in the chromosphere; only qualitative.
+- by: author
+  statement: Height and time dependence of dissipative coefficients and gravitational stratification are neglected.
+- by: author
+  statement: The equilibrium density profile may not be sustained under the heating produced; a time-dependent Alfven speed profile is needed.
+- by: author
+  statement: Heating rates are an upper limit because back-reaction on coefficients and ionization is neglected.
+- by: author
+  statement: Single-fluid treatment excludes high-frequency (two-fluid) regime; AL c7 ionization degree is multi-valued near 2.1 Mm.
+- by: extractor
+  statement: Transverse inhomogeneity profile and its scale are prescribed, not derived; no wave energy flux budget at the base is checked against observed flux.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

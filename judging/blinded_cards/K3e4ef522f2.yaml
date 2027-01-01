@@ -1,0 +1,248 @@
+blind_id: K3e4ef522f2
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active region periphery, monopolar areas, QSLs between closed AR loops and open / large-scale field
+    parameters: outflows a few to 50 km/s in EUV lines
+  quantitative: false
+  hedge: suggest
+  statement: Reconnection at quasi-separatrix layers separating closed active-region loops from open or large-scale externally connected field is a viable driver of persistent active-region outflows, which are likely sources of the slow solar wind.
+- id: C2
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: active region QSLs
+    parameters: high-Q (log10 Q > ~10) QSL sections over strong field
+  quantitative: false
+  hedge: suggest
+  statement: 'A QSL alone is not sufficient: magnetic evolution must build currents and thin the current layer to reconnect; outflows result from superposed nearly-continuous and small-scale reconnection driven by almost permanent footpoint shuffling.'
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: nonthermal_particles@corona
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region QSLs
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: 'One of at least four reconnection-related outflow drivers: accelerated particles impacting denser layers cause gentle chromospheric evaporation; others are post-reconnection pressure gradients, small-scale reconnection jets, and siphon flows.'
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: AR boundary near QSLs
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Plasma of the formerly closed loop, no longer confined after reconnection to open or large-scale field, is accelerated by a plasma pressure gradient and magnetic tension.
+- id: C5
+  process:
+  - from: magnetic_energy@corona
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: AR boundary
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Outflows are caused by a combination of reconnection along QSLs and continuous active-region expansion compressing neighbouring field near QSLs; no proposed mechanism contradicts the QSL picture, but it is not complete.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: closed AR loops / internal QSLs
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Reconnection at QSLs inside closed small-scale loops can drive siphon upflows, but these mix with unsynchronised cooling downflows so no clear upflow pattern is seen; no significant upflows are associated with an internal QSL.
+evidence:
+- id: E1
+  kind: observation
+  statement: EUV spectrometer Fe XII Doppler maps of one active region show blue-shifted outflows at the AR periphery and over monopolar strong-field concentrations; maximum LOS outflow -49 km/s on the east side, -14 and -13 km/s in other rasters; red-shifted loops up to 32 km/s.
+  uncertainty: Single Gaussian fits; LOS integration of optically thin emission; AR 25-32 deg from central meridian (projection effects).
+- id: E2
+  kind: analysis
+  statement: Linear force-free extrapolations (alpha 9.4e-3 and 6.3e-3 /Mm) with squashing degree Q show dominant QSLs (log10 Q > ~10) over both main polarities; open/box-reaching field lines from QSL sides overlay the strong blue shifts.
+  uncertainty: Constant alpha only; box-reaching field cannot distinguish open from large-scale loops; flux balanced in box.
+- id: E3
+  kind: analysis
+  statement: QSL locations on the positive polarity and the closed/open boundary are stable when the computational box is enlarged (to 600x600x700 Mm); the negative-polarity QSL shrinks somewhat but the core-outflow section is unchanged.
+  uncertainty: Test with one enlarged box and a potential field.
+- id: E4
+  kind: observation
+  statement: In the cooler Si VII line narrow, elongated blue lanes lie close to the QSL and appear to be the base of outflows fanning out in Fe X and Fe XII; outflow area and speed increase with temperature.
+  uncertainty: Caveat that temperature need not map to height; slight position offset attributed to uniform alpha and a magnetogram 3.5 h earlier.
+- id: E5
+  kind: observation
+  statement: Si VII red-shifted loop-like downflows converge toward and end near the QSL and outline the hotter upflows; interpreted as cooling plasma of earlier outflows.
+  uncertainty: Interpretive; not exactly co-spatial.
+- id: E6
+  kind: observation
+  statement: Outflows are not observed over all QSLs; an internal QSL between closed loops shows no significant upflows.
+  uncertainty: Data coverage insufficient to study QSL evolution.
+- id: E7
+  kind: observation
+  statement: Visual check of published EUV velocity maps of other active regions confirms outflows along narrow lanes separating closed AR loops from open or distantly connected loops.
+  uncertainty: Qualitative visual verification.
+premises:
+- id: P1
+  statement: Active-region outflows (few to 50 km/s) are ubiquitous, persistent for days, located at AR edges over monopolar low-density areas, faster in hotter lines, and correlated with non-thermal line broadening.
+  source: external
+- id: P2
+  statement: QSLs are preferential locations for current-layer development and reconnection in the absence of nulls; field lines slip during reconnection; thinner QSLs carry higher current density.
+  source: external
+- id: P3
+  statement: QSL-based topology has been validated against flare ribbons, kernels and bright points.
+  source: external
+- id: P4
+  statement: Active-region sources of the slow solar wind have been linked to separatrices between loops connecting different opposite-polarity regions, using in situ and remote data.
+  source: external
+- id: P5
+  statement: Proposed outflow mechanisms include open funnels, impulsive footpoint heating, chromospheric evaporation by reconnection, expansion of reconnecting loops, and continual AR expansion.
+  source: external
+assumptions:
+- id: A1
+  statement: Coronal field modelled as linear force-free with one alpha fitted to observed loops, from line-of-sight magnetograms.
+- id: A2
+  statement: Field lines leaving the computational box are treated as open or large-scale loops; the closed/open transition is assigned an arbitrarily high Q.
+- id: A3
+  statement: For hot-line outflows, the spatial extent of open/large-scale field lines rooted near QSLs is the relevant comparison with observed blue shifts.
+- id: A4
+  statement: Only the thinnest (highest-Q) QSLs on the main polarities are considered.
+reasoning:
+- from:
+  - P1
+  - P2
+  - E1
+  - E2
+  - E3
+  - E4
+  - E7
+  - A1
+  - A2
+  - A3
+  to: C1
+  note: Spatial coincidence of outflows with QSLs plus QSL properties (monopolar location, periphery, longevity) argued to explain outflow characteristics; slow-wind link from P4.
+- from:
+  - E6
+  - P3
+  - P2
+  to: C2
+  note: 'Analogy with flare QSLs: not all QSLs are active; current build-up and thinning needed.'
+- from:
+  - P1
+  - P5
+  to: C3
+  note: Prior non-thermal broadening and evaporation proposals absorbed into the QSL reconnection picture.
+- from:
+  - P2
+  - A3
+  to: C4
+  note: Reconnection opens dense closed loops which then expand along open field.
+- from:
+  - P5
+  to: C5
+  note: AR expansion mechanism also places flows near QSLs, so both are combined.
+- from:
+  - E6
+  to: C6
+  note: Internal QSL lacks upflows; siphon upflows argued to be masked by mixing.
+predictions:
+- id: F1
+  statement: Spectral lines formed at the top of the transition region (high velocity, vertically localised) best distinguish a shell-like source around QSLs from a volume-like source over the whole open region.
+  discriminates:
+  - interchange_reconnection
+  - magnetic_force_acceleration
+  observable: Doppler maps in upper transition-region lines with long exposures
+- id: F2
+  statement: Outflows should occur only at QSL sections separating closed from open/large-scale field with evolving strong field, not at internal QSLs.
+  discriminates:
+  - interchange_reconnection
+  - magnetic_reconnection
+  observable: Co-location of outflows with QSL types in more active regions
+diagnostics:
+- id: D1
+  quantity: Doppler shift (blue shift) in EUV lines of different temperature
+  result: Outflow area and speed increase with temperature; narrow lanes in Si VII near the QSL fan out in Fe X and Fe XII.
+  discriminates:
+  - interchange_reconnection
+- id: D2
+  quantity: Non-thermal line width correlated with Doppler outflow velocity
+  result: Cited strong correlation, interpreted as reconnection-accelerated particles.
+  discriminates:
+  - magnetic_reconnection
+  - chromospheric_evaporation
+limitations:
+- by: author
+  statement: LOS integration of optically thin emission and projection effects prevent deriving 3D flow locations; shell-like vs volume-like sources hard to separate.
+- by: author
+  statement: Uniform alpha LFFF and sparse magnetograms (one 3.5 h before the raster) cause slight QSL-outflow offsets.
+- by: author
+  statement: Computational box cannot distinguish truly open field from large-scale loops.
+- by: author
+  statement: Insufficient data coverage to study QSL evolution and why some sections become flow-active; one active region only.
+- by: extractor
+  statement: Association is spatial and qualitative; no quantitative correlation statistic between outflow and Q is given, nor an energy or mass flux estimate.
+missing:
+- field: claims.quantitative
+  reason: not_stated
+overflow: []

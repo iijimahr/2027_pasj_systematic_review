@@ -1,0 +1,161 @@
+blind_id: K889a37e679
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: upward_propagation
+    to: wave_unspecified@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region spicules at the limb
+    parameters: heights 0-4200 km above limb; coherency > 75%
+  quantitative: true
+  hedge: assert
+  statement: Intensity oscillations of active-region spicules are coherent between heights and propagate upward, giving evidence for upwardly propagating coherent waves toward the transition region.
+- id: C2
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: upward_propagation
+    to: wave_unspecified@corona
+  - from: wave_unspecified@corona
+    arrow: upward_propagation
+    to: wave_unspecified@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region
+    parameters: phase speeds 155-360 km/s
+  quantitative: false
+  hedge: suggest
+  statement: '[…] earlier estimates that assumed constant velocities.'
+- id: C3
+  process:
+  - from: wave_unspecified@transition_region
+    arrow: wave_reflection
+    to: wave_unspecified@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spicule tops
+    parameters: heights below 4200 km
+  quantitative: false
+  hedge: suggest
+  statement: Phase speed increasing with height is explained by rising Alfven speed and by superposition of upward waves with waves reflected at the transition region at spicule tops, forming partially standing waves.
+- id: C4
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: upward_propagation
+    to: wave_unspecified@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Because part of the wave energy leaks into the corona at the transition region, upward and downward wave amplitudes are not equal.
+evidence:
+- id: E1
+  kind: observation
+  statement: Time-distance cuts of limb spicules in a Ca II H imager sequence (5 s cadence, ~47 min) at four heights 1400 km apart up to 4200 km show dominant wavelet periods of about 2, 4, 5.5 and 6.5 min.
+  uncertainty: No error bars given; cone of influence marked in wavelet spectra.
+- id: E2
+  kind: analysis
+  statement: Cross-wavelet coherency between adjacent heights shows coherent oscillations at periods of about 2 and 3 min; frequencies with coherency above 75% are about 5.5 and 8.5 mHz.
+  uncertainty: Threshold of 75% coherency; no statistical significance stated.
+- id: E3
+  kind: analysis
+  statement: Phase differences converted to time delays give mean phase speeds of 85, 140, 195 km/s (X cuts) and 130, 220, 305 km/s (Y cuts) between successive height pairs, combined to 155-360 km/s; speed increases with height.
+  uncertainty: No errors given; X and Y components summed to approximate speed along spicules.
+- id: E4
+  kind: analysis
+  statement: PSF deconvolution (max-likelihood) raised normalized RMS image contrast by a factor 1.61, followed by a noise-reducing filter, to improve visibility of spicules.
+  uncertainty: Not stated.
+premises:
+- id: P1
+  statement: The chromosphere is permeated by Alfvenic waves (amplitudes 10-25 km/s, periods 100-500 s) with energy flux possibly enough to accelerate the solar wind and heat the quiet corona.
+  source: external
+- id: P2
+  statement: Spicules show outward Alfvenic wave propagation at about 300 km/s; continuation of these waves into the transition region and corona may help drive the solar wind.
+  source: external
+- id: P3
+  statement: The transition region has a high reflection coefficient for waves, so downward and upward waves should have roughly equal amplitudes.
+  source: external
+- id: P4
+  statement: Earlier observations found a mix of upward and downward propagating transverse waves near spicule tops, and phase speeds above 6000 km too high to be explained by Alfven speed change.
+  source: external
+- id: P5
+  statement: Alfven speed increases with height because plasma density decreases faster than magnetic field strength.
+  source: general
+assumptions:
+- id: A1
+  statement: Spicules are oriented approximately radially, so the sum of phase speeds along X and Y approximates the phase speed along spicules.
+- id: A2
+  statement: Phase difference relates to time delay via delta-phi = 2 pi f T, and phase speed is height separation divided by delay.
+- id: A3
+  statement: Coherent intensity oscillations between heights are interpreted as propagating waves.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - A2
+  - A3
+  to: C1
+  note: Coherency above 75% with positive phase delays between heights is read as upward propagating coherent waves.
+- from:
+  - E3
+  - P1
+  - P2
+  - A1
+  to: C2
+  note: Measured phase speeds higher than constant-velocity assumptions imply larger energy flux estimates; no flux is computed.
+- from:
+  - E3
+  - P3
+  - P4
+  - P5
+  to: C3
+  note: Speed increase with height attributed to Alfven speed rise and partial standing waves from TR reflection.
+- from:
+  - P3
+  to: C4
+  note: Unequal amplitudes argued from leakage of wave energy into corona; not measured here.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: phase speed versus height from intensity coherency
+  result: 155-360 km/s, increasing with height
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+limitations:
+- by: author
+  statement: Dominant frequencies and phase speeds may depend on spicule location on the limb, solar cycle and active region.
+- by: extractor
+  statement: No wave energy flux is actually computed; the claim of larger flux is qualitative.
+- by: extractor
+  statement: Wave mode is not identified from intensity oscillations; no uncertainties are given for phase speeds.
+- by: extractor
+  statement: Single dataset of about 47 minutes in one active region.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

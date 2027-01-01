@@ -1,0 +1,345 @@
+schema_version: '0.2'
+card_id: 2020A&A...637A..97S
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: isothermal stratified partially ionised atmosphere (chromosphere-like)
+    parameters: neutral fraction 0.9 at base; alpha0 = 100; vertical field
+  quantitative: true
+  hedge: assert
+  statement: An upward compressional wave steepens into a shock below the equal sound/Alfven speed point; in the two-fluid case it steepens faster (velocity ~20% larger) and propagates slower than in single-fluid MHD because neutral and plasma pressure scale heights differ.
+  loc:
+    sec: 3.2, 7
+    fig: '2'
+    eq: ''
+    page: 4, 13
+  quote_sha256: afa9fbe9d1dc5158ede680a60e550a5b195df2de1f004bc0afb4810d24593b02
+- id: C2
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: shock fronts in partially ionised plasma
+    parameters: vertical and inclined field; neutral fraction 0.9
+  quantitative: true
+  hedge: assert
+  statement: Ion-neutral drift at shock fronts produces frictional heating, raising neutral temperature more than plasma temperature; the two-fluid run is hotter than the MHD run.
+  loc:
+    sec: 4.1.2, 4.2.2
+    fig: 6, 7, 10, 11
+    eq: ''
+    page: 6-7
+  quote_sha256: 32b0b9c32259b667a82f6c852a79b292e181259e2b04d3bd8395ef91704fc546
+- id: C3
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: equal sound/Alfven speed layer
+    parameters: inclined field Bx=0.8, By=0.6; alpha0 0.001-1000; neutral fraction 0.9-0.999
+  quantitative: true
+  hedge: assert
+  statement: For inclined field the shock separates into fast and slow components; the separation height is at the plasma-only equal-speed point for weak coupling, above the total-density point for strong coupling, and between them for finite coupling.
+  loc:
+    sec: 5.2.1, 7
+    fig: '16'
+    eq: ''
+    page: 12-14
+  quote_sha256: 445c88e9b81ac03409079dbb8023cbe0fbd85ec00a74bc2601b0f2c9e72416b0
+- id: C4
+  process:
+  - from: slow_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: above mode conversion point, inclined field
+    parameters: neutral fraction 0.9, alpha0 = 100
+  quantitative: false
+  hedge: assert
+  statement: After mode conversion the slow (parallel) component is smoothed and no longer a shock, so neutrals and plasma stay well coupled with little drift; frictional heating is concentrated at the fast-mode shock.
+  loc:
+    sec: 4.2.2, 7
+    fig: 8, 10, 11
+    eq: ''
+    page: 7, 14
+  quote_sha256: cf762aa9cb8e0c63069e04ab102900d57693b04648b25248e38a2b0d8a924314
+- id: C5
+  process:
+  - from: fast_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere-like partially ionised layer
+    parameters: finite coupling 0.1 <= alpha0 <= 100, max near alpha0 = 100; neutral fraction 0.999
+  quantitative: true
+  hedge: suggest
+  statement: In finitely coupled two-fluid plasma, collisional drag broadens fast-mode shocks to widths exceeding the pressure scale height (~300 km in the chromosphere), with drift velocities up to 80% of the plasma sound speed.
+  loc:
+    sec: 5.2, 6
+    fig: '15'
+    eq: ''
+    page: 12-13
+  quote_sha256: bbc5a0b94058efa6ead89f25837307d3e8b801f726348da2629d72032f2f1be1
+evidence:
+- id: E1
+  kind: simulation
+  statement: 1.5D two-fluid (neutral and ion+electron hydrogen) simulations with 8000 cells, HLLD solver, half-period pulse driver; MHD reference runs.
+  uncertainty: numerical shock width ~0.02 pressure scale heights from numerical dissipation
+  loc:
+    sec: 2, Appendix B
+    fig: ''
+    eq: 1-10
+    page: 2, 12
+  quote_sha256: 9a3da26f74099e2f8863c53ba60f7ac13f44e2c04ec8f597712aa53ca218109f
+- id: E2
+  kind: simulation
+  statement: Two-fluid wave amplitude ~20% larger than MHD at t = 4.5 and propagates slower.
+  uncertainty: single driver amplitude 0.1 and period 0.5
+  loc:
+    sec: '3.2'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 036f257166d7971e6b0d61472270f63fa53c1294f308f8d83ca97e8526361992
+- id: E3
+  kind: simulation
+  statement: 'Vertical field: plasma slow-mode shock and neutral sonic shock; drift velocity grows to near the neutral sound speed; neutral temperature rises more than plasma.'
+  uncertainty: drift approaching limits of the collision model
+  loc:
+    sec: 4.1.2
+    fig: 5, 6, 7
+    eq: '14'
+    page: '6'
+  quote_sha256: ae4d30f2a489de35a71237cd6adb1dd195a1ba5dd7bf02f7e9b670d83252dc4b
+- id: E4
+  kind: simulation
+  statement: 'Inclined field: fast-mode shock in perpendicular plasma velocity, no parallel shock; neutral perpendicular velocity arises only from coupling and lags; neutral heating at fast shock.'
+  uncertainty: parallel/perpendicular decomposition approximate below conversion point
+  loc:
+    sec: '4.2'
+    fig: 8, 9, 10, 11
+    eq: ''
+    page: '7'
+  quote_sha256: 1e930410577be8d976c5e4693130ebfbaef256de3dd2015f186df23ed587d368
+- id: E5
+  kind: simulation
+  statement: 'Fast-shock width vs collisional coefficient: discontinuous for alpha0 < 0.1, broadening for 0.1-30, sharp rise for 30-100 with maximum near 100, decreasing for >= 1000; width 1.19 scale heights in a fully stratified run at alpha0 = 100.'
+  uncertainty: width defined as distance between max velocity and max gradient
+  loc:
+    sec: '5.2'
+    fig: '15'
+    eq: ''
+    page: '12'
+  quote_sha256: 9bce3e9f7e659c4eefc6e602617ed0196d2316b56b226aee48075c3f85dbd8c6
+- id: E6
+  kind: simulation
+  statement: 'Mode separation height tracked over time for different coupling: at the plasma point for weak coupling, between points for alpha0 = 10-100, above the total-density point for alpha0 = 1000.'
+  uncertainty: larger parameter study needed for velocity amplitude dependence
+  loc:
+    sec: 5.2.1
+    fig: '16'
+    eq: ''
+    page: '13'
+  quote_sha256: d07377a4d3d0169d8719075e963311692cd7655f5290ab16a21a2d077213890d
+- id: E7
+  kind: simulation
+  statement: Increasing neutral fraction (0.9-0.999) increases shock amplitude by compression; for inclined field it broadens the perpendicular shock as increased collisional coupling does.
+  uncertainty: two field angles only
+  loc:
+    sec: '5.3'
+    fig: '17'
+    eq: ''
+    page: '13'
+  quote_sha256: 28048677c48071add50ac719da3048374dd9b23913d61d54ccf7ad243d3d03f3
+premises:
+- id: P1
+  statement: Upward compressional waves steepen into shocks due to stratification.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: eb0b7e0ddfa67f7cca131f487d5b2d9903f243e465614402cae60407b44ec1f6
+- id: P2
+  statement: An MHD shock crossing the equal sound/Alfven speed point can mode convert; at large field inclination the slow component is smoothed.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: fe8467b22557de3097c737ac571f9c8c3a09650d70eff001dc29d2f1e1dfb550
+- id: P3
+  statement: Partial ionisation causes additional heating through dissipation and enhanced reconnection; two-fluid effects add wave damping.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 57fd10c5dc32e039295efd624971d6950f8bebf229c2a36e4881ac892459ba2e
+- id: P4
+  statement: Shocks in partially ionised plasma show decoupling and recoupling around the front with finite widths and substructure.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 5.2
+    fig: ''
+    eq: ''
+    page: 2, 12
+  quote_sha256: 89517860945c214e9268bbb2fd48083a405a64324a496266b018f3d1c70fcf57
+- id: P5
+  statement: The neutral electric field from ion-neutral drift is a possible observable of two-fluid effects.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 4bd83fa1c304d5e844cec542cc2ea823678d8d2a30d5b6c55a5155d54b1b8a0b
+assumptions:
+- id: A1
+  statement: Isothermal, gravitationally stratified atmosphere with pure hydrogen two-fluid plasma; 1.5D geometry.
+  loc:
+    sec: 2, 2.1
+    page: '2'
+  quote_sha256: 277691c235e8faa6cf0ee80ed6fd2fb7e70dd4fce10fb4e6dc47385ad8bec5e2
+- id: A2
+  statement: Collisional coupling coefficient scales with square root of average temperature and is a free parameter (0.001-1000).
+  loc:
+    sec: 2.1, 5.2
+    page: 3, 9
+  quote_sha256: 7ed91db6dec3b79302d2dc5f17d3d7da4b35a944819680ce16be3acdd6ca035e
+- id: A3
+  statement: Same plasma density profile in all runs; neutral fraction adds mass; field strength set so the plasma equal-speed point is at x = 0.
+  loc:
+    sec: '2.1'
+    page: '3'
+  quote_sha256: 984c2b4ebb27cb7de21471adad93ec35d896410feb8c298f02a8030afe795d8a
+- id: A4
+  statement: Half-period pulse driver in velocity, density and pressure applied to both species; driver frequency above acoustic cutoff.
+  loc:
+    sec: '2.2'
+    page: 3-4
+  quote_sha256: 46e298b5b1f80bf96f057d7667f8a0b32ae1bc66d29c96d213f493d381bbe6f8
+- id: A5
+  statement: Dimensionalisation with chromospheric scale height ~300 km and sound speed ~8 km/s.
+  loc:
+    sec: '6'
+    page: '13'
+  quote_sha256: c89b1407b6a3e204b6f2dfffd9f7ff6b7439523a8f90da60665382d881e8585c
+reasoning:
+- from:
+  - P1
+  - A1
+  - E2
+  to: C1
+  note: Different scale heights for coupled two-fluid wave yield faster steepening and slower propagation.
+- from:
+  - E3
+  - E4
+  - P3
+  to: C2
+  note: Frictional heating term evaluated at shock fronts.
+- from:
+  - P2
+  - E6
+  - A2
+  to: C3
+  note: Tracking parallel/perpendicular velocity maxima for varied coupling.
+- from:
+  - E4
+  - P2
+  to: C4
+  note: Smoothed slow component keeps species coupled; heating localised at fast shock.
+- from:
+  - E5
+  - E7
+  - P4
+  - A5
+  to: C5
+  note: Shock width scan vs coupling, dimensionalised to chromospheric values.
+predictions:
+- id: F1
+  statement: Fast-mode shocks in the chromosphere should have widths ~300 km and appear as a gradual Doppler velocity increase over ~6 s, resolvable with high cadence and narrow lines.
+  discriminates:
+  - ion_neutral_damping
+  - shock_dissipation
+  observable: Doppler velocity rise time at fixed height above the conversion layer
+- id: F2
+  statement: Large ion-neutral drifts over broad fast shocks should produce an observable electric field felt by neutrals.
+  discriminates:
+  - ion_neutral_damping
+  observable: neutral polarisation electric field (vn - vp) x B
+diagnostics:
+- id: D1
+  quantity: Doppler velocity rise time / shock width
+  result: gradual increase over ~6 s; width ~ pressure scale height (~300 km) for finite coupling
+  discriminates:
+  - ion_neutral_damping
+  - shock_dissipation
+  loc:
+    sec: '6'
+    fig: '15'
+  quote_sha256: 7f0144b1f4dd2e91be919e14dfb001032ef346bb803b73886e8cee6468abab21
+- id: D2
+  quantity: ion-neutral drift velocity
+  result: up to 80% of the plasma sound speed in fast-mode shocks
+  discriminates:
+  - ion_neutral_damping
+  loc:
+    sec: '6'
+    fig: '11'
+  quote_sha256: b6ef6958593c5fd772827944e3555913914cbcd5c8571da3f6fbce16d6c09523
+limitations:
+- by: author
+  statement: Isothermal simplified atmosphere; more realistic atmospheres left to future work.
+- by: author
+  statement: Large drift velocities approach the limits of the collision model.
+- by: author
+  statement: Advection of mode conversion height with the slow shock needs a larger parameter study.
+- by: author
+  statement: Effective wave speeds for finite coupling not solved via dispersion relation; extremes of coupling used instead.
+- by: extractor
+  statement: No energy budget relative to chromospheric or coronal heating requirements is given; heating is shown in normalised units only.
+missing: []
+overflow: []

@@ -1,0 +1,342 @@
+schema_version: '0.2'
+card_id: 2012SoPh..279..231X
+variant: heavy
+paper_type:
+- theory
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: fast_wave@corona
+    arrow: mode_conversion
+    to: ion_cyclotron_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: inner corona, low-beta multi-ion plasma
+    parameters: beta_p ~0.01, n_alpha/n_p=0.02, propagation angle >= 31 deg
+  quantitative: true
+  hedge: suggest
+  statement: In a cold plasma containing alpha particles, oblique fast-whistler waves are linearly converted to hybrid alpha-proton (fast-cyclotron) waves, which are heavily damped.
+  loc:
+    sec: '3'
+    fig: Figs. 1, 3
+    eq: ''
+    page: '9'
+  quote_sha256: b94b9045db76dffe0b2ddbcf6447d7e4118d1efd9ebf9a00f1f7268c1cb5857e
+- id: C2
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: inner corona, low-beta multi-ion plasma
+    parameters: beta_p ~0.01, theta 31-90 deg, equal PSD of Alfven and fast waves assumed
+  quantitative: true
+  hedge: suggest
+  statement: Alpha particles are the chief energy recipient of fast-cyclotron and Alfven-cyclotron waves through alpha cyclotron resonance, and fast-cyclotron waves energize them more strongly at oblique angles.
+  loc:
+    sec: 4, 9
+    fig: Figs. 7, 8
+    eq: Eq. 19
+    page: 10-11
+  quote_sha256: 81c0bacead24c1476b4b96b7545f90fcef7334b9be3be8b7a6902059869e2231
+- id: C3
+  process:
+  - from: wave_unspecified@corona
+    arrow: turbulent_cascade
+    to: ion_cyclotron_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: inner corona
+    parameters: assumed spectrum, not computed
+  quantitative: false
+  hedge: assert
+  statement: The paper assumes that low-frequency Alfven and fast waves from the surface cascade to ion cyclotron frequencies and that kinetic wave-particle interaction powers the solar wind.
+  loc:
+    sec: Abstract, 9
+    fig: ''
+    eq: ''
+    page: 1, 14
+  quote_sha256: db24e41920c79136fe52228e841086fbf9f93b9720affd1c142cda66e59e4946
+- id: C4
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: inner corona
+    parameters: theta=60 deg, alpha differential speed 0-1 vA
+  quantitative: true
+  hedge: suggest
+  statement: Alfven-cyclotron waves lose alpha cyclotron resonance at alpha drift 0.2 vA and then heat protons, while fast-cyclotron waves keep energizing alphas up to 0.6 vA, so both may sustain minor-ion drift and anisotropy.
+  loc:
+    sec: 6, 9
+    fig: Figs. 9, 10
+    eq: ''
+    page: 12-13
+  quote_sha256: 000850ff5e89230fea793f1c8977a16cb5abf03cff3edc39bfdcbd6c4f00a638
+- id: C5
+  process:
+  - from: fast_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: warm plasma (large beta)
+    parameters: log10 beta_p >= -0.95
+  quantitative: true
+  hedge: suggest
+  statement: Fast-cyclotron conversion vanishes in warm plasma; then oblique fast-whistler waves deposit a noticeable share of energy into electrons by Landau damping.
+  loc:
+    sec: 7, 9
+    fig: ''
+    eq: ''
+    page: 13-14
+  quote_sha256: 3e2857f68f01f2d1d618782d54dfda61e01bf5866e1677a901032296030b38b1
+- id: C6
+  process:
+  - from: kinetic_alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: inner corona
+    parameters: theta 80-90 deg
+  quantitative: false
+  hedge: possible
+  statement: Nearly perpendicular Alfven-cyclotron waves barely heat ions at linear level; they may heat ions only through complex nonlinear processes.
+  loc:
+    sec: '9'
+    fig: ''
+    eq: ''
+    page: 14-15
+  quote_sha256: 62743f6e6496693e9f2ae4e3dd196be51bb5a1cb5869c218eba22a53a429ba5d
+evidence:
+- id: E1
+  kind: theory
+  statement: Linear Vlasov dispersion relations for Alfven, fast and hybrid cyclotron waves at various angles; with alphas, fast waves couple to hybrid alpha-proton cyclotron waves for angle >= 31 deg and damping rises sharply.
+  uncertainty: Linear theory only; bi-Maxwellian species; single set of plasma parameters.
+  loc:
+    sec: '3'
+    fig: Figs. 1-3
+    eq: ''
+    page: '9'
+  quote_sha256: 8826d5f2e87b49150064f53f2424c00c2496092dad9733284d09aca944306d43
+- id: E2
+  kind: theory
+  statement: Quasi-linear heating and acceleration rates per unit wave PSD for alphas, protons and electrons versus propagation angle; alphas get the largest rates from fast-cyclotron waves for 31-90 deg.
+  uncertainty: Valid only for small deviation from Maxwellian and small damping; rates normalized to an assumed equal PSD.
+  loc:
+    sec: '4'
+    fig: Figs. 7, 8
+    eq: Eqs. 18-19
+    page: 10-11
+  quote_sha256: 7343af49913ef84b00b7f9a78b3726c211e1f1766641c695256dbe5aa7ba6117
+- id: E3
+  kind: theory
+  statement: Without alphas, fast waves convert to Bernstein waves at angle >= 64 deg and mostly heat protons and electrons, not minor ions.
+  uncertainty: Linear and quasi-linear, parametric comparison only.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: 11-12
+  quote_sha256: 4ddad31633c18b1311b3a154ebc6ace2472c41d0c9928a1c33236ede2cb8444d
+- id: E4
+  kind: theory
+  statement: Parameter scans of alpha drift (0-1 vA) and proton beta (0.001-10) show where alpha cyclotron resonance and fast-cyclotron coupling disappear.
+  uncertainty: Scan at theta=60 deg only.
+  loc:
+    sec: 6, 7
+    fig: Figs. 9, 10
+    eq: ''
+    page: 12-13
+  quote_sha256: 6ed24aa75ba8a58a6f99945545d0ad18f2fe13a499dbb5130cc1cb0fbf128c6d
+premises:
+- id: P1
+  statement: Coronal observations show large ion temperature anisotropy and preferential heating and acceleration of minor ions; in situ minor ions drift at about the Alfven speed.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 70237d931bba871d432839d1776d20ec7839e8c696a3b24b5a65a01f598dc8c4
+- id: P2
+  statement: Ion cyclotron waves are promising for preferential minor-ion heating, but how they are generated at kHz-scale frequencies from 0.01 Hz surface oscillations is debated.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 9c1f26410d3664d086f887b7a5cd50a2b4939d917dc205c9c14ee8ce61f7fa78
+- id: P3
+  statement: Solar wind turbulence shows power-law spectra with anisotropy favoring perpendicular wavenumbers, and a dissipation range near ion kinetic scales.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: Eqs. 3-6
+    page: 3-4
+  quote_sha256: 691bc55b8ad3d79a891e15726b7f638b641ea08ac355b65c4182c8486e38ece6
+- id: P4
+  statement: Oblique propagation is natural in an inhomogeneous wind, and parallel Alfven-cyclotron waves have difficulty reconciling both heating and acceleration.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: add5354b3325305ac82e50098039a2566688f199cfec0669292a42284a995ae5
+- id: P5
+  statement: Previous linear Vlasov work showed minor ions change wave dispersion and absorb more energy from oblique fast-cyclotron than Alfven-cyclotron waves at intermediate angles.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: d94f0593282a23c9a2000c3d8fb43042d5e9a5c4d263089bcaaa914aa1a19f40
+assumptions:
+- id: A1
+  statement: Low-frequency Alfven and fast waves from the surface have the same spectral shape and PSD amplitude.
+  loc:
+    sec: Abstract, 4
+    fig: ''
+    eq: ''
+    page: 1, 10
+  quote_sha256: e35b6d5b9b5ba7739b197972dadef873afba9f28867b8839475bc833d1121e36
+- id: A2
+  statement: The turbulence cascade carries wave energy to ion cyclotron frequencies and kinetic wave-particle interaction powers the wind.
+  loc:
+    sec: 1, 2
+    fig: ''
+    eq: ''
+    page: 2, 8
+  quote_sha256: 02bf12afdfed6a0c4162f36dba07e5fb6eac17a1709f153b7eb8aa81541f38d6
+- id: A3
+  statement: Each species has a bi-Maxwellian distribution; waves are linearly superposed (quasi-linear theory); spatially uniform rates.
+  loc:
+    sec: 2, 8
+    fig: ''
+    eq: Eq. 9
+    page: 6, 14
+  quote_sha256: fa6a6cbe1ee778d340e1df709c86ecd56d93c42ac59dd14a202baeccd3d31430
+- id: A4
+  statement: 'Fixed plasma parameters: temperature ratio alpha:proton:electron of 4:1:1, isotropic temperatures, alpha abundance 2 percent.'
+  loc:
+    sec: Tables 2, 3
+    fig: ''
+    eq: ''
+    page: '19'
+  quote_sha256: 50f9ae1561fda4ef4013f1aeb4b23508f0db25275d7b9bab490456e73b1a7a53
+reasoning:
+- from:
+  - E1
+  - A3
+  to: C1
+  note: Dispersion shows exchange of identity at alpha cyclotron frequency for oblique waves.
+- from:
+  - E2
+  - A1
+  - A2
+  to: C2
+  note: Rates per equal PSD; fast-cyclotron resonance at smaller k where assumed spectrum is larger.
+- from:
+  - E4
+  - E2
+  to: C4
+  note: Resonance conditions versus alpha drift.
+- from:
+  - E4
+  - E2
+  to: C5
+  note: Without conversion, electrons absorb comparable energy.
+- from:
+  - P3
+  - A2
+  to: C3
+  note: Cascade is assumed, not computed.
+- from:
+  - E2
+  to: C6
+  note: Large perpendicular wavenumber at cyclotron frequency suppresses resonance.
+predictions:
+- id: F1
+  statement: Fast-cyclotron waves can appear only for oblique propagation (>= 31 deg) in cold plasma; their presence implies strong alpha energization.
+  discriminates:
+  - mode_conversion
+  - ion_cyclotron_resonance
+  observable: kinetic-scale wave polarization and propagation angle; Cluster data suggested
+- id: F2
+  statement: Fast and Alfven waves heat ions differently, so the nature of kinetic-scale turbulence decides the mechanism.
+  discriminates:
+  - ion_cyclotron_resonance
+  - landau_damping
+  observable: constituent modes of kinetic-scale solar wind turbulence
+diagnostics:
+- id: D1
+  quantity: alpha-proton differential speed and temperature anisotropy
+  result: Predicted to be self-limited by alpha cyclotron resonance and instability.
+  discriminates:
+  - ion_cyclotron_resonance
+  loc:
+    sec: '6'
+    fig: Figs. 9, 10
+    eq: ''
+    page: 12-13
+  quote_sha256: 1ab5b9db8013bd16518b565ff97ae3662dbef068f2c3379548c9ca5ae45e57ed
+- id: D2
+  quantity: preferential minor-ion (alpha) energization
+  result: Alphas are the chief recipient at low beta.
+  discriminates:
+  - ion_cyclotron_resonance
+  loc:
+    sec: '4'
+    fig: Figs. 7, 8
+    eq: ''
+    page: 10-11
+  quote_sha256: 55adf837cc1f4dec00ce6485b00db91fa5b7e3fd4c1550b48572f9d62a84257b
+limitations:
+- by: author
+  statement: Only the initial quasi-linear stage is described; the nonlinear stage needs particle simulation.
+- by: author
+  statement: Alfven and fast waves have few empirical constraints on generation, modes and power levels; spectrum form is beyond scope.
+- by: author
+  statement: Fast-cyclotron waves exist only in cold plasma.
+- by: extractor
+  statement: Equal PSD for the two wave types is an assumption that decides the comparison; no heating budget or wind acceleration is computed.
+missing:
+- field: observation comparison
+  reason: not_stated
+- field: wave generation at the surface (height 1-2)
+  reason: not_stated
+overflow: []

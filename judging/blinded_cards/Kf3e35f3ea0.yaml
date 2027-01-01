@@ -1,0 +1,167 @@
+blind_id: Kf3e35f3ea0
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: wave_unspecified@chromosphere
+  - from: wave_unspecified@chromosphere
+    arrow: turbulent_cascade
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: off-limb chromosphere at eclipse, two limb sections
+    parameters: perpendicular correlation length ~1.5 Mm
+  quantitative: true
+  hedge: suggest
+  statement: The turbulence injection scale in the chromosphere is ~1.5 Mm, close to granule size, suggesting granules set the driving scale of turbulent energy injection near the photosphere.
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: wave_unspecified@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: coronal base
+    parameters: granule vs supergranule scale
+  quantitative: true
+  hedge: suggest
+  statement: Granules rather than supergranules drive turbulent energy injection into the chromosphere; interpreting the large coronal correlation length as the base injection scale is not supported.
+- id: C3
+  process:
+  - from: magnetic_energy@chromosphere
+    arrow: upward_propagation
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere to low corona
+    parameters: TR height ~4 Mm, thickness ~5 Mm
+  quantitative: true
+  hedge: suggest
+  statement: The correlation length is flat to ~4 Mm, rises sharply to ~9 Mm, then slowly to ~94 Mm; this is read as rapid magnetic-field expansion locating the transition region at ~4 Mm with ~5 Mm thickness.
+- id: C4
+  process:
+  - from: wave_unspecified@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: solar wind source
+    parameters: outer scale input to turbulence heating models
+  quantitative: false
+  hedge: suggest
+  statement: Turbulence-driven coronal heating models that use ad hoc outer scales (supergranulation to flux-rope size) need substantial revision given the ~1.5 Mm near-surface value.
+evidence:
+- id: E1
+  kind: observation
+  statement: Perpendicular correlation length from white-light eclipse intensity, 12 estimates per height, ~40 heights from 0.33 to ~94 Mm; chromospheric values roughly constant near granule width (~1.5 Mm).
+  uncertainty: Pixel size ~664.5 km; line-of-sight integration acknowledged; errors not quantified in text.
+- id: E2
+  kind: observation
+  statement: Correlation length plateaus up to ~4 Mm, rises sharply to ~9.3 Mm, then rises slowly to 94.4 Mm.
+  uncertainty: Not stated.
+- id: E3
+  kind: analysis
+  statement: A scaled model with correlation length proportional to B^-1/2 fits the measurements from 0.33 to ~94 Mm only if the photospheric value is set to 1.5 Mm instead of 0.12 Mm.
+  uncertainty: Qualitative fit; deviation between 4 and 9 Mm.
+- id: E4
+  kind: observation
+  statement: 'Colour channels: red dominates below the inferred TR, the three become comparable in the TR, and equal in the corona.'
+  uncertainty: Small region (~0.1 rad) only.
+premises:
+- id: P1
+  statement: Plasma turbulence produced by transverse motion of photosphere-anchored fields is likely the energy source for the temperature rise.
+  source: external
+- id: P2
+  statement: Turbulence models have outward Alfven waves reflected by density gradients, with nonlinear interaction transferring energy to smaller eddies.
+  source: external
+- id: P3
+  statement: Turbulent energy decay rate scales as E^(3/2)/L, with L the correlation length.
+  source: general
+- id: P4
+  statement: Correlation length scales as B^-1/2 in a turbulence model.
+  source: external
+- id: P5
+  statement: A prior coronal measurement found correlation lengths of ~7.6-9.3 Mm, interpreted as supergranular.
+  source: external
+assumptions:
+- id: A1
+  statement: White-light intensity (density) fluctuations are a proxy for velocity and magnetic turbulence; correlation is between neighbouring field lines.
+- id: A2
+  statement: Correlation function fitted by an exponential to define the correlation length.
+- id: A3
+  statement: Magnetic flux conservation with correlation length proportional to B^-1/2 maps the correlation length to flux-tube cross-section.
+- id: A4
+  statement: Line-of-sight integration effects are minimal.
+reasoning:
+- from:
+  - E1
+  - E3
+  - A1
+  - A2
+  - P1
+  to: C1
+  note: Chromospheric correlation length matches granule size; granules the only comparable structured feature.
+- from:
+  - E1
+  - P5
+  to: C2
+  note: Measurements closer to surface give smaller scale than the coronal supergranular value.
+- from:
+  - E2
+  - E4
+  - A3
+  - P4
+  to: C3
+  note: Rapid rise of correlation length mapped to rapid flux-tube expansion; colour channels support layer labels.
+- from:
+  - E1
+  - P3
+  to: C4
+  note: Models use ad hoc outer scales; measured value differs.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: perpendicular correlation length of white-light intensity
+  result: ~1.5 Mm in chromosphere, rising to larger values in corona
+  discriminates:
+  - wave_excitation
+  - turbulent_cascade
+limitations:
+- by: author
+  statement: Photosphere not observed directly; granule association inferred.
+- by: author
+  statement: Modeling efforts are required to draw a definite conclusion.
+- by: author
+  statement: Line-of-sight integration effects are inevitable in remote sensing.
+- by: extractor
+  statement: Single eclipse image, two limb sections; no error bars or statistical uncertainties reported; density proxy for magnetic/velocity turbulence is assumed.
+- by: extractor
+  statement: No heating rate or energy flux is measured; link to heating is via model inputs.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

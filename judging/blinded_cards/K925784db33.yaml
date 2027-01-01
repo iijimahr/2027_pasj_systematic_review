@@ -1,0 +1,199 @@
+blind_id: K925784db33
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@transition_region
+  - from: magnetic_free_energy@transition_region
+    arrow: interchange_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun transient sharing a footpoint with two hot loop arcades
+    parameters: single event, ~35 min, episodes every ~3-5 min
+  quantitative: false
+  hedge: suggest
+  statement: Quasi-steady interchange reconnection, triggered by widespread photospheric flux emergence/cancellation at the footpoints, is the source of the episodic heating that keeps a quiet-Sun transient bright at transition-region temperatures.
+- id: C2
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun, fan-spine-like topology
+    parameters: episodic heating at ~3-5 min intervals
+  quantitative: false
+  hedge: speculate
+  statement: Episodic heating with a persistently bright signature favours continuous-type heating with moderate, quasi-steady reconnection rates that drain the free energy of the magnetic system as plasma heating rather than an eruption.
+- id: C3
+  process:
+  - from: thermal_energy@transition_region
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@transition_region
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spire-like structures from the common footpoint
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Spire-like structures are interpreted as heated plasma injected along newly opened field lines by evaporation-driven small jets driven by enhanced pressure and temperature gradients at the footpoint, quasi-steadily supplying the transient with heated plasma.
+- id: C4
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: eruption
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: fan-spine with outer spine highly angled from the normal; weak photospheric field
+  quantitative: false
+  hedge: speculate
+  statement: A classical eruptive jet / breakout phase did not develop; the quiet-Sun field geometry and lack of strong emergence or helicity injection possibly inhibited the instability buildup.
+- id: C5
+  process:
+  - from: thermal_energy@transition_region
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun transition region
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: The transition region has an elevated role in atmospheric energy redistribution and possibly in feeding solar-wind mass, via localized quasi-steady heating events.
+evidence:
+- id: E1
+  kind: observation
+  statement: Over ~35 min a quiet-Sun feature stayed bright only in transition-region passbands, extending from a footpoint shared with two hot coronal loop arcades; the footpoint was bright from chromosphere to corona.
+  uncertainty: Single event; filtergrams cannot separate heating from density enhancement; co-alignment uncertainty ~0.6 arcsec.
+- id: E2
+  kind: observation
+  statement: Three heating episodes each followed widespread flux-density changes at the footpoints (e.g., cancellation of ~15-20% at the shared footpoint, emergence ~7-12% elsewhere), with emission enhancements lagging the magnetic changes by ~2-4 min.
+  uncertainty: Flux densities above a 20 G threshold; photon-counting errors; flux imbalance used only qualitatively.
+- id: E3
+  kind: observation
+  statement: Loop rupturing into two bright patches, spire-like structures protruding from the shared footpoint, and brightening of opposing footpoints recurred in each episode; no high-speed ejections or significant torsional motions were seen.
+  uncertainty: Visual inspection of average-subtracted images.
+- id: E4
+  kind: analysis
+  statement: Non-linear force-free extrapolation from the line-of-sight magnetogram shows closed field structures of the transient in close proximity to open fields, consistent with a fan-spine-like topology.
+  uncertainty: Used only qualitatively; field models restricted to those supporting the observations.
+- id: E5
+  kind: observation
+  statement: 'Emission peak timing differed by region: at the shared footpoint the chromosphere/TR peaks lagged the corona by ~2 min; in other bundles coronal emission peaked before cooler layers.'
+  uncertainty: Light curves of 3-sigma brightest flux; errors from photon statistics.
+premises:
+- id: P1
+  statement: Jets most commonly involve interchange reconnection between adjacent open and closed flux tubes.
+  source: external
+- id: P2
+  statement: In a fan-spine topology, heated plasma is continuously injected along newly reconnected field lines in the outer spine region, forming a diffuse bright bundle.
+  source: external
+- id: P3
+  statement: When the outer spine is inclined more than ~20 degrees from the normal it connects to the side boundary of the fan, and jet ejections hit closed field.
+  source: external
+- id: P4
+  statement: Coronal heating should be regarded as an increase of both temperature and density.
+  source: external
+- id: P5
+  statement: Quiet-Sun EUV imager passband emission is dominated by lines at the nominal temperatures (304 chromosphere, 171 TR, 193 corona).
+  source: external
+assumptions:
+- id: A1
+  statement: Increases of radiative emission are treated as 'heating' events, whether due to temperature rise or density enhancement.
+- id: A2
+  statement: Flux-density gradients between footpoint sites are taken as a qualitative indicator of the magnetic system's energy balance and of flux contributing to reconnection.
+- id: A3
+  statement: Passbands map to chromospheric, TR and coronal temperature regimes interchangeably.
+- id: A4
+  statement: Loop rupture and spire formation are interpreted as signatures of interchange reconnection leaving newly opened and closed fields.
+reasoning:
+- from:
+  - E2
+  - E1
+  - A1
+  - A2
+  to: C1
+  note: Magnetic reorganisation consistently precedes emission enhancements, so footpoint flux changes are taken as the driver of heating episodes.
+- from:
+  - E3
+  - E4
+  - P1
+  - A4
+  to: C1
+  note: Rupturing loops, spires and closed field near open field are read as interchange reconnection signatures.
+- from:
+  - E3
+  - E1
+  - P2
+  to: C2
+  note: Absence of high-speed ejections or torsional motion plus steady brightness implies moderate, quasi-steady reconnection rates.
+- from:
+  - E3
+  - E5
+  - P2
+  to: C3
+  note: Spires with intensity decreasing away from the footpoint are interpreted as evaporation-driven heated plasma injections along opened field.
+- from:
+  - E4
+  - E3
+  - P3
+  to: C4
+  note: Angled outer spine in quiet-Sun geometry and negligible emergence/torsion are argued to suppress breakout and classical jets.
+- from:
+  - C1
+  - C3
+  to: C5
+  note: Heating and mass injections at TR heights along newly opened field suggest possible solar-wind mass feeding.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: multi-passband emission peak timing (chromosphere / TR / corona)
+  result: 'Mixed ordering: cooler-layer peaks lag coronal by ~2 min at the footpoint; coronal peaks first in bundles'
+  discriminates:
+  - chromospheric_evaporation
+  - interchange_reconnection
+limitations:
+- by: author
+  statement: EUV imager filtergrams cannot determine whether intensity increases result from plasma heating or dense warm material.
+- by: author
+  statement: Flux imbalance measurements are not real and depend on region and threshold; used only qualitatively.
+- by: author
+  statement: Coronal field extrapolation used only for qualitative assessment.
+- by: author
+  statement: Some observations (spires not decreasing in intensity away from the footpoint) are inconsistent with the evaporating-flow interpretation.
+- by: extractor
+  statement: Single event over ~35 min; no energy budget or quantitative heating rate; most mechanistic statements are speculative.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

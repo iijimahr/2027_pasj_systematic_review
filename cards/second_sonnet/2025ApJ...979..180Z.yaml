@@ -1,0 +1,383 @@
+schema_version: '0.2'
+card_id: 2025ApJ...979..180Z
+variant: heavy
+paper_type:
+- observation
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: remote footpoint of confined loops of an active-region EUV jet
+    parameters: loop length ~58-79 Mm; flow ~750 km/s; T 10^7.0-7.3 K
+  quantitative: true
+  hedge: suggest
+  statement: The second peak of the remote brightening is chromospheric heating by a slow shock produced by the reconnection that also drives the jet, propagating along the loop; thermal conduction also plays a role.
+  loc:
+    sec: '5'
+    fig: Fig. 3, Fig. 4
+    eq: ''
+    page: '8'
+  quote_sha256: 9ac5420e19a1eb97a1a3e97b8c250f2ddb522506c3efd64d47f24f6b37f41049
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: remote footpoint of confined loops
+    parameters: delay 12 s (resolution limit), implied speed >= 4800 km/s
+  quantitative: true
+  hedge: suggest
+  statement: The first peak of the remote brightening, appearing within 12 s of the jet peak and unrelated to any observed flow, is likely heating by nonthermal electrons accelerated by reconnection.
+  loc:
+    sec: 4, 5
+    fig: Fig. 2(g), Fig. 3
+    eq: ''
+    page: '8'
+  quote_sha256: d8fe41b01a83b202b63e01f82dbf45d20f476ecad03ee2c203f9e1695d8a72e9
+- id: C3
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: jet-confining loops
+    parameters: flow ~275 km/s, log T 5.8-6.1
+  quantitative: true
+  hedge: possible
+  statement: A cooler flow at ~275 km/s may be a thermal conduction front (or entropy flow) from the hot eruption site; its speed is lower than ideal-conduction expectations, possibly suppressed by shock heating ahead.
+  loc:
+    sec: '4'
+    fig: Fig. 3(d), Fig. 4(b)
+    eq: ''
+    page: 5, 8
+  quote_sha256: ecb2cb717373afcc2093559e0f775dc36b4497f2827cf4b8ca4597d006400899
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: jet and confining loops
+    parameters: enthalpy rate 1.7e25 erg/s; kinetic 1.2e24 erg/s; RB heating 5.9e24 and 4.4e24 erg/s
+  quantitative: true
+  hedge: suggest
+  statement: Apart from radiation, most of the energy released by reconnection goes into the enthalpy of the jet flow, with wave (shock) energy also significant; energy carried by the slow shock exceeds that by nonthermal electrons.
+  loc:
+    sec: 4, 5
+    fig: ''
+    eq: ''
+    page: 7, 8
+  quote_sha256: 5cbd9a91c29dde7041318314a44adc326b55b8de46571f8534b5a7c2599e5c5c
+- id: C5
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: 1D model atmosphere with 10 MK heating source at x>65 Mm
+    parameters: shock 550 km/s; heated chromosphere >1 MK
+  quantitative: true
+  hedge: suggest
+  statement: In a 1D MHD model with conduction, rapid coronal heating makes a shock that heats the chromosphere above 1 MK, which then evaporates upward; this reproduces the observed flow speeds and temperature rise.
+  loc:
+    sec: '4'
+    fig: Fig. 4
+    eq: ''
+    page: 7-8
+  quote_sha256: fabaf7ed2c7dec4094cdd68842010ee4863586276b483bcafee4e1443b05c34e
+- id: C6
+  process:
+  - from: slow_wave@chromosphere
+    arrow: wave_reflection
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: remote footpoint
+    parameters: reflected structure ~590 km/s; model reflection ~400 km/s
+  quantitative: true
+  hedge: possible
+  statement: A reflected emitting structure after the hot flow reaches the remote footpoint may be reflection of the slow shock, as also seen in the model.
+  loc:
+    sec: '4'
+    fig: Fig. 3(a), Fig. 4
+    eq: ''
+    page: 5, 7
+  quote_sha256: 0f198c0696aa53a763282c18b4c1cf387ce6079fe39a965d0790d9756fd40502
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: wave_excitation
+    to: fast_wave@corona
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: twisted field at the eruption site
+    parameters: not observed
+  quantitative: false
+  hedge: speculate
+  statement: A nonlinear fast untwisting wave may also be generated from the twisted field, but it is not seen in the data nor reproduced by the 1D model; other scenarios cannot be ruled out.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 7a689d7c0af197fc7b8c4d8ff193a5bca32d1eccc91c84b50a637727d8c51596
+evidence:
+- id: E1
+  kind: observation
+  statement: EUV imager light curves show the remote footpoint brightening has two peaks (lagging the jet peak by 12 s and 108 s) while the eruption site has one; time-lag map shows all RB pixels synchronous.
+  uncertainty: 12 s is the imager cadence limit.
+  loc:
+    sec: '3'
+    fig: Fig. 2(g),(h)
+    eq: ''
+    page: 4-5
+  quote_sha256: f78a2d64eb02f88f26cd587a43a9553a3e6e74b11b9f76c639fda321b4825f54
+- id: E2
+  kind: observation
+  statement: Time-distance maps show four outward flows from the eruption site (~70, 110, 275, 750 km/s) and a reflected one (~590 km/s); the 750 km/s hot flow (log T 7.0-7.3) arrives with the second peak and raises density by factor 1.6.
+  uncertainty: speed errors 6-70 km/s; compression ratio 1.6 +/- 0.1; DEM constrained by only a few passbands.
+  loc:
+    sec: '4'
+    fig: Fig. 3
+    eq: ''
+    page: '5'
+  quote_sha256: eeee7e410271b41418ff14a8464c910b496e398342275d90a75da4fff46d4c8e
+- id: E3
+  kind: analysis
+  statement: DEM-based thermal energy sustaining the two RB peaks is ~6e26 and 8.4e26 erg, with rates 5.9e24 and 4.4e24 erg/s.
+  uncertainty: volume from assumed column depth 2 arcsec; DEM from few data points.
+  loc:
+    sec: '3'
+    fig: Fig. 2(i)
+    eq: '2'
+    page: '5'
+  quote_sha256: 0a1680b448d6ef964475b3cd1d802bd6c6ff409588e59213bffd29b78754a1ff
+- id: E4
+  kind: analysis
+  statement: Flow temperature 2e6 K and density 1e10 cm^-3 give enthalpy, wave and kinetic energy transfer rates; sound speed ~170 km/s and Alfven speed ~2100-2200 km/s from field extrapolation, so v3, v4 are supersonic but sub-Alfvenic.
+  uncertainty: Alfven speed 2200 +/- 100 km/s.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: 1, 3
+    page: 5-7
+  quote_sha256: 40c461a3821f6932009abbefc6e5395757f4a4917be34263eeb890abc2bf52ac
+- id: E5
+  kind: simulation
+  statement: 1D MHD with conduction and a 10 MK coronal heat source produces a 550 km/s shock, reflection at the chromosphere top, chromospheric heating above 1 MK, evaporation and a ~300 km/s heated front.
+  uncertainty: simple numerical experiment; cannot include torsional motions.
+  loc:
+    sec: '4'
+    fig: Fig. 4
+    eq: ''
+    page: 7-8
+  quote_sha256: 556ae638af72dea52566842f3537af23a5aa3cfc1db5246c787fbfcf3b9f0263
+- id: E6
+  kind: observation
+  statement: Field extrapolation shows strong twist at the eruption site and changed footpoints after the jet; a moving magnetic feature precedes the jet.
+  uncertainty: moving feature unclear due to fuzzy surroundings.
+  loc:
+    sec: '3'
+    fig: Fig. 1(c)-(e)
+    eq: ''
+    page: '2'
+  quote_sha256: 9e385de98ae3e41c22fd43093e0b475bb740d4c321f5152013051bbc79ee3261
+premises:
+- id: P1
+  statement: Coronal EUV jets result from magnetic reconnection that can heat local plasma above 10 MK.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 613f8efcea07d5916e9a16aca81bf4003fbca7a9c29381d824b7d697e223c937
+- id: P2
+  statement: Remote brightenings simultaneous with type III bursts have been attributed to nonthermal electrons along closed loops; the delay is normally much longer than nonthermal-electron heating would give.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 921f7a27c88bd4821cb5739e95d251335c922d24f16f381100e361fc2245d52a
+- id: P3
+  statement: Thermal conduction is the main dissipation mechanism for slow waves in loops.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: a1c8badd9041d2035a948d7ce18aa077fae5f8718aca595db40f6ace02ccb34e
+assumptions:
+- id: A1
+  statement: Column depth of the RB volume is the chromosphere-to-corona height (2 arcsec); flow column depth equals apparent flow width.
+  loc:
+    sec: 3, 4
+    fig: ''
+    eq: 2, 3
+    page: '5'
+  quote_sha256: b64a221e53be32d36eb6b8663288df1d4f2b9015fe845625683b17c2cc514ebc
+- id: A2
+  statement: The 1D model with an imposed 10 MK heating source for 1 minute is a representative proxy for reconnection-driven heating.
+  loc:
+    sec: '4'
+    fig: Fig. 4
+    eq: ''
+    page: '7'
+  quote_sha256: 0c46fe479d83d08bf876a5c6ae67ff0c66867068d8d3de2e3c664ad7dd9ccd7b
+- id: A3
+  statement: Slower flows v1, v2 are ejecta along different overlapping loops (falling back).
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 7d5f4dd5b56fd40bd3bcaccf4442f36c410a55d13318c998c23e81b10db962cd
+reasoning:
+- from:
+  - E1
+  - E2
+  - E4
+  - P1
+  - A3
+  to: C1
+  note: Second peak coincides with hot supersonic, sub-Alfvenic flow with density compression; model reproduces it.
+- from:
+  - E5
+  - E2
+  to: C1
+  note: 1D model shock speed, reflection and heating match observed v4, v5.
+- from:
+  - E1
+  - E2
+  - P2
+  to: C2
+  note: First peak has minimal delay and no associated flow, so conduction or flows are excluded; nonthermal electrons inferred.
+- from:
+  - E2
+  - E5
+  to: C3
+  note: 275 km/s flow matches model heated front.
+- from:
+  - E3
+  - E4
+  - A1
+  to: C4
+  note: Energy rates compared among enthalpy, wave, kinetic, and RB heating.
+- from:
+  - E5
+  to: C5
+  note: Model shows chromospheric heating then evaporation.
+- from:
+  - E2
+  - E5
+  to: C6
+  note: v5 resembles reflected shock in model.
+- from:
+  - E6
+  to: C7
+  note: Twist suggests an untwisting wave could exist, not tested.
+predictions:
+- id: F1
+  statement: A fast untwisting wave, if present, would cause blueshifts and/or redshifts in spectral observations.
+  discriminates:
+  - wave_excitation
+  observable: Doppler shifts in spectra of the jet region
+diagnostics:
+- id: D1
+  quantity: Time delay between jet peak and RB peaks
+  result: 12 s (first peak) vs 108 s (second); implied minimum speed 4800 km/s for the first
+  discriminates:
+  - particle_acceleration
+  - beam_heating
+  - thermal_conduction
+  loc:
+    sec: '5'
+    fig: Fig. 2(g)
+    eq: ''
+    page: '8'
+  quote_sha256: ee97f65723830350e340a017823ba1659f170693e8f05ba2a477150485757907
+- id: D2
+  quantity: Flow speed relative to sound and Alfven speed
+  result: v3, v4, v5 faster than sound (170 km/s) but slower than Alfven speed (~2100 km/s)
+  discriminates:
+  - shock_dissipation
+  - upward_propagation
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 370230fdb5796b5cea0af7ce08f95c0df9bdb0502567c88a33279c14dfa0d1a3
+- id: D3
+  quantity: Temperature (DEM) and density change across the hot flow
+  result: log T 7.0-7.3; density 5.0e8 to 7.5e8 cm^-3
+  discriminates:
+  - shock_dissipation
+  - thermal_conduction
+  loc:
+    sec: '4'
+    fig: Fig. 3(h),(k)
+    eq: ''
+    page: '5'
+  quote_sha256: 63fe461959ec9505488b5cdee1364c614f584c13c6e7f396c06072b14cf34d72
+limitations:
+- by: author
+  statement: '[…].'
+- by: author
+  statement: First peak timing is at the cadence limit; the 1D model cannot reproduce a torsional (untwisting) wave; other scenarios cannot be ruled out.
+- by: extractor
+  statement: Single event; attribution of first peak to nonthermal electrons is by elimination, with no direct hard X-ray or radio evidence.
+- by: extractor
+  statement: Simulation parameters were chosen to mimic the event, so agreement is not an independent test.
+missing:
+- field: premises.card_ref
+  reason: not_stated
+overflow: []

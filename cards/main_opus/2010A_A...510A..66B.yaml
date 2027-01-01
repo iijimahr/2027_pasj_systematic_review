@@ -1,0 +1,361 @@
+schema_version: '0.2'
+card_id: 2010A&A...510A..66B
+variant: heavy
+paper_type:
+- observation
+- simulation
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, disc centre
+    parameters: photospheric and chromospheric lines from 396 nm to 1565 nm
+  quantitative: false
+  hedge: suggest
+  statement: The main driver of the structured patterns in wavelength correlation matrices of photospheric and chromospheric lines is upward propagating waves, not granulation.
+  loc:
+    sec: Abstract (Conclusions)
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 7758ce84a4398780d4933de063f94db80b199da54a938aa78c8ea652395722bf
+- id: C2
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun
+    parameters: photospheric line red/blue wing asymmetry
+  quantitative: false
+  hedge: assert
+  statement: The red/blue wing asymmetry of photospheric lines is reproduced to first order by propagating acoustic waves in which an intensity (temperature) enhancement coincides with a downflow (redshift).
+  loc:
+    sec: '7'
+    fig: 10, 11
+    eq: ''
+    page: '12'
+  quote_sha256: ab2e36f3ca07655d35f8803529a14b4e9cc54f04f12b865009440b7bc4983265
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  stated: inferred
+  direction: refute
+  scope:
+    height:
+    - '1'
+    region: quiet Sun photosphere
+    parameters: granulation-only synthetic spectra
+  quantitative: true
+  hedge: suggest
+  statement: The granulation pattern of hot upflows and cold downflows alone cannot produce the photospheric red/blue asymmetry; the deviation of observed velocities from the convective relation (waves) is responsible.
+  loc:
+    sec: '4.1'
+    fig: 5, 6, 7
+    eq: '2'
+    page: '6'
+  quote_sha256: 055af5d5a73e1d138918866bf7704ec1bdd937256a14f80558d17d46be5fff37
+- id: C4
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun chromosphere
+    parameters: 1-D NLTE piston-driven waves, 5e7 and 2e8 erg cm^-2 s^-1, 45 s monochromatic
+  quantitative: true
+  hedge: suggest
+  statement: Ca II H line-core correlation fine structure is reproduced to first order only by NLTE wave simulations with a monochromatic 45 s piston, owing to shock dynamics in the upper atmosphere; stochastic piston excitation is inconsistent with observations.
+  loc:
+    sec: 4.3, 6
+    fig: 12, 13
+    eq: ''
+    page: 9-10
+  quote_sha256: 8e3c4a04d6e4f76d31882d4b110eb340ca0d83141b4bd016ab77a00cbbd4be0f
+- id: C5
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: 3-D MHD photospheric spectra
+  quantitative: true
+  hedge: suggest
+  statement: A 3-D MHD simulation whose upper atmosphere is dominated by shock waves and that includes granulation faithfully reproduces the observed photospheric correlation matrices.
+  loc:
+    sec: 4.4, 6
+    fig: '14'
+    eq: ''
+    page: '10'
+  quote_sha256: d1e7fecd615aae0bb191dc5d4879fd5668d1df0f8bf0aacf71bd4b754af09ded
+- id: C6
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: solar atmosphere
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: The transient propagating waves seen in the correlation matrices are presumably related to the chromospheric heating process.
+  loc:
+    sec: '7'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 6bb2cda2aa203c47d1f9b37388c8aa7e4bb682bf973000d6cf1244b40cfe1226
+evidence:
+- id: E1
+  kind: observation
+  statement: Correlation matrices of all photospheric lines (396, 630, 1083, 1565 nm) show reduced or anti-correlation between line core and wings, with core-red wing correlation always weaker than core-blue wing.
+  uncertainty: Averaged over several quiet-Sun scans; spectral fringes at 1.56 micron produce spurious stripes; no change with integration time 5-30 s.
+  loc:
+    sec: '3'
+    fig: 2, 3
+    eq: ''
+    page: '3'
+  quote_sha256: e84e2b5f462a8d670bafc2878cdcf80f0d4945f1de252a5173596e09340e14c4
+- id: E2
+  kind: observation
+  statement: Chromospheric lines (Ca II H, Ca II IR 854 and 866 nm) show more complex fine-structure near the core, without the red/blue asymmetry; Ca II H has a half-circle bridge and two high-correlation squares at about +-0.02 nm.
+  uncertainty: 854 nm off-centre active-region data differ strongly from quiet-Sun data; no magnetic mask for 866 nm.
+  loc:
+    sec: '3'
+    fig: 3, 4
+    eq: ''
+    page: '4'
+  quote_sha256: 0e39fd481bc4a11bacf368e659543b35942ac1c89957d90055f37a0f03256228
+- id: E3
+  kind: simulation
+  statement: Granulation-only LTE synthesis gives anti-correlation down to about -0.9 at line cores but fully symmetric wings; adding 150 m/s random velocity yields some asymmetry, while observed velocity scatter is about three times larger.
+  uncertainty: Qualitative atmosphere (modified HSRA, not hydrostatic).
+  loc:
+    sec: '4.1'
+    fig: 5, 6
+    eq: '2'
+    page: 5-6
+  quote_sha256: bafb11aa460dbcccb6c7061f31d93a28f2c2c4f71bd89cc430e097b78f58c640
+- id: E4
+  kind: simulation
+  statement: 1-D LTE upward temperature perturbation (10-30 K at log tau=0) gives symmetric matrices; adding an in-phase downflow velocity reproduces the photospheric asymmetry, and only zero time lag works.
+  uncertainty: Only 3x75 spectra; minimum correlation +0.3 in simulation vs below -0.3 observed.
+  loc:
+    sec: '4.2'
+    fig: 8, 9, 10, 11
+    eq: ''
+    page: 7-8
+  quote_sha256: 0ac0d48967b1e13c3c99101b7797474ff44d1a85cbacc0a3cfee4e8d0acbe4ae
+- id: E5
+  kind: simulation
+  statement: 1-D NLTE wave simulations with stochastic pistons (5e7 and 2e8 erg cm^-2 s^-1) do not match the Ca II H core matrix; a monochromatic 45 s piston partly matches, including the bridge and high-correlation squares.
+  uncertainty: Pseudo-PRD, 1500 profiles; PRD wing spectra only 100 spectra at 3 s sampling.
+  loc:
+    sec: '4.3'
+    fig: 12, 13
+    eq: ''
+    page: 8-9
+  quote_sha256: 7231c80ea9daef8d7c68aec8078d8938f83c23de22d88150bb9b866225b74f46
+- id: E6
+  kind: simulation
+  statement: Photospheric spectra from a single snapshot of a magnetized 3-D MHD simulation reproduce the observed matrix structure and asymmetry, with stronger anti-correlation (down to -0.7 vs -0.3).
+  uncertainty: Single snapshot; difference attributed to higher resolution (40 km grid).
+  loc:
+    sec: '4.4'
+    fig: '14'
+    eq: ''
+    page: '10'
+  quote_sha256: 950563bb3d3836fc0f45a21bbf1230bf528d504c2d2c235998dd0d5ae80b8117
+- id: E7
+  kind: analysis
+  statement: Temperature maps from LTE inversion of Ca II H yield correlation matrices with structural resemblance to the Ca II IR 854 nm spectral matrix; quiet Sun and active region differ.
+  uncertainty: Inversion needs improvement for quantitative analysis.
+  loc:
+    sec: '5'
+    fig: '15'
+    eq: ''
+    page: '10'
+  quote_sha256: 8b972cc78c15439d72b586b88d7c04a316e370f10d3573cb6f29f72bd5ea5b2c
+premises:
+- id: P1
+  statement: Ca II H/K bright grains appear in the line wing 50-100 s before core emission and recur at 180-200 s, supporting upward acoustic wave propagation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: '1'
+    eq: ''
+    page: '1'
+  quote_sha256: ea98f23d2035d98df2d1c5fa307af7e2c0f310360925ec9aab6a8a2a74d5b664
+- id: P2
+  statement: LTE fails for the Ca II resonance line cores but holds in their wings.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 8d4b62f1fb973da64d733f21f1e427fe332ff200cbca9747f2fb5c5ae33aec5b
+- id: P3
+  statement: In the absence of shock waves the chromosphere partially reverts to a low-energy state close to radiative equilibrium.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 3477c83a2e27d987626bc23c7ebabed4f29fb4dd3cf420df608e5f7e063130cd
+- id: P4
+  statement: In the upper atmosphere, flows in front of and behind a shock front can be opposite, giving large Doppler shifts and strong core intensity variations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: ca34cb4e8331464a53034576c017faa8ed3d4d5f986640fa489bf0fc4a7f14c6
+assumptions:
+- id: A1
+  statement: Spatial maps and time series are statistically equivalent for the correlation if they cover many variation periods.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 6124997adc3e796399d52fc19b5a4ad0286194b0c71e8f7b4f7b5300cf4dec6b
+- id: A2
+  statement: Granulation model velocity is taken inversely proportional to continuum intensity.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: '2'
+    page: '5'
+  quote_sha256: 8ffb2691b54bfbcf1c2305f5f47a8627f5f3b03fb2867c77a2e54155f353dbc9
+- id: A3
+  statement: Wave perturbation amplitude scales with inverse square root of electron pressure; LTE synthesis with a Gaussian perturbation moving in optical depth.
+  loc:
+    sec: '4.2'
+    fig: '8'
+    eq: ''
+    page: '7'
+  quote_sha256: 511633134b73e0184c12dec197f12d37a5ebcd04ce20ec62c58a2bd5519a8784
+- id: A4
+  statement: Polarization signal thresholds separate nearly field-free from magnetic locations.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: fd15dd1ae99da78fdb80e87a7d4242d9036142a8278275f34ce001b3c1f87f0b
+reasoning:
+- from:
+  - E1
+  - E3
+  - A2
+  to: C3
+  note: Granulation-only synthesis cannot give the observed asymmetry; observed velocity scatter exceeds the convective relation.
+- from:
+  - E1
+  - E4
+  - E6
+  to: C2
+  note: Asymmetry appears only with in-phase temperature increase and downflow, as in a compressive acoustic wave; 3-D MHD with waves and granulation matches.
+- from:
+  - E2
+  - E5
+  - P1
+  - P4
+  to: C4
+  note: Only monochromatic NLTE wave runs with shock dynamics match the Ca II H core structure.
+- from:
+  - E6
+  - P3
+  to: C5
+  note: Shock-dominated 3-D model reproduces photospheric matrices.
+- from:
+  - C2
+  - C4
+  - C5
+  to: C1
+  note: Comparison across models points to upward waves as the main driver.
+- from:
+  - C1
+  - P3
+  to: C6
+  note: Waves linked to chromospheric heating, stated as presumption.
+predictions:
+- id: F1
+  statement: Removing the granulation pattern (local intensity balancing or temporal filtering) should make the signature of dynamic wave processes more prominent in correlation matrices.
+  discriminates:
+  - upward_propagation
+  observable: granulation-filtered wavelength correlation matrices
+- id: F2
+  statement: Time-lagged cross-correlations between lines of different formation height should peak at the wave travel time between layers.
+  discriminates:
+  - upward_propagation
+  observable: time-lag cross-correlation matrices
+diagnostics:
+- id: D1
+  quantity: wavelength correlation matrix of line intensities (red/blue wing asymmetry)
+  result: Asymmetric for photospheric lines (requires waves with in-phase heating and downflow); symmetric with complex core structure for chromospheric lines.
+  discriminates:
+  - upward_propagation
+  - shock_dissipation
+  loc:
+    sec: '6'
+    fig: 2, 3
+    eq: '1'
+    page: '10'
+  quote_sha256: bab8744707e31e359cf98f63482a6ac527376a841821f7de30b6e61fe2ff5316
+limitations:
+- by: author
+  statement: Only examples are presented; no theoretical expectation for correlation matrices exists in the literature.
+- by: author
+  statement: LTE and simplified 1-D models cannot reproduce Ca II H line-core fine structure; NLTE PRD spectra limited to 100 samples.
+- by: author
+  statement: Strictly monochromatic permanent driver may be unrealistic; observational resolution may hide fine structure.
+- by: author
+  statement: Granulation imprint partially hides the signature of dynamic processes.
+- by: extractor
+  statement: No energy flux or heating rate is measured; the link to chromospheric heating is only presumed.
+missing:
+- field: quantitative heating rate
+  reason: not_stated
+overflow: []

@@ -1,0 +1,289 @@
+schema_version: '0.2'
+card_id: 2021FrASS...8....2R
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_cascade
+    to: alfven_wave@transition_region
+  - from: alfven_wave@transition_region
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole and coronal loop 1D profiles
+    parameters: forcing 7 km/s, injection scale 35000 km, correlation time 600 s
+  quantitative: true
+  hedge: assert
+  statement: Reflection and counter-propagating Alfven waves along the profiles drive a turbulent cascade whose heating in coronal holes is close to the energy required for the solar wind (about 1e5 erg/cm2/s) for forcing of 7 km/s.
+  loc:
+    sec: 3, Table 1
+    fig: Fig. 3
+    eq: (2), (7)-(8)
+    page: 3-5
+  quote_sha256: 57be061d51732a9113db488e5434028fea65a04120f1fa1acdaa1a8c5b970b6e
+- id: C2
+  process:
+  - from: alfven_wave@transition_region
+    arrow: wave_pressure
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere and transition region, open and closed field
+    parameters: ponderomotive acceleration peak at TR, above gravity (about 2e4 cm/s2) in cases A and B
+  quantitative: true
+  hedge: assert
+  statement: A ponderomotive acceleration peaking near the transition region exceeds solar gravity for forcing at supergranule scale and can produce a low-FIP bias; it falls below gravity when energy is injected at granule scale.
+  loc:
+    sec: 4, 5
+    fig: Fig. 4
+    eq: (10)
+    page: 6, 8
+  quote_sha256: 1c450e293c89ffcbc96d7979469397dbd6e283abf89f173997e317fbc425f745
+- id: C3
+  process:
+  - from: alfven_wave@transition_region
+    arrow: wave_pressure
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open field along streamer (slow wind) and loops
+    parameters: FIP bias up to a factor 10 or more for Fe, Mg, Si relative to O in cases A and B
+  quantitative: true
+  hedge: suggest
+  statement: Low-FIP bias also arises on open field lines along the streamer, not only in coronal loops, and resonances are not needed; this questions the necessity of interchange reconnection for slow wind composition.
+  loc:
+    sec: '5'
+    fig: Figs. 5, 6
+    eq: (12)
+    page: 7-9
+  quote_sha256: 757c787a45061dd8dc1e68da1bb67c6725c6ae8f094c08e45cc83e6154e2d6d7
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open field profiles
+    parameters: balanced turbulence below TR, imbalanced beyond; spectra slope near -5/3 outward
+  quantitative: true
+  hedge: assert
+  statement: Reflection on large-scale Alfven speed gradients produces a sunward population, giving balanced turbulence below the transition region and imbalanced turbulence above in coronal holes.
+  loc:
+    sec: '3'
+    fig: Fig. 3
+    eq: ''
+    page: '5'
+  quote_sha256: 2aab7c665ad68fcb625e5ab74ba76c090718a8082e1e60fe9c113fb66ef00a62
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: coronal holes vs streamer vs loops
+    parameters: heating rate increases from polar hole to streamer to loops
+  quantitative: true
+  hedge: suggest
+  statement: Shell-model heating is larger in loops and streamer-edge open field than in polar holes, consistent with one explanation for denser slower wind originating near loops, while the phenomenological heating form overestimates true heating except near the TR.
+  loc:
+    sec: '3'
+    fig: Fig. 3
+    eq: (11)
+    page: 5-6
+  quote_sha256: 68e9ee5df8eea98e1a224152cd550a9ccb8ec78160e2649b4ee903f857478acb
+evidence:
+- id: E1
+  kind: simulation
+  statement: Global MHD run with a dipolar 5 G field and uniform prescribed heating gives four 1D profiles (two open, two loops) with transition region at 1.003-1.007 solar radii.
+  uncertainty: single run; heating is prescribed, not self-consistent
+  loc:
+    sec: '2'
+    fig: Fig. 1
+    eq: (1)
+    page: 2-3
+  quote_sha256: 61f8cde286c3c4fef06835032f8f5b6b6b8e4f010104234ecd1044254a31ba8f
+- id: E2
+  kind: simulation
+  statement: Shell turbulence model on the four profiles, three parameter sets (forcing 7, 10, 3 km/s; injection scale 35000 or 3500 km), time-averaged over about ten Alfven crossing times, gives heating rates 0.8-26e5 cgs for hole and loop cases.
+  uncertainty: pseudo steady state; incompressible, transverse-only perturbations; Lundquist number 1e6-1e8
+  loc:
+    sec: '3'
+    fig: Fig. 3
+    eq: (2)-(9)
+    page: 3-5
+  quote_sha256: d2493a3f8e44433dbbfbb8a661d5a72ebd5d9ecdff236aad59d8f7837f24f3ee
+- id: E3
+  kind: analysis
+  statement: Analytical fractionation model applied to the ponderomotive acceleration gives low-FIP bias up to a factor 10 or more for cases A and B and none for cases C; result depends on the assumed turbulent velocity.
+  uncertainty: FIP bias quenched or changed when turbulent velocity choice changes from constant 15 km/s to computed 5-12 km/s
+  loc:
+    sec: '4'
+    fig: Figs. 5, 6
+    eq: (12)-(14)
+    page: 6-8
+  quote_sha256: e8ed5406103e99ef304588daf235768bdd2849bda030f29f7ebbd6cdcb398c56
+premises:
+- id: P1
+  statement: Low-FIP enrichment of corona and slow wind may reflect a ponderomotive force and turbulent mixing at the top of the chromosphere, and is often taken as a sign of origin in coronal loops through reconnection.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: c8c4e6c5699b636a7db2b32f4120b604858eedade29878854b5f0882287295c7
+- id: P2
+  statement: Turbulence is likely a fundamental ingredient of coronal heating and solar wind acceleration, with sunward waves created by reflection or compressible instabilities.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: f0a4fa411f490d9391cfb6a0b490df1b22f517d8d7f922d1da10e8eee4a98f3e
+- id: P3
+  statement: FIP fractionation follows an analytical density-ratio formula with ponderomotive acceleration, collisions with ions and neutrals, and a mass-independent turbulent velocity.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: (12)-(13)
+    page: '6'
+  quote_sha256: e8e50b48856ad715388aa435b9f7e0f7864dc5f1bff38b702eb24a6d14ac978d
+assumptions:
+- id: A1
+  statement: Turbulence is the dominant factor in coronal heating and solar wind acceleration.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 55f49be3d30ce9b65232801f76d60109c6f9cd723db3f3c20b5e331f815da2dd
+- id: A2
+  statement: Perturbations are purely transverse and incompressible; magneto-acoustic modes, shocks, mode conversion and parametric decay are neglected.
+  loc:
+    sec: 3, 5
+    fig: ''
+    eq: ''
+    page: 3, 8
+  quote_sha256: 34616d7558b901e2df4de43abbf4a5f7fd536e57ae53c55b324c639435282856
+- id: A3
+  statement: Transverse motions are forced at the chromospheric base (about 100 km above the photosphere) with a partially reflective boundary and correlation time of a few hundred seconds.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: (3)
+    page: '3'
+  quote_sha256: fd32846178bdc549b363c06f8e641a2bb1234c34d29486eba3aa0abeeed52848
+- id: A4
+  statement: Proton drag, collisions and turbulent mixing exactly compensate gravity in the chromosphere.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 2ab1ec2fce987edd0f4fd293d7a169d99531aaba380625ae2b2518beb189d8b6
+reasoning:
+- from:
+  - E1
+  - E2
+  - A2
+  - A3
+  to: C1
+  note: Shell model on MHD-derived profiles gives wind-level heating for forcing near 7 km/s.
+- from:
+  - E2
+  - A1
+  to: C4
+  note: Reflection along gradients yields balanced turbulence below the TR.
+- from:
+  - E2
+  - E3
+  - P3
+  - A4
+  to: C2
+  note: Ponderomotive peak at the TR compared with gravity sets whether low-FIP bias can result.
+- from:
+  - E3
+  - P1
+  - A2
+  to: C3
+  note: Low-FIP bias on open streamer field lines without resonances.
+- from:
+  - E2
+  to: C5
+  note: Heating rate ordering across geometries.
+predictions:
+- id: F1
+  statement: The amplitude of the ponderomotive force could constrain solar wind turbulence models, including the injection scale.
+  discriminates:
+  - wave_pressure
+  - turbulent_cascade
+  observable: FIP bias versus assumed injection scale
+diagnostics:
+- id: D1
+  quantity: FIP bias of Fe, Mg, Si relative to O
+  result: up to a factor 10 or more in cases A and B; none in C; sensitive to turbulent velocity vT
+  discriminates:
+  - wave_pressure
+  - interchange_reconnection
+  loc:
+    sec: '4'
+    fig: Figs. 5, 6
+    eq: (12)
+    page: 7-8
+  quote_sha256: fee30d65938b66d4676e3ee3cef0801f70e1e8e31966e5064e6c045346f066e4
+- id: D2
+  quantity: inward and outward fluctuation spectra
+  result: slope near -5/3 for outward waves, near -1 for inward waves above the TR
+  discriminates:
+  - turbulent_cascade
+  loc:
+    sec: '3'
+    fig: Fig. 3
+    eq: ''
+    page: '5'
+  quote_sha256: 2ff71bad2ff5b95cf6faabd34a6caeec63c40781a170bdf70b8fe12ae714f3a9
+limitations:
+- by: author
+  statement: 'Approach lacks self-consistency: shell-model heating is much larger in loops than the uniform heating in the MHD run.'
+- by: author
+  statement: Incompressible reduced MHD is not strictly valid in the upper chromosphere and TR; compressible modes, shocks, PDI and a simple chromosphere model are not included.
+- by: author
+  statement: FIP result depends on the choice of turbulent velocity and injection scale.
+- by: extractor
+  statement: Single global MHD configuration (solar minimum dipole); no comparison with measured composition beyond a general reference.
+missing:
+- field: observational test
+  reason: not_stated
+overflow: []

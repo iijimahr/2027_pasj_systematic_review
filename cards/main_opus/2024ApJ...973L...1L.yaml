@@ -1,0 +1,383 @@
+schema_version: '0.2'
+card_id: 2024ApJ...973L...1L
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: steady bipolar active region, closed coronal loops (apex ~20 Mm, length ~66 Mm)
+    parameters: photospheric field >2 kG; no flux emergence; heating = numerical resistive + viscous dissipation
+  quantitative: true
+  hedge: assert
+  statement: Magneto-convection self-consistently heats the active-region corona through resistive and viscous dissipation, and this heating drives periodic chromosphere-corona mass circulation.
+  loc:
+    sec: 2; 3.3; 4
+    fig: 4f, 5
+    eq: ''
+    page: 2, 6, 9
+  quote_sha256: 3dca693cf073d76be9931d7fac77365714d3721cd4423e4fe7cdcec27016f986
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  - from: thermal_energy@corona
+    arrow: thermal_instability
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: two coronal loops in the active region
+    parameters: periods 2.94 h and 3.72 h; loop-averaged density 10^9.2-10^9.5 cm^-3
+  quantitative: true
+  hedge: assert
+  statement: Periodic coronal rain and in-phase EUV intensity pulsations are manifestations of evaporation-condensation cycles of loops in thermal non-equilibrium; the two observed periods come from two different loops.
+  loc:
+    sec: '3.2'
+    fig: 3, 4d
+    eq: 1, 2
+    page: 4-6
+  quote_sha256: fe9ac4ef75ba3d7cb8fbda20a53046ced9d463be0379e880e2af71b87e733332
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: single coronal loop (loop 1)
+    parameters: loop-averaged Q_H 10^-3.2 to 10^-2.2 erg/cm^3/s; apex/footpoint ratio ~10^-3.5 (10^-4.5 to 10^-2.5); footpoint asymmetry -1/3 to ~10
+  quantitative: true
+  hedge: assert
+  statement: The self-consistent heating rate along a loop is highly stratified (concentrated near footpoints, peak per-particle heating in the transition region), varies by an order of magnitude over hours with minute-level bursts, and is strongly and variably asymmetric between footpoints.
+  loc:
+    sec: 3.3; 4
+    fig: '5'
+    eq: ''
+    page: 7-9
+  quote_sha256: 23cf5cb055663a45995e0c41a7f23a5a65a90f165e0cf1816466f19d70cda1ad
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: active region vs quiet-Sun models
+    parameters: field >2 kG vs quiet Sun
+  quantitative: false
+  hedge: suggest
+  statement: Bursty heating along loops may be common to convection-driven heating; the active region keeps higher heating flux and stronger stratification than quiet-Sun models, so periodic (not one-off) rain is more likely in active regions.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 53bdb5c67d9ad87b2ba31a4b035825c23f33dea2a08483bfccfa6e2c267e9cd8
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loop 1
+    parameters: long-term energy evolution
+  quantitative: false
+  hedge: suggest
+  statement: The sum of heating and radiative cooling follows nearly the same evolution as the total energy change, so heating and cooling alone roughly describe the long-term loop energetics.
+  loc:
+    sec: '3.2'
+    fig: 4d, 4e
+    eq: '2'
+    page: '6'
+  quote_sha256: 5318adf666a3edf9a226a79c1498f4093472cc9c36053b33c70197910e56caf2
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D radiative MHD simulation of a bipolar active region from 7.4 Mm below the photosphere to ~41-49 Mm, refined to 96x96x32 km grid; heating is the sum of numerical viscous and resistive dissipation; optically thin losses plus grey radiative transfer for T<2e4 K.
+  uncertainty: mesh refinement caused transient oscillations for ~0.5 h before a new equilibrium
+  loc:
+    sec: 2; 3.1; App. A
+    fig: 1, A1
+    eq: ''
+    page: 2-3
+  quote_sha256: 943cdb29595ed4c6924ce4850ca1cacc5d0a95c419f0728aaade993296e0e165
+- id: E2
+  kind: simulation
+  statement: 'Coronal rain forms with a multi-thermal structure: ~1e5 K envelope, ~7 Mm body at <=3e4 K, and dense cores <1e4 K (some <8000 K); synthetic H-alpha rain-head width ~517 km; adjacent clumps fall together within ~5 Mm (showers).'
+  uncertainty: H-alpha synthesis uses constant source function and RADYN-based level populations
+  loc:
+    sec: 3.1; App. B
+    fig: '2'
+    eq: B1, B2
+    page: '3'
+  quote_sha256: 05808722fa42ece4b51c9a07fcd470935139e13d229a60095ed4313c7384f592
+- id: E3
+  kind: simulation
+  statement: Synthetic EUV light curves show five 171 A peaks each followed by 131 A and 304 A peaks (cooling ~0.9 -> 0.5 -> 0.09 MK); peaks group into two loops with average periods 2.94 h and 3.72 h.
+  uncertainty: only 2-3 cycles per loop over ~10 h; t3 cooling signature weak
+  loc:
+    sec: 3.2; App. C
+    fig: '3'
+    eq: ''
+    page: 4-6, 10
+  quote_sha256: cca2adaf3b5e9101408605bddbb1761980fb6f66fd3e4d6f7e00e26a6638ea6f
+- id: E4
+  kind: simulation
+  statement: Along loop 1 (91 field lines, 3x6 Mm2 apex cross section), internal energy cycles down-up-down in phase with the 304 A light curve; rain forms at the end of each cooling phase; the thermal instability criterion marks rain-forming sites.
+  uncertainty: 1D loop treatment neglects perpendicular expansion; dQ_H/dT set to zero in criterion
+  loc:
+    sec: '3.2'
+    fig: '4'
+    eq: 1, 2
+    page: '6'
+  quote_sha256: 0408040a87791d12000cfdd935d307129566dda9f5157d6e81ef0d81f5294e4a
+- id: E5
+  kind: simulation
+  statement: Time-averaged heating rate falls from ~1 to 1e-4 erg/cm^3/s from loop base to apex, faster in chromosphere/low corona; per-particle heating peaks in the transition region (1.41e-11 erg/s positive side, 1.98e-12 negative side).
+  uncertainty: not stated
+  loc:
+    sec: '3.3'
+    fig: 5a, A2
+    eq: ''
+    page: 6-7
+  quote_sha256: 95adf97af61b03c5244106a063b779f6c10d0b6fbceacd5301af095ee8390c1b
+- id: E6
+  kind: simulation
+  statement: Loop-averaged heating varies ~one order of magnitude (10^-3.2 to 10^-2.2 erg/cm^3/s) over a TNE cycle with minute-scale impulsive events up to ~10x; apex/footpoint ratio ~10^-3.5; footpoint asymmetry from -1/3 to ~10, exceeding the TNE threshold about half of the time.
+  uncertainty: single loop, ~5 h
+  loc:
+    sec: '3.3'
+    fig: 5b-f
+    eq: ''
+    page: 8-9
+  quote_sha256: 64c275d42ca14f22efb266eb84f40f772d41ff0767b99f96ee80891cfb28caea
+premises:
+- id: P1
+  statement: 'Coronal rain results from catastrophic cooling in loops under thermal non-equilibrium: footpoint heating evaporates plasma, weaker apex heating cannot balance radiative loss, and thermal instability forms condensations; quasi-steady heating gives periodic cycles.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 40f80d562074e06a67324019080d3d5f23c4011f677b843384a7a8417f3cd940
+- id: P2
+  statement: Periodic coronal rain and long-period EUV pulsations have been observed, including two periods in one loop system.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 3.2
+    fig: ''
+    eq: ''
+    page: 1, 6
+  quote_sha256: 3d0c98af37e2abcd43371f3643bea91870805845990015e9197b5dd3f5bdbf8b
+- id: P3
+  statement: TNE requires heating stratification (apex/footpoint ~0.1 rule of thumb) and footpoint asymmetry within about -1/3 to 3; asymmetry inhibits TNE.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.3; 4
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 1ff40bb4151b9f285499f3da6c637ed709eaabd6e8795f21cdbc82cd5bec4454
+- id: P4
+  statement: Earlier self-consistent quiet-Sun simulations produced one-off coronal rain; ad hoc heating functions in 1D-3D models are oversimplified relative to episodic coronal heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4
+    fig: ''
+    eq: ''
+    page: 2, 9
+  quote_sha256: a148d4d16df83477051ee39fed9d1f73db3003e46f485173b493894935899d46
+- id: P5
+  statement: Isochoric thermal instability criterion relating perturbation wavenumber, conduction and radiative-loss temperature derivative.
+  source: general
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: '1'
+    page: '6'
+  quote_sha256: f4fa4999ae23b35b1d5ada9260fa67c9dc0b1f27b3e2f84e4d440ba5f54b8160
+- id: P6
+  statement: Flux emergence or sunspot interactions can drive stronger or more impulsive energy release, e.g. persistent reconnection heating above loops an order of magnitude larger.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 4e835137c64121f2e248b577c11f6b4fab967e7bb0417ef76b00d98ed1ffb829
+assumptions:
+- id: A1
+  statement: Heating is entirely numerical resistive plus viscous dissipation, with no explicit heating function.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 7fabf8feb78c23b5734fb92ec51e39f28c5bbb3ecc8fd6b202d4f10d2cd57bc6
+- id: A2
+  statement: The loop is treated in 1D along averaged field lines, neglecting perpendicular expansion/compression, as a rigid structure in a steady active region.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: '2'
+    page: '6'
+  quote_sha256: 07c84f578bf5a9e2acb79857309d63d1cff2255a8ef1eb24fb630c9d991a5669
+- id: A3
+  statement: In the instability criterion the heating derivative with temperature is set to zero; perturbation scale ~15 Mm.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: '1'
+    page: '6'
+  quote_sha256: d6b945b9766cf7d7125ebc5471e1deb6d624995b6c27316fcd70167f5895afc1
+- id: A4
+  statement: Loop footpoint defined as first point with density below 1e-12 g/cm^3.
+  loc:
+    sec: '3.3'
+    fig: '5'
+    eq: ''
+    page: 7-8
+  quote_sha256: 4ccd5bf9584a71faafd2787d46c943c1265b9506f3d9654b4af5feea197d95cc
+- id: A5
+  statement: Steady bipolar active region from an earlier setup with asymmetric sunspots, no flux emergence; mesh refined from a dynamic-equilibrium snapshot.
+  loc:
+    sec: 2; 4
+    fig: 1c
+    eq: ''
+    page: 2, 9
+  quote_sha256: ae610b943eb6750a4074bf03eb79c1d6d536c099faa2bb5b5cf5de44fcb02905
+reasoning:
+- from:
+  - E1
+  - A1
+  - A5
+  to: C1
+  note: Heating arises only from dissipation of convection-driven magnetic and kinetic energy, and sustains the loop cycles.
+- from:
+  - E3
+  - E4
+  - P1
+  - P2
+  - P5
+  - A2
+  - A3
+  to: C2
+  note: Internal energy cycles in phase with EUV light curves; rain forms at TI-unstable sites at end of cooling; two loops give two periods.
+- from:
+  - E5
+  - E6
+  - A4
+  - P3
+  to: C3
+  note: Loop-resolved Q_H profiles and time series quantify stratification, variability and asymmetry.
+- from:
+  - E6
+  - P3
+  - P4
+  - P6
+  to: C4
+  note: Higher heating flux and stratification tolerate asymmetry, giving periodic vs one-off rain.
+- from:
+  - E4
+  - A2
+  to: C5
+  note: Q_H + Q_L evolves like the total energy change term.
+predictions:
+- id: F1
+  statement: Periodic coronal rain should be more common in active regions than in quiet Sun, because higher heating flux and stratification tolerate footpoint asymmetry.
+  discriminates:
+  - thermal_instability
+  observable: occurrence of periodic vs one-off rain by region type
+- id: F2
+  statement: Ad hoc heating functions should be temporally bursty and piecewise-declining in space rather than static exponential profiles.
+  discriminates:
+  - ohmic_dissipation
+  observable: fit of loop models to observed rain/EUV periodicity
+diagnostics:
+- id: D1
+  quantity: EUV multi-channel light-curve time lags (171 -> 131 -> 304 A)
+  result: successive peaks indicating cooling ~0.9 -> 0.09 MK
+  discriminates:
+  - thermal_instability
+  loc:
+    sec: '3.2'
+    fig: 3d
+    eq: ''
+    page: '4'
+  quote_sha256: a983507b9ca24d904f6782398e5fb4eb5544388cb2a2eaf7f5bb48433c98e981
+- id: D2
+  quantity: pulsation period of EUV intensity / rain recurrence
+  result: 2.94 h and 3.72 h from two loops
+  discriminates:
+  - thermal_instability
+  loc:
+    sec: '3.2'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: 1cd8df6db9dce3516bb3eb2f02aa6c052b6327a7c6733393a902ea44e6f0812a
+- id: D3
+  quantity: rain multi-thermal structure and width (synthetic H-alpha)
+  result: envelope ~1e5 K, cores <1e4 K, width ~517 km
+  discriminates:
+  - thermal_instability
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '3'
+  quote_sha256: 416014d654c0907a764b8fbc6d3dcc8de856211d948bcb92848be48cc7fa9774
+limitations:
+- by: author
+  statement: Steady bipolar region without flux emergence or sunspot interaction; such drivers may give stronger or more impulsive heating.
+- by: author
+  statement: 1D loop energy analysis neglects perpendicular expansion.
+- by: extractor
+  statement: Heating is numerical dissipation dependent on grid resolution; which physical mechanism (waves vs braiding/reconnection) dominates is not separated.
+- by: extractor
+  statement: Only a few cycles per loop over ~10 h simulated; periods rest on 2-3 intervals.
+missing:
+- field: observational data (synthetic only)
+  reason: not_stated
+- field: energy flux into corona (Poynting flux)
+  reason: not_stated
+overflow: []

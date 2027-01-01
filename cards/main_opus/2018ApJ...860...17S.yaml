@@ -1,0 +1,531 @@
+schema_version: '0.2'
+card_id: 2018ApJ...860...17S
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open flux tube, fast-wind setting, coronal base to 1 au
+    parameters: monochromatic injection f0 >~ 1e-3 Hz; vrms,0 = 32 km/s
+  quantitative: true
+  hedge: assert
+  statement: High-frequency Alfven waves (f0 >~ 1e-3 Hz) are subject to parametric decay instability, generating large density fluctuations and backward Alfven waves.
+  loc:
+    sec: Abstract; 3.1; 5
+    fig: 1, 4
+    eq: ''
+    page: 1, 5, 11
+  quote_sha256: 3cf0b4540f9618be38eb133166b213624d83331eb99b5723df5c251dea9d564b
+- id: C2
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: slow_wave@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: accelerating, expanding solar wind
+    parameters: low frequency f0 <~ 1e-4 Hz
+  quantitative: true
+  hedge: assert
+  statement: For low-frequency Alfven waves the effective PDI growth rate becomes negative everywhere because wind acceleration and (dominantly) expansion damp the density fluctuation.
+  loc:
+    sec: 3.3; Abstract
+    fig: '3'
+    eq: '35'
+    page: '7'
+  quote_sha256: 14b856400ad9a8d7192d3642f8da238c9332e95058c14d7cb017b28987c37c14
+- id: C3
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: slow_wave@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: corona to 1 au
+    parameters: medium frequency f0 ~ 1e-3.5 Hz
+  quantitative: true
+  hedge: possible
+  statement: Medium-frequency waves have a positive effective growth rate but show no PDI signature up to 1 au, possibly because background inhomogeneity suppresses growth or growth time is comparable to travel time.
+  loc:
+    sec: 3.4; 5
+    fig: 4, 5
+    eq: '40'
+    page: 8-9, 11
+  quote_sha256: 171a05dd11672695811c2d618400f6005018da6b754f8cfb9ce98f4b546386d1
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: sub-Alfvenic corona
+    parameters: low frequency f0 <~ 1e-4 Hz
+  quantitative: true
+  hedge: assert
+  statement: Low-frequency Alfven waves reflect efficiently and dissipate through reflection-driven turbulence, heating the corona.
+  loc:
+    sec: 3.1; 5
+    fig: 1, 2
+    eq: 12-13
+    page: 5, 11
+  quote_sha256: 077dc95085b4a3abfa0f2941a05431d72a40be094c8193d089ef55614ae4be94
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: sub-Alfvenic corona
+    parameters: high frequency f0 >~ 1e-3 Hz
+  quantitative: true
+  hedge: assert
+  statement: When PDI occurs in the sub-Alfvenic corona, the coronal plasma is heated by the shocks and turbulence driven by PDI.
+  loc:
+    sec: '3.1'
+    fig: '1'
+    eq: ''
+    page: '5'
+  quote_sha256: de716076c428c590d993f5477a2c402c6fcb5f1dfb33c294182689ac8d416538
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: open flux tube, Br/fexp = 1 G
+    parameters: f0 scanned; fixed injected energy flux
+  quantitative: true
+  hedge: assert
+  statement: 'Wind properties depend non-monotonically on frequency: high and low f0 give hot, dense, slow wind; medium f0 gives a cooler corona and fast, low-density wind.'
+  loc:
+    sec: 3.1; 5
+    fig: '2'
+    eq: ''
+    page: 5, 11
+  quote_sha256: a7ef5858eab29454b0da04d678a0dad14ab71806b86bd87f0aa63a016589d25d
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: corona and solar wind
+    parameters: f0 ~ 1e-3.5 Hz
+  quantitative: true
+  hedge: suggest
+  statement: 'The corona and wind act as a frequency filter: medium-frequency waves undergo neither PDI nor strong reflection and propagate most efficiently, possibly explaining dominant hour-scale waves in the wind.'
+  loc:
+    sec: 3.1; 5
+    fig: '2'
+    eq: ''
+    page: 5, 11-12
+  quote_sha256: 07a3a5e234fc87b87f2f011cf17fe02c7e24bf2f0d8ff96f576abfb5971f5102
+- id: C8
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: slow_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: r ~ 2-10 Rsun peak to 1 au
+    parameters: broadband 1/f injection, fmin = 1e-3..1e-5 Hz, fmax = 1e-2 Hz
+  quantitative: true
+  hedge: assert
+  statement: The observed radial profile of density fluctuation, peaked near 5-10 Rsun, is explained by PDI of high-frequency (1e-3 to 1e-2 Hz) Alfven waves.
+  loc:
+    sec: '4.2'
+    fig: '7'
+    eq: '42'
+    page: 9-11
+  quote_sha256: f45856c56a9497c6a33e42bbc35c03c29fb1a5621b0633dd2fbd63906acfd56a
+- id: C9
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_reflection
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3b
+    - '4'
+    region: heliosphere to 1 au
+    parameters: low-frequency (~1e-5 Hz) components
+  quantitative: true
+  hedge: assert
+  statement: The observed radial cross-helicity evolution is governed by linear reflection of low-frequency components; strong PDI (fmin = 1e-3 Hz) transfers too much energy to sunward waves.
+  loc:
+    sec: '4.3'
+    fig: '8'
+    eq: ''
+    page: '11'
+  quote_sha256: 7750e8f0bbe63bf3c66e78914c2fa69a0bb0f888fe62c2964294aae23e014d54
+evidence:
+- id: E1
+  kind: simulation
+  statement: '1D MHD runs from coronal base to 1 au with fixed injected energy flux: f0 = 1e-2.5 Hz shows large density fluctuation and z+/z- < 1 beyond 50 Rsun; f0 <~ 1e-3.5 Hz has z+/z- >> 1; coronal temperature lowest at f0 = 1e-3.5 Hz.'
+  uncertainty: Snapshots of quasi-steady states; three frequencies shown.
+  loc:
+    sec: '3.1'
+    fig: '1'
+    eq: ''
+    page: '5'
+  quote_sha256: a1e4e67dec60d4816a7924e3468a21b7261e176417dd973e00d34a065b1109bb
+- id: E2
+  kind: simulation
+  statement: Wind speed at 1 au, maximum temperature, mass-loss rate and sonic point versus f0 are non-monotonic; wind speed decreases with f0 in the high-frequency range.
+  uncertainty: Time-averaged over 1e5 s.
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: 5-6
+  quote_sha256: 07ebe59520e99d0a1a58e75b2c22f4fbf68161769a4d0fb7f64fc2826ad81ba6
+- id: E3
+  kind: analysis
+  statement: 'Linear analysis of damping by wind acceleration and expansion applied to simulated background: expansion dominates acceleration; effective growth rate is negative everywhere for f0 = 1e-4 Hz; ratio of damping to growth increases at lower f0.'
+  uncertainty: Linear theory with acoustic-slow-mode approximation; Doppler-shifted intrinsic frequency.
+  loc:
+    sec: 3.2-3.3
+    fig: '3'
+    eq: 32-37
+    page: 6-7
+  quote_sha256: 0c51ae13db649c8749035cbf2844e5a91bc52c30e7fcd63dd81db5b96ca34672
+- id: E4
+  kind: simulation
+  statement: Maximum fractional density fluctuation exceeds 0.1 and normalized cross-helicity at 1 au falls below 0.5 for f0 > 1e-3 Hz; onset threshold lies between 1e-3.5 and 1e-3 Hz.
+  uncertainty: Frequency scan on discrete grid of f0.
+  loc:
+    sec: '3.4'
+    fig: '4'
+    eq: 38-39
+    page: '8'
+  quote_sha256: bdfbc08bf308dbf7d394e449362748361314b4bb5e1bf83eefb53f3be49c05e2
+- id: E5
+  kind: analysis
+  statement: Ratio of beta scale length to PDI propagation length is at most about unity for f0 = 1e-3.5 Hz; box-averaged effective growth rate ~5e-5 Hz gives growth time ~2e4 s, comparable to travel time to 1 au (~2e5 s).
+  uncertainty: Order-of-magnitude timescale argument.
+  loc:
+    sec: '3.4'
+    fig: '5'
+    eq: '40'
+    page: '9'
+  quote_sha256: f2fbe088452536e408dc66abec37c68d06bf37140e61aa14022333c6050c6328
+- id: E6
+  kind: simulation
+  statement: Broadband 1/f injection runs (fmin = 1e-3, 1e-4, 1e-5 Hz) compared with observed density, temperature and outflow speed profiles.
+  uncertainty: Observed electron density converted assuming rho = mp ne.
+  loc:
+    sec: '4.1'
+    fig: '6'
+    eq: '41'
+    page: 9-10
+  quote_sha256: ccc727efdd3450bbb9645f784f24122925ffd74a5f40d696fc69752375dce46f
+- id: E7
+  kind: simulation
+  statement: Simulated fractional density fluctuation for all three broadband cases reproduces the overall observed radial profile peaked at ~5-10 Rsun (radio sounding, in situ).
+  uncertainty: Fluctuation defined as components above fth = 1e-3 Hz (arbitrary choice; trend said independent of fth).
+  loc:
+    sec: '4.2'
+    fig: '7'
+    eq: 42-44
+    page: 9-11
+  quote_sha256: e555ae59ca36302c9d232d457dcb734cf1eaf95545136c1cd73dde9c5def55f4
+- id: E8
+  kind: simulation
+  statement: Outward Elsasser amplitude matches observed heliospheric trend for fmin = 1e-4 and 1e-5 Hz but is much smaller than observed for fmin = 1e-3 Hz; sunward amplitude approaches observation as fmin decreases.
+  uncertainty: Comparison to observational trend lines.
+  loc:
+    sec: '4.3'
+    fig: '8'
+    eq: ''
+    page: '11'
+  quote_sha256: 4d23c117cca47caecdd7e0845cd302a7db3332c3f2d682718c253936d55846ca
+premises:
+- id: P1
+  statement: In low-beta plasma an Alfven wave decays by PDI into a forward acoustic wave and a backward Alfven wave, with growth rate depending on amplitude and beta.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: 1, 3
+    page: '2'
+  quote_sha256: ab1659b4af35e9d1f8de3c946318c7257208c3e9c2c59232bcdd56cb76c12c91
+- id: P2
+  statement: Solar wind acceleration and expansion reduce the PDI growth rate (from local co-moving box studies).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 3b2fdeafd899004eb163eee7d550808a4fdfeba9445574903bfd177a18ce1e67
+- id: P3
+  statement: Without PDI, relative density fluctuation stays below about 0.1, so larger values indicate PDI.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 042f405a6ba92c22fc8de2c59169a499e5f29df5c00bd5a8d0124a9593ee95b2
+- id: P4
+  statement: Lower-frequency Alfven waves reflect more efficiently, and reflection sustains Alfven-wave turbulence that heats the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 3.1; 3.4
+    fig: ''
+    eq: ''
+    page: 1, 5, 8
+  quote_sha256: 9e90b062d8197ddbd5f77c311ece9ad43284d6127635079d424354ee1100afe4
+- id: P5
+  statement: PDI generates backscattered Alfven waves and enhances turbulent heating rate per unit mass by about an order of magnitude over reduced-MHD values.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: c0afa6296a41b569ef8536fecb58dabda4ae979fba7d06cf397359dd832ed209
+- id: P6
+  statement: The ratio of base field strength to expansion factor controls asymptotic wind speed; the chosen value corresponds to about 650 km/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: db0dff9c2dbfe2078b38ccd946b1bff51c1a6d5f377b469028fe6e31c7446bd6
+- id: P7
+  statement: A lower-temperature corona yields lower wind density and faster wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: a6b469d877f6732c735600a1edbd315b385afbb233cf211dc5b8c18ddedb480c
+assumptions:
+- id: A1
+  statement: One-dimensional MHD along a curved field line, fully ionized hydrogen, from 1.014 Rsun to 1 au; phase mixing and refraction excluded.
+  loc:
+    sec: 2.1; 5
+    fig: ''
+    eq: 4-10
+    page: 3, 12
+  quote_sha256: cc2adf5ba6fd2a301cb277d9abc10ea4a129fc7d38a089c5dd5bbdd2f871d6b8
+- id: A2
+  statement: Turbulent dissipation by a phenomenological one-point closure with cd = 0.1 and correlation length proportional to flux-tube radius, 1 Mm at the base.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: 12-16
+    page: '3'
+  quote_sha256: 36be12c1c3acf71a45a9764cf6eca3c313981caf57ea571ad6b5f984fa85064c
+- id: A3
+  statement: Radiative cooling ignored; base temperature fixed at 4e5 K, density and field fixed.
+  loc:
+    sec: 2.1-2.2
+    fig: ''
+    eq: '21'
+    page: '4'
+  quote_sha256: 5ad8039650fabaf8290e80c91649fc3cc594d80463b70d9e32c53aa08d42142b
+- id: A4
+  statement: Injected transverse velocity amplitude fixed at 32 km/s, energy flux 8.4e5 erg cm^-2 s^-1, larger than required for the wind.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: 23-24
+    page: '4'
+  quote_sha256: 54979511d74adb0583c76363c0e1e90d3b420b11994f1c99422f1617115c2d61
+- id: A5
+  statement: Compressive fluctuations are treated as upward acoustic-like slow mode in low beta when deriving damping rates.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: '28'
+    page: '6'
+  quote_sha256: aff1206b48a4ca72aee9031f07d06f2fbf25105b75e5e61d8bede2573b0d2558
+- id: A6
+  statement: Conduction blends Spitzer-Harm and free-streaming flux with alpha = 2; flux-tube expansion factor 10 near 1.3 Rsun.
+  loc:
+    sec: 2.1; 5
+    fig: ''
+    eq: 11, 18-20
+    page: 3-4, 12
+  quote_sha256: 67f961ae700a6edec0f625d5a150f9386ac0bf48ddae81e87eee2fbddcb3d40a
+reasoning:
+- from:
+  - E1
+  - E4
+  - P1
+  - P3
+  to: C1
+  note: Density fluctuation above 0.1 and reduced cross-helicity are taken as PDI signatures appearing only above ~1e-3 Hz.
+- from:
+  - E3
+  - P2
+  - A5
+  to: C2
+  note: Linear damping by acceleration and expansion exceeds the Goldstein-Derby growth at low f0.
+- from:
+  - E4
+  - E5
+  to: C3
+  note: Positive growth but no signature; inhomogeneity scale and growth-time arguments offered as possible reasons.
+- from:
+  - E1
+  - E2
+  - P4
+  to: C4
+  note: High coronal temperature at low f0 attributed to reflection-driven turbulent heating.
+- from:
+  - E1
+  - P5
+  to: C5
+  note: High coronal temperature at high f0 attributed to PDI-driven shocks and turbulence.
+- from:
+  - E2
+  - P7
+  - C4
+  - C5
+  to: C6
+  note: Heating differences by frequency map to wind density and speed.
+- from:
+  - E2
+  - C2
+  - C3
+  - C4
+  to: C7
+  note: Medium frequency escapes both PDI and reflection, hence least dissipative.
+- from:
+  - E6
+  - E7
+  - E3
+  to: C8
+  note: Peak of simulated density fluctuation coincides with peak of effective growth rate for 1e-3 to 1e-2 Hz.
+- from:
+  - E8
+  - E4
+  to: C9
+  note: Cross-helicity matches observations only when high-frequency (PDI-prone) power is reduced.
+predictions:
+- id: F1
+  statement: Smaller injected wave amplitude lowers coronal temperature and beta, so larger density fluctuations from more active PDI are expected.
+  discriminates:
+  - parametric_decay_instability
+  observable: density fluctuation vs wave amplitude / coronal temperature
+- id: F2
+  statement: Density variation is expected to be larger where magnetic field is stronger and plasma beta lower.
+  discriminates:
+  - parametric_decay_instability
+  observable: density fluctuation vs field strength
+- id: F3
+  statement: Frequency filtering implies dominance of hour-scale Alfven waves in the wind.
+  discriminates:
+  - parametric_decay_instability
+  - wave_reflection
+  observable: Alfven-wave frequency spectrum in solar wind
+diagnostics:
+- id: D1
+  quantity: fractional density fluctuation
+  result: exceeds 0.1 for f0 > 1e-3 Hz; broadband runs reproduce observed radial profile peaked at 5-10 Rsun
+  discriminates:
+  - parametric_decay_instability
+  loc:
+    sec: 3.4; 4.2
+    fig: 4, 7
+    eq: 38, 42
+    page: 8-11
+  quote_sha256: e54a42e3a2b5f80dad6140650484be8d25c177c91fba7e3d42b1178c62839b70
+- id: D2
+  quantity: normalized cross-helicity (Alfvenicity) at 1 au and radial Elsasser profiles
+  result: below 0.5 for f0 > 1e-3 Hz; observed trend matches low-frequency linear reflection
+  discriminates:
+  - parametric_decay_instability
+  - wave_reflection
+  loc:
+    sec: 3.4; 4.3
+    fig: 4, 8
+    eq: '39'
+    page: 8, 11
+  quote_sha256: a275480364f85d91d2cc88cd23bdd1c5b5cc7dd6879bea64e1bcb2eafcd73514
+limitations:
+- by: author
+  statement: Turbulence treated by a simple one-point closure; correlation-length scaling may underestimate it and should differ for z+ and z-.
+- by: author
+  statement: 1D modeling ignores phase mixing and lower-atmosphere refraction; PDI onset is slower in 3D than in 1D, so quantitative results may change.
+- by: author
+  statement: Free-streaming conduction coefficient is uncertain (alpha = 2 chosen), though findings are expected to be insensitive.
+- by: author
+  statement: Only frequency dependence explored; PDI also depends on beta and amplitude.
+- by: extractor
+  statement: Domain starts at the coronal base with fixed base temperature; chromosphere and transition region are not modeled; single fast-wind flux tube.
+- by: extractor
+  statement: Broadband density-fluctuation definition uses an arbitrary threshold frequency.
+missing: []
+overflow: []

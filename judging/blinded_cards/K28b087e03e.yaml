@@ -1,0 +1,222 @@
+blind_id: K28b087e03e
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@subsurface
+    arrow: wave_excitation
+    to: alfven_wave@subsurface
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: solar interior below the convection zone, large-scale poloidal field
+    parameters: fundamental radial pulsation period ~1 h; Alfven waves at half the pulsation frequency
+  quantitative: true
+  hedge: assert
+  statement: The fundamental radial pulsation of the Sun periodically modulates density and field, hence the Alfven speed, and parametrically amplifies torsional Alfven waves exponentially at half the pulsation frequency.
+- id: C2
+  process:
+  - from: p_mode_oscillation@subsurface
+    arrow: wave_excitation
+    to: alfven_wave@subsurface
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: solar interior
+    parameters: T_A = 2 T_0 ~ 2 h, resonant range 1.5-3 h; wavelength ~7000 km for c_s/v_A = 100
+  quantitative: true
+  hedge: assert
+  statement: The resonantly amplified Alfven waves have a period of about 2 hours, spread over roughly 1.5-3 hours depending on pulsation amplitude, with interior wavelength of order 7000 km.
+- id: C3
+  process:
+  - from: alfven_wave@subsurface
+    arrow: upward_propagation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    - 3b
+    - '4'
+    region: sunspot latitudes and polar regions with dominant large-scale (dipole) field; fast wind at high latitudes
+    parameters: periods of several hours
+  quantitative: false
+  hedge: suggest
+  statement: The amplified waves can propagate along large-scale field lines through the convection zone into the atmosphere and solar wind, explaining the observed outward long-period Alfven waves in the polar fast wind.
+- id: C4
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: photosphere/chromosphere to corona
+    parameters: photospheric amplitude ~0.1 km/s, chromospheric ~0.25 km/s; density ratio 1e8
+  quantitative: true
+  hedge: suggest
+  statement: If observed long-period photospheric/chromospheric oscillations reach the corona with constant energy density, their velocity grows to ~1000 km/s, making them intrinsically nonlinear, consistent with nonlinear solar-wind Alfven waves.
+- id: C5
+  process:
+  - from: p_mode_oscillation@subsurface
+    arrow: wave_excitation
+    to: alfven_wave@subsurface
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: solar interior (base of convection zone)
+    parameters: interior/photosphere density ratio ~1e7
+  quantitative: false
+  hedge: possible
+  statement: Because the fundamental pulsation stores a huge energy and interior density is ~1e7 times photospheric, even a low-amplitude pulsation can supply the observed Alfven wave energy.
+evidence:
+- id: E1
+  kind: theory
+  statement: Linearised ideal MHD in cylindrical geometry with radial pulsation reduces the torsional Alfven wave equation to a Mathieu equation whose main resonance (omega_A ~ omega_n/2) grows exponentially, with growth rate set by pulsation amplitude and eigenfunction.
+  uncertainty: Analytic, initial phase only (back reaction ignored); resonant width depends on pulsation amplitude.
+- id: E2
+  kind: simulation
+  statement: Numerical integration of the nonlinear equations for spatial Fourier harmonics (constant eigenfunction) shows exponential growth of b_phi and u_phi with twice the pulsation period, reaching ~0.1-0.2 of B0 and vA within ~100 pulsation time units.
+  uncertainty: 'Simplified: F taken constant; pulsation amplitude held fixed; no specific solar profile.'
+- id: E3
+  kind: analysis
+  statement: 'Order-of-magnitude estimate: constant wave energy density rho u^2 with 1e8 density drop from photosphere to corona raises velocity amplitude from ~0.1-0.25 km/s to ~1000 km/s.'
+  uncertainty: Order-of-magnitude; assumes no dissipation or reflection.
+- id: E4
+  kind: analysis
+  statement: Interior Alfven wavelength estimated as lambda/R ~ vA/cs, giving ~7000 km for cs/vA = 100.
+  uncertainty: Depends on assumed cs/vA.
+premises:
+- id: P1
+  statement: In-situ observations over the solar poles show outward-propagating Alfven waves with periods of several hours.
+  source: external
+- id: P2
+  statement: Low-frequency, predominantly transverse oscillations (~1.75-2 h) are observed in the photosphere, chromosphere and prominences, increasing toward the limb.
+  source: external
+- id: P3
+  statement: Periodic variation of the Alfven speed by compressible (sound or fast) waves amplifies Alfven waves with twice the compressible wave period (swing wave-wave interaction).
+  source: external
+- id: P4
+  statement: The solar fundamental radial mode has a period of ~1 hour; it is not clearly observed, possibly because of the acoustic cutoff (~210 s) in the photosphere/chromosphere.
+  source: external
+- id: P5
+  statement: Solar-wind Alfven waves are nonlinear, with dV/V ~ dB/B ~ 1.
+  source: external
+assumptions:
+- id: A1
+  statement: Ideal MHD (zero viscosity, infinite conductivity), neglecting convection, alpha-effect and rotation; coupling occurs below the convection zone.
+- id: A2
+  statement: Cylindrical, axisymmetric geometry with a uniform weak poloidal field along z that does not affect the pulsation; z-motion of the pulsation neglected.
+- id: A3
+  statement: Pulsation energy far exceeds Alfven wave energy, so back reaction is ignored and pulsation amplitude stays constant.
+- id: A4
+  statement: Oscillations treated in narrow cylindrical shells with locally homogeneous background density and field.
+- id: A5
+  statement: Large-scale fields in sunspots and between large convective cells can guide the waves through the convection zone.
+reasoning:
+- from:
+  - P3
+  - P4
+  - A1
+  - A2
+  - A3
+  - A4
+  - E1
+  - E2
+  to: C1
+  note: Pulsation-modulated Alfven speed turns the wave equation into a Mathieu equation; its main parametric resonance gives exponential growth at half the pulsation frequency, confirmed numerically.
+- from:
+  - E1
+  - P4
+  to: C2
+  note: Resonance condition omega_A = omega_n/2 with T0 ~ 1 h gives T_A ~ 2 h; resonant width gives 1.5-3 h; dispersion gives wavelength.
+- from:
+  - C1
+  - C2
+  - A5
+  - P1
+  - P2
+  to: C3
+  note: Matching periods of generated waves with observed photospheric/chromospheric and polar solar-wind long-period transverse oscillations, plus field guiding, suggests the interior origin.
+- from:
+  - E3
+  - P2
+  - P5
+  to: C4
+  note: Energy-density conservation with density drop yields nonlinear amplitudes consistent with solar-wind observations.
+- from:
+  - A3
+  - P4
+  to: C5
+  note: Large pulsation energy and high interior density imply low amplitude suffices; energy drain may also explain weak surface pulsation.
+predictions:
+- id: F1
+  statement: Long-period (~2 h) Alfven waves of interior origin should be observable mainly at sunspot latitudes and in polar regions where the dipole field dominates.
+  discriminates:
+  - wave_excitation
+  - upward_propagation
+  observable: latitude distribution of hour-scale transverse oscillations in photosphere/chromosphere
+- id: F2
+  statement: Interior-generated Alfven waves should have periods within ~1.5-3 h (main resonance at twice the ~1 h fundamental period), lengthening in wavelength toward the corona.
+  discriminates:
+  - wave_excitation
+  observable: period spectrum of transverse oscillations and solar-wind Alfven waves
+- id: F3
+  statement: g-modes, if present, could amplify longer-period Alfven waves, so their existence could be revealed through Alfven oscillations in the atmosphere and solar wind.
+  discriminates:
+  - wave_excitation
+  observable: longer-period Alfven oscillations in photosphere/chromosphere and solar wind
+diagnostics:
+- id: D1
+  quantity: oscillation period
+  result: observed ~1.75-2 h chromospheric/photospheric transverse oscillations match predicted 2 h period
+  discriminates:
+  - wave_excitation
+- id: D2
+  quantity: oscillation polarization (center-to-limb amplitude)
+  result: amplitude grows toward the limb, i.e. tangential rather than radial, interpreted as Alfven waves
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Many simplifications (cylindrical instead of spherical symmetry, homogeneous quantities); realistic profiles require extensive numerical simulation.
+- by: author
+  statement: Convection zone effects are ignored; stochastic small-scale fields may hinder propagation, and convective motions may destroy the resonance.
+- by: author
+  statement: No clear observational evidence of the solar fundamental pulsation exists.
+- by: author
+  statement: Coupling with g-modes is not treated.
+- by: extractor
+  statement: Propagation through the convection zone, photospheric/TR reflection and dissipation are not computed; the link to solar-wind waves is argued by period matching and energy estimates only.
+- by: extractor
+  statement: No heating or acceleration by these waves is quantified.
+missing:
+- field: predictions (quantitative falsification thresholds)
+  reason: not_stated
+overflow: []

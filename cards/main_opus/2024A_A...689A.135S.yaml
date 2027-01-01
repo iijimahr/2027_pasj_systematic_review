@@ -1,0 +1,400 @@
+schema_version: '0.2'
+card_id: 2024A&A...689A.135S
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: stratified loop-like flux tube, plage/open-field-like footpoint
+    parameters: photospheric acoustic-gravity driver, period 370 s, B 273 G on axis
+  quantitative: true
+  hedge: assert
+  statement: Photospheric p-mode-like driving produces slow waves (via mode conversion at the equipartition layer) that steepen into shocks below the transition region; the shocks lift the transition region, forming spicules (rebound shock model).
+  loc:
+    sec: 3.1; 4
+    fig: 2, 3, 4, 5
+    eq: ''
+    page: 3-4, 7
+  quote_sha256: a1e6c6afd389d96e1007e13561650a188a0951b043e8d31501c4342927a3e661
+- id: C2
+  process:
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: lower corona above spicule-launching region
+    parameters: PD propagation at local sound speed, subsonic Ms ~0.5-0.6
+  quantitative: true
+  hedge: assert
+  statement: Propagating disturbances are launched co-temporally with the rising phase of the transition region and are slow magnetoacoustic waves/pulses propagating at the local sound speed, not high-speed plasma upflows.
+  loc:
+    sec: 3.2; 3.3
+    fig: 6, 7
+    eq: '2'
+    page: 4-6
+  quote_sha256: eb7e8e310dfff2664e20579296c165ebb203deda561396fc3f8677672c419889
+- id: C3
+  process:
+  - from: slow_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: lower corona, quiet Sun energy budget
+    parameters: HD wave energy flux > 200 W m^-2
+  quantitative: true
+  hedge: possible
+  statement: The parallel acoustic energy flux carried by PDs can exceed 200 W m^-2, sufficient to balance quiet-Sun losses, so PDs may partly heat the lower corona through compressive viscosity or similar dissipation.
+  loc:
+    sec: '3.3'
+    fig: '7'
+    eq: '2'
+    page: '6'
+  quote_sha256: 0cbd1b33e953d700cc0704d5fa2ad632ce3df085374c4b944229aa9ab4235719
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - '4'
+    region: global solar wind (fast wind context)
+    parameters: spicule filling factor 1.5%, mass flux ~1e12 g s^-1
+  quantitative: true
+  hedge: suggest
+  statement: The mass flux associated with PDs (~1e12 g/s, ~79% of the global solar wind mass loss) indicates PDs likely play an important role in supplying mass and energy to the solar wind.
+  loc:
+    sec: '3.4'
+    fig: '8'
+    eq: '3'
+    page: '6'
+  quote_sha256: 978b0c311defff496b454fb9355eb13dcae177d965b74e21f2e6ede2cb07a1c4
+- id: C5
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: wave_reflection
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: un-driven simulation, field lines rooted in stronger field
+    parameters: no photospheric driver; background non-equilibrium motions <=18 km/s
+  quantitative: false
+  hedge: possible
+  statement: PDs also appear without a photospheric driver, with ~3-min periodicity consistent with a leaky chromospheric acoustic resonator, so PDs may originate from different mechanisms; they are clearer with the driver.
+  loc:
+    sec: 3.2; 4
+    fig: 6, 10
+    eq: ''
+    page: 5, 8
+  quote_sha256: 088c716993745c2ba8a917710bbd047717cca6fc9b32974d110993f914fad703
+evidence:
+- id: E1
+  kind: simulation
+  statement: Parallel Mach number shows shocks below the transition region with maximum Ms = 2.6 in the driven run; PD in corona subsonic (Ms 0.5-0.6); un-driven run maximum Ms = 0.8 (not shocks).
+  uncertainty: single simulation; background not in full equilibrium (velocities up to 18 km/s)
+  loc:
+    sec: '3.1'
+    fig: 2, 3
+    eq: ''
+    page: '2'
+  quote_sha256: 96834c4c5a5c36c88c05ec54df11818b6cc7a73c9acc8f050116d6c233a35986
+- id: E2
+  kind: simulation
+  statement: Transition region (40,000 K contour) lifted by ~6 Mm (z = -26 to -20 Mm) with parabolic trajectory characteristic of type I spicules; PD periodicity matches driver period of 370 s.
+  uncertainty: monochromatic fixed driver, stated as unlikely in nature
+  loc:
+    sec: 3.1; 3.2
+    fig: 4, 5, 6
+    eq: ''
+    page: 3-4
+  quote_sha256: 51f1309bb33cbc8bcf7f2ded5441ece5b19b52e1515a7335e41d4c22ff1ffcf4
+- id: E3
+  kind: simulation
+  statement: Hydrodynamic wave energy flux parallel to the field is emitted into the corona at transition-region minima, propagates at the local sound speed without deceleration, decreases with height, and can exceed 200 W m^-2.
+  uncertainty: decrease with height possibly from thermal conduction; transition region numerical treatment can heavily affect fluxes
+  loc:
+    sec: '3.3'
+    fig: '7'
+    eq: '2'
+    page: 5-6
+  quote_sha256: 55ab843e3736a1fce3981b6c9ac87de4b1ba1d3d0f358ff6d939501666983ed2
+- id: E4
+  kind: analysis
+  statement: Mass flux of PDs estimated with filling factor 1.5% as conservative ~1e12 g/s, i.e. 1.57e-14 Msun/yr, corresponding to 79% of global solar wind mass loss; same order with full or perturbed density.
+  uncertainty: rough estimate using single values; depends on initial shock strength and fluctuates
+  loc:
+    sec: '3.4'
+    fig: '8'
+    eq: '3'
+    page: '6'
+  quote_sha256: b66ba4966e99b4c207d0e3736085ceda8b49c6e1aa7ece57e2681be3a75c57f1
+- id: E5
+  kind: simulation
+  statement: Forward-modelled 171 A running-difference time-distance diagrams show PDs launched co-temporally with transition-region rise, in good agreement with an earlier EUV/UV observation; agreement better when TR height tracked along the field line.
+  uncertainty: line of sight assumed at 0 deg; projection effects not studied
+  loc:
+    sec: '3.5'
+    fig: '9'
+    eq: ''
+    page: '7'
+  quote_sha256: d6d065dea56d2ec478daf441fd0120cd9494512070c8e2ace14989dc7ae285b1
+- id: E6
+  kind: simulation
+  statement: Un-driven run produces PDs along all three field lines at local sound speed, stronger on field line rooted in stronger field, with near three-minute periodicity; forward-modelled signatures faint.
+  uncertainty: driven by background non-equilibrium motions
+  loc:
+    sec: 3.2; 3.5
+    fig: 6, 10
+    eq: ''
+    page: 5, 7
+  quote_sha256: 58f9690c349349bad9aa14460e1074fff86219b3971effa84acd1d18cf8b31cd
+- id: E7
+  kind: simulation
+  statement: Forward-modelled hotter TR lines (O IV, Si IV) agree with TR height in the simulation, while Mg II shows poor agreement.
+  uncertainty: optically thin assumption for chromospheric lines
+  loc:
+    sec: '3.5'
+    fig: '11'
+    eq: ''
+    page: '7'
+  quote_sha256: 2519b9030b605803edee5e9f23f7e1ecebced76052ff8a8185907881ab8656e3
+premises:
+- id: P1
+  statement: Propagating intensity disturbances in coronal loops and plumes have been interpreted as slow magnetoacoustic waves, connected to p-modes by 3-5 min periodicity.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 7ac57879d9575ed923a7c1958e83703c9e51880e717e2b9b6ed0837216d7bd6b
+- id: P2
+  statement: Observed PD launching in EUV coincided with rising phase of spicules in UV observations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 57bc06521060374de8cece5b0715050aa0f022171d67a100cdb38efbe57815c5
+- id: P3
+  statement: 'Rebound shock model of spicule formation: shocks lift the transition region.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: f114b07f7b4f8fa8498b442f3b29ce800744a2b147a99f5ec6933be772c4bf7a
+- id: P4
+  statement: Quiet-Sun energy losses can be balanced by about 200 W m^-2 flux.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 9eb8e5d62b7964cc23a529303f3323d7cf8f02aec640d59a53370c9c56165dc4
+- id: P5
+  statement: The chromosphere-transition region interface may act as a leaky acoustic resonator producing three-minute oscillations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 9d420db4353f2cfadb0eabb60ad9304bbc916a63b74d85ae728630486cfa0688
+- id: P6
+  statement: Global solar wind mass-loss rate used as reference for the PD mass flux fraction.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 79dfceab9744cc72915d9f1133d480efd018869f396bace57bece0c38f194743
+assumptions:
+- id: A1
+  statement: Photospheric driver is a localised Gaussian acoustic-gravity wave perturbation (vertical velocity, pressure, density) mimicking p-modes, period 370 s.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: '2'
+  quote_sha256: f53175f1dcda5602c57adb1145d90f214300c45e221a4b9865081a3283d3e498
+- id: A2
+  statement: Background is a numerically relaxed magnetohydrostatic loop atmosphere, not in full equilibrium; wave quantities isolated by subtracting the un-driven run.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: c3d0148e95c7255d48f2c524878e8b3ae3ad97d503bb7c1059f728e890d79c53
+- id: A3
+  statement: Mass flux uses PD speed equal to coronal sound speed and spicule filling factor 1.5%.
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: '3'
+    page: '6'
+  quote_sha256: f09081ddfb34a485049e622d222e7e4c58e925cc105644cf4ad2978e74c35436
+- id: A4
+  statement: Single-fluid MHD without neutrals and with optically thin forward modelling; model may not reproduce spicule temperatures, densities and heights.
+  loc:
+    sec: '3.5'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 924d0287a57ef1bec3614002be15547f740e414970806523e906f3a36d8d5054
+- id: A5
+  statement: Line of sight assumed perpendicular-off-limb geometry (angle 0 deg) in forward modelling.
+  loc:
+    sec: '3.5'
+    fig: '9'
+    eq: ''
+    page: '7'
+  quote_sha256: 7c2b31afc3b558f46e0238fac2fdd398417cc510a7423287fd9b8acc54a68a26
+reasoning:
+- from:
+  - A1
+  - P3
+  - E1
+  - E2
+  to: C1
+  note: Driven slow waves steepen to Ms 2.6 shocks below TR; TR rise of ~6 Mm with parabolic trajectory interpreted as spicule via rebound shock.
+- from:
+  - P1
+  - P2
+  - E3
+  - E5
+  - E6
+  to: C2
+  note: Disturbances travel at sound speed (~100 km/s) while background flows <=18 km/s, no parabolic deceleration, so they are waves not flows; forward model matches observed co-temporal launching.
+- from:
+  - E3
+  - P4
+  to: C3
+  note: Computed flux >200 W m^-2 compared with quiet-Sun loss requirement; dissipation mechanism (compressive viscosity) suggested, not computed.
+- from:
+  - E4
+  - A3
+  - P6
+  to: C4
+  note: Mass flux estimate scaled by filling factor compared with global wind mass-loss rate.
+- from:
+  - E6
+  - P5
+  to: C5
+  note: PDs present without driver with three-minute periodicity, interpreted with leaky resonator idea.
+predictions:
+- id: F1
+  statement: If the transition region is constantly in motion, PDs (slow pulses) should be ubiquitous in the corona; their apparent absence everywhere is a discrepancy for next-generation telescopes to test.
+  discriminates:
+  - shock_dissipation
+  - upward_propagation
+  observable: ubiquity of slow-wave PDs in EUV imaging
+- id: F2
+  statement: PDs should be more evident along pre-existing overdense structures and harder to observe in less structured ambient corona.
+  discriminates:
+  - upward_propagation
+  observable: PD visibility vs coronal density structuring
+- id: F3
+  statement: A broadband photospheric driver may produce TR oscillation without clear periodicity.
+  discriminates:
+  - wave_excitation
+  observable: PD/TR periodicity
+diagnostics:
+- id: D1
+  quantity: propagation speed of PDs vs local sound speed and background flow speed
+  result: PDs propagate at local sound speed (~100 km/s) without deceleration, while background flows <=18 km/s
+  discriminates:
+  - upward_propagation
+  - mass_energy_advection
+  loc:
+    sec: '3.3'
+    fig: '7'
+    eq: ''
+    page: 5-6
+  quote_sha256: 3c900f85d3a6b62f26193c9f24d941717103fba32ed16bf0534ccab01082c322
+- id: D2
+  quantity: PD periodicity
+  result: matches driver period (370 s) when driven; ~3-min when un-driven
+  discriminates:
+  - wave_excitation
+  - wave_reflection
+  loc:
+    sec: '3.2'
+    fig: '6'
+    eq: ''
+    page: 4-5
+  quote_sha256: 35e2be5be95586e656540c3916fb9014cf74ba4393652672130fe674462b96fc
+- id: D3
+  quantity: timing of PD launch relative to TR / spicule rise
+  result: co-temporal with TR rising phase, better when TR tracked along field line
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: '3.5'
+    fig: '9'
+    eq: ''
+    page: '7'
+  quote_sha256: 1d3d3f419630f7756a19300649a41a3b7c922658ba7001f110b686a39cae12f4
+limitations:
+- by: author
+  statement: Monochromatic driver fixed in location is unlikely in nature.
+- by: author
+  statement: Model does not accurately reproduce spicule temperatures, densities, heights; neutrals and optically thick radiative transfer not included.
+- by: author
+  statement: Numerical treatment of the transition region can heavily affect computed energy fluxes.
+- by: author
+  statement: Mass flux estimate is rough and depends on initial shock strength.
+- by: author
+  statement: Projection effects in forward modelling not studied.
+- by: extractor
+  statement: Heating by PDs is inferred from flux magnitude only; actual dissipation rate in the corona is not computed.
+- by: extractor
+  statement: Mass flux comparison to solar wind assumes all PD-associated mass escapes; no wind modelling is done.
+missing:
+- field: evidence (observation)
+  reason: not_stated
+overflow: []

@@ -1,0 +1,91 @@
+arrow: ohmic_dissipation
+band: footpoint
+part: "1/2"
+sub_questions:
+  - id: Q1
+    question: "existence: does resistive/viscous (Ohmic, Joule, numerical) dissipation convert magnetic or flow energy to heat for structures rooted in the photosphere-chromosphere-transition region (including footpoint-driven coronal loops)?"
+  - id: Q2
+    question: "sufficiency: does Ohmic/viscous dissipation of footpoint-injected energy supply enough heat to matter for the corona or chromosphere?"
+  - id: Q3
+    question: "partition in reconnection current sheets of the partially ionized lower atmosphere: when does Joule (electron-neutral / Spitzer) heating dominate over compression, ambipolar and viscous heating?"
+  - id: Q4
+    question: "wave variant: can Ohmic damping of waves (sausage modes in pores, kinetic Alfven waves, slow/fast magnetosonic waves) account for observed damping or chromospheric heating?"
+disagreements:
+  - claims: ["K031dd0324a:C2", "K8b6c89df4b:C1", "K2105ee6bab:C1", "Kad972c7b90:C1", "K9c2dba0182:C1"]
+    relation: different_context
+    note: "Joule heating is negligible versus compressional heating in a simulated X-ray bright point (L3), whereas the L8 braiding models of active-region loops find Ohmic dominating viscous heating; the structures differ and the competing term compared against differs (compression vs viscosity), so both can hold."
+  - claims: ["K7e22046cab:C3", "K8b6c89df4b:C1"]
+    relation: other
+    note: "Viscous versus resistive dominance inside the same arrow is set by the chosen magnetic Prandtl number in each model, so this is a model-parameter difference, not a conflict over whether the arrow operates."
+  - claims: ["K06c3490672:C5", "K9fbd7425cc:C3"]
+    relation: same_context_conflict
+    note: "Both concern sausage modes in photospheric pores: one speculates that resistivity helps dissipate them, the other computes that Ohmic damping cannot reach the observed damping (within one author line, resolved by the calculation outweighing the speculation)."
+  - claims: ["K9fbd7425cc:C2", "K9fbd7425cc:C3"]
+    relation: existence_vs_sufficiency
+    note: "Ohmic damping is more efficient than cusp resonance (it operates) but still far too weak for the measured damping (not sufficient)."
+  - claims: ["K4cf26d92b2:C2", "K4cf26d92b2:C6", "Kda278c0fac:C6"]
+    relation: different_context
+    note: "Electron-neutral Joule heating dominates at high beta or in the early Sweet-Parker stage low in the atmosphere, while compression dominates at low beta (active-region events) and later stages."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up for several independent lines with different methods that all resolve a non-zero Ohmic/viscous heating term: radiative/data-driven MHD of active regions (L8), reduced-MHD loop turbulence (L2), multi-fluid reconnection with Pedersen/Spitzer resistivity (L5), wave-action damping (L18), and even the refuting bright-point model (L3) quantifies the term. Rated down for indirectness: all evidence is simulation or theory, and in the large-scale models the dissipation is grid-scale or prescribed (1e10 m^2/s), so the existence of the specific physical channel on the Sun is inferred, not measured."
+    decisive_claims:
+      - {claim: "Kda278c0fac:C6", why: "Explicit energy budget of a partially ionized reconnection simulation shows electron-neutral Joule heating as the largest term early on below the middle chromosphere, with the diffusivity hierarchy explaining why."}
+      - {claim: "K1296ea4e2d:C2", why: "Independent line (L5) with resolved (5-100 m) multi-fluid current sheets separates Pedersen and Spitzer resistive heating, directly showing the term in chromospheric sheets."}
+      - {claim: "K086e78f5e3:C3", why: "Independent reduced-MHD line (L2) shows footpoint vortices drive a cascade to current sheets that are dissipated ohmically, with Poynting input balancing dissipation over several runs."}
+      - {claim: "Kad972c7b90:C1", why: "Flux-emergence-driven coronal model traces Poynting flux from the sunspot periphery into Ohmic heating along a loop, with heating rising before temperature exceeds 1 MK; partially tested against observed energy requirements."}
+    outweighed_claims:
+      - {claim: "K031dd0324a:C2", why: "It refutes importance, not existence: the Joule term is computed and found small in one bright point, which bears on Q2, not on whether the process operates."}
+    would_change_if: "Converged simulations with physical (not numerical) resistivity showing that the heating attributed to Ohmic terms is actually carried by other channels (e.g. compression or shocks), or observations ruling out current-sheet dissipation in footpoint-driven structures."
+    self_confidence: medium
+    self_confidence_reason: "Existence is clear within the models, but deciding how much numerical dissipation counts as evidence for the physical process required a judgment call."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Yes (within models) for active-region and loop coronae driven by footpoint motions/braiding and for chromospheric current sheets in aggregate; no for a simulated coronal X-ray bright point, where compression dominates and Joule heating is two orders smaller."
+    evidence_certainty: low
+    certainty_reasons: "Rated down for indirectness (dissipation is numerical or a prescribed constant diffusivity in the coronal models, so 'Ohmic' stands for unresolved dissipation), reliance on one author line (L8) for the active-region sufficiency case, the L2 balance being nearly by construction, and inconsistency with the L3 bright-point result. Rated up slightly because Kad972c7b90:C1 compares the energy flux (~1e4 W m^-2) with observed active-region requirements and L8 models reproduce loop locations qualitatively."
+    decisive_claims:
+      - {claim: "Kad972c7b90:C1", why: "Gives a quantitative heating flux into the loop consistent with observed active-region requirements and shows viscous heating two orders smaller, the most direct sufficiency statement in this part."}
+      - {claim: "K8b6c89df4b:C2", why: "Across 67000 field lines, Ohmic heating scales with footpoint Poynting flux and coincides with hot core loops, linking input and dissipation quantitatively (within one snapshot)."}
+      - {claim: "K031dd0324a:C2", why: "Direct comparison of heating terms under three resistivity models in a bright point finds Joule heating negligible versus compression, so sufficiency is not general."}
+      - {claim: "K1296ea4e2d:C9", why: "Resolved chromospheric current sheets each supply 5-45% of the observed chromospheric loss, so a few to twenty sheets would suffice; independent line, but untested."}
+    outweighed_claims:
+      - {claim: "K65e77ca752:C1", why: "Heats a corona self-consistently but with numerical dissipation and no diagnostic separating channels, so adds little beyond the other L8 results."}
+      - {claim: "Kfda4efb7ab:C5", why: "Poynting-dissipation balance follows nearly by construction in a closed driven box and does not test magnitude against the Sun."}
+      - {claim: "K9c2dba0182:C1", why: "Morphological match only; the model contains no alternative heating so it cannot discriminate sufficiency of this channel."}
+    would_change_if: "Resolution studies showing that the coronal heating attributed to Ohmic terms survives with realistic (much smaller) resistivity and is not replaced by compression, or bright-point/other-structure models with the same physics reproducing either result; observational constraints on footpoint Poynting flux versus loop heating would also test the claim."
+    self_confidence: medium
+    self_confidence_reason: "The context split is clear, but much of the sufficiency case comes from one line with numerical dissipation."
+  - sub_question: Q3
+    verdict: depends_on_context
+    context_split: "Electron-neutral Joule heating dominates in the photosphere/lower chromosphere at high initial beta (above ~8) and in the early quasi-steady stage; compression dominates at low beta and later turbulent stages; ambipolar and viscous heating become comparable to compression in the upper chromosphere; Spitzer current dissipation dominates right at a weakly magnetized neutral sheet."
+    evidence_certainty: low
+    certainty_reasons: "Rated down because the beta-dependent partition rests mainly on one line (L8: K4cf26d92b2, Kda278c0fac), uses idealized stratification-free or fixed-ionization setups and large Prandtl numbers, and is untested against observations. The L5 Pedersen/Spitzer split is consistent but addresses a different geometry."
+    decisive_claims:
+      - {claim: "K4cf26d92b2:C2", why: "Directly compares all heating terms versus beta at six heights and locates the crossover where electron-neutral Joule exceeds compression."}
+      - {claim: "Kda278c0fac:C6", why: "Time-resolved budget shows electron-neutral Joule dominance early, compression later, consistent with the beta-scan."}
+      - {claim: "K1296ea4e2d:C2", why: "Independent line shows Pedersen resistivity carries 62-77% of resistive heating, with Spitzer dominating at the neutral sheet, refining which resistive channel acts."}
+    outweighed_claims:
+      - {claim: "K4cf26d92b2:C6", why: "Assignment of mechanisms to observed Ellerman-bomb classes is speculative, with no support items and no local beta measurement."}
+    would_change_if: "Stratified, multi-fluid simulations with realistic ionization physics finding a different crossover, or spectroscopic diagnostics of Ellerman bombs/UV bursts discriminating Joule from compressional heating."
+    self_confidence: medium
+    self_confidence_reason: "The partition is stated explicitly, but it depends on idealized parameter choices that I cannot weigh beyond the judges' notes."
+  - sub_question: Q4
+    verdict: depends_on_context
+    context_split: "Refuted for explaining the observed heavy damping of sausage modes in photospheric pores (Ohmic gives damping lengths ~30 wavelengths vs an observed quarter wavelength); theoretically feasible but untested for kinetic Alfven waves balancing upper-chromospheric radiative losses and for slow/fast waves near the transition region."
+    evidence_certainty: low
+    certainty_reasons: "The pore refutation is a direct eigenvalue calculation compared with a measured damping, but for one chosen equilibrium and with Cowling resistivity left out. The KAW feasibility rests on linear theory with assumed conversion efficiencies and unobserved KAW amplitudes (all L8); the transition-region magnetosonic case is a single wave-action model (L18). Rated down for indirectness and single-line reliance."
+    decisive_claims:
+      - {claim: "K9fbd7425cc:C3", why: "Compares the strongest Ohmic plus cusp-resonance damping allowed by accepted conductivities with the measured damping and finds an order-of-magnitude-plus shortfall."}
+      - {claim: "Kb6cb00a100:C1", why: "Three-fluid dispersion calculation gives the KAW amplitudes needed to balance chromospheric radiation (small dB/B0), showing feasibility if such waves exist."}
+      - {claim: "K1af5101def:C4", why: "Independent line: collisional (including Ohmic) damping of mode-converted magnetosonic waves gives a localized transition-region heating peak several times the turbulent heating."}
+    outweighed_claims:
+      - {claim: "K06c3490672:C5", why: "Speculation resting on a marginal damping-length difference (260 vs 282 km) with assumed mode classification; it is outweighed by the direct damping calculation of K9fbd7425cc:C3."}
+      - {claim: "Kb6cb00a100:C4", why: "Sufficiency of KAW generation depends on an assumed resonant conversion efficiency that may be lower, so it does not secure the heating balance."}
+    would_change_if: "Inclusion of Cowling resistivity in pore sausage-mode damping; measurement or robust modeling of KAW amplitudes and mode-conversion efficiency in the upper chromosphere."
+    self_confidence: medium
+    self_confidence_reason: "The wave cases are heterogeneous, and I grouped them into one sub-question with a split verdict."
+overall_note: "In this part, Ohmic/viscous dissipation clearly operates in models of footpoint-driven structures and partially ionized reconnection, and footpoint-driven Ohmic heating appears sufficient for active-region loops within one author line's models, but it is negligible in a simulated bright point and too weak for pore sausage-mode damping; the evidence is almost entirely simulations with numerical or prescribed resistivity."

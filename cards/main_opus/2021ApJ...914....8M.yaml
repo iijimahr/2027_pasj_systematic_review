@@ -1,0 +1,431 @@
+schema_version: '0.2'
+card_id: 2021ApJ...914....8M
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: gravitationally stratified lower corona, open field, up to 400 Mm
+    parameters: constant-|B| Alfvenic switchback, amplitude 10 G Mm, B ~ 28 G, plasma beta ~0.06 at base
+  quantitative: false
+  hedge: suggest
+  statement: Switchbacks formed in the lower corona (e.g. by interchange reconnection) as Alfvenic wave packets are unlikely to reach the solar wind largely unaltered; their remnants would probably be indistinguishable from in-situ steepened Alfven waves unless the source imprints distinct properties.
+  loc:
+    sec: '4'
+    fig: 3-6
+    eq: ''
+    page: '11'
+  quote_sha256: c41481425a7bf2978758c3bcadc693e55f5b918f1ebfd7ae563d6969fbf2692b
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: stratified corona with no, radial, critical, super-radial field expansion
+    parameters: deformation from WKB effects (stretching, amplitude change) and finite-amplitude symmetry breaking
+  quantitative: true
+  hedge: assert
+  statement: Gravitational stratification and field expansion deform propagating switchbacks much faster than in a uniform medium; with no or radial expansion they unfold into Alfven waves with minimal deflection, whereas super-radial expansion approximately maintains maximal deflection.
+  loc:
+    sec: 3; 4
+    fig: 1, 3, 4, 5, 6
+    eq: 5, 6
+    page: 5-8, 10
+  quote_sha256: 770d93f35e4454db9dfd2836e96b392f8aee10f313ad9a9029f641867a307147
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: beyond the Alfven-speed maximum at ~1.5-2 Rsun
+    parameters: relative perturbation amplitude grows with distance per WKB
+  quantitative: false
+  hedge: suggest
+  statement: Beyond the Alfven-speed maximum the relative amplitude grows even for radial expansion, so weak-deflection waves evolve into strong-deflection Alfven waves; this is an in-situ formation route requiring only small-amplitude Alfven waves from below.
+  loc:
+    sec: '4'
+    fig: '1'
+    eq: ''
+    page: '11'
+  quote_sha256: 9c474a219c961c47bab9d7fa905075b4c10364713f26e5a6282e12c7383f8252
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: mass_energy_advection
+    to: gravitational_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: stratified corona
+    parameters: gain in gravitational potential energy ~2 orders of magnitude smaller than switchback energy
+  quantitative: true
+  hedge: assert
+  statement: Finite-amplitude switchbacks lift mass against gravity via their solenoidal velocity perturbation (not ponderomotive), gaining gravitational potential energy at the expense of wave energy (gravitational damping), negligible in the corona.
+  loc:
+    sec: 3; 4
+    fig: '6'
+    eq: ''
+    page: 8, 10
+  quote_sha256: 9b60cb8643b52de2386e8b71309132aa0a69a07ab4f1516f3346841ae110c935
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: mass_energy_advection
+    to: gravitational_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere (1 Mm above photosphere)
+    parameters: gravitational energy equals wave energy over ~400 km uplift; scale height ~300 km
+  quantitative: true
+  hedge: assert
+  statement: Under chromospheric conditions gravitational damping of switchbacks is significant and strongly affects their unfolding; plasmoids detach and decelerate after unfolding.
+  loc:
+    sec: Appendix D
+    fig: '11'
+    eq: ''
+    page: 13-14
+  quote_sha256: a06a108e6ae76a0abe4d92974b8bb376f8ea6158d1acee6007ff4bae810a32aa
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: chromosphere to transition region, no expansion
+    parameters: switchback ~200 km tall at 1 Mm height
+  quantitative: false
+  hedge: assert
+  statement: A switchback embedded in the chromosphere stretches, unfolds and drains much faster than in the corona; highly folded field lines do not enter the corona.
+  loc:
+    sec: Appendix D
+    fig: '11'
+    eq: ''
+    page: '13'
+  quote_sha256: bd4403ea7941454c7b6060ffaf641ef60d6dca1f3e0913b75326d0401974b1d0
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: plasmoids within switchbacks
+    parameters: plasmoids fully drain by ~140, 170, 210, 250 Mm for increasing expansion; rate converged for Lundquist number > ~1e4
+  quantitative: true
+  hedge: assert
+  statement: Closed-field plasmoids inside switchbacks continuously reconnect with ambient open field, draining their dense plasma into a thin wake; reconnection is faster for weaker expansion and much faster with gravity than without.
+  loc:
+    sec: 3; 4
+    fig: 6, 7
+    eq: ''
+    page: 9, 10
+  quote_sha256: b9ebfb5eea705164a03993511f5c942c2870f1eb9dfa3d7f266aa8ba9b3a870e
+- id: C8
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: uniform medium without gravity
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: In a uniform medium constant-|B| switchbacks are exact nonlinear wave solutions and propagate relatively stably; their eventual unfolding is due to parametric decay.
+  loc:
+    sec: 3; Appendix A
+    fig: '8'
+    eq: '6'
+    page: 7, 11-12
+  quote_sha256: 963da5940b878c57372336a618fb00084db2692bc60fb6f83cdf1cf220485d3e
+evidence:
+- id: E1
+  kind: simulation
+  statement: 2.5D ideal MHD simulations with adaptive mesh refinement (effective 65536 x 8192 cells) of an embedded constant-|B| Alfvenic switchback propagating 400 Mm through a 1 MK stratified corona with four expansion rates.
+  uncertainty: 2.5D only; no background flow; reconnection by numerical resistivity
+  loc:
+    sec: '2'
+    fig: 1, 2
+    eq: 1-4
+    page: 3-5
+  quote_sha256: 1d2eb02936df338372aad56155ee86799b29bd160161d876ff7a270715984aa1
+- id: E2
+  kind: simulation
+  statement: Average and variance of field-line deflection angle (40 field lines) decrease with height; weakest decrease for super-radial expansion, which changes little above ~200 Mm.
+  uncertainty: points with deflection < 5 degrees discarded; plasmoids excluded
+  loc:
+    sec: '3'
+    fig: '6'
+    eq: 7-9
+    page: 8-9
+  quote_sha256: e7e0046b8a51f0625cb4b63b4f6f862b0977e581ef9f58baf84e492fe1186b76
+- id: E3
+  kind: simulation
+  statement: Untangling seen at ~100 Mm without expansion and ~150 Mm with radial expansion; critical expansion still evolves toward weaker deflections.
+  uncertainty: qualitative snapshots
+  loc:
+    sec: '3'
+    fig: 3, 4
+    eq: ''
+    page: 5-6
+  quote_sha256: 061089886b01edf9897d855cccaf12c56aa413f61a90b7339c7069f95a823c20
+- id: E4
+  kind: simulation
+  statement: Plasmoid mass decreases with time; plasmoids drain completely by ~140, 170, 210, 250 Mm for increasing expansion; draining rate converged after 4 refinement levels.
+  uncertainty: numerical resistivity; non-constant draining rate with breaks around 300 s
+  loc:
+    sec: '3'
+    fig: 6, 7
+    eq: ''
+    page: '9'
+  quote_sha256: 48cf6ce07f7bc2c3846ed0c953b7bfa504e38b4451c59f19b05941d840c2cf6a
+- id: E5
+  kind: theory
+  statement: 'Momentum-equation analysis: in uniform density, nonlinear advection cancels the Lorentz force for constant-|B| Alfvenic packets; density stratification breaks this cancellation.'
+  uncertainty: demonstrative, assumes slowly varying density
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 5, 6
+    page: 6-7
+  quote_sha256: 2fd44af5566f5efe63cc9ceddee4bb7fbadc99458b342d67a7ff61d439d7d8e5
+- id: E6
+  kind: simulation
+  statement: 'Appendix runs: no gravity (stable), symmetric plasmoids (unstable, flip), no plasmoids (mass transport smaller, same stretching), 5x smaller switchback (similar evolution), chromospheric embedding (faster unfolding, folds do not enter corona).'
+  uncertainty: non-expanding field only
+  loc:
+    sec: Appendix A-D; 3
+    fig: 8-11
+    eq: ''
+    page: 10-14
+  quote_sha256: 78bc8086d4498d80c1d4b01854214fb0459746b14db0f518e40d8e280d67e123
+premises:
+- id: P1
+  statement: Switchbacks observed near the Sun span deflection angles up to full reversal with a power-law-like distribution; their origin (lower atmosphere vs in situ) is debated.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: a5e5dc1f8f7ea28e29401ea87410537d4ecc17414c84840ba959fffcce48ec80
+- id: P2
+  statement: Interchange reconnection between open and closed flux is a proposed coronal source of switchbacks, as flux ropes or propagating Alfvenic/fast wave packets.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: 3ffe49ce95c569007795a45738d06e7a23a1546b2a3ce60e503b2efa2ccac952
+- id: P3
+  statement: Constant-|B| switchbacks propagating in a homogeneous periodic medium without gravity remain stable long enough to reach near-Sun spacecraft distances.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: b5597ae4f932329b014797f436cd84e7f0649706ad855005a042a5d686117c84
+- id: P4
+  statement: Flows at photospheric flux-element footpoints generate strong folds in the chromosphere that cannot enter the corona (companion study).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: e095be2e10d598d3eb4472337d190f24c97f2aa455d39ff450e8f3fdaaac339b
+- id: P5
+  statement: WKB wave-energy-flux conservation sets the perturbation amplitude scaling with density; relative amplitude depends on expansion.
+  source: general
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: '1'
+    page: '5'
+  quote_sha256: 84440f58f87ebf69f702b47e4e47f49c66e8311814d4b4b70ba3da915c72d40a
+- id: P6
+  statement: Folds with magnetic pressure gradients are necessarily unstable in the low-beta corona, so constant-|B| switchbacks are possibly the only ones that persist.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: da682f5ded8acc7703f5715949e1da96d697a0f7572bdac5396cb456b561aaf1
+- id: P7
+  statement: Coronal-hole fields expand super-radially; Alfven speed peaks at ~1.5-2 Rsun in corona/wind models.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2; 4
+    page: 3, 10-11
+  quote_sha256: 28c980572430338fde5171e5a6b9c01d2a2c0d75bf6a337d70886b181320359e
+assumptions:
+- id: A1
+  statement: Switchback is an analytic constant-|B|, upward-propagating Alfvenic packet artificially embedded in the background field.
+  loc:
+    sec: 2; 4
+    eq: 3, 4
+    page: 3-4, 11
+  quote_sha256: d55a690eefbbae7b459751934cd5aca1ce75c4bde09ab9a806eb902427772e8b
+- id: A2
+  statement: 2.5D Cartesian geometry, isothermal 1 MK hydrostatic corona, no background flow.
+  loc:
+    sec: '2'
+    eq: '1'
+    page: '3'
+  quote_sha256: 7dc796e02150513aa41d545f844a98e580e8c136d19807f02feecfc89b0cdcac
+- id: A3
+  statement: Ideal MHD; no thermal conduction or radiative losses; reconnection by numerical resistivity.
+  loc:
+    sec: 3; 4
+    page: 9, 11
+  quote_sha256: 9ee0875545078c5ea0537260e4d41c57e4be4b1bd0fbb7434fc50501daea0d2a
+- id: A4
+  statement: Field expansion controlled by an exponential magnetic scale height representing none, radial, critical and super-radial regimes.
+  loc:
+    sec: '2'
+    eq: '2'
+    page: '3'
+  quote_sha256: 749e019a87d64b631d92dc08489886f345a3a21091f3398526ae4c6443489353
+- id: A5
+  statement: WKB valid since switchback is much smaller than the ~50 Mm gravitational scale height; results scale to smaller switchbacks.
+  loc:
+    sec: '3'
+    page: '10'
+  quote_sha256: 4d1cb957b88caad4a44f3c65454605b34455b6d4c4d8325d35a09ad9077e80f2
+reasoning:
+- from:
+  - P2
+  - P3
+  - E2
+  - E3
+  - E5
+  - A1
+  to: C1
+  note: Deformation in all realistic setups implies coronal-origin switchbacks do not arrive unaltered, so origin cannot be read from remnants.
+- from:
+  - E2
+  - E3
+  - E5
+  - P5
+  - A4
+  to: C2
+  note: Comparison across expansion rates isolates WKB and finite-amplitude effects.
+- from:
+  - P5
+  - P7
+  to: C3
+  note: WKB relative-amplitude growth beyond Alfven-speed peak argued from model profiles, not simulated.
+- from:
+  - E6
+  - A3
+  to: C4
+  note: Mass uplift measured; energy comparison gives ~1% of wave energy.
+- from:
+  - E6
+  to: C5
+  note: Chromospheric run with short scale height shows uplift energy comparable to wave energy over 400 km.
+- from:
+  - E6
+  - P4
+  to: C6
+  note: Chromospheric embedding run agrees with companion study.
+- from:
+  - E4
+  - A3
+  to: C7
+  note: Plasmoid mass tracking and resolution study.
+- from:
+  - E5
+  - E6
+  - P3
+  to: C8
+  note: No-gravity run reproduces stability; unfolding attributed to parametric decay.
+predictions:
+- id: F1
+  statement: Switchbacks from the lower atmosphere can be identified only if they show properties not explainable by in-situ generation (e.g. imprints of interchange reconnection); otherwise remnants look like in-situ steepened Alfven waves.
+  discriminates:
+  - interchange_reconnection
+  - upward_propagation
+  observable: in-situ switchback properties near the Sun
+- id: F2
+  statement: 'Degree of field expansion filters switchback survival: strong deflections more likely to survive along super-radially expanding (coronal-hole) field.'
+  discriminates:
+  - upward_propagation
+  observable: switchback deflection vs source-region expansion
+diagnostics:
+- id: D1
+  quantity: field-line deflection angle (mean and variance)
+  result: decreases with height; least for super-radial expansion
+  discriminates:
+  - interchange_reconnection
+  - upward_propagation
+  loc:
+    sec: '3'
+    fig: '6'
+    eq: 7-9
+  quote_sha256: 48d8df57cf5beb012c82c5449b9c2dc532d0b5aa78b552e2615c73eeaeec0890
+- id: D2
+  quantity: Alfvenicity (velocity-field correlation)
+  result: high Alfvenicity maintained, confirming WKB validity
+  discriminates: []
+  loc:
+    sec: '3'
+    page: '10'
+  quote_sha256: ce97a99e1dfd432eb3d9539139b4cc4e110fd8bd19c42c697342c5fafd093c1a
+limitations:
+- by: author
+  statement: 2.5D only; no known localized 3D constant-|B| switchback solution; 3D evolution unclear.
+- by: author
+  statement: Switchback artificially embedded rather than generated self-consistently by interchange reconnection.
+- by: author
+  statement: Reconnection rate may be reduced by velocity shear or diamagnetic stabilization not included; plasmoids could then travel farther.
+- by: author
+  statement: Non-ideal effects (conduction, radiation) omitted; may affect uplifted plasma and reconnection.
+- by: author
+  statement: Cause of faster reconnection with gravity and weaker expansion unclear.
+- by: extractor
+  statement: Domain extends only to 400 Mm (~0.6 Rsun above base), below the Alfven-speed maximum; solar-wind-scale conclusions are extrapolated.
+missing:
+- field: heating
+  reason: not_stated
+overflow: []

@@ -1,0 +1,243 @@
+blind_id: Kbb54f8aa40
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: slow_wave@solar_wind
+  - from: slow_wave@solar_wind
+    arrow: shock_dissipation
+    to: thermal_energy@solar_wind
+  - from: thermal_energy@solar_wind
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    - 3b
+    - '4'
+    region: open flux tube of an M3.5 dwarf (also Sun and M8 in survey)
+    parameters: 1D compressive MHD, outer boundary ~100 stellar radii
+  quantitative: true
+  hedge: assert
+  statement: In the simulated M-dwarf wind, the wind is mainly driven by the plasma pressure gradient, with slow shocks excited by nonlinear Alfven-wave processes contributing greatly to the acceleration.
+- id: C2
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: M3.5 dwarf open flux tube
+    parameters: within ~10 stellar radii
+  quantitative: true
+  hedge: assert
+  statement: The magnetic pressure gradient of the Alfven wave supports the atmosphere and drives the wind within about 10 stellar radii but not beyond where the wave amplitude peaks; magnetic tension decelerates the wind against centrifugal force.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal base r = 1.1 stellar radii, Sun and M dwarfs
+    parameters: parameter survey of photospheric velocity amplitude and chromospheric field
+  quantitative: true
+  hedge: assert
+  statement: Coronal temperature is set by balance between transmitted Poynting flux and conductive loss; it increases with transmitted Poynting flux, but M dwarf coronae are systematically cooler than the solar corona for a given flux.
+- id: C4
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: photosphere to corona of Sun-like and M-dwarf stars
+    parameters: transmissivity depends on Alfven travel time times acoustic cutoff frequency
+  quantitative: true
+  hedge: assert
+  statement: Transmissivity of Alfven waves from photosphere to corona, reduced by chromospheric dissipation and reflection, is well described by a power law of the Alfven travel time normalized by the photospheric acoustic cutoff frequency.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: shock_dissipation
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: M dwarfs compared to Sun
+    parameters: Teff 2559-~5800 K
+  quantitative: true
+  hedge: assert
+  statement: Cooler M-dwarf coronae give lower plasma beta in the wind, promoting Alfven-wave amplification and stronger slow shocks, hence faster winds and much smaller mass-loss rates than the solar wind.
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: M dwarfs
+    parameters: comparison with 3D global wind models with inner boundary at chromosphere top
+  quantitative: true
+  hedge: assert
+  statement: The simulation does not validate the wave energy injection at the chromosphere top assumed by 3D global models (constant Poynting-flux-to-field ratio); those models give mass-loss rates 10-100 times higher.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 1D time-dependent compressive MHD simulation of an axisymmetric open flux tube from photosphere to ~100 stellar radii (19200 nonuniform grids) for the Sun, an M3.5 and an M8 dwarf, with wave driven by photospheric velocity and field fluctuations.
+  uncertainty: 1D; open-flux filling factor fixed at 1/1600; parameter survey over photospheric velocity amplitude (0.04-0.6 sound speed) and chromospheric field (0.002-0.05 photospheric field).
+- id: E2
+  kind: simulation
+  statement: In the M3.5 case the quasi-steady wind reaches ~900 km/s, with a transition layer around 1 Mm separating chromosphere and ~1 MK corona.
+  uncertainty: Single representative run; quasi-steady after tens of hours.
+- id: E3
+  kind: simulation
+  statement: 'Momentum budget: plasma pressure gradient term dominates wind acceleration; magnetic pressure contributes within ~10 stellar radii; tension decelerates against centrifugal force.'
+  uncertainty: Time-averaged integrals.
+- id: E4
+  kind: simulation
+  statement: 'Energy budget: Alfven wave flux, gravitational flux and conduction set the balance near 0.1 stellar radius height; wind kinetic energy flux dominates beyond ~10 stellar radii; L_A,co ~ L_kin,wind - L_g,co - L_c,co.'
+  uncertainty: Approximate relation; invalid when wind speed below escape speed.
+- id: E5
+  kind: simulation
+  statement: 'Parameter survey: wind speed tightly correlated with maximum Alfven amplitude; amplitude larger for cooler coronae; coronal temperature rises with transmitted Poynting flux; mass-loss rate correlates with coronal Alfven luminosity.'
+  uncertainty: Simulation results scatter within a factor ~2 around semi-empirical curves.
+- id: E6
+  kind: analysis
+  statement: 'Semi-empirical fits: wind-to-Alfven energy conversion efficiency nearly invariant at 0.442 +/- 0.166; coronal temperature, wind velocity and mass loss given as power laws of effective temperature and photospheric Alfven luminosity.'
+  uncertainty: Efficiency may depend on open-flux filling factor, not surveyed.
+- id: E7
+  kind: simulation
+  statement: Mass-loss rate of the M8 star no more than 6.9e-17 solar masses per year, 10-100 times lower than 3D global models; comparison with Lyman-alpha-based estimates is consistent for two stars but not for one M3.5 star.
+  uncertainty: Observed mass-loss rates are scarce and challenging.
+premises:
+- id: P1
+  statement: Nonlinear processes of Alfven waves are the most promising mechanism for both heating stellar atmospheres and driving winds.
+  source: external
+- id: P2
+  statement: Prior flux-tube simulations showed that the Alfven amplitude at the chromosphere top is set self-consistently by chromospheric dissipation and reflection.
+  source: external
+- id: P3
+  statement: Photospheric density and convective velocity follow from opacity tables and surface convection theory.
+  source: external
+- id: P4
+  statement: Coronal temperature set by balance of heating and conduction, as in analytical loop scaling models.
+  source: external
+assumptions:
+- id: A1
+  statement: Single axisymmetric open flux tube in 1D; photospheric field in equipartition with gas pressure; open filling factor fixed at 1/1600.
+- id: A2
+  statement: Wave driven by imposed velocity and magnetic fluctuations at the photosphere representing convective motion.
+- id: A3
+  statement: Wind conversion efficiency treated as constant; conductive loss assumed to increase monotonically with coronal Alfven luminosity.
+- id: A4
+  statement: Typical Alfven-wave frequency is interpreted as the photospheric acoustic cutoff frequency.
+reasoning:
+- from:
+  - E1
+  - E3
+  - A1
+  - A2
+  to: C1
+  note: Momentum-integral decomposition shows pressure-gradient dominance; slow shocks from nonlinear Alfven processes identified as main contributor (details deferred to later paper).
+- from:
+  - E3
+  to: C2
+  note: Magnetic pressure term contributes only within ~10 stellar radii.
+- from:
+  - E4
+  - E5
+  - P4
+  - A3
+  to: C3
+  note: Energy conservation along tube gives Poynting flux balanced by conduction and wind; thinner M-dwarf atmosphere raises coronal temperature gradient, lowering temperature.
+- from:
+  - E5
+  - E6
+  - P2
+  - A4
+  to: C4
+  note: Fit of transmissivity versus normalized travel time.
+- from:
+  - E5
+  - E6
+  to: C5
+  note: 'Chain via semi-empirical relations: cooler corona -> lower beta -> larger amplitude -> stronger slow shocks -> faster wind -> smaller mass loss.'
+- from:
+  - E7
+  - P2
+  to: C6
+  note: Self-consistent chromospheric treatment yields lower mass loss than models with prescribed chromosphere-top boundary.
+predictions:
+- id: F1
+  statement: M-dwarf winds are faster and have much smaller mass-loss rates than the solar wind; coronae cooler with decreasing effective temperature.
+  discriminates:
+  - shock_dissipation
+  - wave_pressure
+  observable: Stellar mass-loss rates (e.g., astrospheric Lyman-alpha absorption), coronal temperatures
+- id: F2
+  statement: Mass-loss rate for M dwarfs 10-100 times lower than 3D global models with prescribed chromosphere-top wave injection.
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+  observable: Observed mass-loss rates of M dwarfs
+diagnostics: []
+limitations:
+- by: author
+  statement: Observed mass-loss rate of one M3.5 star is much higher than simulated; possibly related to CMEs; further self-consistent modeling needed.
+- by: author
+  statement: Wind conversion efficiency may depend on open-flux filling factor, outside the parameter survey.
+- by: author
+  statement: Derivation of semi-empirical coefficients and the slow-shock mechanism deferred to a subsequent paper.
+- by: extractor
+  statement: 1D flux-tube model; no turbulent cascade from counter-propagating waves in 3D is resolved.
+- by: extractor
+  statement: Letter focuses on M dwarfs; solar results used mainly as a reference.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

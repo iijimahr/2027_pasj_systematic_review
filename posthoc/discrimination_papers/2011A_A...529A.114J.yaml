@@ -1,0 +1,50 @@
+bibcode: 2011A&A...529A.114J
+question: Whether adiabatic compression (work by the pressure gradient force) or Joule/Ohmic current dissipation dominates the temperature increase forming a coronal X-ray bright point.
+context:
+  phenomenon: coronal X-ray bright point (Hinode/XRT, 19 Dec 2006) above two opposite photospheric polarities
+  conditions: 3D resistive MHD (LINMOD3d) driven by photospheric vortex flows from LCT; no radiation, heat conduction or gravity; three resistivity models (current-carrier-velocity anomalous, current-density anomalous, constant enhanced); first ~160 s of evolution
+alternatives:
+- label: Joule heating (Ohmic current dissipation, eta j^2)
+  arrows:
+  - ohmic_dissipation
+  - braiding_thinning
+  - footpoint_stressing
+  predicted_signature: temperature increase coincident with current enhancements, with eta j^2 the main source term in the thermal energy equation
+- label: adiabatic compression (work done by pressure gradient force)
+  arrows:
+  - compressional_heating
+  - magnetic_force_acceleration
+  - footpoint_stressing
+  predicted_signature: magnetic energy converted to kinetic energy by the Lorentz force, then to thermal energy via -(gamma-1) T div u; heating located where u.gradP is large
+discriminants:
+- quantity: relative size of the source terms -(gamma-1) T div u and (gamma-1) eta j^2 / rho in the temperature equation
+  kind: simulation
+  how_measured: maps in vertical plane x=45.7 and horizontal plane at the transition region at t=80 s and 160 s (Figs. 6-8)
+  why_it_discriminates: The temperature equation has only these two source terms, so their ratio directly attributes the heating.
+- quantity: volume-integrated energy conversion rates u.jxB, u.gradP and eta j^2
+  kind: simulation
+  how_measured: volume integrals of kinetic, magnetic and thermal energy equations over the box above the BP, for three resistivity models (Figs. 9, 11)
+  why_it_discriminates: Shows which force-work pathway supplies thermal energy and whether the result depends on the resistivity model.
+- quantity: flux-tube integrated work and energy change rates (differential flux tube volume)
+  kind: simulation
+  how_measured: integration along field lines from a plane above the transition region (Figs. 12-14)
+  why_it_discriminates: Locates heating in individual flux tubes and checks that the temperature pattern matches the pressure-gradient work rather than Joule heating.
+result:
+  favored: adiabatic compression (work done by pressure gradient force)
+  disfavored:
+  - Joule heating (Ohmic current dissipation, eta j^2)
+  strength: decisive
+  caveats: Radiation, heat conduction and gravity excluded; resistivity and its onset threshold up-scaled to grid (overestimates Joule heating); adiabatic compression is reversible in ideal MHD and its irreversibility (reconnection, conduction, radiation) is left to a later paper; unclear how far compression contributes to overall coronal heating.
+  what_would_settle_it: Joule heating would be viable only with a convincing argument that dissipation regions are volume filling; irreversibility aspects to be investigated in a subsequent paper.
+evidence:
+- loc: Abstract
+  quote_sha256: 31bb221ae3045a5f489c6b75390b286bf3d78f70f6949dadfbabfa1d606825a0
+- loc: Sect. 4
+  quote_sha256: ed113d5535e8871be31cfec240f29ae258f1bfb2166ba2a448bd00657d8abb27
+- loc: Sect. 5.2
+  quote_sha256: b6139a1ffa2898fc94b5b407c7b223139b0c692c8e60da5ff57c15c7ae3082e9
+- loc: Sect. 6
+  quote_sha256: e5ab179f5f799914f5da7335e2c302f23f0b113567f4b090ef55ad2baaf8f5a8
+- loc: Sect. 6
+  quote_sha256: 84677c4ac709bafee1c615a2941b1c4c4237f3b355c149ff092370468a74ac9c
+note: 'Secondary comparison: three resistivity models; resistivity model affects thermal energy rate mainly via the pressure gradient force but not the conclusion. Also warns that non-realistically high resistivity in compressible MHD leads to unphysical energy-balance conclusions.'

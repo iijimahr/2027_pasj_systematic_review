@@ -1,0 +1,273 @@
+blind_id: K096765e86a
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: radiative_cooling
+    to: radiation@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: temperature minimum region, strongly magnetized (no nulls, guide field)
+    parameters: reconnecting field > 1 kG, beta < 0.0145; L ~100 m; Lundquist ~2000
+  quantitative: true
+  hedge: assert
+  statement: In strong-field, low-beta reconnection near the temperature minimum, initially weakly ionized plasma can become fully ionized and the current sheet heated above 2.5e4 K, even though most collisionally dissipated magnetic energy is radiated away.
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: temperature minimum region
+    parameters: non-equilibrium vs equilibrium ionization-recombination
+  quantitative: true
+  hedge: assert
+  statement: Non-equilibrium ionization-recombination leads to much lower temperature increases and a faster reconnection rate than imposed ionization-recombination balance; it must be included to compare with observations.
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: temperature minimum region
+    parameters: beta0 = 0.0064-1.46
+  quantitative: true
+  hedge: suggest
+  statement: In low-beta plasma without nulls, ion and neutral flows stay coupled throughout the reconnection region; at beta0 = 1.46 they decouple upstream, and this decoupling is conjectured to make reconnection several times faster.
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: reconnection current sheet near temperature minimum
+    parameters: all simulated cases
+  quantitative: true
+  hedge: assert
+  statement: Ion-neutral frictional heating and viscous heating are several orders of magnitude smaller than Joule heating in all simulations; Joule heating dominates thermal energy generation.
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: temperature minimum region
+    parameters: Hall term and electron-neutral collisions included
+  quantitative: true
+  hedge: assert
+  statement: The Hall effect increases the reconnection rate slightly but causes no significant asymmetry or change in current sheet structure; electron-neutral collisions matter only at the start.
+- id: C6
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: reconnection current sheet
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: The ionization fraction within the reconnecting current sheet is primarily controlled by force-balance (compression) rather than by temperature increase from Ohmic heating.
+- id: C7
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspot / strong-field regions near temperature minimum
+    parameters: several kG
+  quantitative: false
+  hedge: suggest
+  statement: Low-beta reconnection as simulated very likely happens frequently near the temperature minimum, relevant to whether it can heat plasma enough for UV (Si IV) bursts.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Ionization degree in the current sheet rises from 0.01% to ~40% at beta0 = 0.058 and only to 3% at beta0 = 1.46; plasma becomes fully ionized at beta0 = 0.0145 and 0.0064.
+  uncertainty: tested at lower and higher resolution; 2.5D, 64x64 elements with 6th-order basis
+- id: E2
+  kind: simulation
+  statement: Peak current sheet temperature ~1.6e4 K at beta0 = 0.058 and 1.46; above 2e4 K only when fully ionized, reaching ~4.6e4 K in the strongest field case; ion and neutral temperatures nearly equal.
+  uncertainty: no background heating; simple radiative loss
+- id: E3
+  kind: simulation
+  statement: 'Domain energy budget: radiated energy rises strongly once the current sheet forms; most of the generated thermal energy (mostly Joule) is radiated during the ionization-recombination cycle.'
+  uncertainty: ''
+- id: E4
+  kind: simulation
+  statement: Reconnection rate exceeds 0.1 at beta0 = 1.46 versus ~0.025 in lower-beta cases; magnetic diffusivity at the X-point is ~2e-4 in three cases so does not explain the difference.
+  uncertainty: no quantitative theory for the rates; rate meaningful in quasi-steady phase
+- id: E5
+  kind: simulation
+  statement: With imposed ionization-recombination balance, ionization only reaches ~0.08%, temperature exceeds 5e4 K, and the reconnection rate is more than two times lower due to lower diffusivity at high temperature.
+  uncertainty: authors call this balance unphysical
+- id: E6
+  kind: simulation
+  statement: With Hall term and electron-neutral collisions, temperature briefly exceeds 4e4 K then falls to ~1.5e4 K; ionization ~40%; no asymmetry since ion inertial length falls below grid size.
+  uncertainty: ion inertial length below grid size during reconnection
+- id: E7
+  kind: simulation
+  statement: 'Outflow velocity is higher at lower beta: ~16 km/s in the strongest field case vs ~7 km/s at beta0 = 1.46; inflow maxima similar.'
+  uncertainty: ''
+- id: E8
+  kind: simulation
+  statement: Ionization rate exceeds recombination rate within the current sheet in all non-equilibrium cases, and ionization is dynamically important, unlike prior null-point studies.
+  uncertainty: current sheet averaged values
+premises:
+- id: P1
+  statement: Chromospheric jets, Ellerman bombs and type II white light flares are related to reconnection in the partially ionized low atmosphere; some UV bursts are believed generated by reconnection near the temperature minimum or photosphere.
+  source: external
+- id: P2
+  statement: Si IV 139.3 nm emission requires at least 2e4 K in the dense photosphere or 6-8e4 K from upper chromosphere to corona.
+  source: external
+- id: P3
+  statement: Semi-empirical modeling found temperatures above 1e4 K incompatible with observed H-alpha and Ca II profiles of Ellerman bombs; many simulations found only several thousand K increases below the upper chromosphere.
+  source: external
+- id: P4
+  statement: Single-fluid simulations assuming ionization equilibrium heated the temperature-minimum plasma from 4200 K to above 8e4 K; 3D radiative MHD heated mid-chromospheric reconnection to ~7.5e4 K but with grids far coarser than ion-neutral mean free path and no non-equilibrium ionization.
+  source: external
+- id: P5
+  statement: Ambipolar diffusion thins current sheets rapidly without guide field, but even a small guide field suppresses it.
+  source: external
+- id: P6
+  statement: Prior multi-fluid null-point studies (beta > 1) found ion-neutral decoupling upstream, coupling in outflows, and fast rates from strong recombination; plasma remained weakly ionized.
+  source: external
+- id: P7
+  statement: In partially ionized plasma with strong coupling, the effective ion inertial length is enhanced and the Hall effect was predicted to accelerate reconnection, though not seen in a prior null-point simulation.
+  source: external
+- id: P8
+  statement: Bright points and small jets in sunspot regions show field strengths up to several kilogauss during low-atmosphere reconnection.
+  source: external
+assumptions:
+- id: A1
+  statement: Hydrogen-only plasma with ground and ionized states; electron-impact ionization, radiative recombination and charge exchange.
+- id: A2
+  statement: 2.5D force-free Harris sheet with guide field (no magnetic nulls); reconnection triggered by an electric field perturbation; periodic in x.
+- id: A3
+  statement: Optically thin radiative losses via an effective ionization energy of 33 eV.
+- id: A4
+  statement: 'Ions and electrons coupled: Ti = Te, ni = ne.'
+- id: A5
+  statement: 'Temperature-minimum parameters: n = 1e21 m^-3, B = 500 G, length 100 m, T0 = 8400 K, initial ionization 0.01%.'
+- id: A6
+  statement: No background heating included.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - A3
+  - A5
+  - P8
+  to: C1
+  note: Strong-field cases reach full ionization and >2e4 K while energy budget shows most heat radiated.
+- from:
+  - E5
+  - E2
+  - E4
+  - P4
+  to: C2
+  note: 'Comparing equilibrium and non-equilibrium runs: equilibrium gives unrealistically high T with weak ionization and slower rate.'
+- from:
+  - E1
+  - E4
+  - P6
+  to: C3
+  note: Decoupling only at high beta where plasma stays weakly ionized; mean free path shortens with ionization; rate higher; conjecture.
+- from:
+  - E3
+  to: C4
+  note: Energy-term comparison shows friction and viscous heating negligible vs Joule.
+- from:
+  - E6
+  - E4
+  - P7
+  to: C5
+  note: Hall case similar to non-Hall case; ion inertial length becomes tiny when ionized.
+- from:
+  - E1
+  to: C6
+  note: 'Pressure balance across sheet: reconnecting-field pressure drop balanced by ion density/pressure increase.'
+- from:
+  - P8
+  - P1
+  - P2
+  - C1
+  to: C7
+  note: kG fields observed, so low-beta reconnection is common; heating level relevant to UV burst temperatures.
+predictions:
+- id: F1
+  statement: Reconnection near the temperature minimum with kG fields and beta < 0.0145 can heat plasma above 2.5e4 K, potentially enough for Si IV emission in the dense lower atmosphere.
+  discriminates:
+  - magnetic_reconnection
+  observable: Si IV emission from UV bursts at temperature-minimum heights
+- id: F2
+  statement: Reconnection in the photosphere (10-50 times denser) should heat plasma with much more difficulty because of stronger radiative cooling.
+  discriminates:
+  - magnetic_reconnection
+  - radiative_cooling
+  observable: temperatures of photospheric vs temperature-minimum reconnection events
+diagnostics:
+- id: D1
+  quantity: Ionization degree in the current sheet
+  result: 0.01% to 3% (high beta), ~40% (beta0 0.058), full ionization (beta0 <= 0.0145)
+  discriminates:
+  - magnetic_reconnection
+  - ion_neutral_damping
+- id: D2
+  quantity: Ion-neutral inflow velocity difference
+  result: coupled at low beta; decoupled upstream at beta0 = 1.46
+  discriminates:
+  - ion_neutral_damping
+limitations:
+- by: author
+  statement: Photospheric reconnection (10-50 times denser) not simulated; larger-scale simulations needed for comparison with observations.
+- by: author
+  statement: Excited hydrogen states, background heating and realistic radiative cooling omitted; simplified radiative loss removes most heat.
+- by: author
+  statement: No quantitative theory explains the measured reconnection rates.
+- by: author
+  statement: Low Lundquist number (~2000); no plasmoid instability; ion inertial length becomes smaller than grid.
+- by: extractor
+  statement: Paper addresses local heating of small reconnection events (UV bursts), not coronal heating energetics; 2.5D, hydrogen only.
+missing:
+- field: observation evidence
+  reason: not_stated
+overflow: []

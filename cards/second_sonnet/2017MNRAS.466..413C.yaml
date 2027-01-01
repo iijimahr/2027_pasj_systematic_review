@@ -1,0 +1,297 @@
+schema_version: '0.2'
+card_id: 2017MNRAS.466..413C
+variant: heavy
+paper_type:
+- theory
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@subsurface
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: structured chromosphere-corona with closely packed inclined flux tubes
+    parameters: cold plasma, theta=50 deg, eps0=0.3, alpha=0.85
+  quantitative: true
+  hedge: suggest
+  statement: An incident fast wave from below converts almost immediately to Alfven waves in a packed flux-tube ensemble; seismically generated fast waves may thus supply Alfven waves.
+  loc:
+    sec: Abstract; 4.2.1
+    fig: Fig. 8, 9
+    eq: ''
+    page: 1, 8
+  quote_sha256: b1da867e2e0b4c3b0a3d858662b46ca9f1af193a968b4c3370ef4b7e49c11a7c
+- id: C2
+  process:
+  - from: fast_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: flux tube ensemble above transition region
+    parameters: periodic tubes, Fourier scattering
+  quantitative: true
+  hedge: assert
+  statement: Tube structure scatters an evanescent (reflected) fast wave in Fourier space into travelling fast/kink waves restricted to very few modes, giving a route for fast-wave flux upward not available in an unstructured corona.
+  loc:
+    sec: '5'
+    fig: Fig. 7, 8
+    eq: ''
+    page: '9'
+  quote_sha256: 2ca4b883b587007bf7e2026046f2b1c40c0b9cc9a2e86daefe015d04858c02ce
+- id: C3
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: upper part of flux tubes
+    parameters: 8 < z < 12 in model units
+  quantitative: true
+  hedge: assert
+  statement: The kink-like fast wave eventually decays by resonant coupling to Alfven waves.
+  loc:
+    sec: 5 (iii)
+    fig: Fig. 9
+    eq: ''
+    page: '9'
+  quote_sha256: 70a8ffdb0748046f2f0276db54552510035e19d68ad8e0c53997fcc3d37b6910
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: phase_mixing
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona, flux tube ensemble
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Alfven waves scatter to higher mode numbers (phase mixing) in the structured corona, so oscillations vanish from view; dissipation follows via non-ideal processes (stated in introduction, not computed).
+  loc:
+    sec: 1; 5 (v, vi)
+    fig: Fig. 9
+    eq: ''
+    page: 2, 10
+  quote_sha256: a02a686c6bd2460821390ec16ac6d678241ef44acdddf90bac973ca95ac85af8
+- id: C5
+  process:
+  - from: fast_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: unit incident flux; 39% escapes at top in no-tube case
+  quantitative: true
+  hedge: suggest
+  statement: High transmission through the transition region is easily attained for the converted wave energy, encouraging for coronal heating and wind acceleration.
+  loc:
+    sec: 5 (vii)
+    fig: Fig. 4, 9
+    eq: ''
+    page: '9'
+  quote_sha256: ef046069df54ba8c0a785c86f234317def9f49e82d78c5a012c1745a3f7bf58b
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: corona to wind
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Net upward wave flux is a significant fraction of the injected flux, so fast plus Alfven waves may supply ample energy to the corona; observed kink oscillations may be a small part of the total flux.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: b522a1a149c934e3765c223d94d1165af0caf98c2bfe5866ca7205a29c1f0c12
+evidence:
+- id: E1
+  kind: simulation
+  statement: Steady-state 2D-periodic Fourier-mode solution (49 modes) of cold-plasma MHD for incident fast wave; with tubes, total flux is predominantly Alfvenic at top, with fast flux largely in one space-filling mode.
+  uncertainty: Idealised regular tube lattice; Jacobi iteration limits tube length; mode-set convergence checked by flux not spreading far.
+  loc:
+    sec: 4.2.1
+    fig: Fig. 7, 9
+    eq: ''
+    page: '8'
+  quote_sha256: 8987fe05fb34320fc8c6aa173c09332f7e22f9f7a5a4219c77fe2c6967874307
+- id: E2
+  kind: simulation
+  statement: 'No-tube comparison: incident fast wave (alpha=0.85) gives 39% escaping as Alfven wave at top; with alpha=1.2, 83% fast and 17% Alfven.'
+  uncertainty: ''
+  loc:
+    sec: '4.1'
+    fig: Fig. 4, 6
+    eq: ''
+    page: '7'
+  quote_sha256: 6a42cf2a892972cf44bf4d9e6c723c512df34098dd1ee4042513b18859497e55
+- id: E3
+  kind: simulation
+  statement: 'Swiss-cheese case (alpha=1.15): fast flux dominates but 27% remains Alfven; kink description no longer applies.'
+  uncertainty: ''
+  loc:
+    sec: 4.2.2
+    fig: Fig. 17
+    eq: ''
+    page: '9'
+  quote_sha256: 773bc5bce5d48fdff4a3d8f33704d928670ce8be4de488f933959e2e4889df35
+- id: E4
+  kind: simulation
+  statement: Inclination 20 deg gives much reduced kink-mode power versus 50 deg, with same overall conclusions.
+  uncertainty: ''
+  loc:
+    sec: 4.2.1
+    fig: Fig. 14-16
+    eq: ''
+    page: '9'
+  quote_sha256: 54144dbbeb067b9b7289cc33611fdac6cd0c83d0336de804bbbd459ab12aa148
+premises:
+- id: P1
+  statement: Resonant absorption of kink waves is mode conversion to Alfven waves confined to resonant surfaces, followed by phase mixing and dissipation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: 689036d62209a3efe818606927de2a7f18221c860532681035c3c28b998008c3
+- id: P2
+  statement: Photospheric generation of Alfven waves is reduced by orders of magnitude by low ionization at the temperature minimum.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: 64c5f713d323ace1b6fc741d852ac94b64cc6066f64b29ad5218a1815e655b54
+- id: P3
+  statement: p-modes partially convert to fast waves at the Alfven-acoustic equipartition surface, then to Alfven waves in the low-beta upper chromosphere, with transmission through the transition region up to 30%.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: '2'
+  quote_sha256: 3e26517528b9f5aab9f9692ddce4b4e387605a7de9c7c4180d6f5ee56db0d142
+- id: P4
+  statement: Observed coronal transverse oscillations have small amplitude (0.3 km/s) or larger (20 km/s) in different measurements; their Alfven vs kink identity is debated.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    page: 1-2
+  quote_sha256: cf074bddddec4220736fad8542e45506e046b33d08bdfbc78c66fdf59ecfbcff
+assumptions:
+- id: A1
+  statement: Cold (zero-beta) ideal MHD plasma with uniform field inclined from vertical.
+  loc:
+    sec: '2'
+    page: '3'
+  quote_sha256: 3a11d77820f3de5192a1e6eb14ae7b63869eb8837e3714e644c6b0d06ad208da
+- id: A2
+  statement: Fast and Alfven parts are defined by irrotational and incompressive parts of displacement; partition ambiguous in the structured region but unambiguous at top.
+  loc:
+    sec: '2.2'
+    page: 3-4
+  quote_sha256: 5ef9fd25cac17eac12bc286ce190ada9a43987a40cc6e377e7e35cfa58c9537e
+- id: A3
+  statement: Regular periodic tube lattice represents a structured corona; random placement is not expected to change basic behaviour.
+  loc:
+    sec: '2.4'
+    page: '5'
+  quote_sha256: 3be56a4b844161457fbbed45435018078f3a9f66f2ba443b4a725388981aa5d7
+- id: A4
+  statement: Only incident fast waves from seismology are considered; direct Alfven injection at base is judged less realistic.
+  loc:
+    sec: 5 (viii)
+    page: '10'
+  quote_sha256: fedcedd2b752e6f0c492b1532675e2ff8aed196703c08391e3f4f43fc2f0ea2f
+reasoning:
+- from:
+  - P3
+  - E1
+  - A1
+  - A2
+  to: C1
+  note: Computed flux partition shows conversion to Alfven flux dominates
+- from:
+  - E1
+  - A3
+  to: C2
+  note: Fourier scattering opens travelling fast channels
+- from:
+  - E1
+  - P1
+  to: C3
+  note: Kink flux decays at larger z in the model
+- from:
+  - E1
+  - P1
+  to: C4
+  note: Alfven flux spreads to higher modes; dissipation taken from prior work
+- from:
+  - E1
+  - E2
+  to: C5
+  note: Net flux a large fraction of unit input
+- from:
+  - E1
+  - P4
+  to: C6
+  note: Observed kink waves may underestimate total flux
+predictions:
+- id: F1
+  statement: Observed coronal kink oscillations in structured regions should represent only a small part of total upward wave flux, most residing in hard-to-observe Alfven waves.
+  discriminates:
+  - mode_conversion
+  - resonant_absorption
+  observable: Ratio of Alfven (nonthermal line broadening/torsional) to kink flux in structured corona
+- id: F2
+  statement: Less inclined tubes show much reduced kink power.
+  discriminates:
+  - mode_conversion
+  observable: Kink amplitude dependence on field inclination
+diagnostics: []
+limitations:
+- by: author
+  statement: Idealised regular tube lattice and cold plasma; tube length limited by numerical convergence; only fast-wave injection considered.
+- by: extractor
+  statement: No comparison with observed energy fluxes quantitatively; dissipation to heat is not computed.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

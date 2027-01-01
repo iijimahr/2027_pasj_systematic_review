@@ -1,0 +1,507 @@
+schema_version: '0.2'
+card_id: 2015RSPTA.37340268M
+variant: heavy
+paper_type:
+- review
+- simulation
+origin_type:
+- review
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere, quiet Sun / unipolar field (mean 5 G in corona)
+    parameters: 2.5D radiative MHD with generalized Ohm's law (Hall + ambipolar), equilibrium ionization
+  quantitative: false
+  hedge: assert
+  statement: In the modeled atmosphere, ambipolar diffusion dissipates magnetic energy into heat and raises the minimum chromospheric temperature.
+  loc:
+    sec: Abstract; 5
+    fig: '3'
+    eq: '4.5'
+    page: 1, 14
+  quote_sha256: 4f88751e0a01415f34ecebf951dfdd7ed741e26ec0d9dbe0673ed194565e6692
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere / transition region
+    parameters: depends on ion-neutral collision frequency recipe (GOL-OS vs GOL-F)
+  quantitative: false
+  hedge: suggest
+  statement: With ion-neutral effects the upper chromosphere may be heated and expanded over a greater height range; diffused photospheric field lines interact and dissipate energy, driving temperatures up to about 1e4 K.
+  loc:
+    sec: 4(d); 5
+    fig: 2, 3
+    eq: ''
+    page: 12-14
+  quote_sha256: 65705dc1a313862c9338d62a0baa88ac1d4d283790d2060c36b2078e8913eda3
+- id: C3
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: ion_neutral_damping
+    to: magnetic_energy@chromosphere
+  - from: magnetic_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: cold chromospheric expanding bubbles; upper chromosphere to lower corona
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Photospheric horizontal field diffuses into the chromosphere through cold bubbles with large ambipolar diffusion, then expands into the corona pushing chromospheric material upward and making upper layers slightly more dynamic.
+  loc:
+    sec: 4(d)
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: deba1901e1eec06bcd3bdbdddce7f83eab79073a136695c07e959252833cea3e
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: ambipolar term largest in induction equation
+  quantitative: true
+  hedge: suggest
+  statement: Any magnetic energy flux transferred through the chromosphere may be strongly diffused by ambipolar diffusion, so the chromosphere may diffuse more magnetic stress than any other layer.
+  loc:
+    sec: 4(c)
+    fig: '1'
+    eq: ''
+    page: '11'
+  quote_sha256: 933028e238e4a308bc87b825a6eac0e3e70456176efadeeb4eeba93ba93c80a2
+- id: C5
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: cold chromospheric bubbles
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: A large fraction of magnetic stresses from field expansion, waves and footpoint motions is dissipated in the cold chromospheric bubbles.
+  loc:
+    sec: 4(d)
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 7a37aeec5531db0aaf769fcbdc2ddd8ad3dcdf5efa487ba56fc9807867000d9e
+- id: C6
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: quiet Sun model, upper convection zone to lower corona
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: In the radiative MHD models convective motions build enough magnetic stress to self-consistently maintain a hot corona.
+  loc:
+    sec: 4(c)
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: bf2e7cbacee0f8c3a7aac4ded7030a5ffe07eb8d8a62c10088b3f18899f6d533
+- id: C7
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: ohmic_dissipation
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere to lower corona
+    parameters: reviewed 3D models with flux emergence
+  quantitative: false
+  hedge: suggest
+  statement: Reviewed multi-dimensional models show average heating per particle from released magnetic energy is concentrated between the upper chromosphere and lower corona, i.e., episodic heating localized low in the atmosphere.
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 5efd3cf0ed5ce0aa49ef8d69300f98156ba2e50c2ab5347fab866c82b1abd13d
+- id: C8
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun and coronal holes
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: 'At least five photospheric mechanisms could build stress or transport energy upward: magneto-acoustic shocks, alfvenic waves, small-scale flux emergence, mass flux (jets, spicules), and convective footpoint motions; they are not independent.'
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 715ded9730ced84509eda37ba3d8b81fed04077113af151afb64aae370633be0
+- id: C9
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Ion-neutral collisions are known to dissipate alfvenic waves, but whether this dissipation plays a major role in chromospheric heating is unknown.
+  loc:
+    sec: 4(b)
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: f533fada9ab27d205ae6a6dbbd9fba30e5f3bb129496b84f0f5c83ee3f96b3bd
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Snapshot maps of the induction-equation terms: ambipolar diffusion exceeds ohmic diffusion by almost ten orders of magnitude and the Hall term by two to six orders in the chromosphere; it varies by up to seven orders within a few hundred km (e.g., at z = 1 Mm).'
+  uncertainty: Single 2.5D model; ion-neutral collision frequency from one recipe; equilibrium ionization assumed.
+  loc:
+    sec: 4(c)
+    fig: '1'
+    eq: ''
+    page: '11'
+  quote_sha256: 3d772c52c52fd2bb82e27147db1bad981352a0cbae07818e45943b963115977a
+- id: E2
+  kind: simulation
+  statement: 'Temperature maps of three runs (no ion-neutral effects vs two collision-frequency recipes): with ion-neutral effects cold bubbles are hotter and rise less high; one recipe gives a transition region spread over a larger height range.'
+  uncertainty: Qualitative comparison of 2D maps.
+  loc:
+    sec: 4(d)
+    fig: '2'
+    eq: ''
+    page: '12'
+  quote_sha256: 2c4c6567a61516474d39b99829b6bf63041a443b57b8e2563748ba14f7ac394b
+- id: E3
+  kind: simulation
+  statement: 'Density-temperature joint PDFs over 30 min: cold bubbles (below 4000 K) are a few hundred K hotter and denser with ion-neutral effects; the ad-hoc floor heating (~1600 K) needed without them is rarely triggered with them.'
+  uncertainty: 30-min integration; differences between the two recipes attributed to collision-frequency method.
+  loc:
+    sec: 4(d)
+    fig: '3'
+    eq: ''
+    page: 12-13
+  quote_sha256: bfaab6e6347ce597da5bd37d54c816dd8084ea8fed2f91529c71e69e30056b32
+- id: E4
+  kind: simulation
+  statement: 'Upper chromosphere: with ion-neutral effects more grid points cluster near hydrogen-ionization temperatures; one recipe shows more points near helium ionization (~1e4 K) and denser transition-region material; the no-ion-neutral run has the least dense transition region.'
+  uncertainty: Depends on collision-frequency recipe; equilibrium ionization may localize temperatures.
+  loc:
+    sec: 4(d)
+    fig: '3'
+    eq: ''
+    page: 13-14
+  quote_sha256: 637bd35117d7c46d06cfdcbe3e2ab686830cbd8f641d291fdd03218ac81b7378
+- id: E5
+  kind: theory
+  statement: 'Generalized induction equation: ohmic and ambipolar terms dissipate magnetic energy into heat; the Hall term is non-dissipative; Hall and ambipolar terms cannot change field topology without ohmic diffusion.'
+  uncertainty: Valid when collisions are frequent and resolved timescales exceed ion-neutral collision times.
+  loc:
+    sec: 4(a)
+    fig: ''
+    eq: 4.1-4.5
+    page: '7'
+  quote_sha256: 3d02c30657e38173a4bc81a936cc571d50cbc03277579e230d22264a990c133e
+- id: E6
+  kind: analysis
+  statement: Different methods of computing the ion-neutral collision frequency differ by an order of magnitude in semi-empirical models and differ most where ambipolar diffusion is largest.
+  uncertainty: Not stated beyond the order-of-magnitude spread.
+  loc:
+    sec: 4(c)
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 76fc471899c93a9203417f2b3e57ccf6a5ed9987c890e80b04cd0de7b9937cb3
+premises:
+- id: P1
+  statement: Energy for coronal heating must come from the convection zone; convective motions build stresses in the atmospheric magnetic field.
+  source: general
+  card_ref: null
+  loc:
+    sec: Abstract; 2
+    fig: ''
+    eq: ''
+    page: 1, 3
+  quote_sha256: fd899c00f9a0e05c5eb15189e9304603836a2c795eb7d42c890510fd7e49d96b
+- id: P2
+  statement: Prior multidimensional radiative MHD models place most heating per particle between upper chromosphere and lower corona and reproduce transition-region redshifts and blueward asymmetries qualitatively, but disagree quantitatively on line asymmetries.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: f645fac287334ac00c36ad7e772de8d176893cbe1ba7c80b42efb6084bbf5986
+- id: P3
+  statement: Small-scale loops emerge throughout the quiet-Sun photosphere (~0.2 loops per hour per arcsec^2) and about 30% may reach the chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 3-4
+  quote_sha256: c52421394f7c6f68f050384373ab730b34e92f0b0d27323f0d80d6ade0938672
+- id: P4
+  statement: Most network flux comes from shredding and coalescence of internetwork flux rather than emergence; internetwork flux replaces network flux in about 9 hours and ~40% of internetwork elements reach the network.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 66bd9384ee0f8106c79da78a72319752b5929d63f251c1a7434ce5eff5eadfc4
+- id: P5
+  statement: The chromosphere in principle contains enough non-thermal energy to heat the entire corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: a5cf7a837ccdc54e24643c059777e94161b4db9ea674301fea5b502b17adda57
+- id: P6
+  statement: 'Ion-neutral effects affect reconnection rates: ambipolar diffusion forms sharp structures that can accelerate reconnection; reconnection rate decreases with decreasing ionization; recombination in the reconnection region can enable fast reconnection.'
+  source: external
+  card_ref: null
+  loc:
+    sec: 4(b)
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 12dbae2d07cf0c37700b29a803457307f2750bce710667cf7070910d753bdd4f
+- id: P7
+  statement: Some spicular mass flux is suggested to be heated to coronal temperatures.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 02e7f8fd4b00aad7ee21c056d97f5f56e1ba40c21d990740dbf0a29bb7793eb6
+- id: P8
+  statement: Single-fluid MHD without ion-neutral effects has no mechanism to prevent extremely low temperatures in expanding chromospheric bubbles.
+  source: external
+  card_ref: null
+  loc:
+    sec: 4(d)
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: f38af8cac5bb435ee0d99c727eae6a02d8bc9b477000746bb960e3b4f64b115e
+assumptions:
+- id: A1
+  statement: 'Single-fluid treatment with generalized Ohm''s law is valid: frequent collisions, equal ion and electron temperatures, resolved timescales longer than ion-neutral collision times.'
+  loc:
+    sec: 4(a)
+    fig: ''
+    eq: '4.1'
+    page: '6'
+  quote_sha256: ef0ca7390cf1b2ae9725b40aec5f3474cb927aac8161e9f66bc331595865af19
+- id: A2
+  statement: Time-dependent equilibrium ionization assumed; non-equilibrium hydrogen and helium ionization omitted.
+  loc:
+    sec: 4(c)
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: d3bc3e20d51e5cbd69ec90634751eebf1ce15bfdacf1ca674b7dd7f6fd5b8e19
+- id: A3
+  statement: 2.5D domain from upper convection zone to lower corona, initial unipolar field with mean 5 G in the corona, no imposed flux emergence.
+  loc:
+    sec: 4(c)
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 8ce5de712ad6747d85d9b775d4044d4881d4a48d6465f2da234e0918687afe74
+- id: A4
+  statement: Ion-neutral collision frequency computed from elastic cross-section recipes (two variants compared).
+  loc:
+    sec: 4(c)
+    fig: ''
+    eq: ''
+    page: 10, 12
+  quote_sha256: 5680acc72a25713d76f2f050dfeb908f94f79d9a44b2bee77bfdd84521b2865a
+- id: A5
+  statement: Large artificial (numerical) diffusion intrinsic to the code; differences between runs still taken as physical.
+  loc:
+    sec: 4(d)
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 20e61e0b4d5cfb7bdfdf638c87d38b17eeff101f0f88a19af7ed59692e1f9f21
+reasoning:
+- from:
+  - E5
+  - E1
+  - E3
+  - A1
+  - A2
+  - P8
+  to: C1
+  note: Ambipolar Joule heating is the dominant diffusive term and supplies the heating that keeps cold bubbles warmer than in the single-fluid run.
+- from:
+  - E2
+  - E4
+  - A4
+  to: C2
+  note: Temperature maps and PDFs show a broader, denser, hotter upper chromosphere/TR with ion-neutral effects.
+- from:
+  - E1
+  - A3
+  to: C3
+  note: Large ambipolar diffusion in cold bubbles lets horizontal photospheric field diffuse upward and expand.
+- from:
+  - E1
+  - E5
+  to: C4
+  note: Ambipolar term dominance implies any magnetic energy flux through the chromosphere is strongly diffused.
+- from:
+  - E1
+  - E3
+  - P1
+  to: C5
+  note: Stated as a summary of follow-up analysis; details deferred.
+- from:
+  - P1
+  - A3
+  to: C6
+  note: Model behavior consistent with prior models of convective braiding sustaining the corona.
+- from:
+  - P2
+  to: C7
+  note: Review of prior 3D model results.
+- from:
+  - P1
+  - P3
+  - P4
+  - P7
+  to: C8
+  note: Review of observational and model literature on energy sources.
+- from:
+  - P5
+  to: C9
+  note: Review of wave-damping literature with caveats on collision-frequency treatment.
+predictions:
+- id: F1
+  statement: Observations of the amount and temperature of cold chromospheric plasma can constrain the ambipolar heating of cold bubbles.
+  discriminates:
+  - ion_neutral_damping
+  observable: temperature and amount of cold (<4000 K) chromospheric plasma, e.g., CO lines
+diagnostics:
+- id: D1
+  quantity: minimum chromospheric temperature in cold expanding bubbles
+  result: a few hundred K higher with ion-neutral effects than without
+  discriminates:
+  - ion_neutral_damping
+  loc:
+    sec: 4(d)
+    fig: '3'
+    eq: ''
+    page: '13'
+  quote_sha256: dbced8435fed9feb1008994fd58ccfbbfb20e6b47e94bd276c84facd1cc234c5
+- id: D2
+  quantity: transition-region line redshifts and red-blue asymmetries (reviewed)
+  result: models with localized episodic low-atmosphere heating reproduce average redshifts and asymmetries qualitatively, not quantitatively
+  discriminates:
+  - ohmic_dissipation
+  - magnetic_reconnection
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: d3411157e6e6bd89d5384165c2eeb07cb014a9ee338b1bd1a067245aa8a5f8ff
+limitations:
+- by: author
+  statement: Non-equilibrium ionization of hydrogen and helium not included; must be included to draw firm conclusions.
+- by: author
+  statement: Ion-neutral collision frequency treatment is simplified; simulations need recalculation with better cross sections.
+- by: author
+  statement: High numerical resistivity prevents resolving small-scale physics such as shock damping and reconnection.
+- by: author
+  statement: Simplified magnetic configuration may significantly affect synthetic spectral results; details of mechanisms deferred to follow-up papers.
+- by: extractor
+  statement: Simulation results are presented qualitatively (maps, PDFs) without quantified heating rates or energy budgets.
+missing:
+- field: evidence.observation
+  reason: not_stated
+overflow:
+- field: claims
+  dropped: 2
+  kinds: review statements on ambipolar diffusion inhibiting/enhancing Rayleigh-Taylor instability; ion-neutral effects on reconnection rate (kept as premise P6)

@@ -1,0 +1,254 @@
+blind_id: Kaf075c25ee
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: kink_wave@chromosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: type II spicule-like super-Alfvenic jet
+    parameters: 2.5D ideal MHD; jet half-width 100 km; density contrast 40; Vjet 100 km/s; MA ~5; driver period 10 s, 7 km/s
+  quantitative: true
+  hedge: assert
+  statement: Transverse (kink-like) oscillations of a super-Alfvenic dense jet trigger the Kelvin-Helmholtz instability at the boundary shear layer, which fragments the coherent jet into fine-scale strands.
+- id: C2
+  process:
+  - from: kink_wave@chromosphere
+    arrow: turbulent_cascade
+    to: vortex_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spicule-like jet
+    parameters: same reference run; vrms peak 2.65 km/s, sigma_nonth up to 3.20 km/s
+  quantitative: true
+  hedge: assert
+  statement: Energy of the organized kink oscillation is transferred into unresolved small-scale turbulent motions; coherent Doppler rms peaks then decreases while unresolved velocity dispersion keeps rising.
+- id: C3
+  process:
+  - from: vortex_flow_ke@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: spicule-like jet
+    parameters: ideal MHD without explicit dissipation; thermal gain 5.18% of initial kinetic energy
+  quantitative: true
+  hedge: assert
+  statement: Thermal energy gain stays small and the jet remains at chromospheric temperature, so apparent fading in the model is not produced by heating; the internal energy is used only as a control and not as a heating prediction.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: type II spicules
+    parameters: optically thin rho^2 proxy; PSF FWHM 40 km vs 240 km; SNR 20
+  quantitative: true
+  hedge: suggest
+  statement: Apparent fading of type II spicules from cool lines can arise from kinematic fragmentation plus finite instrumental resolution, without heating to transition-region temperatures; this is a viable but non-exclusive alternative to thermal disappearance.
+- id: C5
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: spicule footpoint
+    parameters: imposed boundary driver, P = 10 s
+  quantitative: false
+  hedge: assert
+  statement: The lower-boundary transverse driver represents high-frequency photospheric buffeting that excites kink-like waves propagating along the jet.
+- id: C6
+  process:
+  - from: kink_wave@chromosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: type II spicules
+    parameters: onset ~30 s; Vjet 50 km/s case delay ~21 s
+  quantitative: true
+  hedge: assert
+  statement: Instability onset precedes observational fading by a visibility delay (about 21 s for a 50 km/s jet) and occurs on timescales consistent with type II spicule lifetimes.
+evidence:
+- id: E1
+  kind: theory
+  statement: Linear triangular-jet dispersion relation for the reference parameters gives an unstable antisymmetric root with growth rate about 0.23 per s (e-folding about 4.4 s) at kz d about 1.22 (wavelength about 514 km).
+  uncertainty: incompressible idealized model; differs from simulated smoothed shear layer
+- id: E2
+  kind: simulation
+  statement: Boundary-vorticity growth rate fitted in the early phase is 0.20-0.23 per s, matching linear theory; the global centroid displacement grows more slowly, 0.12-0.13 per s.
+  uncertainty: range from varying fitting interval (17-23 s)
+- id: E3
+  kind: simulation
+  statement: Vorticity enstrophy enters rapid growth at about 30 s; density snapshots at 40-80 s show boundary vortices progressively destroying the dense core while mass is conserved.
+  uncertainty: single 2.5D reference run; 1.5 km x 1.25 km grid
+- id: E4
+  kind: simulation
+  statement: Density-weighted Doppler rms peaks at 2.65 km/s at about 38 s then drops; unresolved nonthermal velocity proxy rises to 3.20 km/s; a central-slit synthetic profile broadens to about 8.1 km/s width.
+  uncertainty: proxy, not full spectral synthesis; excludes thermal, instrumental and non-LTE contributions
+- id: E5
+  kind: simulation
+  statement: Thermal energy gain is 5.18% of initial jet kinetic energy; mean jet temperature rises from about 1.10e4 K to 1.38e4 K.
+  uncertainty: no explicit radiative losses, conduction, ionization or dissipation; used only as control
+- id: E6
+  kind: analysis
+  statement: 'Forward modeling with rho^2 proxy and Gaussian PSFs: fine-scale strands remain visible at 40 km PSF but are smeared at 240 km PSF, letting intensity approach the 3-sigma detection threshold.'
+  uncertainty: optically thin proxy; SNR 20 noise floor; no radiative transfer
+- id: E7
+  kind: simulation
+  statement: For a 50 km/s jet, onset is near 29 s and observational fading near 50 s (delay about 21 s); unresolved velocity dispersion reaches only about 0.22 km/s, below about 1 km/s detectability.
+  uncertainty: representative detectability level assumed
+- id: E8
+  kind: simulation
+  statement: Runs varying jet speed, driver period and amplitude show the same qualitative behavior.
+  uncertainty: parameter values of the extra runs not tabulated
+premises:
+- id: P1
+  statement: Rapid fading of type II spicules from cool lines is commonly interpreted as heating to transition-region temperatures; fading spicules often persist in hotter lines.
+  source: external
+- id: P2
+  statement: Spicules undergo transverse kink-like motions associated with photospheric buffeting.
+  source: external
+- id: P3
+  statement: '[…] perturbations with growth times of 5-60 s, comparable to observed type II lifetimes of 10-150 s.'
+  source: external
+- id: P4
+  statement: Transverse-wave-induced KH rolls can generate fine-scale structure and diagnostic-dependent intensity evolution; enhanced line widths and vortex-like features in chromospheric jets were interpreted as KHI signatures.
+  source: external
+- id: P5
+  statement: Classical static linear estimates often predict KHI thresholds exceeding typical observed spicule flow speeds.
+  source: external
+assumptions:
+- id: A1
+  statement: Ideal MHD with no explicit resistivity, viscosity, conduction, radiative losses or time-dependent ionization, to isolate kinematics.
+- id: A2
+  statement: '2.5D geometry: all vector components evolved but gradients only in the x-z plane.'
+- id: A3
+  statement: Emission approximated by an optically thin proxy proportional to density squared.
+- id: A4
+  statement: Dense cool jet (density contrast 40, about 1e4 K) in pressure balance with hotter ambient plasma, uniform axial field about 10 G, smoothed triangular velocity profile.
+- id: A5
+  statement: Continuous sinusoidal transverse boundary driver as idealized photospheric buffeting; detectability defined by a 3-sigma noise threshold with SNR 20.
+reasoning:
+- from:
+  - P2
+  - P3
+  - A4
+  - A5
+  - E1
+  - E2
+  to: C1
+  note: Driver lies in the unstable range of linear theory; boundary growth rate matches theory and nonlinear KHI fragments the jet (E3).
+- from:
+  - E3
+  - E4
+  to: C2
+  note: Coherent Doppler rms falls while unresolved dispersion and vorticity variance rise, interpreted as transfer from kink motion to turbulent motions.
+- from:
+  - A1
+  - E5
+  to: C3
+  note: Small internal energy gain under ideal MHD shows fading is not due to imposed heating.
+- from:
+  - P1
+  - P4
+  - E5
+  - E6
+  - A3
+  to: C4
+  note: Density redistribution reduces rho^2-weighted intensity at coarse resolution without heating, offering an alternative to the thermal-fading interpretation.
+- from:
+  - P2
+  - A5
+  to: C5
+  note: Driver adopted as representation of buffeting; not tested.
+- from:
+  - P3
+  - E3
+  - E7
+  to: C6
+  note: Onset times and delays compared with observed lifetimes and theoretical growth times.
+predictions:
+- id: F1
+  statement: Physical onset of KHI should precede apparent fading, giving a measurable visibility delay.
+  discriminates:
+  - kelvin_helmholtz_instability
+  observable: time lag between onset of fine structure / broadening and loss of intensity in cool lines
+- id: F2
+  statement: Transition from coherent oscillation to fragmentation appears as coherent Doppler signal weakening while unresolved line broadening grows (X-shaped relation between vrms and sigma_nonth).
+  discriminates:
+  - kelvin_helmholtz_instability
+  - turbulent_cascade
+  observable: Doppler rms and nonthermal line width time series
+- id: F3
+  statement: At ~40 km resolution apparently faded spicules should be recovered as fragmented cool strands, but smeared at ~240 km; unlike purely thermal disappearance, cool material should fragment rather than vanish uniformly.
+  discriminates:
+  - kelvin_helmholtz_instability
+  - shock_dissipation
+  observable: coordinated high-resolution optical imaging, UV spectroscopy and mm brightness temperature
+- id: F4
+  statement: 'Slower jets may show a laminar illusion: fragmentation while velocity dispersion stays below spectroscopic detectability.'
+  discriminates:
+  - kelvin_helmholtz_instability
+  observable: nonthermal line width in slow spicules
+diagnostics:
+- id: D1
+  quantity: nonthermal velocity dispersion (unresolved line broadening proxy)
+  result: rises to about 3.20 km/s after KHI onset while coherent Doppler rms peaks at 2.65 km/s then declines; only 0.22 km/s for slow jet
+  discriminates:
+  - kelvin_helmholtz_instability
+  - turbulent_cascade
+- id: D2
+  quantity: Doppler shift rms of coherent transverse motion
+  result: peaks 2.65 km/s at 38 s then decreases
+  discriminates:
+  - kelvin_helmholtz_instability
+- id: D3
+  quantity: resolution-dependent intensity (visibility) of cool emission
+  result: fragmented structure recoverable at 40 km PSF; apparent fading at 240 km PSF
+  discriminates:
+  - kelvin_helmholtz_instability
+limitations:
+- by: author
+  statement: 2.5D simulations miss 3D vortex stretching, secondary instabilities and realistic radiative transfer.
+- by: author
+  statement: Intensity is an optically thin rho^2 proxy, not non-LTE synthesis of chromospheric lines.
+- by: author
+  statement: Temperature evolution is not a realistic thermodynamic prediction; results do not exclude thermodynamic heating or ionization, and both mechanisms likely act together.
+- by: extractor
+  statement: The model addresses visibility of spicules, not energy supply to the corona; relevance to coronal heating is indirect.
+- by: extractor
+  statement: Linear theory and simulation are from the same framework of the authors; observational test not performed.
+missing:
+- field: observational evidence
+  reason: not_stated
+overflow: []

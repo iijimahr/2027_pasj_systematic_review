@@ -1,0 +1,503 @@
+schema_version: '0.2'
+card_id: 2018ApJ...860..116M
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: plage / enhanced network, 2.5D domain with ~50 Mm loops, 190 G unsigned field
+    parameters: with ion-neutral (ambipolar) diffusion; jets 50-100 km/s
+  quantitative: true
+  hedge: assert
+  statement: Type II spicules form when magnetic tension built up by convective motions near flux concentrations is carried up by ambipolar diffusion and released near plasma beta ~ 1, driving magneto-acoustic shocks and jets.
+  loc:
+    sec: '2'
+    fig: 1, 8
+    eq: ''
+    page: 2-3
+  quote_sha256: 5db6b256726c30fa9bf282f5c6a5beca30d1abd609f97e3a7e40d3a3e202f182
+- id: C2
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: highly bent field near beta ~ 1
+    parameters: second spicule driving case; example studied here
+  quantitative: false
+  hedge: assert
+  statement: Alternatively, magneto-convective motions launch magneto-acoustic waves along bent field; at beta ~ 1 the wave mode changes and, with tension release, forms the jet and Alfvenic waves.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: '3'
+  quote_sha256: 6cbfd848494f23609290d3b5b8e8bac3f7f86824fcbd1fc7f4ee217b328723ad
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loop rooted at the spicule
+    parameters: net mass flux ~1e-9 g/cm2/s, advective energy flux ~1e5 erg/cm2/s averaged over 10 min at T = 1e5 K
+  quantitative: true
+  hedge: assert
+  statement: Spicules drive magneto-acoustic shocks and flows (100-200 km/s) into the corona that fill the associated loop with mass and energy; plasma moving with the shock is heated and becomes coronal.
+  loc:
+    sec: 3.2, 3.3
+    fig: 4, 5
+    eq: 1-3
+    page: 5-7
+  quote_sha256: b026ded70b4275740494e14706e18bf678da3fc471621c2ad32772cc3caacc05
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: loop associated with the spicule (~1.5 Mm wide)
+    parameters: Joule heating 3e-5 to 1e-2 erg/cm3/s; ~1.2e24 erg/s total
+  quantitative: true
+  hedge: assert
+  statement: Released tension drives transverse waves and electric currents that propagate along the field at Alfvenic speeds into the corona, persist many minutes, and are dissipated as Joule heating in the associated loop.
+  loc:
+    sec: 3.3, 4
+    fig: 5, 6
+    eq: ''
+    page: 7-8, 11
+  quote_sha256: 6d9ea2c15986e93cf628e03cc4d0da1bda662458b9402e10a529ef43ca06b6d8
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: single simulated spicule loop
+    parameters: Joule ~1.2e24 erg/s vs advection ~9e19 erg/s
+  quantitative: true
+  hedge: assert
+  statement: Joule heating dominates spicule-related coronal energy input, up to four orders of magnitude above advective kinetic and enthalpy fluxes; together they keep the loop at coronal temperatures for tens of minutes, contradicting advection-only estimates.
+  loc:
+    sec: 3.3, 4
+    fig: 5, 6
+    eq: ''
+    page: 7-8, 11
+  quote_sha256: 194c374859ec36593798231a58eb6276e01adf1ab6bdda83f9695582be986930
+- id: C6
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: partially ionized chromosphere, spicule and surroundings
+    parameters: GOL vs non-GOL simulation
+  quantitative: true
+  hedge: assert
+  statement: Ambipolar diffusion heats ejected spicule material to transition-region temperatures within minutes, dissipates magnetic energy in the chromosphere elsewhere, and confines currents, waves and heating to spicule-related field lines.
+  loc:
+    sec: 2, 3.3.1, 4
+    fig: 6, 9
+    eq: ''
+    page: 3, 9, 11
+  quote_sha256: 81693d2f997a1472bf72d49e38a7de2bbb755e59888abee481587d843e993dae
+- id: C7
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: spicule-associated coronal loops
+    parameters: loop widths 300-900 km; flows 300-600 km; currents 500-900 km
+  quantitative: true
+  hedge: assert
+  statement: Widths of spicule-associated coronal loops are set by the photospheric magnetic topology of the spicule driver (granular scale), i.e. macro-physics rather than micro-physics.
+  loc:
+    sec: 3.1.1, 3.3.1, 4
+    fig: 3, 8
+    eq: ''
+    page: 5, 10-11
+  quote_sha256: ed638da6bfac9a44d2a7bad163839d00632f5f2e0a71429e6673cd3259df3ceb
+- id: C8
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition region and corona above spicules
+    parameters: synthetic spectra degraded to EUV spectrometer resolution
+  quantitative: true
+  hedge: assert
+  statement: Shocks, flows and Joule heating from spicules reproduce observed blue-shifted secondary components (red-blue asymmetries), line broadening, EUV spicule counterparts and propagating coronal disturbances (slow from shock/flows, fast Alfvenic from Joule heating).
+  loc:
+    sec: 3.1, 3.3, 4
+    fig: '2'
+    eq: ''
+    page: 3-4, 8, 10
+  quote_sha256: 7669bc3e9e2a87a0b5aa27a256e9a396275371823bcde9f5683608551a3d7dd7
+evidence:
+- id: E1
+  kind: simulation
+  statement: Synthetic red-blue asymmetries ~5% in coronal Fe lines at spicule location, roughly matching observations, versus ~0.1% in earlier models without type II spicules; secondary component at 40-60 km/s in TR line and 70-90 km/s in coronal lines; line widths up to 2x broader.
+  uncertainty: Single 2.5D configuration; degraded to instrument resolution; Fe XIV asymmetry very small in this cool corona.
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 788a17b295c74f781cacde0766448de340722f28444bd0617e9704b65879f4c7
+- id: E2
+  kind: simulation
+  statement: 'Synthetic EUV imager counts from the spicule ~600, 6 and 0.1 DN/s for Fe X, Fe XII, Fe XIV: detectable in 171 channel, only via running differences in 193, negligible in 211.'
+  uncertainty: Model corona is cool for an active region; specific field configuration.
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 73eae8c74c31a23929876612b03b6a86156cf382ed81efa7c922b199d0469a81
+- id: E3
+  kind: simulation
+  statement: Coronal shock jumps ~1.8 (density) and ~0.75 (velocity) versus Rankine-Hugoniot hydrodynamic predictions of 1.4 and 0.6, attributed to Lorentz force and entropy sources (Joule heating, conduction).
+  uncertainty: One snapshot (t = 1250 s).
+  loc:
+    sec: '3.2'
+    fig: '4'
+    eq: 1-3
+    page: '6'
+  quote_sha256: 8ec1f630539201fc2a4759573aa6b9f44bebae9f1559c2425f063c106e0f4208
+- id: E4
+  kind: simulation
+  statement: Advective net mass flux ~1e-9 g/cm2/s and energy flux ~1e5 erg/cm2/s at the TR averaged over 10 min (~9e19 erg/s for 300 km diameter), an order below observational estimates.
+  uncertainty: Single spicule; discrepancy with observations attributed to differing assumptions on speed and integration time.
+  loc:
+    sec: '3.3'
+    fig: '5'
+    eq: ''
+    page: '7'
+  quote_sha256: 630214503915a41b51031d00a18e718ccf5de765c06490a0894a4ebfb7c2d9f6
+- id: E5
+  kind: simulation
+  statement: Joule heating 3e-5 to 1e-2 erg/cm3/s; ~2.4e22 erg/s within the spicule, ~1.2e24 erg/s in the 1.5 Mm wide associated region above 3 Mm.
+  uncertainty: Coronal dissipation is via artificial numerical diffusion; values for one spicule; other spicules vary widely.
+  loc:
+    sec: '3.3'
+    fig: 5, 6
+    eq: ''
+    page: 7-8
+  quote_sha256: 53d6df86fb8644a4588ddb1ab64f54c51f0b3d210062a54847c6be84647269a4
+- id: E6
+  kind: simulation
+  statement: Coronal Joule heating outside spicule loops is at least an order of magnitude lower and nearly height-independent; non-GOL run has intermediate, spatially extended heating; histogram slopes differ.
+  uncertainty: 2D; event isolation hard; qualitative interpretation advised.
+  loc:
+    sec: 3.3, 3.3.1
+    fig: 5, 6, 7, 9
+    eq: ''
+    page: 8-9
+  quote_sha256: 8ab6f2bbc06cc2f90bc50aabed866b63facbdb3f1391e82e2a301b1864601cf7
+- id: E7
+  kind: simulation
+  statement: Joule heating in spicule loops decays with height as power laws with slopes ~-1 (lower chromosphere), ~-1/5 (upper chromosphere), ~-1/20 (corona).
+  uncertainty: Chromospheric dissipation from ambipolar diffusion; coronal from artificial diffusion.
+  loc:
+    sec: '3.4'
+    fig: '6'
+    eq: ''
+    page: '10'
+  quote_sha256: 69e83f677df9ce0f18ecc3c94397df602afaabf136855ede0cde45bfe839afee
+- id: E8
+  kind: simulation
+  statement: Spicule-associated loop widths 300-900 km, resolved by >20 grid points; driver current forms in photosphere with granular length ~500 km.
+  uncertainty: Dissipation length ~5 grid points; 2D limits expansion.
+  loc:
+    sec: 3.1.1, 3.3.1
+    fig: 3, 8
+    eq: ''
+    page: 5, 10
+  quote_sha256: 02fb8b4cde35737e1133d21ea09ab6727d2e089395cbf75526fdca3f9923b4f2
+premises:
+- id: P1
+  statement: Spicules have been suggested as contributors to coronal heating and solar wind driving; their mass and energy contribution is debated.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: a82929421f7b33c2b491bcd60e1b62e28e3b967bba2dd6a524737c6ed06d6ce5
+- id: P2
+  statement: Type II spicules reach 40-150 km/s and ~10 Mm, last 3-10 min in hotter lines, and are partly heated to TR temperatures.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 48aefc2e4fc49db0f4f060134e19c5bdea640499dc38358934cc6cbb62b241d4
+- id: P3
+  statement: Ambipolar diffusion is key to forming type II spicules in radiative MHD models; models without it rarely produce them.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 2
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: a1df52d2e3c50779d097d67f8ee331c7a9afd8b07af748eecd8932bec9e95ec7
+- id: P4
+  statement: Spicules show torsional and transverse motions whose wave energy flux has been claimed sufficient to power the solar wind, but generation and dissipation are unclear.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 2a21034ec229bef9ff4bc3dcbb9d2c6b7e6f600ffaac5907f7b1c9631bc66fcf
+- id: P5
+  statement: Observational estimates of spicule energy flux ~2e6 erg/cm2/s were used in advection-based models of spicule impact.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 64565876e86a99a77bb446a9a46ec87d7e53d2f4fbff81c37ddcf21f698de382
+- id: P6
+  statement: Artificial diffusion does not change the amount of Joule heating dissipated.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 982791a594ec74ac9c1e28efa0d7fe61055d9d54cd26e8602c22be434a0665ba
+assumptions:
+- id: A1
+  statement: 2.5D radiative MHD with scattering radiative transfer, field-aligned conduction and generalized Ohm's law (ambipolar diffusion); domain from 3 Mm below photosphere to 40 Mm, 96 Mm wide.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: fc2e9a9f578f4b71159506154b922b9dd37bf1ecbffdbfdc1e71ea1d491fec69
+- id: A2
+  statement: 'Only free parameter is the initial magnetic field: two opposite plage polarities, 190 G unsigned, no new flux injected.'
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 7a67dc5747ce69a792f1613661206ac933e48063d8912275aedd4716a279d1e8
+- id: A3
+  statement: Coronal dissipation by artificial numerical diffusion mimics unresolved physics (e.g. cascades, resonant absorption, KHI).
+  loc:
+    sec: 3.3, 4
+    fig: ''
+    eq: ''
+    page: 8, 11
+  quote_sha256: 2b79e5191d225a4f4650c39f1f71aa05226aaaf21d6ce831ec167f6f8b0434c3
+- id: A4
+  statement: Synthetic spectra assume statistical ionization equilibrium, optically thin emission and coronal abundances.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '3'
+  quote_sha256: e8ce02183886295386770e9e80c9c0c436cfad4e37174b1bec70e5f0208a0948
+- id: A5
+  statement: Energy estimates assume spicule radius 300 km and extent z = 3-8 Mm.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 0e221f6be3ecf19306e3f959aa76c9a7ac32b8921a05a9f4e96f6e020f1e2372
+reasoning:
+- from:
+  - P3
+  - A1
+  - A2
+  to: C1
+  note: Driving mechanism summarized from the same model setup.
+- from:
+  - A1
+  to: C2
+  note: Second driving case from the model; example studied here.
+- from:
+  - E3
+  - E4
+  to: C3
+  note: Shock jumps and advective fluxes into loop measured at TR.
+- from:
+  - E5
+  - E6
+  - A3
+  - P6
+  to: C4
+  note: Currents and transverse waves travel along field at Alfvenic speed and dissipate via Joule heating.
+- from:
+  - E4
+  - E5
+  - P5
+  - A5
+  to: C5
+  note: Comparison of Joule vs advective energy deposition for one spicule.
+- from:
+  - E6
+  - E7
+  - P3
+  to: C6
+  note: GOL vs non-GOL comparison and height profiles.
+- from:
+  - E8
+  to: C7
+  note: Loop width traced to photospheric driver current.
+- from:
+  - E1
+  - E2
+  - A4
+  to: C8
+  note: Forward-modelled spectra compared with reported observations.
+predictions:
+- id: F1
+  statement: Type II spicules should be accompanied by coronal red-blue asymmetries of ~5%, a slow PCD from shock/flows and a fast PCD propagating at Alfvenic speed from Joule heating.
+  discriminates:
+  - ohmic_dissipation
+  - shock_dissipation
+  - mass_energy_advection
+  observable: EUV line asymmetries and PCD propagation speeds
+- id: F2
+  statement: Spicule-associated coronal loops should have widths of a few hundred km set by photospheric driver scale.
+  discriminates: []
+  observable: coronal loop width distribution
+diagnostics:
+- id: D1
+  quantity: red-blue asymmetry of coronal lines
+  result: ~5% synthetic, matching observations; ~0.1% in models without type II spicules
+  discriminates:
+  - mass_energy_advection
+  - shock_dissipation
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 28ec5a954a8888d6d917164d0cd25ba2dc0c58593d57585c19805f6d6b2d2f06
+- id: D2
+  quantity: Doppler velocity of secondary component
+  result: 40-60 km/s in TR line, 70-90 km/s in coronal lines
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 433e3a713763e3c7bee59785e4576cb96e719b0bd16983a0a9b0bf19ee077f37
+- id: D3
+  quantity: nonthermal line width
+  result: up to 2x broader at spicule acceleration site
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: '3.1'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: e2450abb84ab23b36062efbda3cbe82a1c3b27f563a76447c4f44976c590e8b7
+- id: D4
+  quantity: propagation speed of coronal disturbances
+  result: slow PCD from shock and flows; fast PCD at Alfvenic speed from Joule heating
+  discriminates:
+  - ohmic_dissipation
+  - shock_dissipation
+  loc:
+    sec: 3.1, 3.3
+    fig: '2'
+    eq: ''
+    page: 4, 8
+  quote_sha256: d5c10ba94e37d57e45fd589f6ed31e0629390d1832c9c1137e28f8009a8c5065
+limitations:
+- by: author
+  statement: '2.5D model: current build-up and braiding are more efficient in 3D; results qualitative rather than quantitative.'
+- by: author
+  statement: Coronal dissipation is numerical (artificial diffusion); real Sun may cascade to smaller scales first.
+- by: author
+  statement: Model corona is cool and limited to one field configuration; Fe XIV signals too weak.
+- by: author
+  statement: Hard to separate braiding and wave heating; wave modes in 3D (kink, sausage, Alfven) may change energy deposition.
+- by: author
+  statement: Contributions of Joule heating, advection and waves vary widely between spicules; numbers given for a single spicule.
+missing: []
+overflow: []

@@ -1,0 +1,52 @@
+bibcode: 2021ApJ...910...90H
+question: Whether a thermally driven polytropic wind or an Alfvén-wave-driven (wave pressure plus turbulent dissipation) wind reproduces observed solar wind properties (speed bimodality, speed-source temperature anti-correlation, cycle variation).
+context:
+  phenomenon: global solar wind from coronal holes and streamers over solar cycle 23
+  conditions: 2.5D axisymmetric MHD (PLUTO), 1-20 R_sun, WSO synoptic maps with quadrature-added non-axisymmetric modes; AW model with WKB wave transport, R = 0.1 reflection, ad-hoc extra heating Fh
+alternatives:
+- label: polytropic (thermally driven) wind model
+  arrows:
+  - thermal_pressure_acceleration
+  predicted_signature: only weakly pronounced bimodality (~100 km/s range, max 280 km/s); positive correlation of terminal speed with source temperature; weak/anti-correlation of mass loss with cycle
+- label: Alfvén wave driven wind model (AW model)
+  arrows:
+  - wave_excitation
+  - upward_propagation
+  - wave_reflection
+  - turbulent_cascade
+  - turbulent_dissipation
+  - wave_pressure
+  - thermal_pressure_acceleration
+  predicted_signature: bimodal speed distribution (~350 and ~800 km/s); anti-correlation of terminal speed with coronal source temperature; mass and angular momentum loss correlated with cycle
+discriminants:
+- quantity: distribution of wind speed at 20 R_sun (bimodality and breadth)
+  kind: combined
+  how_measured: simulated poloidal/radial speed histograms compared with Ulysses observations
+  why_it_discriminates: An additional acceleration and heating source is needed to produce the observed bimodality and breadth; the thermal-only model gives a narrow distribution.
+- quantity: correlation between terminal wind speed and coronal source temperature
+  kind: combined
+  how_measured: Spearman correlation along open field lines in simulations vs observed anti-correlation (Geiss et al. 1995)
+  why_it_discriminates: Polytropic winds give positive correlation (Parker-like) contrary to observations; AW model gives -0.89.
+- quantity: mass loss rate variation over cycle 23
+  kind: combined
+  how_measured: simulations over 19 WSO maps compared with Ulysses-based estimates (McComas et al. 2008)
+  why_it_discriminates: In the AW model the Poynting flux depends on surface magnetic energy, so mass loss tracks the cycle; polytropic model gives weak or anti-correlated variation.
+result:
+  favored: Alfvén wave driven wind model (AW model)
+  disfavored:
+  - polytropic (thermally driven) wind model
+  strength: suggestive
+  caveats: 2.5D axisymmetry lacks full 3D topology; non-axisymmetric modes added by quadrature (trends partly depend on it); ad-hoc heating term Fh; average Alfvén radius smaller than Helios estimates; maximum mass loss higher than observed; cause of anti-correlation only 'probably' identified; Alfvén radius scaling similar between models.
+  what_would_settle_it: Simulations with full three-dimensional surface magnetic field topology.
+evidence:
+- loc: Abstract
+  quote_sha256: 6ca07c5168b97b7ae0a57f28219186dc3129a9624105896e8aafa4260d46836e
+- loc: Sect. 3.2
+  quote_sha256: f9df3917ef2bedd80bfaff4bd715ab3e8370cbfab9b723bcba024f487a8b2a18
+- loc: Sect. 6
+  quote_sha256: bc50ec461f3ef6029f7dccfcac1751df6781eafb45a15034343c3bc931a57acd
+- loc: Sect. 5
+  quote_sha256: 89d52f1dd45bb9ff50b164178f651e9aa2315470c791d7ccf595e08b9f85a6f7
+- loc: Sect. 4.3
+  quote_sha256: 19e201e2245932db34088f2cde24f5d1e4abd63e771370f891382fdb2c971ce8
+note: The AW model includes an ad-hoc heating term Qh (attributed possibly to nanoflares), so it is not a pure wave model. Paper also derives scaling laws for mass loss and Alfvén radius; mentions interchange reconnection (Fisk 2003) only as earlier suggestion, not tested.

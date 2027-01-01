@@ -1,0 +1,172 @@
+blind_id: Ka32d981afb
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: kinetic_instability
+    to: ion_cyclotron_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open-field funnel of a polar coronal hole (local analysis at x=9.4 Mm, z=2.5 Mm)
+    parameters: transverse density length scale L = 1 km; drift ~0.0057 V_Ap; plasma beta ~0.0097
+  quantitative: true
+  hedge: suggest
+  statement: Cross-field electron-ion drift currents sustained by fine transverse density structure in open coronal funnels provide enough free energy to drive micro-instabilities in the ion-cyclotron frequency range.
+- id: C2
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: open corona / coronal hole
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: These micro-instabilities may be a prolific source of the high-frequency ion-cyclotron waves invoked to heat the open corona through kinetic wave dissipation; the dissipation step itself is not computed.
+- id: C3
+  process:
+  - from: slow_wave@corona
+    arrow: kinetic_instability
+    to: slow_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: coronal funnel
+    parameters: two-fluid e-p and three-fluid e-p-He2+; propagation angle 75-89 deg
+  quantitative: true
+  hedge: assert
+  statement: The instability arises from coupling between forward and backward propagating slow-mode waves; adding alpha particles yields a second, weaker slow-mode instability at very oblique angles.
+- id: C4
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: wave_reflection
+    to: ion_cyclotron_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: coronal funnel near z=2.5 Mm
+    parameters: L = 1 km
+  quantitative: true
+  hedge: assert
+  statement: Ray tracing shows the unstable waves propagate upward only a short distance and are then reflected downward; growth is intermittent upward and ceases on the downward leg.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Local dispersion relation of collisionless multi-fluid model: with zero density gradient all modes (slow, Alfven, fast extensions) are stable; with L = 1 km the forward/backward symmetry breaks and slow modes merge into one unstable mode with normalized growth rate not exceeding ~0.007.'
+  uncertainty: Linear, local WKB analysis at a single funnel location.
+- id: E2
+  kind: theory
+  statement: Two-fluid maximum growth rate gamma/Omega_p ~ 0.008 for L = 1 km and theta 75-85 deg; growth rate decreases and the unstable angular range narrows (to theta >~ 85 deg) as L increases.
+  uncertainty: Parameter scan over L up to ~5 km at kV_Ap/Omega_p = 1.
+- id: E3
+  kind: theory
+  statement: 'Three-fluid case with alpha abundance 0.1 n_p: a second slow-mode instability appears at theta >~ 84-87 deg, maximum near kV_Ap/Omega_p ~ 5, about 6 times smaller growth rate (<~ 0.0015 Omega_p) than the first.'
+  uncertainty: Same local linear analysis.
+- id: E4
+  kind: theory
+  statement: 'Ray tracing of the two-fluid unstable wave: guided along field lines to about x~11 Mm, z~2.6 Mm, then unguided, reflected at a maximum height (<~ 2.7 Mm); growth rate peaks intermittently up to <= 0.025 Omega_p and ceases at the reflection height.'
+  uncertainty: WKB ray tracing; launched from one location with several initial angles.
+- id: E5
+  kind: theory
+  statement: 'Ray tracing of the three-fluid second instability: propagates as a guided mode for a very small distance (~0.002 Mm in height, y < 0.004 Mm) before reflection, with growth rate below ~0.006 Omega_p.'
+  uncertainty: Same ray-tracing approach.
+- id: E6
+  kind: analysis
+  statement: Order-of-magnitude comparison shows the drift from the horizontal density gradient exceeds the gravitational guiding-center drift by roughly the ratio H/L.
+  uncertainty: Order-of-magnitude estimate.
+premises:
+- id: P1
+  statement: High-frequency ion-cyclotron waves have been conjectured to heat the corona through kinetic dissipation, but their solar origin is unclear.
+  source: external
+- id: P2
+  statement: Radio propagation measurements indicate transverse density filaments as small as ~1 km at the coronal base and ~10 km at 2-5 Rsun.
+  source: external
+- id: P3
+  statement: Other proposed sources of ion-cyclotron waves include small-scale network reconnection, turbulent cascade of low-frequency waves, mode conversion, and micro-instabilities driven by heat flux, outflows, current fluctuations or ion beams.
+  source: external
+- id: P4
+  statement: Background density/temperature from standard semi-empirical chromosphere and lower-corona models; magnetic field from a 2-D potential funnel model rooted at a supergranule boundary.
+  source: external
+- id: P5
+  statement: Gradients in density, temperature, pressure or field imply plasma currents that can supply free energy for micro-instabilities.
+  source: general
+assumptions:
+- id: A1
+  statement: Collisionless multi-fluid description with neglected electron inertia and isotropic pressure, justified because ion inertial length is much smaller than the collisional mean free path.
+- id: A2
+  statement: 'WKB approximation: wavelengths smaller than the non-uniformity scale; linear perturbations.'
+- id: A3
+  statement: Only a transverse (x) density gradient is considered, linear and locally increasing by up to a factor 10, with vertical scale height H much larger than L.
+- id: A4
+  statement: Transverse length scale L = 1 km chosen from radio measurements; constant alpha concentration 0.1 n_p along the ray.
+reasoning:
+- from:
+  - P2
+  - P5
+  - A3
+  - A4
+  - E6
+  to: C1
+  note: Observed fine transverse density scales imply a cross-field drift current larger than gravitational drift, a free-energy source.
+- from:
+  - A1
+  - A2
+  - E1
+  - E2
+  - E3
+  to: C1
+  note: Local dispersion analysis finds unstable modes in the ion-cyclotron frequency range when L is small.
+- from:
+  - E1
+  - E3
+  to: C3
+  note: Instability identified as coupling of forward and backward slow modes in two- and three-fluid cases.
+- from:
+  - E4
+  - E5
+  - A2
+  to: C4
+  note: Ray tracing follows the unstable wave path and growth rate, showing reflection and cessation of growth.
+- from:
+  - C1
+  - P1
+  to: C2
+  note: Heating role is inferred from prior work on ion-cyclotron dissipation, not computed here.
+predictions:
+- id: F1
+  statement: Instability growth weakens and is confined to more oblique propagation as the transverse density scale L increases; it requires km-scale density structure.
+  discriminates:
+  - kinetic_instability
+  observable: transverse density length scale in coronal funnels (radio scintillation/propagation)
+diagnostics: []
+limitations:
+- by: author
+  statement: Unstable waves propagate upward only a short distance before reflection, and growth ceases on the downward leg.
+- by: author
+  statement: Gravitationally driven transverse currents could also matter at gyrokinetic scales but are expected to give smaller growth by H/L.
+- by: extractor
+  statement: Linear, local analysis at a single funnel location; no saturation amplitude, energy flux or heating rate is computed, so the heating link is not quantified.
+- by: extractor
+  statement: The unstable mode is described as coupled slow modes in the ion-cyclotron frequency range; whether it is an ion-cyclotron wave able to heat ions is asserted from frequency range only.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

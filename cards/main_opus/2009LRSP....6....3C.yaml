@@ -1,0 +1,582 @@
+schema_version: '0.2'
+card_id: 2009LRSP....6....3C
+variant: heavy
+paper_type:
+- review
+- simulation
+origin_type:
+- review
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    - 3b
+    region: open flux tubes, coronal holes and streamer edges
+    parameters: 1D one-fluid model with 5-10 min photospheric Alfven wave spectrum constrained by bright-point motions
+  quantitative: true
+  hedge: suggest
+  statement: In the wave/turbulence-driven model, most heating along open flux tubes comes from turbulent dissipation of partially reflected Alfven waves driven by photospheric motions. Waves of 5-10 min period alone appear sufficient for observed heating and wind acceleration.
+  loc:
+    sec: '5.2'
+    fig: ''
+    eq: '1'
+    page: 17-18
+  quote_sha256: 36d1d8df6c3229ba528653c42f49e305b7df0da3ded6e54ed484ee1f3c60dacf
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: fast and slow wind
+    parameters: wind acceleration from gas, acoustic and Alfven wave pressure gradients
+  quantitative: true
+  hedge: suggest
+  statement: With identical photospheric wave boundary conditions, varying only the flux-tube expansion reproduces fast and slow wind; heating below the critical point gives slower, denser wind, heating above it gives faster wind.
+  loc:
+    sec: '5.2'
+    fig: '9'
+    eq: ''
+    page: '18'
+  quote_sha256: e1c760eba4adc5499ae780ec6130aaac54d2c855a769f9e5d3edd44e20b3f40e
+- id: C3
+  process:
+  - from: alfven_wave@photosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: low corona
+    parameters: thin flux tube scaling with bright-point filling factor
+  quantitative: true
+  hedge: suggest
+  statement: The turbulent heating rate scales linearly with the mean magnetic flux density at the coronal base, consistent with observed linear flux-heating scalings for solar regions and other stars.
+  loc:
+    sec: '5.2'
+    fig: ''
+    eq: '2'
+    page: '20'
+  quote_sha256: a42b896b8163b8ab5b79151502019801283648193e97d5e04c86dbc83b96d472
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: closed loops in the low corona
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Loops in the low corona appear to be heated by small-scale intermittent reconnection driven by continual footpoint stressing; its effect on wind acceleration is not yet known.
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: ''
+    page: '16'
+  quote_sha256: f5f9356075401673a0091c5d301796199764cedd331937c48bd694a366ca5d57
+- id: C5
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_emergence
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: open flux tubes adjacent to closed loops
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: In reconnection/loop-opening models, open flux tubes are energized by stochastic reconnection with emerging and jostled closed loops; like wave/turbulence models they reproduce basic fast/slow wind, charge-state and FIP trends, but are harder to test quantitatively.
+  loc:
+    sec: 5.1, 5.3
+    fig: ''
+    eq: ''
+    page: 16, 21
+  quote_sha256: 57b123d7814bcb69eac18965e34b0f4f8ae38f8d6c1de6c3cad3a99c88fb61da
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: kinetic_alfven_wave@corona
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: extended corona of coronal holes
+    parameters: heavy ions O+5, Mg+9
+  quantitative: true
+  hedge: suggest
+  statement: Strong preferential perpendicular heating and acceleration of heavy ions point to collisionless Alfven-wave damping by ion cyclotron resonance, but a perpendicular cascade produces kinetic Alfven waves rather than cyclotron waves, so complete models do not yet exist.
+  loc:
+    sec: Abstract, 5.4
+    fig: '11'
+    eq: ''
+    page: 1, 21-23
+  quote_sha256: 839f1138e7dbb85ccf148ef6a835cde0cd855873ce8e035783e4769022dcd9b1
+- id: C7
+  process:
+  - from: kinetic_alfven_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: corona and fast wind, low beta
+    parameters: linear KAW dissipation
+  quantitative: false
+  hedge: suggest
+  statement: Linear dissipation of kinetic Alfven waves at low beta would heat electrons in the parallel direction, the opposite of the observed perpendicular ion heating; nonlinear or multi-step routes are proposed instead.
+  loc:
+    sec: '5.4'
+    fig: ''
+    eq: ''
+    page: '23'
+  quote_sha256: 03c498a303fa8c30b4557b1f2591b3662ac1b068d842beec2f522c4e7888377d
+- id: C8
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: ion_cyclotron_wave@chromosphere
+  - from: ion_cyclotron_wave@chromosphere
+    arrow: upward_propagation
+    to: ion_cyclotron_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: network base of coronal holes
+    parameters: basal generation of ion cyclotron waves
+  quantitative: true
+  hedge: possible
+  statement: 'Basal generation of high-frequency cyclotron waves by network reconnection is questioned: lower charge-to-mass ions would absorb them first, and radio scintillation data disagree; criticisms are not definitive.'
+  loc:
+    sec: '5.4'
+    fig: ''
+    eq: ''
+    page: 22-23
+  quote_sha256: 1b6ea9d4a5af4246742f721e8203d46400b627bbe6d2a6143972a53d589ea778
+- id: C9
+  process:
+  - from: nonthermal_particles@chromosphere
+    arrow: velocity_filtration
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: corona
+    parameters: suprathermal tails
+  quantitative: false
+  hedge: possible
+  statement: Velocity filtration needs strong suprathermal tails in the upper chromosphere, where collisions should thermalize them; evidence is mixed, and an exospheric model would likely give parallel exceeding perpendicular temperature, unlike observations.
+  loc:
+    sec: '5.4'
+    fig: ''
+    eq: ''
+    page: 25-26
+  quote_sha256: 7a9415601dc1caf8c74efbbabb63208619efd5d0c8758c13cadc1d00c99ab2c0
+- id: C10
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  - from: thermal_energy@transition_region
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: polar plumes and jets
+    parameters: basal heating bursts
+  quantitative: false
+  hedge: possible
+  statement: Plumes are modelled as flux tubes with concentrated basal heating balanced by conductive losses, raising density and lowering extended-corona temperature and outflow speed; jets and plumes may differ only in burst duration.
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 38641df45b5961ad021702eef65fc4be9e165e5df2270fbb6dee5f78b3647cf2
+evidence:
+- id: E1
+  kind: observation
+  statement: UV coronagraph spectroscopy shows O+5 perpendicular kinetic temperatures above 200 MK, anisotropy possibly T_perp/T_par ~ 10, and Ti/Tp greater than mass-proportional in coronal holes.
+  uncertainty: Some re-analyses found anisotropy not required depending on assumed density; a re-analysis searching full parameter space retained anisotropy above ~2.1 Rsun.
+  loc:
+    sec: '4.3'
+    fig: 6, 7
+    eq: ''
+    page: 11-13
+  quote_sha256: cb946a953997fc03f130e7c139ef6dcb42ecb6bf99332ec3073185eb374e881e
+- id: E2
+  kind: observation
+  statement: Doppler dimming indicates O+5 outflow speeds up to about twice the proton speeds at large heights; fast wind reaches half its terminal 700-800 km/s by 2-4 Rsun.
+  uncertainty: Large range from uncertainties in density and flux-tube area factor; equatorial hole speeds ~3 times lower at 2-3 Rsun.
+  loc:
+    sec: 4.2, 4.3
+    fig: '8'
+    eq: ''
+    page: 10, 13-14
+  quote_sha256: 0dedadc1ae96db96bcfd6a0a96f358fd36bffe7d2c9a7641b7ff9a9ab6d40efc
+- id: E3
+  kind: observation
+  statement: Proton perpendicular kinetic temperatures ~2-3.5 MK; after subtracting modelled Alfven wave broadening, proton heating relative to electrons is only marginal (Tp > Te).
+  uncertainty: Tp and Te measurements do not fully overlap in radius.
+  loc:
+    sec: '4.3'
+    fig: '6'
+    eq: ''
+    page: '12'
+  quote_sha256: fad3d816c0e2108969791b128175e64a3416db5ca27fc752b76c764d28a0b177
+- id: E4
+  kind: simulation
+  statement: 1D wave/turbulence model with fixed photospheric boundary reproduces Ulysses latitude dependence of wind speed, O7+/O6+ ratio ~30 times larger in slowest active-region wind than polar fast wind, and FIP enhancement in slow wind.
+  uncertainty: Quenching exponent n = 1 standard, n = 2 tested.
+  loc:
+    sec: '5.2'
+    fig: '9'
+    eq: '1'
+    page: 18-19
+  quote_sha256: c034180cf1148388c54cefdd9b080d28282286814a3972bb1ab84c6594bdb808
+- id: E5
+  kind: simulation
+  statement: Model specific entropy at 1 AU correlates positively with wind speed, matching in situ data.
+  uncertainty: Not stated.
+  loc:
+    sec: '5.2'
+    fig: '10'
+    eq: ''
+    page: 19-20
+  quote_sha256: c8e4ca5d311ce54488c78dd4ac30795fd88fdceaf14e89ce3771ace990a1e804
+- id: E6
+  kind: observation
+  statement: Compressive intensity oscillations of 10-30 min period with dn/n ~ 0.03-0.15 consistent with upward slow-mode waves in coronal holes; spectroscopic evidence mounting for transverse Alfven waves.
+  uncertainty: Some Ly-alpha oscillation claims provisional due to instrumental effects.
+  loc:
+    sec: 4.2, 4.3
+    fig: ''
+    eq: ''
+    page: 10-11
+  quote_sha256: a1391c2fb8ac8dbde6e6fc52b89f58310897732cccd6b561f17721034ee4f8cc
+- id: E7
+  kind: observation
+  statement: Plumes show narrower line widths and lower outflow speeds than interplume; plume/interplume density ratio ~2 and ~25% filling at ~2 Rsun.
+  uncertainty: Low-height data less clear-cut; line-of-sight mixing.
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: fa8650580baaeca8b6823bca5e8449b9d424c97841b578469e39ebbdcd1e4807
+- id: E8
+  kind: observation
+  statement: Off-limb electron temperatures ~0.8 MK from line ratios are lower than heavy-ion temperatures even at ~1.05 Rsun and disagree with frozen-in charge states.
+  uncertainty: Reconciliation may need non-Maxwellian electrons or differential flows.
+  loc:
+    sec: '4.3'
+    fig: '6'
+    eq: ''
+    page: '11'
+  quote_sha256: 7bc9a4641a639e380d606318de2fa661c516c2b532e1c1a4300a97b5c5ab608b
+premises:
+- id: P1
+  statement: Large coronal holes are the source of high-speed wind streams via superradially expanding open flux.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: ab0c44a0625f2b88bbba84faa7d347cc7343db3d2f6a0857145bca9cc198110e
+- id: P2
+  statement: Heating below the sonic critical point produces slower, denser wind; heating above it produces faster wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.2'
+    fig: ''
+    eq: ''
+    page: '18'
+  quote_sha256: 06cd793a1aaaf321e72e8d19dceaa945bebac300e773a6fb14588a4123d6c36e
+- id: P3
+  statement: Turbulent cascade with strong guide field proceeds mainly to high perpendicular wavenumber, producing kinetic Alfven waves rather than ion cyclotron waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.4'
+    fig: ''
+    eq: ''
+    page: '23'
+  quote_sha256: a0b94e45d1d23442574298b3f6d07888cd6f1460834c81199b8c250dfb81c57a
+- id: P4
+  statement: Photospheric horizontal motions of strong-field bright points constrain the Alfven wave spectrum at the base, dominated by 5-10 min periods.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.2'
+    fig: ''
+    eq: ''
+    page: 17-18
+  quote_sha256: 775e4e8df09b42dfd570b28802ad8092c76c20aa3550f1ad6d6b75810e611b28
+- id: P5
+  statement: The magnetic carpet shows continual emergence, merging and cancellation of small-scale elements; reconnection is the likely channel to heat.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.3'
+    fig: ''
+    eq: ''
+    page: '21'
+  quote_sha256: 9e6b3dc97bac99299a375a9366e3987d730ee5328feec6be1270bde3e9a8ddcd
+- id: P6
+  statement: Small-scale flux emergence rate is lower in unipolar coronal holes than mixed-polarity regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 43d4fd7b4bd09f11f141c051f65288b2ad697e0887ba21b306927c0abe4f5ff4
+assumptions:
+- id: A1
+  statement: Turbulent perpendicular correlation length scales with flux-tube width.
+  loc:
+    sec: '5.2'
+    eq: '1'
+    page: '18'
+  quote_sha256: 9aa82084d4f5d8a1ebe69084f09d13a277bb72223481b84e27af53883998f60f
+- id: A2
+  statement: Phenomenological turbulent heating rate with a quenching efficiency factor (n = 1 mostly).
+  loc:
+    sec: '5.2'
+    eq: '1'
+    page: '18'
+  quote_sha256: 0d9c211557a25a7ffcadd4d27140a5d72fc436dc8c94d2346818a7acb77d49f6
+- id: A3
+  statement: Thin flux tube pressure equilibrium below merging height for the scaling law.
+  loc:
+    sec: '5.2'
+    eq: '2'
+    page: '20'
+  quote_sha256: 58ab004387764b067aaa4b0af288356de57cd82360515fb4c019b3bf16c705be
+- id: A4
+  statement: Neutral hydrogen properties proxy for protons below ~3 Rsun.
+  loc:
+    sec: '4.3'
+    page: '11'
+  quote_sha256: 48293d428063954127976f9d0b6e2f12fb47287fa5c59cf15e739e800c7a53ea
+- id: A5
+  statement: Identical photospheric boundary conditions for all flux tubes; only magnetic field radial dependence varies.
+  loc:
+    sec: '5.2'
+    fig: '10'
+    page: '20'
+  quote_sha256: d01f25b72d24c8c29ff3b61794914dc27ad35521e33a37343995c563af30ce93
+reasoning:
+- from:
+  - P4
+  - A1
+  - A2
+  - A5
+  - E4
+  - E5
+  to: C1
+  note: Model with empirical wave input reproduces observed wind and heating, so reflection-driven turbulence suffices.
+- from:
+  - P2
+  - E4
+  - A5
+  to: C2
+  note: Expansion factor sets critical point and where heat is deposited, giving fast/slow dichotomy.
+- from:
+  - A3
+  - A1
+  to: C3
+  note: Thin-tube scalings in Eq. 1 give Q proportional to f*, i.e., to B.
+- from:
+  - P5
+  to: C4
+  note: Magnetic carpet dynamics and reconnection as heat channel for loops.
+- from:
+  - P5
+  - P6
+  to: C5
+  note: Open flux rooted near closed loops; loop-length vs Te vs wind speed correlations suggest Poynting flux transfer.
+- from:
+  - E1
+  - E2
+  - E8
+  to: C6
+  note: Ti >> Tp > Te and T_perp > T_par favor ion cyclotron resonance.
+- from:
+  - P3
+  - E1
+  to: C7
+  note: Linear KAW damping heats electrons parallel, contradicting observed ion perpendicular heating.
+- from:
+  - E1
+  to: C8
+  note: Resonance ordering by charge-to-mass would absorb basal waves before O+5/Mg+9; radio scintillation inconsistency.
+- from:
+  - E1
+  to: C9
+  note: Predicted anisotropy sense opposes observed.
+- from:
+  - E7
+  to: C10
+  note: Base-heated plume model consistent with lower temperatures and speeds in plumes.
+predictions:
+- id: F1
+  statement: Comparing measured and modelled solar wind specific entropy may discriminate competing acceleration explanations since entropy marks near-Sun heating location.
+  discriminates:
+  - turbulent_dissipation
+  - interchange_reconnection
+  observable: proton specific entropy vs wind speed at 1 AU
+- id: F2
+  statement: Radio sounding (scintillation, Faraday rotation) and high-resolution UV line profiles (non-Maxwellian ion distributions) can test ion heating mechanisms.
+  discriminates:
+  - ion_cyclotron_resonance
+  - landau_damping
+  - velocity_filtration
+  observable: density/velocity/field fine structure; UV line-profile shapes
+- id: F3
+  statement: Velocity filtration in an exospheric model would likely give T_par >> T_perp for minor ions.
+  discriminates:
+  - velocity_filtration
+  observable: minor-ion temperature anisotropy
+diagnostics:
+- id: D1
+  quantity: O+5 perpendicular temperature, anisotropy, Ti/Tp vs mass ratio
+  result: T_perp > 200 MK, anisotropy up to ~10, more than mass-proportional
+  discriminates:
+  - ion_cyclotron_resonance
+  - landau_damping
+  - velocity_filtration
+  loc:
+    sec: 4.3, 5.4
+    page: 12-13, 25
+  quote_sha256: 7b2b9dbbecd55b2c6ccaeee54ae52a79b3190bce7dd139adbef8558310b0a965
+- id: D2
+  quantity: O7+/O6+ charge-state ratio and Fe/O FIP ratio
+  result: Both wave/turbulence and reconnection models reproduce fast/slow trends
+  discriminates:
+  - turbulent_dissipation
+  - interchange_reconnection
+  loc:
+    sec: 5.1, 5.2
+    page: 16, 19
+  quote_sha256: 101689e0d9087ec01dfcb3bc4b88b8eaf7ffb98e0ddda4ad4970da91888d84cc
+- id: D3
+  quantity: proton specific entropy
+  result: positively correlated with wind speed in data and model
+  discriminates:
+  - turbulent_dissipation
+  - interchange_reconnection
+  loc:
+    sec: '5.2'
+    fig: '10'
+    page: 19-20
+  quote_sha256: 4c00ee09db942ba415494bc5de2fa0ca255c66f4ba9d5468b4c49cc750d0db52
+- id: D4
+  quantity: FIP abundance in coronal holes
+  result: near-photospheric in holes and fast wind, enhanced elsewhere
+  discriminates:
+  - wave_pressure
+  loc:
+    sec: '3'
+    page: '5'
+  quote_sha256: 1c9cba43f2a113804fa4da542396bbbb0a93b1848bcf636a3ccc531810e6f14f
+- id: D5
+  quantity: Doppler blueshifts in network lanes
+  result: interpretation as wind launching not definitive
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: '3'
+    page: '7'
+  quote_sha256: 5cd43c8731aa30e8aee159584d113c1b2adc794acb6ca422ccc1b855c3c4376b
+limitations:
+- by: author
+  statement: Both wave/turbulence and reconnection/loop-opening models pass basic tests; existing comparisons may not be comprehensive enough to discriminate.
+- by: author
+  statement: Photospheric wave spectrum (5-10 min) differs from solar wind fluctuation spectrum (hours); unknown whether low-frequency power is missed.
+- by: author
+  statement: Reconnection/loop-opening needs 3D multi-scale models; open flux fraction and energy partition unknown.
+- by: author
+  statement: Many kinetic ion-heating mechanisms remain untested and need specific predictions.
+- by: extractor
+  statement: Review; the quantitative model results are largely the author's own prior work.
+missing: []
+overflow:
+- field: evidence
+  dropped: 2
+  kinds: observation (He I 10830 hole diagnostics, polar jets hot/cool)
+- field: claims
+  dropped: 2
+  kinds: list of nonlinear KAW/ion-heating routes (electron holes, shear instability, stochastic heating); plume disappearance by instabilities

@@ -1,0 +1,181 @@
+blind_id: K3432b9074c
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    - '4'
+    region: slow Alfvenic wind; patches of switchbacks inside 40 Rsun (~35 Rsun)
+    parameters: inner-heliosphere probe encounter 2
+  quantitative: false
+  hedge: suggest
+  statement: Patches of switchbacks with enhanced proton parallel temperature are consistent with formation by reconnection-associated mechanisms in the corona, e.g. intermittent reconnection outflows (jets/jetlets) driven by footpoint motion, possibly within extended coronal plumes.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: switchback patches, proton core
+    parameters: parallel proton temperature
+  quantitative: false
+  hedge: possible
+  statement: Enhanced proton parallel temperature in patches may result from ion-scale processes within reconnection exhausts.
+- id: C3
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_cascade
+    to: magnetic_free_energy@solar_wind
+  - from: magnetic_free_energy@solar_wind
+    arrow: turbulent_dissipation
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '4'
+    region: inside switchbacks / patches
+    parameters: parallel proton temperature
+  quantitative: false
+  hedge: possible
+  statement: Alternatively, enhanced turbulence within switchbacks may lead to increased dissipation at smaller-scale coherent structures such as current sheets, heating protons in the parallel direction.
+- id: C4
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: shock_dissipation
+    to: kink_wave@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: switchbacks
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Other origins […].
+evidence:
+- id: E1
+  kind: observation
+  statement: Proton core parallel temperature is enhanced inside patches of switchbacks while perpendicular temperature stays roughly constant; parallel temperature rises from ~2e5 K outside to a saturation ~4e5 K as the field deflects up to 60 deg from radial.
+  uncertainty: single encounter, example six-hour interval shown; ~7 s cadence fits; magnitude of density not focused due to calibration
+- id: E2
+  kind: observation
+  statement: Patches are marked by negative transverse deflections in both tangential field and tangential flow; parallel temperature is highly anti-correlated with these, giving a dependence on the field angle from radial.
+  uncertainty: correlation stated qualitatively, no coefficient given
+- id: E3
+  kind: observation
+  statement: Patches sometimes show small enhancements in proton and electron density; field magnitude roughly constant.
+  uncertainty: not always present; proton density calibration ongoing
+- id: E4
+  kind: analysis
+  statement: Velocity-space cuts show broadening of the core parallel to B inside the patch, so the parallel temperature increase is not a field-of-view artefact; perpendicular temperature exceeds parallel throughout.
+  uncertainty: partial obscuration by heat shield; fits require at least three bins and angular fluctuation < 10 deg
+- id: E5
+  kind: observation
+  statement: The correlation between parallel temperature and field angle persists throughout the whole second encounter (not shown).
+  uncertainty: not shown in paper
+premises:
+- id: P1
+  statement: Switchbacks are Alfvenic rotations with nearly constant field strength and enhanced radial velocity.
+  source: external
+- id: P2
+  statement: Individual switchbacks with full field reversal show parallel temperature similar to outside.
+  source: external
+- id: P3
+  statement: Patches may be the in situ manifestation of extended coronal plumes; coronal jets/jetlets arise from reconnection driven by footpoint motion.
+  source: external
+- id: P4
+  statement: Ion-scale processes in reconnection exhausts and turbulence-generated current sheets can heat ions; at 1 AU, parallel temperature enhancement with field deflection was linked to turbulent dissipation.
+  source: external
+assumptions:
+- id: A1
+  statement: Proton core is described by a gyrotropic bi-Maxwellian.
+- id: A2
+  statement: Under spherical polarisation with constant |B|, tangential field/flow deflections map to the angle from radial.
+- id: A3
+  statement: Observed temporal variations are interpreted as spacecraft crossing spatial structures (patches) of coronal origin.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E5
+  - A2
+  - A3
+  to: C1
+  note: Patch-scale plasma signature distinct from surroundings implies switchbacks embedded in larger structure of common coronal origin; combined with P3 (plumes, jets from footpoint-driven reconnection) gives reconnection origin.
+- from:
+  - E1
+  - E4
+  - P4
+  - A1
+  to: C2
+  note: Robust parallel heating inside patches is attributed possibly to ion-scale reconnection exhaust processes.
+- from:
+  - E1
+  - P4
+  to: C3
+  note: 'Alternative: turbulence dissipation at current sheets, as interpreted at 1 AU.'
+- from:
+  - P1
+  to: C4
+  note: Alternative origin of switchbacks as steepened Alfven waves is kept open.
+predictions:
+- id: F1
+  statement: As spacecraft tangential velocity increases in future encounters, the functional dependence of parallel temperature on field angle (e.g. ~sin theta) can be tested.
+  discriminates: []
+  observable: parallel proton temperature vs field angle
+- id: F2
+  statement: Coordination with remote sensing should link patches to intermittent coronal sources (plumes, jets).
+  discriminates:
+  - magnetic_reconnection
+  - turbulent_dissipation
+  observable: remote sensing source mapping of patches
+diagnostics:
+- id: D1
+  quantity: proton temperature anisotropy (parallel vs perpendicular core temperature)
+  result: parallel temperature enhanced in patches, perpendicular constant and larger overall
+  discriminates:
+  - magnetic_reconnection
+  - turbulent_dissipation
+- id: D2
+  quantity: Alfvenicity / transverse flow and field deflection
+  result: negative BT and vT deflections identify patches
+  discriminates: []
+limitations:
+- by: author
+  statement: Insufficient data to confirm the functional dependence of parallel temperature on field angle.
+- by: author
+  statement: Spacecraft cutting through different plasma structures complicates interpretation; temporal vs structural changes not yet disentangled.
+- by: author
+  statement: Limited instrument field of view (heat shield); proton density calibration ongoing.
+- by: extractor
+  statement: Coronal origin interpretation is not tested directly; no source mapping or reconnection signature is shown.
+missing:
+- field: quantitative energy budget
+  reason: not_stated
+overflow: []

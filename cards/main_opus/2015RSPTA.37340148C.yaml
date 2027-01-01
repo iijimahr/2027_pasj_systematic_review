@@ -1,0 +1,551 @@
+schema_version: '0.2'
+card_id: 2015RSPTA.37340148C
+variant: heavy
+paper_type:
+- review
+origin_type:
+- review
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: open-field regions, coronal holes
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Convective jostling of flux-tube footpoints launches Alfven waves; partial reflection in a radially varying Alfven speed produces counter-propagating waves, enabling a nonlinear cascade whose rate sets the coronal heating rate in open-field regions.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: 7a90827772e6367c98259d5357c8ce1d3ebf2fe0fc9047c50453515ff0346664
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: fast and slow wind source regions
+    parameters: ''
+  quantitative: true
+  hedge: suggest
+  statement: Time-steady one-fluid wave/turbulence models with a fixed choice of photospheric wave properties yield a realistic range of slow and fast solar wind conditions, with wind properties depending on superradial flux-tube expansion.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 3a4d2f5264a15e2f4dd64adf41836d4959a5a6932ff88e2be6e113fc97edb8e1
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: low corona, magnetic carpet
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Reconnection between neighboring loop-like flux concentrations of the magnetic carpet goes on continuously in the low corona and converts magnetic free energy into heat.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 04fa356232855cbc58c4add129a65453f16a4b71b162654c96c873310b7b07f3
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: open-field regions rooted in magnetic carpet, supergranular scales
+    parameters: ''
+  quantitative: true
+  hedge: suggest
+  statement: Monte Carlo models of the magnetic carpet indicate that reconnection and loop-opening on supergranular scales may produce observed jets but probably not most of the bulk solar wind acceleration.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 09de1501f3e7f956c866e60f07718c55bf06417a2b4c3f938c92f230ff7d26de
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open-field corona
+    parameters: energy fluxes ~1e3 W m^-2
+  quantitative: true
+  hedge: possible
+  statement: Because the Poynting flux from emerging closed loops is of the same order as the Alfven wave energy flux, the corona may be heated by an inseparable combination of wave/turbulence dissipation and reconnection.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: b957a8604210a970de4870892a348bad72270cf200f636f73ccde510857e0829
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: corona
+    parameters: periods > ~30 min
+  quantitative: false
+  hedge: possible
+  statement: Bursty reconnection may be an additional source of MHD waves and could fill in the low-frequency (>30 min) part of the Alfvenic spectrum not produced by granular buffeting alone.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: fe74a4442cf789043e6afb6d029fd50eb3b7f84e4ab9d7426d3724446894b097
+- id: C7
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: polar coronal holes, extended corona (fast wind)
+    parameters: O+5, Mg+9 ions
+  quantitative: true
+  hedge: suggest
+  statement: Strong preferential, anisotropic perpendicular heating of heavy ions in coronal holes is reminiscent of ion cyclotron resonance, reviving interest in that mechanism for the fast wind.
+  loc:
+    sec: 5(a) item 1
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 473e72afa06ca2264457357294c7520f2b78eb9e8dab17f0a3ccc37664187883
+- id: C8
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: open/closed boundary (separatrix web), slow wind
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Reconnection-driven loop opening along complex open-field corridors at quasi-separatrix layers has been proposed as a major driver of the dense, chaotic slow wind.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 42339739f8474e3a9840ad3c047373fd927bf33895242890b754d0ba1eb6f366
+- id: C9
+  process:
+  - from: alfven_wave@corona
+    arrow: mode_conversion
+    to: slow_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open-field corona
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: 'Compressibility deserves attention: low-dimensional simulations show efficient conversion of Alfven waves to compressive modes, and some coronal regions may support such mode conversion.'
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: c583494bd82e2654b802238e135219f7f3e34060303ec6c2d397d8df2177c895
+- id: C10
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: flux tube rooted in photosphere (coronal hole model)
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Time-dependent reduced-MHD flux-tube simulations led to the conclusion that quasi-static DC heating models should be ruled out; waves and turbulence instead produce a strongly dynamic braiding of field lines.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 5a51934580a8c5d11c7ef8da1a3d46013062a97570356dc3dab588803b70ef47
+evidence:
+- id: E1
+  kind: analysis
+  statement: Photospheric bright-point motions decomposed into kink modes give an upward Alfven wave energy flux of about 3e5 W m^-2 inside flux tubes, or about 2000 W m^-2 surface-averaged, more than enough to balance radiative losses in open regions.
+  uncertainty: not stated
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 0d0234d298fd8b9a7205dbb95206707954536a34643e330d1a4fefaee2b843fa
+- id: E2
+  kind: simulation
+  statement: 3D time-dependent reduced MHD simulations show turbulence developing rapidly in the chromosphere and transmitting into the corona despite strong reflection at the transition region; they largely validate the phenomenological cascade rates of the steady models.
+  uncertainty: not stated
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: '5'
+  quote_sha256: 60c9282e56839e6fb63475c7154602a40597b0e6f004315ab682f7e970341a48
+- id: E3
+  kind: simulation
+  statement: Comparison of upward/downward Elsasser amplitudes and turbulent heating rate versus height between a time-steady model and a time-dependent model for a polar coronal hole, with observed wave amplitudes overplotted; similarities and differences remain.
+  uncertainty: preliminary; time-dependent model truncated at 2 Rsun; observed amplitudes at 0.3-0.6 Rsun in mutual tension
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: 274fc21e12844917f24b453407f353aa00dba0e36bda631d061668b68c567027
+- id: E4
+  kind: observation
+  statement: UV coronagraph spectroscopy of O VI lines in polar coronal holes gives O+5 perpendicular temperatures of about 2e8 K, roughly 100 times the protons, with anisotropy T_perp/T_par possibly above 10, and greater-than-mass-proportional ion temperatures.
+  uncertainty: anisotropy 'possibly greater than 10'
+  loc:
+    sec: 5(a) item 1
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 099712faf1a37393511806c7a9ee90a49d7a5c1b8647e7d745fc5acb87893c75
+- id: E5
+  kind: observation
+  statement: Doppler dimming shows fast wind accelerated close to the Sun (about 200 km/s at 2 Rsun) and O+5 ions outflowing up to twice the bulk wind speed by 3-3.5 Rsun.
+  uncertainty: not stated
+  loc:
+    sec: 5(a) item 2
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 7b99f36e640d91eeb0fba6de3de8ffeb9e07f9278e5f2a6c4c4707386df08882
+- id: E6
+  kind: simulation
+  statement: Monte Carlo simulations of the time-varying magnetic carpet linked to the large-scale field show supergranular reconnection and loop opening can account for jets but probably not the bulk wind; non-potential models give similar results.
+  uncertainty: approximated as a succession of potential-field states
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: f651fb8c086f01daab112a114c3c7055ef7d1d50c783b4669b2d92c0d3622328
+- id: E7
+  kind: observation
+  statement: Statistical UV […].
+  uncertainty: not stated
+  loc:
+    sec: 5(a) item 4
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: dab8e866b06c1b16f5d8cfc080c2179097272ed6fa196d272aaa0ec12a099898
+- id: E8
+  kind: observation
+  statement: In streamers, slow-wind-like outflow appears in the open legs, not the closed cores; heavy-element abundances in the cores are depleted by more than an order of magnitude, but less than settling alone predicts; nonthermal widths of about 30 km/s are ubiquitous in the low corona.
+  uncertainty: not stated
+  loc:
+    sec: 5(b) items 5-6
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 1499e1d0f70fe2876ff43219fd7f997f1d1e1a19147108f24bb0bbe22370d9d5
+premises:
+- id: P1
+  statement: There is more than enough energy in convective overturning motions to power the corona and solar wind.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b67b56a5eeb27401428d6839776421e284adf071b330d35eca1c9b20452662dd
+- id: P2
+  statement: Alfven waves propagating along a flux tube with radially varying Alfven speed undergo partial reflection; counter-propagating packets allow a nonlinear MHD cascade.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: b82d5ffb8d9a3978b35cec86cab82c45aa0a134f5bfcd2b4ef09a4675d84e97d
+- id: P3
+  statement: In situ measurements show the fast wind contains a dominant population of mostly outward-propagating Alfven waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: ca3c720d37cb7a56ddd168bd4cfba81bc51257f760b7e3ddcc63035a594f0f06
+- id: P4
+  statement: The Poynting flux associated with emerging closed-loop regions is roughly 1e3 W m^-2.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 9d2589536c30915ce4d16a2f16b64a2c437a10abada6fd020fad12e238492c44
+- id: P5
+  statement: The high coronal temperature produces a strong pressure divergence that drives the dominant outward acceleration; fastest streams probably need additional acceleration.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 1891a71462356d22839610030b9a3898c3832b8c539e9834b9b573ef050ee670
+- id: P6
+  statement: The incompressible Alfven mode undergoes the least viscous and conductive damping and becomes the dominant wave type in the upper chromosphere and low corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 56d7906307a324617263089790e66e1dda6e26cd2d5fbe9183b45371a73c01d5
+assumptions:
+- id: A1
+  statement: Time-steady models compute partial reflection with linearized non-WKB transport equations and dissipation from phenomenological strong-cascade expressions; free parameters are only photospheric boundary conditions and flux-tube field profile.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: ab59f07668d491b40d2181f84887c8af6190ce6125d5bcbe39e937cb2448cf46
+- id: A2
+  statement: Nonthermal UV line broadening above the limb is interpreted as unresolved Doppler motions due to Alfven waves.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '6'
+  quote_sha256: 2b8a1a3c95f5f7cd264bdb740e3aeb3c53dad3b88f38233892224e6ec79f9e27
+- id: A3
+  statement: Many models are restricted to the mainly Alfvenic, low-beta limit with passive or negligible density fluctuations.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 73dc6f3a0b76a78a28cd8616e6fbcce1dbddd8d00bc52ef8d67984c903bf36e9
+- id: A4
+  statement: In the thin-tube limit, bright-point motions are decomposed into transverse incompressible kink modes that become Alfven waves when tubes become volume-filling.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 8597ac25291164c00e21f036ef27ad5269b5d87dfb86d0dd8e33fb51682dc8f3
+reasoning:
+- from:
+  - P1
+  - P2
+  - P3
+  - P6
+  - E1
+  - E2
+  to: C1
+  note: Sufficient photospheric wave flux plus reflection-driven cascade, validated by time-dependent simulations, supports turbulent heating in open regions.
+- from:
+  - A1
+  - E3
+  to: C2
+  note: Steady models with fixed photospheric input reproduce fast and slow wind ranges.
+- from:
+  - E6
+  to: C4
+  note: Magnetic-carpet simulations find loop opening insufficient for bulk wind.
+- from:
+  - P4
+  - E1
+  to: C5
+  note: Comparable energy fluxes of emergence and Alfven waves suggest combined heating.
+- from:
+  - E4
+  - E5
+  - E7
+  to: C7
+  note: Preferential perpendicular heavy-ion heating and differential flow match ion cyclotron resonance predictions.
+- from:
+  - E2
+  to: C10
+  note: Simulations show dynamic wave-driven braiding rather than quasi-static DC heating.
+- from:
+  - A3
+  to: C9
+  note: Observed compressive fluctuations and simulations of conversion motivate including compressibility.
+predictions:
+- id: F1
+  statement: Each heating process suggests different energization rates as a function of ion charge and mass, so ion-resolved measurements in the collisionless extended corona can discriminate theories.
+  discriminates:
+  - ion_cyclotron_resonance
+  - turbulent_dissipation
+  - magnetic_reconnection
+  observable: ion temperatures, anisotropies and outflow speeds versus charge and mass
+- id: F2
+  statement: Measuring the fraction of total reconnection that opens previously closed fields would determine how much wind mass and energy is fed by reconnection events.
+  discriminates:
+  - interchange_reconnection
+  - turbulent_dissipation
+  observable: fraction of reconnection opening closed fields; jet/plume contribution to wind
+- id: F3
+  statement: Observed correlations between streamer plasma parameters and flux-tube expansion rates must be explained by any successful slow-wind model.
+  discriminates:
+  - thermal_pressure_acceleration
+  - interchange_reconnection
+  observable: UV plasma parameters versus expansion factor in streamers
+diagnostics:
+- id: D1
+  quantity: ion temperature anisotropy and Ti/Tp versus mass
+  result: O+5 T_perp ~2e8 K, T_perp/T_par possibly >10, greater than mass-proportional
+  discriminates:
+  - ion_cyclotron_resonance
+  loc:
+    sec: 5(a) item 1
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 90d48990d8de73ea1c15d6870b567842ae50d00f99b5b9928d0076409786d688
+- id: D2
+  quantity: nonthermal line width
+  result: ~30 km/s ubiquitous in low corona; tension among amplitude determinations at 0.3-0.6 Rsun
+  discriminates:
+  - turbulent_dissipation
+  loc:
+    sec: 3; 5(b) item 6
+    fig: '2'
+    eq: ''
+    page: 6, 9
+  quote_sha256: 7cc08fe2032f85662ea1c6589f5fd46a0cb907912fac61b59d7369ba11b579fd
+- id: D3
+  quantity: elemental abundances in streamer legs and cores
+  result: legs match in situ slow wind; cores depleted by >10x, less than settling alone
+  discriminates:
+  - interchange_reconnection
+  - turbulent_dissipation
+  loc:
+    sec: 5(b) item 6
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 86b6d246d2559eb2f33c258cc1756faf20f86dcfad83c3bbc487c853104192b6
+- id: D4
+  quantity: ion charge states in situ
+  result: wave/turbulence models reproduce charge states if non-classical electron conduction (suprathermal tails) is included
+  discriminates:
+  - turbulent_dissipation
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 2e8cd2b96bb1578d81ab8b721ce0b01e5cf587544c054a1d583c23ae979e1e0d
+- id: D5
+  quantity: Doppler dimming outflow speeds of O+5 vs protons
+  result: O+5 up to 2x bulk speed at 3-3.5 Rsun
+  discriminates:
+  - ion_cyclotron_resonance
+  - wave_pressure
+  loc:
+    sec: 5(a) item 2
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: ee4cca6e719f17e165f0a74dee24595e943af3adf47349f908dd4d447f8b1002
+limitations:
+- by: author
+  statement: A review of the authors' own perspective, not a comprehensive overview of the literature.
+- by: author
+  statement: Time-steady models do not self-consistently simulate the turbulent cascade itself.
+- by: author
+  statement: Telescopes lack the spatial and temporal resolution to see how fundamental structures exchange energy; dominant processes not yet pinpointed.
+- by: author
+  statement: Line-width data cannot fully specify ion temperatures and wave amplitudes; different analyses disagree.
+- by: author
+  statement: Closed-field active region and quiet-Sun heating are beyond scope.
+- by: extractor
+  statement: Most quantitative support comes from the authors' own prior models; the paper presents results rather than new analysis.
+missing:
+- field: new data or computation
+  reason: not_stated
+overflow:
+- field: evidence
+  dropped: 4
+  kinds: 'observation: plume/jet properties, equatorial hole acceleration, mid-latitude/pseudostreamer differences, CME heating and current-sheet / shock UV results'

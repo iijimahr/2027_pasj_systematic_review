@@ -1,0 +1,525 @@
+schema_version: '0.2'
+card_id: 2022A&A...661A..58S
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: slow_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: single open flux tube, 1.014-30 Rsun
+    parameters: circularly polarised monochromatic pump waves, 0.3-4 mHz, fmax = 3, 5, 10, B0 = 10 G
+  quantitative: true
+  hedge: assert
+  statement: Injected outward Alfven pump waves above a threshold frequency develop the parametric decay instability, producing inward (reflected) Alfven waves and large density perturbations.
+  loc:
+    sec: 3.3; 5
+    fig: 4, 5
+    eq: 16, 17
+    page: 6-7, 8
+  quote_sha256: ffd71f95407ce4abf356f06bfaa99eb2c3a40851488e9ee021582043e3033e91
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: parametric_decay_instability
+    to: slow_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open flux tubes
+    parameters: PDI threshold ~0.66 mHz for fmax=3, ~2 mHz for fmax=5, ~4 mHz for fmax=10
+  quantitative: true
+  hedge: assert
+  statement: PDI onset is suppressed by larger flux-tube expansion factor; the threshold frequency rises with fmax, explained by larger plasma beta and the beta dependence of the PDI growth rate.
+  loc:
+    sec: '4.1'
+    fig: 5, 6
+    eq: ''
+    page: '7'
+  quote_sha256: 3f6b121fe46dd0e9878cd8cdd4130e3b4c3ebf6e9176d0ddf27aea67dd2e1886
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: open flux tubes
+    parameters: low pump frequencies 0.3-0.5 mHz
+  quantitative: true
+  hedge: assert
+  statement: At low frequencies reflection by medium inhomogeneity is efficient and suppresses PDI; reflection (cross-helicity) decreases monotonically with frequency up to the PDI threshold.
+  loc:
+    sec: 4.1; Abstract
+    fig: '5'
+    eq: '17'
+    page: '7'
+  quote_sha256: 7cb3993bdea61ebfcbd1e8f844947206926d0cad463c0be19eb53825e98fd991
+- id: C4
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open flux tubes
+    parameters: 0.3 mHz pump, no explicit turbulent heating
+  quantitative: true
+  hedge: assert
+  statement: Low-frequency (hour-scale) Alfven waves act as a direct momentum source via wave pressure, raising wind speed and lowering the Alfven point (e.g. ~17.5 to ~14.5 Rsun for fmax=3 at 0.5 mHz).
+  loc:
+    sec: 3.1; 3.2; 4.2
+    fig: 1, 3
+    eq: ''
+    page: 4, 8
+  quote_sha256: 83c36300d4005b7c838ed20cfeacaa9c8d8b6cfdd493ed1d70ffa3bf162c5fc9
+- id: C5
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_reflection
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open flux tubes
+    parameters: fmax = 3, 5, 10; B0 = 2.5, 5, 10 G
+  quantitative: true
+  hedge: suggest
+  statement: Variance in wind acceleration across geometries depends on the extent of reflected waves; smaller fmax and lower B0 give more reflected waves and, with broadband injection, would give higher acceleration.
+  loc:
+    sec: '4.2'
+    fig: 1, 7
+    eq: ''
+    page: '8'
+  quote_sha256: 1a1db9723af5b99ba82bb947261cc0884ce01a48f6bb141f6e2e1edab3269e55
+- id: C6
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_cascade
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_dissipation
+    to: thermal_energy@solar_wind
+  - from: thermal_energy@solar_wind
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: open flux tubes
+    parameters: turbulent heating not modelled
+  quantitative: false
+  hedge: suggest
+  statement: The obtained increase of terminal speed with expansion factor contradicts observations; this is attributed to omitting turbulent heating, indicating turbulent heating is needed for realistic wind speed profiles.
+  loc:
+    sec: 4.2; 5
+    fig: '1'
+    eq: ''
+    page: 7-9
+  quote_sha256: 8686bd0295a5fc0c17526677a4e519ddc569c85f63e024737d00204d5d6e07d4
+- id: C7
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open flux tubes
+    parameters: PDI location relative to Alfven point
+  quantitative: true
+  hedge: assert
+  statement: PDI excited beyond the Alfven point yields transient perturbations advected outward; PDI excited below the Alfven point yields persistent perturbations and an oscillating Alfven point.
+  loc:
+    sec: 3.2; 3.3
+    fig: 2, 3
+    eq: ''
+    page: 4-6
+  quote_sha256: 5d6c2d3902101e0bc2afb38939bd22869cb39d1414a95288c8c523c43dc0a80b
+- id: C8
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: parametric_decay_instability
+    to: slow_wave@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open flux tubes
+    parameters: B0 = 2.5, 5, 10 G; pump amplitude varied
+  quantitative: true
+  hedge: suggest
+  statement: Stronger background field and smaller pump amplitude also suppress PDI development.
+  loc:
+    sec: 4.2; 5
+    fig: '7'
+    eq: ''
+    page: 8-10
+  quote_sha256: 72c6f1a5f8d5d4c7e507a185307a004cfd31e9f0747520bc6362e48efb104727
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Steady Parker-like wind with and without 0.3 mHz pump: wave injection lowers density and sound speed and raises radial speed for all fmax; no discernible perturbations at 0.3 mHz.'
+  uncertainty: Wind depends on ad hoc heating source; profiles converged for >3000 cells (500-5000 tested).
+  loc:
+    sec: '3.1'
+    fig: '1'
+    eq: '11'
+    page: '4'
+  quote_sha256: b2eec0b1a3989eb8ed7766289bd0cf857e35ce5c3aa07762f03c645b64214f20
+- id: E2
+  kind: simulation
+  statement: Space-time maps of delta v_r and delta z+- for 0.5, 1, 3 mHz and fmax 3, 5, 10 show transient or persistent perturbations; the frequency at which perturbations become persistent increases with fmax.
+  uncertainty: Means taken over 24-50 h; first ~10 h are initial reconfiguration.
+  loc:
+    sec: '3.2'
+    fig: '2'
+    eq: '15'
+    page: 4-5
+  quote_sha256: 5eae1dfe844bd86b06c04dc665ef6f09ecbdcf2b1be95a9495b9a7559c51ccf5
+- id: E3
+  kind: simulation
+  statement: 'Alfven point shifts inward with pump injection: ~17.5 to ~14.5 Rsun (fmax=3) and ~6 to ~5 Rsun (fmax=10) at 0.5 mHz; it oscillates when sustained perturbations exist, with amplitude decreasing with fmax and frequency.'
+  uncertainty: Instantaneous and mean crossings shown; no error stated.
+  loc:
+    sec: '3.2'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: d75e88a2c3ecf63e54ace887cc8170d61f77f8ae33f893f291c89e50bfe2d945
+- id: E4
+  kind: simulation
+  statement: Time-averaged inward Elsasser amplitude is small (< 50 km/s) at 0.3 mHz; larger z- with density fluctuation n > 0.1 appears above thresholds ~0.66 mHz (fmax=3) and ~4 mHz (fmax=10); PDI excited after ~25 Rsun and ~13 Rsun respectively.
+  uncertainty: PDI identified by threshold n > 0.1 taken from prior reflection-only estimate.
+  loc:
+    sec: '3.3'
+    fig: '4'
+    eq: '16'
+    page: '6'
+  quote_sha256: 9ee5b9e7f72f503c90a1cd49af1f36bc3565a05b5f83807ae55d84a8a13f07b9
+- id: E5
+  kind: simulation
+  statement: Maximum cross-helicity decreases monotonically with pump frequency until a jump in n_max and (sigma_c)_max at 0.66, 2 and 4 mHz for fmax = 3, 5, 10.
+  uncertainty: Discrete frequency sampling (0.3-4 mHz, 7 values).
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: '17'
+    page: '7'
+  quote_sha256: b48e4aca1fb432af893373320586d9b5979b6e804f084647b39470808c1bafac
+- id: E6
+  kind: simulation
+  statement: Plasma beta rises with PDI from < 0.1 to ~2 for fmax=10 but only to ~0.2 for fmax=3 at 3 mHz.
+  uncertainty: Time-averaged values.
+  loc:
+    sec: '4.1'
+    fig: '6'
+    eq: ''
+    page: '7'
+  quote_sha256: 7c3cb40d473e1d868734b71ed9ad62775ab3f0a939c64b24bfb0626f254a9aca
+- id: E7
+  kind: simulation
+  statement: 'Varying B0 (2.5, 5, 10 G): without waves fmax=10 has highest terminal speed; with 0.5 mHz pump, vr perturbations (PDI) appear for lower B0; at 3 mHz speed differences between geometries shrink.'
+  uncertainty: Not stated.
+  loc:
+    sec: '4.2'
+    fig: '7'
+    eq: ''
+    page: '8'
+  quote_sha256: 7c24235349291cca233ea1b059392e8aa643a89f7a090ae14947ff3f153b6cb4
+- id: E8
+  kind: simulation
+  statement: Terminal wind speed increases with fmax, both without waves and with low-frequency injection, opposite to the observed inverse correlation.
+  uncertainty: Not stated.
+  loc:
+    sec: '4.2'
+    fig: '1'
+    eq: ''
+    page: 7-8
+  quote_sha256: 9e248bb2d5d194d51067025abd6974f49060bd5e193bcf2eaef9bac80a90c8b7
+premises:
+- id: P1
+  statement: Alfven-wave turbulent heating requires counter-propagating Alfven waves that interact nonlinearly to form a cascade.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 92cc8314430c43e76f8138beee5ce7c56820465bbfee34e125a4a2216f3d660c
+- id: P2
+  statement: Sunward waves are generated by reflection on inhomogeneity, by phase mixing, and by the PDI in low-beta compressible plasma.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 7661a0475a295e171ec41e109413f5c8af1d49f88873c57a39a4b1df1dd3f694
+- id: P3
+  statement: PDI decays a forward pump wave into a backward Alfven wave and a forward ion acoustic wave; the latter can Landau damp.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 0da23e71d860f2cc222677b0a388ac889af71c88f919c7550f713adec3518f74
+- id: P4
+  statement: Reflection of Alfven waves by the medium is more efficient at lower frequencies.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: c9d3f0f650677760ef29085b37fbe6b5fb752ad5fd49a710d95f07c4f12fd49f
+- id: P5
+  statement: PDI growth rate scales as beta^(-1/4) for small beta.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 3ba6e2c510e1da3afbf4938e78e2927584a11b657ca71bfa50f3b9091c014d8d
+- id: P6
+  statement: Reflection-only density fluctuations are below ~0.1.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: a268afbe907de0fcbbef85bfc5c83069edd63a1ebcb431a66a7a844bcc8144ac
+- id: P7
+  statement: Observed terminal wind speed is inversely correlated with flux-tube expansion factor.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: d88dfb8c26ea7808e4589a611a59856d3932be2687ee7e5e7c8ea534c0f78427
+- id: P8
+  statement: Circularly polarised Alfven waves dissipate primarily by PDI, with little direct steepening into fast shocks, unlike linearly polarised waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 9f48635af60be9b3726b92047bb0e645e8e6e1005eea9af249c4a58a9184afbd
+assumptions:
+- id: A1
+  statement: 1D ideal adiabatic single-fluid MHD along a flux tube from 1.014 to 30 Rsun, gamma = 5/3, gravity included.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: 4-9
+    page: '2'
+  quote_sha256: 354b0aba410839c58ec8438adf858ff5b2a858e8e7594b6feee10ef8de860d55
+- id: A2
+  statement: A static exponential ad hoc energy source drives a Parker-like background wind; thermal conduction omitted.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: '11'
+    page: '3'
+  quote_sha256: 36ba04ae1e9a12c6f82e577c26205f93cc2d0ab9b9e8b5d40d569308182fbdf3
+- id: A3
+  statement: Flux-tube expansion follows a prescribed analytic profile with fmax = 3, 5, 10 (R1 = 1.3 Rsun, sigma1 = 0.5 Rsun).
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '3'
+    page: '2'
+  quote_sha256: 08d51bddfd96490fa1444fbd7148a73136254eddb5d4e08532d49109ea0e500b
+- id: A4
+  statement: Monochromatic circularly polarised pump waves with amplitude 2 x 32 km/s injected at the base; no incoming waves at the base.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: '14'
+    page: '3'
+  quote_sha256: 9bae7e38be2b12a44f715600847d621c3877118e83d7d713b26da30d18c337a0
+- id: A5
+  statement: No explicit turbulent heating model is included.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: eed2d4f3e01fa5f752f786e203dc1eb5aca0c46bbef9bec41e9f65101c0460c0
+- id: A6
+  statement: Base conditions fixed at density 8.5e-13 kg/m3, T = 8e5 K, B0 = 10 G.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: '12'
+    page: '3'
+  quote_sha256: 572296d356e032fcc355071f113bd19319564ccce53e3158a2c1ac36517b762a
+reasoning:
+- from:
+  - E2
+  - E4
+  - P2
+  - P3
+  - P6
+  - A1
+  - A4
+  to: C1
+  note: Coincident growth of inward Elsasser amplitude and density fluctuation above n = 0.1 identifies PDI.
+- from:
+  - E5
+  - E6
+  - P5
+  - A3
+  to: C2
+  note: Threshold frequency rises with fmax; PDI-induced beta increase and beta dependence of growth rate used to explain suppression.
+- from:
+  - E4
+  - E5
+  - P4
+  to: C3
+  note: Non-zero cross-helicity without density perturbations at low frequency indicates inhomogeneity reflection.
+- from:
+  - E1
+  - E3
+  - A5
+  - P8
+  to: C4
+  note: Without turbulent heating and with weak dissipation, wind acceleration arises from wave pressure.
+- from:
+  - E1
+  - E4
+  - E7
+  to: C5
+  note: fmax=3 has more z- and largest speed increase; lower B0 gives more reflection.
+- from:
+  - E8
+  - P7
+  - A5
+  - P1
+  to: C6
+  note: Discrepancy with observed speed-expansion anticorrelation attributed to missing turbulent heating.
+- from:
+  - E2
+  - E3
+  - E4
+  to: C7
+  note: Location of PDI onset relative to Alfven point determines transient vs persistent perturbations.
+- from:
+  - E7
+  to: C8
+  note: Perturbations appear at lower B0; amplitude tests mentioned in text.
+predictions:
+- id: F1
+  statement: Broadband pump-wave injection would produce more reflected waves for lower fmax and B0, giving higher wind acceleration.
+  discriminates:
+  - wave_reflection
+  - parametric_decay_instability
+  observable: Wind speed vs expansion factor and footpoint field
+- id: F2
+  statement: Including turbulent heating should make fmax=3 the fastest wind, recovering the observed inverse speed-expansion relation.
+  discriminates:
+  - turbulent_dissipation
+  - wave_pressure
+  observable: Terminal wind speed vs expansion factor
+diagnostics:
+- id: D1
+  quantity: fractional density fluctuation n
+  result: n > 0.1 marks PDI; reflection alone gives < 0.1
+  discriminates:
+  - parametric_decay_instability
+  - wave_reflection
+  loc:
+    sec: '3.3'
+    fig: 4, 5
+    eq: '16'
+    page: '6'
+  quote_sha256: 44ebc0e0e0fe39c18b23d392f8e99fdc9bf1786e6bc95864e7aed1c2d570f997
+- id: D2
+  quantity: cross-helicity sigma_c
+  result: Departure from -1 indicates reflected waves; monotonic decrease with frequency broken at PDI threshold
+  discriminates:
+  - parametric_decay_instability
+  - wave_reflection
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: '17'
+    page: '7'
+  quote_sha256: 07cf808026c90ffe6503ba15cf9173e5b444c96161a540905b1c39f1898e6d25
+- id: D3
+  quantity: plasma beta
+  result: Rises from < 0.1 to ~2 (fmax=10) vs ~0.2 (fmax=3) with PDI
+  discriminates:
+  - parametric_decay_instability
+  loc:
+    sec: '4.1'
+    fig: '6'
+    eq: ''
+    page: '7'
+  quote_sha256: c58ee3dd29a1de2ad79d404f4467b59e949f28e47938f910f3c9be6804f95e63
+limitations:
+- by: author
+  statement: No explicit turbulent heating; leads to wind speed vs expansion trend contrary to observations.
+- by: author
+  statement: Thermal conduction omitted; ad hoc heating source used.
+- by: author
+  statement: Fixed fmax profile whereas real expansion varies with distance; results sensitive to approximated geometry and R1, sigma1 change PDI location.
+- by: extractor
+  statement: 1D single-fluid model cannot capture perpendicular cascade or phase mixing.
+- by: extractor
+  statement: Monochromatic pump waves only; broadband behaviour is extrapolated.
+missing:
+- field: observational comparison beyond speed-expansion trend
+  reason: not_stated
+overflow: []

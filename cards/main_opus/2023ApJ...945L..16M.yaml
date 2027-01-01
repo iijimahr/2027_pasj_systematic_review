@@ -1,0 +1,545 @@
+schema_version: '0.2'
+card_id: 2023ApJ...945L..16M
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: bulk_flow_ke@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: network edges in quiet regions and coronal holes
+    parameters: granule-size magnetic arcades at network flux clump edges
+  quantitative: false
+  hedge: possible
+  statement: Flux cancellation at network-edge polarity inversion lines builds and triggers flux-rope eruptions that drive spicules; reconnection of the erupting twisted field with far-reaching or open field launches Alfvenic twist waves into the corona.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: a172d90c1a6dd460b316488caba91ef10d6934a70e1998ea5d20ccb8727fd7c0
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: quiet regions, closed far-reaching loops
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: In quiet regions, twist waves from network-edge magnetic explosions dissipate in the coronal parts of closed loops and power much of the coronal heating there.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 7d36156c0160ed547c97129c59fcd76ce055512dd3b408808f233036c2ebe5b8
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: coronal holes
+    parameters: wave power spectrum peaked near 5 min period; reflection within ~2 Rsun
+  quantitative: true
+  hedge: possible
+  statement: In coronal holes, longer-period twist waves are reflected and trapped within about 2 Rsun and heat the corona, while shorter-period waves escape to accelerate the wind, some surviving as switchbacks.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: b3045c543e66d8436a98b422b6d4c5a37e93ee51e3cdce6e5bf7706b7be36066
+- id: C4
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: EUV coronal plumes in coronal holes and quasi-unipolar quiet regions
+    parameters: plume-foot flux clump coalescence reduces network coastline length
+  quantitative: false
+  hedge: possible
+  statement: Coronal heating per unit flux in an EUV plume funnel plausibly decreases, not increases, during plume birth, because coalescence of the foot flux reduces network-edge coastline length where heating is driven.
+  loc:
+    sec: 4.2; 5
+    fig: ''
+    eq: ''
+    page: 12-13, 15
+  quote_sha256: f35b9c7858021419d8e1c693ea3fda1dfd0e08f9a160dd6500caed8586329373
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@transition_region
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: magnetic funnels of quiet-region closed loops and coronal-hole open flux tubes
+    parameters: step increase or decrease of coronal heating
+  quantitative: false
+  hedge: suggest
+  statement: An increase in coronal heating drives conduction-fed chromospheric evaporation and upward mass flux through the funnel transition region; a decrease causes cooling plasma to drain downward (or reduces upflow in coronal holes).
+  loc:
+    sec: 3.1; 3.2
+    fig: ''
+    eq: ''
+    page: 7, 10
+  quote_sha256: f759376feb784247e1c74323263fb2847be836dcb4bd5b753c46ea4e5a11cc17
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@corona
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: coronal holes, 1.15-1.5 Rsun
+    parameters: T = 1e6 K, ne = 3e7 cm^-3, B = 10 G, FA = 1e6 erg cm^-2 s^-1
+  quantitative: true
+  hedge: suggest
+  statement: Within a few tenths of a solar radius above the coronal-hole coronal base, plasma is supported against gravity mostly by the thermal pressure gradient; wave pressure (about a third of thermal pressure) is at most secondary.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 301fc96a436125af4a77e6eba1a9e8f08c049e6a2124a30ee8bef3651134a13c
+- id: C7
+  process:
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: EUV plumes
+    parameters: plume T ~ 8e5 K, ne ~ (1-2)e9 cm^-3
+  quantitative: true
+  hedge: possible
+  statement: If plume heating decreases, much of the plume's EUV emission may come from plasma cooling to ~6e5 K and draining down the funnel, consistent with plumes being brightest in the cooler EUV passband.
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: a3d4e31e1636af3345742ff104fe52f9ded4827b1cc6e22ddfd6a90d746226f8
+- id: C8
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: interior of plume-foot flux clump
+    parameters: tiny bipoles < ~1e3 km
+  quantitative: false
+  hedge: speculate
+  statement: If plume heating increases, one possibility is that tiny bipoles continually emerging inside the plume-foot clump explosively generate twist waves from the clump interior in addition to its edges.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '16'
+  quote_sha256: bb6ffb23b39252a55d5a13a4c62aa1d120aad306139b559052b71250474f77fc
+- id: C9
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: interior of network flux clumps
+    parameters: turbulent intergranular downflows
+  quantitative: false
+  hedge: possible
+  statement: Alternatively, twist waves generated by turbulent intergranular downflows inside the clump could supply the extra free-energy flux; then network-edge explosions would not be the main heating power source but could still produce some switchbacks.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '16'
+  quote_sha256: 8adb68f17ee74bbd9588af3db704ba9dda3f1a9cfa28526aad653477cfd1a65a
+evidence:
+- id: E1
+  kind: analysis
+  statement: 'Order-of-magnitude estimate at the coronal-hole coronal base: for B = 10 G, ne = 3e7 cm^-3, wave energy flux 1e6 erg cm^-2 s^-1, wave field amplitude ~0.3 G and wave pressure ~3e-3 dyn cm^-2, about one third of the thermal pressure ~9e-3 dyn cm^-2.'
+  uncertainty: Order-of-magnitude; inputs adopted from prior literature values.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 82077a3ba687b1712c22d711ed13274c06d40f75cd6847c075c0d9171f87d347
+- id: E2
+  kind: analysis
+  statement: From density ~3e7 cm^-3 and outflow ~30 km/s at 1.15 Rsun, the coronal-hole mass flux into the wind is ~2e-10 g cm^-2 s^-1, matching an earlier independent estimate.
+  uncertainty: Not stated; rough values.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: b417e0089fc665ca990b573d9c6d3ce5ed30754f2bbd0c87502e76015e36d6b4
+- id: E3
+  kind: observation
+  statement: Visual inspection of EUV images of four coronal holes and four quasi-unipolar quiet regions gives a plume-top area filling fraction of no more than ~0.2.
+  uncertainty: Visual estimate only.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 822653bedfcc763fa476a4d592c79d47987d1d480c10d94be48a06a7e0310154
+- id: E4
+  kind: observation
+  statement: Examining the network within two supergranules of the base of eight previously presented plumes shows that central-disk EUV plumes usually stand in areas of enhanced quasi-unipolar network.
+  uncertainty: Qualitative; eight plumes.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '16'
+  quote_sha256: 1ba727a045beb5271e79b41faa2e8bb14be79145c0d7617183dd6caecabb4e35
+- id: E5
+  kind: observation
+  statement: 'A reproduced example shows the cradle-to-grave evolution of a plume in 171 A images with magnetograms: foot flux coalesces into a compact clump as the plume brightens, then disperses as it fades.'
+  uncertainty: Single example (reproduced from prior work).
+  loc:
+    sec: ''
+    fig: '2'
+    eq: ''
+    page: '20'
+  quote_sha256: 9abda31d955b9631658689f2913fc69c38a4b1fcdc5d5ee461a4e2979549dfa7
+premises:
+- id: P1
+  statement: In central-disk quiet regions, coronal luminosity (and presumably heating) increases roughly in proportion to the total perimeter (coastline) length of network flux lanes and clumps.
+  source: external
+  card_ref: null
+  loc:
+    sec: 4.2; 5
+    fig: ''
+    eq: ''
+    page: 12-13, 15
+  quote_sha256: 518b08c3b278839751c5d42788e4210c65d7150ebd581380e1b819c10c0da185
+- id: P2
+  statement: EUV plumes are born, live and die in synchrony with the coalescence and dispersal of a compact majority-polarity flux clump at their foot (hours to about a day).
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 8e15560fd651b89929e3742859fac8a8f4a3b0299a0beb4e6c65320aa854a92a
+- id: P3
+  statement: 'Spectroscopy of coronal-hole plumes at ~70,000 km: DEM peaks at 8e5 K, (2-4)e5 K cooler than ambient; electron density (1-2)e9 cm^-3, about 3 times ambient.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: a2f997b6a61c96ffb220389aa0da4bf769cafd8619e0f2e5182f452516f132f5
+- id: P4
+  statement: Coronal lines in central-disk coronal-hole plumes show blueshifts of upflows increasing from ~10 km/s at ~15,000 km to ~25 km/s at ~35,000 km; plumes also show upward-propagating fluctuations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 84e791e8a998f5ddc4deec5cac03875ee9f7a636fe5b3f8142a875435acd318e
+- id: P5
+  statement: In coronal holes the coronal energy loss is ~1e6 erg cm^-2 s^-1, only about a tenth by radiation and downward conduction, the rest to the solar wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: ad9abd48bd42b86e1a47bb662d24abdfc0476e472e122aa2e522c64c208f91e3
+- id: P6
+  statement: Prior Alfven-wave reflection modelling in coronal holes suggests a wave spectrum peaked near 5 min, with longer periods reflected and trapped within ~2 Rsun.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 53b469f1359afdabfd24d2ba9bec211f327ca92039214c6e25d056a8f17cc88d
+- id: P7
+  statement: Switchbacks observed in the near-Sun wind occur in patches with roughly the angular width of a supergranule cell.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: b4e17867823c547e367752042737030fe115c3e266a77ba9d74f2a59dac3c1a4
+- id: P8
+  statement: Many plume jetlets are rooted at the edges of the plume-foot clump, sometimes at minority-polarity patches, suggesting small versions of cancellation-driven coronal jets.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 5a0d1a161f0f16c3af8b8d6532d932e18183bd8ad75d673ea4bba1f820fbc9ef
+assumptions:
+- id: A1
+  statement: Coronal heating is by dissipation of nonthermal (free magnetic) energy transmitted up from the funnel feet, with negligible dissipation in the transition region, and the plasma is hydrostatic (quasi-hydrostatic with steady outflow in coronal holes).
+  loc:
+    sec: 3.1; 3.2
+    fig: ''
+    eq: ''
+    page: 6, 8
+  quote_sha256: 94b038f752f0c53c36882efb309678f792c6d5b169623c4dde7dbe94c0934465
+- id: A2
+  statement: The response of a funnel's corona and transition region to heating changes is qualitatively that of an earlier untapered static loop model; funnel tapering does not change its character.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: 6-7
+  quote_sha256: 3ea799590d7061aaac928f70678f958bf459e085de2c814df36a340d1e36e2da
+- id: A3
+  statement: 'Field is idealized as only two populations: low short chromospheric loops with no hot plasma, and far-reaching funnel-ended closed loops (quiet regions) or open flux tubes (coronal holes).'
+  loc:
+    sec: 3.1; 3.2
+    fig: '1'
+    eq: ''
+    page: 6, 8
+  quote_sha256: 1d3e09515cd2dbb86b80b14b764d979cf8ed4a5ec5056d9de1c2a24d5ec44cf4
+- id: A4
+  statement: During plume birth the heating per unit flux either always increases or always decreases; no change is judged highly unlikely.
+  loc:
+    sec: 4; 5
+    fig: ''
+    eq: ''
+    page: 11, 14
+  quote_sha256: 56e12610b2779650b6ab4453e3499875f39af98ef0021d47576d1e7218fdafab
+- id: A5
+  statement: Changes in coronal-hole coronal heating result from corresponding changes in the twist-wave energy flux, which also changes wave pressure.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 5845a689796220dd548cc9f7624420997741a81b6b889126de9a4f2c2c489295
+- id: A6
+  statement: If heating increases at birth, it stays near that enhanced level during the plume's maximal phase and returns to pre-plume level as the plume fades.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 1296c51164b685950709b327569f2ff2141f2d3af737fe28d1a34b3a34acaca6
+reasoning:
+- from:
+  - A1
+  - A2
+  - A3
+  - A5
+  to: C5
+  note: Static/steady energy balance (heating = radiation + conduction [+ wind]) implies conduction-driven evaporation for heating increase and draining for decrease.
+- from:
+  - P1
+  - P2
+  - A4
+  to: C4
+  note: Coalescence of foot flux reduces coastline length; with heating proportional to coastline length, plume heating per unit flux should drop.
+- from:
+  - P3
+  - C4
+  - C5
+  to: C7
+  note: Cooler, denser plume plasma fits draining cooled plasma bright in the cooler EUV band.
+- from:
+  - P8
+  - P1
+  to: C1
+  note: Jetlets at clump edges and coastline scaling are read as network-edge cancellation-driven eruptions launching twist waves.
+- from:
+  - C1
+  - P1
+  to: C2
+  note: Proposed extension of the network-edge explosion scenario to quiet-region loop heating.
+- from:
+  - C1
+  - P6
+  - P7
+  - P5
+  to: C3
+  note: Reflection modelling plus supergranule-scale switchback patches support wave trapping/escape picture in coronal holes.
+- from:
+  - E1
+  - E2
+  - P5
+  to: C6
+  note: Wave pressure ~1/3 thermal pressure and near-hydrostatic density falloff to 1.5 Rsun.
+- from:
+  - A4
+  - A6
+  to: C8
+  note: If heating increases, extra free-energy flux must come from somewhere; interior bipoles is one option.
+- from:
+  - A4
+  to: C9
+  note: Third listed option for increased free-energy flux.
+predictions:
+- id: F1
+  statement: If heating increases during plume birth, plumes in both quiet regions and coronal holes should show increasing net upward mass flux during birth.
+  discriminates:
+  - chromospheric_evaporation
+  - flux_cancellation
+  observable: net mass flux (Doppler) through plume funnel over plume life
+- id: F2
+  statement: If heating decreases, quiet-region plumes should show net downward mass flux and coronal-hole plumes decreasing upward or even downward mass flux during birth.
+  discriminates:
+  - flux_cancellation
+  - radiative_cooling
+  observable: net mass flux through plume funnel during birth; redshift masked by jetlet blueshifts
+- id: F3
+  statement: If plume heating is weaker, a polar EUV plume at the limb during an eclipse may sometimes sit in a dim gap between two bright white-light plumes; if stronger, every polar EUV plume should sit at the foot of a white-light plume.
+  discriminates:
+  - flux_cancellation
+  observable: eclipse white-light plumes vs EUV plumes at the limb
+- id: F4
+  statement: Presence or absence of tiny bipoles inside network flux clumps (interior explosion option) can be established with high-sensitivity ultra-high-resolution magnetograms.
+  discriminates:
+  - flux_emergence
+  - wave_excitation
+  observable: sub-granular bipoles inside network clumps
+diagnostics:
+- id: D1
+  quantity: net mass flux (Doppler shift) in plume funnels during birth and maximal phase
+  result: Not yet measured conclusively; observed 10-25 km/s blueshifts are not conclusive and may be dominated by jetlets
+  discriminates:
+  - chromospheric_evaporation
+  - flux_cancellation
+  loc:
+    sec: 4.1; 4.2
+    fig: ''
+    eq: ''
+    page: 12-13
+  quote_sha256: d36587131bb78ffeaee9b0bd06bd8fb902490ddfb1a5ca5a2aad0536d4e8e20f
+- id: D2
+  quantity: plume temperature (DEM) and EUV passband contrast (171 vs 193/211 A)
+  result: Plumes cooler (~8e5 K) and denser than ambient, standing out most in 171 A
+  discriminates:
+  - radiative_cooling
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: aa5c80324263d51d5a8366d67ed27eb4c743069a288b9642760a6b91c997602b
+- id: D3
+  quantity: angular size of switchback patches
+  result: About a supergranule cell, in accord with network origin
+  discriminates:
+  - magnetic_reconnection
+  - upward_propagation
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: d223c7d4cd00e2d63f16d59bdfc04dcaa04c49d588d4c0dcbd3277502eabcf6f
+limitations:
+- by: author
+  statement: Does not rule out that plume heating increases; the commonly assumed possibility remains viable.
+- by: author
+  statement: Models are simple static or steady conceptual models; tapering and hotter short loops are ignored.
+- by: author
+  statement: Plume temperature/density spectroscopy exists only for coronal-hole plumes, not quiet-region plumes.
+- by: extractor
+  statement: No new data analysis or numerical modelling; conclusions are conditional and qualitative, resting on a single prior empirical scaling (coastline length).
+missing:
+- field: evidence (simulation)
+  reason: not_stated
+overflow:
+- field: premises
+  dropped: 2
+  kinds: umbra-to-umbra loops lacking coronal emission (heating driven by magnetoconvection); coronal-hole 1e6 K level at ~1.15 Rsun with ne ~3e7 cm^-3 and outflow ~30 km/s

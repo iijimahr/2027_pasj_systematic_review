@@ -1,0 +1,262 @@
+blind_id: K4afbdc64ad
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@subsurface
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun, vertical flux tubes of a network-like field
+    parameters: 2D, linear amplitude, 200 s vertical driver; B 100 G photosphere, 10 G corona
+  quantitative: false
+  hedge: assert
+  statement: Wave energy reaches the corona preferentially along nearly vertical magnetic fields inside the flux tubes, and this energy is acoustic in nature (longitudinal slow acoustic waves).
+- id: C2
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: fast_wave@photosphere
+  - from: fast_wave@chromosphere
+    arrow: wave_reflection
+    to: fast_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun arcade with inclined field
+    parameters: 2D, linear, beta=1 layer in photosphere
+  quantitative: false
+  hedge: assert
+  statement: Most magnetic wave energy stays below the transition region because acoustic-like waves convert to fast magnetic waves at the beta=1 layer and these are refracted/reflected at the transition region.
+- id: C3
+  process:
+  - from: fast_wave@corona
+    arrow: mode_conversion
+    to: acoustic_wave@corona
+  - from: fast_wave@corona
+    arrow: wave_reflection
+    to: fast_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal null point above arcade
+    parameters: 2D potential field with null point
+  quantitative: false
+  hedge: assert
+  statement: Near the coronal null point waves are partially converted and strongly refracted by the Alfven-speed gradient, sending energy back down to the lower atmosphere (re-feeding).
+- id: C4
+  process:
+  - from: acoustic_wave@subsurface
+    arrow: upward_propagation
+    to: acoustic_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: vertical flux tubes
+    parameters: 200 s vertical driver, time-averaged 1000-3000 s
+  quantitative: true
+  hedge: assert
+  statement: The largest upward acoustic energy flux reaching the corona (in vertical tubes) is less than 10-20% of the original sub-photospheric acoustic flux; magnetic flux cannot cross the transition region.
+- id: C5
+  process:
+  - from: fast_wave@chromosphere
+    arrow: upward_propagation
+    to: fast_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: whole domain
+    parameters: 300 s horizontal driver
+  quantitative: true
+  hedge: assert
+  statement: With horizontal driving, fast magnetic transverse waves reach the corona across the domain, but mean energy fluxes are much smaller than for vertical driving and acoustic flux does not reach the corona.
+- id: C6
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: wave_reflection
+    to: acoustic_wave@subsurface
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: cavity between lower turning point, TR and null point
+    parameters: instantaneous pressure pulse
+  quantitative: false
+  hedge: assert
+  statement: Reflection/refraction at the transition region, the null point and the sub-photospheric lower turning point trap waves, so the atmosphere keeps oscillating even after a single pulse, without periodic drivers.
+- id: C7
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: flux tube edges vs centres vs arcades
+    parameters: pulse, Fourier analysis of vertical velocity
+  quantitative: true
+  hedge: assert
+  statement: Five-minute oscillations are channelled upward at flux-tube edges with inclined field, three-minute ones in vertical field; high-frequency waves pass the TR outside the tubes and through the arcade.
+- id: C8
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: 3D atmosphere (not simulated)
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: In three dimensions Alfven waves may dominate magnetic energy transport into the corona, and nonlinear effects may change the transported energy; both are outside this 2D linear study.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Vertical 200 s driver: at the beta=1 layer fast acoustic waves partly convert to fast magnetic and partly transmit to slow acoustic waves; transverse component grows strongly while longitudinal decreases at t=450 s.'
+  uncertainty: 2D, linear regime, no shocks; projections do not separate modes where beta >> 1.
+- id: E2
+  kind: simulation
+  statement: 'Mean energy fluxes (1000-3000 s): almost all magnetic flux lies between photosphere (z=0) and TR (z=2100 km); the only significant upward coronal flux is slow acoustic waves in vertical tubes; fluxes in units of 1e6 erg/s/cm2.'
+  uncertainty: Averages over stationary stage; artificial hyper-diffusion; PML top boundary.
+- id: E3
+  kind: simulation
+  statement: Magnetic energy flux at arcade centre is negative (downward) between photosphere and TR, attributed to the null point; it does not cross the TR.
+  uncertainty: Single cut positions (x=150, 3750, 7500 km).
+- id: E4
+  kind: simulation
+  statement: 'Horizontal 300 s driver: acoustic flux confined below arcades below the TR; upward acoustic flux negative in vertical tubes; magnetic flux small except near equipartition layer.'
+  uncertainty: Small-wavelength slow waves not fully resolved, damped by numerical diffusion below about -3 Mm.
+- id: E5
+  kind: simulation
+  statement: 'Pressure pulse: waves trapped between null point, TR and lower turning point near -4 Mm; atmosphere oscillates for all 3000 s with no significant decrease of wave power; no stationary state reached.'
+  uncertainty: Mean fluxes could not be computed for the pulse run.
+- id: E6
+  kind: simulation
+  statement: 'Dominant frequencies: 3-4 mHz below and at the photosphere; 5-7 mHz or higher in chromosphere and corona; up to 10 mHz above the TR at arcade tops and near the null point.'
+  uncertainty: Frequency of maximum power of vertical velocity at each point.
+premises:
+- id: P1
+  statement: Waves are stochastically excited by turbulent convection near the base of the photosphere; footpoint motions of magnetic concentrations drive waves upward.
+  source: external
+- id: P2
+  statement: Transmission/conversion at the beta=1 layer depends on the attack angle between field and wave vector; transmission is complete when aligned and decreases with frequency otherwise.
+  source: external
+- id: P3
+  statement: Long-period waves can be channelled along inclined fields because the acoustic cut-off frequency is reduced there.
+  source: external
+- id: P4
+  statement: At a null point the Alfven speed is zero so only acoustic waves can pass through it.
+  source: general
+- id: P5
+  statement: Prior simulations found fast magnetic waves refracted downward by inclined fields while field-aligned waves in vertical fields continue upward; and efficient transmission of high-frequency waves into the corona.
+  source: external
+assumptions:
+- id: A1
+  statement: Two-dimensional ideal MHD with linear-amplitude perturbations; no shocks, no Alfven mode, artificial hyper-diffusion.
+- id: A2
+  statement: Potential field (two same-polarity vertical tubes plus arcade, with a coronal null) with 100 G photospheric and 10 G coronal strength, representative of quiet Sun.
+- id: A3
+  statement: Hydrostatic stratification from a convectively stabilized interior model, a standard quiet-Sun chromosphere model and an isothermal 1 MK corona; no radiative losses.
+- id: A4
+  statement: Waves driven by analytic solutions at the lower boundary (200 s acoustic, 300 s slow magnetic) or a Gaussian pressure pulse; absorbing top boundary.
+- id: A5
+  statement: Transmission vs conversion defined by whether the main restoring force (acoustic or magnetic) is preserved.
+reasoning:
+- from:
+  - P2
+  - A1
+  - A2
+  - E1
+  - E2
+  to: C1
+  note: Small attack angle in vertical tubes gives near-total transmission to slow acoustic waves which cross the TR; flux maps show coronal upward flux only there.
+- from:
+  - E1
+  - E2
+  - E3
+  - A5
+  to: C2
+  note: Conversion to fast magnetic waves in inclined arcade field plus refraction by Alfven-speed gradient at TR keeps magnetic flux below TR.
+- from:
+  - P4
+  - E3
+  - E5
+  to: C3
+  note: Null point with zero Alfven speed and beta=1 ring refracts/converts waves; downward flux at arcade attributed to it.
+- from:
+  - E2
+  to: C4
+  note: Ratio of coronal to sub-photospheric mean acoustic flux in vertical tubes.
+- from:
+  - E4
+  to: C5
+  note: Horizontal-driver flux maps and time-height diagrams.
+- from:
+  - E5
+  - P5
+  to: C6
+  note: Pulse run keeps oscillating; reflections at TR, null and lower turning point form a resonant cavity.
+- from:
+  - E6
+  - P3
+  to: C7
+  note: Dominant-frequency map compared with field inclination.
+- from:
+  - A1
+  - P5
+  to: C8
+  note: Stated as limitation/outlook of 2D linear setup.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: dominant oscillation frequency vs height and field inclination
+  result: 3-4 mHz in photosphere; 5-7 mHz or higher in chromosphere/corona; 3-4 mHz reaches chromosphere in inclined arcades; up to 10 mHz near null point
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+limitations:
+- by: author
+  statement: 'Two-dimensional: Alfven waves excluded; in 3D they may dominate magnetic energy transport.'
+- by: author
+  statement: Linear regime only; nonlinear effects (shocks) left for a future study and may change energy transported.
+- by: author
+  statement: Pulse run does not reach stationary state, so mean fluxes are not computed for it.
+- by: author
+  statement: Small-wavelength slow waves at the bottom are not fully resolved and are damped by numerical diffusion.
+- by: extractor
+  statement: No dissipation/heating is computed; the paper addresses energy transport only, and domain top is 10 Mm.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

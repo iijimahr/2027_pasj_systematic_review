@@ -1,0 +1,66 @@
+arrow: phase_mixing
+band: upper
+sub_questions:
+  - id: Q1
+    question: "existence: does phase mixing transfer Alfvenic/kink wave energy to small cross-field scales (and currents) in the corona or solar wind?"
+  - id: Q2
+    question: "sufficiency: does phase mixing lead to dissipation at a rate that matters for coronal heating?"
+  - id: Q3
+    question: "dependence: how does phase-mixing efficiency depend on wave period and structure (tube length, KHI-steepened gradients)?"
+disagreements:
+  - claims: ["K16e3087b72:C1", "Kccf52ade1d:C2"]
+    relation: existence_vs_sufficiency
+    note: "Kccf52ade1d:C2 shows phase-mixed scales partially dissipate and warm an open tube, while K16e3087b72:C1 computes that the dissipation is ~1% of AR loop losses; also different structure (open tube vs closed AR loop)."
+  - claims: ["K16e3087b72:C1", "Kc80a202e9b:C4"]
+    relation: existence_vs_sufficiency
+    note: "Kc80a202e9b:C4 only proposes that concave-TR gradients enable phase mixing that may stimulate heating, without any rate."
+  - claims: ["Kda73f57b6b:C7"]
+    relation: other
+    note: "States that phase mixing is absent in its model only by construction (no cross-field Alfven-speed variation); not evidence for or against."
+  - claims: ["K6d5e92dbad:C6", "K16e3087b72:C1"]
+    relation: different_variant
+    note: "Speculative fast-Alfven phase mixing in solar-wind switchbacks versus resistive dissipation of phase-mixed Alfven waves in coronal loops."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Rated up for independent lines with different setups (L3 linear ensemble model K09bdf15b47:C4; L4 driven AR loop K16e3087b72:C3; L5 open-tube 3D MHD Kccf52ade1d:C2) that all show transfer to small cross-field scales or currents. Rated down for indirectness: all are simulations, none tested against observations; the only observational claim (K6d5e92dbad:C6) is speculative and in a different variant."
+    decisive_claims:
+      - {claim: "K16e3087b72:C3", why: "Controlled single-pulse runs show phase-mixing currents developing away from the footpoint with clear period dependence; both judges rate high."}
+      - {claim: "K09bdf15b47:C4", why: "Linear model directly computes Alfven flux in the injected mode decaying into higher Fourier modes due to tube structure, an independent method."}
+      - {claim: "Kccf52ade1d:C2", why: "3D simulation shows fine boundary-layer structures forming from resonantly generated azimuthal motions even without developed KHI."}
+    outweighed_claims:
+      - {claim: "Kda73f57b6b:C7", why: "Absence of phase mixing is an assumption of that model, carrying no evidence about the Sun."}
+    would_change_if: "Observational detection of the predicted cross-field scale reduction or associated line-width/Doppler signatures would raise certainty; resolved observations showing no transverse Alfven-speed gradients in loops would undermine relevance."
+    self_confidence: high
+    self_confidence_reason: "The existence claims are direct within their models and do not conflict."
+  - sub_question: Q2
+    verdict: refuted
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Scope is active-region closed loops driven by the observed transverse spectrum. The decisive calculation is a direct resistive-minus-ideal budget giving a two-order shortfall even with resistivity 1e10 times Spitzer, which is a robust margin. Rated down for single-line reliance (only L4 computes a rate), indirectness (straight uniform cylinder, realized transverse amplitudes ~1 km/s below observed 3-10 km/s), and no independent confirmation. The open-tube warming (Kccf52ade1d:C2) is modest and not compared with losses, so it does not contradict."
+    decisive_claims:
+      - {claim: "K16e3087b72:C1", why: "Only claim that computes phase-mixing dissipation against radiative losses, using an observationally matched driver; ~1% of losses with a deliberately generous resistivity."}
+      - {claim: "K16e3087b72:C7", why: "Shows that KHI steepening of gradients does not significantly raise the conversion rate, closing one route by which the shortfall might be escaped (though its budget is not explicit)."}
+    outweighed_claims:
+      - {claim: "Kccf52ade1d:C2", why: "Shows ~6000 K warming in 20 min with numerical dissipation and unseparated adiabatic effects; demonstrates partial dissipation, not a loss-balancing rate."}
+      - {claim: "Kc80a202e9b:C4", why: "Hedged 'possible'; no dissipation from phase mixing is diagnosed."}
+      - {claim: "Kccf52ade1d:C7", why: "Concerns line broadening from line-of-sight superposition, not heating; very_low/low and not forward-modelled for multiple tubes."}
+    would_change_if: "AR loop simulations with realistic transverse amplitudes, radial structuring and stratification (or open-field/quiet-Sun contexts) showing phase-mixing dissipation approaching loss rates would overturn or restrict this verdict."
+    self_confidence: medium
+    self_confidence_reason: "The refutation is content-strong but rests on one line in one structure; I hesitated between refuted and insufficient_evidence outside AR loops."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Frequency dependence comes from clean controlled runs (K16e3087b72:C3), consistent with the structural dependence in an independent model (K09bdf15b47:C4: transfer levels off where tubes fade). Rated down because the period result is from a single line and geometry, and the KHI result (K16e3087b72:C7) lacks an explicit conversion budget."
+    decisive_claims:
+      - {claim: "K16e3087b72:C3", why: "Systematic period scan (533-76 s) shows short periods phase-mix away from the footpoint while long periods comparable to loop length do not."}
+      - {claim: "K09bdf15b47:C4", why: "Shows transfer is set by the tube structure and ceases where tubes fade, indicating dependence on structure length."}
+    outweighed_claims:
+      - {claim: "K16e3087b72:C7", why: "Gradient growth and volume shrinkage are measured, but net conversion constancy is inferred without a weighted budget."}
+    would_change_if: "Runs in other geometries showing efficient phase mixing for long-period waves, or a computed budget showing KHI substantially raises conversion."
+    self_confidence: medium
+    self_confidence_reason: "This sub-question is narrow and mostly one line, so my reading is clear but the generality is limited."
+overall_note: "Phase mixing of Alfvenic waves into small cross-field scales is consistently found in coronal simulations, but the one computed dissipation budget (active-region loop with an observed driver spectrum) gives ~1% of losses; its role elsewhere (open field, solar wind) has only speculative or unquantified support."

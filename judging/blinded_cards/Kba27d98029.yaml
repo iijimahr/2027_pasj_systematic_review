@@ -1,0 +1,194 @@
+blind_id: Kba27d98029
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- simulation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: sausage_wave@chromosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: small-scale bright magnetic features in plage / enhanced network
+    parameters: mm continuum, two bands at ~1260 and ~1563 km median formation height
+  quantitative: true
+  hedge: suggest
+  statement: Small-scale bright mm-continuum features show anti-phase temperature and size oscillations, indicating compressible fast-sausage MHD modes carrying about 1.8 and 5.3 kW m^-2 at the two sampled chromospheric heights.
+- id: C2
+  process:
+  - from: sausage_wave@chromosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  - from: sausage_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere between the two band formation heights
+    parameters: flux slope 12 +/- 5 W m^-2 km^-1
+  quantitative: true
+  hedge: possible
+  statement: Energy flux decreases from the lower to the higher band, possibly suggesting damping of upward-propagating wave energy in the chromosphere and thus wave heating, under the assumptions of typical waves and upward propagation.
+- id: C3
+  process:
+  - from: sausage_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: radiative losses 1000-10000 W m^-2
+  quantitative: true
+  hedge: suggest
+  statement: Compared with chromospheric radiative losses of 1-10 kW m^-2, these sausage waves alone are unlikely to balance the chromosphere, though they may contribute among many wave modes.
+- id: C4
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: small-scale bright features
+    parameters: horizontal velocity amplitudes 2.1-5.0 km/s, periods 37-78 s
+  quantitative: true
+  hedge: speculate
+  statement: Oscillations of the feature centroids in horizontal velocity may be transverse (kink) MHD waves.
+evidence:
+- id: E1
+  kind: observation
+  statement: Automated detection found 193 (lower-frequency band) and 293 (higher-frequency band) oscillating bright features in mm interferometric observations of plage; 24/204 in degraded and 36/392 in original-resolution simulation; feature densities agree within an order of magnitude.
+  uncertainty: method underestimates sizes by ~20%; observed densities 2-3x degraded simulation
+- id: E2
+  kind: analysis
+  statement: Wavelet analysis gives mean […]; the higher-frequency band (lower height) shows shorter periods and lacks periods >100 s.
+  uncertainty: 95% confidence wavelet regions; standard deviations 8-41 s
+- id: E3
+  kind: observation
+  statement: Phase differences between temperature and size are predominantly anti-phase in observations in both bands; simulations also show anti-phase plus other peaks (-130, -90 deg) and a small in-phase bump.
+  uncertainty: mode identification from phase relations not strictly valid in chromosphere
+- id: E4
+  kind: analysis
+  statement: 'Sausage-mode energy flux: observations 1838 +/- 429 and 5341 +/- 1448 W m^-2 (upper and lower band); degraded simulation 621 +/- 407 and 3640 +/- 1557; original simulation 453 +/- 289 and 5485 +/- 1587. Area perturbations ~14%, temperature perturbations 1-2%.'
+  uncertainty: error propagation; density taken from simulation; size underestimate may change flux by factor ~2
+- id: E5
+  kind: analysis
+  statement: Flux decreases from the lower to the higher band in all cases; with formation heights 1260 and 1563 km, the observed slope is 12 +/- 5 W m^-2 km^-1.
+  uncertainty: bands not observed simultaneously; no propagation statistics
+- id: E6
+  kind: observation
+  statement: 'Horizontal velocity amplitudes: mean 4.2 and 2.1 km/s in observations (upper/lower band), comparable to simulation (2.8-5.0 km/s).'
+  uncertainty: amplitudes selected as FFT peaks >2 sigma
+- id: E7
+  kind: simulation
+  statement: In the 3D radiative MHD simulation, mm radiation inside features forms higher than outside, more so in the higher-frequency band, confirming the magnetic nature of the features.
+  uncertainty: simulated enhanced network smaller than observed plage
+premises:
+- id: P1
+  statement: Anti-phase relation between cross-sectional area and intensity indicates fast sausage modes; in-phase indicates slow sausage modes.
+  source: external
+- id: P2
+  statement: Mm continuum brightness temperature closely tracks gas temperature of the forming layer (Rayleigh-Jeans, free-free emission).
+  source: external
+- id: P3
+  statement: Sausage-wave energy flux can be estimated from filling factor, external density, radial velocity and phase speed.
+  source: external
+- id: P4
+  statement: Chromospheric radiative losses are 1000-10000 W m^-2.
+  source: external
+- id: P5
+  statement: Significant damping of sausage modes into the chromosphere has been observed previously; proposed dissipation includes leaky modes, mode conversion, resonant absorption, conduction, turbulent mixing.
+  source: external
+- id: P6
+  statement: Other chromospheric structures carry waves with higher energy flux (e.g. sausage ~11.7 kW m^-2 in H-alpha structures, Alfven ~15 kW m^-2).
+  source: external
+assumptions:
+- id: A1
+  statement: Mass density for energy flux taken from the simulation (~2.5e-8 and ~4.0e-7 kg m^-3 for the two bands).
+- id: A2
+  statement: Identified waves are typical at each band and propagate upward through the chromosphere.
+- id: A3
+  statement: Degraded simulation assumes perfect Fourier-space sampling, unlike sparse interferometric coverage.
+- id: A4
+  statement: Formation heights from simulation median tau = 1 used to place the two bands at 1260 and 1563 km.
+reasoning:
+- from:
+  - P1
+  - P2
+  - E3
+  - E4
+  - E7
+  to: C1
+  note: Anti-phase and large area perturbations interpreted as fast sausage; flux from Eq. 1.
+- from:
+  - E4
+  - E5
+  - A2
+  - A4
+  - P5
+  to: C2
+  note: Lower flux at greater height interpreted as damping; dissipation-to-heat step inferred, paper names no specific mechanism.
+- from:
+  - E4
+  - P4
+  - P6
+  to: C3
+  note: Fluxes below radiative losses range.
+- from:
+  - E6
+  - E2
+  to: C4
+  note: Velocity amplitudes and periods match typical kink waves in other structures.
+predictions:
+- id: F1
+  statement: Simultaneous observations in two bands of the same features would test whether the flux decrease is damping of identical upward wave trains.
+  discriminates:
+  - upward_propagation
+  observable: co-temporal multi-band mm wave flux and propagation
+- id: F2
+  statement: Higher-frequency (>10 mHz) waves dominate the lower-to-mid chromosphere and lower frequencies the high chromosphere.
+  discriminates:
+  - upward_propagation
+  observable: period distributions versus formation height
+diagnostics:
+- id: D1
+  quantity: phase difference between brightness temperature and size oscillations
+  result: predominantly anti-phase (fast sausage), minor in-phase (slow sausage)
+  discriminates: []
+- id: D2
+  quantity: wave energy flux versus formation height
+  result: decrease of 12 +/- 5 W m^-2 km^-1 from lower to upper band
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Two bands were not observed simultaneously and there are no propagation statistics, so damping cannot be concluded.
+- by: author
+  statement: Method underestimates feature sizes by ~20%, which may change energy flux by a factor ~2.
+- by: author
+  statement: Fast-mode classification is tentative; phase-relation mode models may not be valid in the chromosphere.
+- by: author
+  statement: Density comes from simulation; no direct observational evidence for high-frequency wave dissipation exists; dissipation mechanisms act below resolution.
+- by: author
+  statement: Simulated magnetic topology differs from observed plage; spatial resolution critical.
+- by: extractor
+  statement: Formation height comparison with other diagnostics is uncertain, affecting comparisons with other wave flux estimates.
+missing: []
+overflow: []

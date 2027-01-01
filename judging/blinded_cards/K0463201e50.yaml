@@ -1,0 +1,231 @@
+blind_id: K0463201e50
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@chromosphere
+  - from: gravity_wave@chromosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: wave_reflection
+    to: slow_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: low chromosphere, uniform field
+    parameters: 1 mHz, kx = 2 Mm^-1, B = 10-100 G, vertical or moderately inclined field
+  quantitative: true
+  hedge: assert
+  statement: Even very weak magnetic fields very effectively reflect upgoing gravity waves back downward as slow magnetoacoustic waves, typically well below the Alfven/acoustic equipartition level.
+- id: C2
+  process:
+  - from: gravity_wave@chromosphere
+    arrow: mode_conversion
+    to: acoustic_wave@chromosphere
+  - from: gravity_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: highly inclined (canopy-like) field near a = c level
+    parameters: inclination ~80 deg or more; acoustic for small phi, Alfven for ~20-70 deg
+  quantitative: true
+  hedge: suggest
+  statement: At very large field inclinations gravity waves penetrate to the equipartition level and convert substantially to field-guided acoustic waves (small azimuth) or Alfven waves (azimuth ~20-70 deg), which propagate upward.
+- id: C3
+  process:
+  - from: gravity_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun with inclined field
+    parameters: driving velocity 1 km/s at z = 0
+  quantitative: true
+  hedge: suggest
+  statement: Converted wave energy fluxes, even for modest base driving of 1 km/s, are comparable to estimated chromospheric radiative losses and are thus of genuine significance.
+- id: C4
+  process:
+  - from: gravity_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: ''
+    parameters: B = 10-100 G
+  quantitative: true
+  hedge: assert
+  statement: Wave energy fluxes reaching the model top are very sensitive to field direction but quite insensitive to field strength in the 10-100 G range.
+- id: C5
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: gravity_wave@photosphere
+  - from: gravity_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: regions of near-horizontal field
+    parameters: low frequency (~1 mHz)
+  quantitative: false
+  hedge: speculate
+  statement: Low-frequency gravity waves may be the low-level carrier of energy that converts to Alfven waves in highly inclined field, contributing to the coronal Alfvenic wave flux.
+evidence:
+- id: E1
+  kind: theory
+  statement: 3D magneto-acoustic-gravity dispersion relation derived for a stratified atmosphere with uniform inclined field; low-beta asymptotics give field-aligned slow wave with reduced cutoff (ramp effect) and Alfven branch; fast wave evanescent.
+  uncertainty: dispersion relations approximate; acoustic cutoff definition ambiguous
+- id: E2
+  kind: analysis
+  statement: Without field the gravity wave is trapped below ~1.2 Mm; Brunt-Vaisala frequency in the model drops from ~6 to ~1 mHz between 0.6 and 1.5 Mm.
+  uncertainty: model atmosphere specific
+- id: E3
+  kind: simulation
+  statement: 'Ray calculations at 1 mHz, 10 G: vertical field reflects as slow wave at low height; 80 deg in-plane field converts to acoustic; -80 deg reflects; 80 deg with 50 deg azimuth converts to Alfven. Attack angle determines behaviour.'
+  uncertainty: classical rays do not capture partial transmission/conversion
+- id: E4
+  kind: simulation
+  statement: 'Numerical integration of linear adiabatic wave equations: acoustic flux substantial in 2D only at high inclination; out-of-plane rotation shifts flux to Alfven; fluxes up to ~2-3 kW/m^2 for 1 km/s driving; similar at 100 G.'
+  uncertainty: linear, adiabatic, uniform field, no transition region; base condition varies third significant figure
+- id: E5
+  kind: simulation
+  statement: At theta = 85 deg, acoustic flux drops as azimuth rotates but is compensated by Alfven flux out to ~70 deg; both fluxes drop sharply beyond as upgoing Alfven branch is cut off.
+  uncertainty: ''
+- id: E6
+  kind: simulation
+  statement: Conversion to Alfven waves occurs steadily between ~1 and 1.5 Mm, broader and slightly higher than fast/slow conversion; energy can tunnel across narrow avoided crossings.
+  uncertainty: ''
+- id: E7
+  kind: simulation
+  statement: 'Frequency dependence: flux turns on at greater inclination for 0.7 mHz and smaller for 2.1 mHz; Alfvenic flux considerably larger at higher frequency.'
+  uncertainty: ''
+premises:
+- id: P1
+  statement: Upward-propagating gravity waves at 0.7-2.1 mHz have been detected in weak-field regions with energy flux an order of magnitude above co-spatial acoustic waves, comparable to quiet-Sun chromospheric losses (~4.3 kW/m^2), and suppressed in stronger field.
+  source: external
+- id: P2
+  statement: Alfvenic waves have been reported as ubiquitous in the corona; torsional Alfven waves observed in bright points down to 1.4 mHz.
+  source: external
+- id: P3
+  statement: Ubiquitous horizontal magnetic fields of up to 50-100 G exist in quiet internetwork regions.
+  source: external
+- id: P4
+  statement: Gravity waves have vertical phase and group velocities of opposite sign.
+  source: general
+- id: P5
+  statement: Coronal Alfvenic velocity power rises toward low frequency down to at least 1 mHz.
+  source: external
+assumptions:
+- id: A1
+  statement: Horizontally invariant tabulated quiet-Sun model atmosphere up to 1.6 Mm with isothermal top; no transition region.
+- id: A2
+  statement: Uniform inclined magnetic field of 10 or 100 G.
+- id: A3
+  statement: Linear adiabatic waves.
+- id: A4
+  statement: Gravity waves generated at z = 0 by granulation; radiation boundary condition at base, outgoing/evanescent at top.
+- id: A5
+  statement: Base vertical velocity normalized to 1 km/s; flux scales as square of velocity.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - A1
+  - A2
+  - A3
+  to: C1
+  note: dispersion curves turn over at low height in weak field; rays and full solutions confirm slow-wave reflection
+- from:
+  - E3
+  - E4
+  - E5
+  - E6
+  - A2
+  to: C2
+  note: small attack angle in highly inclined field lets gravity branch connect to acoustic or Alfven branches
+- from:
+  - E4
+  - A5
+  - P1
+  to: C3
+  note: computed fluxes for 1 km/s driving compared with chromospheric radiative losses
+- from:
+  - E4
+  - E5
+  to: C4
+  note: 10 G and 100 G results nearly identical; strong dependence on theta and phi
+- from:
+  - C2
+  - P2
+  - P3
+  - P5
+  - A4
+  to: C5
+  note: horizontal field ubiquity plus low-frequency coronal Alfvenic power motivates the postulate
+predictions:
+- id: F1
+  statement: Gravity-wave suppression at magnetic flux locations is explained by rapid reflection as slow waves in vertical or moderately inclined field.
+  discriminates:
+  - mode_conversion
+  - wave_reflection
+  observable: gravity wave power vs magnetic field strength and inclination
+- id: F2
+  statement: If gravity waves feed coronal Alfven waves, conversion should occur near the equipartition level in highly inclined field; multi-height observations needed to test.
+  discriminates:
+  - mode_conversion
+  observable: low-frequency (~1 mHz) wave flux at multiple heights in inclined-field regions
+diagnostics:
+- id: D1
+  quantity: gravity wave power vs magnetic field (observed suppression)
+  result: consistent with reflection as slow waves in non-inclined field
+  discriminates:
+  - wave_reflection
+  - mode_conversion
+limitations:
+- by: author
+  statement: Analysis is entirely linear; acoustic waves likely shock before the upper chromosphere.
+- by: author
+  statement: Adiabatic models are a poor representation of the chromosphere; to be relaxed in future work.
+- by: author
+  statement: Dispersion relations and classical rays are approximate; tunnelling between branches can occur.
+- by: author
+  statement: Magnetically structured media (flux tubes) are beyond the scope.
+- by: extractor
+  statement: No transition region; transmission to corona not computed, so contribution to coronal Alfven flux is not quantified.
+missing:
+- field: observational test
+  reason: not_stated
+overflow: []

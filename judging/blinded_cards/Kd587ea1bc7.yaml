@@ -1,0 +1,271 @@
+blind_id: Kd587ea1bc7
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3b
+    - '4'
+    region: inner heliosphere, Alfvenic slow solar wind, 0.1-1 au
+    parameters: kinks with deflection > 25 deg (near-Sun probe), > 15 deg (1 au)
+  quantitative: true
+  hedge: suggest
+  statement: Magnetic kinks/switchbacks are large-amplitude Alfven pulses, with velocity jumps of order the local Alfven speed and similar high Alfvenicity inside and outside; their formation is likely the steepening of outward Alfven waves, one wave train giving a cluster of kinks.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  - from: fast_wave@corona
+    arrow: mode_conversion
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: coronal open/closed boundary feeding inner heliosphere
+    parameters: quasi-parallel RD-type kinks (boundary normal nearly parallel to background field)
+  quantitative: false
+  hedge: speculate
+  statement: Quasi-parallel rotational-discontinuity kinks mainly come from steepening of coupled Alfven and fast-mode waves launched by coronal interchange reconnection, since the fast-mode modulation keeps quasi-parallel discontinuities stable.
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    - 3b
+    region: photospheric footpoints to inner heliosphere
+    parameters: quasi-perpendicular RD-type kinks
+  quantitative: false
+  hedge: possible
+  statement: Quasi-perpendicular RD-type kinks may come from Alfven waves launched either by interchange reconnection or by photospheric convection-driven field-line footpoint oscillations, because quasi-perpendicular discontinuities are stable without extra modulation.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: inner heliosphere within 0.3 au
+    parameters: kink population as a whole
+  quantitative: true
+  hedge: possible
+  statement: Because quasi-parallel kinks dominate the near-Sun sample, interchange reconnection may be the primary source of kinks, with background coronal Alfven waves unrelated to reconnection giving a smaller fraction.
+- id: C5
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_cascade
+    to: kinetic_alfven_wave@solar_wind
+  - from: kinetic_alfven_wave@solar_wind
+    arrow: turbulent_dissipation
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3b
+    - '4'
+    region: solar wind within 0.25 au
+    parameters: inner-heliosphere probe kinks vs 1 au kinks
+  quantitative: true
+  hedge: speculate
+  statement: Kinks dissipate progressively within 0.25 au, their velocity amplitude falling well below WKB expectation while proton temperature inside is raised; the energy is conjectured to pass to kinetic Alfven fluctuations by merging with the turbulent cascade.
+- id: C6
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_dissipation
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3b
+    region: slow solar wind within 0.25 au
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Since kink dissipation and the enhanced solar wind heating rate are both concentrated within 0.25 au, kink dissipation is an essential ingredient of turbulence dissipation and heating there.
+evidence:
+- id: E1
+  kind: observation
+  statement: 866 kink events identified from in situ magnetometer data over nine near-Sun encounters (10 days each) and 58 kinks manually selected at 1 au during one year.
+  uncertainty: Selection thresholds differ (25 deg / 60 s near Sun vs 15 deg at 1 au); events with waiting time < 120 s merged; event distance PDF peaks near 0.17 au from data coverage.
+- id: E2
+  kind: observation
+  statement: Near-Sun kinks show radial velocity increase roughly equal to the local Alfven speed, density decrease and proton temperature increase inside; all more pronounced closer to the Sun.
+  uncertainty: Histogram peaks well away from zero; bin averages with standard deviations; temperature fit excludes outliers with dT/T > 0.5.
+- id: E3
+  kind: analysis
+  statement: Fitted normalized velocity jump dVr/VA decreases with distance and flattens beyond about 0.25 au, lying significantly below the WKB prediction for outward Alfven waves.
+  uncertainty: Empirical fitting function; comparison curve from WKB scaling; no formal significance given.
+- id: E4
+  kind: observation
+  statement: At 1 au kink velocity jump is about 10 km/s, about 0.2 of the local Alfven speed, with no significant density or temperature differences, matching the asymptote of near-Sun fits.
+  uncertainty: 58 events only; low-cadence (92 s) averages.
+- id: E5
+  kind: observation
+  statement: Distributions of magnetic-velocity correlation coefficients inside and outside kinks are similar, peaking close to 1; near-Sun kinks have a wider spread toward low Alfvenicity than 1 au kinks.
+  uncertainty: Qualitative comparison of PDFs; 3 s cadence at 1 au.
+- id: E6
+  kind: analysis
+  statement: About 58% of near-Sun kinks and about 69% of 1 au kinks have rotational-discontinuity boundaries; near-Sun fraction shows no distance dependence.
+  uncertainty: RD criterion CC > 0.8 in de Hoffmann-Teller frame.
+- id: E7
+  kind: analysis
+  statement: Boundary-normal angles split kinks into quasi-parallel and quasi-perpendicular groups; quasi-parallel dominate near the Sun and decline faster with distance, giving roughly equal numbers at 1 au; RD fraction rises with angle for quasi-parallel kinks.
+  uncertainty: Normal from minimum variance analysis; group boundaries as drawn in figure.
+- id: E8
+  kind: observation
+  statement: The distribution of kinks over distance matches the distribution of measurement time, so the kink rate is independent of heliocentric distance in the inner heliosphere.
+  uncertainty: Qualitative comparison of two PDFs.
+premises:
+- id: P1
+  statement: WKB theory predicts normalized velocity fluctuations of outward Alfven waves decreasing slowly with heliocentric distance as a power law.
+  source: external
+- id: P2
+  statement: Rotational discontinuities can originate from steepening of large-amplitude Alfven waves; Alfven waves in inhomogeneous media can steepen into kinks and switchbacks.
+  source: external
+- id: P3
+  statement: Compared with tangential discontinuities and reconnection, rotational discontinuities are usually not accompanied by significant particle heating.
+  source: external
+- id: P4
+  statement: Quasi-parallel RDs are unstable over most parameters due to Alfven/ion-cyclotron dispersion, but stay stable if the Alfven wave is modulated by a quasi-parallel fluctuation perturbing in the third direction.
+  source: external
+- id: P5
+  statement: Simulations of coronal interchange reconnection with a guide-field discontinuity launch Alfven pulses together with fast- and slow-mode waves, the fast-mode perturbation satisfying the modulation condition.
+  source: external
+- id: P6
+  statement: Quasi-perpendicular Alfven waves easily evolve into stable quasi-perpendicular RDs when the ion-to-electron temperature ratio exceeds 0.1.
+  source: external
+- id: P7
+  statement: Slow solar wind shows significant additional heating, and a higher heating rate, within 0.25 au than farther out.
+  source: external
+- id: P8
+  statement: Turbulence inside kinks is more balanced in Elsasser variables, and active cascading reduces magnetic-velocity correlation.
+  source: external
+assumptions:
+- id: A1
+  statement: The proton temperature increase inside kinks is taken as an effect of kink dissipation.
+- id: A2
+  statement: Kinks are defined by field deflection from the per-encounter median direction above a threshold for at least 60 s, with closely spaced events merged.
+- id: A3
+  statement: Normalizing inside-outside differences by outside values removes the radial trend of background density and temperature.
+- id: A4
+  statement: Near-Sun and 1 au kink samples are treated as the same population at different stages of evolution, so their differences reflect radial evolution.
+- id: A5
+  statement: At 1 au, intervals with unchanged strahl pitch-angle polarity exclude heliospheric current sheet crossings.
+reasoning:
+- from:
+  - E2
+  - E5
+  - P2
+  to: C1
+  note: Velocity jump about VA and high, similar Alfvenicity inside/outside point to Alfven pulses formed by wave steepening.
+- from:
+  - E7
+  - P4
+  - P5
+  to: C2
+  note: Quasi-parallel RDs need fast-mode modulation to be stable, which reconnection-launched waves provide; photospheric Alfven waves alone cannot.
+- from:
+  - E7
+  - P6
+  to: C3
+  note: Quasi-perpendicular RDs stable without modulation, so their sources are unconstrained; slower decline with distance matches greater stability.
+- from:
+  - E7
+  - E8
+  - C2
+  to: C4
+  note: Dominance of quasi-parallel kinks near the Sun and near-Sun origin implied by constant kink rate weight toward interchange reconnection.
+- from:
+  - E2
+  - E3
+  - E4
+  - E5
+  - A1
+  - A4
+  - P1
+  - P8
+  to: C5
+  note: Amplitude below WKB and flattening beyond 0.25 au, raised temperature closer in, and lower Alfvenicity near Sun imply dissipation via cascade.
+- from:
+  - C5
+  - P7
+  to: C6
+  note: Coincident radial concentration of kink dissipation and wind heating within 0.25 au.
+predictions:
+- id: F1
+  statement: If kinks form by steepening of Alfven wave trains, switchback clusters should show higher Alfvenicity than the quiet background wind while single kinks show no inside/outside difference.
+  discriminates:
+  - upward_propagation
+  - interchange_reconnection
+  observable: magnetic-velocity correlation coefficient of clusters vs quiet wind
+diagnostics:
+- id: D1
+  quantity: Alfvenicity (B-V correlation coefficient) inside vs outside kinks
+  result: Similar, peaked near 1; near-Sun kinks have more low-Alfvenicity cases
+  discriminates:
+  - upward_propagation
+  - turbulent_cascade
+- id: D2
+  quantity: Normalized proton temperature difference inside vs outside kinks
+  result: Positive, larger closer to Sun, vanishing at 1 au
+  discriminates:
+  - turbulent_dissipation
+- id: D3
+  quantity: Fraction of rotational-discontinuity boundaries
+  result: about 58% near Sun, about 69% at 1 au
+  discriminates:
+  - upward_propagation
+  - interchange_reconnection
+- id: D4
+  quantity: Angle between boundary normal and background field
+  result: Bimodal; quasi-parallel dominant near Sun, equal at 1 au
+  discriminates:
+  - interchange_reconnection
+  - wave_excitation
+  - mode_conversion
+limitations:
+- by: author
+  statement: The solar source of the Alfven pulses remains unclear; relation between rotation angle and origin mechanism is beyond scope.
+- by: author
+  statement: The mechanism responsible for enhanced temperature inside kinks remains to be identified (RDs usually not heating).
+- by: extractor
+  statement: Source attribution (C2-C4) rests on cited simulations and stability theory, not on direct remote-sensing link to sources.
+- by: extractor
+  statement: Near-Sun and 1 au samples use different thresholds, selection methods (automatic vs manual) and sample sizes, and are not the same plasma parcels.
+- by: extractor
+  statement: No energy budget compares kink dissipation with required heating rate.
+missing:
+- field: predictions (beyond F1)
+  reason: not_stated
+overflow: []

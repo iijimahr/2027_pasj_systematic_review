@@ -1,0 +1,448 @@
+schema_version: '0.2'
+card_id: 2019ApJ...879..127T
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: fast_wave@transition_region
+  - from: fast_wave@transition_region
+    arrow: braiding_thinning
+    to: magnetic_free_energy@transition_region
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: magnetic null / separatrix dome in stratified atmosphere (null at 3.75 Mm, transition region 3.0-3.45 Mm)
+    parameters: 2D resistive MHD, single Gaussian compressive pulse injected at photosphere, uniform resistivity 0.0333
+  quantitative: true
+  hedge: assert
+  statement: Compressive wave packets injected in the photosphere refract toward the null and collapse it into a current sheet, because magnetic perturbations cannot cross the null and magnetic flux piles up; reconnection at this sheet heats plasma near the null by Ohmic dissipation.
+  loc:
+    sec: Abstract; 3.1; 7
+    fig: 2, 6, 7
+    eq: ''
+    page: 1, 9-10, 23
+  quote_sha256: fcc0aa7790ec7d983102880585a112dfed4127db6d3050a89a4bd20dec85b593
+- id: C2
+  process:
+  - from: fast_wave@transition_region
+    arrow: mode_conversion
+    to: slow_wave@transition_region
+  - from: slow_wave@transition_region
+    arrow: shock_dissipation
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: equipartition (cs = vA) region around the null and along each separatrix
+    parameters: transition region height 3.0-3.45 Mm
+  quantitative: true
+  hedge: assert
+  statement: Fast-to-slow mode conversion around the null produces slow-mode shocks localized near each separatrix; their dissipation heats plasma asymmetrically, more strongly beneath the dome.
+  loc:
+    sec: Abstract; 3.3; 7
+    fig: 3, 14-16
+    eq: ''
+    page: 1, 16-17, 23
+  quote_sha256: 76948c9424c5f3999467efa607cb34be0dccf8a5b7400eb5027d6fb5e6f92799
+- id: C3
+  process:
+  - from: thermal_energy@transition_region
+    arrow: compressional_heating
+    to: magnetic_free_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: separatrix surfaces of a null dome
+    parameters: initially potential field
+  quantitative: true
+  hedge: assert
+  statement: Asymmetric shock heating across each separatrix makes the heated side expand and compress the field on the other side, producing tangential discontinuities with long-lived currents along each separatrix.
+  loc:
+    sec: 3.3; 4; 7
+    fig: 16-18
+    eq: ''
+    page: 17-18, 23
+  quote_sha256: b6d3d97167194618cbb0f84641f75ff7aacfac141f18e330e91916524118b271
+- id: C4
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  - from: magnetic_free_energy@transition_region
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: coronal bright points with null-dome topology
+    parameters: photospheric high-frequency acoustic flux ~2000 W m^-2, CBP heat flux ~1000 W m^-2
+  quantitative: true
+  hedge: assert
+  statement: Wave focusing toward the null with shock and Ohmic heating converts only of order 1% (at most 5-10%) of high-frequency photospheric wave flux, so it cannot be the main power source for radiative losses of dome-topology coronal bright points.
+  loc:
+    sec: 6; 7
+    fig: '20'
+    eq: ''
+    page: 20-21, 23
+  quote_sha256: cda64f9c4ee7754554a4e72a1e59729983280a7ed13ec05a34347ff1e7b26429
+- id: C5
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: ephemeral regions / larger dome structures
+    parameters: radiated flux 2000-4000 W m^-2
+  quantitative: true
+  hedge: suggest
+  statement: This wave dissipation is also unlikely to dominate in larger structures such as ephemeral regions; another process such as reconnection between emerging and external fields must dominate there.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '21'
+  quote_sha256: d67a6e84ab59958a11c2a3c6431bbe3955304d29a8c56334c04ee681ce5e7993
+- id: C6
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: fast_wave@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: null dome
+    parameters: transition region height 3.0-3.45 Mm; injection location -6 to 3 Mm
+  quantitative: true
+  hedge: assert
+  statement: The fraction of injected wave energy reaching the null decreases as the transition region is raised (0.17 to 0.02), while the more compact equipartition region yields stronger, more localized slow shocks; a WKB estimate matches simulations when scaled by about 0.12.
+  loc:
+    sec: 5; 7
+    fig: 19, 20
+    eq: ''
+    page: 19-20, 23
+  quote_sha256: 1a9c1248f3d79bfd6ee092a1076e3d3eee2dc623921fbe30c6caff0c0e6758f2
+- id: C7
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: null and lower boundary separatrix
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: 'Two reconnection processes occur: one driven by fast-wave refraction and conversion at the null, responsible for most Ohmic heating; another from diffusion as the wave reflects off the lower boundary, contributing little. No oscillatory reconnection inherent to the null is found.'
+  loc:
+    sec: 3.2; 6; 7
+    fig: '12'
+    eq: ''
+    page: 13-14, 22-23
+  quote_sha256: 345820e69cb363568cbf86916891fb7bba2d269ef397a784ba03b2538065bb7c
+- id: C8
+  process:
+  - from: slow_wave@transition_region
+    arrow: shock_dissipation
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upward separatrix of a null above the chromosphere
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: The upward-propagating slow shocks formed by mode conversion along separatrices may help explain what drives type-II spicules.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '21'
+  quote_sha256: a57b334debc3a6078cd758300e582e4ce163e2368368432e90e87160ee8b00c6
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Time series of current density and wave energy partition: pulse rises, partly refracts toward the null, null collapses into a current sheet at about 5.3 tN, sheet retracts and reforms rotated 90 degrees with opposite current; disturbances confined near separatrices.'
+  uncertainty: Baseline-subtracted; baseline amplitudes at least 2 orders of magnitude smaller than with the wave.
+  loc:
+    sec: '2.2'
+    fig: 2, 3
+    eq: '3'
+    page: 4-7
+  quote_sha256: 3f2e4bfb6c873c1881b1834407f7e91ff083bd66f5034737b808ad57b8542156
+- id: E2
+  kind: analysis
+  statement: 'Force balance along a fast ray: magnetic pressure gradient (not tension) localizes the current; the magnetic part of the pulse stalls at the null while a plasma-pressure pulse transmits as a fast wave carrying about 7% of the impinging energy.'
+  uncertainty: Gravity neglected near null; 7% from prior calculation.
+  loc:
+    sec: '3.1'
+    fig: 7-11
+    eq: 6-9
+    page: 9-12
+  quote_sha256: 5d1d280313e0240d748d487746b8324bd672c83ad5c046640e865d93a6a24943
+- id: E3
+  kind: simulation
+  statement: Reconnection rate from traced footpoints scales with null current density via the resistivity for episodes at about 5, 12, 18 tN; other episodes track lower-boundary current.
+  uncertainty: Discrete steps from finite number (1000) of traced field lines; resistivity set just above numerical resistivity.
+  loc:
+    sec: '3.2'
+    fig: '12'
+    eq: ''
+    page: 13-14
+  quote_sha256: 8d2c4232a4e34f40351584957b9b40f23befef36393def00d8115844e3d1f92d
+- id: E4
+  kind: simulation
+  statement: Final temperature near null raised by about 0.3 MK (40%) in a dumbbell-shaped region with density reduced about 30%; separatrices heated by 3-5%; heating overlaps integrated Ohmic heating.
+  uncertainty: Lagrangian tracing at output cadence about 150 timesteps gives only rough comparison; no conduction or radiation.
+  loc:
+    sec: '3.2'
+    fig: '13'
+    eq: ''
+    page: 14-15
+  quote_sha256: cfa84ffbec04e9b9ca87bb5bdf985dacc7fd9b154aae5a7a18f70985c699f290
+- id: E5
+  kind: simulation
+  statement: Slow shock along separatrix fully forms after about 1 Mm, grows until about 6 tN then decays to slow-wave speed by 6.5 tN; fractional pressure perturbation exceeds 30% near separatrices for highest transition region.
+  uncertainty: Shock front fitted with tanh-exponential profile by Levenberg-Marquardt.
+  loc:
+    sec: 3.3; 4
+    fig: 14-18
+    eq: 10, 11
+    page: 16-19
+  quote_sha256: 1b837901afa836695cbaab552da7f6fd8db05323bee5206f1ddeff084e57fa68
+- id: E6
+  kind: simulation
+  statement: 'Parameter study of 17 runs: fraction of injected energy reaching the null is 0.17, 0.09, 0.04, 0.02 for transition region 3.0-3.45 Mm; vs injection location ranges 0.0001-0.04, average 0.016; mode conversion efficiency varies only about 20%.'
+  uncertainty: WKB estimate agrees after scaling by alpha about 0.12 (least squares).
+  loc:
+    sec: '5'
+    fig: 19, 20
+    eq: 12, 13
+    page: 19-20
+  quote_sha256: ecda812a6c0e324f0a7c2810c55797b94b611bc45108f0e3df904d99d89aba0a
+- id: E7
+  kind: analysis
+  statement: 'Energy budget: with about 2000 W m^-2 high-frequency acoustic flux, about 50% would need converting to heat to match a typical bright point flux of 1000 W m^-2, versus order 1% found (5-10% at best).'
+  uncertainty: Uses observational estimates from prior work; assumes stochastic uniform incident wavefield.
+  loc:
+    sec: '6'
+    fig: '20'
+    eq: ''
+    page: 20-21
+  quote_sha256: ac4e866a5bf91cd5e195e9947fd08fb22782c7e9491032e7e880a5a9cc81234b
+premises:
+- id: P1
+  statement: Mode conversion between MHD waves requires near equality of sound and Alfven speeds (beta about 1); since B = 0 at a null, a high-beta region surrounds it and any approaching wave is susceptible to conversion.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: ea0abc81df53aeec8225e2d3bcae069e4b502db031ddfec9d6aa49e9bdf6d2d7
+- id: P2
+  statement: Convectively induced compressive waves were expected to reflect low in the atmosphere; mode conversion lets MHD waves reach regions inaccessible to acoustic waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 689b42c015cc947792f672f3bec51b1587985986e37500f99e41088e7b940bcd
+- id: P3
+  statement: Total upward acoustic flux through the photosphere is about 7000 W m^-2, about 1/3 in the high-frequency (>10 mHz) component.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '21'
+  quote_sha256: d3062733b2d9b5120188797e55cd688171c87d6b17cba281ca216b55f1d9ad1a
+- id: P4
+  statement: Coronal bright points typically have a null-dome topology, a typical radius about 5 Mm, and a typical heat flux about 1000 W m^-2.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: 20-21
+  quote_sha256: e5a5e9f430a0cd1f60bf95d94bb55ab233afd0f67a2cc6d7392b24976a39fd1d
+- id: P5
+  statement: An emerging ephemeral region with a coronal null had radiated flux about 2000-4000 W m^-2 from its dome.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '21'
+  quote_sha256: 140aa141b546aa9090591a74853f1aec4e26d368e94698d65df63c3e5ae49dbf
+- id: P6
+  statement: Prior simulation of the same setup found the null collapses into a current sheet and slow waves arise at the conversion region; WKB overestimates energy reaching the null by factor 1.8.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 5
+    fig: ''
+    eq: ''
+    page: 2, 20
+  quote_sha256: 9cdc4c0957f1a6075498e67b22f003d4bbb355b33434528773de970cb653b7fc
+assumptions:
+- id: A1
+  statement: 2D resistive MHD with uniform resistivity 0.0333 and no Alfven waves (only fast and slow modes).
+  loc:
+    sec: 2.1; 6
+    fig: ''
+    eq: ''
+    page: 3, 22
+  quote_sha256: 8be6fe5ed9bcecfebf0ba70a1395a0ec1b4e85fa480017d6a4d7b63da92d0364
+- id: A2
+  statement: No thermal conduction and no radiation included.
+  loc:
+    sec: 3.2; 6
+    fig: ''
+    eq: ''
+    page: 14-15, 22
+  quote_sha256: ccd4cd661add969d53b89222f951a7ecbb385ef0498602964e0c3f33867bfeeb
+- id: A3
+  statement: Single Gaussian compressive (vertical velocity) pulse injected at the lower boundary, with adiabatic density and energy perturbations.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: 1, 2
+    page: '4'
+  quote_sha256: 37900cc8332f7f5cf64173d8d83ca0a7876967e3bfce2e44d8b124064270e6e1
+- id: A4
+  statement: For the bright-point budget, the incident wavefield is stochastic and uniform across the lower boundary, so the average over injection locations gives the expected efficiency.
+  loc:
+    sec: '6'
+    fig: '20'
+    eq: ''
+    page: '20'
+  quote_sha256: 04cd596f73ab9a22b85c9216caba73c3e38a24cb33ee127fc8a393e200eaad66
+- id: A5
+  statement: Initial magnetohydrostatic atmosphere with a potential field containing a single null at 3.75 Mm and line-tied lower boundary.
+  loc:
+    sec: 2.1; 3.2
+    fig: '1'
+    eq: ''
+    page: 3, 12
+  quote_sha256: 627c3cc9dc583668152a8a7f3f247e5683c015d56c499ca6edf306a16c457150
+reasoning:
+- from:
+  - P1
+  - E1
+  - E2
+  - A1
+  to: C1
+  note: Force-balance analysis along the fast ray shows magnetic pressure pile-up forms the sheet; temperature and Ohmic heating maps overlap (E4).
+- from:
+  - P1
+  - E1
+  - E5
+  to: C2
+  note: Wave energy partition shows fast-to-slow conversion near equipartition contour; slow-ray extraction tracks shock formation and decay.
+- from:
+  - E5
+  - A5
+  to: C3
+  note: Asymmetric pressure across separatrix must be balanced by Lorentz force in initially potential field, giving currents.
+- from:
+  - E6
+  - E7
+  - P3
+  - P4
+  - A4
+  to: C4
+  note: Average conversion 0.016 vs required ~50% gives order 1% of needed power; 5-10% under most favorable conditions.
+- from:
+  - P5
+  - E6
+  to: C5
+  note: Larger structures have similar radiated flux but larger size; same insufficiency.
+- from:
+  - E6
+  - P6
+  to: C6
+  note: Parameter study compared with scaled WKB estimate.
+- from:
+  - E3
+  - E4
+  - A1
+  to: C7
+  note: Correlation of reconnection rate with null vs boundary current; episodes coincide with wave arrivals and reflections.
+- from:
+  - E5
+  - A1
+  to: C8
+  note: Analogy with prior simulation showing mode conversion near X-lines producing spicule-like flows.
+predictions:
+- id: F1
+  statement: Including radiation, the mode-conversion/shock process should appear as a localized intensity enhancement that quickly fades, with Doppler shifts only as a component of background emission.
+  discriminates:
+  - mode_conversion
+  - shock_dissipation
+  observable: localized transient chromospheric/TR intensity enhancements (~10-20% above background, ~1-1.5 Mm) and weak Doppler shifts
+- id: F2
+  statement: In 3D, conversion of incoming waves to compressive modes remains substantial, but Alfven-wave generation must be treated simultaneously.
+  discriminates:
+  - mode_conversion
+  observable: 3D simulations of wave-null interaction
+diagnostics:
+- id: D1
+  quantity: Doppler shifts and intensity enhancements of spectral lines
+  result: Expected weak Doppler shifts and localized, quickly fading intensity enhancements (qualitative, not computed)
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '22'
+  quote_sha256: 9b16720cd15347450bee2324756e4146d01f479d3418df34663ddee211d80013
+limitations:
+- by: author
+  statement: 2D setup excludes Alfven waves; 3D mode coupling among all modes needed.
+- by: author
+  statement: Radiation and thermal conduction neglected; tangential discontinuities would reduce with radiative cooling.
+- by: author
+  statement: Uniform resistivity may be too high and could suppress oscillatory reconnection.
+- by: author
+  statement: Origin of a current spike at the shock leading edge is unexplained.
+- by: extractor
+  statement: Single-pulse driving and idealized null geometry; efficiency for realistic stochastic driving is estimated by averaging over injection locations.
+missing: []
+overflow: []

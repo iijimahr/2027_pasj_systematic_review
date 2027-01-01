@@ -1,0 +1,387 @@
+schema_version: '0.2'
+card_id: 2025ApJ...988...50M
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: partially ionized quiet-Sun chromosphere, transversely inhomogeneous structures (spicules/fibrils)
+    parameters: ionization degree mu = 0.5036-0.6628, Alfven speed contrast 3, inhomogeneity 300 km, single-period pulse driver
+  quantitative: true
+  hedge: assert
+  statement: The dissipation length of shear Alfven pulses depends strongly on the ionization degree and on the transverse Alfven speed gradient; damping is most effective near mu = 0.6 and in steep inhomogeneities.
+  loc:
+    sec: Abstract; 4.3
+    fig: 5, 9, 10
+    eq: '5'
+    page: 1, 10
+  quote_sha256: a48acf9985a3a8ebaa439968ad47bfbd9da99adad6a8be9c12e0028399b8c548
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet-Sun chromosphere
+    parameters: amplitude 2.5 km/s, mu = 0.5181-0.6570
+  quantitative: true
+  hedge: assert
+  statement: Phase-mixed Alfven pulses can balance quiet-chromosphere radiative losses for 2.5 km/s amplitude and mu = 0.5181-0.6570, since initial heating rates equal those of continuously driven waves and peak near the source.
+  loc:
+    sec: '4.4'
+    fig: '11'
+    eq: '8'
+    page: '12'
+  quote_sha256: 918cdaa6bdccb7a746c37b23a7d38ea86aea54250076c2c93dbb3e7630661dbc
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: chromosphere to corona
+    parameters: pulse vs continuous driver
+  quantitative: false
+  hedge: suggest
+  statement: Pulses damp less than continuously driven waves over the same distance, so impulsively driven Alfven waves may reach and heat the corona, while continuously driven waves are a more likely chromospheric heater.
+  loc:
+    sec: 4.4; 5
+    fig: 4, 11
+    eq: ''
+    page: 14-15
+  quote_sha256: 2370536a4e1dd876182d285a8902f300ee9f4f61cab0ef1d9cdd5b9ee7cfc7e5
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: partially ionized chromosphere
+    parameters: pulse driver
+  quantitative: true
+  hedge: assert
+  statement: Phase mixing broadens pulses (by 32-78% in the shown cases), increasing effective wavelength and reducing longitudinal gradients; the decay changes from exponential to algebraic, attributed to partial ionization rather than phase mixing.
+  loc:
+    sec: 4; 4.2
+    fig: 4, 6, 7
+    eq: ''
+    page: 6, 8-9
+  quote_sha256: c3974e597c84c86b25b1b83e0f6d3619dc2f9368b76589635ca3c3077ce29bc7
+- id: C5
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: driver frequency 27-133 mHz, wavelengths 150-750 km
+  quantitative: true
+  hedge: assert
+  statement: Higher-frequency (shorter wavelength) pulses damp more effectively; in strong phase mixing the damping length is linear in wavelength, and with the steepest profile all wavelengths lose over 80% of energy within 2000 km.
+  loc:
+    sec: '4.3'
+    fig: 8, 10
+    eq: ''
+    page: 10-11
+  quote_sha256: d02072351609762fd1330947e15247a5e419f85bd29828d69610c3878bc68504
+- id: C6
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere/lower chromosphere, Ellerman bombs and quiet-Sun Ellerman bombs
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Transient small-scale reconnection events in the lower atmosphere could be a source of pulse-like Alfven waves, motivating a finite-lifetime driver.
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 6358227193fc3a87ae6dfbb993be67b3f2dcd5d6448f1e8971719a81c7ef8b67
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Total displacement of pulses versus distance for four Alfven speed profiles and six ionization degrees: steep profiles reduce displacement far more than weak or homogeneous profiles; most energy deposited within ~2500 km.'
+  uncertainty: Linear model; high-frequency numerical back-reaction limits usable ionization degrees to those where it is at most a few percent.
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: ''
+    page: 7-8
+  quote_sha256: 55708ca9630c3ce4074aea63a529093cdfcc1a0683210ecd498739b88e8ea2df
+- id: E2
+  kind: simulation
+  statement: 'Pulse profiles compared with continuous-driver envelope: continuous driver damps more efficiently at all ionization degrees; phase-mixed pulses broaden by 50%, 78% and 32% relative to non-phase-mixed pulses.'
+  uncertainty: Slight widening in homogeneous case attributed to truncation errors.
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: '6'
+  quote_sha256: 13e63f4f086f15ca7baf1d74b37a19fac19293c454af7784b0d0c692466784cb
+- id: E3
+  kind: simulation
+  statement: Damping profiles fitted as sum of exponential and algebraic components; change of profile mapped over wavelength and ionization grid for each profile, with steeper inhomogeneity keeping exponential decay longer.
+  uncertainty: Qualitative assessment; some grid cells inconclusive.
+  loc:
+    sec: '4.2'
+    fig: 6, 7
+    eq: ''
+    page: 8-11
+  quote_sha256: f24dab8ab170e649bc13754927db59bd8242eed148d953f9f9722e4e6e08d550
+- id: E4
+  kind: simulation
+  statement: Displacement versus distance for five driver frequencies (27-133 mHz); damping length linear in wavelength for strong phase mixing and roughly exponential increase for weak phase mixing; over 80% energy lost within 2000 km for steepest profile.
+  uncertainty: Oscillatory displacement at extreme ionization degrees is a numerical artifact, not expected to change conclusions.
+  loc:
+    sec: '4.3'
+    fig: 8, 9, 10
+    eq: '7'
+    page: 10-11
+  quote_sha256: 29c56a106d900a73b0fc14697d269921c339002e3399dcd3be3c4b0f25cc7488
+- id: E5
+  kind: simulation
+  statement: 'Heating rates (Cowling and Ohmic terms) for pulses vs continuous driver: identical until driver switch-off, highest at domain base due to Cowling diffusion (orders of magnitude larger than Ohmic); Ohmic term peaks after phase mixing develops; pulse heating later exceeds continuous due to larger amplitude.'
+  uncertainty: Dimensionless heating rates; dimensional value sensitive to chosen amplitude; viscous heating neglected as insignificant.
+  loc:
+    sec: '4.4'
+    fig: '11'
+    eq: '8'
+    page: 11-14
+  quote_sha256: 698f2337f57b4ef0db5a79018bd2707b65f5da2e37bd4cc8b9a6bd68ec3f3f23
+- id: E6
+  kind: theory
+  statement: Single-fluid linearized incompressible MHD equation for magnetic perturbation including magnetic diffusion, Cowling (ambipolar) diffusion and shear viscosity, with coefficients from a semi-empirical atmosphere model.
+  uncertainty: Constant collision cross sections and coefficients.
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: 2-5
+    page: 3-4
+  quote_sha256: 2ec3942209c0fa12e9ed1b150e8c8b421d732a8dc4739f612b6ba32392122673
+premises:
+- id: P1
+  statement: Chromospheric radiative losses require a heating rate about two orders of magnitude higher than the corona because of its high density.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 668a5f688c5ae49b30092dfc0ea8649deeb4aa3b4e6be84681742467e6bd7285
+- id: P2
+  statement: Continuously driven phase-mixed Alfven waves in partially ionized chromosphere can supply enough heating to balance quiet-Sun chromospheric radiative losses, with maximum heating at the domain base.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4.4
+    fig: ''
+    eq: ''
+    page: 1, 12
+  quote_sha256: 86d9a7c50436c70618b275b2371e8bc4c1bc9fdd5070a9dba63e229527f943b9
+- id: P3
+  statement: Phase mixing in transverse Alfven speed gradients expedites dissipation of Alfven waves; continuously driven phase-mixed waves decay exponentially, pulses algebraically in fully ionized plasma.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 4.2
+    fig: ''
+    eq: ''
+    page: 1-2, 8
+  quote_sha256: 49308ce2aedd0a50d1ab60fa679c20cb6e367f564b246ad7bbffcab450cb6752
+- id: P4
+  statement: Transverse oscillations in partially ionized plasma are observed, typically with only a few wavelengths, suggesting drivers of finite duration.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: bc3d1f2e3314d74e97617c1508e1b41bf3016c58738b960b3ff2cfaa65b1328d
+- id: P5
+  statement: Ellerman bombs and quiet-Sun Ellerman bombs result from small-scale photospheric reconnection.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 049847bee5503e3c2adc33fe64c9caaf5019ff2851d133d6d64b74f0eda3d1c0
+- id: P6
+  statement: Density contrast of about 9 across structures like fibrils and spicules, as found in magnetoconvection simulations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: c3ec1e708d9f50a7e42aa97177aa6a1a13ef4570e9ae11389a656bb1a4dff540
+assumptions:
+- id: A1
+  statement: Single-fluid, linear, incompressible MHD with pure hydrogen, isothermal plasma, constant magnetic field, constant collision cross sections and constant coefficients.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '5'
+    page: 3-4
+  quote_sha256: d0713d6b934d907f1fbe63d12c09be1c9d4040f8bae74b36ea893f507e497b3e
+- id: A2
+  statement: Driver acts for a single period; prescribed Alfven speed profiles with base speed 20 km/s and inhomogeneity scale 300 km.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: '6'
+    page: '4'
+  quote_sha256: d798d36d07214bb134bd2e6952414364d9107bddb6627704e3f58430d4e30675
+- id: A3
+  statement: Gravitational stratification and height/time dependence of coefficients and Alfven speed are neglected.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: ca939cb47265cc49eec83d273b34d28c2e542dbe94451c6af8c5404d24221bb4
+- id: A4
+  statement: Wave energy estimated assuming kinetic-magnetic equipartition; displacement area used as energy proxy.
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: '7'
+    page: '10'
+  quote_sha256: b2bb44c8ee4bb7db88271c9d134a906252328a28b7c44963316919e46743b53e
+- id: A5
+  statement: No artificial anomalous diffusion; only physical coefficients; ionization degree range restricted to 0.5036-0.6628 to avoid numerical back-reaction.
+  loc:
+    sec: 3.1; 4
+    fig: '3'
+    eq: ''
+    page: 5-6
+  quote_sha256: b3c0235d447de97ddcdcc9166a728ca598a1fc5bc25c0435a251b1a84b5dfd66
+reasoning:
+- from:
+  - P3
+  - E1
+  - E4
+  - E6
+  - A1
+  to: C1
+  note: Parameter scans over ionization degree and Alfven speed profile show strong dependence of damping length.
+- from:
+  - P1
+  - P2
+  - E5
+  to: C2
+  note: Pulse heating equals continuous-driver heating until switch-off and peaks near source; continuous-driver result of balancing losses carries over.
+- from:
+  - E2
+  - E5
+  to: C3
+  note: Reduced damping of pulses leaves more energy at larger distances; coronal heating is inferred, not simulated.
+- from:
+  - E2
+  - E3
+  - P3
+  to: C4
+  note: Pulse width comparisons and fitted damping profiles.
+- from:
+  - E4
+  to: C5
+  note: Frequency scan.
+- from:
+  - P4
+  - P5
+  to: C6
+  note: Motivation for finite-lifetime driver.
+predictions:
+- id: F1
+  statement: Impulsively driven Alfven waves should persist to higher altitudes than continuously driven ones; continuously driven waves deposit more energy in the chromosphere.
+  discriminates:
+  - phase_mixing
+  - ion_neutral_damping
+  - upward_propagation
+  observable: Alfven wave energy flux/amplitude versus height for impulsive vs periodic sources
+- id: F2
+  statement: Higher frequency waves damp faster; damping length scales linearly with wavelength under strong phase mixing.
+  discriminates:
+  - phase_mixing
+  - ion_neutral_damping
+  observable: Damping length vs period of chromospheric transverse waves
+- id: F3
+  statement: In a stratified atmosphere local damping rate should vary with local ionization degree and Alfven speed profile.
+  discriminates:
+  - ion_neutral_damping
+  observable: Height-dependent damping of chromospheric Alfvenic waves
+diagnostics:
+- id: D1
+  quantity: damping length of transverse displacement vs wavelength/period
+  result: linear relation for strong phase mixing; apparent exponential increase for weak phase mixing
+  discriminates:
+  - phase_mixing
+  - ion_neutral_damping
+  - resonant_absorption
+  loc:
+    sec: '4.3'
+    fig: '10'
+    eq: ''
+    page: '11'
+  quote_sha256: 3cfc370ca78bc87f5c2d34a53b75676560229b639b6561a0dc4187611d478944
+limitations:
+- by: author
+  statement: Height and time dependence of dissipative coefficients and Alfven speed, and gravitational stratification, are neglected.
+- by: author
+  statement: Numerical high-frequency back-reaction after driver switch-off restricts the ionization degree range to the more ionized chromosphere.
+- by: author
+  statement: Heating rates presented dimensionless; dimensional values sensitive to the chosen amplitude.
+- by: extractor
+  statement: Coronal heating by pulses (C3) is an extrapolation; no corona is in the model and the corona-side dissipation arrow is not specified.
+- by: extractor
+  statement: Linear incompressible model excludes nonlinear coupling and compressive effects.
+missing: []
+overflow: []

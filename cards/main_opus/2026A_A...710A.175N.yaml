@@ -1,0 +1,451 @@
+schema_version: '0.2'
+card_id: 2026A&A...710A.175N
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, coronal-hole-like open field with small-scale flux emergence
+    parameters: injected horizontal flux By = 0, 200, 800 G; mean photospheric |Bz| = 21, 61, 89 G
+  quantitative: true
+  hedge: assert
+  statement: Total chromospheric mechanical heating increases with injected field strength; reconnecting current sheets consistently provide about half of it (55-47%), their local heating efficiency rising as plasma beta drops.
+  loc:
+    sec: '6'
+    fig: '8'
+    eq: ''
+    page: '12'
+  quote_sha256: fe2437651a670ac1aef32e2c0d9d111849e5c50f411d420a458bed4a61441431
+- id: C2
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: quiet-Sun chromosphere
+    parameters: Ref to By800
+  quantitative: true
+  hedge: assert
+  statement: The fractional contribution of shocks to chromospheric mechanical heating decreases from 23% to 5% as the injected field increases, though in the upper chromosphere shocks become fewer but more energetic.
+  loc:
+    sec: 3.4; 6
+    fig: 6, 8
+    eq: ''
+    page: 8, 12
+  quote_sha256: 4a5ce44c9328bba215c7c06f15c20e43ea9de862a3b9fb53e2d9f1c37e1a6f19
+- id: C3
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet-Sun chromosphere
+    parameters: lower beta=1 surface with stronger field
+  quantitative: false
+  hedge: possible
+  statement: Shock filling factor drops with stronger field, likely partly because the lowered beta=1 surface makes acoustic-to-fast mode conversion occur earlier; relative weights of several mechanisms are not determined.
+  loc:
+    sec: 3.2.2
+    fig: '6'
+    eq: ''
+    page: '6'
+  quote_sha256: 9b0c964bd730176883793829184163a7138bb78851b26787b5fe62e7c8c837b2
+- id: C4
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  - from: thermal_energy@corona
+    arrow: radiative_cooling
+    to: radiation@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet-Sun chromosphere to coronal base (z up to 7 Mm)
+    parameters: strong case By800
+  quantitative: true
+  hedge: assert
+  statement: Stronger chromospheric heating raises the density scale height and coronal-base density; density-driven radiative losses dominate the coronal energy balance and lower the coronal-base temperature despite increased heating.
+  loc:
+    sec: Abstract; 4.1-4.2; 6
+    fig: 4, 9, 10, 12
+    eq: ''
+    page: 1, 9, 12
+  quote_sha256: a9dbaf0b3315751f11a043120e1e43949fa81ec1a4bcdb98213ad2d3f355007c
+- id: C5
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: quiet Sun with small-scale flux emergence
+    parameters: By800
+  quantitative: false
+  hedge: suggest
+  statement: Rising low-lying emerging loops trap and advect cool, dense chromospheric plasma into the corona, contributing to coronal-base mass loading together with heating-induced density increase.
+  loc:
+    sec: 4.3; 5
+    fig: '11'
+    eq: ''
+    page: '10'
+  quote_sha256: 6702c840e11ce102bca2d18a2c723910debff364c6575628938c8bdb9e46db2a
+- id: C6
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: weakly magnetised quiet Sun, vertical field
+    parameters: Ref
+  quantitative: false
+  hedge: suggest
+  statement: In the weak-field reference case, shock-driven type-I spicules guided by vertical field largely contribute to chromosphere-to-corona mass loading, along with magnetic swirling motions.
+  loc:
+    sec: '4.3'
+    fig: '11'
+    eq: ''
+    page: 9-10
+  quote_sha256: 2377180ab00928d830bb5281e0dc8202c2c3ee81f6342a9de170618c378eb530
+- id: C7
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: emerging dome interacting with ambient field
+    parameters: By800
+  quantitative: false
+  hedge: suggest
+  statement: The emerging dome interacts with overlying field, forming a reconnecting current sheet whose bipolar upward jet produces a high-speed surge; this chain is recurrent in the strong case.
+  loc:
+    sec: '4.3'
+    fig: '11'
+    eq: ''
+    page: '10'
+  quote_sha256: 39d8b065c64f97121ff741c8a4c9b03339c0532906b96c4bd2f55a30311054a1
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Horizontally and time averaged temperature profiles: chromospheric temperature rises monotonically with field; coronal-base temperature peaks at the intermediate case and is lowest in the strong case.'
+  uncertainty: three runs only; envelopes show +/-1 standard deviation in time over one solar hour
+  loc:
+    sec: '2.3'
+    fig: 4, 12
+    eq: ''
+    page: 4-5, 12
+  quote_sha256: ecb8d87a3f80c02365d8894c13608d0d9254e2fd17bb42698fda30f7f666afe7
+- id: E2
+  kind: simulation
+  statement: Mechanical heating (viscous + ohmic + compression) increases above z ~ 1 Mm with injected field; the difference grows with height.
+  uncertainty: +/-1 standard deviation in time
+  loc:
+    sec: '3.1'
+    fig: '5'
+    eq: ''
+    page: '5'
+  quote_sha256: 71b838ca9cd079c0db5b73cfc66d527f77eb3b8896861d85bee751c874388704
+- id: E3
+  kind: analysis
+  statement: 'Integrated chromospheric budget: shocks contribute about a quarter in Ref to about 5% in By800; current sheets 55% to 47%; non-steep gradients increase from Ref to By800.'
+  uncertainty: depends on detection thresholds (epsilon = 6) calibrated in a prior paper; chromosphere boundaries defined by proxies
+  loc:
+    sec: '3.4'
+    fig: '8'
+    eq: 1, 2
+    page: '8'
+  quote_sha256: 870e3de689cb30823e4156997437d42a3c5aa49c776694a3660f9f82feffad8d
+- id: E4
+  kind: simulation
+  statement: Shock filling factor decreases with stronger field, but mean shock heating rises above z ~ 1 Mm and absolute shock heating increases in the upper chromosphere (1.5-2.5 Mm); CS filling factor drops below ~2 Mm but local CS heating rises.
+  uncertainty: not stated beyond temporal standard deviation
+  loc:
+    sec: 3.2.2-3.2.3
+    fig: '6'
+    eq: ''
+    page: 6-7
+  quote_sha256: f01483d03a553d653ce71c5bdd2384db0d64075f6b69973ec9f3a99bdaa9446f
+- id: E5
+  kind: simulation
+  statement: Density profiles of the stronger-field runs deviate above z ~ 2 Mm, with a sudden increase in density scale height; lower chromosphere scale height ~0.12 Mm in all runs.
+  uncertainty: hydrostatic interpretation applied to averaged quantities
+  loc:
+    sec: '4.1'
+    fig: '9'
+    eq: ''
+    page: '9'
+  quote_sha256: a2c854d47f7ecde372313132db6d2942c90e5d6c612f8376ca98487a9b36ec06
+- id: E6
+  kind: simulation
+  statement: Radiative cooling per unit mass increases with field above z ~ 1.5 Mm; at z = 5 Mm in By800, temperature-drop episodes coincide with enhanced radiative cooling and density; conduction and advection show no clear temporal correlation.
+  uncertainty: correlation from horizontally averaged time series
+  loc:
+    sec: '4.2'
+    fig: '10'
+    eq: ''
+    page: '9'
+  quote_sha256: cb2764851a13aa830b55a1cd0eba0f1ab5b4ee8518490f23c65507a491c520c3
+- id: E7
+  kind: simulation
+  statement: Regions of the strong case without flux emergence still show enhanced heating and increased column mass relative to the reference.
+  uncertainty: not quantified
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: f21de9bff15c6e1bdaad5a6008e20d9829577a6aef999e65c34dfb21dd747125
+- id: E8
+  kind: simulation
+  statement: Chromospheric top density increases monotonically with mean unsigned photospheric field (21, 61, 89 G); coronal-base temperature at z = 6 Mm is non-monotonic.
+  uncertainty: error bars = one standard deviation in time; three points
+  loc:
+    sec: '6'
+    fig: '12'
+    eq: ''
+    page: '12'
+  quote_sha256: b74f1469cb6cf28c5738cc406e8336332186f8d1b80749d919d6333890d1466b
+premises:
+- id: P1
+  statement: Chromosphere-corona coupling is governed by a balance of heating, mass loading and cooling, so coronal temperature alone is an incomplete measure of energy budget.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 3572b6045d385550ece31834563d7a0a6895a25c34b5ee18ae95ee83fceed793
+- id: P2
+  statement: Observations suggest acoustic shocks may balance lower-chromosphere radiative losses in internetwork, but contribute only 30-50% near plage boundaries.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: e7ce9dd5d6e6d4591ae533a987442feb2822b97ff807838fa34e998e4949944e
+- id: P3
+  statement: In the weak-field reference simulation, shocks and current sheets jointly provide the strongest contribution to chromospheric heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: a272f1c60efbc18249dde92f2ea3ef3389917f0bdffb10b7dea5240f40b95838
+- id: P4
+  statement: Under optically thin, fully ionised conditions radiative losses scale as density squared.
+  source: general
+  card_ref: null
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: e9563d0cea34736a482b370ae9386cb796da28cbd4fae8679f3ac26731963f05
+- id: P5
+  statement: Density scale height is proportional to temperature under hydrostatic approximation.
+  source: general
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 4340b5172f3d28ddca3b3c531102c4124e69998f57f085a1279b0762359a40ee
+- id: P6
+  statement: Upper-chromospheric temperatures are observed to rise with magnetic strength; ohmic heating fraction increases toward more active regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.1; 3.4
+    fig: ''
+    eq: ''
+    page: 5, 8
+  quote_sha256: c5545556d7eb3345c3ed3b80b5d654d0a20d469a9c2b0082ac8b65abac9ea24e
+assumptions:
+- id: A1
+  statement: Small-scale flux emergence is idealised as a uniform, untwisted horizontal flux sheet injected through the bottom boundary into convective upflows.
+  loc:
+    sec: 2.1; 5
+    fig: ''
+    eq: ''
+    page: 2, 11
+  quote_sha256: 00fe7af28d9c0f669f1d58510bd414c207fe8ed63c76ee2228b51c744c0f72ce
+- id: A2
+  statement: Shocks and reconnecting current sheets are identified by threshold criteria on compression and normalised parallel current with epsilon = 6.
+  loc:
+    sec: 2.2; 3.2.1
+    fig: ''
+    eq: 1, 2
+    page: 2, 5
+  quote_sha256: b38cc2eb7c8775a0d6247c6f4789ff84273a3cef250c312ebd604daafaba4d02
+- id: A3
+  statement: Ion-neutral interactions and non-equilibrium ionisation are not included in these runs.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 0493e7c929b1af0c1c820f282156bc3d7fe5546fda24e3430cc59460bc5c50f0
+- id: A4
+  statement: Chromosphere bounds are defined by breakdown of photospheric radiative equilibrium (bottom) and 20 kK average temperature (top).
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 5bdc5fa73e4a0275a598ed9fc75664eb4b346cea79baf07af0af76aaf851e49b
+- id: A5
+  statement: Analysis is restricted to heights below 7 Mm and to one-hour quasi-static intervals.
+  loc:
+    sec: '5'
+    fig: '2'
+    eq: ''
+    page: '11'
+  quote_sha256: c71dd50930d09806628d9fcbc1bd33978ba348156c684825f52c35a8e772ecd9
+reasoning:
+- from:
+  - E2
+  - E3
+  - E4
+  - A2
+  - P3
+  to: C1
+  note: Heating budget decomposition shows CS share stays ~half while total heating grows; lower beta raises magnetic-to-internal energy ratio favouring ohmic transfer.
+- from:
+  - E3
+  - E4
+  - A2
+  to: C2
+  note: Shock filling factor and budget share fall with field, but per-shock heating rises higher up.
+- from:
+  - E4
+  to: C3
+  note: Several candidate mechanisms listed for reduced shock filling; mode conversion one of them; not separated.
+- from:
+  - E1
+  - E5
+  - E6
+  - E8
+  - P4
+  - P5
+  - P1
+  to: C4
+  note: Hotter chromosphere -> larger scale height -> denser coronal base -> rho^2 radiative losses; time correlation at z=5 Mm and lack of correlation for conduction/advection support causality; loss of connectivity would raise T instead.
+- from:
+  - E7
+  - A1
+  to: C5
+  note: Animation and density/temperature maps show loops carrying dense cool plasma; regions without emergence show the density increase is also global.
+- from:
+  - P1
+  to: C6
+  note: Qualitative inspection of density, temperature, vz maps and animations in Ref.
+- from:
+  - A1
+  to: C7
+  note: Qualitative inspection of CS bipolar flows and surge in By800 animation.
+predictions:
+- id: F1
+  statement: Strong density-driven radiative cooling implies enhanced emission signatures potentially observable with current instruments.
+  discriminates:
+  - radiative_cooling
+  - mass_energy_advection
+  observable: chromospheric/TR/coronal-base emission vs underlying field strength
+- id: F2
+  statement: Coronal-base temperature should peak at intermediate photospheric field and decline beyond a threshold, while chromospheric top density rises monotonically.
+  discriminates:
+  - radiative_cooling
+  - mass_energy_advection
+  observable: coronal-base temperature and chromospheric density vs mean unsigned photospheric field
+diagnostics:
+- id: D1
+  quantity: fractional heating contribution of shocks vs current sheets
+  result: shocks 23% -> 5%; CSs ~55-47% with increasing field
+  discriminates:
+  - shock_dissipation
+  - magnetic_reconnection
+  loc:
+    sec: '3.4'
+    fig: '8'
+    eq: ''
+    page: '8'
+  quote_sha256: 363ba2be25ec8ccf71c169464a7702f54e05164550bf45e54fc60a644696e4aa
+- id: D2
+  quantity: ohmic vs viscous vs compression heating fractions
+  result: relative ohmic heating in CSs increases substantially with field
+  discriminates:
+  - ohmic_dissipation
+  - shock_dissipation
+  loc:
+    sec: '3.4'
+    fig: '8'
+    eq: ''
+    page: '8'
+  quote_sha256: c6dab37f44f8caa0026b3b3f5637bfa69fecbc4e67dd2125323b59cae556a0d7
+limitations:
+- by: author
+  statement: Only three simulations; not a dense parametric survey; robustness of non-monotonic trend over broader parameters untested.
+- by: author
+  statement: Flux emergence idealised (untwisted uniform sheet); realistic or data-driven boundaries needed.
+- by: author
+  statement: Coronal temperatures are not definitive predictions; depend on chromospheric heating modelling; ion-neutral effects and non-equilibrium ionisation omitted.
+- by: author
+  statement: Relative roles of spicules, swirls, flux emergence and pressure-gradient driving in mass loading not quantified.
+- by: author
+  statement: Results limited to below 7 Mm; low corona only (~0.5 MK), not million-degree coronae.
+- by: extractor
+  statement: Mass-loading mechanisms assessed qualitatively from animations; causal claim for cooling based on horizontally averaged correlations.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

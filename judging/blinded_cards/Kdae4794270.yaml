@@ -1,0 +1,232 @@
+blind_id: Kdae4794270
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere, contact zone of opposite-polarity horizontal fields
+    parameters: beta ~1.5-2.3, T0 = 50,000 K, partial initial pressure balance
+  quantitative: true
+  hedge: assert
+  statement: During pinch-sausage evolution of the current layer, magnetic energy is converted into plasma thermal energy; temperature rises by a factor of two to three within ~17 s, heated by electric currents.
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: centre of current-layer thinning
+    parameters: beta = 1.6, no gas viscosity
+  quantitative: true
+  hedge: suggest
+  statement: An impulsive velocity burst (~0.1 s) of current-aligned plasma streams arises at the site of sausage-type thinning, driven by the steepening magnetic-pressure gradient.
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: particle_acceleration
+    to: nonthermal_particles@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere current zone
+    parameters: beta = 1.6; proton kinetic temperature ~0.51 MK (44 eV) at second peak
+  quantitative: true
+  hedge: possible
+  statement: The velocity burst can be interpreted as suprathermal-proton generation, energising a chromospheric plasma parcel to coronal kinetic temperatures, and possibly to flare values at the final stage.
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere
+    parameters: 2D geometry forbidding variations along B
+  quantitative: false
+  hedge: possible
+  statement: Reconnection is absent in this solution; […] reconnection as the producer of flares.
+- id: C5
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_emergence
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere with pre-existing balanced field
+    parameters: PIB vs NIB initial conditions
+  quantitative: false
+  hedge: suggest
+  statement: The velocity burst appears only when a new, unbalanced field penetrates a pre-existing field already in pressure balance; a fully unbalanced initial state shows no burst.
+- id: C6
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: cross-shaped transient structures at current-layer centre
+    parameters: PIB case
+  quantitative: true
+  hedge: suggest
+  statement: Intricate transient flow structures from the sausage instability facilitate turbulence and favour plasma heating, giving temperature doubling in the partially balanced case but not in the unbalanced case.
+evidence:
+- id: E1
+  kind: theory
+  statement: Analysis of the form of the equations shows that without gas viscosity the initial-value problem with partial or no initial balance has solutions whose velocity grows without bound in time.
+  uncertainty: Qualitative argument; monotonic vs impulsive behavior not predictable.
+- id: E2
+  kind: simulation
+  statement: 'Maximum velocity versus time for beta = 1.5, 1.6, 2.3: partially balanced runs show gradual increase then dramatic growth; unbalanced runs show no burst; higher beta slows the process.'
+  uncertainty: Final stage (shaded regions, t > ~0.27) loses accuracy and is not quantitative; no smooth dependence on beta.
+- id: E3
+  kind: simulation
+  statement: At beta = 1.6 a faint burst (v = 1.2 units) precedes a second (v = 3.9 units, unit 23 km/s) lasting 0.0028 time units (~0.1 s); corresponding proton kinetic temperature 511,000 K (44 eV).
+  uncertainty: Single parameter case; underdeveloped burst.
+- id: E4
+  kind: simulation
+  statement: During the burst B, density, pressure and temperature vary much less than velocity; elevated gradients of magnetic and total pressure coincide and velocity vectors align with the magnetic-pressure gradient.
+  uncertainty: Alignment not visible everywhere; gradients not always judged from contours.
+- id: E5
+  kind: simulation
+  statement: Temperature peaks where density is reduced, so heating is not adiabatic compression; longest velocity arrows issue from high-temperature, high-gradient areas.
+  uncertainty: Qualitative map comparison.
+- id: E6
+  kind: simulation
+  statement: With gas viscosity exaggerated 20 times, the dramatic growth of maximum velocity at the final stage is suppressed.
+  uncertainty: Constant viscosity, simplest viscous force; peak value not evaluated.
+- id: E7
+  kind: simulation
+  statement: Temperature doubles in the partially balanced case while no appreciable temperature change accompanies the pinch in the unbalanced case.
+  uncertainty: Not stated.
+premises:
+- id: P1
+  statement: About 95% of photospheric magnetic flux closes below coronal heights, so chromospheric field consists largely of horizontal segments.
+  source: external
+- id: P2
+  statement: Plasma beta values of ~1.5-2.3 are present in the upper chromosphere.
+  source: external
+- id: P3
+  statement: Observations motivate a shift from a coronal heating problem to a dynamic chromospheric energisation problem at beta >= 1.
+  source: external
+- id: P4
+  statement: In laboratory Z-pinches the m = 0 sausage instability accelerates ion beams along the current to 50-200 keV.
+  source: external
+- id: P5
+  statement: Earlier 2D simulations of opposite-polarity fields showed pinch instability, cross-shaped transient structures, jets exceeding 20 km/s and temperature doubling.
+  source: external
+- id: P6
+  statement: Collisional transport coefficients (resistivity, conductivity, viscosity) of fully ionized hydrogen follow standard Spitzer/Braginskii forms.
+  source: general
+assumptions:
+- id: A1
+  statement: 2D geometry with straight, parallel, horizontal field lines and all quantities constant along them, motion only across the field (excludes reconnection and kink by construction).
+- id: A2
+  statement: Fully ionized electron-proton plasma, initially motionless and isothermal at 50,000 K, density 1e15 m^-3, unit field 0.33 G.
+- id: A3
+  statement: Hall effect, electron pressure, thermoelectricity and gravity omitted; viscous heating neglected.
+- id: A4
+  statement: Isotropic transport coefficients used although electrons are magnetised; justified because key phenomena occur near the null line.
+- id: A5
+  statement: Partial initial balance is interpreted as a new unbalanced field penetrating a pre-existing balanced field.
+- id: A6
+  statement: Bulk velocity equals ion velocity, so bulk kinetic energy of the burst is read as ion kinetic temperature.
+reasoning:
+- from:
+  - E5
+  - E7
+  - P6
+  to: C1
+  note: Temperature rise located where current density is high and density low, ruling out adiabatic compression.
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - E6
+  to: C2
+  note: Burst matches analytically predicted divergence; velocity aligns with magnetic-pressure gradient; viscosity suppresses it, consistent with Eq. 18.
+- from:
+  - E3
+  - A6
+  - P4
+  to: C3
+  note: Burst kinetic energy per ion converted to kinetic temperature; analogy with laboratory Z-pinch beams.
+- from:
+  - A1
+  - C1
+  - C2
+  - C3
+  to: C4
+  note: Geometry forbids reconnection, yet energisation occurs, so pinch-sausage is offered as an alternative.
+- from:
+  - E2
+  - A5
+  to: C5
+  note: Burst seen only in partially balanced runs.
+- from:
+  - E7
+  to: C6
+  note: Heating in PIB attributed to turbulence facilitated by transient flows.
+predictions:
+- id: F1
+  statement: Of the pair of opposite current-aligned suprathermal ion jets, the electric field should accelerate one and decelerate the other, yielding a single ion beam along the current.
+  discriminates:
+  - particle_acceleration
+  observable: unidirectional ion beam
+- id: F2
+  statement: Including Hall terms, realistic viscosity and 3D should modify burst amplitude and allow comparison with reconnection.
+  discriminates:
+  - magnetic_reconnection
+  - magnetic_force_acceleration
+  observable: not stated
+diagnostics: []
+limitations:
+- by: author
+  statement: Final stage of velocity divergence is computed with poor accuracy and is not quantitative.
+- by: author
+  statement: Gas viscosity, Hall terms and 3D effects (including reconnection) are needed for realistic burst amplitudes.
+- by: author
+  statement: Thermal conductivity overstated in strong-field regions; isotropic coefficients despite magnetised electrons.
+- by: author
+  statement: Unit field of 0.33 G chosen large enough to avoid long runs and error accumulation.
+- by: extractor
+  statement: No comparison with observations; heights and layer assignment are by temperature only.
+- by: extractor
+  statement: Reconnection is excluded by construction, so the 'alternative to reconnection' claim is not a test between mechanisms.
+- by: extractor
+  statement: Small domain (300 km x 4200 km) and ~17 s duration; no link to coronal heating energy budget is quantified.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

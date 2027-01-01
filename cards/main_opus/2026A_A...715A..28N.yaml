@@ -1,0 +1,506 @@
+schema_version: '0.2'
+card_id: 2026A&A...715A..28N
+variant: heavy
+paper_type:
+- simulation
+- observation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: apparently unipolar footpoint near the parasitic polarity of a coronal bright point in a coronal hole; z in [1.0, 2.5] Mm
+    parameters: 3D radiation-MHD; parasitic polarity 142 G, ambient -10 G; grid 62.5 km
+  quantitative: true
+  hedge: assert
+  statement: Granular motions stress the bright-point field; recurrent 3D reconnection without nulls at heights 1.0-2.5 Mm in a unipolar, nearly vertical field dissipates localized currents by Joule heating, raising the plasma to about 2 MK.
+  loc:
+    sec: 3.1, 3.2, 5
+    fig: 1, 2
+    eq: '1'
+    page: 2-4, 8
+  quote_sha256: df7c969085865636630fee3799f4fa02508c8b13a07ec4431839c64706e1ad24
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: loop footpoint above parasitic polarity, z = 1.5 Mm
+    parameters: low beta (about 1e-2 in heated region)
+  quantitative: true
+  hedge: assert
+  statement: The localized reconnection heating creates a vertical gas-pressure gradient that drives field-aligned upflows of about 10-50 km/s (locally up to 60-80 km/s); the vertical Lorentz force is weak.
+  loc:
+    sec: 3.3, 3.4, 5
+    fig: 3, 4
+    eq: 3-4
+    page: 5-8
+  quote_sha256: 1f47e51912c346012631b83236ca2971687bbe2973aca4739b138d5257a3145a
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: same region, horizontal plane
+    parameters: predominantly vertical field
+  quantitative: true
+  hedge: assert
+  statement: Horizontal motions of a few tens of km/s in the reconnection region are driven mainly by the Lorentz force, which far exceeds the horizontal pressure-gradient force.
+  loc:
+    sec: '3.3'
+    fig: '3'
+    eq: 5-6
+    page: '6'
+  quote_sha256: e54e994afdc29059006d6ca82f2a57bf32dd3340d866cd89bd1ef951ef423a2b
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: bright-point loops rooted near the parasitic polarity (apex at most about 6 Mm, null near 8 Mm)
+    parameters: ''
+  quantitative: true
+  hedge: assert
+  statement: Heating of these loops is not due to reconnection at the bright-point null but to Joule dissipation at one loop footpoint; the recurrence and efficiency of these events are essential to heat the loops to million-degree temperatures.
+  loc:
+    sec: Abstract, 3.2, 5
+    fig: 2, A.1
+    eq: ''
+    page: 1, 4, 8
+  quote_sha256: 6ff489cfbdf7bbbaf212c3c8f9e3bf0e2083f7ab0f052eb92f7ec85f51b6604a
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: predominantly unipolar regions around strong flux concentrations (general solar atmosphere)
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: This form of 3D reconnection may operate generally, dissipating magnetic stress around strong flux concentrations and heating apparently unipolar regions without requiring mixed polarity.
+  loc:
+    sec: Abstract, 5.2.1
+    fig: ''
+    eq: ''
+    page: 1, 10
+  quote_sha256: 768b4f65994c91dc0860c04050b85f89677bdd4d554296cc3de26c2d03bb29f8
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: observed CBP in an equatorial coronal hole near its parasitic polarity
+    parameters: single EUV spectrometer raster, Fe XII/XV lines (1.4-2.2 MK)
+  quantitative: false
+  hedge: suggest
+  statement: A compact blueshift near the parasitic polarity of an observed bright point is consistent with the simulated pressure-driven upflows, but the correspondence is suggestive rather than conclusive.
+  loc:
+    sec: 4.2, 5.2.2
+    fig: '5'
+    eq: ''
+    page: 8, 10
+  quote_sha256: a2b2635986ac7b55703370d85eec23140908c42b207100ecbc157e6b11684af5
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: CBP loops anchored at strong parasitic polarity
+    parameters: B about 250 G at 1 Mm, 70 G at 2.5 Mm, 30 G at 4 Mm
+  quantitative: true
+  hedge: suggest
+  statement: Because the field is nearly force-free and currents follow the field, Joule heating is biased toward low heights near footpoints; straightened-loop models without flux-tube expansion lack this tendency, which could affect conclusions on heating location.
+  loc:
+    sec: 5.1.3
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 9bb09ece81bc38df8d4b0f27292d072d5cb8961a422292f4f2550e3825cf63e7
+- id: C8
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: reconnection region of the event
+    parameters: twist number Tw <= 1
+  quantitative: true
+  hedge: suggest
+  statement: Low field-line twist and no coherent high-twist core indicate the event is unlikely to be triggered by ideal kink instability, unlike avalanche models in twisted loops.
+  loc:
+    sec: 5.1.2
+    fig: 2f
+    eq: ''
+    page: '9'
+  quote_sha256: be6b05b171dc09233c81ace359fa7f9001e8fd389253a6ebc18c92e91a69c076
+evidence:
+- id: E1
+  kind: simulation
+  statement: At z = 1.5 Mm a quarter-note-shaped region reaches about 2 MK with coronal density about 5e-15 g/cm3; Joule heating per unit mass correlates with temperature (Pearson 0.7 where Q_J/rho > 1e12 erg/g/s); upflows >= 10 km/s, max 50 km/s.
+  uncertainty: single snapshot t = 201.33 min; color scale saturated
+  loc:
+    sec: '3.1'
+    fig: '1'
+    eq: ''
+    page: '3'
+  quote_sha256: 7667018043647e44ef163b9692c70c7ea2cc8f774f5b8d581ca2308a0a5e713e
+- id: E2
+  kind: simulation
+  statement: Parallel electric field is concentrated at one loop footpoint at z 1.0-2.5 Mm; loops reach only about 6 Mm, below the null at about 8 Mm; heating contour lies inside a positive unipolar area.
+  uncertainty: field-line tracing restricted to z in [0.7, 6.5] Mm
+  loc:
+    sec: '3.2'
+    fig: 2, A.1
+    eq: ''
+    page: '4'
+  quote_sha256: 4abe95c2ebae0331c1bfebcdc29fae9dc500361f7bcbcbebe46fe0642b7ecc18
+- id: E3
+  kind: simulation
+  statement: Map of the field-line integral of E_parallel is large and non-uniform where heating is enhanced, up to about 1e5 statV, i.e. flux transfer rate about 3e15 Mx/s; this is comparable to other loop simulations (range about 5e2 to 2e7 statV).
+  uncertainty: seed spacing 31.25 km, half grid spacing; magnetic Reynolds number far below solar
+  loc:
+    sec: 3.2, 5.1.1
+    fig: 2e
+    eq: '1'
+    page: 5, 9
+  quote_sha256: c95f9a8c9825a1933d3c536e77889ed0a8a7fc95fa100f59dd6eaa44a46a6a79
+- id: E4
+  kind: simulation
+  statement: Twist number mostly Tw <= 1; squashing factor shows filamentary QSLs around the region, but some high-Q regions show no reconnection or heating; J-B angle <= 1 degree (nearly force-free); beta about 1e-2 in heated region.
+  uncertainty: single event
+  loc:
+    sec: 3.2, 3.3, 5.1.2
+    fig: 2f-g, 3b, 1g
+    eq: '2'
+    page: 5-6, 9
+  quote_sha256: d767c52aaa25edafd0df09cc714bcf3d56684dae89ce7d157d498fdae5581658
+- id: E5
+  kind: simulation
+  statement: Vertical pressure-gradient acceleration far exceeds solar gravity while the vertical Lorentz acceleration is weak; horizontally the Lorentz acceleration dominates; weaker downflows appear beneath the heating site.
+  uncertainty: maps at one height and time
+  loc:
+    sec: '3.3'
+    fig: '3'
+    eq: 3-6
+    page: 5-6
+  quote_sha256: 58158461e920b332bfcc45b90942e32e0a3043d8e8a4588782b6cf6997e026d0
+- id: E6
+  kind: simulation
+  statement: Over 4.5 h, 16 distinct upflow events (first at 46 min) with areas up to about 3 Mm2, lifetimes 1-2 to 62 min, mean speeds a few tens of km/s (local 60-80 km/s); area-speed r = 0.71, Joule heating-E_parallel r = 0.89, speed-heating r = 0.50.
+  uncertainty: detection thresholds u_z > 10 km/s and >= 10 pixels; one simulation
+  loc:
+    sec: 3.4, App. B
+    fig: '4'
+    eq: ''
+    page: 7, 13
+  quote_sha256: b69423bd5573c9e5653433b0560f2c08e8bff9b3e0bff25ce7e987175c4e3db8
+- id: E7
+  kind: observation
+  statement: One EUV-spectrometer raster of an equatorial coronal hole shows a compact blueshift near the central parasitic polarity of a large bright point, clearest in Fe XII 195, weaker in Fe XV 284 and Fe XII 186; a smaller bright point shows a similar feature.
+  uncertainty: wavelength-drift residual about 4.4 km/s, comparable to Doppler shifts; near spatial (2-3 Mm) and spectral limits; poor S/N in two lines; single raster, no time evolution; selected as clearest candidate from 573 rasters
+  loc:
+    sec: 4.1, 4.2
+    fig: '5'
+    eq: ''
+    page: 7-8
+  quote_sha256: cf17c1c43c0f063b28c8f8d7e43fa5f25935851faae204593bf40eae9c9ea55b
+- id: E8
+  kind: simulation
+  statement: Field strength near the parasitic polarity falls from about 250 G at 1 Mm to 70 G at 2.5 Mm and 30 G at 4 Mm; time-averaged Joule and viscous heating is concentrated within a few Mm above the photosphere.
+  uncertainty: as stated
+  loc:
+    sec: 5.1.3, 3.1
+    fig: ''
+    eq: ''
+    page: 2, 9
+  quote_sha256: 743be8080f75dbbae0a09975863539eac4ce73c4d94f9650f0e18e72332bbcfe
+premises:
+- id: P1
+  statement: Bright points are ubiquitous compact million-kelvin loop systems, often above a parasitic polarity in opposite-polarity network, suggesting a fan-spine null topology.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 2
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 5f6428b3fc6d69795ee1cf70631894592dd68eb49520a1665bff486a2f126235
+- id: P2
+  statement: A nonzero, spatially varying field-line integral of the parallel electric field diagnoses 3D reconnection away from nulls and measures flux transfer.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: '1'
+    page: '2'
+  quote_sha256: 791e22a012a4952b375e2b87258c4ff90ed4bd2f702810a697969b4b51d8f8c8
+- id: P3
+  statement: In the same simulation, granular motions inject Poynting flux and most energy deposition occurs in the first few Mm above the photosphere, mainly Joule and partly viscous heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 93ee471fd161641a0a032a2e2599278282ce60608750432d7adae3d0018bcd66
+- id: P4
+  statement: Braided or sheared coronal fields can form current concentrations and reconnect without nulls, even at small misalignment.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: eb6086586d1ac5bef13c90fbdc120ebd23337872f14f822e42344b90b63b6efb
+- id: P5
+  statement: Observations find many bright loop footpoints and small EUV events in apparently unipolar fields (about 40% of footpoints; 24% of small events), and high-resolution spectropolarimetry indicates heating in unipolar regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: 5.2.1
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 319676f29add8c3cd5f48b478ae09599ed8dccf5bacc37553255aa2ef14d8111
+- id: P6
+  statement: Force-free equilibria from braided-field relaxation can contain thin current layers that reconnect.
+  source: external
+  card_ref: null
+  loc:
+    sec: 5.1.2
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 28060d37be21f66b809eab7c8739242c1104d419ae379a4df7fa755c1bddbe96
+- id: P7
+  statement: Higher magnetic Reynolds number gives thinner, more numerous fragmented current sheets while global reconnection rate depends weakly on it; magnetic Prandtl number affects Joule vs viscous partition.
+  source: external
+  card_ref: null
+  loc:
+    sec: 5.1.4
+    fig: ''
+    eq: ''
+    page: 9-10
+  quote_sha256: aa4c5e37b91946397f87eb29134834681b3a18aa813947b0592446166b5aab37
+assumptions:
+- id: A1
+  statement: Initial potential fan-spine null-point field imposed on a convection snapshot mimicking a bright point in a coronal hole.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 9af5627740ca2df1c88976667bc3d90a848f520658b12bccb2817f4a62afc439
+- id: A2
+  statement: Dissipation set by numerical resistivity/viscosity; the event may be a coarse-grained counterpart of finer solar structure.
+  loc:
+    sec: 5.1.4
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 239e7f8681eb214e820a05685fa6a894346876dcf2d95b2112f1ca926157a9f3
+- id: A3
+  statement: Synthetic or HMI-resolution unipolarity represents real unipolarity; unresolved opposite polarity may exist.
+  loc:
+    sec: 5.2.1
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: a23770b356bec858df8cc484b4565f452f3e2fa2c4afd402072606eab8143d34
+- id: A4
+  statement: Observed blueshift near disk center approximates vertical flow along the line of sight.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: d3eea6b8f3563ae48a2a77d0b5da89935c87cd0f441656446272296c3284b2d6
+reasoning:
+- from:
+  - P2
+  - P3
+  - P4
+  - E1
+  - E2
+  - E3
+  - A1
+  to: C1
+  note: Heating co-spatial with large non-uniform Xi in a unipolar region implies 3D reconnection without nulls and Joule heating.
+- from:
+  - E5
+  - E1
+  to: C2
+  note: Force decomposition shows vertical pressure gradient drives upflows.
+- from:
+  - E5
+  to: C3
+  note: Horizontal Lorentz acceleration exceeds horizontal pressure gradient.
+- from:
+  - E2
+  - E6
+  - P3
+  to: C4
+  note: Loops do not reach the null; recurrent events heat their footpoints.
+- from:
+  - C1
+  - P5
+  - P6
+  - A3
+  to: C5
+  note: Model plus observations of unipolar heating suggest generality.
+- from:
+  - E7
+  - A4
+  - C2
+  to: C6
+  note: Location and morphology of blueshift match simulated upflows, with stated caveats.
+- from:
+  - E4
+  - E8
+  - P3
+  to: C7
+  note: Force-free currents scale with field strength, which falls with height.
+- from:
+  - E4
+  to: C8
+  note: Tw below kink threshold (1.25-1.75 turns).
+predictions:
+- id: F1
+  statement: Compact hot upflows (few tens of km/s) should be systematically associated with predominantly unipolar bright-point footpoints; testable statistically with multi-slit high-resolution spectroscopy.
+  discriminates:
+  - magnetic_reconnection
+  - thermal_pressure_acceleration
+  observable: Doppler blueshifts in 1-2 MK lines at bright-point parasitic polarities, with time evolution
+- id: F2
+  statement: '[…], regardless of Joule vs viscous thermalization.'
+  discriminates:
+  - ohmic_dissipation
+  - magnetic_reconnection
+  observable: field-aligned upflows co-located with heating sites
+diagnostics:
+- id: D1
+  quantity: field-line integral of parallel electric field (Xi) and its spatial variation
+  result: about 1e5 statV, non-uniform, co-spatial with heating
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: '3.2'
+    fig: 2e
+    eq: '1'
+    page: '5'
+  quote_sha256: 06248d7ad85006275ead554d1cbc94e7da7bd1111d48d6e7f3db42161b3f3a4d
+- id: D2
+  quantity: field-line twist number Tw
+  result: mostly <= 1, below kink threshold
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: 5.1.2
+    fig: 2f
+    eq: ''
+    page: '9'
+  quote_sha256: 0e986d27005edd5b908aca6f56dfaa77e5827cedd409121dff6f9154c34cae2f
+- id: D3
+  quantity: squashing factor Q_perp
+  result: complex QSL network, but high Q alone does not imply reconnection
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: 5.1.2
+    fig: 2g
+    eq: ''
+    page: '9'
+  quote_sha256: bfcc4c1caaa6f0c4f5363f53b1463d72625955e96f47b2c2b6f4a8e31905e850
+- id: D4
+  quantity: Doppler shift in Fe XII 195/186 and Fe XV 284
+  result: compact blueshift near parasitic polarity, magnitude comparable to 4.4 km/s uncertainty
+  discriminates:
+  - thermal_pressure_acceleration
+  loc:
+    sec: 4.2, 5.2.2
+    fig: '5'
+    eq: ''
+    page: 8, 10
+  quote_sha256: 47eb691f45bc48f553b097d11cfad94cd51b6af12c1fbc7385442836ce2a7b18
+- id: D5
+  quantity: photospheric polarity at footpoint (unipolar vs mixed)
+  result: heating within unipolar area (Bz = 0 contour outside)
+  discriminates:
+  - magnetic_reconnection
+  - flux_cancellation
+  loc:
+    sec: '3.2'
+    fig: 2c
+    eq: ''
+    page: '4'
+  quote_sha256: 750c2e7b24409ee5507662599ac2af690e37a0b67cfffd9084a8a602d5000437
+limitations:
+- by: author
+  statement: Observational match relies on a single raster with no temporal information; Doppler shifts comparable to calibration uncertainty; features near EIS resolution; poor S/N in two lines.
+- by: author
+  statement: Apparently unipolar regions may hide unresolved opposite-polarity flux at HMI resolution.
+- by: author
+  statement: Low magnetic Reynolds number and effective Prandtl number affect fine structure and Joule/viscous partition.
+- by: author
+  statement: Analysis restricted to the parasitic polarity of one simulated bright point; a larger statistical observational sample is needed.
+- by: extractor
+  statement: Detailed analysis of one representative event; no total energy budget versus coronal losses stated in this paper.
+missing:
+- field: energy flux into corona (quantitative)
+  reason: not_stated
+overflow: []

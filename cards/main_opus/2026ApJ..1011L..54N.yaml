@@ -1,0 +1,517 @@
+schema_version: '0.2'
+card_id: 2026ApJ..1011L..54N
+variant: heavy
+paper_type:
+- theory
+- analysis
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: quiet-Sun photospheric magnetic-flux boundaries
+    parameters: Delta U = 3 km/s, density contrast 4, rho1 = 3e-4 kg/m3, lambda = 65 km, H = 500 km
+  quantitative: true
+  hedge: assert
+  statement: 'Resolved photospheric Kelvin-Helmholtz vortices contain a substantial local shear reservoir: 135 J m^-3, about 2.2e24 erg per characteristic vortex.'
+  loc:
+    sec: 3.1; 5
+    fig: ''
+    eq: 5, 6
+    page: 4, 8
+  quote_sha256: 82911ec769956115f9b2577fd5049a036984053fcb5d16720b8faac6791c0bef
+- id: C2
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: braiding_thinning
+    to: magnetic_free_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: photospheric flux boundaries
+    parameters: field 1-7 deg from B perpendicular to k; B = 1.4 kG
+  quantitative: true
+  hedge: assert
+  statement: Vortex winding/compression of the in-plane field converts shear energy into free energy in thin current layers, self-limited at 184 G (7.6 deg twist), storing at most 135 J m^-3.
+  loc:
+    sec: 3.2; 5
+    fig: '1'
+    eq: 3, 7-9
+    page: 4, 8
+  quote_sha256: fed5e911f193043ace16fcc1a6610ba7cc03a605c23d7ff03d2c55c33ba74081
+- id: C3
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: quiet network flux tube from photosphere to low corona (4-6 Mm)
+    parameters: preserved twist 7.6 deg, xi_B = 1, heating fraction 0.28-0.44
+  quantitative: true
+  hedge: suggest
+  statement: If the twist survives upward, reconnection of the same footpoint-driven sheets gives per-ion heating rising from about 22 eV at the photosphere to about 1-1.4 keV in the low corona, nanoflare-class temperatures.
+  loc:
+    sec: 3.4; 5
+    fig: ''
+    eq: '14'
+    page: 6-8
+  quote_sha256: be487c06456e453873b94b9eeefceb79e153d2ee13669f25237b06634cc71650
+- id: C4
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: photosphere
+    parameters: ionization fraction ~6e-5
+  quantitative: true
+  hedge: assert
+  statement: Photospheric sheets dissipate shear energy locally without producing hot plasma, because heat is shared with far more numerous neutrals (about 14 K bulk rise per event).
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: eba5b89510008a99bf98d22770356b5f09955de47b5d750147275afa6c3703af
+- id: C5
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: quiet Sun and coronal holes
+    parameters: f_KH = 0.03, T = 150 s; QS loss 300 W/m2, CH 800 W/m2
+  quantitative: true
+  hedge: possible
+  statement: For an illustrative KH-active fraction of 0.03, quiet-Sun losses need 5-8% and coronal-hole losses 14-21% of the shear reservoir converted to reconnecting free energy and transmitted upward; KH is a possible quiet-corona contributor, not a demonstrated solution.
+  loc:
+    sec: 3.5; 5
+    fig: ''
+    eq: '15'
+    page: 7-8
+  quote_sha256: bbac400ae4a0ac3657f34b71f41d690451c584fb0ac061caf78fa8db2b9f4cd4
+- id: C6
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: active regions
+    parameters: AR loss 1e4 W/m2; required xi_B eta_up = 1.68-2.65
+  quantitative: true
+  hedge: assert
+  statement: The quiet-network normalization cannot supply active-region losses as a steady local heat source; active regions likely need a separate guide-field twist and helicity reservoir.
+  loc:
+    sec: 3.5; 5
+    fig: ''
+    eq: '15'
+    page: 7-8
+  quote_sha256: aa312154e7971a451eae18608ee85b23d20c7d89c40119eb684b62becd53e460
+- id: C7
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: KH-compressed current layers
+    parameters: aspect ratio lambda/d_i ~ 1e6
+  quantitative: true
+  hedge: suggest
+  statement: Layers compressed to the ion inertial width have aspect ratios far beyond plasmoid onset, so they would be prone to bursty secondary islanding if a conducting ion-electron layer survives.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: '10'
+    page: '6'
+  quote_sha256: 82a892018979519f853d751735ba0e92d3d0cebbb61cf09b7561b5ce87b89954
+- id: C8
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: kinetic_plasma_wave@corona
+  - from: kinetic_plasma_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: above KH vortices
+    parameters: mapped fast-mode wavelength 0.36-3.6 km, much larger than ion scales
+  quantitative: true
+  hedge: possible
+  statement: Wave heating by KH-driven fast/kinetic magnetosonic and other kinetic waves is a plausible complementary channel, but would require higher-k modes and has not been detected above the vortices.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: '16'
+    page: 7-8
+  quote_sha256: d0715e9a6722b55ed0ea3c2a5a53bcc82a2f820f6d885c49d636035e36bc1847
+- id: C9
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: active regions / twisted structures expanding into low corona
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: If the twisted structure expands into the low corona and loses equilibrium, the same storage-[…].
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 619080a890d5e4d2f9b94a94d0e4cd36b1ce8b02db62602e8879656de084f3a7
+evidence:
+- id: E1
+  kind: observation
+  statement: 'High-resolution continuum imaging (19 km) of 47 KH vortices at flux boundaries: wavelengths 25-170 km peaking near 65 km, apparent speeds 0.67-3.0 km/s, growth rates 0.014-0.054 s^-1; a companion radiation-MHD run shows a ~12 km shear layer coherent from 100 km above to 400 km below tau=1.'
+  uncertainty: Continuum intensities only; no co-spatial vector field or velocity; quantities taken from a companion study, no new data here.
+  loc:
+    sec: 1; 2
+    fig: ''
+    eq: ''
+    page: 1-3
+  quote_sha256: b2ddc9a1ddf5b2a6e4847a1d8c001a5eb93d1cf67b6ff36bdadadcf9e12e4335
+- id: E2
+  kind: theory
+  statement: 'Ideal KH stability with in-plane field: marginal B_par,c = 184 G (alpha_c = 7.56 deg); growth-rate ratios 0.99, 0.92, 0.75, 0.38 for alpha = 1, 3, 5, 7 deg.'
+  uncertainty: Incompressible tangential discontinuity; finite width, compressibility, stratification and ion-neutral effects modify threshold.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 2-4
+    page: '3'
+  quote_sha256: a578e122cc59c6ff61e6a0aa8d55a419d16ab9a1d2115a12acf0708bdb77c95f
+- id: E3
+  kind: analysis
+  statement: Shear-energy density 135 J m^-3 and 2.24e24 erg per vortex column of 500 km depth.
+  uncertainty: Order-of-magnitude column estimate; density adopted, not measured; density and shear vary with height.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: 5, 6
+    page: '4'
+  quote_sha256: fbc2b7db6a29f6bf5b04e798927849e96ffdef2328654e966c472af98a3e32a7
+- id: E4
+  kind: analysis
+  statement: Empirical collisionless reconnection heating fraction 0.28-0.44 of magnetic energy; heat per vortex (6.3-9.9)e23 xi_B erg.
+  uncertainty: Coefficients calibrated at guide-field ratios 0-1 or <=0.2; use at Bg/bcs ~7.5 is an extrapolation.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: 11-13
+    page: '6'
+  quote_sha256: 809158a1926b3dee0058419b730bae7af7c38872266a577ab4577e68c467b014
+- id: E5
+  kind: analysis
+  statement: 'Table of current-layer properties with height: ion heating 22, 101, 252, 1430 eV and electron 2.9, 13, 33, 187 eV from photosphere to low corona; V_A,cs 127-1030 km/s within validated range.'
+  uncertainty: Assumes preserved twist and complete conversion; representative stratification.
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: '14'
+    page: 6-7
+  quote_sha256: 63614ed39747aa60ffe5e180642a1173bea3e65eace537c52141514480988859
+- id: E6
+  kind: analysis
+  statement: Areal heat flux F = 1.35e4 xi_B eta_up eps_rec W m^-2 for f_KH = 0.03, T = 150 s; requirements 0.051-0.079 (QS), 0.135-0.212 (CH), 1.68-2.65 (AR).
+  uncertainty: f_KH from one synthetic snapshot (0.018-0.032 depending on wavelength); duty cycle unconstrained; T not measured.
+  loc:
+    sec: '3.5'
+    fig: ''
+    eq: '15'
+    page: '7'
+  quote_sha256: 12debd13ed66dd076faca05ee908b2f45e74873a6e685e5c20b33e2d8e61693f
+- id: E7
+  kind: analysis
+  statement: Ion and electron inertial lengths 7.2 cm and 1.7 mm in photosphere; sheet aspect ratio ~1e6 versus plasmoid thresholds ~1e2 or S >~ 1e4; free energy per sheet area ~3-10 J m^-2 nearly height independent.
+  uncertainty: Collisionless widths apply only after decoupling from neutrals; photospheric value is an upper limit.
+  loc:
+    sec: 3.2; 3.4
+    fig: ''
+    eq: '10'
+    page: 6-7
+  quote_sha256: 211f3da5f888d6231225b725c47cc5673a84497237e35431c02fab3ffd1bec9c
+- id: E8
+  kind: analysis
+  statement: Scaling magnetospheric KH wave ratio to 65 km gives fast-mode wavelength 0.36-3.6 km, 50-1.6e3 ion inertial lengths and 2.1e3-2.1e4 proton gyroradii in the low corona.
+  uncertainty: Direct scale mapping from magnetosphere stated to be insufficient by itself.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: '16'
+    page: 7-8
+  quote_sha256: 484128e0c14504c12600be25ef82ce2195a52a758cf46a3499fd8440bff53472
+premises:
+- id: P1
+  statement: 'Representative coronal energy losses: about 300 W m^-2 quiet Sun, 800 W m^-2 coronal holes, 1e4 W m^-2 active regions.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: cfada3fbe8f7be28d87fb83f04979cc016c9b0db43d705c8ecaddce0c8c3119e
+- id: P2
+  statement: Footpoint motions tangle and twist the coronal field; intermittent reconnection of many thin current layers releases stored free energy (nanoflare picture).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: b1e4c5bac31e53b058192776e54c23d3420125dc7d3e514b9915583bdbce6929
+- id: P3
+  statement: In magnetospheric observations and simulations, nonlinear KH vortices form […]; 3D runs give paired sites and twice-reconnected flux.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 2
+    fig: '1'
+    eq: ''
+    page: 2-4
+  quote_sha256: 6484d58baa76944b76e8150e5cd20f50762cd2fa3c59413b2d1de57876e6f907
+- id: P4
+  statement: 'Magnetopause scaling of reconnection heating: electron 0.017 and ion 0.13 m_i V_A^2; magnetotail ion heating sublinear at largest energies, total fit 0.093.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 512867c4af13f673247d359c3178ad6d5839a365a69d057c4d32dd83dbdb1a3a
+- id: P5
+  statement: Solar simulations show photospheric twisting can propagate up a stratified tube and nonlinear loop KH produces fine current layers, reconnection and enhanced dissipation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: 85bbb24bc0e1f94ce0db867e6c8441558e8f060e1068c5d9b60a3f4d946dd552
+- id: P6
+  statement: 'Plasmoid instability onset: Lundquist number >~ 1e4 or aspect ratio of order 1e2.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 3cb10cc4e655511fe0270b9fe41df0f4617b7d18c8d9182e167609bdf92447ac
+- id: P7
+  statement: Two-fluid partially ionized effects modify KH onset; weakly ionized current sheets reconnect fast near kinetic scales.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2; 3.2
+    fig: ''
+    eq: ''
+    page: 3, 6
+  quote_sha256: 1039d53f6fdb6f5b5beb2a49e65bf359f120d4dc253e8408746bff2d4bc3b57b
+assumptions:
+- id: A1
+  statement: Adopted photospheric density 3.0e-4 kg m^-3, B_z = 1.4 kG, density contrast 4, depth 500 km.
+  loc:
+    sec: 2; 3.1
+    fig: ''
+    eq: ''
+    page: 3-4
+  quote_sha256: a91cd6a3a2af72c1734fb30b6666a531202a7c36228c062fc530e5b4e1dd1de8
+- id: A2
+  statement: KH-active fraction f_KH = 0.03 from one synthetic snapshot is representative of the time average; renewal time T = 150 s.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 2-3
+  quote_sha256: 504e025a99cb4dec5ff270970a0291c5b1d33fc4a2bc597563932de92a49a959
+- id: A3
+  statement: The equipartition twist propagates along the expanding flux tube with angle approximately preserved (part of eta_up).
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: '14'
+    page: '6'
+  quote_sha256: 5941d27ef96618691f933394f77b1e6c768087e4fcaf5fb0253cca05165f3732
+- id: A4
+  statement: Magnetospheric collisionless reconnection heating fractions apply to weakly collisional solar layers.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: '11'
+    page: '6'
+  quote_sha256: 5a2e37157d0f885491c754eac1fe7aacf75abcd07a0901ddce77f069eb1e0903
+- id: A5
+  statement: Only the magnetic-energy increment created by the vortex counts as conversion; seed in-plane field energy is rearranged, not created.
+  loc:
+    sec: 2; 3.2
+    fig: ''
+    eq: '7'
+    page: 3-4
+  quote_sha256: 70aedf5063d74886b366cfe5acaf09c147e4234cabda4710f7ce1d8f2509ff3c
+- id: A6
+  statement: Representative quiet-Sun stratification of field (1.4 kG to 80 G) and ion density with height.
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 10be32c7608ff633f532c96d353f88f759dd8920b7c010a2d5ea659e897fb532
+reasoning:
+- from:
+  - E1
+  - E3
+  - A1
+  to: C1
+  note: Center-of-momentum shear energy with observed wavelength and simulated shear/depth.
+- from:
+  - E2
+  - A5
+  - P3
+  to: C2
+  note: Energy conservation with xi_B = 1 gives a field increment identical to the KH marginal field, so winding is self-limiting.
+- from:
+  - C2
+  - A3
+  - A4
+  - A6
+  - P4
+  - E5
+  to: C3
+  note: Per-particle energy 2u_cs/n_i grows as density falls faster than B^2; empirical coefficients convert to heating.
+- from:
+  - E5
+  - E7
+  - A6
+  to: C4
+  note: Neutral-to-ion ratio ~1.8e4 dilutes exhaust heating.
+- from:
+  - P1
+  - E6
+  - A2
+  - E4
+  to: C5
+  note: Areal flux bookkeeping inverted to required conversion and transport fractions.
+- from:
+  - P1
+  - E6
+  to: C6
+  note: Required product exceeds unity for active regions.
+- from:
+  - E7
+  - P6
+  - P7
+  to: C7
+  note: Aspect-ratio comparison with plasmoid onset thresholds.
+- from:
+  - P3
+  - E8
+  to: C8
+  note: Magnetospheric KH wave heating mapped by wavelength ratio; scales too large unless higher k modes arise.
+- from:
+  - P2
+  to: C9
+  note: Qualitative extension to stressed active-region fields.
+predictions:
+- id: F1
+  statement: In simulations with finite field tilts, KH growth should precede magnetic compression and localized current formation; sheets short, intermittent and perpendicular to the guide field, not one vertical X-line; absence bounds xi_B eta_up.
+  discriminates:
+  - kelvin_helmholtz_instability
+  - braiding_thinning
+  - magnetic_reconnection
+  observable: transverse field, current-sheet thickness, Ohmic and ambipolar heating, vertical Poynting flux around KH interfaces
+- id: F2
+  statement: Paired connectivity changes would indicate the 3D twice-reconnected route.
+  discriminates:
+  - magnetic_reconnection
+  observable: field-line connectivity in simulations
+- id: F3
+  statement: Above the same flux boundaries, search […].
+  discriminates:
+  - upward_propagation
+  - magnetic_reconnection
+  - wave_excitation
+  observable: coordinated spectropolarimetry with chromospheric and coronal spectroscopy
+- id: F4
+  statement: Coronal exhaust temperatures should reach nanoflare-class (~1e7 K) values if twist survives to the low corona.
+  discriminates:
+  - magnetic_reconnection
+  - upward_propagation
+  observable: hot plasma component above quiet network
+diagnostics: []
+limitations:
+- by: author
+  statement: Estimates are energy budgets, not proof that observed vortices heat the corona; shear-to-magnetic conversion and upward survival are unknown.
+- by: author
+  statement: Observations are continuum intensities; no measured reconnection, Poynting flux or field vectors.
+- by: author
+  statement: f_KH and T are not measured recurrence statistics; duty cycle unconstrained.
+- by: author
+  statement: Reconnection heating coefficients extrapolated to large guide-field ratio; collisionless scaling is an upper limit in the photosphere.
+- by: author
+  statement: The simulated 500 km vertical extent is mostly below the surface and does not demonstrate propagation through the chromosphere.
+- by: extractor
+  statement: Heavy reliance on magnetospheric analogues and scaling; no solar simulation of the full chain.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

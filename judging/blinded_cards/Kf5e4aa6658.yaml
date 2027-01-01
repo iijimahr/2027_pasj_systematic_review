@@ -1,0 +1,250 @@
+blind_id: Kf5e4aa6658
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: 'weakly expanding open flux tubes (coronal funnels): polar coronal holes, quiet Sun, active-region fan loops'
+    parameters: pulse amplitude 5, 10, 40 km/s at 1.75 Mm; energy flux evaluated at 51 Mm (1.07 Rsun)
+  quantitative: true
+  hedge: suggest
+  statement: Pulse-driven Alfven waves launched in the chromosphere propagate into the corona carrying WKB energy fluxes of ~3e4 (5 km/s), ~1.3e5 (10 km/s) and ~1.2e6 (40 km/s) erg cm-2 s-1 at 1.07 Rsun.
+- id: C2
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: inner corona of funnels
+    parameters: 'linear 5 km/s: coronal holes only; 10 km/s: coronal holes and quiet Sun; 40 km/s: also active-region fan loops'
+  quantitative: true
+  hedge: assert
+  statement: Linear pulse-driven waves can supply the inner-corona energy requirement only above polar coronal holes, 10 km/s waves also the quiet Sun, and 40 km/s waves anywhere including active-region fan arches.
+- id: C3
+  process:
+  - from: alfven_wave@transition_region
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region at ~2.7 Mm
+    parameters: all amplitudes; stronger effect for larger amplitude
+  quantitative: false
+  hedge: assert
+  statement: Alfven waves are partly reflected at the transition region; the reflected part bounces off the dense photosphere and returns, deforming the coronal signal into a double peak, more so at larger amplitude.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal funnel
+    parameters: 40 km/s pulse (non-linear); field-aligned velocity grows with amplitude
+  quantitative: true
+  hedge: assert
+  statement: Large-amplitude Alfven waves drive field-aligned (vertical) flows through the ponderomotive force; the vertical velocity grows with amplitude (about 40 times the linear case for the 40 km/s pulse).
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal holes, quiet-Sun funnels, open arches near active-region boundaries
+    parameters: not simulated beyond 81 Mm
+  quantitative: false
+  hedge: possible
+  statement: Linear and non-linear Alfven waves can carry enough energy and provide momentum to accelerate the solar wind along expanding funnels, including outflows near active-region boundaries.
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_dissipation
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - 3b
+    region: above polar coronal holes
+    parameters: no dissipation in the model
+  quantitative: false
+  hedge: speculate
+  statement: The lower atmosphere above polar coronal holes may allow undamped growth of Alfven waves, which, if large enough, may damp in the outer corona and heat solar wind ions.
+- id: C7
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: lower atmosphere
+    parameters: pulse amplitudes of tens of km/s
+  quantitative: false
+  hedge: possible
+  statement: Granular motions can trigger the linear (5 km/s) pulse, while non-linear pulses are possible from micro- or nano-flare reconnection releasing kinetic energy.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Equilibrium: temperature ~6e3 K at 1.5 Mm rising to 1.5e6 K at 10 Mm; transition region at ~2.7 Mm; Alfven speed ~25 km/s in chromosphere rising to ~1e3 km/s at 10 Mm.'
+  uncertainty: Not stated
+- id: E2
+  kind: simulation
+  statement: 'Linear case: initial pulse splits into counter-propagating waves; downward part subsides; upward part accelerates and elongates at the transition region, then propagates with constant amplitude; reflected part visible near 2 Mm at 58 s.'
+  uncertainty: Finest resolution 39 km
+- id: E3
+  kind: simulation
+  statement: 'Time signatures at 51 Mm: linear case has vertical velocity two orders below transverse and negligible density change; 10 km/s doubles vertical flow and deforms waveform; 40 km/s gives vertical velocity ~40 times linear, double-peaked transverse signal; density variations remain small.'
+  uncertainty: Single detection point
+- id: E4
+  kind: analysis
+  statement: WKB energy flux at 51 Mm using density ~0.32e-15 g/cm3, Alfven speed 1e3 km/s and transverse velocities 10, 20, 60 km/s gives ~3.0e4, ~1.3e5, ~1.2e6 erg cm-2 s-1.
+  uncertainty: WKB limited by abrupt gradients; authors say it underestimates; maximum values
+premises:
+- id: P1
+  statement: Transverse waves observed in prominences, spicules, X-ray jets and the large-scale corona have been interpreted as Alfven waves, though some argue they are kink waves.
+  source: external
+- id: P2
+  statement: Alfven waves carry energy from sub-surface layers to the outer atmosphere and are candidates for heating and supersonic wind acceleration in polar coronal holes.
+  source: external
+- id: P3
+  statement: Non-thermal line broadening in polar coronal holes indicates energy exchange from Alfven waves to plasma.
+  source: external
+- id: P4
+  statement: Impulsively excited non-linear Alfven waves in coronal holes may produce observed spectral line broadening.
+  source: external
+- id: P5
+  statement: Resonant Alfven-to-acoustic conversion where plasma beta ~1 may explain line-width narrowing, but observational evidence for such conversion in the corona is lacking.
+  source: external
+- id: P6
+  statement: WKB energy flux of Alfven waves F ~ rho Vz^2 CA.
+  source: general
+- id: P7
+  statement: Alfven wave dissipation occurs either far out in the corona or by processes such as phase mixing or resonant absorption.
+  source: external
+- id: P8
+  statement: Coronal energy requirements of coronal holes, quiet Sun and active regions (values taken from cited work, not given numerically).
+  source: external
+assumptions:
+- id: A1
+  statement: Ideal 2.5D MHD (no resistivity, viscosity, conduction or radiation); Alfven waves decouple from magnetoacoustic waves in linear limit.
+- id: A2
+  statement: Static, gravitationally stratified atmosphere with a current-free weakly curved field (magnetic scale height from L = 75 Mm fixed); Alfven speed ten times sound speed at 10 Mm.
+- id: A3
+  statement: Semi-empirical temperature profile; constant ~1 MK in the upper corona.
+- id: A4
+  statement: Single Gaussian transverse velocity pulse (width 0.2 Mm) at 1.75 Mm with amplitude 5, 10 or 40 km/s.
+- id: A5
+  statement: Cross-field inhomogeneities of field and plasma are not included.
+- id: A6
+  statement: Linear WKB flux applied despite steep gradients; higher-order density terms ignored (argued to underestimate the flux).
+reasoning:
+- from:
+  - A1
+  - A2
+  - A3
+  - A4
+  - E1
+  - E2
+  - E3
+  - E4
+  - P6
+  to: C1
+  note: Simulated transverse amplitudes at 51 Mm inserted into WKB flux formula.
+- from:
+  - E4
+  - P8
+  - A6
+  to: C2
+  note: Flux estimates compared with cited energy requirements of different regions.
+- from:
+  - E1
+  - E2
+  - E3
+  to: C3
+  note: Steep Alfven speed gradient at the TR reflects part of the pulse; seen in spatial profiles and double-peaked time signature.
+- from:
+  - A1
+  - E3
+  to: C4
+  note: Vertical flow growth with amplitude attributed to ponderomotive force.
+- from:
+  - P2
+  - E4
+  to: C5
+  note: Not simulated; inferred from energy flux and cited work.
+- from:
+  - P7
+  - E2
+  to: C6
+  note: Waves propagate undamped in ideal model; dissipation assumed to occur farther out per cited work.
+- from:
+  - A4
+  to: C7
+  note: Source of pulse is asserted, not modelled.
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: Cross-field inhomogeneities not included.
+- by: author
+  statement: WKB energy flux is of limited validity in the stratified atmosphere; used only for comparison.
+- by: author
+  statement: Magnetic scale height fixed although real funnels vary.
+- by: author
+  statement: Energy flux not computed per degree of freedom.
+- by: extractor
+  statement: 'Ideal model with no dissipation: heating and wind acceleration are not demonstrated, only energy flux at 1.07 Rsun.'
+- by: extractor
+  statement: Coronal energy requirements compared with are not given numerically in the text.
+- by: extractor
+  statement: Abstract says linear waves contribute only in coronal holes, while conclusions say they can 'sufficiently power' the inner corona above coronal holes; transverse velocity at 51 Mm (10 km/s) exceeds the 5 km/s pulse without explanation.
+- by: extractor
+  statement: Domain reaches only 81 Mm; solar wind claims are extrapolations.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+- field: observation
+  reason: not_stated
+overflow: []

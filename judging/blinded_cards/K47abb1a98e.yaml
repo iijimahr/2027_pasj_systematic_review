@@ -1,0 +1,195 @@
+blind_id: K47abb1a98e
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@photosphere
+    arrow: wave_excitation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, uniform vertical field ~23 G
+    parameters: vertical Gaussian velocity pulse, amplitude 3 km/s, width 100 km, at 0.5 Mm
+  quantitative: true
+  hedge: suggest
+  statement: A vertical velocity pulse excites coupled magnetoacoustic-gravity waves that propagate upward, penetrate the transition region and enter the corona; their vertical energy flux could play a significant role in quiet coronal heating.
+- id: C2
+  process:
+  - from: bulk_flow_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@chromosphere
+  - from: wave_unspecified@chromosphere
+    arrow: upward_propagation
+    to: wave_unspecified@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun, uniform vertical field
+    parameters: horizontal Gaussian velocity pulse, 3 km/s
+  quantitative: true
+  hedge: assert
+  statement: A horizontal pulse excites all MHD-gravity wave types including a kink wave; the waves partially reflect at the transition region while a significant part penetrates into the corona.
+- id: C3
+  process:
+  - from: wave_unspecified@chromosphere
+    arrow: upward_propagation
+    to: wave_unspecified@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: transition region
+    parameters: vertical vs horizontal driver of same strength
+  quantitative: true
+  hedge: assert
+  statement: Energy transport into the corona is essentially vertical for both drivers, and a vertical driver transports about an order of magnitude more energy into the corona than a horizontal driver of equal strength.
+- id: C4
+  process:
+  - from: bulk_flow_ke@photosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: high-beta layer below ~1 Mm
+    parameters: vertical pulse gives vertical-axis vortices; horizontal pulse gives horizontal-axis eddies
+  quantitative: false
+  hedge: assert
+  statement: The velocity pulses directly trigger vortices whose axis orientation depends on the pulse direction; in high-beta regions the field lines are twisted and braided by the eddies.
+- id: C5
+  process:
+  - from: vortex_flow_ke@chromosphere
+    arrow: turbulent_cascade
+    to: vortex_flow_ke@chromosphere
+  - from: vortex_flow_ke@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: lower solar atmosphere
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Large eddies cascade into small-scale vortices that are prone to dissipation, which may transfer mechanical energy into heat in higher layers; dissipation itself was not studied.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Vertical pulse: coupled fast and slow magnetoacoustic-gravity waves spread quasi-isotropically, average propagation speed about 12 km/s, amplitude grows with height, leading front reaches the transition region by 200 s.'
+  uncertainty: single pulse, ideal adiabatic MHD; finest resolution ~30 km
+- id: E2
+  kind: simulation
+  statement: 'Vertical pulse: vertical energy flux is about 10^3 times the horizontal flux and almost doubles just above the transition region compared with below.'
+  uncertainty: horizontally averaged flux from approximate formulas Eqs. 12-13
+- id: E3
+  kind: simulation
+  statement: 'Horizontal pulse: horizontal flux components drop by about one order of magnitude at the transition region; vertical flux is about 10 times the horizontal one in the inner corona.'
+  uncertainty: not stated
+- id: E4
+  kind: simulation
+  statement: Streamlines show vortices that develop into more complex structures and cascade to smaller scales; horizontal-pulse eddies live about 500 s and twist/braid field lines in the high-beta region.
+  uncertainty: qualitative from streamline snapshots
+- id: E5
+  kind: simulation
+  statement: Box magnetic energy rises then drops to 25.0 (below the initial 26.5), attributed to field leaving through open side boundaries; kinetic plus internal energy rises steadily.
+  uncertainty: boundary effects; interpretation hedged as 'most probably'
+- id: E6
+  kind: simulation
+  statement: Horizontally averaged vertical Poynting flux at 0.75 Mm is essentially positive (upward).
+  uncertainty: not stated
+premises:
+- id: P1
+  statement: Quiet coronal heating requires about 100-200 J m^-2 s^-1.
+  source: external
+- id: P2
+  statement: p-modes can provide the initial vertical perturbation considered.
+  source: external
+- id: P3
+  statement: Photospheric vortices originate in granular/intergranular regions, likely from convective flows, and excite MHD waves.
+  source: external
+- id: P4
+  statement: Granular buffeting of field lines is a common horizontal driver of transverse waves.
+  source: external
+assumptions:
+- id: A1
+  statement: Ideal adiabatic fully ionized single-fluid MHD; viscosity, resistivity, thermal conduction, heating and cooling neglected.
+- id: A2
+  statement: Uniform vertical magnetic field of about 23 G in a hydrostatic VAL-IIIC-like atmosphere extended to a 1 MK corona.
+- id: A3
+  statement: A single impulsive Gaussian velocity pulse (3 km/s, 100 km wide, at 500 km) represents the unspecified driver.
+- id: A4
+  statement: Wave energy fluxes are estimated by approximate formulas from density, velocity and sound/Alfven speeds.
+- id: A5
+  statement: Neglected non-ideal effects only attenuate amplitudes and do not alter general wave/vortex behaviour.
+reasoning:
+- from:
+  - E1
+  - E2
+  - P1
+  - A1
+  - A4
+  to: C1
+  note: Computed upward flux of pulse-driven waves compared with quiet-Sun coronal loss requirement.
+- from:
+  - E3
+  - A3
+  to: C2
+  note: Snapshots show transmission and partial reflection at the TR for horizontal pulse.
+- from:
+  - E2
+  - E3
+  - A4
+  to: C3
+  note: Comparison of horizontally averaged flux components for two drivers.
+- from:
+  - E4
+  - A2
+  to: C4
+  note: Streamlines and field-line plots in the high-beta region.
+- from:
+  - E4
+  - A5
+  to: C5
+  note: Cascade seen; dissipation inferred but not computed (ideal MHD).
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: Dissipation of energy carried by vortices and waves is out of scope; to be studied later.
+- by: author
+  statement: Non-ideal terms and non-adiabatic heating/cooling neglected; thermal conduction may matter at the transition region.
+- by: author
+  statement: Magnetic energy decrease likely due to open side boundaries.
+- by: author
+  statement: Comparison with observations left for future work.
+- by: extractor
+  statement: Single small-amplitude impulsive pulse in a 1.5 Mm x 6 Mm box; energy flux compared with heating requirement without time-averaging over realistic driver statistics.
+- by: extractor
+  statement: No numerical value of the coronal energy flux is given in the text; only ratios and the comparison claim.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

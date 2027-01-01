@@ -1,0 +1,300 @@
+schema_version: '0.2'
+card_id: 2020ApJ...895...67S
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: small emerging bipole (active region), southern hemisphere
+    parameters: peak flux ~18e18 Mx; first 1-2 days of emergence
+  quantitative: false
+  hedge: assert
+  statement: The emerging flux tube carried pre-emergence twist, seen as opposite-sign vertical vorticity at the two footpoints in the early phase of emergence.
+  loc:
+    sec: Abstract; 4
+    fig: 6, 7
+    eq: ''
+    page: 1, 14
+  quote_sha256: e5dbb3edc634dbc7732f09a6aeaea72df40244b5102800f1b07a7ea15d973170
+- id: C2
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_force_acceleration
+    to: vortex_flow_ke@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: emerging flux region and surrounding non-magnetic (|B_LOS|<10 G) photosphere
+    parameters: magnetic energy density ~10x kinetic energy density
+  quantitative: true
+  hedge: suggest
+  statement: The unwinding twisted flux tube transfers energy and twist to surrounding photospheric fluid, raising swirly motions; kinetic energy rises when magnetic energy falls.
+  loc:
+    sec: Abstract; 3.4; 4
+    fig: ''
+    eq: ''
+    page: 1, 12, 15
+  quote_sha256: 7437750cf9303baacdb5c070d52ef61cd743b9fd07097f9fa42bfd1c04185388
+- id: C3
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: emerging flux regions
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Untwisting fields in emerging flux regions may widely generate torsional waves, with implications for upward energy transport to the corona and atmospheric heating.
+  loc:
+    sec: Abstract; 4
+    fig: ''
+    eq: ''
+    page: 2, 15
+  quote_sha256: 47150fbac8cd7725e8a736e582e423624f406c2c0d84bf5a07be611c93ebb884
+evidence:
+- id: E1
+  kind: observation
+  statement: Time-averaged vertical vorticity maps show opposite signs at the two polarities in the first interval; the leading polarity is negative (clockwise, as hemispheric rule predicts), the trailing positive; by the last interval both are mostly negative.
+  uncertainty: changes exceed standard errors of 5-9e-7 s^-1; one hour smoothing; 2.5 h gaps between datasets; projection error <15%
+  loc:
+    sec: 3, 3.1
+    fig: 6, 7
+    eq: ''
+    page: 8-9
+  quote_sha256: 2faa8c6e7e69e230e73050cb09378841390b18db309c6d63890c9f3d8d4ac40e
+- id: E2
+  kind: observation
+  statement: Unsigned vertical vorticity in magnetic regions fluctuates ~3.5e-5 s^-1 initially, then rises monotonically from strong emergence to the end, while signed vorticity decreases.
+  uncertainty: pixels with |B|>10 G only; threshold of order the magnetic field error
+  loc:
+    sec: '3.1'
+    fig: '7'
+    eq: ''
+    page: '10'
+  quote_sha256: f827db13e0cb50067ca6d3c1d38480fb1eb15d04221050a71261e542b867cd72
+- id: E3
+  kind: observation
+  statement: In surrounding non-magnetic regions unsigned vorticity also rises monotonically, with magnitude similar to magnetic regions; signed-vorticity fluctuations are largest closest to the flux region and decline outward in concentric rings of 25 arcsec steps.
+  uncertainty: only up to ~60 arcsec in southern hemisphere considered
+  loc:
+    sec: '3.2'
+    fig: 8, 9
+    eq: ''
+    page: 10-11
+  quote_sha256: 3afd20a911d44ce55397c968dcc863d3bb1080deb5e3c76002649b5a731cff59
+- id: E4
+  kind: analysis
+  statement: Average magnetic energy density (0.9-2.0e3 erg cm^-3) exceeds average kinetic energy density (27-90 erg cm^-3) in all intervals; magnetic energy peaks at T3 and declines, while kinetic energy rises in the later phase (max to 4.22e3 erg cm^-3 at T5).
+  uncertainty: density fixed from a standard 1D atmosphere model; only pixels with |B|>50 G; no error bars stated
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: 12, Table 2
+  quote_sha256: b2b81f8726f766841c17c69477d3c4326cc6e44b15b199b7f30cd281067ae30c
+- id: E5
+  kind: observation
+  statement: Linear vorticity-divergence correlation of quiet Sun holds at start of emergence (T1) but is altered during emergence and becomes opposite (northern-hemisphere-like) by T5.
+  uncertainty: binned in 20 microHz-equivalent divergence bins; no statistical significance quoted
+  loc:
+    sec: '3.3'
+    fig: '10'
+    eq: ''
+    page: '11'
+  quote_sha256: 01eb621750ec5ddc3257fde18dd4df07b37542de7ee9e24b44f8da8f68a2da9f
+- id: E6
+  kind: observation
+  statement: Magnetic flux of the bipole increases to ~18e18 Mx in the third interval, then declines.
+  uncertainty: data gap between T4 and T5
+  loc:
+    sec: '2.1'
+    fig: '3'
+    eq: ''
+    page: 6-7
+  quote_sha256: 29990d1bf534338d8c13a77e0ece47c14b42a31c12039da0e6d46c941853196a
+- id: E7
+  kind: observation
+  statement: Vorticity shows periodic variations with 5-10 hour period, absent in Doppler velocity, of unknown origin.
+  uncertainty: origin unknown; orbital artefact ruled out by absence in Doppler data
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: 3f1e1465bf924a9f18587c4ecc9a0b5ec51a7b0d290da8938868db28cc5b6bc9
+premises:
+- id: P1
+  statement: 'Hemispheric helicity rule: active regions in north/south show negative/positive helicity; only ~61% of newly emerging regions obey it versus ~75% overall.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: dc43d38a765dd0be1dbb53953eb90fdeb0830935c91f31822e280da4bee043a5
+- id: P2
+  statement: Vortex motions in magnetic regions can generate torsional Alfven waves important for coronal heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 9b67408657417885db36288171eada45d146e18a04f43623423553ec6642e403
+- id: P3
+  statement: In quiet Sun, vertical vorticity and horizontal divergence correlate linearly due to Coriolis effects; this is altered in magnetic regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 2d2a97d75ebfd75b5fc6c2a55bf8ec5ae35d3edef05489c36a7773ac6ea15a7d
+- id: P4
+  statement: Coronal helicity injection during flux emergence lasts similar times and has been attributed to torsional Alfven waves from rotating emerging flux tubes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '15'
+  quote_sha256: e984718bf97af9562d5b5ba1acd51ab654d13efcc3655bfccfa968be560c70a7
+- id: P5
+  statement: Instabilities (kink, sausage) of a flux tube in stratified plasma give tangential tension forces; magnetic baroclinicity and tension terms in the MHD vorticity equation can exchange vortical motions.
+  source: general
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 095374ffbb89c9fba945687fabfcd843d29d75de0b4680c2dcdf7355db8efb2b
+assumptions:
+- id: A1
+  statement: Horizontal velocities from local correlation tracking of Doppler granulation, after filtering p and f modes above 1.2 mHz, represent photospheric fluid motions.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 2cedd2c030ba42089d5ecb2b7cbadaa35fe15314d5f5ab2cc2663c9441a17bef
+- id: A2
+  statement: Footpoint vorticity reflects twist of the flux tube; decreasing signed vorticity implies unwinding rather than winding.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 98ce04da4dc34b9398fb177cfe6708bcc11f38f2e66ddc239dc7b6742331d4e8
+- id: A3
+  statement: Kinetic energy density uses a constant photospheric density 2.75e-7 g cm^-3 from a standard 1D model.
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 9639e9091ad7624ffc3194621ae01b544516ecaf4188b27d2c5b90fad7a06946
+- id: A4
+  statement: Pixels with |B_LOS|<10 G are treated as non-magnetic; >50 G used for energetics.
+  loc:
+    sec: 3.1, 3.4
+    fig: ''
+    eq: ''
+    page: 9, 12
+  quote_sha256: c19bc20837f40e9abb7d4011c59193c1dacf550d877e0b48a67f429907c95c53
+reasoning:
+- from:
+  - E1
+  - E2
+  - A2
+  - P1
+  to: C1
+  note: Opposite-sign footpoint vorticity that decreases over time is read as unwinding of pre-emergence twist that differs from the hemispheric sign.
+- from:
+  - E3
+  - E4
+  - E5
+  - P5
+  - A3
+  to: C2
+  note: Magnetic energy dominance (~10x) plus anti-correlated magnetic/kinetic energy changes and spreading vorticity in neighbouring plasma are taken to show twist imparted to the surrounding fluid.
+- from:
+  - C1
+  - P2
+  - P4
+  to: C3
+  note: Untwisting footpoint rotation is linked by prior work to torsional Alfven wave generation and coronal heating; not observed directly.
+predictions:
+- id: F1
+  statement: A statistical study of emerging regions should show similar footpoint untwisting signatures if widespread.
+  discriminates:
+  - flux_emergence
+  - wave_excitation
+  observable: footpoint vertical vorticity in emerging bipoles
+diagnostics:
+- id: D1
+  quantity: signed vertical vorticity at the two footpoints
+  result: opposite signs early in emergence, converging to negative later
+  discriminates:
+  - flux_emergence
+  - footpoint_stressing
+  loc:
+    sec: '3.1'
+    fig: '7'
+    eq: '1'
+    page: 8-9
+  quote_sha256: aa29f7a30ff476b2385192ade10ef45183636d11e4c02835f6873403f3f67d17
+- id: D2
+  quantity: vorticity-divergence correlation in quiet Sun pixels
+  result: altered and reversed during emergence
+  discriminates: []
+  loc:
+    sec: '3.3'
+    fig: '10'
+    eq: ''
+    page: '11'
+  quote_sha256: fce50cce74c170e5449dee2c5f4567720c12c64266a5bb03951cb9bb0501dd37
+limitations:
+- by: author
+  statement: Opposite vorticity can either wind or unwind; draining plasma along helical field lines or whole-tube rotation are alternative explanations.
+- by: author
+  statement: How the magnetic field generates vorticity is not addressed observationally.
+- by: author
+  statement: Single event; a statistical study is required.
+- by: author
+  statement: Edge effects of tracking and smoothing produce 2.5 h gaps between datasets; 5-10 h periodicity of unknown origin.
+- by: extractor
+  statement: No wave or coronal observations; the torsional wave and heating link is inferred from prior work only, and no energy flux is estimated.
+- by: extractor
+  statement: Energy densities use a fixed density and horizontal velocity only; no uncertainties are given for Table 2.
+missing:
+- field: predictions (quantitative falsification conditions)
+  reason: not_stated
+overflow: []

@@ -1,0 +1,214 @@
+blind_id: K017c9636da
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '4'
+    region: polar coronal hole fast wind, 1.8-2.7 AU, latitudes >70 deg
+    parameters: solar minimum 1994 and 2007
+  quantitative: true
+  hedge: suggest
+  statement: Microstream velocity peaks in polar fast wind coincide with switchbacks and are consequences of patches of switchbacks in close succession, alternating with quiet periods that give the dips.
+- id: C2
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: polar coronal hole jets to fast wind
+    parameters: jet lifetimes tens of min vs microstreams several hours
+  quantitative: true
+  hedge: possible
+  statement: A single coronal jet is unlikely to make a multi-hour microstream peak, since jets last tens of minutes and hours-long jets, if they exist, may be too infrequent.
+- id: C3
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    - 3b
+    - '4'
+    region: polar coronal holes to high-latitude fast wind
+    parameters: homologous jets over several hours; minifilament lengths ~8000-18,000 km vs switchback scale ~30,000 km
+  quantitative: false
+  hedge: possible
+  statement: Individual switchbacks could come from coronal jets driven by minifilament eruptions at cancellation sites, and a swarm of homologous jets over hours could make a microstream.
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: eruption
+    to: bulk_flow_ke@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - '4'
+    region: spicules; granule-scale switchbacks (~1000 km)
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Granule-scale switchbacks could be consistent with some spicules arising from the minifilament-eruption mechanism and making smaller-scale switchbacks.
+evidence:
+- id: E1
+  kind: observation
+  statement: 'A ~10.3 h microstream at 1.8 AU, 70.9 deg latitude: multiple proton speed peaks coincide with sign reversals of BR/B and of alpha-proton drift; reversed for about one third of the interval, switchback durations ~1 h.'
+  uncertainty: Data too noisy to test whether drift magnitude stays unchanged; 4-8 min averaging
+- id: E2
+  kind: observation
+  statement: A ~3 h microstream at 1.91 AU, 76.2 deg latitude was bounded by two switchbacks at its start and end, with some activity ahead and none after.
+  uncertainty: single event
+- id: E3
+  kind: observation
+  statement: Over ~3.5 months of 1994 south polar wind, 12% of points had reversed BR; almost all microstream peaks are capped by reversed-field points and all minima are not.
+  uncertainty: Qualitative visual association; no correlation coefficient given
+- id: E4
+  kind: analysis
+  statement: With Parker spiral angles of 5.8-8.5 deg, reversed points imply rotations of ~80 deg or more, consistent with rotation angle growing with distance.
+  uncertainty: not stated
+- id: E5
+  kind: observation
+  statement: Average Alfvén speed rose from ~35 to ~42 km/s as the spacecraft approached the Sun, and the speed spread between reversed and normal points appears to increase accordingly.
+  uncertainty: Qualitative ('does appear to be the case')
+premises:
+- id: P1
+  statement: Microstreams are temporal speed deviations >20 km/s over ~0.4 days, with peaks hotter, higher ion flux, more low-FIP ions, often bounded by large field-direction discontinuities.
+  source: external
+- id: P2
+  statement: Switchbacks are folds of the field, not opposite-polarity field from the Sun, as shown by reversal of wave propagation and plasma flow changes.
+  source: external
+- id: P3
+  statement: Near-Sun switchbacks occur in patches separated by quiet periods lasting hours to days.
+  source: external
+- id: P4
+  statement: In normal fast wind alphas flow faster than protons, so drift sign reversal with field fold indicates a switchback.
+  source: external
+- id: P5
+  statement: Coronal jets result from minifilament eruptions often at flux cancellation sites; their twist may be transferred to open field and steepen into switchbacks.
+  source: external
+- id: P6
+  statement: Switchback rotation angle increases with distance (fraction >90 deg from <5% at 35 Rsun to ~15% at 50 Rsun).
+  source: external
+- id: P7
+  statement: Homologous jets lasting hours are common, ejected as long as cancellation continues; prolonged cancellation without eruption may build larger flux ropes giving small CMEs instead.
+  source: external
+- id: P8
+  statement: Switchbacks show scales similar to supergranules (~30,000 km) and to granules (~1000 km); erupting minifilaments are ~8000-18,000 km long.
+  source: external
+assumptions:
+- id: A1
+  statement: Reversed BR relative to the ambient inward polarity indicates a switchback.
+- id: A2
+  statement: Velocity inside a switchback exceeds background by about the Alfvén speed.
+reasoning:
+- from:
+  - P2
+  - P3
+  - P4
+  - A1
+  - A2
+  - E1
+  - E2
+  - E3
+  - E5
+  to: C1
+  note: Speed peaks coincide with field and drift reversals; patches vs quiet intervals give peaks and dips.
+- from:
+  - P1
+  - P7
+  to: C2
+  note: Time-scale mismatch between jets (tens of min) and microstreams (hours).
+- from:
+  - P5
+  - P7
+  - P8
+  - C1
+  to: C3
+  note: If microstreams are switchback patches, a series of jet-driven switchbacks from homologous jets could supply them; size scales of similar order.
+- from:
+  - P8
+  - P5
+  to: C4
+  note: Granule-scale switchbacks and spicule widths suggest a scaled-down mechanism.
+predictions:
+- id: F1
+  statement: Microstreams traced back to the Sun should correspond to episodes of homologous or near-concurrent jets.
+  discriminates:
+  - eruption
+  - interchange_reconnection
+  observable: source mapping of microstreams/switchback patches near the Sun with jet timing
+- id: F2
+  statement: Speed excess in switchbacks should scale with Alfvén speed.
+  discriminates:
+  - wave_pressure
+  observable: speed difference between switchback and background vs local Alfvén speed
+- id: F3
+  statement: A surface-to-heliosphere wind model driven by an erupting minifilament could test whether such disturbances become switchback patches.
+  discriminates:
+  - eruption
+  - interchange_reconnection
+  observable: model disturbances
+diagnostics:
+- id: D1
+  quantity: alpha-proton differential speed sign
+  result: reverses together with BR/B and speed peaks
+  discriminates: []
+- id: D2
+  quantity: radial field sign (BR/B)
+  result: 12% reversed; reversals cap nearly all microstream peaks
+  discriminates: []
+- id: D3
+  quantity: low-FIP ion fraction and temperature in microstream peaks (prior result)
+  result: higher than average in peaks
+  discriminates:
+  - eruption
+  - interchange_reconnection
+limitations:
+- by: author
+  statement: Sources other than jets from erupting minifilaments may be responsible for switbacks; not ruled out.
+- by: author
+  statement: Tracing microstreams to solar sources is best done much closer to the Sun than the in situ spacecraft orbit.
+- by: author
+  statement: Data too noisy to test constancy of alpha-proton drift magnitude.
+- by: extractor
+  statement: Only two microstreams examined in detail plus one ~3.5-month interval; association is visual, no statistics.
+- by: extractor
+  statement: The jet connection is argued only from prior literature and time/size scales, without solar observations of sources.
+missing: []
+overflow: []

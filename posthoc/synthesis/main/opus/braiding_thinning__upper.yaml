@@ -1,0 +1,61 @@
+arrow: braiding_thinning
+band: upper
+sub_questions:
+  - id: Q1
+    question: "existence: do driven coronal fields form thin current sheets (braiding / thinning) in coronal structures (nulls, QSLs/HFTs, loops, open-closed boundaries)?"
+  - id: Q2
+    question: "sufficiency: does dynamic (turbulent, small-scale) braiding supply enough energy to be the main heating of active-region loops?"
+  - id: Q3
+    question: "variant: can quasi-static braiding on observable scales (or random granular diffusion) account for active-region loop structure and heating?"
+disagreements:
+  - claims: ["Kda73f57b6b:C5", "Kda73f57b6b:C6"]
+    relation: different_variant
+    note: "Same line rejects quasi-static braiding but supports dynamic small-scale braiding; these are different variants of the process."
+  - claims: ["Kda73f57b6b:C5", "K9e678e2234:C1"]
+    relation: different_variant
+    note: "C1 concerns turbulent (dynamic) shuffling-driven current sheets at open-closed boundaries, not quasi-static braiding of AR loops."
+  - claims: ["Kdb254cb88b:C7", "Kda73f57b6b:C6"]
+    relation: same_context_conflict
+    note: "Both address whether braiding/nanoflare heating is the main heating of AR loops: C6 says dynamic braiding injects the energy as a nanoflare storm, C7 argues smooth loop brightness and continual network jetting favour footpoint reconnection instead."
+  - claims: ["Kdb254cb88b:C7", "K2f2091cc29:C1", "K77011e777f:C4", "Kf841c34c5d:C4"]
+    relation: existence_vs_sufficiency
+    note: "C7 questions braiding as the dominant AR heating, while the simulation claims show current-sheet formation occurs in specific topologies without addressing heating dominance."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Rated up because several independent simulation lines with different setups (pseudostreamer null line, QSL/HFT, reduced-MHD loop turbulence, wave focusing at a null, reduced-MHD AR loop) all show current-sheet formation; rated down because all are simulations with numerical resistivity or idealized drivers and none is tested against direct observation of current sheets, which are below resolution."
+    decisive_claims:
+      - {claim: "K2f2091cc29:C1", why: "Four 3D AMR runs across guide-field strengths consistently show driven sheet thinning to aspect ratio ~1e-2 and plasmoid onset, with resistivity and Lundquist-number diagnostics."}
+      - {claim: "K9e678e2234:C1", why: "Independent reduced-MHD simulation shows footpoint shuffling producing many field-aligned current sheets via turbulence near open-closed boundaries, without nulls."}
+      - {claim: "Kf841c34c5d:C4", why: "Independent simulation with flux and current diagnostics showing wave-driven current accumulation at a null, a different driving route to thin currents."}
+    outweighed_claims:
+      - {claim: "Kdb254cb88b:C7", why: "Does not deny current-sheet formation; it questions dominance in heating and concedes both may contribute."}
+    would_change_if: "Simulations at much higher Lundquist number showing sheets do not thin under realistic driving, or high-resolution observations constraining small-scale field misalignment to below what current-sheet formation requires."
+    self_confidence: high
+    self_confidence_reason: "Multiple independent model lines agree and no claim disputes existence."
+  - sub_question: Q2
+    verdict: contested
+    context_split: ""
+    evidence_certainty: very_low
+    certainty_reasons: "The supporting simulation's heating rate matches a scaling law, not a measurement, and its driver and braids are unobserved (non-discriminating agreement with the absence of visible braids); the opposing observational argument is qualitative with sparse intensity data. Both sides are rated down for indirectness and alternatives; neither is tested independently."
+    decisive_claims:
+      - {claim: "Kda73f57b6b:C6", why: "Reduced-MHD AR loop model yields average heating 2.98e-3 erg/cm3/s matching the required scaling-law value, with braids small and misaligned by ~1.4 degrees, consistent with unresolved structure; supports sufficiency within the model."}
+      - {claim: "Kdb254cb88b:C7", why: "Observed smooth brightness along AR loops, footpoint-first brightening and continual network jets argue for footpoint reconnection as dominant; qualitative, but it is the only observational test of dominance and points the other way."}
+    outweighed_claims: []
+    would_change_if: "Detection of nanoflare-storm signatures (e.g. hot faint emission, bursty Doppler/nonthermal broadening distributed along loops) versus footpoint-concentrated heating in the same AR loops, or an energy budget of footpoint jets versus loop losses."
+    self_confidence: low
+    self_confidence_reason: "Both decisive claims are weak and partially compatible (C7 allows both to contribute), so the line between contested and insufficient_evidence was hard to draw."
+  - sub_question: Q3
+    verdict: refuted
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "A single line combining an observational constraint (threads co-aligned within a few degrees, few crossings in one soft X-ray image) and an energetic estimate (random granular diffusion gives heating 10-40x too small). Rated down for single-line reliance, one image, projection/resolution effects and dependence on an assumed diffusion constant."
+    decisive_claims:
+      - {claim: "Kda73f57b6b:C5", why: "Combines a direct image constraint against braiding on scales of a few arcsec with ~20 degree misalignment and a quantitative heating shortfall of 10-40x for the diffusion-driven variant."}
+    outweighed_claims: []
+    would_change_if: "High-resolution observations revealing braids on arcsec scales with large misalignment in AR loops, or a larger realistic footpoint diffusion constant raising the heating to required levels."
+    self_confidence: medium
+    self_confidence_reason: "The refutation is explicit but rests on one line and one image."
+overall_note: "Current-sheet formation by driven braiding is consistently shown in simulations of several coronal topologies; quasi-static large-scale braiding is disfavoured for AR loops, while whether dynamic small-scale braiding dominates AR heating remains unresolved."

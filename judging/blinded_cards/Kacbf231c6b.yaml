@@ -1,0 +1,157 @@
+blind_id: Kacbf231c6b
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@solar_wind
+    arrow: kinetic_instability
+    to: ion_cyclotron_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3b
+    region: near-Sun solar wind at 30.1 Rsun, 20-min left-hand proton-cyclotron wave storm
+    parameters: parallel anti-Sunward proton cyclotron waves; core T_perp/T_par ~2-3, beta_par,c ~0.1
+  quantitative: true
+  hedge: suggest
+  statement: Linear kinetic analysis using the measured proton velocity distribution predicts proton-cyclotron instabilities consistent in timing and frequency with the observed coherent wave storm, whereas a two-component bi-Maxwellian fit predicts stability for the first half.
+- id: C2
+  process:
+  - from: ion_cyclotron_wave@solar_wind
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3b
+    region: near-Sun solar wind, 30.1 Rsun
+    parameters: intervals where both models predict net damping (82% of coherent-wave intervals)
+  quantitative: true
+  hedge: suggest
+  statement: Simplified bi-Maxwellian distribution models may overestimate proton cyclotron damping (heating) and underestimate wave emission; the measured distribution gives weaker damping in 90% of damped intervals, median integrated heating-rate ratio 0.44.
+- id: C3
+  process:
+  - from: ion_cyclotron_wave@solar_wind
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3b
+    region: near-Sun solar wind
+    parameters: resonant velocities near v_par ~ v_perp ~ 0.75 v_A
+  quantitative: false
+  hedge: assert
+  statement: Resonant emission and damping depend on local velocity-space gradients rather than low-order moments; localized distribution features near resonant velocities can partly offset or overcome absorption elsewhere.
+evidence:
+- id: E1
+  kind: observation
+  statement: Coherent, quasi-parallel, nearly circular left-hand polarized waves near the proton cyclotron frequency (about 5-12 Hz spacecraft frame) persist through most of a 20-minute interval at 30.1 Rsun.
+  uncertainty: Coherence threshold |sigma| > 0.7; brief gaps around two times.
+- id: E2
+  kind: analysis
+  statement: Bi-Maxwellian core-beam model is stable for the first nine minutes (core anisotropy ~2, beta ~0.1) and unstable later with anisotropy ~3, growth rates 1e-3 to 1e-2 Hz; the measured-distribution model is unstable throughout.
+  uncertainty: Fits restricted to anisotropy ratios in [0.1, 10]; linear theory only.
+- id: E3
+  kind: analysis
+  statement: Only the anti-Sunward Alfven/proton-cyclotron solution matches observed frequency and left-hand polarization; fast modes have wrong polarization and growth rates 3-6% of the PCW; Sunward Alfven mode heavily damped.
+  uncertainty: Shown for three selected intervals.
+- id: E4
+  kind: analysis
+  statement: Of 342 distribution measurements, 189 have coherent left-hand power; 155 have net damping and 9 net emission in both models, 23 net emission only in the measured model. In damped cases 90% show weaker damping with the measured distribution; median Q ratio 0.44.
+  uncertainty: Other quadrants too few for robust statistics; no correlation found with relative goodness of fit.
+- id: E5
+  kind: analysis
+  statement: Quasilinear operator maps show the measured distribution has a patch of emission near v_par/v_A ~ v_perp/v_A ~ 0.75 that drives instability, absent in the bi-Maxwellian which absorbs over the resonant range.
+  uncertainty: Depends on spline interpolation (smoothing 0.05) and collar extrapolation; collar width said not to change results qualitatively.
+- id: E6
+  kind: analysis
+  statement: Spline model of the measured distribution fits consistently better (log chi-square) than one- or two-component bi-Maxwellian fits.
+  uncertainty: Field-of-view factor > 0.75 for nearly all intervals; single-count points masked.
+premises:
+- id: P1
+  statement: Resonant cyclotron heating has been observed in selected near-Sun intervals and inferred to supply enough energy to explain the radial temperature profile being shallower than adiabatic.
+  source: external
+- id: P2
+  statement: Non-Maxwellian features (temperature anisotropy, secondary populations) are signatures of dissipation and free-energy sources for micro-instabilities.
+  source: external
+- id: P3
+  statement: Cyclotron heating-rate calculations usually assume bi-Maxwellian distributions, inconsistent with observed distributions, and wave-particle interactions deform the distribution affecting damping.
+  source: external
+- id: P4
+  statement: Quasilinear cyclotron resonance scatters particles along semicircles centred on the wave phase velocity; scattering to higher energy drains the wave.
+  source: general
+assumptions:
+- id: A1
+  statement: Linear Vlasov-Maxwell theory with gyrotropic proton distributions; helium and electrons not represented by measured distributions.
+- id: A2
+  statement: Proton density from quasi-thermal-noise electron density minus twice alpha density, to set Alfven speed.
+- id: A3
+  statement: Distribution extended beyond measured points with a bi-Maxwellian collar and smoothed with thin-plate spline.
+- id: A4
+  statement: Net energy transfer estimated by integrating coherent left-hand power spectrum times model growth/damping rate, with first-order resonance n=1.
+reasoning:
+- from:
+  - P2
+  - E1
+  - E2
+  - E3
+  - E5
+  - A1
+  to: C1
+  note: Measured-distribution instability matches timing and frequency of observed left-hand waves better than bi-Maxwellian; mode identification rules out other parallel modes.
+- from:
+  - P1
+  - P3
+  - E4
+  - A4
+  to: C2
+  note: Integrated energy transfer weaker damping with measured distributions implies bi-Maxwellian heating estimates are too high.
+- from:
+  - P4
+  - E5
+  to: C3
+  note: Quasilinear operator localizes emission/absorption to gradient features near resonant velocities.
+predictions:
+- id: F1
+  statement: Moment-based (bi-Maxwellian) stability estimates may miss growing solutions or overestimate cyclotron damping when measured distributions have significant non-Maxwellian structure.
+  discriminates:
+  - ion_cyclotron_resonance
+  - kinetic_instability
+  observable: Growth/damping rates from measured vs fitted proton distributions compared with coherent wave occurrence
+diagnostics:
+- id: D1
+  quantity: Proton core temperature anisotropy T_perp/T_par and parallel beta
+  result: anisotropy ~2 then ~3, beta_par,c ~0.1
+  discriminates:
+  - kinetic_instability
+- id: D2
+  quantity: Magnetic polarization, ellipticity and wave-normal angle of coherent waves
+  result: quasi-parallel, nearly circular left-handed
+  discriminates:
+  - ion_cyclotron_resonance
+- id: D3
+  quantity: Integrated energy transfer rate Q_p (measured vs bi-Maxwellian)
+  result: median ratio 0.44 in damped intervals
+  discriminates:
+  - ion_cyclotron_resonance
+limitations:
+- by: author
+  statement: Only a 20-minute interval with 342 distributions; quadrants with net emission too sparse for statistics.
+- by: author
+  statement: Helium distributions, other wave modes (oblique, right-handed fast modes, hammerhead beams), and processes like helicity barrier not included.
+- by: author
+  statement: Partial SPAN-I proton density moments vary strongly, requiring alternate density for Alfven speed.
+- by: extractor
+  statement: Linear theory only; no absolute heating rate compared to the required solar wind heating at this distance.
+missing: []
+overflow: []

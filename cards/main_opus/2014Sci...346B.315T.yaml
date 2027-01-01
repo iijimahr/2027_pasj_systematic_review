@@ -1,0 +1,456 @@
+schema_version: '0.2'
+card_id: 2014Sci...346B.315T
+variant: heavy
+paper_type:
+- observation
+- simulation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: active region, footpoints of hot (>4 MK) dynamic coronal loops
+    parameters: impulsive events, total energy <~1e25 erg, duration <~30 s
+  quantitative: true
+  hedge: suggest
+  statement: Non-thermal electrons are accelerated even in very small impulsive coronal heating events (nanoflares, <~1e25 erg), not only in larger flares.
+  loc:
+    sec: S3 Discussion
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 76d7804d25d3b500015f2c99038878085bb9ccc79411b553bc370803f4d7cf7d
+- id: C2
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: moss at footpoints of hot active-region loops
+    parameters: Ec ~10 keV, ET <~1e25 erg, low-density initial loop
+  quantitative: true
+  hedge: assert
+  statement: Electron beams deposit a significant fraction of their energy directly in the chromosphere and lower transition region; the resulting pressure pulse drives upflows seen as Si IV blueshifts.
+  loc:
+    sec: Main text
+    fig: '4'
+    eq: ''
+    page: ''
+  quote_sha256: 3de7f110497afb3ad7c879e988e6bddf36027276a396732a6702bc82f6f0570b
+- id: C3
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: footpoint brightenings with Si IV blueshifts
+    parameters: impulsive heating 10-30 s
+  quantitative: true
+  hedge: assert
+  statement: Heating deposited in the corona and conducted down cannot produce the observed blueshifted Si IV brightenings, since conduction pushes the transition region down and gives only redshifts initially.
+  loc:
+    sec: Main text
+    fig: 4D
+    eq: ''
+    page: ''
+  quote_sha256: 933c37a0a30364cf891961eaa46c2b21d598f406cd6f7bd5754712159aa9f51b
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: footpoint brightenings
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Downward Alfven-wave transport of energy from corona to chromosphere is incompatible with the observations because it would deposit energy too deep, in the temperature minimum region.
+  loc:
+    sec: S3 Discussion
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 0f795d184547a8f26f1d7c87d551c7646127ad987d613b021a5d8dbff93e24e6
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: footpoint brightenings
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: 'Chromospheric reconnection is disfavoured as the source of the brightenings: it would need to occur consistently at one specific height and would not explain the correlation with overlying coronal loop heating.'
+  loc:
+    sec: S3 Discussion
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 36190e6d59a3159cfe5234e2365571b16f20f2dbee474153d2d8737cf52f8020
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: hotter active-region loops
+    parameters: impulsive (nanoflare) heating
+  quantitative: false
+  hedge: suggest
+  statement: At least the hotter active-region loops are likely heated impulsively, i.e. by nanoflare-like events.
+  loc:
+    sec: S3 Discussion
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 5ba36feb12de7c86994668763513cf1b392c36200aa94b99afdc8a78a0ebab56
+- id: C7
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: few brightenings with redshift or no shift
+    parameters: low Ec (<~5 keV)
+  quantitative: false
+  hedge: possible
+  statement: Direct coronal heating with conduction to lower layers possibly coexists with beam heating; redshifted or unshifted brightenings may come from conduction or soft beams.
+  loc:
+    sec: S3 Discussion
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 3ca2e33d3804e210ad423006bde4e869fbb726baaa5ad921f01d0a178dca650c
+evidence:
+- id: E1
+  kind: observation
+  statement: UV spectrograph/imager and EUV imager observe footpoint (moss) brightenings in chromospheric and TR lines lasting 20-60 s on scales <~500 km, with intensity variations over more than two orders of magnitude (especially Si IV); overlying loops brighten minutes later.
+  uncertainty: Spectra only for a few brightenings at the slit position; spatial extent near instrument resolution.
+  loc:
+    sec: Main text
+    fig: 2, 3, S1, S2
+    eq: ''
+    page: ''
+  quote_sha256: d414dac3cb8f02acf5e1a6c84ebd3bdb19eb04046b6203e79131f11286e01271
+- id: E2
+  kind: observation
+  statement: Si IV spectra show many brightenings with modest upflows (blueshifts) of ~15 km/s; a few show redshifts or no shift.
+  uncertainty: Wavelength scale corrected with neutral O I line (<1 km/s intrinsic); small sample.
+  loc:
+    sec: Main text; S1.1
+    fig: 3, S3
+    eq: ''
+    page: ''
+  quote_sha256: 796e9cd8ecfcc2e1455846c6360bc8f075e41b7db4c175f1cc681ef1316aa5a6
+- id: E3
+  kind: simulation
+  statement: '1D radiation-hydrodynamic loop models with 10-30 s heating of 1e24-1e25 erg: beam models give Si IV blueshifts with observed-like velocities; conduction-only models give only redshifts in the impulsive phase. Brightening duration tracks heating duration.'
+  uncertainty: 1D model; parameter study over Ec 5-20 keV, two heating durations.
+  loc:
+    sec: Main text; S2
+    fig: '4'
+    eq: ''
+    page: ''
+  quote_sha256: a167100a8571ab4e073170ffb50844638c1df81add9018f1ee0cf8f4aa405448
+- id: E4
+  kind: simulation
+  statement: 'TR emission is extremely sensitive to beam parameters: Si IV drops by over an order of magnitude when Ec rises from 10 to 12 keV, while Mg II k barely depends on Ec or ET. Hard beams (15-20 keV) deposit in low chromosphere; soft (<10 keV) mostly in corona.'
+  uncertainty: For low-density initial loop, delta = 5.
+  loc:
+    sec: S2.1
+    fig: 4, S4
+    eq: ''
+    page: ''
+  quote_sha256: ce6c521de5721b34adb0e70404eeb77065e854d720e5118387d1739c15cf603c
+- id: E5
+  kind: simulation
+  statement: For hot dense initial loops (5 MK, 1e9 cm^-3), conduction cases give TR emission decrease or long (>100 s) timescales; beams need Ec >~12 keV and ET >~2e25 erg to match.
+  uncertainty: As stated.
+  loc:
+    sec: S2.2
+    fig: S5
+    eq: ''
+    page: ''
+  quote_sha256: 86b152dfcb2de096090a7f5ffd38344d7950653b0a460f85db175c320071c780
+- id: E6
+  kind: observation
+  statement: EUV images ~15 min before the brightenings show weaker moss emission at brightening sites than the brightest moss, indicating not the highest-pressure loops.
+  uncertainty: Qualitative inference on initial conditions.
+  loc:
+    sec: S2.3
+    fig: S6
+    eq: ''
+    page: ''
+  quote_sha256: 05b353ca92fc411b795b6cb48271e0c9a2430ce032b75a6b8cf04ea1ed8d90a6
+- id: E7
+  kind: analysis
+  statement: 'Comparison of observations and models constrains the heating: timescales <~30 s, total energy <~1e25 erg per event, and low-energy cutoff Ec ~10 keV.'
+  uncertainty: Ec depends on assumed spectral index and sharp-cutoff power law.
+  loc:
+    sec: Main text
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: a5332b23d6770dbd0d26b2b5e79b5a0814bcaeeded35d724b162d54e14a795dc
+- id: E8
+  kind: analysis
+  statement: Bremsstrahlung computed from the simulations is ~1-2 orders of magnitude below hard X-ray detectability (~1 count in 10 s over all detectors).
+  uncertainty: Background 5-10 counts/s/detector.
+  loc:
+    sec: S3 Discussion
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 9435879a8e40e16cdec70861abc04ba0fa605dc46b11cc300dd577cef468898f
+premises:
+- id: P1
+  statement: In the nanoflare picture, random photospheric motions braid or shear field lines, leading to reconnection and impulsive coronal heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: Main text
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 38c30c824aad84d70a2285426fca83c3fa120a1a2d423c115b6dbc1d186d71cb
+- id: P2
+  statement: Flare mechanisms appear similar from micro- to X-class flares; microflares show non-thermal particles in hard X-rays, but nanoflare-sized events are below hard X-ray sensitivity.
+  source: external
+  card_ref: null
+  loc:
+    sec: Main text
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 4fb87f34ed395f623fcfcfa5f8f2bc1cd3878499be15a349bc13969d1f76491e
+- id: P3
+  statement: Transition-region emission is highly responsive to heating, while the conductive corona washes out heating signatures.
+  source: external
+  card_ref: null
+  loc:
+    sec: Main text
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 41a02010ecd8e32b2951fd3c14c2ea56ac304931c1cf641bdc4af0c3ddcc42ba
+- id: P4
+  statement: Non-thermal electrons lose most of their energy through collisions in dense chromospheric and TR plasma (thick-target model).
+  source: external
+  card_ref: null
+  loc:
+    sec: Main text
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 741de9ffe4fa1d976563beeecd539c7604ba836ca7dc822ff5129e15653e8367
+- id: P5
+  statement: Previous high-resolution EUV imaging of moss showed rapid (10-30 s) variability consistent with nanoflare heating, but without spectral information.
+  source: external
+  card_ref: null
+  loc:
+    sec: Main text; S3
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 884047f4dd60184adcd49147de1d8a84d10033cedce48b941797768b7a62cbb9
+- id: P6
+  statement: Alfven waves carrying energy from corona to chromosphere deposit most energy deep, near the temperature minimum.
+  source: external
+  card_ref: null
+  loc:
+    sec: S3 Discussion
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: b081701d0f7a4cdbe859981acdf26a15c2feb68120774cd450bfde9a10c2a19c
+- id: P7
+  statement: Microflare-accelerated electrons have power-law spectra; the low-energy cutoff typically has only an upper limit (~20 keV) from hard X-rays.
+  source: external
+  card_ref: null
+  loc:
+    sec: S1.2
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 1753b188c22f1df4b47ac6403e323e2c839bf7235bec4704f825494bd4d6b39f
+assumptions:
+- id: A1
+  statement: 1D loop of half-length 1e10 cm and cross-section 5e14 cm^2, initially low density (log ne ~7.5) and ~1 MK, estimated from observations.
+  loc:
+    sec: Main text; S1.1
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 0a0b480692493cfc888b09c73410b72be5ec30ae71404925e4754725e8638a1f
+- id: A2
+  statement: Nanoflare electrons follow a power law with spectral index 5 and a sharp low-energy cutoff, by extension from microflares.
+  loc:
+    sec: S1.2; S3
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: d3bafb1e583501c172b067baa0125b0db53ffdca3f45c34346b46b0e06c0ee38
+- id: A3
+  statement: Electron transport is time-independent (Fokker-Planck equilibrium) because transport is much faster than heating duration; beams injected at loop top.
+  loc:
+    sec: S1.2
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 1b6f52bb66e998bbd1660e3f9e2c2d35a4d6178573d526591277dc6a247bdbe6
+- id: A4
+  statement: Optically thin emission synthesized assuming coronal abundances and ionization equilibrium.
+  loc:
+    sec: S1.2
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 7700e8e639ea94aa0d1500920ecddb0ca22a4c8cef65eece89d1d07258cd0aa5
+- id: A5
+  statement: Heating pulses of 10 or 30 s with total energy 1e24-1e25 erg (up to 5e25 erg).
+  loc:
+    sec: S2
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 0da27de02e2d8d3799ed1822ac78d4666121081e34ace2fbdf3999cfec347a6e
+reasoning:
+- from:
+  - E2
+  - E3
+  - P4
+  to: C2
+  note: Observed blueshifts match beam models, where chromospheric deposition creates a pressure pulse driving upflows.
+- from:
+  - E2
+  - E3
+  - E5
+  to: C3
+  note: Conduction models give only redshifts and too-long timescales, contradicting blueshifted short brightenings.
+- from:
+  - P6
+  - E2
+  to: C4
+  note: Deposition depth of downward Alfven waves is too deep to produce TR emission increases.
+- from:
+  - E1
+  - E4
+  to: C5
+  note: Strong Si IV brightenings across the region and correlation with coronal loop heating are naturally explained by beams at thick-target depth; chromospheric reconnection would need fine-tuned height.
+- from:
+  - E7
+  - E8
+  - P2
+  - A2
+  to: C1
+  note: Beams with Ec ~10 keV and <~1e25 erg reproduce data, implying particle acceleration in nanoflare-size events below hard X-ray sensitivity.
+- from:
+  - E1
+  - P5
+  to: C6
+  note: Short-lived footpoint variability tied to hot loop heating indicates impulsive heating.
+- from:
+  - E2
+  - E5
+  to: C7
+  note: Redshifted/unshifted brightenings fit either conduction or soft beams.
+predictions:
+- id: F1
+  statement: Systematic combined UV spectroscopy, EUV imaging and modelling will determine the prevalence of beam heating in active regions.
+  discriminates:
+  - beam_heating
+  - thermal_conduction
+  observable: Si IV Doppler shifts and brightening statistics at loop footpoints
+- id: F2
+  statement: Blueshifted Si IV during impulsive footpoint brightenings indicates beam deposition; redshift-only indicates conduction (or soft beams).
+  discriminates:
+  - beam_heating
+  - thermal_conduction
+  observable: Si IV Doppler shift in initial impulsive phase
+- id: F3
+  statement: TR emission can constrain the low-energy cutoff Ec of nanoflare electron distributions, complementary to hard X-rays.
+  discriminates:
+  - particle_acceleration
+  observable: relative Si IV vs Mg II brightening intensities
+diagnostics:
+- id: D1
+  quantity: Si IV Doppler shift
+  result: Blueshifts ~15 km/s in many brightenings; beam models give blueshifts, conduction models redshifts
+  discriminates:
+  - beam_heating
+  - thermal_conduction
+  loc:
+    sec: Main text
+    fig: 3, 4
+    eq: ''
+    page: ''
+  quote_sha256: 5c0c9ca9c10a624d6e6d9bbc26c3929fce40b301d2b1a4b401915e70381834bc
+- id: D2
+  quantity: TR/chromospheric brightening duration
+  result: Tracks heating duration for short events (20-60 s observed)
+  discriminates: []
+  loc:
+    sec: Main text
+    fig: '4'
+    eq: ''
+    page: ''
+  quote_sha256: 0effa5821259c81ea65b288d0be602258625bec70bdd6912fab1416eaea16f55
+- id: D3
+  quantity: Si IV vs Mg II k intensity (layer decoupling)
+  result: Beam heating partially decouples chromospheric and TR heating; conduction couples them tightly; Si IV strongly sensitive to Ec
+  discriminates:
+  - beam_heating
+  - thermal_conduction
+  loc:
+    sec: Main text; S2.1
+    fig: 4, S4
+    eq: ''
+    page: ''
+  quote_sha256: 7b1d3bedc2da32e47be324bf42bb4821f096f9f0d85ffb6daba0d5780fa08776
+limitations:
+- by: author
+  statement: Quantitative beam parameters (Ec) depend on the assumed spectral index and sharp-cutoff power-law form; kappa or quasi-thermal distributions are possible.
+- by: author
+  statement: The importance of non-thermal electrons for heating the coronal plasma is not directly determined; coronal forward modelling is hampered by unknown number of loops along the line of sight.
+- by: author
+  statement: Spectra were obtained only for a few brightenings at the slit; slit-jaw images include contributions other than the target lines.
+- by: extractor
+  statement: 1D hydrodynamic models without self-consistent acceleration; beam injection is prescribed at loop top; small number of events from one active region over ~14 min.
+missing: []
+overflow: []

@@ -1,0 +1,310 @@
+blind_id: Kad59a1b9a7
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@photosphere
+  - from: kink_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: open-field network flux tube (polar coronal hole, fast wind)
+    parameters: MBP jump amplitude sigma_j ~3 km/s; periods 3 s to 3 d
+  quantitative: true
+  hedge: assert
+  statement: Transverse photospheric bright-point motions (random walk plus rapid jumps) drive kink waves that become volume-filling Alfven waves above the merging height; with a jump amplitude of about 3 km/s the coronal wave amplitudes match off-limb nonthermal line widths.
+- id: C2
+  process:
+  - from: alfven_wave@transition_region
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere and transition region
+    parameters: baseline sigma_j = 3 km/s
+  quantitative: true
+  hedge: assert
+  statement: 'Alfven waves are strongly reflected at the transition region: about 95% of the kink-mode energy below it is trapped and only about 5% is transmitted.'
+- id: C3
+  process:
+  - from: kink_wave@photosphere
+    arrow: upward_propagation
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: below merging height (~0.6 Mm)
+    parameters: periods > ~12 min evanescent
+  quantitative: true
+  hedge: assert
+  statement: Photospheric power peaks at 1-30 min periods, but kink waves longer than about 12 min are evanescent below the merging height, so above it the spectrum is dominated by 1-6 min periods.
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: corona and fast solar wind
+    parameters: wave periods ~1 min and longer
+  quantitative: true
+  hedge: suggest
+  statement: Linear viscous damping lengths of Alfven waves are always much longer than the local height in the corona and fast wind, so viscosity cannot significantly damp waves near the spectral peak; it may matter only for periods well below 1 min.
+- id: C5
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: extended corona (r ~2-3 Rsun) to interplanetary space (>0.3 AU)
+    parameters: outer-scale normalization Lambda = 0.35 (L_perp ~1100 km at merging height)
+  quantitative: true
+  hedge: suggest
+  statement: A phenomenological reflection-driven turbulent damping with a single outer-scale normalization gives both the in situ wave damping beyond 0.3 AU and the empirically required heating rate in the extended corona.
+- id: C6
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: extended corona
+    parameters: Lambda = 0.35
+  quantitative: true
+  hedge: suggest
+  statement: An isotropic Kolmogorov heating rate exceeds the reflection-limited anisotropic turbulent heating rate by up to a factor of 30 in the extended corona, so inward/outward imbalance from non-WKB reflection is an important ingredient of Alfven wave heating models.
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: photosphere to solar wind
+    parameters: undamped and Lambda = 0.35
+  quantitative: true
+  hedge: suggest
+  statement: Non-WKB effects on wave pressure acceleration are probably unimportant where the wind is accelerated because coronal reflection is weak, but give order-of-magnitude (up to 100x) differences at and below the transition region; damping changes the total wave pressure.
+- id: C8
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: chromosphere and transition region (below ~0.01-0.1 Rsun)
+    parameters: Lambda between 0.06 and 1
+  quantitative: true
+  hedge: suggest
+  statement: Reflection-driven RMHD turbulent damping is not expected to be strong in the chromosphere and transition region, since the cascade time exceeds the reflection time there; the cascade becomes efficient only above about 0.1-1 Rsun.
+evidence:
+- id: E1
+  kind: analysis
+  statement: 'Photospheric transverse velocity spectrum built from bright-point tracking: random-walk Lorentzian autocorrelation (sigma_w ~0.8 km^2/s^2, tau_w ~60 s) plus Gaussian jumps (interval 360 s, duration 20 s); rms velocity ~2.5 km/s even for 6 km/s jumps.'
+  uncertainty: jump amplitude sigma_j poorly known (upper limit ~5 km/s); it is the only true free parameter; observations limited in time resolution
+- id: E2
+  kind: simulation
+  statement: Linear non-WKB transport solved from photosphere to 4 AU for periods 3 s to 3 days; frequency-integrated velocity amplitudes compared with on-disk and off-limb line widths, scintillation and in situ data; sigma_j = 3 km/s best matches off-limb widths, while in situ amplitudes lie well below all undamped models.
+  uncertainty: undamped linear model; magnetic amplitude exceeds background field above ~19 Rsun
+- id: E3
+  kind: simulation
+  statement: 'Net wave energy flux: outward flux exceeds net flux by ~20 below the transition region; photospheric flux in bright points 1e8-1e9 erg cm^-2 s^-1 for sigma_j 0-6 km/s; granule-averaged flux 2.7e7 erg cm^-2 s^-1.'
+  uncertainty: fit to computed fluxes with <0.1% error
+- id: E4
+  kind: simulation
+  statement: Period-averaged reflection coefficient from 2 Rsun to 1 AU is 1e-4 to 1e-3; periods above about 1 day reflect strongly in interplanetary space; critical period about 30 hours.
+  uncertainty: not stated
+- id: E5
+  kind: analysis
+  statement: Viscous damping lengths for 1-min waves (collisional and two collisionless prescriptions) exceed the local height everywhere above the photosphere, by orders of magnitude in the far wind.
+  uncertainty: phenomenological collisionless viscosity; choice of m prescription argued
+- id: E6
+  kind: simulation
+  statement: 'Damped solutions for Lambda = 0.1, 0.35, 1: Lambda = 0.35 best matches in situ amplitudes and outward Elsasser energy; damped deltaB/B0 exceeds 1 only above 135 Rsun and stays below 1.7.'
+  uncertainty: no back-reaction on inward amplitude; inward Elsasser amplitude still disagrees with in situ
+- id: E7
+  kind: simulation
+  statement: 'Turbulent heating per unit mass at 2 Rsun: maximum ~3.9e11 erg/s/g at Lambda_crit ~0.07, versus empirical ~1.2e11 erg/s/g; at 2-3 Rsun the empirical rate agrees best with Lambda = 0.35.'
+  uncertainty: heating below 0.1 Rsun only estimated from undamped amplitudes; alpha set to 1
+- id: E8
+  kind: simulation
+  statement: Timescale comparison shows reflection time exceeds nonlinear cascade time only above 0.1-1 Rsun; damping applied only above 0.1 Rsun.
+  uncertainty: outer-scale normalization range Lambda 0.06-1
+premises:
+- id: P1
+  statement: Solar wind fluctuations measured in situ are strongly Alfvenic; the incompressible Alfven mode has long been believed dominant in open regions.
+  source: external
+- id: P2
+  statement: Counter-propagating Alfven waves are a necessary prerequisite for the nonlinear cascade; a phenomenological damping term depends on both Elsasser amplitudes and an outer scale.
+  source: external
+- id: P3
+  statement: Strong turbulent damping requires the nonlinear outer-scale cascade time to be shorter than the reflection time.
+  source: external
+- id: P4
+  statement: An empirical fast-wind heating rate constrained by many remote and in situ measurements is about 1.2e11 erg/s/g at 2 Rsun.
+  source: external
+- id: P5
+  statement: Bright-point random-walk autocorrelations are well fit by Lorentzians, and jumps occur with intervals and durations consistent with earlier tracking.
+  source: external
+- id: P6
+  statement: Compressive longitudinal modes steepen into shocks and damp within a few scale heights, while incompressible kink modes propagate into the corona relatively undamped.
+  source: external
+assumptions:
+- id: A1
+  statement: All compressible fluctuations (acoustic, fast, slow) are ignored to assess the incompressible Alfven mode alone.
+- id: A2
+  statement: Waves are linear and the back-reaction on the mean atmosphere and wind is not modeled.
+- id: A3
+  statement: All kink-mode energy is transformed into volume-filling Alfven waves above a flux-tube merging height of about 0.6 Mm.
+- id: A4
+  statement: 'Empirical background: 2D magnetostatic network element to 12 Mm, then a polar coronal hole field, density and outflow at solar minimum to 4 AU.'
+- id: A5
+  statement: Turbulent outer scale scales with flux-tube width (B0^-1/2); damping applied only above 0.1 Rsun assuming dominant outward waves and no frequency transport.
+- id: A6
+  statement: Random-walk and jump phases of bright-point motion are statistically independent and their spectra add.
+reasoning:
+- from:
+  - P5
+  - E1
+  - A3
+  - A4
+  - E2
+  to: C1
+  note: Observed bright-point spectrum fed through the non-WKB model reproduces off-limb nonthermal widths for sigma_j ~3 km/s.
+- from:
+  - E3
+  - A4
+  to: C2
+  note: Computed net vs outward flux below the transition region yields ~5% transmission.
+- from:
+  - E1
+  - A3
+  to: C3
+  note: Thin-tube kink-mode cutoff filters long periods below merging height.
+- from:
+  - E5
+  to: C4
+  note: Damping lengths >> height imply negligible viscous damping.
+- from:
+  - P2
+  - P4
+  - E2
+  - E6
+  - E7
+  - A5
+  to: C5
+  note: One outer-scale choice fits both in situ damping and empirical coronal heating.
+- from:
+  - E4
+  - E7
+  to: C6
+  note: Weak coronal reflection gives imbalance; isotropic Kolmogorov assumes maximal mixing and overestimates heating.
+- from:
+  - P3
+  - E8
+  to: C8
+  note: Timescale hierarchy not met low down.
+- from:
+  - E4
+  - A2
+  to: C7
+  note: Weak reflection above TR makes WKB wave pressure adequate where wind accelerates.
+predictions:
+- id: F1
+  statement: If in situ hour-scale spectra are a fossil of solar fluctuations from many uncorrelated flux bundles, a spacecraft corotating with the Sun should measure a significantly different fluctuation spectrum.
+  discriminates:
+  - upward_propagation
+  observable: fluctuation power spectrum measured by a corotating spacecraft vs a stationary one
+- id: F2
+  statement: Preferential ion heating and acceleration and departures from isotropic Maxwellians are key discriminators between competing models of how turbulent heating is apportioned among species.
+  discriminates:
+  - turbulent_dissipation
+  - ion_cyclotron_resonance
+  - landau_damping
+  observable: ion temperatures, anisotropies, differential flows
+diagnostics:
+- id: D1
+  quantity: nonthermal line width (off-limb)
+  result: modeled transverse amplitude matches off-limb widths for sigma_j ~3 km/s
+  discriminates:
+  - upward_propagation
+  - turbulent_dissipation
+- id: D2
+  quantity: in situ Elsasser amplitudes (outward and inward)
+  result: undamped outward amplitude too large; damped Lambda=0.35 agrees; inward amplitude still underpredicted
+  discriminates:
+  - turbulent_dissipation
+  - wave_reflection
+- id: D3
+  quantity: magnetic fluctuation amplitude in velocity units vs on-disk nonthermal widths
+  result: closely matches transition-region on-disk widths, possibly coincidental, maybe informative about transverse-longitudinal mode coupling
+  discriminates:
+  - mode_conversion
+limitations:
+- by: author
+  statement: Compressible waves and shocks are ignored; they could heat and feed new Alfvenic fluctuations.
+- by: author
+  statement: Linear model without back-reaction; turbulent damping is phenomenological, frequency-integrated, outward-dominated and without back-reaction on inward waves.
+- by: author
+  statement: Cylindrically symmetric magnetostatic network model is highly idealized; a 3D model would differ.
+- by: author
+  statement: Photospheric boundary condition limited by time resolution and poorly known jump statistics.
+- by: author
+  statement: Apportioning heating among electrons, protons and heavy ions is unresolved.
+- by: author
+  statement: Only a polar coronal hole at solar minimum (fast wind) is modeled.
+- by: extractor
+  statement: Outer-scale normalization Lambda is tuned to in situ data; agreement with coronal heating is the independent check.
+missing:
+- field: new observations
+  reason: not_stated
+overflow: []

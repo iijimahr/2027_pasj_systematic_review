@@ -1,0 +1,309 @@
+schema_version: '0.2'
+card_id: 2009ApJ...706L..12G
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: solar chromosphere, especially upper half (h > 1000 km)
+    parameters: partially ionized, finite ion magnetization, Coulomb collisions included
+  quantitative: true
+  hedge: assert
+  statement: Including Coulomb (electron-ion) collisions, the instability driven by ion-electron relative drift can develop even when ion magnetization exceeds unity, because Coulomb collisions reduce the stabilizing Hall response more than the Pedersen response.
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: 8-9
+    page: 8-9
+  quote_sha256: cdece77f081dd678c7af72e4c39e015a69ae49a24c385d3b09a7eacfb87af840
+- id: C2
+  process:
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: kinetic_instability
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: inter-network chromosphere
+    parameters: global / quasi-steady heating; threshold drift ~2 km/s, B 30-60 G
+  quantitative: true
+  hedge: assert
+  statement: The instability cannot be responsible for quasi-steady chromospheric heating at global scales, since the required current densities greatly exceed observed currents.
+  loc:
+    sec: Abstract; 3
+    fig: '2'
+    eq: ''
+    page: 2, 9, 11
+  quote_sha256: 89c8c263d37d571975f11a8aba27d5a91545cdfb16f24de8016084cc2dd081d0
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: lower chromosphere (~850 km)
+    parameters: currents at threshold, U0cr ~2 km/s
+  quantitative: true
+  hedge: assert
+  statement: If above-threshold currents exist at small scales, the associated ion-neutral frictional dissipation (~40 erg/cm^3/s, equivalent flux ~4e8 erg/cm^2/s) would exceed radiative losses by an order of magnitude and dominate over instability heating.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 10-11
+    page: 9-10
+  quote_sha256: b8f8aa635597eea430d6e8e251cd5e630aea6826c98f966e6157006083bfe8c3
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere with strong cross-field currents
+    parameters: wavelengths 0.1-3 m; growth rate ~2e3 /s at 1000 km
+  quantitative: true
+  hedge: suggest
+  statement: With strong cross-field currents the instability can sporadically produce 0.1-3 m density irregularities, which could scintillate decimetric radio waves and serve as a diagnostic of such currents.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '7'
+    page: '10'
+  quote_sha256: d1016056c60f24d1656b2d6392edc7a454faab0228aec31e1966e2e4c521e27e
+evidence:
+- id: E1
+  kind: theory
+  statement: Linear dispersion relation for electrostatic perturbations perpendicular to B including finite ion magnetization and Coulomb collisions; growth rate with destabilizing Pedersen and stabilizing Hall terms.
+  uncertainty: Terms of order ~2.6e-3 neglected; low-frequency long-wavelength limit.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 7-9
+    page: '7'
+  quote_sha256: ff4c5f7c5f4807e22877416e783dd8a3139abbae27194dc0754de0e21752dd4e
+- id: E2
+  kind: analysis
+  statement: Using a semi-empirical chromospheric model, the ratio of Coulomb to electron-neutral collision frequency exceeds 1 above about 1000 km.
+  uncertainty: Single semi-empirical model.
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: '8'
+  quote_sha256: 53836f5bf1316c5dac824d71ab800b3ea5caa38a4365c4530a29e8d64a10e51b
+- id: E3
+  kind: analysis
+  statement: Threshold relative velocity vs height computed for B = 30 and 60 G, for protons and heavy ions, with and without Coulomb collisions; lower chromosphere threshold ~2 km/s corresponds to current density ~2.4e6 statA/cm^2.
+  uncertainty: Not stated.
+  loc:
+    sec: '3'
+    fig: '2'
+    eq: ''
+    page: '9'
+  quote_sha256: 1b51ac01c85907613108eb69f3a5e2ab0c9059cdfb5a9df19b5cf7c259981592
+- id: E4
+  kind: analysis
+  statement: Frictional dissipation at threshold at ~850 km is ~40 erg/cm^3/s, i.e. flux ~4e8 erg/cm^2/s over a ~100 km layer, at least ten times the chromospheric radiative loss requirement.
+  uncertainty: Order-of-magnitude estimate with characteristic layer width assumed.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '11'
+    page: '10'
+  quote_sha256: 5a07de3a4268802b517612c2f2ead78c6fcee28cb1de8c8b5816959e04b137e1
+- id: E5
+  kind: theory
+  statement: 'Preliminary full dispersion analysis: strongest growth at wavelengths 0.1-3 m varying with height; at 1000 km maximum growth ~2e3 /s at ~16 cm.'
+  uncertainty: Described as preliminary.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '7'
+    page: '10'
+  quote_sha256: 4df626617bcc689348578c034605f7bc8cb69635584e429dbe0030e2e5f97239
+premises:
+- id: P1
+  statement: Without Coulomb collisions, the instability is stable for any neutral flow velocity when ion magnetization exceeds unity (Hall current perturbations weaken it).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: f00524f10b92e8356ccf8758e162b64e2b3dfd75521c6dbb57e59d970c476601
+- id: P2
+  statement: Earlier work suggested the instability, driven by convective motions / neutral flows, could heat the chromosphere and be present in its upper half.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: c5a64c14c8b39a8ae37223764c73f63b677cf85647a9093912ace9b804151d8b
+- id: P3
+  statement: Observed chromospheric currents at scales of ~100 km and above are ~5e4 statA/cm^2.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 0fea17a2dba8997dc94e1d90d054e982739a32d712f36a514e49ef0143816ee3
+- id: P4
+  statement: Chromospheric ionization degree is relatively high (1e-2 to 1e-4), so Coulomb collisions cannot be ignored, unlike in the ionospheric E-layer.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: 848f0e4ab21e38b52444858dde1b247c1ac9ded0e42aa94394bf1a39fa3d68a8
+- id: P5
+  statement: Frictional dissipation rate in partially ionized plasma from electron-ion, electron-neutral and ion-neutral friction.
+  source: general
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '10'
+    page: '9'
+  quote_sha256: 32a7ab97d9c6332aaa307950ef1fe9f377c434e24d4dbf360ab2558230927192
+- id: P6
+  statement: Measured acoustic flux generally fails to heat the whole chromosphere; transient brightenings are insufficient; resistive current dissipation contributes but does not dominate in a sunspot chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 3-4
+  quote_sha256: 0c2b59bb00cef8d612d909623953b3fc86f2f4decbeb59e72d3d97276751df37
+assumptions:
+- id: A1
+  statement: Weakly ionized plasma of electrons, one singly charged ion species and neutral hydrogen; uniform B; neutral background flow perpendicular to B.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 1-2
+    page: 5-6
+  quote_sha256: f076dc60fbb0bfc5f09f98b73718cab679801593f0767b2cea44b45990b9c518
+- id: A2
+  statement: Linear electrostatic perturbations, quasi-neutrality, massless electrons.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 3a90876467dc28525b421d1848e4f2521ff6ba88db865d121184286dd71e651f
+- id: A3
+  statement: Chromospheric parameters taken from one semi-empirical model; B = 30 and 60 G.
+  loc:
+    sec: '3'
+    fig: 1, 2
+    eq: ''
+    page: 8-9
+  quote_sha256: 839edd1cd9f4a3479d09f632886f0342d8068730715fd7bbfc5fec060e45a7c8
+- id: A4
+  statement: Unstable layer characteristic width ~100 km used to convert volumetric heating to flux.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: dcf43b2f7b913e4d4fcfeced423b062878af1df122b31c9feb2250803fa27b43
+reasoning:
+- from:
+  - P1
+  - P4
+  - A1
+  - A2
+  - E1
+  - E2
+  to: C1
+  note: Adding Coulomb collisions modifies Hall vs Pedersen responses, removing the kappa > 1 stability.
+- from:
+  - E3
+  - P3
+  - P2
+  to: C2
+  note: Threshold currents are ~50 times larger than observed currents, so not a global heating source.
+- from:
+  - P5
+  - E4
+  - A4
+  to: C3
+  note: Even if strong currents exist at small scales, the zeroth-order friction they imply would overheat the chromosphere and dominate.
+- from:
+  - E5
+  to: C4
+  note: Small-scale growth gives density irregularities that scatter radio waves.
+predictions:
+- id: F1
+  statement: Strong cross-field currents, if present, should produce 0.1-3 m density irregularities causing observable scintillation of decimetric radio emission.
+  discriminates:
+  - kinetic_instability
+  observable: decimetric radio scintillation
+- id: F2
+  statement: Global chromospheric heating by the instability would require energy fluxes ~4e8 erg/cm^2/s, not observed.
+  discriminates:
+  - kinetic_instability
+  - ion_neutral_damping
+  observable: chromospheric radiative losses and current densities
+diagnostics:
+- id: D1
+  quantity: chromospheric electric current density
+  result: observed ~5e4 statA/cm^2 vs required ~2.4e6 statA/cm^2 for instability
+  discriminates:
+  - kinetic_instability
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 092216edc0aaaebd0bfd499d96fe2cb1bf88294acf752e1862e053533404ceaa
+- id: D2
+  quantity: radio wave scintillation
+  result: proposed as remote diagnostic of instability irregularities (not measured)
+  discriminates:
+  - kinetic_instability
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 0cba4c8142660c7b0b602cc8c0117527d91ee41aca0bc23e7857d5a9732da13d
+limitations:
+- by: author
+  statement: Sporadic instability events at unresolved small scales cannot be excluded.
+- by: author
+  statement: Full dispersion analysis is preliminary; radio diagnostic requires further investigation.
+- by: extractor
+  statement: Linear theory only; no nonlinear saturation or turbulent heating computed; single ion species and single atmospheric model.
+missing:
+- field: simulation or observational evidence
+  reason: not_stated
+overflow: []

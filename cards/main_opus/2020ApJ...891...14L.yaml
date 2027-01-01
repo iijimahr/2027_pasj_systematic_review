@@ -1,0 +1,315 @@
+schema_version: '0.2'
+card_id: 2020ApJ...891...14L
+variant: heavy
+paper_type:
+- analysis
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: magnetic_energy@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: global corona, 1 to 19-20 Rsun, open/closed boundaries
+    parameters: any time-dependent MHD field and flow sequence
+  quantitative: false
+  hedge: assert
+  statement: An adapted slip-back mapping identifies open, closed and disconnected flux systems formed by reconnection over a time interval, and classifies connectivity changes, including interchange reconnection between open and closed flux, into code-word classes.
+  loc:
+    sec: Abstract; 2.2; 4
+    fig: 1, 2
+    eq: 3-5
+    page: 1, 6-9, 17-19
+  quote_sha256: 4084e686b623eb9dd0dc8c54292d77755f33bbbb1d57d630fa152225ec7b32f9
+- id: C2
+  process:
+  - from: global_flow_ke@photosphere
+    arrow: large_scale_flux_transport
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: magnetic_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal hole boundaries in an idealized global corona with bipoles plus dipole
+    parameters: differential rotation sped up 10x; interval 2.50-2.80 rotations
+  quantitative: true
+  hedge: assert
+  statement: In a global MHD corona driven by differential rotation, interchange reconnection (CCO, COO, OCC types) is the dominant connectivity-changing process, concentrated at boundaries between persistently open and closed regions.
+  loc:
+    sec: '3.1'
+    fig: 4, 5
+    eq: '10'
+    page: 11-16
+  quote_sha256: 435e0415c843a05904abb6494d422082ef31d7372853d0bf5f2df4422b958ff6
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: magnetic_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: helmet streamer, boundary of southern coronal hole
+    parameters: one prominent OCC region
+  quantitative: false
+  hedge: suggest
+  statement: For one reconnected open flux tube, the interchange reconnection site is likely a generalized separator field line in the helmet streamer at the intersection of separatrix surfaces dividing closed, open and disconnected flux, in a strong-current region.
+  loc:
+    sec: 3.3; 4
+    fig: '7'
+    eq: ''
+    page: 17-19
+  quote_sha256: 18444a02dfe63f309c88e8a5bae8e2eab81fecbbb93e3eecf6dda82ff88faa39
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: persistently open (OOO) and closed (CCC) regions
+    parameters: interval 550-600 code units
+  quantitative: true
+  hedge: assert
+  statement: Slippage within persistently open and closed regions is smoothly distributed, indicating almost no reconnection there during the interval; the smooth slippage likely reflects numerical diffusion from low resolution.
+  loc:
+    sec: '3.2'
+    fig: '6'
+    eq: ''
+    page: 16-17
+  quote_sha256: bcfa53324cd77b983bba71074f1a717a65b6f49d8c13731f3c939d8ae1f37a0b
+- id: C5
+  process:
+  - from: magnetic_energy@corona
+    arrow: mass_energy_advection
+    to: magnetic_energy@solar_wind
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: helmet streamer core / upper boundary
+    parameters: OCO vs ODO areas
+  quantitative: true
+  hedge: assert
+  statement: Opening of closed field lines (OCO) arises mainly from solar-wind advection through the upper boundary, and is only conditionally topological; it accounts for small areas compared with interchange classes.
+  loc:
+    sec: 2.2; 3.1
+    fig: '4'
+    eq: ''
+    page: 7, 11-13
+  quote_sha256: ab04f9f15c27bc88330edf07d4bb8af8f01f6dd5cae1857f87b13279c7dcceb8
+evidence:
+- id: E1
+  kind: analysis
+  statement: 'Lower-boundary slip-back map: interchange classes (CCO, COO, ODD, OCC, OOD) together cover less than 2% of the area, persistently open 54%, persistently closed 42%; COD and OCO about 0.01%.'
+  uncertainty: Mesh 0.25 degree; footpoint tracking invalid near polarity inversion lines.
+  loc:
+    sec: '3.1'
+    fig: 4b, 5b
+    eq: ''
+    page: 11-13
+  quote_sha256: d90f8d4c0d53b52efe77c24d3c0dc8a7d7e0ce377a174826dd6243ba7139b228
+- id: E2
+  kind: analysis
+  statement: 'Upper boundary (19 Rsun): 98% OOO; OCC 1.7%, OCO 0.4%, DOC 0.1%, OOD 0.006%, DOO 0.003%; no DDD or DDO areas.'
+  uncertainty: Only extended (not dual) mapping used at upper boundary; no OOC regions there by construction.
+  loc:
+    sec: '3.1'
+    fig: 4a, 5a
+    eq: ''
+    page: '13'
+  quote_sha256: b731daceccfa712473e2453f0195be782a6756d061a4f25178cfab5f30d49c92
+- id: E3
+  kind: analysis
+  statement: Magnetic flux transferred by interchange classes (OCC, COO, CCO) is ~1.7-2.7e20 Mx of each polarity, about an order of magnitude more than OCO (~3.5e19 Mx) and COD (~0.5-2.5e19 Mx); upper- and lower-boundary OCC fluxes agree.
+  uncertainty: Fluxes correct to two significant digits for the mesh; smaller fluxes less accurate; DOO and DOC likely with significant errors.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: 16 (Table 1)
+  quote_sha256: 359a282f479363745a87b64d6e270652b31b383e4292536eaa1a9538d3654e07
+- id: E4
+  kind: analysis
+  statement: Footpoint slippage distances in OOO and CCC regions show no apparent discontinuities except a minor streak at 122-145 degrees longitude along the southern coronal hole boundary.
+  uncertainty: Smooth slippage attributed to numerical diffusion; numerical and resistive diffusion not separated.
+  loc:
+    sec: '3.2'
+    fig: '6'
+    eq: ''
+    page: 16-17
+  quote_sha256: dac4640a4e90b33aaaa3f7924c7187c886e2394cbdebe75013dbde18ef7da1f2
+- id: E5
+  kind: analysis
+  statement: 'Field-line structure of a tongue-like OCC flux tube: past reconnection front of open lines envelops an open hyperbolic flux tube; present front is two nearly osculating separatrix surfaces meeting along a generalized separator in the heliospheric current sheet.'
+  uncertainty: Qualitative; one example.
+  loc:
+    sec: '3.3'
+    fig: '7'
+    eq: ''
+    page: 17-18
+  quote_sha256: f7b3507445d070b7d3242172627f8d8296b7cf0be97445c2cbda668278680269
+- id: E6
+  kind: simulation
+  statement: Input is a previously run 3D polytropic MHD global corona on a 101x101x181 mesh, driven by differential rotation sped up tenfold, analysed between 2.50 and 2.80 solar rotations.
+  uncertainty: Low spatial resolution; unrealistic magnetic Reynolds number.
+  loc:
+    sec: '3'
+    fig: '3'
+    eq: '10'
+    page: '11'
+  quote_sha256: bb3c73f14cfc5fb0f6997102d35cdb1db029b14c01c18a276c57efb1142c9b8b
+premises:
+- id: P1
+  statement: 'Slow solar wind origin is debated: quasi-static outflow from large-expansion regions near coronal hole boundaries versus dynamic reconnection and exchange between open and closed fields.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 00071a79c6aea3a0fb6d56ed94b80fd496b67586cd4c16b1b2328bc16486f2a4
+- id: P2
+  statement: Separatrix surfaces and quasi-separatrix layers near the streamer belt favour reconnection and are hypothesized to be a slow-wind source.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 0f7e90b44d5ee25abcdcaefe9bb5481fb30117800890cc44445a574bcf439093
+- id: P3
+  statement: 3D reconnection is defined by a change of connectivity due to slippage in a nonideal region with enhanced parallel electric field; footpoint displacements relative to ideal motion measure reconnection.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b2ae86d3f04ab626b58f8305a676463464dcdececab89075937861ec500ab01a
+- id: P4
+  statement: Interchange reconnection is believed essential for producing the unsteady slow solar wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 6a844146a9498d541d777d5b88e3ae9f96caa17077e7f466f24317783e96d477
+- id: P5
+  statement: Reconnection at coronal hole boundaries lets coronal holes keep almost rigid rotation under differential rotation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 103af441833f345b02d35aa2d979aa4ae2082d5257f91e38064c1d9676bf6a0f
+assumptions:
+- id: A1
+  statement: Field lines are tracked through ideal footpoint velocities at the boundaries; tracking is regularized near polarity inversion lines and valid only away from them (no flux emergence/submergence).
+  loc:
+    sec: 2.1; 2.2
+    fig: ''
+    eq: 1, 2
+    page: 3-6
+  quote_sha256: cf1ad2fcc12c062747ba90ce527f02f70639cfd20cd07d2d4d3fffa867b9a7be
+- id: A2
+  statement: 'Connectivity changes are effective: a single-reconnection interpretation is used, and multiple events with the same net result cannot be excluded.'
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 699bbdd03c976ff0f7db2bbcf7f1e1ea26393ae3092d8bb56007ddd8ee9e7230
+- id: A3
+  statement: Open versus disconnected classification depends on upper-boundary radius (19 Rsun used).
+  loc:
+    sec: 2.2; 3.1
+    fig: ''
+    eq: ''
+    page: 6-7, 11
+  quote_sha256: c1ae16e448af2fcb2952a9c93c6c6426b72674353aaa4472b492ca8783161b82
+- id: A4
+  statement: Upper-boundary footpoint velocities linearly interpolated in time from 51 field samples.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: 14-16
+  quote_sha256: 932d4268c25eeb1c2b3e74db0432e38892380d0583f2c784af51ac8f2488b6f9
+reasoning:
+- from:
+  - P3
+  - A1
+  - A2
+  - A3
+  to: C1
+  note: Method derived from deviations of the composite mapping from identity in resistive evolution.
+- from:
+  - E1
+  - E2
+  - E3
+  - E6
+  - P5
+  to: C2
+  note: Area and flux statistics from slip-back maps of the differential-rotation run.
+- from:
+  - E5
+  to: C3
+  note: Field-line structure around an OCC region shows separator with all three types of field lines and strong current.
+- from:
+  - E4
+  to: C4
+  note: No jumps in slippage distribution imply no reconnection; smooth slippage attributed to numerical diffusion.
+- from:
+  - E2
+  - E3
+  - A3
+  to: C5
+  note: OCO classified as mainly advective, conditional opening; small area and flux.
+predictions:
+- id: F1
+  statement: Combined with MHD modelling, the method can test […], using inner-heliosphere in situ measurements.
+  discriminates:
+  - interchange_reconnection
+  observable: in situ solar wind variability mapped to modelled interchange regions
+diagnostics: []
+limitations:
+- by: author
+  statement: Present implementation tracks footpoint displacements and fails near polarity inversion lines or with flux emergence/submergence; generalization deferred to future work.
+- by: author
+  statement: Reconnection between field lines that remain of the same type (CCC, OOO) is not identified without further slippage analysis.
+- by: author
+  statement: Numerical diffusion cannot yet be separated from resistive diffusion; unrealistic magnetic Reynolds number and low resolution.
+- by: author
+  statement: DOO and DOC areas computed with significant errors; open/disconnected status depends on outer boundary radius.
+- by: extractor
+  statement: Single idealized simulation with tenfold accelerated differential rotation; no energy or plasma (mass) transfer computed, only magnetic flux connectivity; no comparison with observations.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

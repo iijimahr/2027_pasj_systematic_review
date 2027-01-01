@@ -1,0 +1,97 @@
+"""arrow をエネルギーの経路の役割で 5 つに分ける（図と付録・対応表の並べ方・表示名のためだけ。集約には使わない）。
+tools/plot_aggregate.py, tools/plot_chains.py, tools/make_release.py 等が読む。"""
+ROLE = [('injection', 'wave_excitation footpoint_stressing small_scale_dynamo flux_emergence flux_cancellation flux_tube_interaction '
+                      'large_scale_flux_transport electrodynamic_coupling gravitational_release'),
+        ('magnetic release', 'braiding_thinning magnetic_relaxation magnetic_reconnection interchange_reconnection eruption plasmoid_formation'),
+        ('wave transport', 'upward_propagation wave_reflection mode_conversion resonant_absorption parametric_decay_instability turbulent_cascade'),
+        ('dissipation', 'turbulent_dissipation ion_cyclotron_resonance landau_damping kelvin_helmholtz_instability ion_neutral_damping '
+                        'ohmic_dissipation kinetic_instability shock_dissipation phase_mixing compressional_heating beam_heating '
+                        'velocity_filtration particle_acceleration pumping exotic_energy_release'),
+        ('heat, mass and wind', 'thermal_pressure_acceleration wave_pressure magnetic_force_acceleration mass_energy_advection '
+                                'chromospheric_evaporation thermal_conduction radiative_cooling radiative_absorption thermal_instability')]
+
+# 全 45 過程の図・論文向け英語表示名（固有名詞大文字・ハイフン・誤読防止）
+ARROW_LABEL = {
+    'wave_excitation': 'wave excitation',
+    'footpoint_stressing': 'footpoint stressing',
+    'small_scale_dynamo': 'small-scale dynamo',
+    'flux_emergence': 'flux emergence',
+    'flux_cancellation': 'flux cancellation',
+    'flux_tube_interaction': 'flux-tube interaction',
+    'large_scale_flux_transport': 'large-scale flux transport',
+    'electrodynamic_coupling': 'electrodynamic coupling',
+    'gravitational_release': 'gravitational energy release',
+    'braiding_thinning': 'braiding & sheet thinning',
+    'magnetic_relaxation': 'magnetic relaxation',
+    'magnetic_reconnection': 'magnetic reconnection',
+    'interchange_reconnection': 'interchange reconnection',
+    'eruption': 'eruption',
+    'plasmoid_formation': 'plasmoid formation',
+    'upward_propagation': 'upward propagation',
+    'wave_reflection': 'wave reflection',
+    'mode_conversion': 'mode conversion',
+    'resonant_absorption': 'resonant absorption',
+    'parametric_decay_instability': 'parametric decay instability',
+    'turbulent_cascade': 'turbulent cascade',
+    'turbulent_dissipation': 'turbulent dissipation',
+    'ion_cyclotron_resonance': 'ion-cyclotron resonance',
+    'landau_damping': 'Landau damping',
+    'kelvin_helmholtz_instability': 'Kelvin–Helmholtz instability',
+    'ion_neutral_damping': 'ion–neutral damping',
+    'ohmic_dissipation': 'Ohmic dissipation',
+    'kinetic_instability': 'kinetic instability',
+    'shock_dissipation': 'shock dissipation',
+    'phase_mixing': 'phase mixing',
+    'compressional_heating': 'compressional heating',
+    'beam_heating': 'beam heating',
+    'velocity_filtration': 'velocity filtration',
+    'particle_acceleration': 'particle acceleration',
+    'pumping': 'magnetic/ionization pumping',
+    'exotic_energy_release': 'exotic energy release',
+    'thermal_pressure_acceleration': 'thermal pressure acceleration',
+    'wave_pressure': 'wave pressure',
+    'magnetic_force_acceleration': 'Lorentz-force acceleration',
+    'mass_energy_advection': 'mass & energy advection',
+    'chromospheric_evaporation': 'chromospheric evaporation',
+    'thermal_conduction': 'thermal conduction',
+    'radiative_cooling': 'radiative cooling',
+    'radiative_absorption': 'radiative absorption',
+    'thermal_instability': 'thermal instability',
+}
+
+# 全 24 form の図向け英語表示名（KE 大文字・固有名詞整形）
+FORM_LABEL = {
+    'convective_ke': 'convective KE',
+    'vortex_flow_ke': 'vortex flow KE',
+    'p_mode_oscillation': 'p-mode oscillation',
+    'global_flow_ke': 'large-scale flow KE',
+    'magnetic_energy': 'magnetic energy',
+    'magnetic_free_energy': 'magnetic free energy',
+    'alfven_wave': 'Alfvén wave',
+    'kinetic_alfven_wave': 'kinetic Alfvén wave',
+    'ion_cyclotron_wave': 'ion-cyclotron wave',
+    'kink_wave': 'kink wave',
+    'sausage_wave': 'sausage wave',
+    'acoustic_wave': 'acoustic wave',
+    'slow_wave': 'slow wave',
+    'fast_wave': 'fast wave',
+    'gravity_wave': 'gravity wave',
+    'kinetic_plasma_wave': 'kinetic plasma wave',
+    'wave_unspecified': 'wave (unspecified)',
+    'bulk_flow_ke': 'bulk flow KE',
+    'solar_wind_bulk_ke': 'solar wind bulk KE',
+    'thermal_energy': 'thermal energy',
+    'nonthermal_particles': 'non-thermal particles',
+    'radiation': 'radiation',
+    'gravitational_energy': 'gravitational energy',
+    'exotic_energy': 'exotic energy',
+}
+
+LAYER_LABEL = {
+    'subsurface': 'subsurface',
+    'photosphere': 'photosphere',
+    'chromosphere': 'chromosphere',
+    'transition_region': 'transition\nregion',
+    'corona': 'corona',
+    'solar_wind': 'solar\nwind',
+}

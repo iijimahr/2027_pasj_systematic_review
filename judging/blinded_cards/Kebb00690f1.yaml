@@ -1,0 +1,320 @@
+blind_id: Kebb00690f1
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    - '4'
+    region: polar coronal hole open flux tube, fast solar wind
+    parameters: standard model (Table 1), z = 0.01-1000 Rsun
+  quantitative: true
+  hedge: assert
+  statement: 'In the large-scale wave transport model, nonlinear turbulent damping dominates the total heating: about 70% from the Alfvenic cascade, about 20% from the fast-mode cascade, and less than 10% from linear damping.'
+- id: C2
+  process:
+  - from: fast_wave@corona
+    arrow: mode_conversion
+    to: ion_cyclotron_wave@corona
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: polar coronal hole, extended corona and inner fast wind
+    parameters: coupling constant of order the weak-turbulence estimate (Phi ~ 10), fast-mode power 1-10 times standard model
+  quantitative: true
+  hedge: suggest
+  statement: Nonlinear coupling transfers energy from the nearly isotropic fast-mode spectrum into high parallel-wavenumber Alfven waves that are ion cyclotron resonant, heating protons and heavy ions perpendicularly at rates that agree with spectroscopic and in situ measurements.
+- id: C3
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_cascade
+    to: kinetic_alfven_wave@corona
+  - from: kinetic_alfven_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: low-beta corona (z < ~0.1-1 Rsun)
+    parameters: no mode coupling (Phi = 0); refutation concerns proton/ion heating, not electron heating
+  quantitative: true
+  hedge: suggest
+  statement: A purely Alfvenic anisotropic cascade puts its dissipation into the electron-dominated region of wavenumber space, so in the low-beta corona it is difficult for it alone to give the observed proton and ion heating unless an unrealistically small parallel-cascade ratio is assumed.
+- id: C4
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: turbulent_cascade
+    to: kinetic_alfven_wave@solar_wind
+  - from: kinetic_alfven_wave@solar_wind
+    arrow: landau_damping
+    to: thermal_energy@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3b
+    - '4'
+    region: inner heliosphere, fast wind
+    parameters: r >~ 0.3 AU, intermediate-to-high beta, outer-scale critical balance modified for cross helicity
+  quantitative: true
+  hedge: assert
+  statement: At large distances the proton heating comes mainly from Landau and transit-time damping of kinetic Alfven waves, so mode coupling barely changes the proton-to-electron heating ratio, which matches in situ values.
+- id: C5
+  process:
+  - from: slow_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: polar coronal hole
+    parameters: linear collisional damping (viscosity, conduction, resistivity); slow waves significant only below a few tenths Rsun
+  quantitative: true
+  hedge: suggest
+  statement: Slow-mode waves of solar origin are damped in the lowest few tenths of a solar radius and probably cannot survive into the extended corona, so they are dropped from the turbulence model.
+- id: C6
+  process:
+  - from: fast_wave@corona
+    arrow: mode_conversion
+    to: ion_cyclotron_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: low corona
+    parameters: z <~ 0.1 Rsun; fast-mode power significantly below standard model
+  quantitative: true
+  hedge: suggest
+  statement: The viability of the coupling mechanism depends on the coronal fast-mode wave power; if it is much lower than in the standard model, coupling is probably not viable, and matching low-corona constraints may need about ten times the standard power.
+- id: C7
+  process:
+  - from: kinetic_alfven_wave@corona
+    arrow: particle_acceleration
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: corona and inner wind
+    parameters: standard Alfvenic model with Goldreich-Sridhar strong-turbulence scaling
+  quantitative: true
+  hedge: possible
+  statement: Stochastic energization of protons by large-amplitude kinetic Alfven waves is not excited in this model because the amplitude ratio at the proton gyroscale stays far below the required threshold; a shallower spectrum could change this.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Semi-empirical wave transport model with six parameters tuned by a Monte Carlo ensemble reproduces observed perpendicular and parallel velocity amplitudes, Elsasser amplitudes and density fluctuations from the low corona to several AU, and total heating rate within empirical envelopes.
+  uncertainty: No single parameter set matched all observations; some constraints from low-latitude data; fast-mode model is an example, not a definitive prediction.
+- id: E2
+  kind: simulation
+  statement: Radial profiles of proton-to-electron heating ratio for several prescriptions of the outer-scale parallel wavenumber without coupling; the best agreement with in situ derived ratios comes from critical balance modified for nonzero cross helicity.
+  uncertainty: Observed range plotted with +-0.3 in log(Qp/Qe) for modelling and observational uncertainty.
+- id: E3
+  kind: simulation
+  statement: Without coupling, the parallel-to-perpendicular cascade ratio would need to be below about 0.5 for protons to receive a substantial fraction of the dissipated energy in the low-beta corona; such values are considered unrealistic.
+  uncertainty: No firm experimental or theoretical bounds on this ratio.
+- id: E4
+  kind: simulation
+  statement: 'Varying the coupling constant from 1e-6 to 1e3: in the low-beta corona the coupling constant must be at least of order unity for Qp/Qe ~ 1; beyond about 0.3 AU coupling has very little effect.'
+  uncertainty: Nonmonotonic behaviour with radius at low coupling not traced to a single cause.
+- id: E5
+  kind: simulation
+  statement: Perpendicular O5+ heating rate versus radius for fast-mode power scaled by 0.01-100; multipliers of about 1-10 bracket the empirical constraints, with one spectrometer data set requiring about ten times the power of the other.
+  uncertainty: Empirical ion heating rates derived from semi-empirical models of line-width data, not given explicitly in the original studies.
+- id: E6
+  kind: analysis
+  statement: The angle separating proton- from electron-dominated damping is much smaller than the critical-balance angle occupied by the Alfvenic cascade throughout the corona and much of the inner heliosphere.
+  uncertainty: Based on linear Vlasov damping with isotropic Maxwellians and Tp = Te.
+- id: E7
+  kind: simulation
+  statement: With coupling, most Alfvenic power remains inside the critical-balance region; the spectrum-averaged wavevector angle at 1 AU is 89.5 degrees, close to the measured value of about 88 degrees.
+  uncertainty: Single comparison point at 1 AU.
+- id: E8
+  kind: analysis
+  statement: The ratio of perpendicular velocity amplitude to sound speed at the proton gyroscale never exceeds 0.003 in the model, while stochastic heating requires values of order 0.1.
+  uncertainty: Depends on the assumed strong-turbulence spectral scaling.
+premises:
+- id: P1
+  statement: In the fast solar wind, coronal and heliospheric measurements indicate preferential ion heating and acceleration, protons hotter than electrons, and perpendicular temperatures exceeding parallel ones.
+  source: external
+- id: P2
+  statement: Alfvenic turbulence in a strong field cascades mainly perpendicular to the field, and linear dissipation of high perpendicular-wavenumber waves would preferentially heat electrons in the parallel direction.
+  source: external
+- id: P3
+  statement: 'General scenario: convection jostles open flux tubes producing Alfven waves that partially reflect, and the counter-propagating wave packets drive a turbulent cascade that heats the plasma at small scales.'
+  source: external
+- id: P4
+  statement: Weak-turbulence couplings between Alfven and fast-mode waves may supply enough high parallel-wavenumber power for ion cyclotron heating; a coupling-time estimate gives a coupling strength of about 15.
+  source: external
+- id: P5
+  statement: Fast-mode waves cascade nearly isotropically in wavenumber space.
+  source: external
+- id: P6
+  statement: Transit-time damping is the dominant kinetic dissipation process for fast-mode waves.
+  source: external
+- id: P7
+  statement: The background field strength, density and outflow speed along the coronal hole flux tube come from an earlier empirical model combining observational constraints with a magnetostatic flux-tube expansion model.
+  source: external
+- id: P8
+  statement: Empirical proton-to-electron heating ratios derived from in situ data, and perpendicular O5+ heating rates derived from off-limb UV line widths, serve as observational targets.
+  source: external
+assumptions:
+- id: A1
+  statement: 'Scale separation: turbulence is fully developed and locally homogeneous at each radius; the small-scale spectra do not feed back into the large-scale transport.'
+- id: A2
+  statement: Wave energy densities follow WKB wave action conservation with no multi-mode coupling at large scale; fast and slow modes have isotropic wavevector distributions.
+- id: A3
+  statement: Wave amplitudes at the lower boundary (0.01 Rsun) and turbulence constants are free parameters adjusted to match observations.
+- id: A4
+  statement: Damping and heating computed from linear Vlasov theory and quasilinear rates with isotropic Maxwellians and equal proton and electron temperatures.
+- id: A5
+  statement: Cascade coefficients use balanced (zero cross helicity) scalings, formally inconsistent with the large-scale model that has reflection.
+- id: A6
+  statement: Approximate analytic coupled spectra assume pure advection, power-law velocity spectra, small angles, and a regularized coupling time to avoid a singularity at parallel propagation.
+reasoning:
+- from:
+  - P3
+  - P7
+  - A2
+  - A3
+  - E1
+  to: C1
+  note: Transport model with reflection-driven Alfvenic and fast-mode turbulent damping is tuned to fluctuation data; resulting heating budget is dominated by turbulent terms.
+- from:
+  - P1
+  - P2
+  - A4
+  - E6
+  - E3
+  to: C3
+  note: Linear Vlasov damping shows protons absorb only near-parallel wavevectors, which the anisotropic cascade rarely fills; only unrealistic cascade parameters give enough proton heating.
+- from:
+  - P4
+  - P5
+  - P6
+  - A6
+  - E4
+  - E5
+  - E7
+  - P8
+  to: C2
+  note: Fast-mode power coupled into high parallel wavenumbers provides ion cyclotron resonant power; heating ratios and O5+ rates match data for coupling of order the theoretical estimate and fast-mode power near standard.
+- from:
+  - E2
+  - E4
+  - P8
+  - A4
+  to: C4
+  note: At large distances KAW damping already provides proton heating and the coupling does not change the ratio; matched to in situ ratios.
+- from:
+  - A2
+  - A3
+  to: C5
+  note: Strong linear damping of slow modes in the transport solutions for all tested correlation lengths (Fig. 4).
+- from:
+  - E4
+  - E5
+  to: C6
+  note: Heating depends on fast-mode power normalization; low-corona constraints require about ten times the standard power.
+- from:
+  - E8
+  - A5
+  to: C7
+  note: Model amplitudes at the gyroscale fall far below the stochastic heating threshold; attributed mainly to the assumed spectral scaling.
+predictions:
+- id: F1
+  statement: If the coupling explanation is correct, the fast-mode wave power in the low corona (z < ~0.1 Rsun) must be up to about ten times the standard model, while the standard model may be close to correct further out.
+  discriminates:
+  - mode_conversion
+  - ion_cyclotron_resonance
+  observable: fast-mode (compressive) wave power / high-k-parallel fast-mode spectrum in the low corona
+- id: F2
+  statement: If coronal fast-mode power is significantly below the standard model, mode coupling is probably not a viable ion heating mechanism.
+  discriminates:
+  - mode_conversion
+  observable: coronal fast-mode wave amplitude
+- id: F3
+  statement: Stochastic heating by kinetic Alfven waves requires the perpendicular amplitude-to-sound-speed ratio at the proton gyroscale to exceed about 0.1; a shallower strong-turbulence spectrum would bring it closer.
+  discriminates:
+  - particle_acceleration
+  - landau_damping
+  observable: turbulent velocity amplitude at proton gyroscale; inertial-range spectral slope
+diagnostics:
+- id: D1
+  quantity: proton-to-electron heating ratio Qp/Qe (from in situ temperature profiles)
+  result: best matched at r >~ 60 Rsun by critical balance modified for cross helicity; Qp/Qe ~ 1 in the low corona requires coupling of at least order unity
+  discriminates:
+  - landau_damping
+  - ion_cyclotron_resonance
+  - mode_conversion
+- id: D2
+  quantity: perpendicular O5+ heating rate (from O VI 1032/1037 line widths)
+  result: matched for fast-mode power 1-10 times standard; one spectrometer needs about 10 times the other
+  discriminates:
+  - ion_cyclotron_resonance
+  - mode_conversion
+- id: D3
+  quantity: nonthermal line widths (perpendicular and parallel velocity amplitudes)
+  result: used to constrain Alfven (perpendicular) and fast-mode (parallel) amplitudes; limits raising fast-mode power
+  discriminates: []
+- id: D4
+  quantity: spectrum-averaged wavevector anisotropy angle
+  result: 89.5 deg modelled at 1 AU vs ~88 deg measured
+  discriminates:
+  - ion_cyclotron_resonance
+- id: D5
+  quantity: density fluctuation amplitude
+  result: dominated by slow modes below ~0.1 Rsun and by fast modes beyond ~1 Rsun in the model; compared with plume and radio data
+  discriminates: []
+limitations:
+- by: author
+  statement: Not a fully self-consistent model of wave transport, cascade, coupling and dissipation; large- and small-scale components are separated without feedback.
+- by: author
+  statement: Coupling treated as a small-degree effect in high-k-parallel tails only; may underestimate Alfven-magnetosonic energy transfer.
+- by: author
+  statement: Fast-mode power is poorly constrained and sensitive to parameters; standard model is a representative example.
+- by: author
+  statement: Cascade assumed local in k-space, v-b equipartition in inertial range, isotropic Maxwellians; non-Maxwellian and nonlinear effects on damping not included.
+- by: author
+  statement: Couplings involving slow modes and second-order fluctuations driven by Alfven waves neglected; origin of waves in photosphere/chromosphere not modelled (lower boundary at 0.01 Rsun).
+- by: extractor
+  statement: Agreement with ion heating data relies on adjusting fast-mode power by factors up to 10 and on choosing outer-scale prescriptions that best fit; tuning and testing use overlapping data.
+missing:
+- field: height 1-2
+  reason: not_stated
+overflow:
+- field: evidence
+  dropped: 1
+  kinds: 'simulation: damped KAW spectra steepen from -5/3 to about -2.5 near the proton gyroscale, resembling measurements (Fig. 6)'

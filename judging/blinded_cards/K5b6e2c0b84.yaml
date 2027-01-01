@@ -1,0 +1,239 @@
+blind_id: K5b6e2c0b84
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- simulation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: slow_wave@photosphere
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: mode_conversion
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: Type I spicules anchored in photospheric magnetic bright points, disk center
+    parameters: driver periods 130-440 s; kink periods 65-220 s; plasma beta ~ 1
+  quantitative: true
+  hedge: assert
+  statement: Longitudinal (pressure) oscillations in photospheric magnetic bright points propagate upward and convert near the photosphere-chromosphere boundary into transverse kink waves of Type I spicules at twice the driving frequency.
+- id: C2
+  process:
+  - from: slow_wave@photosphere
+    arrow: mode_conversion
+    to: sausage_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: Type I spicules
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: A sausage mode oscillation also arises from the photospheric driver, visible in both simulated and observed time series.
+- id: C3
+  process:
+  - from: slow_wave@photosphere
+    arrow: mode_conversion
+    to: kink_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: MBP driver cross-section
+    parameters: ~90 degree phase shift across MBP
+  quantitative: true
+  hedge: assert
+  statement: The mode conversion and period halving are a direct consequence of a ~90 degree phase shift across opposite sides of the photospheric driver, which produces transverse pressure gradients displacing the spicule axis.
+- id: C4
+  process:
+  - from: kink_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: photosphere to upper chromosphere along spicule
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Oscillatory power decreases appreciably with atmospheric height, suggesting physical damping and conversion of the wave modes into heat.
+- id: C5
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  - from: kink_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet corona / localized corona above MBPs
+    parameters: chromospheric flux ~3e5 W m^-2; MBP coverage 2.2%; transmission ~15% needed
+  quantitative: true
+  hedge: suggest
+  statement: The kink waves' chromospheric energy flux (~3e5 W/m^2, ~660 W/m^2 globally averaged) indicates they are sufficiently energetic to heat the corona if ~15% is transmitted through the transition region and thermalized.
+- id: C6
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@solar_wind
+  - from: kink_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: global
+    parameters: ~100 W m^-2 needed
+  quantitative: true
+  hedge: suggest
+  statement: The waves are stated to be sufficiently energetic to accelerate the solar wind.
+evidence:
+- id: E1
+  kind: observation
+  statement: Seven prominent Type I spicules traced to photospheric bright points show transverse kink oscillations with periods 65-220 s, displacement amplitudes 160-670 km and peak velocities 7-28 km/s (often >15 km/s, near chromospheric sound speed).
+  uncertainty: Seven spicules; 0.069 arcsec pixels; 4.224 s cadence in chromospheric lines; sinusoid fitting of time-distance cuts.
+- id: E2
+  kind: observation
+  statement: Bright-point G-band intensity shows oscillatory power >500 times background (peak >7e5 at centre) at periods 130-440 s, twice the corresponding chromospheric kink period, with constant period across the MBP and ~90 degree total phase shift across it.
+  uncertainty: Phase range +40 to -49 degrees in the example; MBPs ~50 pixels.
+- id: E3
+  kind: observation
+  statement: No periodic transverse motions are detected at the bright-point edge or centre in photospheric images.
+  uncertainty: Detection limit not stated.
+- id: E4
+  kind: observation
+  statement: Time series of normalized power show photospheric (258 s) power leading lower-chromospheric then upper-chromospheric (129 s) transverse power, with power decreasing with height and multiple quasi-periodic peaks.
+  uncertainty: Single isolated MBP group shown.
+- id: E5
+  kind: simulation
+  statement: 2D MHD simulation of a dense (100x) spicule in uniform field with beta = 1, driven longitudinally at 215 s, 12.5 km/s with a 90 degree phase difference across the tube, produces kink and sausage modes, kink amplitude growing with height and frequency doubling at 2000 km, resembling observed time-distance cuts.
+  uncertainty: Uniform field makes kink amplitude smaller than driver; only up to a few thousand km considered; 600 x 2000 grid over 4000 x 20000 km.
+- id: E6
+  kind: analysis
+  statement: Energy flux estimate rho v^2 v_A with rho ~1.3e-8 kg/m^3, B ~12 G, v ~15 km/s gives ~3e5 W/m^2 in the chromosphere; with 2.2% bright-point coverage, ~660 W/m^2 global average.
+  uncertainty: Density and field from a semi-empirical network model; assumes one spicule per MBP.
+premises:
+- id: P1
+  statement: Mode coupling between magneto-acoustic modes, including longitudinal-to-transverse coupling near plasma beta = 1 in flux tubes, has been shown theoretically.
+  source: external
+- id: P2
+  statement: Waves with energy flux ~100 W/m^2 suffice to heat the localized corona and launch the solar wind when thermalized.
+  source: external
+- id: P3
+  statement: About 2.2% of the solar surface is covered by magnetic bright points.
+  source: external
+- id: P4
+  statement: Bright-point periodicities 130-440 s overlap the global p-mode spectrum, suggesting p-modes drive the oscillations.
+  source: external
+- id: P5
+  statement: Energy flux of transverse waves estimated as rho v^2 v_A.
+  source: external
+assumptions:
+- id: A1
+  statement: Each bright point is linked to a single chromospheric Type I spicule.
+- id: A2
+  statement: Spicule modelled as a 2D density enhancement (Epstein profile) in a straight uniform field with beta = 1.
+- id: A3
+  statement: Chromospheric density and field strength taken from a bright-network semi-empirical model.
+- id: A4
+  statement: Power decrease with height interpreted as physical damping rather than observational effects.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - P1
+  - P4
+  to: C1
+  note: Photospheric longitudinal power at twice the period, time lag from photosphere to chromosphere, and absence of photospheric transverse motion imply upward magneto-acoustic waves converting to kink waves.
+- from:
+  - E5
+  - A2
+  to: C2
+  note: Simulation and observed time-distance cuts both show compressions/rarefactions.
+- from:
+  - E2
+  - E5
+  to: C3
+  note: Simulated 90-degree phase difference across driver produces transverse pressure gradients, kink mode and frequency doubling.
+- from:
+  - E4
+  - A4
+  to: C4
+  note: Decrease of normalized power with height read as damping into heat.
+- from:
+  - E6
+  - P2
+  - P3
+  - P5
+  - A1
+  - A3
+  to: C5
+  note: 660 W/m^2 globally vs ~100 W/m^2 required implies ~15% transmission suffices.
+- from:
+  - E6
+  - P2
+  to: C6
+  note: Same budget argument extended to wind acceleration.
+predictions:
+- id: F1
+  statement: Strongly magnetic regions (sunspots, pores, large bright-point groups) should have higher density, field and spicule number, giving energy flux well above the minimum required for localized heating.
+  discriminates:
+  - upward_propagation
+  observable: transverse wave energy flux vs magnetic region type
+- id: F2
+  statement: Kink amplitude should increase more prominently with height in the real atmosphere where field strength decreases with height.
+  discriminates:
+  - mode_conversion
+  observable: kink amplitude vs height in spicules
+diagnostics:
+- id: D1
+  quantity: period ratio between photospheric intensity and chromospheric transverse oscillations
+  result: photospheric period twice the chromospheric kink period (frequency doubling)
+  discriminates:
+  - mode_conversion
+- id: D2
+  quantity: time lag of oscillatory power between photospheric and chromospheric layers
+  result: photosphere leads lower chromosphere, which leads upper chromosphere
+  discriminates:
+  - upward_propagation
+limitations:
+- by: author
+  statement: Simulation uses a uniform magnetic field, so kink amplitude is smaller than the driver; real field decreases with height.
+- by: author
+  statement: Simulation considers only up to a few thousand km (photosphere and chromosphere).
+- by: author
+  statement: Wave naming (Alfven / Alfvenic / kink) is controversial; motions deliberately called transverse kink waves.
+- by: extractor
+  statement: Only seven spicules analysed; global energy budget relies on one-spicule-per-MBP and an assumed ~15% transmission that is not measured.
+- by: extractor
+  statement: Damping is inferred from normalized power decrease, not measured as heating.
+missing: []
+overflow: []

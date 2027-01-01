@@ -1,0 +1,557 @@
+schema_version: '0.2'
+card_id: 2020ApJ...904..199W
+variant: heavy
+paper_type:
+- analysis
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@corona
+  - from: magnetic_energy@corona
+    arrow: interchange_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal holes; low corona at heights of ephemeral-region loops (>~2 Mm)
+    parameters: ER emergence rate assumed equal to quiet Sun; fluxes corrected by factor 1.7; B0 ~ 10 G
+  quantitative: true
+  hedge: suggest
+  statement: If small bipoles emerge inside coronal holes at the quiet-Sun rate, their interchange reconnection with open field gives an energy flux density of order 1e5 erg cm-2 s-1 scaling linearly with coronal-base field strength, enough to heat the low corona.
+  loc:
+    sec: 3; 8
+    fig: ''
+    eq: 6, 7
+    page: 3, 9
+  quote_sha256: 354f5ffd9677c3583a6f4fd9fc2e4ad4381d363ff85fca0b11d4a6dc1c092997
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  - from: thermal_energy@transition_region
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal holes, plume haze over network
+    parameters: 1998-2011 in situ data mapped by PFSS
+  quantitative: true
+  hedge: suggest
+  statement: Heat conducted downward from the reconnection sites evaporates material from below, which drives the solar wind mass flux; the near-linear scaling of base mass flux with base field strength is consistent with mass flux driven by magnetic dissipation near the coronal base.
+  loc:
+    sec: 4; 5; 8
+    fig: 2, 3
+    eq: 8, 10
+    page: 4-5, 10
+  quote_sha256: 1d8e0924e7cb7f38a7747268165173217f3176f86926e26598f23822c7db420d
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal holes; network concentrations with diffuse plume emission
+    parameters: supergranular convergence over several hours; periods hours to ~1 day
+  quantitative: false
+  hedge: possible
+  statement: Supergranular flows converging minority-polarity flux onto open network flux drive quasi-continuous interchange reconnection, evidenced by diffuse plume haze over all network, which may be a major source of Alfven waves with periods of hours to a day.
+  loc:
+    sec: 5; 8
+    fig: 1, 3
+    eq: ''
+    page: 5, 10
+  quote_sha256: 8bb8e52cd2bd5c415f539b56bd5635b2f23e93e25f85c86956a097262d07c33b
+- id: C4
+  process:
+  - from: alfven_wave@corona
+    arrow: wave_reflection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: polar and boundary open flux tubes
+    parameters: B0 = 10 G sin^7 L topknot field; several density models
+  quantitative: true
+  hedge: suggest
+  statement: The critical period for Alfven-wave reflection rises from about 1-2 hr at 1.1-2.4 Rsun to over a day beyond 4-6 Rsun; shorter-period waves may be reflected and dissipated only in the inner corona where the Alfven speed increases outward.
+  loc:
+    sec: 6; 8
+    fig: 4, 5, 6, 7
+    eq: '11'
+    page: 6-7, 10
+  quote_sha256: c3efd681283d3039dad3aaaa243510b2f4cb9ca97b4ff644dabdb4f4b079c391
+- id: C5
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: coronal holes
+    parameters: photospheric convective driving
+  quantitative: false
+  hedge: suggest
+  statement: Most waves driven by photospheric convection are reflected at the transition region with only a small fraction leaking out; waves launched by reconnection above the coronal base circumvent this barrier, and interchange reconnection is far more effective for heating the lower corona.
+  loc:
+    sec: 5; 8
+    fig: ''
+    eq: ''
+    page: 4-5, 10
+  quote_sha256: a44e50bf494dbabbe36a4c781abe523c697c8e7efc47bfee4a082d36cca8b416
+- id: C6
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@solar_wind
+  - from: thermal_energy@solar_wind
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open flux tubes with varying expansion
+    parameters: radial tube B ∝ r^-nu, nu >= 2; fixed base energy deposition
+  quantitative: false
+  hedge: suggest
+  statement: Faster flux-tube expansion lowers the outward conductive flux density and hence the outer coronal temperature, giving slower asymptotic wind for the same energy deposited near the coronal base if the wind is mainly thermally driven.
+  loc:
+    sec: 7.1; 8
+    fig: ''
+    eq: 15-19
+    page: 7-8, 10
+  quote_sha256: 37955555c9666f09a7f466e553b0e4aa899e39a7da5eb83e49e0fb1c13567dfc
+- id: C7
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open flux tubes; inside vs beyond the sonic point (~2-6 Rsun)
+    parameters: phenomenological turbulent damping, strong-turbulence limit
+  quantitative: false
+  hedge: suggest
+  statement: With a larger expansion factor, turbulent Alfven-wave dissipation falls off more steeply with distance, so relatively more energy is deposited well inside the sonic point, giving lower asymptotic wind speeds.
+  loc:
+    sec: 7.2; 8
+    fig: ''
+    eq: 20-25
+    page: 8, 10
+  quote_sha256: e23c8cd26108426eefa260fa5bf1d6421e244dc895cf6dfcc8e26d3ad5ad49c2
+- id: C8
+  process:
+  - from: alfven_wave@solar_wind
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: outer corona / near and beyond sonic point
+    parameters: hybrid model
+  quantitative: false
+  hedge: suggest
+  statement: In the hybrid model, reconnection heats the lower corona and drives the mass flux, while Alfven waves generated in the reconnection propagate outward and impart energy and momentum to the outflow at greater distances.
+  loc:
+    sec: Abstract; 8
+    fig: ''
+    eq: ''
+    page: 1, 10
+  quote_sha256: 2f39ae79de718cbb5df12f8136460c78f70fe1b361d2db334fcfd4799cad1d61
+- id: C9
+  process:
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: Earth-directed open field lines
+    parameters: 1998-2004 and 2007-2009; PFSS Rss = 2.5 Rsun
+  quantitative: true
+  hedge: assert
+  statement: Wind speed is not a function of source-surface field strength alone, contrary to a wave-damping model predicting that scaling, and is essentially uncorrelated with base field strength, contrary to a reconnection-based prediction; only the inverse relation with expansion factor holds across the cycle.
+  loc:
+    sec: 7.3; 8
+    fig: '8'
+    eq: 26, 27
+    page: '9'
+  quote_sha256: a4af70dc099ef938518415ff3cb019c898703bf59d0ec3f455dd3914997b01b8
+evidence:
+- id: E1
+  kind: observation
+  statement: EUV images show clusters of small loops (~2-5 Mm, ~4 Mm in a plume core) above unipolar network where magnetograms show little minority-polarity flux; attributed to insufficient magnetograph sensitivity rather than resolution.
+  uncertainty: qualitative; individual examples
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: '2'
+  quote_sha256: 7b0cde58031e85603dd7fb94b9c17186bf21d8e35bad2151b4427eeaef4d41ad
+- id: E2
+  kind: analysis
+  statement: 'Lower bound on emergence rate of bipoles with flux >= 1e18 Mx: 2.25e-3 Mx cm-2 s-1; recycling time ~2.5 hr (B0/10 G); interchange energy flux ~2.9e5 erg cm-2 s-1 (B0/10 G).'
+  uncertainty: 'rate sensitive to magnetogram cadence: recycling time fell from ~13 to ~1.5 hr as cadence went from ~1 hr to ~5 min, so flux may be substantially higher'
+  loc:
+    sec: 2; 3
+    fig: ''
+    eq: 5, 6, 7
+    page: '3'
+  quote_sha256: b3d63518d80ef61c7c035cb835c2bb8eb2faaefa9f9d505b924a242ab538be26
+- id: E3
+  kind: analysis
+  statement: 'In situ wind data 1998-2011 mapped to the coronal base with PFSS: base proton flux and nongravitational energy flux density both increase almost linearly with B0 over two orders of magnitude.'
+  uncertainty: 8-hr averages, 5-degree longitude points; least-squares fits; CME intervals excluded by charge-state ratio
+  loc:
+    sec: '4'
+    fig: '2'
+    eq: 8, 10
+    page: '4'
+  quote_sha256: 33e9d8fcdc99726d2f859f10849be7a54985162b604150f32aac2be53e0df79d
+- id: E4
+  kind: observation
+  statement: Diffuse Fe IX 17.1 nm emission is present above all network concentrations inside coronal holes, not only classical plumes; its characteristic temperature is ~0.7-0.8 MK.
+  uncertainty: qualitative
+  loc:
+    sec: '5'
+    fig: '3'
+    eq: ''
+    page: '5'
+  quote_sha256: 987791e82a3b67ee27144ae08df8bd9c1a8e874433c7b1fa82b0f696c76636ff
+- id: E5
+  kind: theory
+  statement: Alfven-speed profiles along polar and boundary flux tubes peak at ~1.2-1.5 Rsun (and secondarily ~4.75 Rsun on the boundary tube); critical period rises from ~1-2 hr at 1.2-2.4 Rsun to ~5-10 hr at 3-6 Rsun; beyond ~4 Rsun only waves longer than a day are reflected on the boundary tube.
+  uncertainty: depends on density model and scales as 1/B0
+  loc:
+    sec: '6'
+    fig: 4, 5, 6, 7
+    eq: 11-14
+    page: 6-7
+  quote_sha256: c4bd99c438a56e26667fa5e275dfeb06d96b12f2beee25f6448451b5e2d26673
+- id: E6
+  kind: theory
+  statement: 'Analytic scaling: net wave energy flux is damped at a rate proportional to vA where vA decreases; outward conductive flux scales as r^(nu-1) T^(7/2), so T must fall as nu increases.'
+  uncertainty: simplified radial tube; phenomenological damping questioned in literature
+  loc:
+    sec: 7.1, 7.2
+    fig: ''
+    eq: 18, 24, 25
+    page: '8'
+  quote_sha256: e4b8dc27beab8bbee5b3ed0cc5a71fd7a1f0b5f7b0cfcccc668447954f56500e
+- id: E7
+  kind: analysis
+  statement: 'Near-Earth wind speed vs source-surface field: positive trend but minimum-period points shifted to weaker fields; vs base field: almost no correlation; vs expansion factor: inverse relation independent of cycle phase.'
+  uncertainty: scatter plots, no correlation coefficients given
+  loc:
+    sec: '7.3'
+    fig: '8'
+    eq: ''
+    page: '9'
+  quote_sha256: d839534fc5e697f825afb1ce2d58cb944b104489903d08fc9c444856950e1aa9
+premises:
+- id: P1
+  statement: Measured emergence rate of ephemeral regions is at least a factor 3 lower in strongly unipolar regions than in mixed regions, which led to the conclusion that interchange reconnection in coronal holes is too weak to drive the wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 2
+    fig: ''
+    eq: '1'
+    page: 1-2
+  quote_sha256: e1490b45256fb20d992a70ab0691756dc287bc5925c5ec52ed9403150de73a5c
+- id: P2
+  statement: X-ray jets in polar coronal holes carry only ~1e3 erg cm-2 s-1, two orders below what the wind needs, but many smaller undetected jetlets may exist.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 39871d3e0e8a523fb841edc98dcefebcef730e0b8a463eb791ef7a76f0e5f150
+- id: P3
+  statement: Magnetograms underestimate photospheric field strengths by factors ~2-4; a correction factor 1.7 applies to one data set.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 1d84decabb1479cb38d06a4474d5adb46aeb23ae1b30b6a768f695e9114336ef
+- id: P4
+  statement: Most convectively driven waves are reflected in the transition region; reflected waves interact nonlinearly and dissipate via turbulent cascade.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 5
+    fig: ''
+    eq: ''
+    page: 1, 4
+  quote_sha256: 886e7db1ab86253eb10d51a47858347fa6dd1d3094f43499a30ae26fbedf1112
+- id: P5
+  statement: Asymptotic wind speed depends on energy deposited near/beyond the sonic point relative to near the base; wind speed is observed to be inversely correlated with source-surface expansion factor.
+  source: external
+  card_ref: null
+  loc:
+    sec: 7; 7.1
+    fig: ''
+    eq: '19'
+    page: 7-8
+  quote_sha256: 2e69c08accd56330975ca68206a66c5d6aeaa9b7ab78b5702ce9ec2ad2c36485
+- id: P6
+  statement: Two-temperature simulations with identical heating functions give much lower temperatures and speeds beyond ~1.5 Rsun in more rapidly expanding tubes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '7.1'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: b31494557f52f1921da86aab73bb33a8e9d543929a82af992b6c83a9f283caf0
+- id: P7
+  statement: The phenomenological turbulent-dissipation rate has been questioned and found to overestimate incompressible dissipation; extra compressive heating may be required near the base.
+  source: external
+  card_ref: null
+  loc:
+    sec: 7.3; 8
+    fig: ''
+    eq: '20'
+    page: 9-10
+  quote_sha256: ed7cc84887d5abe2cf9d791058a167463aadea5f9710a6371c78d05b072bf92c
+assumptions:
+- id: A1
+  statement: Ephemeral-region emergence rate inside coronal holes equals the quiet-Sun rate (i.e., underestimated by factor 3 or more).
+  loc:
+    sec: 2; 8
+    fig: ''
+    eq: '2'
+    page: 3, 10
+  quote_sha256: 40a487d0c9770d7d5b412e026a67f2eec75def219a94cdae080da4c057acfb1b
+- id: A2
+  statement: Loop height comparable to pole separation scaling as flux^(1/2); only bipoles larger than ~2 Mm counted; reconnection dissipates the open-field magnetic energy over the recycling time within the loop-height layer.
+  loc:
+    sec: 2; 3
+    fig: ''
+    eq: 3, 7
+    page: '3'
+  quote_sha256: c2eea36a0184cdcfd4aa2cc5b3b930bf9df3708b9c13abfe8c1c61d1a5e9e354
+- id: A3
+  statement: PFSS (Rss = 2.5 Rsun) maps in situ wind back to the coronal base; radiative losses neglected; base field equals photospheric footpoint field.
+  loc:
+    sec: '4'
+    fig: '2'
+    eq: 9, 10
+    page: '4'
+  quote_sha256: bdd2f91aaf00e1bdfcc12ded4626c4c6d44a3b789dd157a730253f8204a70a34
+- id: A4
+  statement: Axisymmetric topknot photospheric field with potential-field current-sheet corona and prescribed density profiles; nonradial vA gradients neglected.
+  loc:
+    sec: '6'
+    fig: '4'
+    eq: 12, 13
+    page: '6'
+  quote_sha256: e9dd85590ecf5beb97b3a66d26c124db70f913b659ae01b7835d58e8c15944fb
+- id: A5
+  statement: Reconnection-region dissipation rate independent of expansion exponent; classical conduction; incoming wave amplitude small relative to outgoing.
+  loc:
+    sec: 7.1, 7.2
+    fig: ''
+    eq: 16, 22
+    page: '8'
+  quote_sha256: 84fabb62ef4436f93359666bd54b86b80d25b8e0854021912b3dbc1aa44959b0
+reasoning:
+- from:
+  - P1
+  - P3
+  - E1
+  - E2
+  - A1
+  - A2
+  to: C1
+  note: Argue ER rate underestimated, correct fluxes, estimate reconnection energy flux ~ B0^2/8pi * h/tau.
+- from:
+  - E3
+  - A3
+  to: C1
+  note: Observed base energy flux magnitude and linear B0 scaling match the estimate.
+- from:
+  - E3
+  - E4
+  - A3
+  to: C2
+  note: Mass flux scaling with B0 and 0.7-0.8 MK diffuse haze from evaporated material imply base dissipation drives mass flux.
+- from:
+  - E4
+  - E1
+  to: C3
+  note: Ubiquitous haze tracking supergranular convergence implies continual reconnection, hence long-period wave source.
+- from:
+  - E5
+  - A4
+  to: C4
+  note: Critical period from vA gradients determines which waves reflect and where.
+- from:
+  - P4
+  - P2
+  to: C5
+  note: Transition-region trapping of photospheric waves versus reconnection launched above it.
+- from:
+  - P5
+  - P6
+  - E6
+  - A5
+  to: C6
+  note: Fixed base deposition with larger nu forces lower T and slower thermally driven wind.
+- from:
+  - E6
+  - P5
+  - A5
+  to: C7
+  note: Steeper vA falloff concentrates wave dissipation below the sonic point.
+- from:
+  - C1
+  - C2
+  - C4
+  - C7
+  to: C8
+  note: Combining reconnection at the base with outward-propagating waves at larger distances.
+- from:
+  - E7
+  - P7
+  to: C9
+  note: Scatter plots test model scalings with Bss and B0.
+predictions:
+- id: F1
+  statement: Higher-sensitivity, higher-resolution spectropolarimetry should reveal minority-polarity flux emerging in coronal holes at rates comparable to the quiet Sun (factor 3 or more above current estimates).
+  discriminates:
+  - interchange_reconnection
+  observable: ephemeral-region emergence rate inside coronal holes
+- id: F2
+  statement: Measurements of the Alfven-wave period distribution and its radial evolution near the Sun can test the relative roles of reconnection and wave heating, including long-period waves (hours to a day) from supergranular-timescale reconnection.
+  discriminates:
+  - interchange_reconnection
+  - wave_reflection
+  - turbulent_dissipation
+  observable: Alfven-wave period spectrum vs heliocentric distance
+- id: F3
+  statement: Wind speed should track the expansion factor independent of cycle phase, not base field strength; base field should raise mass flux but not final speed.
+  discriminates:
+  - thermal_conduction
+  - turbulent_dissipation
+  observable: near-Earth wind speed vs fss, B0, Bss
+diagnostics:
+- id: D1
+  quantity: coronal-base mass and energy flux density vs base field strength
+  result: both scale nearly linearly with B0 over two decades, matching interchange-reconnection estimate
+  discriminates:
+  - interchange_reconnection
+  loc:
+    sec: '4'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 206285f5f25a1bffcb44b995b9a32351c20ee1aca4c072748eca7f207962b704
+- id: D2
+  quantity: near-Earth wind speed vs source-surface expansion factor / field strengths
+  result: inverse correlation with fss independent of cycle; no correlation with B0; not a function of Bss alone
+  discriminates:
+  - thermal_conduction
+  - turbulent_dissipation
+  loc:
+    sec: '7.3'
+    fig: '8'
+    eq: ''
+    page: '9'
+  quote_sha256: c111f8afebaa2f66c278ac8b22bbc8674aaa5c1e81a47799f140bba114480295
+- id: D3
+  quantity: temperature of diffuse plume haze (Fe IX)
+  result: ~0.7-0.8 MK, attributed to evaporated material rather than jetlets
+  discriminates:
+  - chromospheric_evaporation
+  loc:
+    sec: '5'
+    fig: '3'
+    eq: ''
+    page: '5'
+  quote_sha256: 35e31470dbe0fb1bf8d52db7231788e5e77f49282747208f747869794588855a
+- id: D4
+  quantity: Alfvenicity of slow wind
+  result: observed high Alfvenicity of slow wind cited as support for coronal-hole origin of slow wind via expansion factor
+  discriminates: []
+  loc:
+    sec: '8'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 4c0cc5fc4e0c54fbc285b192fa0b5cfcd68f8d10c8cabc3228bc221c6c46a00c
+- id: D5
+  quantity: O VI and H I kinetic temperatures in polar coronal holes
+  result: lower near hole boundaries than centers, attributed (from prior work) to more rapid expansion at edges
+  discriminates: []
+  loc:
+    sec: '8'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 4ab7fb02d32f3019be7c3300d5981993d46f7790cb2163e29087c61319d950d1
+limitations:
+- by: author
+  statement: The scenario rests on the assumption that the ER emergence rate in […].
+- by: author
+  statement: The analysis does not apply to slow wind adjacent to the heliospheric current sheet originating from helmet streamers.
+- by: author
+  statement: The phenomenological turbulent dissipation rate used has been questioned on observational and theoretical grounds.
+- by: author
+  statement: Emergence rates depend strongly on magnetogram cadence; the energy flux estimate is rough and may be higher.
+- by: extractor
+  statement: No self-consistent wind model is solved; conclusions on heating distribution and wind speed are scaling arguments.
+- by: extractor
+  statement: Low-resolution synoptic maps (~5 degrees) are used for PFSS mapping of in situ data.
+missing: []
+overflow: []

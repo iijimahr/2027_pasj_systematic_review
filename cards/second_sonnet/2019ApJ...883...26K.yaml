@@ -1,0 +1,314 @@
+schema_version: '0.2'
+card_id: 2019ApJ...883...26K
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: closed coronal field driven by random photospheric rotations (Cartesian box)
+    parameters: 20 driving cycles, 61 rotation cells, helicity preference 0-100%
+  quantitative: true
+  hedge: assert
+  statement: Footpoint twisting injects free energy as Poynting flux; reconnection converts the majority of it (more than 75% of the added energy even for 100% helicity preference) into plasma internal energy rather than stored magnetic energy.
+  loc:
+    sec: 3.3, 3.4, 6
+    fig: Fig. 4d,e
+    eq: 3.2, 3.6, 3.16
+    page: 7-8, 11
+  quote_sha256: 6a24133f061fe47ca5527c62f6a058a2c27234356daa64778aeaa3cfa147742d
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_relaxation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: polarity-inversion-line-like boundary of the driven region
+    parameters: helicity preference 50-100%
+  quantitative: true
+  hedge: assert
+  statement: Small-scale twist helicity is carried by reconnection to the boundary of the driven region and builds a sheared filament channel there, leaving smooth loops in the interior; this stores most of the remaining free energy.
+  loc:
+    sec: 3.1, 3.3, 6
+    fig: Figs. 2, 5, 6
+    eq: 3.7-3.14
+    page: 5-8, 11
+  quote_sha256: 60ea447b886f2684dfe405f377dd7c91e5d23dbc921a7bbb1527c90f1e7dfe50
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: same simulation box
+    parameters: p = 0%, 50%, 100%; grid levels l = 1-4
+  quantitative: true
+  hedge: assert
+  statement: The heating is only weakly dependent on helicity preference; at the highest resolution the 100% case heats about 15% less than the 0% case. Larger helicity preference stores more magnetic energy.
+  loc:
+    sec: 3.4, 4, 6
+    fig: Fig. 4e, Fig. 7f
+    eq: ''
+    page: 8, 9, 11
+  quote_sha256: cdcd93f3410037f289fc6f541c1e13e45cdc8dce8291b485366db419e5fa841e
+- id: C4
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: footpoint_stressing
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun and active regions, by extrapolation to Lundquist number 10^12
+    parameters: simulated S ~ 10^3-10^4; flow 1 km/s speed 10^5 cm/s, B = 10 G
+  quantitative: true
+  hedge: assert
+  statement: Extrapolating the logarithmic heating-rate scaling in Lundquist number to coronal values gives a Parker angle of about 17 degrees and heating of about 2.4e5 (quiet Sun) and 2.4e7 (active region) erg cm-2 s-1, matching accepted losses.
+  loc:
+    sec: '5'
+    fig: Figs. 8, 9
+    eq: 4.8, 5.1-5.9
+    page: 10-11
+  quote_sha256: b9dfa17e6a617ad31093ead455d213957aed704bc6acddf0ace229fe2f3dd06d
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: same simulation box
+    parameters: line-tied, low beta (initial beta 0.2)
+  quantitative: false
+  hedge: suggest
+  statement: Coronal heating here does not need a turbulent cascade; ubiquitous reconnection, produced by line-tying and low beta, suffices.
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: b3c4f1e8785f053ea3e27011b906bf2db70f445ed1b78bf1f4327e17d3ec0518
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D MHD runs of a straight line-tied field between two plates driven by random photospheric rotation cells, conserving total energy and helicity; Poynting flux, magnetic and internal energy tracked for three helicity preferences.
+  uncertainty: Dissipation is numerical (effective resistivity); no conduction or radiation; plasma beta rises above 1; Lundquist number far below coronal.
+  loc:
+    sec: 2, 3
+    fig: Figs. 2-4
+    eq: 2.1-2.12
+    page: 3-8
+  quote_sha256: c6b1fb5f0fe28dc1f4b93c3e101ba53022a0ba51d23c281606f2e36b579a6c82
+- id: E2
+  kind: simulation
+  statement: Internal energy rises to more than 75% of the total energy added for all three helicity preferences and nearly coincides over the last four cycles; the 0% case reaches a statistically steady Poynting flux while helicity cases grow weakly.
+  uncertainty: Fluctuations from cycle to cycle with only 61 cells; beta above unity by cycle 20.
+  loc:
+    sec: 3.2, 3.4
+    fig: Fig. 4
+    eq: 3.4, 3.5
+    page: 6-8
+  quote_sha256: 45d95aeb98df7762ee135d0658d89ee5c05355513184dba2fe8d0eba826a3e3d
+- id: E3
+  kind: simulation
+  statement: Free magnetic energy for p = 100% is more than triple that for p = 0% and concentrated at the driven-region boundary (filament channel); the 0% case levels off near 30% of the initial potential energy.
+  uncertainty: Closed-box geometry; shear energy becomes comparable to initial energy, so the analytic estimate starts to break down.
+  loc:
+    sec: '3.3'
+    fig: Figs. 4d, 5
+    eq: 3.10-3.14
+    page: 7-8
+  quote_sha256: ee64fbb7c96b2d201a9e342fdcf7a0d3c3921a3e95dd05ee26909634bec1a39c
+- id: E4
+  kind: simulation
+  statement: 'Resolution study at p = 0%: effective diffusivity is proportional to grid spacing; heating rate rises with resolution and fits a logarithm of Lundquist number.'
+  uncertainty: Fit not as tight as for diffusivity; l = 1 omitted; extrapolation over about 8 orders of magnitude in S.
+  loc:
+    sec: '4'
+    fig: Figs. 7-9
+    eq: 4.3-4.8
+    page: 9-10
+  quote_sha256: 85d24101b9290082034f691e92237ce1def7f0dbf8f287f81426db6446d8e62d
+- id: E5
+  kind: analysis
+  statement: 'Parker-angle estimate: simulated heating gives about 6 degrees; extrapolated heating gives about 17 degrees, near the 22 degrees needed for the corona.'
+  uncertainty: Relies on the logarithmic extrapolation and a single assumed flow speed and field strength.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: 5.1-5.5
+    page: '10'
+  quote_sha256: 3000c3662f208c11ff7c3a088fe2e788b8b21ce2ece28c7a8f5243dac7cd2946
+premises:
+- id: P1
+  statement: Magnetic helicity is conserved under reconnection at high Lundquist number; reconnection rearranges but does not destroy it.
+  source: general
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 01bca65c78eed1356a3b66d712720cc0541664101da98b575ea3f48aad2400cf
+- id: P2
+  statement: Energy flux needed for coronal heating is about 3e5 erg cm-2 s-1 in quiet Sun and 1e7 in active regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 57c2845206a02f7ef3c30846dab5656c46af5cdb59e3f2238585ac42cce9afd3
+- id: P3
+  statement: Reconnection condenses injected helicity onto polarity inversion lines as filament channels, leaving smooth coronal loops (helicity condensation).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 3afc613b20b609685a176d0bf0aeb42913507f4ab800176eaa6b3771aae458e5
+- id: P4
+  statement: In statistically steady state the average heating rate relates to the field inclination (Parker angle) as H = <v_h Bn^2 tan theta>/4 pi, with about 22 degrees needed for the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: '5.1'
+    page: '10'
+  quote_sha256: f389c2424e88b1226ffddd1189f700f69e29a82eb1e75da47180739191c6f37a
+- id: P5
+  statement: Observed corona outside filament channels appears smooth and laminar, with little evidence for large-scale helicity.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 23d390582df44b2da2a27df92c46fd0b6bbcf072c3c9f904fad88c029e37d2c3
+assumptions:
+- id: A1
+  statement: Coronal loops are straight flux tubes between two line-tied plates; photospheric driving is random rotation cells approximating convective flows.
+  loc:
+    sec: '2'
+    fig: Fig. 1
+    eq: 2.10-2.12
+    page: 3-4
+  quote_sha256: 4bed471bf1507cbfa563ba2cb83fc679ca516531ad8766199bc35137d0346d8c
+- id: A2
+  statement: All numerical dissipation is lumped into an effective resistivity proportional to grid spacing.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: 4.1-4.6
+    page: 9-10
+  quote_sha256: 24dc8d150b0ae1d544ebdd4d1eea6529af99200ea454db7bc6f23071e058c0bd
+- id: A3
+  statement: The logarithmic dependence of heating on Lundquist number continues up to S ~ 10^12.
+  loc:
+    sec: '5'
+    fig: Fig. 9
+    eq: '4.8'
+    page: '10'
+  quote_sha256: 23a5fbc1fb499be583a1b2b727b57b4c51cc17c587d21dd19d71d7f10bbf9907
+- id: A4
+  statement: No thermal conduction or radiation, so temperature increases accumulate and track time-integrated heating.
+  loc:
+    sec: 2, 3.1
+    fig: ''
+    eq: ''
+    page: 3-4
+  quote_sha256: 42a2d7cb032e1253c449bf84b520c446a0aec2a723bf01cacf65f9a79c1904e0
+reasoning:
+- from:
+  - A1
+  - E1
+  - E2
+  - P1
+  to: C1
+  note: Energy bookkeeping in the box shows internal energy dominating; conservation of total energy lets numerical dissipation be counted as heat.
+- from:
+  - P3
+  - E3
+  - P1
+  to: C2
+  note: Helicity cannot be destroyed, so reconnection moves it to the boundary, where shear energy is stored.
+- from:
+  - E2
+  - E4
+  to: C3
+  note: Internal energy curves nearly coincide; at highest resolution the difference is about 15%.
+- from:
+  - E4
+  - A2
+  - A3
+  - P4
+  - P2
+  - E5
+  to: C4
+  note: Extrapolated heating rate and Parker angle are compared with required values.
+- from:
+  - A1
+  - E1
+  to: C5
+  note: Line-tying and low beta prevent a true cascade, yet reconnection heats.
+predictions:
+- id: F1
+  statement: The helicity preference of photospheric driving cannot be inferred from the coronal heating rate, but stored magnetic energy depends strongly on it.
+  discriminates:
+  - footpoint_stressing
+  - magnetic_relaxation
+  observable: filament channel free energy versus heating rate
+- id: F2
+  statement: Reconnection that condenses helicity should be tested as a series of nanoflares or a single event; event size linked to photospheric driving.
+  discriminates:
+  - magnetic_reconnection
+  - braiding_thinning
+  observable: nanoflare size and rate distribution
+diagnostics: []
+limitations:
+- by: author
+  statement: Model corona has uniform normal field and field-line length; plasma beta becomes artificially large because there is no radiative loss.
+- by: author
+  statement: Numerical Lundquist numbers are far below coronal values, so quantitative application depends on extrapolation.
+- by: author
+  statement: The system is not truly turbulent; closed-box geometry limits the free-energy comparison with the real corona.
+- by: extractor
+  statement: Only one driving scale and speed and one geometry; the claim that the helicity preference does not matter is weaker at the highest resolution (15% difference).
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

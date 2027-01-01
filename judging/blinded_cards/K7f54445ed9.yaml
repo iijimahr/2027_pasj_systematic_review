@@ -1,0 +1,421 @@
+blind_id: K7f54445ed9
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- review
+origin_type:
+- review
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: active region loops, moss, coronal loops
+    parameters: 3D MHD models with line-tied field advected by photospheric flows
+  quantitative: false
+  hedge: suggest
+  statement: Braiding of coronal field by photospheric flows leads to episodic nanoflare dissipation sufficient to heat the outer atmosphere; braiding appears to be a possible viable answer to coronal heating, with observational support from moss and transition-region loop brightenings.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loops with coronal rain strands
+    parameters: small-angle reconnection between misaligned strands
+  quantitative: true
+  hedge: assert
+  statement: Small, fast, short-lived jets perpendicular to loops (nanojets) are reconnection events predicted from braiding and represent a key signature of reconnection leading to coronal heating, preceding hot loop formation.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: footpoints of hottest (~5 MK) transient loops in active region cores
+    parameters: nanoflare-sized events, short-lived (<60 s)
+  quantitative: true
+  hedge: assert
+  statement: Footpoint brightenings of hot active-region loops are naturally explained by non-thermal electrons generated in the corona and thermalized in the chromosphere, not by thermal conduction alone; […] core loops.
+- id: C4
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  - from: kink_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: spicules, quiet Sun
+    parameters: transverse amplitude ~25 km/s, 3-6% transmission
+  quantitative: true
+  hedge: suggest
+  statement: Transverse waves on spicules carry 0.1-3e6 erg/cm2/s; with 3-6% transmission into the corona this gives 1-2e5 erg/cm2/s, sufficient for the quiet-Sun corona and solar wind acceleration.
+- id: C5
+  process:
+  - from: kink_wave@corona
+    arrow: resonant_absorption
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@corona
+  - from: vortex_flow_ke@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: prominence threads, coronal loop boundaries, spicules
+    parameters: kink oscillations
+  quantitative: true
+  hedge: suggest
+  statement: Resonant absorption of kink waves combined with the Kelvin-Helmholtz instability enlarges the resonant layer and establishes turbulence leading to wave dissipation and heating, observed directly in a prominence; how common it is remains open.
+- id: C6
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: network and plage, spicules
+    parameters: 2.5D radiative MHD with generalized Ohm's law (ambipolar diffusion)
+  quantitative: true
+  hedge: suggest
+  statement: Ambipolar diffusion lets weak fields diffuse into the upper chromosphere where release of magnetic tension drives 50-100 km/s jets heated to TR temperatures; spicules may significantly impact the corona, though the dominant spicule mechanism remains unclear.
+- id: C7
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: sunspots and plage (strong field); rarely impacts TR in internetwork
+    parameters: slow-mode magneto-acoustic shocks
+  quantitative: true
+  hedge: assert
+  statement: Slow-mode magneto-acoustic shocks play an important role in heating the sunspot chromosphere and the upper chromosphere/low TR above plage, while in internetwork they rarely affect TR emission; their share of bulk chromospheric heating is unclear.
+- id: C8
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet-Sun internetwork
+    parameters: at pre-large ground-based telescope magnetogram sensitivity
+  quantitative: false
+  hedge: suggest
+  statement: Cancellation of weak internetwork fields gives significant local heating but likely does not dominate the average quiet-Sun chromospheric energy balance because its filling factor is too low; emerging internetwork loops may still contribute.
+- id: C9
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  - from: magnetic_energy@photosphere
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: emerging flux regions, active regions (UV bursts, Ellerman bombs)
+    parameters: current sheets between emerged and ambient field
+  quantitative: true
+  hedge: assert
+  statement: Emerging flux interacting with itself or ambient field forms extended current sheets where reconnection, often plasmoid-mediated, heats low-atmosphere plasma and accelerates it beyond 100 km/s (UV bursts, Ellerman bombs).
+- id: C10
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_instability
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: active region and quiet-Sun loops
+    parameters: footpoint-concentrated heating, thermal non-equilibrium
+  quantitative: true
+  hedge: assert
+  statement: Coronal rain from thermal instability is far more common than thought and returns 1-5e9 g/s to the surface, so it plays an important role in the chromosphere-corona mass and energy cycle.
+evidence:
+- id: E1
+  kind: observation
+  statement: Statistical analysis of transverse waves on spicules with a UV spectrograph constrains transverse amplitudes to 25 km/s, giving energy fluxes of 0.1-3e6 erg/cm2/s at those heights.
+  uncertainty: Transmission fraction 3-6% into corona taken as given; no further error stated.
+- id: E2
+  kind: observation
+  statement: Footpoint brightenings of 10-30 s at hot (~5 MK) loop footpoints show TR blueshifts incompatible with conduction-only 1D radiative hydrodynamic models; in a 10-dataset study non-thermal electrons appear in about half of the events, including the smallest.
+  uncertainty: Depends on model grid; low-energy cutoff constrained by UV diagnostics.
+- id: E3
+  kind: observation
+  statement: Sub-arcsecond flows and non-thermal motions in moss heating events (coronal spectrometer plus UV spectrograph) are compatible with braiding models and conflict with Alfven-wave heating model predictions.
+  uncertainty: Not stated.
+- id: E4
+  kind: observation
+  statement: 'Nanojets: fast (>100 km/s), short-lived (~15 s), small-scale (<1 arcsec) jets perpendicular to cool loops, with misaligned rain strands whose misalignment decreases over time and plasmoid ejecta in energetic clusters.'
+  uncertainty: Relation to other jet-like features unclear; braiding not visible in non-erupting low-lying loops at <0.5 arcsec.
+- id: E5
+  kind: observation
+  statement: In a prominence, out-of-phase plane-of-sky and line-of-sight oscillations accompanied heating of threads from 1e4 K to at least 1e5 K; 3D MHD simulations of a kink-oscillating thread reproduce these as resonant absorption plus KHI.
+  uncertainty: Single event; prevalence unknown.
+- id: E6
+  kind: observation
+  statement: Longitudinal-mode wave energy flux drops from about 1e7 to about 1e5 erg/cm2/s between photosphere and transition region heights, implying mode conversion or dissipation.
+  uncertainty: Cannot distinguish mode conversion from dissipation.
+- id: E7
+  kind: observation
+  statement: Coronal rain and TR return flows carry 1-5e9 g/s; 80% of 60 active-region rasters show high-speed chromospheric-TR downflows; falling acceleration is about 3 times lower than gravity.
+  uncertainty: Clump distribution may be partly unresolved (tip of the iceberg).
+- id: E8
+  kind: simulation
+  statement: Radiative MHD models with ambipolar diffusion produce much longer fast spicule-like jets of 50-100 km/s heated to TR temperatures, matching UV and ground-based spicule observations.
+  uncertainty: Spicule identification often from model variables, simplified radiative losses.
+premises:
+- id: P1
+  statement: Because of the many scale heights of dense plasma, the chromosphere needs up to two orders of magnitude more non-thermal energy than the corona.
+  source: external
+- id: P2
+  statement: Alfven and transverse MHD waves are uniquely able to carry enough energy to generate a corona.
+  source: external
+- id: P3
+  statement: Photospheric motions force field lines together forming small-scale gradients and current sheets that dissipate episodically as nanoflares.
+  source: external
+- id: P4
+  statement: Sharp density and field gradients in the interface region cause wave energy loss by mode conversion, shock heating, refraction, reflection and ion-neutral effects.
+  source: external
+- id: P5
+  statement: Outside sunspots, plasma beta is much less than 1 above roughly 1000 km and greater than 1 below.
+  source: external
+- id: P6
+  statement: Thermal instability occurs when radiative losses locally exceed heating, causing runaway cooling and condensation.
+  source: general
+- id: P7
+  statement: Reconnection in the solar atmosphere proceeds much faster than classical theory predicts; plasmoid instability can switch slow to fast reconnection.
+  source: external
+- id: P8
+  statement: Energetic significance is typically judged by comparing energy flux with average chromospheric radiative losses from semi-empirical models.
+  source: external
+assumptions:
+- id: A1
+  statement: In the main radiative MHD models the atmosphere is heated by dissipation of braiding-generated currents; these models cannot reach kinetic dissipation scales or include all candidate processes.
+- id: A2
+  statement: Non-thermal line broadening is commonly interpreted as unresolved waves, an interpretation the paper notes has been questioned.
+- id: A3
+  statement: A 3-6% transmission of spicule wave energy into the corona is assumed.
+- id: A4
+  statement: Coronal rain flow direction is taken to trace the magnetic field.
+- id: A5
+  statement: Footpoint responses are interpreted with 1D radiative hydrodynamic models heated by conduction, beams, or both.
+reasoning:
+- from:
+  - P3
+  - A1
+  - E3
+  - E4
+  to: C1
+  note: Braiding theory and 3D MHD models plus moss and TR-loop observations compatible with braiding support it as a viable heating mechanism; dominance vs waves left open.
+- from:
+  - E4
+  - P3
+  to: C2
+  note: Nanojet properties match model predictions of small-angle reconnection from braiding.
+- from:
+  - E2
+  - A5
+  to: C3
+  note: TR blueshifts not reproduced by conduction-only models but reproduced by beam heating models.
+- from:
+  - E1
+  - A3
+  - P2
+  to: C4
+  note: Measured amplitude converted to energy flux, scaled by assumed transmission, compared to quiet-Sun coronal requirement.
+- from:
+  - E5
+  - A2
+  to: C5
+  note: Observed phase relations and heating reproduced by RA+KHI simulations.
+- from:
+  - E8
+  - P1
+  to: C6
+  note: Simulations with ambipolar diffusion reproduce spicule speeds and heating seen in observations.
+- from:
+  - E6
+  - P4
+  - P8
+  to: C7
+  note: Energy fluxes of slow-mode shocks compared with chromospheric losses in sunspots; strong-field vs internetwork contrast.
+- from:
+  - P1
+  - P8
+  to: C8
+  note: Inversions show local heating but filling factor of cancellations too low for average balance.
+- from:
+  - P7
+  to: C9
+  note: Co-spatial EB/UV bursts at opposite ends of current sheet matched by flux-emergence models; triangular profiles match plasmoid-mediated reconnection.
+- from:
+  - E7
+  - P6
+  to: C10
+  note: Measured mass flux and occurrence rate imply most loop material condenses and returns.
+predictions:
+- id: F1
+  statement: Coordinated line-broadening measurements of the same structure from two vantage points will distinguish wave-based from braiding-based broadening mechanisms.
+  discriminates:
+  - braiding_thinning
+  - resonant_absorption
+  - turbulent_dissipation
+  observable: non-thermal line width parallel vs perpendicular to field from two viewpoints
+- id: F2
+  statement: Higher resolution observations may directly reveal TWIKH rolls and the turbulent heating events from resonant absorption and KHI.
+  discriminates:
+  - kelvin_helmholtz_instability
+  - resonant_absorption
+  observable: phase relations of velocity, line width, intensity; resolved vortices in prominences/coronal rain
+- id: F3
+  statement: Coordinated observations can determine whether field relaxation hinders build-up of strongly twisted field or most braiding reconnects at small angles.
+  discriminates:
+  - magnetic_relaxation
+  - braiding_thinning
+  observable: visible braiding/twist at sub-arcsecond scale in loops
+- id: F4
+  statement: If the multi-stranded structure of coronal rain extends to the whole loop, thermal instability would be a main cause of the corona's filamentary morphology.
+  discriminates:
+  - thermal_instability
+  observable: fine strand widths in EUV vs chromospheric lines along loops
+diagnostics:
+- id: D1
+  quantity: non-thermal line width (optically thin O I)
+  result: Chromospheric microturbulence insufficient to explain too-narrow synthetic Mg II profiles; places strict constraints on available wave energy flux at loop footpoints.
+  discriminates:
+  - turbulent_dissipation
+  - phase_mixing
+- id: D2
+  quantity: TR Doppler shift (Si IV blueshift) at hot-loop footpoints
+  result: Blueshifts incompatible with conduction-only heating, consistent with electron beams.
+  discriminates:
+  - beam_heating
+  - thermal_conduction
+- id: D3
+  quantity: Mg II triplet emission
+  result: Additional diagnostic of non-thermal electrons in small heating events.
+  discriminates:
+  - beam_heating
+- id: D4
+  quantity: phase relation of plane-of-sky vs line-of-sight velocity
+  result: Out-of-phase relation with heating is a telltale signature of resonant absorption.
+  discriminates:
+  - resonant_absorption
+  - kelvin_helmholtz_instability
+- id: D5
+  quantity: TR line profile shape (triangular profiles)
+  result: Match plasmoid-mediated reconnection, not Petschek-type.
+  discriminates:
+  - plasmoid_formation
+  - magnetic_reconnection
+- id: D6
+  quantity: non-thermal broadening 15-30 km/s, intensity-broadening correlation, non-Gaussian wings
+  result: Attributed in a 3D loop model to turbulent decay of an initially braided field.
+  discriminates:
+  - braiding_thinning
+  - turbulent_dissipation
+- id: D7
+  quantity: non-Maxwellian (kappa) TR line wings
+  result: Power-law tails may come from reconnection, shocks, wave-particle interactions or turbulence.
+  discriminates:
+  - particle_acceleration
+limitations:
+- by: author
+  statement: Dominant chromospheric heating mechanism remains unknown; relative importance of braiding vs wave heating not settled.
+- by: author
+  statement: MHD models cannot reach kinetic dissipation scales or include all candidate processes; synthetic Mg II profiles too narrow and faint.
+- by: author
+  statement: Resonant absorption + KHI only observed in specific cases; prevalence unknown and modeled heating mild compared with observed spicule heating.
+- by: author
+  statement: Large velocities in TR loop brightenings suggest large-angle rather than component reconnection; braiding vs flux emergence origin unresolved.
+- by: author
+  statement: Mode conversion not yet directly observed; flux drop cannot separate conversion from dissipation.
+- by: extractor
+  statement: Review of one instrument's results; many claims summarize single case studies, and energy-flux comparisons rely on assumed transmission factors.
+missing:
+- field: solar wind (height 3b, 4) results
+  reason: not_stated
+overflow:
+- field: claims
+  dropped: 5
+  kinds: mode conversion or dissipation of longitudinal waves (photosphere to TR); swirl-driven Alfven pulses 10-80x chromospheric need; in-situ transverse wave generation by colliding coronal rain flows (1e7-1e8 erg/cm2/s) and by reconnection (torsional Alfven wave); braiding-driven ion-cyclotron turbulence heating TR loops; flare/CME energy deposition (sec. 5)
+- field: evidence
+  dropped: 4
+  kinds: Mg II synthetic profiles too narrow; swirl Alfven pulses; UV-burst high densities/temperatures; resonant absorption 10% energy recovery in imaging
+- field: predictions
+  dropped: 2
+  kinds: filling factor of internetwork emergence with large ground-based telescope; double mode conversion of p-modes detectable

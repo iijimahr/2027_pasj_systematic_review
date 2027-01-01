@@ -1,0 +1,388 @@
+schema_version: '0.2'
+card_id: 2025ApJ...992..201V
+variant: heavy
+paper_type:
+- observation
+- analysis
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: gravity_wave@photosphere
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun and active regions, lower solar atmosphere, all viewing angles (mu 0.57-0.95)
+    parameters: 1-4 mHz; filtered band 0.7-3.1 mHz; kh around 2 Mm^-1
+  quantitative: true
+  hedge: assert
+  statement: Upward energy-carrying atmospheric gravity waves are detected in all diagnostics, viewing geometries and field configurations, indicating they are ubiquitous in the lower solar atmosphere.
+  loc:
+    sec: '5'
+    fig: '3'
+    eq: ''
+    page: '18'
+  quote_sha256: 9a7b84dc536ece6f5cc12ac768c97d0b6113eb482078a23a30add8665698314b
+- id: C2
+  process:
+  - from: gravity_wave@photosphere
+    arrow: wave_reflection
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper photosphere, sunspots and plage (intermediate to strong vertical fields)
+    parameters: '|B| > 30 G, inclination 0-75 or 106-180 deg'
+  quantitative: true
+  hedge: assert
+  statement: Gravity waves […], seen as phase suppression and positive (downward energy) phase differences.
+  loc:
+    sec: 3.2.1; 5
+    fig: 5, 7
+    eq: ''
+    page: 14, 19
+  quote_sha256: 83528342bfb11a3e5809a9288e072ba03a88a7ebeecf710668614c76deabc636
+- id: C3
+  process:
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun and predominantly transverse (horizontal) field regions
+    parameters: '|B| <= 30 G or inclination 75-106 deg'
+  quantitative: true
+  hedge: assert
+  statement: Gravity waves propagate relatively unhindered upward in quiet-Sun and predominantly transverse fields.
+  loc:
+    sec: '5'
+    fig: 5, 7
+    eq: ''
+    page: '19'
+  quote_sha256: 035d7d16771f75c59677054ffa61b4aecbd54936d8601fdfd6a21f4715f9e88f
+- id: C4
+  process:
+  - from: gravity_wave@photosphere
+    arrow: mode_conversion
+    to: slow_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: upper photosphere, magnetized regions
+    parameters: attack angle; inclination > 106 deg unfavourable
+  quantitative: false
+  hedge: suggest
+  statement: Suppressed and positive phase differences may be signatures of gravity waves reflected as slow modes from higher layers, or interference of upward and partially reflected modes; mode conversion is probable.
+  loc:
+    sec: '4'
+    fig: '5'
+    eq: ''
+    page: '17'
+  quote_sha256: e4523d64bbec0197f6821c923d3ac76e5565a239b5611b263768900a3f36a8f3
+- id: C5
+  process:
+  - from: gravity_wave@photosphere
+    arrow: upward_propagation
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    region: low photosphere
+    parameters: lower photospheric diagnostic pairs
+  quantitative: false
+  hedge: suggest
+  statement: In the low photosphere, gravity-wave phase maps show minimal to no correlation with the magnetic field, so gravity waves are not substantially affected there.
+  loc:
+    sec: 3.2.1
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 249b9ed8ed0c16af0f40e38f9be8b03999ab6a5015e714aa9d5c9dd4d8747611
+- id: C6
+  process:
+  - from: gravity_wave@photosphere
+    arrow: wave_reflection
+    to: gravity_wave@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: spatially averaged FOVs (QS and AR)
+    parameters: kh-nu phase difference diagrams
+  quantitative: false
+  hedge: speculate
+  statement: Magnetic effects are not discernible in azimuthally averaged kh-nu phase diagrams, contrary to simulations; the authors speculate weak-field areas dominate the average and dilute the effect.
+  loc:
+    sec: '4'
+    fig: '3'
+    eq: ''
+    page: 17-18
+  quote_sha256: fa8d2f33651e5b95d4f634a31d0c54d2e8c436e61fdc07d7b180dd0b2c49ead5
+evidence:
+- id: E1
+  kind: observation
+  statement: Negative velocity-velocity phase differences (below about -20 deg) with coherence above 0.5 in the gravity-wave regime for all four datasets and spectral line pairs.
+  uncertainty: Minimal coherence with the chromospheric Ca line; coherence decreases with height separation, strong fields and toward the limb.
+  loc:
+    sec: '3.1'
+    fig: '3'
+    eq: ''
+    page: '6'
+  quote_sha256: f6faa6c35cb155a4ec4d4a000aa7da3530914d3aecdcd1aee0a12404144eced2
+- id: E2
+  kind: observation
+  statement: Filtered coherence-weighted phase maps (0.7-3.1 mHz) of the highest-forming line pair show phase suppression and positive phases in intermediate-to-strong vertical fields (sunspots, plage), and negative phases in QS and transverse fields; spatial power is also suppressed there.
+  uncertainty: Magnetograph samples the low photosphere and underestimates field strength and inclination in QS and plage; limb data reflect the longitudinal component.
+  loc:
+    sec: 3.2.1
+    fig: '5'
+    eq: ''
+    page: 11-14
+  quote_sha256: b985256e1b494f759a618b50add932043217b1e354d176b7c0677509e6904110
+- id: E3
+  kind: simulation
+  statement: A 3D radiative MHD simulation with initial uniform vertical 100 G field, analysed at 400-500 km, reproduces the same suppression/reflection in strong vertical fields and free propagation in QS and transverse fields.
+  uncertainty: Single simulation with predominantly positive vertical field; qualitative comparison.
+  loc:
+    sec: 3.2.2
+    fig: '6'
+    eq: ''
+    page: '14'
+  quote_sha256: 98a51f30a70fbc4d3b34bd6b787e48996c91679246fd7ef3e2f4baa431aeb9af
+- id: E4
+  kind: analysis
+  statement: 'Binned phase differences versus field strength and inclination: phases turn positive with stronger, more vertical fields; reversal near 60 G in the simulation but above 200 G in two active-region datasets; turning inclination about 120 deg (one dataset) and about 150 deg (another), 60 deg in the simulation.'
+  uncertainty: Standard errors shown; trend less distinct in the plage dataset, attributed to field inhomogeneity.
+  loc:
+    sec: 3.2.3; 4
+    fig: '7'
+    eq: ''
+    page: 14, 17
+  quote_sha256: 38400a7321aec0f48577260b15a81292eed593d373898c1af5fabc19a7ad66c0
+- id: E5
+  kind: theory
+  statement: Phase-difference diagrams computed from a 3D MHD dispersion relation (sixth-order polynomial in kz) show strong phase suppression in the gravity-wave regime; the lower boundary slope correlates with Alfven speed and field orientation; qualitative resemblance to some observed pairs for a = 0.4 cs and inclination >= 50 deg.
+  uncertainty: Fails to reproduce most observed kh-nu diagrams; assumes height separation 150 km.
+  loc:
+    sec: 3.1.2
+    fig: '4'
+    eq: 1-3
+    page: '10'
+  quote_sha256: d1733d1a4a0cac74017652e2bd036dd8f22e921f4c925cbf57f189574ae1ac5b
+- id: E6
+  kind: analysis
+  statement: Formation-height separations estimated from acoustic-wave phase differences (6-9 mHz) are smaller toward the limb and in active regions than in quiet Sun, e.g. 11.6 to 221.7 km depending on pair.
+  uncertainty: Errors of order 20-75 km; assumes nominal photospheric cutoff 5.4 mHz, buoyancy frequency 4.9 mHz, sound speed 7.0 km/s.
+  loc:
+    sec: 3.1.1
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: 061c6dd1196387d0b1d6c1ba6325d16bb523bb32a2d56def0c15aad33e1fa808
+- id: E7
+  kind: observation
+  statement: Strong velocity signal in the gravity-wave regime in all datasets; at about 1 mHz amplitudes are largest for the quiet-Sun limb dataset.
+  uncertainty: Qualitative; enhanced limb negative phases seen previously were not observed.
+  loc:
+    sec: 2.1.1
+    fig: '2'
+    eq: ''
+    page: '5'
+  quote_sha256: ac7e57a70e515f3d143424c54014811ca0bb0b9c2d4bec32ec59903b0aab3148
+premises:
+- id: P1
+  statement: Gravity waves are low-frequency buoyancy waves generated by turbulent convection, reaching low-mid chromosphere and carrying energy comparable to chromospheric radiative losses.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: caa74925890f874098b7a644d9345782cbc4630930f418ee5593702437d7e3a6
+- id: P2
+  statement: For propagating gravity waves, phase and group velocities are nearly orthogonal, with vertical group velocity opposite to vertical phase velocity, so negative phase differences mean upward energy.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 3262f6365729ab709ff7e73a68d96fa52f9e5001ffca617b233f4ef70e32c203
+- id: P3
+  statement: Prior models show even weak vertical or inclined fields reflect gravity waves as slow magnetoacoustic waves below beta=1 or enable mode conversion; strong vertical fields suppress them while horizontal fields transmit.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 6adbbb44d1779b5d57c6a388ff60c0800e08181c89011e4b8435282a363faea7
+- id: P4
+  statement: Mode conversion and transmission depend on the attack angle between wave vector and field; aligned waves can reach the equipartition level and convert to field-aligned acoustic or Alfven waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 15-17
+  quote_sha256: 2a421495bc4da705457aeaefc7c9a0cc01fc30842559aa997e744eafef9c0ad4
+- id: P5
+  statement: Line formation heights decrease in strong-field regions and increase toward the limb.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.1.1
+    fig: ''
+    eq: ''
+    page: '9'
+  quote_sha256: b33a895ad5bf1c46b3bafdceed890079a9d49e09d09aeba2f7e565d8eed2cc31
+assumptions:
+- id: A1
+  statement: Low-photosphere magnetograph field strength and inclination approximate the field relevant to wave propagation in higher layers.
+  loc:
+    sec: 3.2.1
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 68ee8ca92a71b34618cc02da9ad7947ef2e4472c4e73afff160b5be397b86efd
+- id: A2
+  statement: Gravity-wave regime isolated by a 3D Fourier filter centered at 1.5 mHz and 2 Mm^-1, phases averaged over 0.7-3.1 mHz.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: f2daefec98921356f6679748fcba479c34359021682333deb8f6a6ce6036c68e
+- id: A3
+  statement: Limiting curves from isothermal acoustic-gravity dispersion relation with constant radiative damping time 233 s.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 64d7b9b48f55d5586716458dff25a611fb9f62ce2a1f96c60db598538cd54201
+- id: A4
+  statement: 'Field classes: QS <= 30 G, intermediate 30-100 G, strong > 100 G; transverse 75-106 deg inclination.'
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 79cc88d178bfe379f7e1f0c3600cce368ccaa84ab9f8109f91aae99c3b3d9d9d
+reasoning:
+- from:
+  - P2
+  - E1
+  - E7
+  - P1
+  to: C1
+  note: Negative coherent phase differences at expected scales in all datasets are read as upward energy propagation, hence ubiquity.
+- from:
+  - E2
+  - E3
+  - E4
+  - P3
+  - A1
+  - A4
+  to: C2
+  note: Spatial correlation of positive/suppressed phases with strong vertical fields, matched by a vertical-field simulation.
+- from:
+  - E2
+  - E4
+  - P3
+  to: C3
+  note: Negative phases persist in QS and transverse fields.
+- from:
+  - E2
+  - E4
+  - P4
+  - P3
+  to: C4
+  note: Positive phases interpreted via prior theory of reflection as slow modes and attack-angle-dependent mode conversion.
+- from:
+  - E2
+  - A1
+  to: C5
+  note: Lower photospheric line pairs show no field correlation.
+- from:
+  - E1
+  - E5
+  to: C6
+  note: Averaged kh-nu diagrams lack the simulated magnetic signature; dilution by weak-field area proposed.
+predictions:
+- id: F1
+  statement: The slope of the lower boundary of the gravity-wave regime in kh-nu phase diagrams could crudely infer average field properties; to be validated with 3D MHD simulations.
+  discriminates:
+  - wave_reflection
+  - mode_conversion
+  observable: lower boundary slope of suppressed gravity-wave wedge in kh-nu phase difference diagrams
+- id: F2
+  statement: Multi-height diagnostics in different field environments and high-resolution narrowband imaging should constrain gravity-wave propagation and mode conversion.
+  discriminates:
+  - mode_conversion
+  - upward_propagation
+  observable: multi-height Doppler phase differences in varied field environments
+diagnostics:
+- id: D1
+  quantity: coherence-weighted velocity-velocity phase difference (0.7-3.1 mHz) vs field strength and inclination
+  result: negative in QS/transverse fields; suppressed or positive in strong vertical fields
+  discriminates:
+  - upward_propagation
+  - wave_reflection
+  loc:
+    sec: 3.2.3
+    fig: '7'
+    eq: ''
+    page: '14'
+  quote_sha256: ba1557b80e750cc2a2cf4b713e22bc41a10ce5f95b2e776465ba36a89cc7dfd4
+- id: D2
+  quantity: outward vs inward field polarity at comparable inclination
+  result: subtle systematic differences in phase
+  discriminates:
+  - mode_conversion
+  - wave_reflection
+  loc:
+    sec: '4'
+    fig: '7'
+    eq: ''
+    page: '17'
+  quote_sha256: 17fe82f6621a55f28ae6909b9e80250d34262f28f8747ddbd9f9bdb75e8536d7
+limitations:
+- by: author
+  statement: Magnetic effects not discernible in azimuthally averaged kh-nu diagrams, contradicting simulations and another observation.
+- by: author
+  statement: Magnetograph samples low photosphere and underestimates field strength/inclination in QS and plage; inclination unavailable for QS datasets.
+- by: author
+  statement: Dispersion-relation phase diagrams fail to reproduce most observations; complex wave-field interactions may be missing.
+- by: author
+  statement: Expected enhanced limb gravity-wave phases not observed, possibly due to projection, spectral smearing and incoherent wavefronts.
+- by: extractor
+  statement: No energy flux or heating quantified; relevance to chromospheric/coronal heating is only through cited prior estimates.
+missing:
+- field: energy flux estimate
+  reason: not_stated
+overflow: []

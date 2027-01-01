@@ -1,0 +1,333 @@
+schema_version: '0.2'
+card_id: 2017ApJ...837..113H
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: open-closed (coronal-hole / helmet streamer) boundary
+    parameters: single rotating flow, max 9.1 km/s, rotation pi/2 and 2pi, 1 MK isothermal wind
+  quantitative: true
+  hedge: assert
+  statement: A slow photospheric rotational flow straddling the open-closed boundary deforms the boundary nearly ideally, storing stress in the closed flux.
+  loc:
+    sec: '3.1'
+    fig: Fig. 3
+    eq: ''
+    page: '5'
+  quote_sha256: e2580704889877ac39d4b0a06cd637443ce016d1661c49896e503e1e1d079252
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: open-closed boundary near helmet streamer top / HCS
+    parameters: Lundquist number ~1e4 (numerical), reconnection rate few percent of Alfven speed
+  quantitative: true
+  hedge: assert
+  statement: The stressed boundary relaxes almost exclusively via interchange reconnection, which dominates over flux opening and closing, with relaxation time of order 10 h.
+  loc:
+    sec: 3.1, 4
+    fig: Figs. 5, 6, 11
+    eq: ''
+    page: 6-8
+  quote_sha256: d171d197e04e746bc6a0af05f8f507345466acf3f12c030c86a772f7942db8e2
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: closed-field plasma released onto open field near HCS inner edge
+    parameters: cycle of opening/closing on ~30 h
+  quantitative: true
+  hedge: suggest
+  statement: Continual interchange reconnection near the streamer top releases closed-loop plasma into the solar wind, which could explain slow-wind charge-state and FIP characteristics.
+  loc:
+    sec: 4, 5
+    fig: Fig. 16
+    eq: ''
+    page: 9-10
+  quote_sha256: f07550a47f69dddfb96b426080124596f03f3ce32f0e6e9917fd0bbad4cd7012
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: whole coronal-hole boundary, including undriven longitudes and hemisphere
+    parameters: individual field lines interchange over 50 times in 30 h
+  quantitative: true
+  hedge: assert
+  statement: Interchange reconnection occurs along the entire boundary, even where no driving is applied, giving permanent change of connectivity far from the driven region.
+  loc:
+    sec: 3.1, 4
+    fig: Figs. 6-8
+    eq: ''
+    page: '7'
+  quote_sha256: aa65f25a1c5ec6fe025d67eb3f9ded8a199379d723809b2cc3014ff1901ecda9
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: bulk_flow_ke@solar_wind
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - 3b
+    - '4'
+    region: dynamic slow-wind region along HCS
+    parameters: width ~15 deg vs ~5 deg numerical background
+  quantitative: true
+  hedge: suggest
+  statement: The simulation supports the S-Web picture of a broad dynamic slow-wind source region, and the absence of disconnected open flux supports it against the diffusion-of-open-flux picture.
+  loc:
+    sec: 4, 5
+    fig: Fig. 17
+    eq: ''
+    page: '10'
+  quote_sha256: 1865c674e972ad369ce9169cec16bd9380609c550e0eab395543b1d030e179c1
+- id: C6
+  process:
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open and closed flux of the boundary
+    parameters: driver time scale vs Alfven travel time of few hours
+  quantitative: true
+  hedge: suggest
+  statement: Fast small-scale motions (granules, magnetic carpet) produce only Alfven wave noise and are not expected to release closed plasma; they may matter for heating and wind driving.
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 1ce15ee7423b8f94eba1ba7cc7e8d5fea341023b50f7e0ef2bc787e7eed74c97
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D MHD runs of a spherical wedge (1-30 Rsun) with a rotating surface flow of pi/2 and 2pi twist; boundary is twisted in the north and the south stays unchanged during driving.
+  uncertainty: Lundquist number ~1e4 vs solar ~1e12; effective numerical resistivity; single driver, dipole geometry, isothermal wind.
+  loc:
+    sec: 2, 3
+    fig: Figs. 3, 9
+    eq: ''
+    page: 3-8
+  quote_sha256: 87e9706d75eed258d00473a252424686141972ec0e17ce8629023e72308984d1
+- id: E2
+  kind: simulation
+  statement: Interchange reconnection rate peaks about 3 h after driving ends; amplitude 6 times larger for 2pi than pi/2; opening and closing are minor.
+  uncertainty: Not stated beyond qualitative statements.
+  loc:
+    sec: 3.1, 3.2
+    fig: Figs. 5, 11
+    eq: ''
+    page: 6, 8
+  quote_sha256: abf1d457276b98ac57e23908065d8719a2fb8dda9a93b4acbbc4a287c5e85be5
+- id: E3
+  kind: simulation
+  statement: Field-line tracing shows connectivity changes along the whole boundary from -20 to +20 deg longitude though only +-7 deg was driven; some lines interchange over 50 times.
+  uncertainty: Only lines interchanged twice or more are shown in accumulated map.
+  loc:
+    sec: '3.1'
+    fig: Figs. 6-8
+    eq: ''
+    page: '7'
+  quote_sha256: 188b467bfbd392a8526a3743b1df25a740b01332ca36eb84abc660a0abe244e8
+- id: E4
+  kind: simulation
+  statement: A field line seen at two times five minutes apart changes from closed to open with a kink near the helmet streamer top.
+  uncertainty: Single example field line.
+  loc:
+    sec: '4'
+    fig: Fig. 16
+    eq: ''
+    page: '9'
+  quote_sha256: a11fa2342d9ddbc6849a59587413ba7fc54eabb6cc63f6b7c731b43f0739ecc1
+- id: E5
+  kind: simulation
+  statement: Width of the dynamic region along HCS grows from about 5 deg (numerical background) to about 15 deg after driving.
+  uncertainty: Background width set by grid.
+  loc:
+    sec: '4'
+    fig: Fig. 17
+    eq: ''
+    page: '10'
+  quote_sha256: 0ebb70cfc0e4bedff5f8179fb39a8aa833d141a344f4c044e7f6466cf44563e0
+premises:
+- id: P1
+  statement: Slow wind has closed-corona-like composition and charge states and is strongly variable in quasi-periodic structures, associated with streamers and the current sheet.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 21c593925c801d0471b6c459f02c98571f3e880370bcd5a7bcaf624de562d89f
+- id: P2
+  statement: Closed regions are denser and hotter than open regions, with low-FIP elements enhanced 4-6 times in closed regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: ab85009dc635623e2faceae5b2631eb5d3b45382cf2e42bb93081a4d335dd854
+- id: P3
+  statement: Supergranular flows with time scales of about a day and speeds of order 1 km/s are the important drivers of the open-closed boundary.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 2.2
+    fig: ''
+    eq: ''
+    page: 3-4
+  quote_sha256: 9f86afe43abdbc8815fb2f97fedea67ed0f44d2369e1301ccb45b60f9a336d92
+- id: P4
+  statement: Stressed topologies with pre-existing separatrices and null points form current sheets on ideal-MHD time scales.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: fcabaa38754d706bbb306fcd1ba7deb1acf420f14c7d817f2fa7d6449a2b5e33
+assumptions:
+- id: A1
+  statement: Isothermal 1 MK fully ionized hydrogen atmosphere with a Parker wind, initial potential-field dipole with source surface at 3 Rsun.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: Eq. 4
+    page: '3'
+  quote_sha256: 57b8e2339d5b7ea98a82ad12090e17773e9b6b8ab783c3ce2f45cd33966fe79c
+- id: A2
+  statement: A single rotating supergranule-like flow, larger than real and faster than real, represents photospheric driving.
+  loc:
+    sec: '2.2'
+    fig: Fig. 2
+    eq: Eqs. 5-12
+    page: 4-5
+  quote_sha256: 4906e3e5409be8a3b67ae3f094d595aa052b36ee6abfdaaaf63993d81e7b5c80
+- id: A3
+  statement: Open field is defined as lines reaching beyond 12 Rsun; closed as lines with both footpoints at the surface and apex below 12 Rsun.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 56b13f18bf974012f5e810c6a15088a3d0f9533c87f83aa4c079fadde66cdbd9
+- id: A4
+  statement: No explicit resistivity; reconnection occurs through numerical diffusion at grid scale.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 7acd6cb771b500d26837996e7036aaa50fce2cc7ccf7566f5792e19ebc1ace73
+reasoning:
+- from:
+  - E1
+  - A2
+  - P3
+  to: C1
+  note: Boundary rotated by pi/2 with almost no relaxation during driving.
+- from:
+  - E1
+  - E2
+  - A3
+  to: C2
+  note: South is unchanged, so connectivity change in the north must be interchange.
+- from:
+  - E3
+  - E4
+  - P4
+  to: C4
+  note: Accumulated connectivity map and kink location.
+- from:
+  - E2
+  - E4
+  - P1
+  - P2
+  to: C3
+  note: Released closed plasma is linked to observed slow-wind composition by comparison, not simulated.
+- from:
+  - E5
+  - E3
+  - P1
+  to: C5
+  note: Broad dynamic region and no disconnected open flux.
+predictions:
+- id: F1
+  statement: Slow-wind plasma should be closed-loop plasma released after a day or more in the corona, with release cycles of about 30 h.
+  discriminates:
+  - interchange_reconnection
+  observable: charge-state abundance and FIP enhancement of slow wind
+- id: F2
+  statement: Spacecraft sampling a single field line could sample plasma from remote regions on the Sun.
+  discriminates:
+  - interchange_reconnection
+  observable: composition variability along a single flux tube
+diagnostics:
+- id: D1
+  quantity: FIP bias and ionic charge state of slow wind
+  result: Slow wind has closed-corona-like values, used as motivation (not computed).
+  discriminates:
+  - interchange_reconnection
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: c125d200afb4f52fd4684993f7c1c6a23360dea8527d8f5df42c35cde960d635
+limitations:
+- by: author
+  statement: Lundquist number ~1e4, orders of magnitude below solar; argued not to alter the balance.
+- by: author
+  statement: Simplest geometry and a single driver; real photospheric driving is random and continuous.
+- by: author
+  statement: North-south oscillation of interchange rate is an artifact of driving only one hemisphere.
+- by: extractor
+  statement: No plasma composition or heating is modelled; link to FIP and charge states is by argument only.
+missing:
+- field: heating or wind acceleration energetics
+  reason: not_stated
+overflow: []

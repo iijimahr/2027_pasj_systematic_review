@@ -1,0 +1,173 @@
+blind_id: Kcd90aca549
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal hole boundary (streamer and pseudostreamer separatrices)
+    parameters: supergranular-like vortical driving, max ~10 km/s, 10 hr
+  quantitative: false
+  hedge: assert
+  statement: Photospheric driving flows inject energy and deform the field; stresses accumulate on the helmet-streamer and pseudostreamer separatrix surfaces and induce interchange reconnection.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: magnetic_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: pseudostreamer vs helmet-streamer coronal hole boundary
+    parameters: same driving applied at each boundary
+  quantitative: true
+  hedge: assert
+  statement: Interchange reconnection occurs much more readily at the pseudostreamer boundary, so that boundary stays smoother while the helmet-streamer boundary becomes highly distorted.
+- id: C3
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: pseudostreamer field lines
+    parameters: field-line length
+  quantitative: false
+  hedge: suggest
+  statement: 'A major cause of the difference is field-line length: a given footpoint motion stresses the shorter pseudostreamer field lines proportionately more, stimulating interchange reconnection more readily.'
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: coronal hole boundaries as slow-wind source
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Coronal hole boundary regions, shaped by interchange reconnection, are critical in coupling the corona to the heliosphere as formation regions of the slow solar wind.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D isothermal MHD simulation with gravity of a midlatitude coronal hole bounded by a pseudostreamer and a helmet streamer, outer boundary 30 Rsun; vortical flows (25 Mm diameter, ~5.5 hr each, max ~10 km/s) applied at one boundary or the other for 10 hr.
+  uncertainty: Vortices larger and much faster than real supergranules; sub-supergranular driving ignored; isothermal T = 1 MK.
+- id: E2
+  kind: simulation
+  statement: At the end of the runs, the last closed-flux surface and synthetic EUV images show a visibly much more complicated coronal hole boundary when the helmet-streamer boundary is driven than when the pseudostreamer boundary is driven.
+  uncertainty: Qualitative visual comparison; synthetic emission from postprocessed 1D profiles.
+- id: E3
+  kind: analysis
+  statement: 'Box-counting fractal dimension of the synthetic coronal hole boundary: low-temperature line 1.079 (start), 1.138 (pseudostreamer drive), 1.246 (helmet-streamer drive); higher-temperature line 1.035, 1.096, 1.178.'
+  uncertainty: No error bars given; higher-temperature line values systematically lower due to less sharp boundary.
+- id: E4
+  kind: analysis
+  statement: 'Photospheric perimeter of the coronal hole: pseudostreamer drive gives a modest increase (factor ~1.2) saturating near 20,000 s; helmet-streamer drive gives a systematic increase not saturated by the end; total area roughly constant.'
+  uncertainty: Factor likely influenced by the magnetic Reynolds number; relative rather than absolute increases are meaningful.
+- id: E5
+  kind: simulation
+  statement: 'Synthetic EUV emission: the low-temperature line closely matches the magnetic coronal hole boundary, while the higher-temperature line follows it less closely, with the hole appearing enlarged on the pseudostreamer side and narrower on the helmet-streamer side.'
+  uncertainty: Line-of-sight and perspective effects; instrument response ignored.
+premises:
+- id: P1
+  statement: The slow solar wind appears to be associated with coronal hole boundaries, and interchange reconnection between open and closed flux has been proposed to produce some of its properties.
+  source: external
+- id: P2
+  statement: Observed coronal hole boundaries appear fuzzy or ragged rather than sharp.
+  source: external
+- id: P3
+  statement: Analyses of observed photospheric motions show complex mixing producing small-scale structures, and […].
+  source: external
+assumptions:
+- id: A1
+  statement: 'Isothermal MHD plasma at 1 MK for the dynamics; temperature and density are assigned afterward from two 1D hydrodynamic profiles (open: transonic wind; closed: near-static loop) depending on field-line connectivity.'
+- id: A2
+  statement: Photospheric driving is represented by purely vortical flows larger and faster than real supergranules.
+- id: A3
+  statement: Synthetic emission assumes plasma in thermal equilibrium and neglects other emission sources and instrument response.
+reasoning:
+- from:
+  - E1
+  - A2
+  - P3
+  to: C1
+  note: Imposed vortical footpoint flows deform the field and stress separatrices, triggering interchange reconnection in the simulation.
+- from:
+  - E2
+  - E3
+  - E4
+  - A1
+  - A3
+  to: C2
+  note: Boundary complexity (visual, fractal dimension, perimeter) is lower for pseudostreamer drive, interpreted as more ready interchange reconnection smoothing it.
+- from:
+  - E1
+  to: C3
+  note: Explanation offered via shorter pseudostreamer field lines receiving greater stress per footpoint displacement.
+- from:
+  - P1
+  - C2
+  to: C4
+  note: Links boundary dynamics to slow-wind formation via prior association; not computed in the paper.
+predictions:
+- id: F1
+  statement: Helmet-streamer portions of coronal hole boundaries should be more complex (higher fractal dimension, longer boundary) than pseudostreamer portions in high-resolution EUV/X-ray observations; average fractal dimension over a statistically significant labeled set is proposed.
+  discriminates:
+  - interchange_reconnection
+  observable: box-counting fractal dimension and perimeter of coronal hole boundary segments in EUV/X-ray images
+- id: F2
+  statement: Boundary deformation in the simulation should match observed deformation after several days when accounting for faster simulated flows.
+  discriminates:
+  - footpoint_stressing
+  observable: temporal evolution of coronal hole boundary deformation
+diagnostics:
+- id: D1
+  quantity: box-counting fractal dimension of coronal hole boundary
+  result: helmet-streamer drive > pseudostreamer drive > initial in both synthetic EUV lines
+  discriminates:
+  - interchange_reconnection
+- id: D2
+  quantity: coronal hole perimeter at photosphere
+  result: ~1.2 increase saturating for pseudostreamer drive; unsaturated systematic increase for helmet-streamer drive
+  discriminates:
+  - interchange_reconnection
+limitations:
+- by: author
+  statement: Primary limitation is the simplified temperature and density models on open and closed field lines; thermal nonequilibrium, time-dependent heating and other effects are not modeled.
+- by: author
+  statement: Driving is simplified (sub-supergranular scales ignored; vortices larger and faster than real).
+- by: author
+  statement: Perimeter growth factor likely depends on the magnetic Reynolds number; future work should add thermodynamics.
+- by: author
+  statement: Effect must be distinguished from variations below the supergranular scale in observations.
+- by: extractor
+  statement: No heating or wind acceleration is computed; energy conversion by reconnection is not quantified, only boundary morphology.
+missing:
+- field: 'diagnostics: composition / charge state'
+  reason: not_stated
+overflow: []

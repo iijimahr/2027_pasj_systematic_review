@@ -1,0 +1,246 @@
+blind_id: K81189e28ae
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: small-scale cancelling bipoles under a horizontal overlying field
+    parameters: 3D resistive MHD, stratified atmosphere, B0 = 15-114 G, convergence up to 1 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Reconnection driven by photospheric flux cancellation releases energy that can be an important mechanism for chromospheric and coronal heating (nanoflares); the 3D results support the earlier analytical proposal.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: cancelling region current sheet at separator
+    parameters: fast reconnection, Alfven Mach number about 0.075
+  quantitative: true
+  hedge: assert
+  statement: Analytical estimates of inflow field, inflow speed, current-sheet length and Poynting influx agree with the 3D simulation after correcting for the partial ring length, so cancellation energy release can be estimated from cancellation parameters.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: cancelling region with reconnection in corona/upper transition region
+    parameters: null initially at 1.8-3.6 Mm
+  quantitative: true
+  hedge: assert
+  statement: Reconnection in the corona or upper transition region produces hot ejections (0.6-2 MK, 25-125 km/s), typical of small-scale coronal and transition-region jets.
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: cancelling region with low-lying null
+    parameters: null near photosphere to base of transition region
+  quantitative: true
+  hedge: assert
+  statement: Reconnection lower in the atmosphere also produces cool ejections (0.01-0.2 MK, 5-50 km/s), including displaced dense material accelerated by outflow collision with the ambient field; these resemble surges.
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: cancelling regions, plage and network minority polarities
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Cancellation-driven reconnection at lower heights may be associated with spicules and with jet-like features at loop footpoints and in plage/network around unresolved minority polarities.
+- id: C6
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: shock_dissipation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: vicinity of reconnection region
+    parameters: ''
+  quantitative: false
+  hedge: assert
+  statement: Shocks accelerate the reconnection outflows near the reconnection region; outflows are diverted sideways by the overlying field, where further shocks may develop.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Simulated inflow magnetic field, inflow velocity and current-sheet length agree well with analytical estimates; mean inflow Alfven Mach number is 0.075 during 10-40 min.
+  uncertainty: Current-sheet length taken as vertical extent on the axis; inflow values averaged over surfaces 0.2 Mm from the sheet.
+- id: E2
+  kind: simulation
+  statement: Analytical Poynting influx exceeds simulated value by up to a factor 2; correcting by the ratio of reconnecting length l to pi zS gives good agreement, also for other cases.
+  uncertainty: Peak influx of order 10^23 erg/s (Fig. 9 axis).
+- id: E3
+  kind: simulation
+  statement: Reconnection is driven only along the part of the null ring in low plasma beta (between y = +-3.5 Mm), not along the whole semicircle.
+  uncertainty: Depends on imposed stratification and initial potential field.
+- id: E4
+  kind: simulation
+  statement: 'Varying the null height (5 cases, 0.9-3.6 Mm): high null gives hot ejection first (12 min) and cool later (30 min); lower nulls give smaller time separation; null near photosphere gives only cool ejection.'
+  uncertainty: Five discrete cases.
+- id: E5
+  kind: simulation
+  statement: Because nulls along the ring span heights, hot and cool outflows appear spatially offset and with time delays; maps of maximum hot/cool velocity versus y and t show this.
+  uncertainty: ''
+- id: E6
+  kind: simulation
+  statement: 'Hot ejections: 0.6-2 MK, 1e-13 to 1e-15 g/cm3, 25-125 km/s, widths 4-8 Mm, lengths >= 12 Mm. Cool ejections: 0.01-0.2 MK, 1e-12 to 1e-14 g/cm3, 5-50 km/s, widths 2-4 Mm, lengths 3-10 Mm; case 5 gives ~6300 K ejection.'
+  uncertainty: Hot ejections reach domain boundary so lengths are lower limits.
+- id: E7
+  kind: simulation
+  statement: After about 36 min the photospheric field weakens to beta > 1, the driver can no longer move the overlying field and reconnection gradually stops.
+  uncertainty: ''
+- id: E8
+  kind: theory
+  statement: 'Analytical model: two cancelling sources in a uniform horizontal field form a separator ring; Poynting influx into the current sheet for fast reconnection is derived and 0.8 of it is taken as converted to heat.'
+  uncertainty: Steady-state, sources aligned with overlying field, equal flux.
+premises:
+- id: P1
+  statement: High-resolution balloon-borne magnetograms show the flux cancellation rate is an order of magnitude higher than previously thought.
+  source: external
+- id: P2
+  statement: Cancellation at coronal loop footpoints has been suggested as responsible for loop brightening; reconnection with cancellation was proposed to heat X-ray bright points.
+  source: external
+- id: P3
+  statement: Earlier 2D simulations validated the analytical estimates and found hot, cool, or combined ejections depending on null height.
+  source: external
+- id: P4
+  statement: During fast reconnection a fixed fraction of inflowing Poynting energy is converted to heat; Alfven Mach number around 0.075 is typical of fast reconnection.
+  source: general
+- id: P5
+  statement: Observations show hot and cool ejections (Ellerman bombs, UV bursts, surges, EUV/X-ray jets) above cancellation regions, with time delays of about 5-10 min, co-temporal or offset.
+  source: external
+assumptions:
+- id: A1
+  statement: Two subsurface point-like sources of equal flux converge at up to 1 km/s inside a uniform horizontal overlying field, imposed at the lower boundary.
+- id: A2
+  statement: Low uniform explicit resistivity; numerical diffusion dominates reconnection in the current sheet.
+- id: A3
+  statement: Initial potential field in a simple hydrostatic stratified atmosphere (tanh temperature profile, corona 0.61 MK); no self-consistent emergence.
+- id: A4
+  statement: Heat conduction, viscous and Joule heating included; radiation not mentioned in the energy equation.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E8
+  - P4
+  to: C2
+  note: All reconnection parameters and Poynting influx match theory, so heat release (a fixed fraction) is expected to match as well.
+- from:
+  - C2
+  - P1
+  - P2
+  to: C1
+  note: Validated energy estimate combined with high observed cancellation rates supports cancellation nanoflares as a heating mechanism.
+- from:
+  - E4
+  - E5
+  - E6
+  - P3
+  to: C3
+  note: Null height controls temperature of outflows; high reconnection gives hot jets.
+- from:
+  - E4
+  - E6
+  - P5
+  to: C4
+  note: Low reconnection accelerates dense material into cool ejections resembling surges.
+- from:
+  - P5
+  - E6
+  to: C5
+  note: Extrapolated qualitatively to spicules and plage jets; not simulated.
+- from:
+  - E6
+  to: C6
+  note: Stated description of outflow acceleration, not analysed in detail.
+predictions:
+- id: F1
+  statement: In cancelling regions, hot and cool ejections occur with or without time delay and spatial offset depending on reconnection height and local plasma beta.
+  discriminates:
+  - magnetic_reconnection
+  - flux_cancellation
+  observable: co-spatial / offset multi-thermal jets and their time delays above cancelling bipoles
+- id: F2
+  statement: Spatial extent of jets from a cancelling region depends on the local plasma beta, since only the low-beta part of the null ring reconnects.
+  discriminates:
+  - magnetic_reconnection
+  observable: jet width vs local plasma beta
+- id: F3
+  statement: Energy release rate can be predicted from measured cancellation parameters (flux, convergence speed, ambient field).
+  discriminates:
+  - flux_cancellation
+  observable: photospheric flux, convergence speed, overlying field strength
+diagnostics:
+- id: D1
+  quantity: temperature, density, velocity of ejections
+  result: hot 0.6-2 MK, 25-125 km/s; cool 0.01-0.2 MK, 5-50 km/s
+  discriminates:
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: Numerical resistivity dominates, so the heat release rate is not compared with theory.
+- by: author
+  statement: Initial potential field in simple stratified atmosphere; self-consistent emergence would give different density/temperature in the magnetised region.
+- by: author
+  statement: Only horizontal overlying field aligned with sources; oblique fields and other configurations left for future work.
+- by: author
+  statement: Plasmoid-induced reconnection could affect jet temperature and density.
+- by: extractor
+  statement: No quantitative comparison of released energy with chromospheric/coronal heating requirements is given in this paper; heating claim rests on earlier analytical work.
+missing: []
+overflow: []

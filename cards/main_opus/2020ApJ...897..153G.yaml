@@ -1,0 +1,338 @@
+schema_version: '0.2'
+card_id: 2020ApJ...897..153G
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: two neighbouring opposite-polarity loops, chromosphere to low corona
+    parameters: B0 = 40 G, l0 = 3.5 Mm, 2.5D resistive MHD
+  quantitative: true
+  hedge: assert
+  statement: Jets with features of Type II spicules and cool coronal jets form when reconnection between two neighbouring opposite-polarity loops accelerates the plasma, without any imposed velocity pulse.
+  loc:
+    sec: '4'
+    fig: '4'
+    eq: ''
+    page: 6, 10
+  quote_sha256: 6c478123e4595023d6d1b8aefe45747711485bc74c6ce963fecd0d19230efd49
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: spicule-like jet
+    parameters: eta = 3.97e-8 to 2.5e-7 (code units), kappa = 0
+  quantitative: true
+  hedge: assert
+  statement: Increasing magnetic resistivity over the explored range does not significantly change jet morphology, velocity or temperature; apex temperature rises only by about 2%.
+  loc:
+    sec: 3.2, 4
+    fig: 4a, 4b, 4e
+    eq: ''
+    page: 6, 10
+  quote_sha256: ae694e703285f5e7fbfee6e3f74dd59600e6c3c240a3907778c686f15c20aa86
+- id: C3
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: jet apex in contact with corona
+    parameters: kappa = 0 to 32755 (code units)
+  quantitative: true
+  hedge: assert
+  statement: Field-aligned thermal conduction heats the jet apex (to about 73000 K vs about 58000 K without conduction), makes jets reach greater heights and makes the apex thinner.
+  loc:
+    sec: '4'
+    fig: 2, 4f
+    eq: '6'
+    page: '6'
+  quote_sha256: ca63127676f1be0870bc2c722f43a73a5f89d7079f1f9855ac243c7a70531175
+- id: C4
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: jet apex vs jet body
+    parameters: kappa > 0
+  quantitative: false
+  hedge: assert
+  statement: Heat flux maps show that the jet apex exchanges energy with the corona more efficiently than the jet body, where the temperature gradient is nearly perpendicular to the field.
+  loc:
+    sec: '3.2'
+    fig: 2f, 2i, 3h, 3i
+    eq: '6'
+    page: '5'
+  quote_sha256: 0d6b7b6ff3513499a23c31f67007e62d3c16485199ab104e2e210cc5e8ec48a0
+- id: C5
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kelvin_helmholtz_instability
+    to: vortex_flow_ke@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: jet apex
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: A bulb at the jet apex and vorticity at its sides may relate to a Kelvin-Helmholtz type instability, which is suppressed by the magnetic field; the vorticity could come from cold gas interacting with hot corona.
+  loc:
+    sec: '3.2'
+    fig: 3j-l
+    eq: ''
+    page: 5, 6
+  quote_sha256: 085d8ef6c3562b4b002f7779735baaff308440fc056f4c71484be2aa76956ad8
+- id: C6
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: spicule-like jet
+    parameters: ''
+  quantitative: true
+  hedge: suggest
+  statement: The simulated jets reach 7.3-7.7 Mm with early speeds near 100 km/s, comparable to Type II spicules, but later speeds of 15-30 km/s fall below the observed lower limit.
+  loc:
+    sec: '3.2'
+    fig: 4b, 4d
+    eq: ''
+    page: '5'
+  quote_sha256: ab94728d40176f271ad200bf64a1c081730d21ace6e31f82793199a6c65cb693
+evidence:
+- id: E1
+  kind: simulation
+  statement: Ten 2.5D runs varying resistivity and conductivity; maximum height 7.3 Mm (kappa = 0) to 7.7 Mm (highest kappa); apex width 1.1 to 0.82 Mm; apex temperature 55395-73049 K; all reach maximum at 210 s.
+  uncertainty: Single magnetic configuration; grid 300 x 375 over 8 x 10 Mm; no error estimates given.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: 5 (Table 1)
+  quote_sha256: 873ab73c3c306d0378edf2af21f062862129ad2a361b662458b1c54bc97f6b98
+- id: E2
+  kind: simulation
+  statement: Apex temperature increases by 2.1% over the resistivity range (kappa = 0) and by about 8.1% over the conductivity range.
+  uncertainty: Averages at t = 210 s only.
+  loc:
+    sec: '3.2'
+    fig: 4e, 4f
+    eq: ''
+    page: '6'
+  quote_sha256: 8fe2842cb3301313dd978eabc8085b0b622fd470b04aa891c2e3a1250a1c336b
+- id: E3
+  kind: simulation
+  statement: Vertical velocity reaches about 100 km/s during 0-50 s and decreases to 15-30 km/s after 60 s; a bump near t ~ 100 s is attributed to reconnection-driven acceleration and is higher for larger kappa.
+  uncertainty: Velocity averaged along the jet.
+  loc:
+    sec: '3.2'
+    fig: 4b, 4d
+    eq: ''
+    page: 5, 6
+  quote_sha256: b50131602fb3057beae40e031996a866ec02d00d969365c39bb064e0614477fa
+- id: E4
+  kind: simulation
+  statement: Heat flux magnitude is large […] it, near zero inside the jet body between 2 and 7 Mm.
+  uncertainty: Qualitative from maps.
+  loc:
+    sec: '3.2'
+    fig: 2f, 2i
+    eq: '6'
+    page: '5'
+  quote_sha256: cc48b49b6240b5eab9037580281906c88acf1392b877a24923c092c97a3fdee7
+- id: E5
+  kind: analysis
+  statement: 'Comparison with observations: apex width 0.8-1.1 Mm is about four times observed RRE/RBE widths of 0.25 Mm, but the jet body width 0.2-0.6 Mm is close to observed spicule widths.'
+  uncertainty: Different width definitions between simulation and observations.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 0070c3ee25eb46a6bc4344c6380e978b24213d94aa728878137552a704facfbc
+- id: E6
+  kind: simulation
+  statement: Vorticity develops at the sides of the jet apex and does not apparently change with conductivity; field lines flatten near the apex when conduction is on.
+  uncertainty: Qualitative.
+  loc:
+    sec: '3.2'
+    fig: '3'
+    eq: ''
+    page: '6'
+  quote_sha256: d3247a69f4b4dbe6aa7bea8876d67efa89226faf71cd6a6a3e115e51c39d3b78
+premises:
+- id: P1
+  statement: Type II spicules reach 3-9 Mm, live 50-150 s, move upward at 30-110 km/s with temperatures of order 1e4 K.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 6d80338d6bce75a5eec0f46e4c549ed7604f680dacf19c7e2b27fc16f7330689
+- id: P2
+  statement: Spicules may supply energy and material to the upper solar atmosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: de1541a3f076a4ee1f0bfafa402ec743d52c16af4a469575b942755deeb18679
+- id: P3
+  statement: Earlier work with the same setup showed that reconnection in a resistive scenario can form jets with Type II spicule features, and that the KH-type instability is suppressed by the field.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 4f701fe419abbb5aba0426d09136c6e0e99faa8f8b3c4d93ad4006352bfe11f8
+- id: P4
+  statement: Resistivity values 0.05-0.3 Ohm m suit a fully ionized atmosphere; conductivity 1e-11 is typical of the chromosphere and 9e-12 of the corona (SI units).
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 1df57f3df0a55f0191396b1268d9b575c6fa7d3d39bf5a0c4459248d7efabb08
+assumptions:
+- id: A1
+  statement: 2.5D slab symmetry; two symmetric opposite-polarity potential loops (B0 = 40 G, l0 = 3.5 Mm) in a hydrostatic semi-empirical chromosphere-TR atmosphere.
+  loc:
+    sec: 2.2, 2.3
+    fig: '1'
+    eq: '7'
+    page: '3'
+  quote_sha256: e6c8d50d92de64d5a0130243b240298dc751a03d14b83407b66e21937a4106b3
+- id: A2
+  statement: Plasma treated as fully ionized, justified by ion-neutral collision times shorter than jet evolution time; no radiation, partial ionization or ambipolar diffusion.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: 3, 4
+  quote_sha256: e3c96d835b5bc5a13943f731e8bae3e377f49a45b5b80462078b11d75f2fd091
+- id: A3
+  statement: Thermal conduction acts only along field lines (Spitzer-type T^5/2 form).
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: '6'
+    page: '3'
+  quote_sha256: f2705b5c3d2fac3d0c5a2beb893bfc924f68715b080b366f28de8f2039bb7df5
+- id: A4
+  statement: Outflow boundary conditions on all faces; no imposed driver or pulse.
+  loc:
+    sec: 2.3, 4
+    fig: ''
+    eq: ''
+    page: 3, 10
+  quote_sha256: cb5f7c1b0cf0849c78e69321ca3c68b338f91b17c0f033cf2b9d92fed61e9279
+reasoning:
+- from:
+  - A1
+  - A4
+  - E3
+  - P3
+  to: C1
+  note: With no imposed pulse, the jet forms and accelerates via reconnection of the opposite-polarity loops, seen as a velocity bump at ~100 s.
+- from:
+  - E1
+  - E2
+  to: C2
+  note: Runs 1-4 vary only resistivity; height, width, temperature barely change.
+- from:
+  - A3
+  - E1
+  - E2
+  - E4
+  to: C3
+  note: Runs 5-8 vary conductivity; height increases, apex thins and heats.
+- from:
+  - A3
+  - E4
+  to: C4
+  note: Heat flux is a projection of grad T on field; large only at the apex where grad T is field-aligned.
+- from:
+  - E6
+  - P3
+  to: C5
+  note: Apex bulb and side vorticity interpreted as possible KH instability, suppressed by field per earlier work.
+- from:
+  - E3
+  - E5
+  - P1
+  to: C6
+  note: Simulated height, speed and width compared with observed spicule ranges.
+predictions:
+- id: F1
+  statement: Jet-apex temperature and maximum height depend on field-aligned conductivity, potentially giving a plasma diagnostic, but the problem may be degenerate with field strength or atmosphere model; observations must constrain parameters.
+  discriminates:
+  - thermal_conduction
+  observable: Jet-apex temperature, maximum height and width of spicules
+diagnostics:
+- id: D1
+  quantity: Jet-apex temperature and maximum height
+  result: Higher conductivity gives ~73000 K vs ~58000 K and 0.4 Mm greater height
+  discriminates:
+  - thermal_conduction
+  loc:
+    sec: '4'
+    fig: 4f
+    eq: ''
+    page: '6'
+  quote_sha256: 680358d50fdc65b6e727c19da8ed3dd4f7214026379b4e27276fb83f73a56153
+limitations:
+- by: author
+  statement: The two-loop magnetic configuration is very simple and approximate.
+- by: author
+  statement: 'The problem may be degenerate: same jet temperature and height could be obtained with or without conduction by changing field or atmosphere model.'
+- by: author
+  statement: Later-stage speeds (15-30 km/s) are below observed Type II spicule speeds; apex width is about four times observed RRE/RBE widths.
+- by: author
+  statement: Heat transfer alters the initial background before the jet propagates, which deserves special attention.
+- by: extractor
+  statement: No radiation, partial ionization or ambipolar diffusion; small domain (10 Mm) and 2.5D; no energy budget for coronal heating is computed.
+missing:
+- field: energy flux into corona
+  reason: not_stated
+overflow: []

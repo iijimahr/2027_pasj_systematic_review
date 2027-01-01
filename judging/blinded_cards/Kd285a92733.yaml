@@ -1,0 +1,221 @@
+blind_id: Kd285a92733
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: chromosphere, global (large length scales)
+    parameters: semi-empirical chromospheric model, B = 30 G; protons and heavy ions (mi = 30 mp)
+  quantitative: true
+  hedge: assert
+  statement: Farley-Buneman type electrostatic instabilities driven by neutral gas flows (cross-field currents) cannot be responsible for chromospheric heating at global length scales.
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: lower and middle/upper chromosphere
+    parameters: super-critical cross-field currents; effective heating parameter up to 30
+  quantitative: false
+  hedge: assert
+  statement: Even with electron and ion thermal modifications, FB-type instabilities are less efficient heating mechanisms than the direct collisional (Joule) dissipation of the cross-field currents that drive them, in both lower and middle/upper chromosphere.
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  - from: kinetic_plasma_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: local sites in chromosphere with cross-field currents above threshold
+    parameters: current velocity above threshold
+  quantitative: false
+  hedge: possible
+  statement: FB-type instabilities may still develop locally where cross-field currents exceed the threshold and contribute to heating locally.
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: middle/upper and lower chromosphere
+    parameters: Coulomb collisions included; protons and heavy ions
+  quantitative: false
+  hedge: assert
+  statement: Coulomb collisions strongly reduce the destabilizing ion thermal effect, so the ion thermal instability can be neglected for chromospheric FB-type instabilities.
+- id: C5
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: chromosphere, 400-1600 km
+    parameters: effective heating parameter 0, 1, 10, 30; B = 30 G
+  quantitative: true
+  hedge: assert
+  statement: Electron thermal effects significantly lower the threshold current velocity for the instability; for protons the reduction is about tenfold at effective heating parameter 30, smaller for heavy ions.
+- id: C6
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: kinetic_instability
+    to: kinetic_plasma_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: middle/upper chromosphere (~1000-1400 km)
+    parameters: proton magnetization > 1
+  quantitative: false
+  hedge: assert
+  statement: Coulomb collisions reduce the stabilizing Hall response more than the destabilizing Pedersen response, making the instability possible even for magnetized ions in the upper chromosphere.
+evidence:
+- id: E1
+  kind: theory
+  statement: Linear modal analysis of 5-moment-like multi-fluid equations (electrons, ions, neutrals) gives the instability growth rate including ion thermal terms and Coulomb collisions.
+  uncertainty: Leading order in small parameters; long-wavelength, low-frequency limit.
+- id: E2
+  kind: analysis
+  statement: Threshold current velocity versus height (400-1600 km) for effective heating parameter 0, 1, 10, 30; for protons it drops strongly with heating parameter, from about 12 km/s scale to a few km/s or below.
+  uncertainty: Axis values read from garbled figure; depends on heating parameter which is uncertain.
+- id: E3
+  kind: analysis
+  statement: Characteristic validity wavelengths versus height; unstable FBI wavelengths 10-100 cm in the lower chromosphere (heavy ions) and 100-1000 cm in the upper chromosphere (protons).
+  uncertainty: Based on one semi-empirical model, B = 30 G.
+- id: E4
+  kind: analysis
+  statement: Minimum isothermal threshold (from earlier work) of about 2 km/s at 850 km, corresponding to a current density far above the observed currents at scales of 100 km and above.
+  uncertainty: Observed current from a single sunspot measurement; small-scale currents not observed.
+- id: E5
+  kind: analysis
+  statement: Ratio of Coulomb to electron-neutral collision frequency exceeds unity above about 1000 km; proton magnetization exceeds unity in the upper chromosphere.
+  uncertainty: From semi-empirical model, B = 30 and 90 G.
+premises:
+- id: P1
+  statement: Measured acoustic wave fluxes in the chromosphere are one to two orders of magnitude below what heating requires.
+  source: external
+- id: P2
+  statement: Observed currents at scales of about 100 km and longer are about 5e4 statampere/cm2, much smaller than the FBI threshold.
+  source: external
+- id: P3
+  statement: Super-threshold currents would produce ion-neutral frictional heat at least an order of magnitude above chromospheric radiative losses, so the FBI cannot be the global heating mechanism (earlier analysis).
+  source: external
+- id: P4
+  statement: In the ionospheric E-region, the instability produces plasma irregularities and electron heating is enhanced by wave parallel electric fields by a factor of 10-30.
+  source: external
+- id: P5
+  statement: Coulomb collisions make the FBI possible in the chromosphere between about 1000 and 1400 km even for magnetized ions.
+  source: external
+- id: P6
+  statement: Observed fast brightenings are not frequent enough to explain chromospheric UV emission; observed sunspot currents are insufficient for resistive heating.
+  source: external
+assumptions:
+- id: A1
+  statement: Uniform magnetic field with neutral background flow perpendicular to it; perturbations of neutrals ignored; quasi-neutrality; inertialess electrons.
+- id: A2
+  statement: Constant electron-neutral and ion-neutral collision cross-sections, which artificially enhance neutral collision rates at larger heights.
+- id: A3
+  statement: A single effective heating parameter combines wave heating of electrons and ions with inelastic collisional cooling; it is not analysed separately.
+- id: A4
+  statement: Background atmosphere from one semi-empirical chromospheric model with B = 30 G; heavy ions dominate below about 1000 km, protons above.
+- id: A5
+  statement: Two-dimensional perturbations with wave vectors perpendicular to the field; long-wavelength low-frequency limit.
+reasoning:
+- from:
+  - E1
+  - E5
+  - A1
+  - A5
+  to: C4
+  note: Growth rate with Coulomb collisions shows the ion thermal driving term is suppressed by large collision ratio in both lower and upper chromosphere.
+- from:
+  - E1
+  - E2
+  - A3
+  - A4
+  to: C5
+  note: Including electron thermal terms yields a lower threshold current velocity, plotted versus height for several heating parameters.
+- from:
+  - E2
+  - E4
+  - P2
+  - P3
+  to: C1
+  note: Even the reduced threshold is far above observed currents, and super-threshold currents would heat directly via friction more than needed, so the instability is not the global heating agent.
+- from:
+  - P3
+  - E2
+  to: C2
+  note: Threshold reduction is insufficient to make instability heating comparable to direct collisional heating by super-critical currents.
+- from:
+  - E3
+  - A4
+  to: C3
+  note: Locally strong currents can trigger the instability and produce small-scale irregularities and local heating.
+- from:
+  - E1
+  - E5
+  - P5
+  to: C6
+  note: Physical interpretation of the Coulomb term in the growth rate in terms of Pedersen and Hall responses.
+predictions:
+- id: F1
+  statement: 'Plasma density irregularities produced by the instabilities should scintillate radio waves of similar wavelength: about 10 cm for the lower chromosphere and up to 1000 cm for the upper chromosphere, indicating over-threshold currents.'
+  discriminates:
+  - kinetic_instability
+  observable: decimetric/metric radio scintillations through the chromosphere
+diagnostics:
+- id: D1
+  quantity: radio wave scintillation wavelength
+  result: 'proposed only: ~10 cm indicates instability in lower chromosphere, <1000 cm in upper chromosphere'
+  discriminates:
+  - kinetic_instability
+limitations:
+- by: author
+  statement: Additional electron heating by parallel electric fields in the waves is not included; it could matter in the chromosphere as in the ionosphere.
+- by: author
+  statement: Heating factor and inelastic electron collision rates are uncertain; a better model for electron- and ion-neutral collisions is needed.
+- by: extractor
+  statement: Linear analysis only; no nonlinear saturation or heating rate is computed for the instability itself, so the efficiency comparison is order-of-magnitude reasoning relying on an earlier study.
+- by: extractor
+  statement: Single semi-empirical atmosphere and single field strength for the threshold curves.
+missing:
+- field: 'evidence: observation'
+  reason: not_stated
+overflow: []

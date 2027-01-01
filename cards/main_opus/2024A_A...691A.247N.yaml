@@ -1,0 +1,312 @@
+schema_version: '0.2'
+card_id: 2024A&A...691A.247N
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: active region, moat flow around trailing sunspot
+    parameters: negative-polarity moving magnetic features colliding with positive plage ~7 Mm from sunspot
+  quantitative: false
+  hedge: suggest
+  statement: UV bursts (~8x10^4 K) at polarity inversion lines between moving small negative-polarity features and positive plage are driven by magnetic reconnection between these opposite-polarity fields.
+  loc:
+    sec: 3.2; Abstract
+    fig: '5'
+    eq: ''
+    page: 7-8
+  quote_sha256: e1a83b4cd46bdf0a825240cd4d3b670978dd56312d67ec1ae379739772027f5c
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region, sunspot moat
+    parameters: surges of 5 Mm (hot) and ~37 Mm footpoint separation (cool) from same ~7x7 Mm2 region
+  quantitative: true
+  hedge: suggest
+  statement: The same reconnection between fast-moving low-lying flux and a stable loop-like topology drives surges that carry chromospheric/transition-region material upward, one filling a closed active-region loop.
+  loc:
+    sec: '5'
+    fig: 7, 8
+    eq: ''
+    page: '12'
+  quote_sha256: d27eda6ccd2fa507c2ac489b1c3a325792da450d6a12dba64137b7e014197bbe
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: short surge from northern UV burst
+    parameters: length ~5 Mm, plane-of-sky speed 43.5 km/s
+  quantitative: true
+  hedge: suggest
+  statement: The short surge's main body is heated to transition-region temperatures (~8x10^4 K), with short-lived compact brightenings possibly indicating localized transient heating to ~10^6 K.
+  loc:
+    sec: '3.3'
+    fig: '7'
+    eq: ''
+    page: '9'
+  quote_sha256: 2ac22c2713bad50ecdef0ed3e97c23181ff437ad7fd2a122d4b9934dc54c0679
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: sunspot moat
+    parameters: MMF speeds up to 3.3 km/s; locally open (tens of Mm) plage field
+  quantitative: true
+  hedge: possible
+  statement: Both the high speed of the moving magnetic features and the locally open topology of the plage region could be important for forming the surges.
+  loc:
+    sec: Abstract; 4.2
+    fig: '4'
+    eq: ''
+    page: 1, 12
+  quote_sha256: 48a11c068f4848ba0d88990504cf87804a9a450b7664896528fef13e846a084f
+evidence:
+- id: E1
+  kind: observation
+  statement: High-resolution magnetograms show small (0.5-2 Mm) negative-polarity moving features moving away from the sunspot at 0.5-1.6 km/s, one possibly at 3.3 km/s, toward positive plage; negative flux rises at ~4.2x10^15 Mx/s around 10:10 UT.
+  uncertainty: 3.3 km/s called 'potentially' because 180 s cadence cannot rule out concurrent emergence along the slit; lower-resolution magnetograph misses the smaller features.
+  loc:
+    sec: '3.1'
+    fig: 3, 4
+    eq: ''
+    page: 5-6
+  quote_sha256: 3671951f8a4ff806c9a5352be725e6bd2b81afec6b697cc9a62289653b492f2d
+- id: E2
+  kind: observation
+  statement: Several UV bursts in Si IV 1400 imaging form at the polarity inversion lines, up to 3.6 Mm in diameter and lasting over 20 minutes, larger and longer-lived than typical.
+  uncertainty: No spectra at burst locations, so subclassification not possible.
+  loc:
+    sec: 3.2; 5
+    fig: '5'
+    eq: ''
+    page: 7-8, 12
+  quote_sha256: 97fb2a1b414c96b6f87ce127765221acee4a4e1bd51bd3977181a19e4cea97e5
+- id: E3
+  kind: observation
+  statement: No compact brightenings co-spatial with the UV bursts appear in coronal EUV channels; the mean EUV intensity drops to ~60% due to absorption by ejected dark surge material.
+  uncertainty: Qualitative; mean over a small field of view.
+  loc:
+    sec: '3.2'
+    fig: '6'
+    eq: ''
+    page: 8-9
+  quote_sha256: a45fc13452cc6459aa1bf7472ff9d106055f920bcc8d945e744ceab69c5b11e8
+- id: E4
+  kind: observation
+  statement: Short bright surge extends to ~5 Mm at plane-of-sky speed 43.5 km/s, with 20-30 s compact EUV brightenings along it.
+  uncertainty: Speed from time-distance fit; not stated.
+  loc:
+    sec: '3.3'
+    fig: '7'
+    eq: ''
+    page: 9-10
+  quote_sha256: b24a37bada793f6794ae1b55c37d77e6fff5d0d9fc1a960657c5fd2ec1cd5a4e
+- id: E5
+  kind: observation
+  statement: 'Long dark surge reaches the opposite footpoint ~36.8 Mm away after ~610 s: 60.3 km/s plane-of-sky, ~94.7 km/s assuming a semicircular loop; no downflows seen.'
+  uncertainty: Speed depends on assumed loop geometry.
+  loc:
+    sec: 3.3; 5
+    fig: '8'
+    eq: ''
+    page: 10-12
+  quote_sha256: e684b99711940296d3cb8a7aa56a8c5e1c317b3acb2db4ebb1f376f62b9dcb5a
+- id: E6
+  kind: observation
+  statement: Spectra in the surge after the data gap show reversed Mg II asymmetry, brighter Si IV with little broadening or Doppler shift, Si IV ratio below 2 (optically thick), and O IV ratios implying electron density 10^11-10^12.5 cm^-3.
+  uncertainty: O IV 1399 weak; density not refined; most dynamics missed during instrument data gap.
+  loc:
+    sec: '3.3'
+    fig: '9'
+    eq: ''
+    page: '11'
+  quote_sha256: 9f996997a12d7377d9d19bf3649c2be0924418999ec71163d51c5394a82dca06
+- id: E7
+  kind: analysis
+  statement: Two magnetographs give total unsigned AR flux 1.20x10^22 vs 1.27x10^22 Mx; negative flux time series cross-correlate with coefficient 0.92 in the small field of view.
+  uncertainty: ~20% difference in positive flux in small field of view.
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: ''
+    page: '11'
+  quote_sha256: 14895f7255d53b6a44196c94d0f60cab00922dcad7de82141aa9b761b7c9c651
+premises:
+- id: P1
+  statement: Small-scale bursts are hypothesised to be driven by magnetic reconnection, often co-spatial with photospheric flux cancellation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 093b3510d63f50ff3d64f13206d167ac6664bad689e485537c33b309d6952e16
+- id: P2
+  statement: Surges are possibly driven by reconnection between emerging flux and ambient field, ejecting hot or cool plasma along field lines.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 9538f819ed853aba80b41d18ed28988088a26fbb8a9c5dd58a1dac74a0149506
+- id: P3
+  statement: UV bursts typically show no signature in coronal channels.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 156bd468ac3a9c2eed440ad031bd64dde536b4f7046402dcddec4b5bc069229b
+- id: P4
+  statement: Magnetic topology and plasma beta may determine whether such features appear individually or together.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.2'
+    fig: ''
+    eq: ''
+    page: 11-12
+  quote_sha256: 8ec198db692cdee84592fdccfc7bf62c83f2495251c847cb701876adc85734a1
+assumptions:
+- id: A1
+  statement: Co-spatiality and co-temporality of bursts/surges with converging opposite polarities is taken as evidence of a reconnection driver.
+  loc:
+    sec: '3.2'
+    fig: '5'
+    eq: ''
+    page: '7'
+  quote_sha256: 6f7a2c78523190156754013ba130cbf80769c5ca911f1fbf6092f138fedaf3c4
+- id: A2
+  statement: Surge path modelled as a semicircular potential loop between footpoints to estimate speed.
+  loc:
+    sec: '3.3'
+    fig: '8'
+    eq: ''
+    page: '11'
+  quote_sha256: 8b82381d1cccd6099454ea9a073b371442eb15887d77d3c6e0cbccc57929080a
+- id: A3
+  statement: Dark EUV appearance and spectra interpreted as cool, possibly chromospheric, material absorbing EUV.
+  loc:
+    sec: '3.3'
+    fig: '8'
+    eq: ''
+    page: '10'
+  quote_sha256: 824c3dca9dc0c3748918e699a9b67a44c5eb9eb55e64852c0db7f3c8cc7454a6
+reasoning:
+- from:
+  - P1
+  - E1
+  - E2
+  - A1
+  to: C1
+  note: UV bursts appear at inversion lines where moving negative features meet positive plage, so reconnection is inferred.
+- from:
+  - P2
+  - E4
+  - E5
+  - E6
+  - A1
+  - A3
+  to: C2
+  note: Surges emanate from burst sites and fill a loop; tied to the same reconnection driver.
+- from:
+  - E4
+  - E3
+  to: C3
+  note: Bright in Si IV and compact EUV brightenings along the short surge imply TR heating with local coronal-temperature transients.
+- from:
+  - E1
+  - P4
+  - P2
+  to: C4
+  note: High MMF speeds plus open/loop topology proposed as conditions for burst-surge linkage.
+predictions:
+- id: F1
+  statement: A statistical study of MMF speeds around several sunspots with higher-resolution, higher-cadence magnetograms would test the role of fast MMFs.
+  discriminates:
+  - magnetic_reconnection
+  observable: MMF plane-of-sky speeds and association with UV bursts/surges
+diagnostics:
+- id: D1
+  quantity: Si IV 1394/1403 line ratio
+  result: 'drops below 2 in surge: optically thick plasma'
+  discriminates: []
+  loc:
+    sec: '3.3'
+    fig: '9'
+    eq: ''
+    page: '11'
+  quote_sha256: c47663b6daf69d43b84a69bf7c355a8af28218843a1bf5358b897ce64b23c22c
+- id: D2
+  quantity: O IV 1399/1401 density-sensitive ratio
+  result: electron density 10^11-10^12.5 cm^-3 in surge
+  discriminates: []
+  loc:
+    sec: '3.3'
+    fig: '9'
+    eq: ''
+    page: '11'
+  quote_sha256: 2f9c5dde9bfed9f3fa8a046a06a2c2bdfe096d122f93587ea1522d9072fb11fb
+- id: D3
+  quantity: Si IV nonthermal line width and Doppler shift
+  result: only marginal broadening and Doppler velocities in surge
+  discriminates: []
+  loc:
+    sec: '3.3'
+    fig: '9'
+    eq: ''
+    page: '11'
+  quote_sha256: bc8d647c2569d158096e9cc6884f6ed7b5151e1131fd5243011c052bbdf0d6e0
+limitations:
+- by: author
+  statement: Low magnetogram cadence (180 s) prevents ruling out alternatives (multiple emergence sites) for the 3.3 km/s speed.
+- by: author
+  statement: No spectra at UV burst sites; most surge dynamics missed during the spectrograph data gap.
+- by: author
+  statement: Flux values differ between magnetographs due to resolution, line sampling, viewpoint and inversion codes.
+- by: extractor
+  statement: Single event group; reconnection inferred from co-location, no direct energy budget or coronal heating contribution estimated.
+missing: []
+overflow: []

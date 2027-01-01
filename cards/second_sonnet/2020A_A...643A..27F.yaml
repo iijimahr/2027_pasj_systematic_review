@@ -1,0 +1,347 @@
+schema_version: '0.2'
+card_id: 2020A&A...643A..27F
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: corona of a 3D quiet-Sun simulation after flux emergence, nanoflare-class events (at most about 1e25 erg)
+    parameters: fraction p = 0.2 of local reconnection energy goes to electrons; power-law index delta = 4 (range 3-6)
+  quantitative: true
+  hedge: assert
+  statement: Particle beams originate in extended acceleration regions (1-15 Mm long, cross-sections below 1 Mm) distributed across the corona, aligned with major magnetic structures; total beam power is about 1e24 erg/s.
+  loc:
+    sec: 3.1, 3.3
+    fig: Fig. 10, 11
+    eq: Eq. 1-3, 6, 10
+    page: 11-13
+  quote_sha256: e0b8cde785a667562d6bde78047bd0cdbf7b5e6ad8403b8e771262561ae6a41e
+- id: C2
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@transition_region
+  - from: nonthermal_particles@transition_region
+    arrow: beam_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: transition region and chromosphere along converging field lines
+    parameters: delta 3-6, p = 0.2; cold-target Coulomb collisions only
+  quantitative: true
+  hedge: assert
+  statement: Beams converge at the transition region and produce thin semi-vertical strands of intense heating penetrating the chromosphere, anchored at strong vertical photospheric field.
+  loc:
+    sec: 3.1, 3.2
+    fig: Fig. 12, 13
+    eq: Eq. 20
+    page: 11-13
+  quote_sha256: 2b8fa50311738c9e73abc6472f37bd9cebc5ec33b8fcd7a2977f9e41e672e04e
+- id: C3
+  process:
+  - from: nonthermal_particles@transition_region
+    arrow: beam_heating
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: transition region to chromosphere
+    parameters: all delta
+  quantitative: true
+  hedge: assert
+  statement: Conductive heating is 10-100 times stronger than beam heating through most of the transition region, but beam heating dominates below the bottom of the transition region by many orders of magnitude, so beams qualitatively alter energy transport.
+  loc:
+    sec: 3.2, 4
+    fig: Fig. 13
+    eq: ''
+    page: 12-14
+  quote_sha256: 73aac6f66494533a4ad2bfa5fb5849cf4cf8a5b5ed66e99d158c81120f5336c2
+- id: C4
+  process:
+  - from: nonthermal_particles@transition_region
+    arrow: beam_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: chromosphere
+    parameters: delta 3-6
+  quantitative: true
+  hedge: assert
+  statement: Only about 1% of beam power is deposited at chromospheric densities for delta = 4 (1-10% across beam sets), falling by 1-3 orders of magnitude from delta = 3 to 6; each small event releases about 1e20-1e24 erg.
+  loc:
+    sec: 3.3, 4
+    fig: ''
+    eq: ''
+    page: 12-13
+  quote_sha256: d4bc80f15cd994748190bd9c9d2ace12147c68a1250328bba67c0d567a92e29f
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: particle_acceleration
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona
+    parameters: snapshot at 8220 s
+  quantitative: false
+  hedge: suggest
+  statement: Magnetic topology rather than field strength determines the amount of accelerated electrons; overall field complexity is likely the main indicator of significance of non-thermal energy transport.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 0d48d65cce93c75dfad9569898f634e8035d62178ac787fe25176ac2cf854271
+- id: C6
+  process:
+  - from: nonthermal_particles@transition_region
+    arrow: beam_heating
+    to: bulk_flow_ke@chromosphere
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: small-scale brightenings at loop footpoints
+    parameters: none quantified in this paper
+  quantitative: false
+  hedge: possible
+  statement: Including beam heating in atmosphere simulations could account for discrepancies with observations, such as upflows behind blueshifts in footpoint brightenings, as found by earlier 1D work; not tested here.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: d83ed4f31e8381efbc065b824898bdd0c288c4c453069c9b52ea258765a47bb1
+evidence:
+- id: E1
+  kind: simulation
+  statement: One snapshot of a 24x24 Mm 3D radiation MHD atmosphere (2.5 Mm below to 14.3 Mm above photosphere) after flux emergence; reconnection sites identified by a topology-violation criterion with threshold Kmin = 1e-4; electron power-law beams propagated along field lines with Coulomb heating.
+  uncertainty: Single snapshot; free parameters p, delta, Kmin, smin, emin chosen by trade-off; cold-target, no magnetic mirroring, no ionisation or return-current effects.
+  loc:
+    sec: '2'
+    fig: Fig. 1-9
+    eq: Eq. 1-35
+    page: 2-11
+  quote_sha256: ea8e561db3f0fe18646fd8dce1a83047bfcc41f6ea5a98a804a9446fe2c2e342
+- id: E2
+  kind: simulation
+  statement: Net beam heating maps show acceleration confined to tenuous plasma above the transition region and heating concentrated near low-lying acceleration regions and along dominant magnetic structures.
+  uncertainty: Short-range beams (below 0.5 Mm depletion distance) excluded; densities above 1e-12 g/cm3 effectively cannot accelerate long-range beams.
+  loc:
+    sec: '3.1'
+    fig: Fig. 10, 11
+    eq: ''
+    page: 11-13
+  quote_sha256: fbc10888df0c3383aab11bf3711b2fdd61493449ac1d2b9fb0f98a76680e1278
+- id: E3
+  kind: simulation
+  statement: For three selected beam sets, horizontally averaged beam and conductive heating versus height; beam heating 10-100 times below conduction in the transition region, many orders above in the chromosphere.
+  uncertainty: Profiles depend strongly on delta below the transition region.
+  loc:
+    sec: '3.2'
+    fig: Fig. 12, 13
+    eq: ''
+    page: 11-13
+  quote_sha256: 3b09b39a93fb142848ea7b6938cf90a10a1d497e9efd3a025dd5a50577636e57
+- id: E4
+  kind: simulation
+  statement: Total accelerated electron power about 1e24 erg/s in the snapshot; typical beam sets about 3e21 erg/s, the strong current-sheet set two orders larger; chromospheric fraction 10%, 1%, 6% for the three sets at delta = 4.
+  uncertainty: Fractions vary 1-3 orders of magnitude with delta; p fixed at 0.2 (observational range 10-50% in flares).
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: 12-13
+  quote_sha256: 445aca51285b5ff705962979060bbcfb3c954cd4a8e1522abc6a470f91410d95
+premises:
+- id: P1
+  statement: Particle acceleration is associated with magnetic reconnection; free magnetic energy released goes to Joule heating, plasma flows and accelerated particles.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.2.1
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 0065d97fd806b7e903208cecda06358a021fea321722fa25ad14fac62cffa68c
+- id: P2
+  statement: Hard X-ray spectra imply non-thermal electron distributions that are power laws with index 2-10, steeper for weaker events; observed energy partition suggests 10-50% of released energy goes into electrons.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.2.2
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: 780190f365259f31b481cb2ae608edd0352ea63ba408ec3215d2c890081f33ac
+- id: P3
+  statement: Small flares and nanoflares from interlaced field lines occur down to about 1e25 erg in the quiet Sun, and non-thermal beams were required to reproduce UV spectra of nanoflares in 1D models.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: f9a332576eb86e459ae3d1fd8a79525fcd44e7effe202b24fa3c28641e2eff55
+- id: P4
+  statement: Energy deposition of an electron beam through Coulomb collisions follows mean-scattering expressions; ions deposit energy near the site and can be omitted.
+  source: general
+  card_ref: null
+  loc:
+    sec: 2.2.2, 2.2.3
+    fig: ''
+    eq: Eq. 4, 20
+    page: 4, 7
+  quote_sha256: a09c2a1474ed0d9ce9aa2a863f315065473c72b12906ddec390090920f5e2125
+assumptions:
+- id: A1
+  statement: A fixed fraction p = 0.2 of the local Joule heating rate at each reconnection site is diverted into accelerated electrons.
+  loc:
+    sec: 2.2.2, 2.4
+    fig: ''
+    eq: Eq. 6, 10
+    page: 5, 11
+  quote_sha256: 77b5409fe5fa326345c1d05b0255860641b2b07ab96d840d5e9ed2d78b67631a
+- id: A2
+  statement: Accelerated electrons follow a power law above a cut-off set by the thermal intersection, with index delta = 4 as a free parameter.
+  loc:
+    sec: 2.2.2, 2.4
+    fig: ''
+    eq: Eq. 5, 12
+    page: 4-5, 11
+  quote_sha256: 3fdcbfba39f1373f80d75088da7a1d4af571f0399ed1e5767b4f329ec8e2371c
+- id: A3
+  statement: Beams are split forward and backward according to the electric field direction relative to B; transport is instantaneous, cold-target, and ignores magnetic mirroring and return-current loss.
+  loc:
+    sec: 2.2.2, 2.2.3
+    fig: ''
+    eq: Eq. 19
+    page: 6-9
+  quote_sha256: e9b7d8faca33a5342ec283298dc925b3577995c1fb7872394e1824847017eed7
+- id: A4
+  statement: The unspecified acceleration mechanism adds a power-law tail without depleting the thermal population, since only a small fraction of electrons are accelerated.
+  loc:
+    sec: 2.2.2
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 58c02f1d5b4f842580e8ff3ef174b8c56518e4cd911cfcddfa8e1eb299258512
+reasoning:
+- from:
+  - P1
+  - A1
+  - A2
+  - E1
+  to: C1
+  note: reconnection sites from topology criterion supply acceleration power; power-law electrons assigned there
+- from:
+  - P4
+  - A3
+  - E1
+  - E2
+  to: C2
+  note: beams propagate along converging field lines and deposit energy by Coulomb collisions
+- from:
+  - E3
+  - P4
+  to: C3
+  note: conduction vanishes at the bottom of the transition region while beams continue into dense plasma
+- from:
+  - E4
+  - A2
+  to: C4
+  note: chromospheric fraction depends on delta through the high-energy tail
+- from:
+  - E2
+  - P1
+  to: C5
+  note: equally energetic acceleration in weak-field topologically complex upper corona
+- from:
+  - P3
+  - E3
+  to: C6
+  note: beam heating at chromospheric depth is the kind needed by earlier 1D results
+predictions:
+- id: F1
+  statement: Electron distributions arriving at a beam heating site may be a superposition of several distributions from separate acceleration regions, so a single power law for bremsstrahlung-emitting electrons may not apply.
+  discriminates:
+  - particle_acceleration
+  - beam_heating
+  observable: Hard X-ray or UV spectra of small brightenings versus single power-law fits
+- id: F2
+  statement: Beams entering from different directions aggregate into thin strands of heating anchored at strong vertical photospheric field.
+  discriminates:
+  - beam_heating
+  observable: Fine-scale chromospheric brightening strands
+diagnostics:
+- id: D1
+  quantity: reconnection factor K = |B x (curl S)|
+  result: defines acceleration sites; threshold 1e-4 in code units
+  discriminates:
+  - magnetic_reconnection
+  - particle_acceleration
+  loc:
+    sec: 2.2.1, 2.3.1
+    fig: Fig. 3, 6
+    eq: Eq. 1-3
+    page: 3, 9
+  quote_sha256: 6a75dbeab1629f4d105651767484ae4dc04002ff55fb6d9f26891876dea6cf17
+- id: D2
+  quantity: ratio of beam heating to conductive heating with height
+  result: conduction 10-100 times larger in the transition region; beams many orders larger in the chromosphere
+  discriminates:
+  - beam_heating
+  - thermal_conduction
+  loc:
+    sec: '3.2'
+    fig: Fig. 13
+    eq: ''
+    page: '12'
+  quote_sha256: 3b09b39a93fb142848ea7b6938cf90a10a1d497e9efd3a025dd5a50577636e57
+limitations:
+- by: author
+  statement: Single simulation snapshot with simple acceleration and cold-target transport models; p and delta are free parameters.
+- by: author
+  statement: Magnetic mirroring and gradient forces, non-equilibrium ionisation, collisional ionisation by beams, return currents, two-stream instability and warm-target effects are not included.
+- by: author
+  statement: Atmospheric response to the beams is not computed; no synthetic spectra yet; ions omitted.
+- by: extractor
+  statement: No comparison with observations in this paper; the quiet-Sun simulation arises from a flux-emergence setup and all events are nanoflare-class.
+missing:
+- field: predictions (quantitative observational test)
+  reason: not_stated
+- field: solar wind acceleration
+  reason: not_stated
+overflow: []

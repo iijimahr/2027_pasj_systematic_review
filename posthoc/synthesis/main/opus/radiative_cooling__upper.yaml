@@ -1,0 +1,75 @@
+arrow: radiative_cooling
+band: upper
+sub_questions:
+  - id: Q1
+    question: "existence: does radiative cooling of coronal thermal energy operate as an identifiable energy loss in coronal structures (loops, plumes)?"
+  - id: Q2
+    question: "sufficiency: are radiative losses large enough to matter for the coronal energy budget (e.g. to control loop energetics or to limit wind energy)?"
+  - id: Q3
+    question: "variant: does radiative cooling drive thermal instability / catastrophic cooling and condensation (coronal rain, prominence material) in coronal loops?"
+  - id: Q4
+    question: "variant: does thermal misbalance (radiative cooling vs heating) significantly damp or modify slow waves in the corona?"
+disagreements:
+  - claims: ["K29b29b55ec:C7", "K0a1067ec2c:C2"]
+    relation: other
+    note: "C7 is about the degeneracy between unresolved nanoflare and continuous heating in the emission-measure baseline, not about whether radiative cooling operates; it does not contradict the condensation result."
+  - claims: ["K2105ee6bab:C4", "K65e77ca752:C5"]
+    relation: different_context
+    note: "C4 notes that scaling laws mispredict densities (hence radiative losses) across many 3D field lines, while C5 finds heating plus radiation closes the energy budget of one simulated loop; both can hold."
+  - claims: ["Kffe71256f6:C7", "K460037c4de:C7"]
+    relation: different_variant
+    note: "Kffe71256f6:C7 concerns beam thermalisation and weak nonthermal bremsstrahlung, a different emission channel from thermal EUV cooling of plumes."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up because an observation-plus-simulation line (L3) and an independent simulation line (L4) both show radiative loss governing loop cooling, with the L3 case matched to observed rain kinematics. Rated down for indirectness of the observational cooling signatures (phase lag, passband consistency) and because most quantitative evidence is model-internal."
+    decisive_claims:
+      - {claim: "K0a1067ec2c:C2", why: "Combines Ca II H limb imaging of falling condensations with a 1.5D loop model whose radiative-loss-driven cooling reproduces the observed velocities and elongation; partly tested against data."}
+      - {claim: "K65e77ca752:C5", why: "3D-type loop simulation in which heating plus radiative cooling tracks the total energy change and cycles in phase with the 304 A light curve, showing radiation as the main loss channel in that loop."}
+    outweighed_claims:
+      - {claim: "Kf97509eb66:C6", why: "Not opposing, but its small 171-195 A phase dip is a speculative and non-specific cooling signature, so it adds little."}
+      - {claim: "K460037c4de:C7", why: "Conditional theoretical suggestion supported only by passband consistency; does not independently establish cooling."}
+    would_change_if: "Direct time-resolved DEM measurements showing coronal loops or plumes losing energy predominantly through conduction or flows with negligible radiative contribution would weaken the claim."
+    self_confidence: high
+    self_confidence_reason: "Existence is clearly shown in at least two independent lines, and no claim disputes it."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Radiative loss is a dominant term in dense loops (thermal non-equilibrium cycles, loop energetics) and, per one model, limits the wind energy flux in strong-field open regions; in weak-field or hot, under-dense loops its role is smaller or set by other limits (transmission, mass drainage)."
+    evidence_certainty: low
+    certainty_reasons: "Rated down because the evidence is model-internal (single loops, single runs), the strong-field saturation claim lacks an explicit radiative budget, and the 3D field-line study shows density (and hence radiative loss) is poorly captured by simple scaling. No direct measured energy budget."
+    decisive_claims:
+      - {claim: "K65e77ca752:C5", why: "Explicit energy budget in a simulated loop shows heating and radiation alone roughly describe long-term energetics, i.e. radiation is a major term there."}
+      - {claim: "K2105ee6bab:C4", why: "Across ~67,000 model field lines, densities and therefore radiative losses scatter strongly and depart from scaling laws (hot cores under-dense, cool loops over-dense), so radiative importance depends on the structure."}
+      - {claim: "K70f5fc910b:C5", why: "Wind simulation proposing that enhanced coronal radiative loss saturates wind kinetic flux in the strong-field case but not the weak-field case; gives the open-field side of the split, though weakly supported."}
+    outweighed_claims:
+      - {claim: "K70f5fc910b:C5", why: "Its saturation mechanism is argued largely by analogy and without a presented radiative budget (both judges low or very low), so it only weakly informs the open-field context."}
+    would_change_if: "Observationally constrained energy budgets of loops and open regions (radiative loss from DEM versus conductive and enthalpy flux) across a range of densities and field strengths."
+    self_confidence: medium
+    self_confidence_reason: "Sufficiency for a loss term is awkward to frame and the dossier gives model-specific rather than general budgets."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Two independent lines (L3 and L4) with different setups (footpoint-heated 1.5D loop; sheared arcade with linear instability criteria) agree that radiative runaway forms condensations; L3 matches observed rain speeds. Rated down for single-run, parameter-specific simulations and limited independent testing of cycle periods."
+    decisive_claims:
+      - {claim: "K0a1067ec2c:C2", why: "Limit cycles ending in catastrophic cooling in the model, with condensation kinematics matching observed coronal rain; partly tested."}
+      - {claim: "K379fb52100:C2", why: "Independent simulation where both isochoric and isobaric linear thermal instability criteria turn negative just before rapid condensation at loop tops, tying condensation to radiative runaway."}
+      - {claim: "K65e77ca752:C5", why: "Same line as K379fb52100 (L4); rain forms at the end of each cooling phase at sites marked by the instability criterion, reinforcing but not independent."}
+    outweighed_claims: []
+    would_change_if: "Observations of coronal rain or prominence formation without preceding cooling through EUV/coronal temperatures, or simulations showing condensations persist when radiative losses are suppressed."
+    self_confidence: high
+    self_confidence_reason: "The two lines are clearly independent and directly address the mechanism."
+  - sub_question: Q4
+    verdict: insufficient_evidence
+    context_split: ""
+    evidence_certainty: very_low
+    certainty_reasons: "A single theoretical line (L8) computes damping times of 5-10 min and 10-30% period shifts, but omits thermal conduction and is not compared with measured damping; single line, untested."
+    decisive_claims:
+      - {claim: "K009d1d14b3:C4", why: "Only claim on the point; a dispersion calculation showing misbalance damping on observed-period timescales, but with conduction omitted and no observational test."}
+    outweighed_claims: []
+    would_change_if: "A calculation including conduction and compressive viscosity, compared against observed slow-wave damping and period shifts versus temperature and density."
+    self_confidence: medium
+    self_confidence_reason: "The claim is tagged neutral and judges diverge on how much the omission of conduction matters."
+overall_note: "Radiative cooling clearly operates in the upper band and drives thermal instability and condensation in dense loops, supported by two independent simulation lines and one observational match; how much it matters for the overall coronal and wind energy budget is structure-dependent and rests on model-internal evidence."

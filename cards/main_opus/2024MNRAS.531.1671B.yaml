@@ -1,0 +1,390 @@
+schema_version: '0.2'
+card_id: 2024MNRAS.531.1671B
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: vortex_flow_ke@photosphere
+  - from: vortex_flow_ke@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: straightened active-region-like coronal loop (50 Mm, 60 G)
+    parameters: grid 60 km; Fe XV synthetic spectra
+  quantitative: true
+  hedge: possible
+  statement: Some line-broadening features in the corona appear to propagate along the loop at roughly the Alfven speed; some coronal swirls are magnetically connected to swirling chromospheric structures and kilogauss photospheric concentrations.
+  loc:
+    sec: 3.2; 3.5; 3.6
+    fig: 11, 14
+    eq: ''
+    page: 6, 10, 12
+  quote_sha256: afb701a22409c66cf5690942e073f8339f2ec3514a39486e7510a2524d72b164
+- id: C2
+  process:
+  - from: vortex_flow_ke@corona
+    arrow: turbulent_cascade
+    to: vortex_flow_ke@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: coronal part of loop
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Other coronal swirls show no clear connection to chromospheric swirls and might form in the corona itself through an energy cascade to small scales or local wave excitation.
+  loc:
+    sec: '3.2'
+    fig: '11'
+    eq: ''
+    page: '6'
+  quote_sha256: b23688646925fe522190da9176b691a4590ffa51b7a65970ad24604eb0074298
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: sites of strongest line-broadening events
+    parameters: outflows up to 80 km/s
+  quantitative: true
+  hedge: assert
+  statement: Strongest line-broadening events are associated with shear flows or superpositions of swirls, with enhanced Lorentz force driving jet-like outflows up to 80 km/s, enhanced upward Poynting flux and co-located heating events.
+  loc:
+    sec: '3.2'
+    fig: 8, 9, 10
+    eq: ''
+    page: 3-6
+  quote_sha256: 59d95218eea65fd1b37f481f46952ea62ec08c414222f4201c263a6eb25ea3a4
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loop
+    parameters: plasma >2.5 MK in all six events; up to 5-6 MK
+  quantitative: true
+  hedge: suggest
+  statement: Hot plasma above 2.5 MK (up to 5-6 MK) along the line of sight is a nanoflare-like heating signature; Fe XV intensity peaks after Doppler/width activity, consistent with cooling nanoflare-heated plasma and slower chromospheric evaporation.
+  loc:
+    sec: 3.3; 3.6
+    fig: '12'
+    eq: ''
+    page: 6, 12
+  quote_sha256: bd95f39d7ac282cb973fa712eb85d0d25877fc0576b568af164974b8e082f591
+- id: C5
+  process:
+  - from: vortex_flow_ke@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: coronal loop
+    parameters: Fe XV line
+  quantitative: true
+  hedge: suggest
+  statement: Swirl-related line broadening is not always associated with Fe XV brightening because heated plasma exceeds the Fe XV formation temperature; Fe XIX shows strong correlation of width and intensity.
+  loc:
+    sec: 3.3; 4
+    fig: '12'
+    eq: ''
+    page: 6, 14
+  quote_sha256: d8d2dbfe3a5369375fefdb840468692d432773631c7e2f5379a88108e470b4c2
+evidence:
+- id: E1
+  kind: simulation
+  statement: In synthetic Fe XV sit-and-stare data at one slit, 36 line-broadening events (>5 sigma) found; 34 show alternating red/blue shifts within 500 km; 13 remain with a 5 km/s Doppler threshold; only 4 coincide with intensity peaks.
+  uncertainty: Grid 60 km; no noise added; single loop model.
+  loc:
+    sec: '3.1'
+    fig: '5'
+    eq: ''
+    page: '3'
+  quote_sha256: c17f7c5902a2a5c39c8b1b9c9825229061b797bcfe21c758328a57e54439b4e3
+- id: E2
+  kind: simulation
+  statement: Cuts through three strongest events show shear flow (a), swirling/shearing plus jet-like outflows (b), and counter-rotating vortices with jets (c); temperature, vertical velocity and upward Poynting flux enhanced, heating events present along LOS.
+  uncertainty: Qualitative inspection of three events.
+  loc:
+    sec: '3.2'
+    fig: 8, 9, 10
+    eq: ''
+    page: 3-6
+  quote_sha256: 4ffb8479dd0d5b6cbf6511a54920a1080994456c6ae883bbf0479b93621b1d26
+- id: E3
+  kind: simulation
+  statement: 'Field-line tracing: event (c) rooted in a chromospheric swirl and kilogauss photospheric concentration with swirling motion; event (b) connection less clear.'
+  uncertainty: Swirling-strength threshold 0.002 rad/s and 500 km smoothing.
+  loc:
+    sec: '3.2'
+    fig: '11'
+    eq: ''
+    page: '6'
+  quote_sha256: 919dba2957ec2962bc37f211554c8498e789e0d2789ee86ff39912514f6d0c9a
+- id: E4
+  kind: simulation
+  statement: Plasma above 2.5 MK along LOS in all six events, above 5 and 6 MK for two; Fe XIX width strongly correlated with intensity but photon counts too low to observe for this loop.
+  uncertainty: Low filling factor of hot plasma.
+  loc:
+    sec: '3.3'
+    fig: '12'
+    eq: ''
+    page: '6'
+  quote_sha256: 75ac18158624ddc06b98e8b82e9a94deebe08c1463374ca0e3dfb988816b14e1
+- id: E5
+  kind: simulation
+  statement: Loop-aligned time-distance diagrams show elongated line-width features with slopes roughly compatible with Alfven-speed test-particle trajectories; unidirectional Doppler shifts lasting several 100 s rather than torsional oscillation pattern.
+  uncertainty: With 10 s exposure the inclination is lost.
+  loc:
+    sec: '3.5'
+    fig: 14, 15
+    eq: ''
+    page: '10'
+  quote_sha256: c48096eedc8d72256a377b6450eed478ee234d3b8f96ae65fd403e2b28c8320c
+- id: E6
+  kind: analysis
+  statement: At least 10 s exposure needed for 5 km/s accuracy (150 photons for Fe XV); propagation detection requires travel times >20 s, while coronal Alfven travel time over 50 Mm is ~10 s.
+  uncertainty: Idealized forward model; only main line in response; no noise.
+  loc:
+    sec: 3.4; 3.5
+    fig: '13'
+    eq: ''
+    page: 6-7, 11
+  quote_sha256: c0d062464d1393946067f024fc39536415f1972df671400beffebe4692580fe7
+- id: E7
+  kind: simulation
+  statement: 'Line broadening is not primarily thermal: recomputing with constant formation temperature reproduces comparable width peaks.'
+  uncertainty: Checked for three strongest events.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: a7defe1bf84f671278d4702b50d5ec08d3609761e5b17098f0da41abb7e3f7fc
+premises:
+- id: P1
+  statement: A significant part of Poynting flux injected into the […] in intergranular lanes.
+  source: external
+  card_ref: null
+  loc:
+    sec: Abstract
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 31a151254a48cbf442924d387c19057c4945452e84f9f27ee32c3d4bb13fa8ca
+- id: P2
+  statement: Swirls may be coherent rotating magnetic structures connecting layers and may launch torsional Alfven perturbations into the corona; chromospheric swirls may consist of smaller swirls indicating a cascade.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 445bee1592a35abba2a35e10290d4f2602f02b6ab2b1cee309967da82cf65fa4
+- id: P3
+  statement: The same loop model showed small-scale torsional motions in intergranular lanes play a non-negligible role in coronal-loop energy transport and reproduce observed strand widths.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 0ecec55a8341743eafa5221a2b099282c3a7fb9bd5db242284fdd7ef25f1a880
+- id: P4
+  statement: Very hot plasma of several MK is a signature of nanoflare heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 3855ffcb77d9bdb1f31e56825a03cadff100e6b0602540fbd4d8d27fba119093
+- id: P5
+  statement: Small-scale torsional motion has been suggested to increase line broadening; previous observations find some correlation between nonthermal broadening and intensity.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.5; 3.3
+    fig: ''
+    eq: ''
+    page: 3, 6
+  quote_sha256: a485af77aceb453a955d8bb94c42b0f442acb23deeda22c748b65d70a3f5c486
+assumptions:
+- id: A1
+  statement: Coronal loop modelled as a straightened flux tube (6x6x57 Mm, 60 km grid) with 3D radiative MHD and realistic magnetoconvection at footpoints; initial uniform vertical 60 G field.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 9c59182f9e4c4dbce7bcd94e4b7047a84226457f753f1a324118f94caf2b5d7e
+- id: A2
+  statement: Optically thin emission via velocity-differential emission measure and instrument response with coronal abundances, main line only, no noise.
+  loc:
+    sec: 2.2; 2.3; 3.6
+    fig: ''
+    eq: 1-6
+    page: 2, 14
+  quote_sha256: 1787bb0b3ed9f25f2d0710d14b6c8b0d516b848459436629f9b31edff86b38fd
+- id: A3
+  statement: Events defined as line broadening exceeding average by five standard deviations.
+  loc:
+    sec: '2.5'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 77e599430eb3edf64d44e63623c112fd64816f8dbe221821b3080909bbf61338
+- id: A4
+  statement: Propagation consistency tested with test particles moving at local Alfven speed plus flow speed.
+  loc:
+    sec: '3.5'
+    fig: '14'
+    eq: ''
+    page: '10'
+  quote_sha256: 65fc22a0ec1fdcc34806ae879f2ab05d4853bfcf4103adeaaec905105d46e648
+reasoning:
+- from:
+  - E3
+  - E5
+  - A4
+  - P1
+  - P2
+  to: C1
+  note: Field-line connectivity and Alfven-speed slopes interpreted as propagation from lower layers.
+- from:
+  - E3
+  - P2
+  to: C2
+  note: Lack of chromospheric counterpart for some swirls.
+- from:
+  - E2
+  to: C3
+  note: Direct inspection of simulated flow and force fields at event sites.
+- from:
+  - E4
+  - P4
+  to: C4
+  note: Hot plasma presence and time ordering of Fe XV intensity vs Doppler/width.
+- from:
+  - E1
+  - E4
+  - E7
+  - P5
+  to: C5
+  note: Lack of Fe XV width-intensity correlation explained by temperature above formation.
+predictions:
+- id: F1
+  statement: The future multi-slit EUV spectrograph could detect coronal swirls as elongated adjacent red/blue shifts with enhanced line width, under favourable (bright) conditions, with >=10 s exposures.
+  discriminates:
+  - upward_propagation
+  observable: Fe XV Doppler shift and line width maps
+- id: F2
+  statement: Propagating disturbances are detectable only for travel times >20 s (periods >20 s); in strong-field, low-density loops propagation signatures will be lost.
+  discriminates:
+  - upward_propagation
+  observable: inclined structures in loop-aligned time-distance diagrams
+- id: F3
+  statement: Hot lines like Fe XIX should show correlated line width and intensity for heating events, unlike Fe XV.
+  discriminates:
+  - magnetic_reconnection
+  observable: Fe XIX width-intensity correlation
+- id: F4
+  statement: Stereoscopic or multi-instrument observations are needed to distinguish swirls from jets or shear flows.
+  discriminates: []
+  observable: multi-angle Doppler measurements
+diagnostics:
+- id: D1
+  quantity: Nonthermal line width (Fe XV)
+  result: Strong broadening events mostly near Doppler sign changes; mostly uncorrelated with Fe XV intensity
+  discriminates:
+  - turbulent_dissipation
+  - upward_propagation
+  loc:
+    sec: 3.1; 3.3
+    fig: 5, 6
+    eq: ''
+    page: 3, 6
+  quote_sha256: e78f105651374bf440caabc8c161d22fd7aff82144d57d8caedaeebd1755d90a
+- id: D2
+  quantity: Doppler shift pattern (adjacent red/blue shifts)
+  result: Present for 34 of 36 events; but also produced by jets or shear flows
+  discriminates: []
+  loc:
+    sec: 3.1; 3.6
+    fig: 1, 5
+    eq: ''
+    page: 3, 12
+  quote_sha256: 9f17ba59a6c43f31af4a41fbb5215c14d7b0b5326abb66601a220c1917653b2c
+- id: D3
+  quantity: Fe XIX line width vs intensity
+  result: Strong correlation for events (a)-(c)
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: '3.3'
+    fig: '12'
+    eq: ''
+    page: '6'
+  quote_sha256: 2e11121ad79fabf6b8644e6f600161b5a2506eb8c6c6ea7e3752646da6852d37
+- id: D4
+  quantity: Doppler sign change over time (torsional oscillation vs pulse)
+  result: Unidirectional Doppler shifts lasting several 100 s; pulse rather than oscillation
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '3.5'
+    fig: '14'
+    eq: ''
+    page: '10'
+  quote_sha256: 92fe41f19fafccb6f461d0abb18f12037f748f4b91305dae375e8816e78ca86a
+limitations:
+- by: author
+  statement: Relatively low resolution (60 km); more small-scale vortices and LOS overlap expected at higher resolution.
+- by: author
+  statement: Straightened loop with uniform vertical initial field; coronal field relative to photosphere likely overestimated; no sunspots.
+- by: author
+  statement: Coronal densities likely underestimated due to under-resolved transition region; low photon counts from short LOS (6 Mm).
+- by: author
+  statement: 'Idealized forward modelling: no noise, no blending lines or slit overlap.'
+- by: author
+  statement: 'Signatures not unique: jets or shear flows can mimic swirls; stereoscopy needed.'
+- by: extractor
+  statement: Paper focuses on detectability; does not quantify the heating contribution of swirls.
+missing:
+- field: energy budget of swirl heating
+  reason: not_stated
+overflow: []

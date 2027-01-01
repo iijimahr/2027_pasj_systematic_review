@@ -1,0 +1,412 @@
+schema_version: '0.2'
+card_id: 2011ApJ...736....9M
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: thermal_pressure_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: unipolar region near coronal loop footpoints with vigorous flux emergence
+    parameters: 16x8x16 Mm box, 160 G mean unsigned field, injected horizontal flux 1e3 G
+  quantitative: true
+  hedge: suggest
+  statement: A type II spicule-like jet forms when magnetic tension from expanding emerged field lines squeezes chromospheric plasma horizontally against a low-beta field wall; the resulting field-aligned gas pressure gradient ejects the material into the corona.
+  loc:
+    sec: 4.3, 5
+    fig: 5, 6
+    eq: ''
+    page: 10-13, 17
+  quote_sha256: 282b494518a96dad7a328b50d94fac3e7bb0f48442e08df3228ef22acaea5467
+- id: C2
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere near jet
+    parameters: angle between emerging and ambient field < 10-30 degrees
+  quantitative: true
+  hedge: suggest
+  statement: 'The primary cause of the modeled type II spicule is not chromospheric reconnection: no clear reconnection is found and the small field-line angle makes hidden reconnection unlikely to dominate jet dynamics.'
+  loc:
+    sec: 4.3, 5
+    fig: ''
+    eq: ''
+    page: 12, 14, 18
+  quote_sha256: 116c0bfb113a8fed3d56426a5768f40a7831a36872b1d9f3735427bcaed75cfe
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: footpoint of jet and adjacent hot loop
+    parameters: Joule heating ~2.6e22 erg/s in ~1 Mm^3; 100 s lifetime
+  quantitative: true
+  hedge: assert
+  statement: Joule heating at current concentrations near the jet footpoint produces an adjacent hot loop (up to 1.6 MK) and heats the ejected cool material to coronal temperatures within tens of seconds, causing the jet to fade without falling back.
+  loc:
+    sec: 4.1, 4.4
+    fig: 2, 8
+    eq: ''
+    page: 8, 15-16
+  quote_sha256: f7c1947e314fc7876bce376ec8059e6313b7caece4b7c4b45a76cb795774262c
+- id: C4
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: lower corona above jet
+    parameters: mass ~4.9e7 kg, thermal energy ~8e24 erg per jet
+  quantitative: true
+  hedge: possible
+  statement: The jet injects chromospheric mass and an enthalpy flux into the corona that potentially could contribute significantly to coronal heating, plus substantial kinetic energy flux.
+  loc:
+    sec: 4.5, 5
+    fig: '9'
+    eq: 1, 2
+    page: 16-18
+  quote_sha256: ee1ace86761f2fcd57339a818a9d5af3298a3928aebddc74ef299c519f6fa957
+- id: C5
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_free_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: granule interior, high plasma beta ~1 Mm below photosphere
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: Emerging field lines presumably reconnect with pre-existing field below the surface in high beta, producing hairpin-shaped stressed field that survives emergence into the chromosphere and is the ultimate source of the large chromospheric field gradients.
+  loc:
+    sec: 4.2, 5
+    fig: '4'
+    eq: ''
+    page: 9-10, 18
+  quote_sha256: bd70c86f2d1d0ef4c6c498f9e470a9fd7c964bafa3faf506f851e7ff22c9b1b1
+- id: C6
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: same simulation
+    parameters: ~100 type I spicules vs two type II candidates
+  quantitative: true
+  hedge: assert
+  statement: The same model produces about 100 type I spicules driven by upward propagating shocks, distinct from the type II mechanism, which differs from both shock-driven spicules and reconnection-outflow jets.
+  loc:
+    sec: 4, 5
+    fig: '1'
+    eq: ''
+    page: 7, 17-18
+  quote_sha256: 1cd839e20c5b1105634d3cc4420d68703b613ef02d2e23a180bc844f2effca30
+evidence:
+- id: E1
+  kind: simulation
+  statement: Jet of chromospheric material ~500 km wide, ~4 Mm long, reaching up to 7 Mm height; cool core 15000 K at 40 km/s surrounded by warmer (few 1e5 K) upflow up to 95 km/s; supersonic with Mach ~2; only upward motion above 1.5 Mm, downflow ~10 km/s below.
+  uncertainty: only two type II candidates in the run; effective magnetic Reynolds number ~25-200
+  loc:
+    sec: '4.1'
+    fig: 2, 3
+    eq: ''
+    page: 7-9
+  quote_sha256: 09d04516c7dcddee4f0488f576f3ba05e856c625f88609816451df476bd8ea3f
+- id: E2
+  kind: simulation
+  statement: 'Force decomposition along a tracer particle: magnetic tension dominates horizontal acceleration (beta < 0.01, Alfven speed ~500 km/s, sound speed ~20 km/s); afterwards field-aligned pressure gradient raises vertical velocity by 20 km/s over 60 s, of which integrated (grad P)/rho - g accounts for 16 km/s.'
+  uncertainty: single tracer; forces spatially separated in a complex 3D structure
+  loc:
+    sec: '4.3'
+    fig: 5, 6
+    eq: ''
+    page: 11-13
+  quote_sha256: 745ef0b8abe327e3ae6151400f23b1cb84120fd89cf1e18b5d00dc44b1698986
+- id: E3
+  kind: simulation
+  statement: Squeezing increases gas pressure by up to a factor 10 while temperature rises at most a factor 1.4, because helium ionization absorbs energy; compression is not elementary adiabatic.
+  uncertainty: ionization treated in equilibrium (time-dependent hydrogen ionization not included)
+  loc:
+    sec: '4.3'
+    fig: '6'
+    eq: ''
+    page: '14'
+  quote_sha256: c02833f22f9262e7a653e229425ecf85ce075f8f265eb710efbe4e4993932559
+- id: E4
+  kind: simulation
+  statement: Largest inclination between emergent and ambient field lines is below 10 degrees (below 30 degrees in the chromosphere); no clear reconnection or tangential discontinuities found.
+  uncertainty: hyper-diffusive resistivity; reconnection may be hidden
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: 12, 14
+  quote_sha256: 42341aff1f57bc75cce3e96fcfd2f3ca63eb8d59dd852239702fec72185967f7
+- id: E5
+  kind: simulation
+  statement: 'Energy balance at jet footpoint: Joule heating is the only heating term (compression term negative); average 2.6e22 erg/s gives 2.6e24 erg over 100 s, comparable to 2.5e24 erg needed to heat the injected mass to 1e6 K.'
+  uncertainty: mean over ~1 Mm^3 volume; Joule heating depends on hyper-diffusion scheme
+  loc:
+    sec: '4.4'
+    fig: '8'
+    eq: ''
+    page: 15-16
+  quote_sha256: 4aab0d001f155850b1fd50cb5a488a02a010bd3a2f7bc45971f34ecef0f3310f
+- id: E6
+  kind: simulation
+  statement: Hot loops up to 1.6 MK form with one footpoint near the jet base, from Joule heating at strong field gradients resembling rotational discontinuities; Joule heating and Lorentz force regions lie adjacent but do not overlap.
+  uncertainty: ''
+  loc:
+    sec: 4.1, 4.3
+    fig: 2, 7
+    eq: ''
+    page: 8, 15
+  quote_sha256: f6fe678c01940051a7703295631444957f8d8e08541e7d64dfea3896b979bb5a
+- id: E7
+  kind: simulation
+  statement: Mass flux through fixed heights is always positive; jet mass flux per area exceeds coronal average by more than 4 times; jet injects ~4.9e7 kg and ~8e24 erg thermal energy over 100 s, enthalpy flux at least 3 times that entering the rest of the corona; mean coronal density rises.
+  uncertainty: single jet event
+  loc:
+    sec: '4.5'
+    fig: '9'
+    eq: 1, 2
+    page: 16-17
+  quote_sha256: 06344d1d5b8f338a2717cb50b3e1a424a34661d75c738bce7b8f698014d6fa5c
+- id: E8
+  kind: simulation
+  statement: Emerging field lines within granules show sharp hairpin shapes linking to pre-existing field, interpreted as subsurface reconnection; only a few granules develop sufficient complexity, so only two type II-like jets form in ~1 h.
+  uncertainty: subsurface reconnection not studied in detail
+  loc:
+    sec: '4.2'
+    fig: '4'
+    eq: ''
+    page: 9-10
+  quote_sha256: d28d3033dcef4753526ab3937b4a9a577a6b5563a0c178ae33521960c3a1543a
+premises:
+- id: P1
+  statement: Type II spicules have lifetimes under 100 s, upward speeds 50-100 km/s, show only upward motion and fade in chromospheric lines without downfall; disk counterparts show strong blueshifts and heating to at least transition region temperatures.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 2bb17d96809771772e27094e64e44977842f8813195a5f2fe388deb266e5d6ed
+- id: P2
+  statement: Type II spicules often appear in apparently unipolar regions, which complicates reconnection explanations.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: fa36ef891914877dee4db1dc244f41cd755ceda6d3417b43380ccc13e6bb5f24
+- id: P3
+  statement: Type I spicules are driven by upward propagating shocks generated by granule collapse, p-modes, or magnetic energy dissipation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: b6abc8215536809c56351a16cdce5bda1f2a362b2f7de3ed95ece90a33dc70e6
+- id: P4
+  statement: Emerging flux reconnecting with ambient open field produces jets with large energy release.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 9c60cfb9f2798bc7915090b1b8b45b1308fb19ff409cc08ef5472d37059a066c
+- id: P5
+  statement: Photospheric motions stress the field enough to maintain a minimal corona in such models; flux emergence causes field expansion into the corona producing discontinuities.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3, 4.2
+    fig: ''
+    eq: ''
+    page: 6, 9
+  quote_sha256: bfab13b1921615dee45af130ad2a3a47f2d81f823477ce944db893952a72022c
+- id: P6
+  statement: Spicules may alternatively be driven by resonant Alfven waves confined between photosphere and transition region.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 63f64f8c5fa2b5643b46d9985c62079476f083237edb41adbfddb5fd42a86100
+assumptions:
+- id: A1
+  statement: Resistivity and viscosity via hyper-diffusion; Joule heating enhanced up to ~10 where gradients are large; effective magnetic Reynolds number ~25-200.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: aebd2ddec9b9c1fd6c217652098826b207c42efbc8533ad121df5a51d89bb0f5
+- id: A2
+  statement: 'Radiative transfer: LTE grey-bin in photosphere, tabulated non-LTE losses in chromosphere, optically thin losses in corona; field-aligned thermal conduction.'
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: f22f6db3cb0df6b31238444deb59d3efbcc7730af23bd4cac144707a8c48610a
+- id: A3
+  statement: Initial potential field from semi-random patches; untwisted horizontal flux tube of 1e3 G injected at bottom boundary nearly perpendicular to ambient loops.
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: '6'
+  quote_sha256: ec3c54f075d4916939c99447896b74629c6cad0d5184b7a434fbb15700f97ac9
+- id: A4
+  statement: Single-fluid MHD with equilibrium ionization; no generalized Ohm's law or time-dependent hydrogen ionization.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '19'
+  quote_sha256: 4c9d259d2a6ab31a2dbe52142a6e8ccefb4da1203a2e82b14233c4ea60f55feb
+- id: A5
+  statement: '[…].'
+  loc:
+    sec: '4.1'
+    fig: '2'
+    eq: ''
+    page: '7'
+  quote_sha256: 21117b2d843df732840956dbb0425002d0f7f1f0950403e3c6da08cf3707a799
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E8
+  - A3
+  - A5
+  - P1
+  - P5
+  to: C1
+  note: Force analysis along tracers shows horizontal Lorentz squeezing followed by field-aligned pressure acceleration; jet properties match observed type II spicules.
+- from:
+  - E4
+  - P2
+  - P4
+  to: C2
+  note: Small field-line angles and absence of clear reconnection exclude chromospheric reconnection as the primary driver, in contrast to emergence-reconnection jet models.
+- from:
+  - E5
+  - E6
+  - A1
+  - P1
+  to: C3
+  note: Energy balance shows Joule heating alone supplies enough energy to heat injected mass to coronal temperature in the jet lifetime, explaining fading without downfall.
+- from:
+  - E7
+  - E5
+  to: C4
+  note: Positive mass and enthalpy fluxes exceeding coronal background imply significant mass and energy supply.
+- from:
+  - E8
+  - P5
+  to: C5
+  note: Hairpin field-line shapes are hard to explain except by subsurface reconnection.
+- from:
+  - E1
+  - P3
+  to: C6
+  note: Type I spicules in the run arise from shocks; type II mechanism is distinguished from shock and reconnection-outflow scenarios.
+predictions:
+- id: F1
+  statement: Type II spicules of this kind should be associated with local flux emergence beneath the jet (in this model, only emergence-related candidates were found).
+  discriminates:
+  - flux_emergence
+  - magnetic_force_acceleration
+  - magnetic_reconnection
+  observable: photospheric horizontal field / flux emergence at spicule footpoints
+- id: F2
+  statement: Hot loops (~1 MK) should appear adjacent to the base of type II spicules, and the cool material should fade within tens of seconds without falling back.
+  discriminates:
+  - ohmic_dissipation
+  observable: co-temporal hot loop brightening next to spicule footpoint; absence of downfall
+diagnostics:
+- id: D1
+  quantity: Doppler shift / upflow speed vs temperature
+  result: cool core ~40 km/s at 15000 K, warmer surroundings up to 95 km/s at few 1e5 K; consistent with blueshifted event statistics
+  discriminates:
+  - magnetic_force_acceleration
+  - shock_dissipation
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: ''
+    page: '8'
+  quote_sha256: 4fbff4aa6477224b8024a2a1c24a1f852daa0b1e73a7e33cec91b05ebdcba083
+limitations:
+- by: author
+  statement: Only two type II-like jets found; initial field configuration severely simplified compared to the real Sun.
+- by: author
+  statement: Only flux-emergence-related candidates found; other sources (high-beta chromospheric dynamics) of large gradients could not be tested.
+- by: author
+  statement: Resolution may limit spicule width and small-scale violence; generalized Ohm's law and time-dependent hydrogen ionization not included.
+- by: author
+  statement: Hyper-diffusion prevents defining a single Reynolds number; effective magnetic Reynolds number is low (~25 near strongest heating).
+- by: extractor
+  statement: Modeled jet speeds (up to 95 km/s) reached in a single event; statistical comparison with observed type II spicule occurrence rates is not made.
+missing: []
+overflow: []

@@ -1,0 +1,304 @@
+blind_id: K23632acf92
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: thermal_energy@photosphere
+    arrow: pumping
+    to: nonthermal_particles@corona
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: closed plasma loops (active region)
+    parameters: magnetic moment conserved; gyro-period << collision time << loop lifetime
+  quantitative: true
+  hedge: assert
+  statement: A magnetic-gradient force proportional to particle transverse energy pumps energetic particles from the lower atmosphere up loops; they accumulate at the looptop and raise its temperature, and the mechanism is valid from photosphere to corona.
+- id: C2
+  process:
+  - from: nonthermal_particles@corona
+    arrow: beam_heating
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: looptop of symmetric semicircular loops
+    parameters: R/d ~ 20; loop radius 25-50 Mm to 1 Rs
+  quantitative: true
+  hedge: assert
+  statement: 'Pumping heats loop tops to several MK: above 2.2 MK for 25 Mm radius, above 4 MK for 50 Mm, exceeding 10 MK for 1 Rs radius.'
+- id: C3
+  process:
+  - from: thermal_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: flaring active-region loops
+    parameters: beta exceeds critical beta_c ~ d/R ~ 0.05
+  quantitative: true
+  hedge: assert
+  statement: Accumulated pressure raises looptop beta above a critical value, triggering a ballooning instability that forms fingers and an upward bubble, then a current sheet and reconnection producing a cusp flare; this is a natural eruption driver.
+- id: C4
+  process:
+  - from: convective_ke@subsurface
+    arrow: mass_energy_advection
+    to: thermal_energy@photosphere
+  - from: thermal_energy@photosphere
+    arrow: pumping
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: loop footpoints
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: The energy released in eruptions primarily comes from the solar interior, carried by convection to footpoints and transported upward through loops by pumped particles.
+- id: C5
+  process:
+  - from: thermal_energy@photosphere
+    arrow: pumping
+    to: nonthermal_particles@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: sunspot
+    parameters: L_B ~ 900 km; nearly vertical field
+  quantitative: true
+  hedge: suggest
+  statement: Escape of energetic pumped particles cools the sunspot photosphere (to about 4474 K for L_B ~ 900 km, minimum about 4460 K) while heating the atmosphere above it.
+- id: C6
+  process:
+  - from: thermal_energy@photosphere
+    arrow: pumping
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: open field (type II spicules, polar jets)
+    parameters: field from fitted active-region expression
+  quantitative: true
+  hedge: possible
+  statement: In open field, escaping particles may form plasma jets whose speed rises with height (20-30 km/s near photosphere to about 800 km/s at 1 Rs), explaining jet acceleration after leaving the source.
+- id: C7
+  process:
+  - from: thermal_energy@corona
+    arrow: pumping
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: coronal holes
+    parameters: T0 ~ 1 MK; L_B assumed 1e6-1e7 km
+  quantitative: true
+  hedge: possible
+  statement: Fast solar wind may be the energetic particle flow pumped by the magnetic gradient in coronal holes; estimated speeds are about 350 km/s at 2-3 Rs and 730 km/s at 10 Rs.
+- id: C8
+  process:
+  - from: thermal_energy@photosphere
+    arrow: pumping
+    to: nonthermal_particles@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: weakly ionized photosphere
+    parameters: L_B ~ 2e6 m, starting energy ~5.7 eV
+  quantitative: true
+  hedge: assert
+  statement: Even the weakly ionized photosphere supplies enough charged particles for pumping (ionization degree exceeds pumping fraction), so the hot upper atmosphere needs no extra heating for its supply.
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Collision times vs proton gyro-period in photosphere, chromosphere, corona: gyro-period is at least 100 times shorter than ion-atom collision time even in the photosphere.'
+  uncertainty: Order-of-magnitude estimates from a standard atmosphere model.
+- id: E2
+  kind: theory
+  statement: Ionization degree ai exceeds pumping rate aup at all photospheric heights tabulated (0-1515 km), including the temperature minimum.
+  uncertainty: Maxwellian distribution assumed; starting energy from assumed scale length.
+- id: E3
+  kind: theory
+  statement: 'Looptop temperature estimate from starting energy: >2.2 MK (R=25 Mm), >4 MK (R=50 Mm), >10 MK (R=1 Rs).'
+  uncertainty: Rough approximation from fitted field expression and symmetric semicircle loop.
+- id: E4
+  kind: theory
+  statement: 'Timescale ordering: gyro-period << collision << particle flight time (10-100 s) < ballooning growth (100-1000 s; ~17 min for R=25 Mm) << loop lifetime (>1e5 s).'
+  uncertainty: Order-of-magnitude.
+- id: E5
+  kind: theory
+  statement: Critical looptop density for ballooning about 3.6e10 cm^-3 for T ~ 2 MK, B ~ 50 G, beta_c ~ 0.05, said consistent with flaring loops.
+  uncertainty: beta_c depends on boundary conditions; taken from prior ideal MHD and laboratory values.
+- id: E6
+  kind: observation
+  statement: Soft X-ray light curve of an X-class flare shows a slow-rise phase over 10 min with slowly increasing temperature, then temperature rising from about 4 MK to 24 MK in about 2 min, peaking 1-2 min before SXR maximum.
+  uncertainty: Single event; temperature from two-band SXR ratio.
+- id: E7
+  kind: theory
+  statement: 'Sunspot temperature after losing pumped particles: 4474 K for L_B ~ 900 km (1306 K drop); only 10 K drop for L_B ~ 2000 km but continuing; pumping stops below about 4460 K where ionization is too low.'
+  uncertainty: Maxwellian, initial T0=5780 K, n=1e22 m^-3; L_B assumed.
+- id: E8
+  kind: theory
+  statement: 'Upflow speed of escaping particles in open field: 20-30 km/s near photosphere, 40-60 km/s chromosphere, 150-200 km/s coronal base, ~800 km/s at 1 Rs; for coronal holes ~350 km/s at 2-3 Rs and ~730 km/s at 10 Rs; said consistent with observations.'
+  uncertainty: Field expression may not be valid outside active regions; L_B in coronal holes assumed.
+premises:
+- id: P1
+  statement: Empirical fit of coronal field strength vs height above active regions, valid for 0.02-10 Rs with uncertainty up to 30%.
+  source: external
+- id: P2
+  statement: Earlier proposal of magnetic-gradient pumping as a coronal heating mechanism, with force minus mu grad B balancing gravity.
+  source: external
+- id: P3
+  statement: Ballooning instability in coronal flaring loops is excited when beta exceeds about d/R; laboratory critical beta is below 0.1.
+  source: external
+- id: P4
+  statement: Magnetic moment is an adiabatic invariant in slowly varying field; temperature measures mean particle kinetic energy.
+  source: general
+- id: P5
+  statement: Free energy for eruptions is stored by twisting/shearing, braiding, or flux emergence, and reconnection releases it; the trigger is debated.
+  source: external
+- id: P6
+  statement: Fast wind speed exceeds 200-300 km/s at 2-3 Rs and reaches 700-800 km/s well below 10 Rs; it originates in coronal holes.
+  source: external
+- id: P7
+  statement: A related earlier regime treated magnetic-gradient force pushing plasma as a fluid, without energy dependence or gravity.
+  source: external
+assumptions:
+- id: A1
+  statement: Particle energy distribution in the photosphere is Maxwellian.
+- id: A2
+  statement: Symmetric semicircular loop with field and gradient from the fitted expression; protons dominate.
+- id: A3
+  statement: 'Field scale length assumed: ~2e6 m near surface, ~900-2000 km at sunspots, 1e6-1e7 km in coronal holes.'
+- id: A4
+  statement: Pumped particles thermalize by collisions within the loop lifetime, so their accumulation equals heating.
+- id: A5
+  statement: Mean velocity of escaping particles estimates the jet/wind bulk speed.
+- id: A6
+  statement: Real solar conditions are more complex but the underlying process and results are assumed similar.
+reasoning:
+- from:
+  - P2
+  - P4
+  - E1
+  - A4
+  to: C1
+  note: Gyro-period much shorter than collision time validates mu-conservation; loop lifetime allows thermalization.
+- from:
+  - P1
+  - A2
+  - E3
+  to: C2
+  note: Starting energy at looptop translated to temperature via mean kinetic energy.
+- from:
+  - P3
+  - E4
+  - E5
+  - E6
+  - A6
+  to: C3
+  note: Pile-up raises beta to critical; ballooning growth time matches 10-20 min preflare heating seen in SXR.
+- from:
+  - C1
+  - P5
+  to: C4
+  note: Energy carried by particles replenished by convection from interior (schematic).
+- from:
+  - A1
+  - A3
+  - E7
+  to: C5
+  note: Losing high-energy tail lowers temperature until ionization limits pumping.
+- from:
+  - A5
+  - P1
+  - E8
+  to: C6
+  note: Mean escaping-particle speed vs height from field profile.
+- from:
+  - A3
+  - A5
+  - P6
+  - E8
+  to: C7
+  note: Assumed L_B gives speeds matching observed fast wind.
+- from:
+  - A1
+  - A3
+  - E2
+  to: C8
+  note: Ionization degree vs pumping fraction from Saha and Maxwellian tail.
+predictions:
+- id: F1
+  statement: A 10-20 min preflare phase with looptop heating, ballooning fingers and an upward bubble should precede reconnection, giving a hot cusp at the looptop.
+  discriminates:
+  - pumping
+  - magnetic_reconnection
+  - eruption
+  observable: preflare SXR/EUV looptop temperature and morphology
+- id: F2
+  statement: Sunspot photospheric temperature should not fall below about 4460 K.
+  discriminates:
+  - pumping
+  observable: sunspot umbral temperature
+- id: F3
+  statement: Jet speed should increase with height after leaving the source region.
+  discriminates:
+  - pumping
+  - magnetic_reconnection
+  observable: jet velocity vs height
+diagnostics:
+- id: D1
+  quantity: flare-region temperature from two-band soft X-ray ratio
+  result: slow temperature rise over >10 min before impulsive phase, peak 1-2 min before SXR maximum
+  discriminates:
+  - pumping
+  - magnetic_reconnection
+limitations:
+- by: author
+  statement: Estimates are rough, based on a fitted field expression and symmetric semicircular loops; real conditions are more complex.
+- by: author
+  statement: Field expression may not be valid outside active regions or below 0.02 Rs; coronal-hole field scale lengths are unknown and assumed.
+- by: author
+  statement: Exact development of ballooning instability in a coronal loop is hard to describe.
+- by: extractor
+  statement: No energy-flux budget against radiative/conductive losses is given; heating rate is not computed, only characteristic temperatures.
+- by: extractor
+  statement: Observational support is a single flare light curve and one EUV image; consistency with observations is asserted qualitatively.
+missing: []
+overflow:
+- field: evidence
+  dropped: 1
+  kinds: 'observation: EUV 94 A image of a hot cusp-like looptop at the start of an M-class flare'

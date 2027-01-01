@@ -1,0 +1,410 @@
+schema_version: '0.2'
+card_id: 2015A&A...580A..72B
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: active region core, closed coronal loops
+    parameters: data-driven 3D MHD, uniform magnetic diffusivity 1e10 m2/s, footpoint shuffling ~1 km/s
+  quantitative: true
+  hedge: suggest
+  statement: Photospheric field-line braiding provides the coronal energy input, and Ohmic dissipation of the induced currents dominates the coronal heating in the model active region.
+  loc:
+    sec: Abstract; 3.2; 4.1
+    fig: 2, 4
+    eq: '1'
+    page: 1, 3, 5
+  quote_sha256: 89adcf27aa20d1a875f8768ed88ff595651bb8c4c6a2162382cab89f112b1059
+- id: C2
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: upward_propagation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: AR core hot loops
+    parameters: 67000 field lines, one snapshot
+  quantitative: true
+  hedge: assert
+  statement: Enhanced Ohmic dissipation in the corona occurs above areas with enhanced upward Poynting flux, coinciding with the hot AR-core loops; field-line integrated Ohmic heating scales with footpoint vertical Poynting flux with exponent 0.47.
+  loc:
+    sec: Abstract; 4.1.1
+    fig: 1, 4
+    eq: '1'
+    page: 1, 5
+  quote_sha256: 4cf8f3c497da8b1c672be5e766f4892991ac835007667db2771505e2725c0bc3
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: AR corona
+    parameters: footpoint flux density at z = 300 km
+  quantitative: true
+  hedge: assert
+  statement: A minimum photospheric flux density of about 200 G is needed to provide sufficient net vertical Poynting flux to heat a field line to about 1 MK.
+  loc:
+    sec: Abstract; 4.1.4
+    fig: '8'
+    eq: ''
+    page: 1, 7
+  quote_sha256: 982c897edb9fc253979b8f3d9632a731fbe21fa1862b09ce7796e7e1b7066fa1
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: AR core loops
+    parameters: Ohmic vs viscous heating, above 6 Mm
+  quantitative: true
+  hedge: assert
+  statement: Viscous heating is a minor contributor in the corona (at least a factor 5 weaker than Ohmic heating above 6 Mm in the hot-loop region); it matters mainly at the transition-region base where downflows are stopped.
+  loc:
+    sec: 3.2; 3.3
+    fig: 2, 3
+    eq: ''
+    page: 3-4
+  quote_sha256: 025a558c500d20d9e6ff146f69ed132e8bbbce0e405d0a3ee567518b5ced2c51
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loops
+    parameters: heating per particle peaks around 5-10 Mm
+  quantitative: true
+  hedge: assert
+  statement: Volumetric heating is footpoint-concentrated and drops roughly exponentially with height, but heating per particle peaks in the loop legs (~6-9 Mm), so 'loop-leg heating' is the appropriate description, not loop-top heating.
+  loc:
+    sec: 3.3; 5
+    fig: 2, 3
+    eq: ''
+    page: 4, 8
+  quote_sha256: b37223e29d790f6cd6c7353f2c9bd73c085bfaf0855a5a357e9fbc8385a2655c
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: AR corona
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Low density is a prerequisite for high heating per particle and loop temperature; strong volumetric Ohmic heating is widespread, suggesting the real coronal volumetric heating is more evenly distributed than confined EUV-bright loops suggest.
+  loc:
+    sec: '5'
+    fig: '2'
+    eq: ''
+    page: '8'
+  quote_sha256: fa28aac0b0ecdaf27c20e0c11636925790f108772e6843727305568795277e37
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: AR loops
+    parameters: slow photospheric driving
+  quantitative: false
+  hedge: assert
+  statement: 'Heating in the model is a slow, quasi-static (DC-type) magnetic energy dissipation: steady Ohmic heating from field changes induced by photospheric advection.'
+  loc:
+    sec: 3.4; 5
+    fig: ''
+    eq: ''
+    page: 4, 8
+  quote_sha256: a6c2dc9bd73a1898353614cf770db805b83bf3d862b89f5341890478d0e8fd12
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Horizontally averaged heating profiles: in the corona Ohmic heating dominates viscous heating at almost all heights, both dropping roughly exponentially with height; over the hot-loop region Ohmic heating is enhanced between 5 and 30 Mm.'
+  uncertainty: Single snapshot; upper corona above ~90 Mm may still depend on initial condition.
+  loc:
+    sec: '3.2'
+    fig: '2'
+    eq: ''
+    page: '3'
+  quote_sha256: cc544dd2b06c8c3f85c22ba145c1ebb472293b8865bf6e9307a68bcce935f7e5
+- id: E2
+  kind: simulation
+  statement: 'Heating per particle: Ohmic dominates viscous above 8 Mm (full FOV) and by a factor 10 or more up to ~30 Mm over hot loops; viscous heating per particle peaks at the transition-region base (~6 Mm) where ~200 km/s coronal downflows are stopped.'
+  uncertainty: ''
+  loc:
+    sec: '3.3'
+    fig: '3'
+    eq: ''
+    page: 3-4
+  quote_sha256: 4103743bc0e541bf109f962ea2c196121b41a34a296dbe46b78c1b66be1c3b5a
+- id: E3
+  kind: analysis
+  statement: For 67000 traced field lines, field-line integrated Ohmic heating vs net vertical Poynting flux at footpoints gives a power law with exponent 0.47 +/- 0.06; about one seventh of lines have negative net flux; most points lie below equality (not all Poynting flux is dissipated).
+  uncertainty: LAD fit; large scatter from single-snapshot driving; error from fit standard deviation and distribution width.
+  loc:
+    sec: 4.1.1
+    fig: '4'
+    eq: '1'
+    page: '5'
+  quote_sha256: c9003bea0c86c2f90383aedf19b9bb9fecbb1a3ccbb00a4266bc4a863425f0dc
+- id: E4
+  kind: analysis
+  statement: Mean Ohmic heating per particle vs Poynting flux gives exponent 0.38 +/- 0.07, with 14% higher variance; strongest heated loops reach ~1e-5 eV/s per particle, ~10 times the average for equal input.
+  uncertainty: Weaker correlation than volumetric case.
+  loc:
+    sec: 4.1.1
+    fig: '5'
+    eq: ''
+    page: '5'
+  quote_sha256: 739986b3b5e727945e2a34a2c54c12379b6cb72d0fd56d20630cb3e2a8cc3f0a
+- id: E5
+  kind: analysis
+  statement: Hot field lines follow Tmax ~ F_Ohm^(2/7) (RTV); mean temperature vs mean heating per particle follows slope 2/3 for lengths 60-110 Mm; model deviates from RTV by 25% for loop-center lines; large scatter for cooler/shorter lines.
+  uncertainty: Large scatter below 1 MK and lengths below 55 Mm.
+  loc:
+    sec: 4.1.2; 4.1.3; 5
+    fig: 6, 7
+    eq: 2-4
+    page: 6, 8
+  quote_sha256: fe66da19ed89e2d3e357402056549fd987ee3638d9c2333b3e96b78a67d86a91
+- id: E6
+  kind: analysis
+  statement: 'Footpoint flux density vs integrated Ohmic heating: below ~200 G no correlation; almost all strongly heated field lines lie above ~200 G; shorter field lines are more strongly heated.'
+  uncertainty: No strong correlation between flux density and heating rate above threshold.
+  loc:
+    sec: 4.1.4
+    fig: '8'
+    eq: ''
+    page: '7'
+  quote_sha256: 8740caf6be5d85d27d55bac8ce54b630cf9095fd091b144d014ca1c6a3d8b67c
+- id: E7
+  kind: simulation
+  statement: Synthesized EUV emission and Doppler shifts of the model loops substantially match observations of the same active region, including transition-region redshifts and coronal blueshifts.
+  uncertainty: Comparison reported in earlier work by the same model.
+  loc:
+    sec: 1; 2
+    fig: '1'
+    eq: ''
+    page: 1-2
+  quote_sha256: 873f20d0f4ef82bb724201a517170f70ebd5a59b3767d518a3169016dd61160c
+premises:
+- id: P1
+  statement: Field-line braiding by horizontal photospheric shuffling induces coronal currents that heat the plasma by Ohmic dissipation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: c0c1f4c3623de9ce916ac2641a42a1f762dbd180225da0becd9d53a3a74db195
+- id: P2
+  statement: Active-region models with this mechanism produce a loop-dominated corona whose synthesized spectra statistically match observations, though earlier models lacked hot-line blueshifts.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 5d097c8680c2049bb0788f357f856152938c963d71711afb15b05d14077d0b00
+- id: P3
+  statement: Volumetric heating drops exponentially with height also for individual field lines.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: ''
+    page: '3'
+  quote_sha256: 81509ada85132fbf06df2155b2ff86098a964b82ada3c15ab3a717d04745c507
+- id: P4
+  statement: RTV loop scaling laws predict Tmax ~ F^(2/7) and mean T ~ (heating per particle)^(2/3) for quasi-static hot loops.
+  source: external
+  card_ref: null
+  loc:
+    sec: 4.1.2; 4.1.3
+    fig: ''
+    eq: 2, 4
+    page: '6'
+  quote_sha256: 90a4b92d9fc84b9e980075f0f81d5f744402719c0ccf0cf63edbd4a10e37183f
+- id: P5
+  statement: Slow driving induces currents (DC heating) while fast driving produces waves dissipated as AC heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 12b121e77b8ef1b6c9fb4f8b5dd5195accec6dbc0730bdd99954d5958251c3cc
+assumptions:
+- id: A1
+  statement: 3D MHD with gravity, optically thin radiative losses, field-aligned Spitzer conduction and a uniform magnetic diffusivity of 1e10 m2/s.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 126ce3dd80dd61c6f871fd76f8953eeb083cd67319ce3c001b2e3f5fd1ce8106
+- id: A2
+  statement: Lower boundary driven by observed line-of-sight magnetograms and horizontal velocities (granulation-like small-scale motions plus patch motions).
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: ''
+    page: '1'
+  quote_sha256: 1c0f7d595405e07a28d9682b0b99b9b115538d4df36b98d0e01be6f0b369aeaf
+- id: A3
+  statement: Horizontally periodic box, closed top and bottom boundaries to mass flow, potential-field upper boundary; subsurface scale height stretched to ~1000 km.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 879ad23ce4fce9648370b36406ddb00cc1d820cdc9aa122936c5141effbdb9ba
+- id: A4
+  statement: Field-line footpoints defined at the 75000 K level; loop length includes the below-TR part assuming 20 degree inclination; open field lines and lines outside 18-150 Mm excluded.
+  loc:
+    sec: 3.4; 4
+    fig: ''
+    eq: ''
+    page: 4-5
+  quote_sha256: 88b3f14b9e49d2bfcde0a63ccff06864d747ea6cf039084183a2e9426639f741
+- id: A5
+  statement: Statistical analyses use one snapshot in time.
+  loc:
+    sec: 4.1.1
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 6af32d5f76cd4247ee45b3212c256fb5e761ba517630cdd9a1af7593a58579a5
+reasoning:
+- from:
+  - P1
+  - A1
+  - A2
+  - E1
+  - E2
+  - E3
+  to: C1
+  note: Poynting flux from braiding is the only energy input; Ohmic heating dominates the dissipation.
+- from:
+  - E3
+  - E4
+  - A5
+  to: C2
+  note: Positive correlation between footpoint Poynting flux and field-line Ohmic heating.
+- from:
+  - E6
+  - A4
+  to: C3
+  note: Threshold identified in footpoint flux density vs heating plot.
+- from:
+  - E1
+  - E2
+  to: C4
+  note: Ohmic vs viscous comparison by height.
+- from:
+  - E1
+  - E2
+  - P3
+  to: C5
+  note: Volumetric vs per-particle heating height profiles.
+- from:
+  - E1
+  - E5
+  to: C6
+  note: Temperature rise tied to low density rather than local volumetric heating.
+- from:
+  - P5
+  - A2
+  to: C7
+  note: Slow footpoint driving interpreted as quasi-static DC dissipation.
+predictions:
+- id: F1
+  statement: Hot coronal loops should be rooted in footpoints with flux density above about 200 G.
+  discriminates:
+  - footpoint_stressing
+  - ohmic_dissipation
+  observable: photospheric flux density at footpoints of hot EUV/X-ray loops
+- id: F2
+  statement: Heating per particle should peak in loop legs at ~5-10 Mm rather than at footpoints or loop tops.
+  discriminates:
+  - ohmic_dissipation
+  observable: spatial distribution of heating along loops
+diagnostics:
+- id: D1
+  quantity: Doppler shift (TR redshift / coronal blueshift)
+  result: Model reproduces transition-region redshifts and coronal blueshifts of the observed AR.
+  discriminates:
+  - footpoint_stressing
+  - ohmic_dissipation
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 721fd7830a47092f92be72240d6700dc8169403b9ae7d65b498dcb4b61188d9f
+limitations:
+- by: author
+  statement: Upper corona above ~90 Mm may not yet be independent of the initial condition due to long Alfven travel times.
+- by: author
+  statement: Analysis uses one snapshot; Poynting flux sign fluctuates in time causing large scatter.
+- by: author
+  statement: Not all Poynting flux is dissipated; some leaves through the upper boundary, builds stress or lifts structures.
+- by: extractor
+  statement: Uniform, large magnetic diffusivity sets the dissipation scale; the actual small-scale dissipation (current sheets, reconnection) is not resolved, and wave (AC) heating at granulation-scale is not separately assessed.
+missing: []
+overflow: []

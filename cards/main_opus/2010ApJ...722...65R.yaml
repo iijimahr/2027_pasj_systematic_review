@@ -1,0 +1,461 @@
+schema_version: '0.2'
+card_id: 2010ApJ...722...65R
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal loop (Cartesian straight-loop model, strong uniform axial field)
+    parameters: 1D sinusoidal shear forcing at one or both plates, cA = 200, Re = 10-800
+  quantitative: true
+  hedge: assert
+  statement: A 1D shear footpoint flow initially builds a sheared perpendicular field that maps the boundary velocity; this current layer becomes unstable to a multiple tearing instability near t ~ 79 tau_A, marking the transition to the nonlinear stage.
+  loc:
+    sec: 6 (item 1)
+    fig: '3'
+    eq: '13'
+    page: '76'
+  quote_sha256: da7132509de236ffc0f256b21f6bfa62f4a0913b8eac9dfa13fbd07bb3f82691
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: turbulent_cascade
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loop
+    parameters: fully nonlinear stage, t > 90 tau_A, Re >= 200
+  quantitative: true
+  hedge: assert
+  statement: In the nonlinear stage, nonlinear terms carry energy from the injection scale to small scales via an MHD turbulent cascade, forming axially elongated current sheets where reconnection and heating occur, without passing through a sequence of equilibria.
+  loc:
+    sec: 6 (items 1, 3)
+    fig: '4'
+    eq: ''
+    page: 76-77
+  quote_sha256: b53b22aac9ef03c10f19ba0cce909ad11f3967cb7f485d3ce381e05ab104a385
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: turbulent_cascade
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loop
+    parameters: time-independent boundary forcing; shear vs vortex-like patterns
+  quantitative: true
+  hedge: assert
+  statement: Turbulence in the forced loop does not stem from the complexity of the footpoint motion pattern but from the intrinsic nonlinearity of the system; shear and vortex-like forcing give very similar dynamics and spectra.
+  loc:
+    sec: 6 (item 2); Abstract
+    fig: '10'
+    eq: ''
+    page: '76'
+  quote_sha256: d135301a3cead185da08b7c0a91b99650342a3f84aa1deba4267d59e382087d3
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal loop
+    parameters: Re = 200, 400, 800 (runs A-C)
+  quantitative: true
+  hedge: suggest
+  statement: Total (Ohmic plus viscous) dissipation curves for Re = 200-800 overlap, suggesting the total heating rate is independent of Reynolds number beyond a threshold; at Re <= 100 diffusion dominates and no small scales form.
+  loc:
+    sec: 5.2; 6 (item 4)
+    fig: '8'
+    eq: ''
+    page: 74-76
+  quote_sha256: 215fb30e4e9e12678d8f9344f09331ac224b986260bac8d824a711e64c1d2d0f
+- id: C5
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: coronal loop
+    parameters: statistically steady state
+  quantitative: true
+  hedge: assert
+  statement: The system reaches a magnetically dominated statistically steady state in which the injected Poynting flux and the total dissipation balance on average, so injected energy is completely dissipated.
+  loc:
+    sec: '5.1'
+    fig: 2 (inset)
+    eq: '35'
+    page: '71'
+  quote_sha256: c1f6bd0d49dca9ee083ec24b2157e053b626b296ab1ab44aa5cf18a1939821e4
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: turbulent_cascade
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: coronal loop
+    parameters: one-point closure (effective diffusivity) model with laminar large scales
+  quantitative: true
+  hedge: assert
+  statement: A heating model that splits the loop into laminar large scales and turbulent small scales overestimates the heating rate and is not applicable, because nonlinearity acts at all scales; the effective Reynolds number matching the simulation (~150) is too diffusive for that model.
+  loc:
+    sec: 1; 6
+    fig: '8'
+    eq: ''
+    page: 66, 77-78
+  quote_sha256: e4255c8c8091fb25f90593b455c076119bd26e5ecd3fb774ccbbc98cd3102d12
+- id: C7
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: coronal loop
+    parameters: long-time evolution (600 tau_A) vs early transient
+  quantitative: false
+  hedge: assert
+  statement: The picture of a sequence of equilibria destabilized by reconnection (secondary instability) reflects only an early transient for symmetric forcing patterns; after the first dissipative event the shear is not recreated and no such cycle repeats.
+  loc:
+    sec: 1; 6
+    fig: '3'
+    eq: ''
+    page: 66, 77
+  quote_sha256: 484653687fe012e38eb632495f89fabb5a294e72b3efc4711793ff0b919c260c
+- id: C8
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: turbulent_cascade
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - 3a
+    region: long-lived slender loops (not highly dynamical active regions)
+    parameters: small b_perp/B0
+  quantitative: true
+  hedge: assert
+  statement: Footpoint dragging quickly triggers nonlinear dynamics at small perpendicular field, and these small fluctuations carry an energy flux ~1.6e6 erg cm^-2 s^-1 to small scales, in the lower range of the observed requirement ~1e7.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '78'
+  quote_sha256: 9f6fad181a847747a186dc5a0aa03608b3169bd8697217f3b0052fc74bf9bd74
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Run A (512x512x200, Re = 800, cA = 200, 600 tau_A): magnetic and Ohmic dissipation follow the linear saturation curves until ~79 tau_A, then a big dissipative burst peaks at ~82 tau_A, followed by a fluctuating statistically steady state for t > 90 tau_A.'
+  uncertainty: Single realization; perturbation amplitude 1e-16 white noise; onset time depends on perturbation amplitude.
+  loc:
+    sec: '5.1'
+    fig: 1, 2, 3
+    eq: ''
+    page: '70'
+  quote_sha256: 9a3ac9902a2b060f26ef2bbce9178a7ae52a00f3a0a4d16dec7b5234dfb04e3f
+- id: E2
+  kind: simulation
+  statement: Instability growth rate gamma tau_A ~ 0.69 for white-noise perturbation, of order the Alfven crossing time (ideal timescale); Orszag-Tang perturbation gives a similar rate.
+  uncertainty: No full linear instability analysis was performed.
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: 30-31
+    page: '70'
+  quote_sha256: d13c06c206bae0afc4dcd07c09d2382e37728154d5fbbf05c1be4ee6a83798eb
+- id: E3
+  kind: simulation
+  statement: In the steady state magnetic energy exceeds kinetic energy (E_M ~ 61 E_K on average); b_perp rms/B0 ~ 0.027 (~3%), average field-line inclination ~2 degrees; current sheets are axially elongated with small filling factor.
+  uncertainty: Values for cA = 200; ratio increases for lower cA.
+  loc:
+    sec: 5.1, 5.1.1
+    fig: 1, 4
+    eq: ''
+    page: 71-73
+  quote_sha256: 524f886a8ef3f2d2c3859c7bdf95bf2afca5435a5f5ab77f05276f73e526b4f8
+- id: E4
+  kind: simulation
+  statement: Correlation between b_perp and boundary forcing velocity is 1 in the linear stage, then drops; in the nonlinear stage it vanishes near the unforced boundary and grows roughly linearly to ~0.6 at the forced boundary.
+  uncertainty: Shown at 10 times over 200-600 tau_A.
+  loc:
+    sec: 5.1.1
+    fig: '6'
+    eq: '36'
+    page: 73-74
+  quote_sha256: af2c6127699d83ced3112f65a213a510317f087087806478623d6e26f6acba64
+- id: E5
+  kind: simulation
+  statement: 'Runs A-E (Re = 800, 400, 200, 100, 10): total dissipation for Re = 200-800 overlaps; Re <= 100 follows the linear diffusive saturation curve with no small scales; higher Re shows smaller temporal structures (transition to turbulence).'
+  uncertainty: Energy conservation error ~2% at low resolution, <0.5% at higher resolution.
+  loc:
+    sec: '5.2'
+    fig: 8, 9
+    eq: ''
+    page: 74-75
+  quote_sha256: 0a03d19f75b006382e06e231e51183ecb46dd20a7a99ec135eb272a4ae0e7551
+- id: E6
+  kind: simulation
+  statement: 'Runs F (shear, both plates) and G (vortex-like) with hyperdiffusion give very similar spectra: kinetic index ~ -0.5, magnetic index ~ -2.1 (steeper than Kolmogorov); magnetic above kinetic.'
+  uncertainty: Hyperdiffusion n = 4, Re4 ~ 1e19; 512x512x200 grid.
+  loc:
+    sec: '5.3'
+    fig: '10'
+    eq: ''
+    page: 75-76
+  quote_sha256: bfd10d64fe17abe3c4e9b0bd05e55c1e39b026758c73f3fa9168694b35c38fc0
+- id: E7
+  kind: analysis
+  statement: Comparison with diffusive saturation curves gives an effective Reynolds number ~150 matching the simulated dissipation, at which only a few injection-scale modes survive and the small-scale energy flux would be zero.
+  uncertainty: Estimated by eye from Figure 8.
+  loc:
+    sec: '6'
+    fig: '8'
+    eq: ''
+    page: '77'
+  quote_sha256: e0373c52284fd02e85e93e733390740549298c25d85339a2647f9cd33c68144d
+- id: E8
+  kind: theory
+  statement: 'Linear analysis: for forcing with vorticity constant along streamlines (including 1D shear), the linear solution is exact at all times; with diffusion, magnetic energy and Ohmic heating saturate at values proportional to Re^2 cA^2 and Re cA^2 respectively.'
+  uncertainty: Valid only without perturbation / nonlinearity.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: 17-20
+    page: 67-68
+  quote_sha256: 65ef57c669dcee4603d7c517034053ec8f3eb2fd0651ffd4df8bcd287a6dfdd6
+premises:
+- id: P1
+  statement: Coronal loops can be modeled as a straight Cartesian box threaded by a strong uniform axial field, with photospheric footpoint motions as boundary forcing (the Parker problem).
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 2
+    fig: ''
+    eq: ''
+    page: 65-66
+  quote_sha256: 190762ad5f340cb457033817c75e469e28c2cdd1260ea00516f155782556797a
+- id: P2
+  statement: Sheared current layers are unstable to tearing modes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '65'
+  quote_sha256: 011e3e330291d71cae7f040c6a35832bde0863eaca1fcd2c3d6f3a28d8975edd
+- id: P3
+  statement: Earlier simulations with disordered vortex-like forcing showed current sheets formed through an MHD turbulent cascade, with spectral slopes from -5/3 to nearly -3 that affect the heating rate.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '65'
+  quote_sha256: 91d5629cc41000ca389a66fb31d0120bee517174fd40c892d10a418d22a21443
+- id: P4
+  statement: Reduced MHD is valid for a plasma in a strong axial field, including low-beta coronal plasma, as long as perpendicular fluctuations are small compared to the axial field.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 4-6
+    page: '67'
+  quote_sha256: 7d9866a3bb3e29fd28202236e4dac12101b9dd985c96a3428ca005967bd852b7
+- id: P5
+  statement: Observed energy flux requirement for coronal heating is ~1e7 erg cm^-2 s^-1.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '78'
+  quote_sha256: 2c075c3735c27ae0fc35838407530d55525ac728cf02defc789b708781a889bb
+- id: P6
+  statement: Turbulent energy transfer is local in scale, so the transfer rate to small scales is independent of Reynolds number beyond a threshold.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.2'
+    fig: ''
+    eq: ''
+    page: '75'
+  quote_sha256: ecbaec44ef03d5631302cf481e0f97402e6fff83c355f134c9e449caa5e197b4
+assumptions:
+- id: A1
+  statement: Incompressible reduced MHD; uniform density; curvature neglected; periodic in x and y.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 4-6
+    page: 66-67
+  quote_sha256: d4ac27ff0c3184d036cca55390c2c66bf69e344f570f2e163517a07ef6d4d255
+- id: A2
+  statement: Boundary velocity is time-independent (constant in time); time-dependent forcing deferred.
+  loc:
+    sec: 3; 6
+    fig: ''
+    eq: 1-3
+    page: 67, 76
+  quote_sha256: 37812d1e65ecce9b5cae6744565b879ebb174402190e4ae98614988540445c0a
+- id: A3
+  statement: A small initial perturbation (white noise or Orszag-Tang vortex) mimics perturbations naturally present in the corona.
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: 30-31
+    page: '69'
+  quote_sha256: 7a7dc1b9015014b4252996b7ceb8a29953028269a6e40b8b736a9acf7c14d575
+- id: A4
+  statement: Velocity normalized to 1 km/s photospheric speed; injection scale ~1000 km; equal kinetic and magnetic Reynolds numbers; hyperdiffusion used for spectral runs.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 8-10
+    page: '67'
+  quote_sha256: 6f8cbe2d35c7a9cba794739b3be4a1e88775854206c6452fd693308401715ea6
+- id: A5
+  statement: Total volume-integrated dissipation is assumed not to depend on the detailed small-scale dissipative mechanism.
+  loc:
+    sec: '5.2'
+    fig: ''
+    eq: '37'
+    page: '75'
+  quote_sha256: 50cc9ea28c0405623622db452e221e5592dd42100dcc75b4b0a278b324f5f93e
+reasoning:
+- from:
+  - P1
+  - P2
+  - A1
+  - A3
+  - E1
+  - E2
+  - E8
+  to: C1
+  note: Linear mapping of shear followed by fast tearing growth at ideal rate.
+- from:
+  - E1
+  - E3
+  - E4
+  - E6
+  - P3
+  to: C2
+  note: Loss of correlation with forcing, island formation, power-law spectra and current sheets indicate cascade to reconnecting small scales.
+- from:
+  - E6
+  - E4
+  - P3
+  - A2
+  to: C3
+  note: Simplest 1D forcing yields same dynamics and spectra as complex vortex forcing, so complexity of driver is not the origin.
+- from:
+  - E5
+  - P6
+  - A5
+  to: C4
+  note: Overlap of dissipation curves across Re; locality of transfer explains independence.
+- from:
+  - E1
+  - A4
+  to: C5
+  note: Poynting flux and dissipation balance on average (Fig. 2 inset).
+- from:
+  - E7
+  - E6
+  - E4
+  to: C6
+  note: Large scales not laminar; effective Re too low for closure model to produce small-scale flux.
+- from:
+  - E1
+  - E4
+  to: C7
+  note: Long run shows shear is not recreated after first burst; earlier short runs captured only the transient.
+- from:
+  - P5
+  - E3
+  - A4
+  to: C8
+  note: Energy flux value taken from a previous simulation, compared to observed requirement.
+predictions:
+- id: F1
+  statement: If total dissipation becomes Re-independent beyond a threshold, heating rates from higher-Re runs should match those at Re ~ 200-800; thermodynamic/radiative outcome may still depend on Re via current-sheet properties.
+  discriminates:
+  - turbulent_cascade
+  - magnetic_reconnection
+  observable: volume-integrated dissipation vs Reynolds number in simulations
+- id: F2
+  statement: The Parker model applies to long-lived slender loops with small b_perp/B0, not to highly dynamical active regions.
+  discriminates:
+  - footpoint_stressing
+  - braiding_thinning
+  observable: loops that show no resolved dynamics while bright at ~800 km resolution in X-ray/EUV imagers
+diagnostics: []
+limitations:
+- by: author
+  statement: Thermodynamic and radiative outcome may depend on Reynolds number because current sheets thin and dynamics become more chaotic at higher Re; not explored.
+- by: author
+  statement: Kinetic effects (particle acceleration) and high magnetic Prandtl number are not included and could matter.
+- by: author
+  statement: Results do not apply to highly dynamical active regions not describable as fluctuations about an equilibrium.
+- by: author
+  statement: Only time-independent forcing studied; time-dependent forcing deferred.
+- by: author
+  statement: Onset time / Parker angle at instability depends on perturbation amplitude, so not uniquely defined.
+- by: extractor
+  statement: The quoted energy flux 1.6e6 erg cm^-2 s^-1 comes from an earlier paper, not computed in this paper's runs.
+- by: extractor
+  statement: Incompressible model with uniform density; no chromosphere, transition region or radiative losses, so heating is not linked to observable emission.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

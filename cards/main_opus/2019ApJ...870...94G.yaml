@@ -1,0 +1,368 @@
+schema_version: '0.2'
+card_id: 2019ApJ...870...94G
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: fast_wave@photosphere
+  - from: fast_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: weakly ionized photosphere / low chromosphere, uniform field, 2.5D
+    parameters: B0 = 500 G, nu = 0.01-1 Hz, field inclination 0-90 deg, wave vector angle 10 deg
+  quantitative: true
+  hedge: assert
+  statement: In warm stratified plasma, upward acoustic waves first convert to fast magnetic waves at the equipartition layer, and these then convert to Alfven waves through the Hall current, even with wave vector and field in the same plane.
+  loc:
+    sec: '5'
+    fig: '5'
+    eq: ''
+    page: '11'
+  quote_sha256: 4bb67b4a7bd5873d4b114f5486a446ae099f089728abd8e001cd053f255071a7
+- id: C2
+  process:
+  - from: fast_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: photosphere / low chromosphere
+    parameters: nu = 0.01-1 Hz, inclination 0-90 deg
+  quantitative: true
+  hedge: assert
+  statement: Conversion efficiency increases with wave frequency; low-frequency waves convert best for strongly inclined fields (50-70 deg), while at higher frequency the optimum approaches alignment of wave vector and field.
+  loc:
+    sec: '5'
+    fig: '8'
+    eq: '16'
+    page: '12'
+  quote_sha256: a3f19484adab0fb847a64266790ae4c7b2b1a9cf794ff78b7d725be4408ac095
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet Sun and active regions
+    parameters: nu = 1 Hz, normalized vlong = 500 m/s at beta = 1
+  quantitative: true
+  hedge: suggest
+  statement: The Hall-generated Alfvenic flux at 1 Hz, about 10^3 W m^-2 above peak Hall coupling, exceeds quiet-Sun coronal needs and is of the order of active-region needs, so it could play a major role in coronal heating.
+  loc:
+    sec: Abstract; 5
+    fig: '10'
+    eq: '15'
+    page: '12'
+  quote_sha256: d55e76727352acdb8591c5ee6c26182e9ae17f2641cc9682d2928d46ab49c27f
+- id: C4
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: network and quiet areas
+    parameters: field strengths of order hG
+  quantitative: false
+  hedge: possible
+  statement: Because the mechanism needs no special wave-field geometry and works for hG fields typical of network and quiet Sun, it could provide a constant Alfven-wave energy supply to the corona.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: db7636bf6b045b6b7b24df5174846fa94047e89b3db1415fba1cc551d1aeeac6
+- id: C5
+  process:
+  - from: slow_wave@chromosphere
+    arrow: mode_conversion
+    to: fast_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: mode_conversion
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: complex topology around null points, beta ~ 1
+    parameters: slow shocks up to 80 mHz
+  quantitative: false
+  hedge: speculate
+  statement: Slow shock waves near null points could convert to fast modes around beta = 1 and then to Alfven waves via the Hall term, possibly an important Alfven-wave source in complex topologies.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: 596bddc87cb2a4ede4b4f797a009f0c496e6a0d3e3794a930c4755412f304367
+evidence:
+- id: E1
+  kind: simulation
+  statement: With the Hall term on, a nonzero Alfven velocity component appears from about 400 km, highest just above the Hall-parameter maximum; with Hall off it is exactly zero in this 2.5D geometry. At 10 mHz its amplitude is about four orders of magnitude below the slow mode at equipartition.
+  uncertainty: 2.5D, horizontally homogeneous, linear-amplitude regime
+  loc:
+    sec: '4'
+    fig: '5'
+    eq: ''
+    page: 6-8
+  quote_sha256: 77691096eed71b0c48e2f8cfc4dbe879b7023f4d344c37fd5d576462a6549bd5
+- id: E2
+  kind: simulation
+  statement: Alfven amplitude increases with frequency; at 1 Hz the maximum reaches about 30% of the longitudinal component. Power-law fit gives asymptotic angle 15.5 deg for velocity.
+  uncertainty: fit only indicative; better theta sampling needed; numerical diffusivity affects high frequencies
+  loc:
+    sec: '4'
+    fig: '8'
+    eq: '16'
+    page: '10'
+  quote_sha256: 8182425b9ad0e1b1891498a7de6dbbf655eeab978109e719089c3aca9c26ef74
+- id: E3
+  kind: simulation
+  statement: Time-averaged Alfvenic flux at z = 450 km peaks near 10^3 W m^-2 at 15 deg for 1 Hz, with spatio-temporal RMS about 780 W m^-2; asymptotic angle from flux fit 10.36 deg.
+  uncertainty: depends on adopted base amplitude, probably overestimated at this frequency
+  loc:
+    sec: '4'
+    fig: '10'
+    eq: '15'
+    page: '10'
+  quote_sha256: ff8ce43b98e3871229e0acebe1f4259f42db14cdf97352c3b959ef4ece7ed10d
+- id: E4
+  kind: simulation
+  statement: Acoustic flux at the equipartition level is 10^2-10^4 W m^-2, slightly increasing with frequency; only at 1 Hz is the Alfven flux a significant fraction of it.
+  uncertainty: 1 Hz curve probably affected by numerical effects
+  loc:
+    sec: '4'
+    fig: '11'
+    eq: '14'
+    page: '10'
+  quote_sha256: f2da715d178233939fca621db407c46ae4ad9fa612b258a291203a9fc9e9899a
+- id: E5
+  kind: simulation
+  statement: Downward-propagating Alfven waves also form from reflected fast waves, but are always weaker than upward ones and vanish with higher inclination and frequency.
+  uncertainty: box too short to include full fast-wave reflection region
+  loc:
+    sec: '4'
+    fig: 6, 7
+    eq: ''
+    page: '8'
+  quote_sha256: 08365d1704c4794a1f96a34d3c2ae83517f40a0a5f0b06b0e9819b2655e1ee64
+- id: E6
+  kind: simulation
+  statement: Magnetic field perturbation amplitudes stay below 1 G for all frequencies except 1 Hz.
+  uncertainty: not stated
+  loc:
+    sec: '4'
+    fig: '9'
+    eq: ''
+    page: '10'
+  quote_sha256: ac0fd790b8c030af44931d3af0e8ccf4d4e862c0b62ff070b78c49ed3b3af8c3
+- id: E7
+  kind: analysis
+  statement: Normalization vlong = 500 m/s at beta = 1 corresponds to an average acoustic flux of about 3.8 x 10^4 W m^-2 (RMS about 368 W m^-2).
+  uncertainty: base amplitude probably overestimated at 1 Hz
+  loc:
+    sec: '5'
+    fig: ''
+    eq: '14'
+    page: '12'
+  quote_sha256: fef63e92f414db2d72d856a8843c4739eb1f2c0621249e35c84114b080abfe71
+premises:
+- id: P1
+  statement: Prior cold-plasma theory showed Hall-mediated fast-Alfven coupling with efficiency proportional to the Hall parameter omega/(Omega_i f), favoring aligned propagation, weak fields and high frequency.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 758ee592088a542f2170d0da5539f0239d5fdf2586ed8d556e22f29b731243f4
+- id: P2
+  statement: Ionization fraction can be as low as about 10^-4 near the temperature minimum.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 0abac470e5e480ffa5c32e9552fa71fc0946bb69783722c8d336cb5f532ae8f9
+- id: P3
+  statement: Fast waves reflect in the chromosphere/TR due to rising Alfven speed, while Alfven waves produced near the TR can better reach the corona; slow modes shock and damp.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 5
+    fig: ''
+    eq: ''
+    page: 2, 12
+  quote_sha256: 86f01f5ab3b0ed1c3848dfb13349d9553527b1de7c7633b3d9b9048afd7ed369
+- id: P4
+  statement: Alfvenic waves are observed throughout the corona with amplitudes sufficient to heat some regions and help accelerate the solar wind.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 0dee0dcc7e65b2c694e2ff63131d339f0d58f07d8547e65f61dd5edb7cce8dea
+- id: P5
+  statement: Coronal heating requires about 100-300 W m^-2 in the quiet Sun and more in active regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: c9e368c2ba565bf10f7f12702568e333f562a7b5e122a13594a23aad567f9ed4
+- id: P6
+  statement: 'Acoustic flux at high frequencies is uncertain: observations give 0.1-1 W m^-2 at the highest measured frequencies, while turbulence-generation models give about 10^3 W m^-2 at 1 Hz.'
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 773fa45f5295b9b498786304addbde51751013b91d821a101c751786e7b5417e
+assumptions:
+- id: A1
+  statement: Single-fluid Hall-MHD; ambipolar diffusion and battery effect neglected.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '3'
+    page: '3'
+  quote_sha256: 9bce48c4acc1d866b2fa32dccee64b366a393d1dba0595d413272935d7716895
+- id: A2
+  statement: 2.5D, horizontally homogeneous stratification made convectively stable, uniform field B0 = 500 G with adjustable inclination.
+  loc:
+    sec: '3'
+    fig: '1'
+    eq: ''
+    page: 3-5
+  quote_sha256: 50a7441847f7492f00c83ea540bae65fc2fe2305631abaf3d71ed778baf6a446
+- id: A3
+  statement: Velocity amplitudes rescaled per frequency so vlong = 500 m/s at the equipartition layer for theta = 10 deg, compensating numerical damping.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: bbd63afe65d6617d018a4a5225cf11b33215f69be50aa062924467271b8fa76e
+- id: A4
+  statement: Velocity projection triad separates the Alfven mode for any beta, but separates fast and slow only at low beta.
+  loc:
+    sec: Appendix B
+    fig: ''
+    eq: B15
+    page: '15'
+  quote_sha256: d25b52b6bc5171eccfc6a17a548e8d7283be5ee12b44ca613815ffcb0f58cf8b
+- id: A5
+  statement: Linear regime; nonlinear attenuation (shocks) not explored.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 82125763ee9b8610e0cfe3050808883051efc41e173b2d0b360eb26b5c60c061
+reasoning:
+- from:
+  - P1
+  - P2
+  - A1
+  - A2
+  - E1
+  to: C1
+  note: Hall off gives zero Alfven component in this geometry, Hall on gives nonzero, so coupling is Hall-mediated after equipartition conversion.
+- from:
+  - E2
+  - E3
+  - A4
+  to: C2
+  note: Parameter scans and power-law fits show frequency and angle dependence.
+- from:
+  - E3
+  - E4
+  - E7
+  - P5
+  - P6
+  - P3
+  - A3
+  to: C3
+  note: Flux at 450 km compared with heating requirements; Alfven waves assumed to penetrate to corona better than acoustic; dissipation mechanism not addressed (inferred step).
+- from:
+  - C1
+  - C2
+  - P3
+  to: C4
+  note: Broad inclination range and hG fields imply widespread applicability.
+- from:
+  - C1
+  to: C5
+  note: Extension to slow shocks near null points from earlier simulations; not simulated here.
+predictions:
+- id: F1
+  statement: Hall-generated Alfven waves give B perturbations below 1 G except at about 1 Hz, detectable only with highest-sensitivity polarimeters on large-aperture telescopes.
+  discriminates:
+  - mode_conversion
+  observable: high-frequency transverse magnetic field oscillations in the photosphere/low chromosphere
+- id: F2
+  statement: For higher frequencies conversion amplitude would increase further and peak at field alignment with the wave vector.
+  discriminates:
+  - mode_conversion
+  observable: frequency and inclination dependence of Alfvenic wave amplitude
+- id: F3
+  statement: At high frequency, Hall coupling (low chromosphere) and geometric coupling (near the TR) are spatially separated and operate independently.
+  discriminates:
+  - mode_conversion
+  observable: height of Alfven-wave generation
+diagnostics: []
+limitations:
+- by: author
+  statement: Numerical diffusivity and noise affect high-frequency waves; analysis truncated at 1 Hz due to cost.
+- by: author
+  statement: Base acoustic amplitude probably overestimated at 1 Hz; high-frequency acoustic flux is observationally uncertain.
+- by: author
+  statement: Box too short to include full fast-wave reflection; 3D azimuth effects not studied.
+- by: author
+  statement: Nonlinear regime not explored; acoustic waves may shock in the chromosphere so results may overestimate acoustic flux reaching higher levels.
+- by: author
+  statement: Dissipation of Alfven energy in the corona remains a challenge not addressed.
+- by: extractor
+  statement: Flux is evaluated at 450 km; transmission through chromosphere and TR to the corona is not simulated.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []

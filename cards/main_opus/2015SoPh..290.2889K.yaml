@@ -1,0 +1,346 @@
+schema_version: '0.2'
+card_id: 2015SoPh..290.2889K
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@transition_region
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet sun near north polar coronal hole
+    parameters: nonthermal velocity peak at Log Te ~5.47; decrease up to Log Te 6.2
+  quantitative: true
+  hedge: possible
+  statement: The rise then fall of nonthermal velocity with temperature in the quiet sun can be interpreted as undamped Alfven waves growing at lower heights and dissipating above the peak in the upper transition region/lower corona; the dissipation mechanism cannot be identified.
+  loc:
+    sec: Abstract; 5
+    fig: '8'
+    eq: ''
+    page: 1, 19-20
+  quote_sha256: dd1a3b41806c6b1379f6504dbe0706f37606e782c11f4b76c764876148721ac5
+- id: C2
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet sun transition region
+    parameters: around O VI formation temperature (~3e5 K)
+  quantitative: false
+  hedge: possible
+  statement: Prevalent nanoflares around the O VI formation temperature could alternatively explain the nonthermal velocity peak near Log Te 5.47; neither explanation rules out other possibilities.
+  loc:
+    sec: '5'
+    fig: '8'
+    eq: ''
+    page: '20'
+  quote_sha256: e575a58a95970df63520469e28b05d0e6a5b09c916ce08be9d8de6530a14f420
+- id: C3
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal hole vs adjacent quiet sun
+    parameters: average width 39.42 mA (CH) vs 33.65 mA (QS)
+  quantitative: true
+  hedge: assert
+  statement: Coronal hole line widths and nonthermal velocities are higher and excess-width locations more numerous than in the quiet sun, which is taken to confirm coronal holes as fast-wind source regions with flows/waves.
+  loc:
+    sec: Abstract; 5
+    fig: '4'
+    eq: ''
+    page: 1, 16-17
+  quote_sha256: 36a14364c3f35ead157241c6760935d37eae5c920c32b09592143180d5902b85
+- id: C4
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: quiet-sun excess-width regions (funnel footprints) and coronal hole
+    parameters: Log Te 5.8-6.2; flow inversion at Log Te ~5.7
+  quantitative: true
+  hedge: suggest
+  statement: Quiet-sun excess-width regions with continuous upflows increasing with temperature and slightly higher density are the most probable footprints of coronal funnels; flow inversion from redshift to blueshift occurs near Log Te 5.7 in both these regions and the coronal hole.
+  loc:
+    sec: '5'
+    fig: 5, 7
+    eq: ''
+    page: 17-18
+  quote_sha256: 3210984523d67fec559acde9f68c78246093558f6b3f81f30e8aa4738e9cfb74
+evidence:
+- id: E1
+  kind: observation
+  statement: 'Average line widths: 33.65 mA (QS), 33.47 mA (QS-CH boundary), 39.42 mA (CH); CH has more excess-width locations even with a higher threshold (1.35x vs 1.20x average).'
+  uncertainty: Threshold levels chosen per region; single 4-hour raster.
+  loc:
+    sec: 3; 5
+    fig: '4'
+    eq: ''
+    page: 10, 16
+  quote_sha256: b4fece73e6d03b24a0e36fc9be7f2800a76533a1739d4b41a8d00df8129c2fb2
+- id: E2
+  kind: observation
+  statement: 'QS excess-width boxes: Doppler ~+0.26 and -2.44 km/s at Log Te 5.8, increasing to ~-9.4 and -10.1 km/s at Log Te 6.2; QS average-width box blueshift peaks at -8.05 km/s (Fe XII) and slightly decreases at Fe XIII.'
+  uncertainty: Errors ~0.05-0.3 km/s; rest wavelength from limb method (no absolute calibration).
+  loc:
+    sec: '3.1'
+    fig: '5'
+    eq: ''
+    page: 10-11
+  quote_sha256: bbfea063498ec504ec95c7be3975096edb50cab4e3aac686244a6935f27c8d71
+- id: E3
+  kind: observation
+  statement: CH excess and average boxes show blueshifts increasing with temperature to -13.3 and -12.3 km/s at Log Te 6.2, indistinguishable; one CH-boundary box reaches -18.9 km/s.
+  uncertainty: Errors ~0.2-0.4 km/s.
+  loc:
+    sec: '3.1'
+    fig: '5'
+    eq: ''
+    page: 11-12
+  quote_sha256: 60c5c638bee176305a7f39934d4911cde708d9f553cd7d8c489a4388185fdebb
+- id: E4
+  kind: observation
+  statement: 'Coronal electron density (Fe XII ratio): QS excess boxes Log Ne 8.63, 8.60 vs average box 8.47; density decreases from QS to CH; CH boxes roughly equal (~8.3-8.5).'
+  uncertainty: Blend contributions assumed (5% from an active-region estimate).
+  loc:
+    sec: '3.2'
+    fig: '7'
+    eq: ''
+    page: 13-14
+  quote_sha256: 9f54bc4ab9edfdb748592ff8bbb2495e349b755c8dec438419e2b308061dfac4
+- id: E5
+  kind: observation
+  statement: Nonthermal velocities (Si VII, Fe XII, Fe XIII) QS ~23-28, 29-31, 20-22 km/s; CH ~31-33, 38, 24-27 km/s; increase from Si VII to Fe XII then decrease to Fe XIII in all boxes.
+  uncertainty: Errors 0.02-0.5 km/s; instrumental width ~66 mA assumed; Ti = Te assumed.
+  loc:
+    sec: '4'
+    fig: '8'
+    eq: 2-4
+    page: '15'
+  quote_sha256: becd5a91e12b42dc05d5c163425e6f0d58c2d1e519a36e50dba5e4a25b695f93
+- id: E6
+  kind: analysis
+  statement: Combined with earlier measurements, a cubic fit of QS nonthermal velocity vs temperature peaks at Log Te ~5.47.
+  uncertainty: Fit uses one box plus prior published values.
+  loc:
+    sec: '4'
+    fig: '8'
+    eq: ''
+    page: '16'
+  quote_sha256: 653dafd1ef3911baf77fbbb9a1dd6505ceae079115e3361b64848a481ad2dedd
+- id: E7
+  kind: analysis
+  statement: Combined with earlier QS Doppler measurements, a quartic fit places the redshift-to-blueshift inversion around Log Te 5.7.
+  uncertainty: Depends on rest-wavelength determination.
+  loc:
+    sec: 3.1; 5
+    fig: '6'
+    eq: ''
+    page: 12, 18
+  quote_sha256: 8c01ca3f04d61aef0c9d6d1685123e9c1d504104887350581b3d1f1a5c0860e6
+premises:
+- id: P1
+  statement: Coronal holes are dominated by funnels rooted at supergranule boundaries that expand rapidly; funnels are important for formation of the nascent fast wind; quiet sun has fewer, less expanding funnels.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 1c0fee2e7823be999f86ddf3b2998a754072fee530ba6abef96d2a1c94c2248d
+- id: P2
+  statement: Coronal holes are the source regions of the fast solar wind and sites of oscillations and MHD waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: 59b893738361cf870dfd25c7458159914890057429b7338e0c63f10e81961012
+- id: P3
+  statement: Undamped Alfven waves cause nonthermal broadening, while line narrowing above some height is a signature of Alfven wave dissipation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '19'
+  quote_sha256: 71abd0b343c953893bbc3ad5426f2e7d9f568fd4dffa1aa41f66f92451598482
+- id: P4
+  statement: Nanoflares are frequent at O VI temperatures, and a nonthermal velocity peak at that temperature has been attributed to them.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '20'
+  quote_sha256: 7b3c7dec6b88f7569c94e3a4f7fea5159c17c4c52284d245e60d48a85d5b1982
+- id: P5
+  statement: Upper transition-region blueshift patches are associated with coronal funnels.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: b7b5b7c703175d533f4921851e258669fe992730d1d52c74e6f5a47527a35048
+- id: P6
+  statement: Lower-temperature lines are dominated by redshifts and higher-temperature lines by blueshifts in QS and CH.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: '6'
+    eq: ''
+    page: '17'
+  quote_sha256: c09a0d62831648fa9f2f39d819f90de798c0aedc0b891d02416b2e3e0ab152f5
+assumptions:
+- id: A1
+  statement: Ion temperature equals electron temperature in the inner corona, so width variations reflect nonthermal width.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '1'
+    page: '8'
+  quote_sha256: 08c425fcc75993a66daef64bd198125d1435201a10542386e61032a8801c7af4
+- id: A2
+  statement: 'Limb method: average line-of-sight velocity near the limb is zero, used for rest wavelengths.'
+  loc:
+    sec: 2; 3.1
+    fig: ''
+    eq: ''
+    page: 6, 12
+  quote_sha256: db8f486a2087dd5c4da923dd1b286ce9cbe3f3b43354391d87195f585d8181e0
+- id: A3
+  statement: S XI blend contributes 5% to Fe XII 186.88 A intensity (value from active-region data).
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: 6-8
+  quote_sha256: 64a968362400780b6e13b7c6e17881328d254686e215169c9474e2aab8bd52f6
+- id: A4
+  statement: Excess-width locations correspond to transients/explosive events and to funnel footprints showing wave activity and/or flows.
+  loc:
+    sec: 3.1; 5
+    fig: ''
+    eq: ''
+    page: 11, 17
+  quote_sha256: cb70fe204d71867b6ff9bbf7864e1423b288e625dfde0715220b27bca839be57
+reasoning:
+- from:
+  - E5
+  - E6
+  - P3
+  - A1
+  to: C1
+  note: Rise-then-fall of nonthermal velocity interpreted via prior association of broadening with waves and narrowing with dissipation.
+- from:
+  - E6
+  - P4
+  to: C2
+  note: Peak near O VI temperature matches prior nanoflare interpretation.
+- from:
+  - E1
+  - E5
+  - P2
+  to: C3
+  note: Higher widths in CH attributed to the flows/waves known in fast-wind source regions.
+- from:
+  - E2
+  - E3
+  - E4
+  - E7
+  - P1
+  - P5
+  - A4
+  to: C4
+  note: Continuous upflows plus higher density mark funnel footprints in QS; CH regions indistinguishable due to high filling factor.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: nonthermal line width vs formation temperature
+  result: rises to peak at Log Te ~5.47 then decreases to Log Te 6.2; CH higher than QS
+  discriminates:
+  - ohmic_dissipation
+  - magnetic_reconnection
+  loc:
+    sec: 4; 5
+    fig: '8'
+    eq: ''
+    page: 16, 19-20
+  quote_sha256: d493f31c2c5ead00dbfedd5b51664d918f318926f5b086fb0e9d811892b3ad66
+- id: D2
+  quantity: Doppler shift vs formation temperature
+  result: redshift-to-blueshift inversion near Log Te 5.7; coronal upflows up to ~10-12 km/s in QS, ~13 km/s in CH
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: 3.1; 5
+    fig: 5, 6
+    eq: ''
+    page: 10-12, 18
+  quote_sha256: 0be8fda3d0af914a8dbd15ad59debcfa21979b6b01275a568bd87585b5eef14b
+- id: D3
+  quantity: electron density (Fe XII line ratio)
+  result: QS excess-width regions slightly denser than average-width regions; no distinction in CH
+  discriminates:
+  - mass_energy_advection
+  loc:
+    sec: '3.2'
+    fig: '7'
+    eq: ''
+    page: 13-14
+  quote_sha256: 2e8cbfb609b6e91845f3123ae52edfe1ed03a0e2806e5438a1ad69d22cb3a505
+limitations:
+- by: author
+  statement: The Alfven wave dissipation mechanism cannot be identified; neither wave nor nanoflare interpretation rules out other possibilities.
+- by: author
+  statement: No absolute wavelength calibration and no chromospheric line in the window; rest wavelengths from the limb method.
+- by: author
+  statement: Funnel footprints could not be isolated in the coronal hole or its boundary with this method.
+- by: author
+  statement: Density difference between QS excess and average regions is small; coronal-height density may not contrast due to funnel expansion.
+- by: extractor
+  statement: Single observation (one 4-hour raster) with few selected boxes; region selection by threshold is subjective.
+- by: extractor
+  statement: Inconsistent values for key temperatures within the text (inversion ~5.01e5 K in abstract vs Log Te 5.7; NTV turnover Log Te 5.47 vs 5.8).
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

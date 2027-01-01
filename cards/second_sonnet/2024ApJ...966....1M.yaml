@@ -1,0 +1,326 @@
+schema_version: '0.2'
+card_id: 2024ApJ...966....1M
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: fast_wave@corona
+    arrow: turbulent_cascade
+    to: fast_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona at 5 solar radii
+    parameters: beta_p=0.02, rms dB = 0.05 B0
+  quantitative: true
+  hedge: assert
+  statement: The energy cascade rate of fast-mode turbulence in 3D is almost the same as in 2D and scales with fluctuation amplitude to the power 1.6; cascade is nonradial and anisotropic, mostly across the mean field.
+  loc:
+    sec: 3, 4
+    fig: Figs. 1, 2
+    eq: ''
+    page: 3, 5
+  quote_sha256: 5873ba404d330581fa9d9409a11017f3d80787b34bd57d8855b6b910511e5152
+- id: C2
+  process:
+  - from: fast_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: corona at 5 solar radii
+    parameters: alpha heating stronger than proton heating; alphas heated across the field
+  quantitative: true
+  hedge: suggest
+  statement: Cyclotron damping of oblique fast modes, directly or via coupling to ion Bernstein modes, heats alphas more strongly than protons, preferentially perpendicular to the field; alphas meet the resonance first.
+  loc:
+    sec: '3'
+    fig: Figs. 3, 4
+    eq: ''
+    page: 3-4
+  quote_sha256: 008f29326f87afa7a6c4d4a4d5b28902768508153e056ae61cf873732b18bb37
+- id: C3
+  process:
+  - from: fast_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: corona at 5 solar radii
+    parameters: alpha density 0.05 of proton; counterpropagating waves
+  quantitative: true
+  hedge: assert
+  statement: Alpha particles reduce the proton heating rate by about a factor of two; counterpropagating waves reduce perpendicular proton heating by up to a factor of 2.5.
+  loc:
+    sec: 3, 4
+    fig: Figs. 3, 6, 7
+    eq: ''
+    page: 4-5
+  quote_sha256: 9bda280147fba8da28c5638f0832374869ecb52fea424a480cf5ca969e4800c8
+- id: C4
+  process:
+  - from: fast_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: corona at 5 solar radii
+    parameters: Q_perp about 1e-7 erg cm-3 s-1, nearly 3 orders above fluid-model requirement
+  quantitative: true
+  hedge: assert
+  statement: Ion heating by fast magnetosonic waves is sufficient to produce solar wind acceleration even after reducing for alphas, counterpropagating waves and the fast-mode fraction of total power.
+  loc:
+    sec: 3, 4
+    fig: Fig. 3
+    eq: '10'
+    page: '5'
+  quote_sha256: 8df3231ddb5e1b36027f6720c104c16f7064f5749aa4196b6c208310ce84958a
+- id: C5
+  process:
+  - from: fast_wave@corona
+    arrow: landau_damping
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: corona at 5 solar radii
+    parameters: parallel proton and alpha heating
+  quantitative: false
+  hedge: speculate
+  statement: '[…] than perpendicular heating; away from cyclotron resonances Landau damping is much weaker.'
+  loc:
+    sec: '3'
+    fig: Fig. 3
+    eq: ''
+    page: '4'
+  quote_sha256: a005f1fd5299e30ee17aad5dc9aadc31a8a5326e43d66bfe7bdec7d958240c97
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D hybrid simulation (particle ions, massless fluid electrons, periodic box) of fast-mode turbulence; wave energy decays at rate 6.2e-4 Omega_p (3D) vs 2D practically the same; rate 3.6e-4 Omega_p for lower amplitude.
+  uncertainty: Dissipation rate used as proxy for cascade rate assuming quasi-steady state.
+  loc:
+    sec: '3'
+    fig: Fig. 2
+    eq: '9'
+    page: '3'
+  quote_sha256: 8a93143e1a51694c7531448839cd5baa0535fb8cad5c23972b38536daaa48e9b
+- id: E2
+  kind: simulation
+  statement: Ion temperatures grow preferentially perpendicular to the field; alpha perpendicular temperature rises far more than protons (scaled by 0.1 in plot); alpha heating starts at about 40 inverse gyrofrequencies, proton heating later.
+  uncertainty: Not stated.
+  loc:
+    sec: '3'
+    fig: Fig. 3
+    eq: ''
+    page: 3-4
+  quote_sha256: 74c0b1e030c2c158c9766a00b6d4b6a02ac8ee4ddfb27edd3440bb1fc3a350a8
+- id: E3
+  kind: analysis
+  statement: Frequency-wavenumber power spectrum from the simulation shows almost all power in the fast branch, with traces in Bernstein and Alfven branches.
+  uncertainty: Spectrum from the 2D run; low-intensity modes judged unlikely to account for energy drop.
+  loc:
+    sec: '3'
+    fig: Fig. 5
+    eq: ''
+    page: '4'
+  quote_sha256: 8d03d9b446ef1afa939980fe9c77c81deb67e72080676e4df3506d9f327118bd
+- id: E4
+  kind: theory
+  statement: Linear dispersion and damping of fast and alpha-Bernstein modes at oblique angle give alpha-cyclotron resonance at k about 0.45 and proton resonance at k about 0.85 in units of Omega_p/V_A.
+  uncertainty: Plotted for Te = 0.1 Tp; fluctuations assumed to follow linear dispersion.
+  loc:
+    sec: '3'
+    fig: Fig. 4
+    eq: ''
+    page: 3-4
+  quote_sha256: 7b9900571889a9ddda8719bde191787b03ff3f0d3fd918f4b37aed80e80baa7d
+- id: E5
+  kind: simulation
+  statement: Runs without alphas give about twice the perpendicular proton heating; a bidirectional spectrum reduces perpendicular proton heating by about 2.5 and perpendicular no longer dominates parallel for protons.
+  uncertainty: Reduction measured over last 100 gyrocycles.
+  loc:
+    sec: '3'
+    fig: Figs. 6, 7
+    eq: ''
+    page: 4-5
+  quote_sha256: 94b1262731cadfac874f4b655cc65082212d1b896ec3e11c015c0fc484965e38
+- id: E6
+  kind: analysis
+  statement: Scaling simulation results to coronal parameters gives a proton heating time of 24.5 s against an expansion time of 5800 s, and a heating rate of order 1e-7 erg cm-3 s-1.
+  uncertainty: Upper estimate; assumes all observed fluctuation power is fast modes, then 20 percent fast fraction applied as an estimate from above.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '10'
+    page: '5'
+  quote_sha256: 1a53b1a31ed01aca18ba9708bf0218c50fe7851626ae7a6aab589d8399536195
+premises:
+- id: P1
+  statement: Fast magnetosonic modes make up a considerable fraction (about 20 percent) of fluctuation power at tens of solar radii, increasing closer to the Sun, and the observed fast-mode fluctuations are imbalanced.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: c292f78217524c84834bb3ad0043745d5db56e58c2c2de7b6a088e682ad7568f
+- id: P2
+  statement: Fast waves at a nonzero angle to the field can interact with ions via cyclotron resonance, making them an efficient means of coronal heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: a509f9b9c326fe5ff87371d47d599e924ea3f93ff73e01708904f2857c11cd4a
+- id: P3
+  statement: Alfvenic turbulence consists mostly of low-frequency fluctuations relative to the cyclotron frequency, so cyclotron damping is not straightforward for it.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: feca63113e1a11de43521da32c3b8cc817cd9f064af3c4138312325049278072
+- id: P4
+  statement: A heating rate of the order required in a fluid model is about three orders of magnitude lower than the estimated rate here.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: '10'
+    page: '5'
+  quote_sha256: 2c16f1e88c0757bdd82a2f8c07698a8d187ddd777e9c1bae01b4cbe10659e0d3
+- id: P5
+  statement: '[…].'
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 8f562e6bdb6031918dbb37e55dfcd1461fdc826d83b1829c5405f8d8e6ccbd8b
+assumptions:
+- id: A1
+  statement: Electrons are a massless zero-temperature fluid, so electron damping and heating are not included.
+  loc:
+    sec: '2'
+    page: '2'
+  quote_sha256: 0f6251a542a691c48a47b33773e7cbce1a944b18138c79813aa309bd65c76f85
+- id: A2
+  statement: Fluctuation energy dissipation rate is a proxy for the cascade rate.
+  loc:
+    sec: '3'
+    page: '3'
+  quote_sha256: 1ddb62865505881e45177b59797bc994c76d10252d60bb546c7a0b238308aea2
+- id: A3
+  statement: Initial fluctuations are fast-mode only, flat seed spectrum at low wavenumbers, with total rms 0.05 B0 set by scintillation density fluctuations at 5 solar radii.
+  loc:
+    sec: '2'
+    page: '2'
+  quote_sha256: f7adfa1ea879880260113c3036fb1b86b040e96ce18213f0b324e629d29f7818
+- id: A4
+  statement: Low-amplitude fluctuations roughly follow linear dispersion relations and damp at the linear rate.
+  loc:
+    sec: '3'
+    page: '4'
+  quote_sha256: 2b27ab054d9bd125223a6d56eb6e3a0fa545839afc76f6127444c31977ebbb3e
+reasoning:
+- from:
+  - E1
+  - A2
+  - P5
+  to: C1
+  note: Dissipation rate measured in 3D and 2D gives cascade rate and its scaling.
+- from:
+  - E2
+  - E3
+  - E4
+  - P2
+  to: C2
+  note: Resonance wavenumbers explain order of heating onset; spectrum shows power in the fast branch.
+- from:
+  - E5
+  to: C3
+  note: Control runs without alphas and with bidirectional waves.
+- from:
+  - E6
+  - P4
+  - P1
+  - A3
+  to: C4
+  note: Rate scaled to coronal parameters far exceeds the fluid-model requirement even with reductions.
+- from:
+  - E2
+  to: C5
+  note: Parallel heating attributed to Landau resonance by inference.
+predictions:
+- id: F1
+  statement: Alphas are heated preferentially perpendicular to the field and more strongly than protons in the corona.
+  discriminates:
+  - ion_cyclotron_resonance
+  observable: Ion temperatures and anisotropy in the corona (UV spectroscopy)
+diagnostics:
+- id: D1
+  quantity: perpendicular vs parallel ion temperature and alpha-to-proton heating ratio
+  result: perpendicular heating dominates, alphas heated more than protons
+  discriminates:
+  - ion_cyclotron_resonance
+  - landau_damping
+  loc:
+    sec: '3'
+    fig: Fig. 3
+    eq: ''
+    page: '3'
+  quote_sha256: 08b69c9573a1aa2f6b7222adf8ac83940f7c7406ee7576cee045420e485a40b1
+- id: D2
+  quantity: magnetic compressibility at ion kinetic scales
+  result: used in cited work to discriminate fast/whistler from kinetic Alfven waves
+  discriminates:
+  - mode_conversion
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 5a7322b73536edb790ef5f90ef269817593cf95dd4b44bf3ae017b44267b3ddc
+limitations:
+- by: author
+  statement: Electron kinetics neglected in the hybrid code; electron heating not estimated; authors argue it does not strongly affect conclusions.
+- by: author
+  statement: Fraction of fast modes in fluctuation power at 5 solar radii is not known; 20 percent taken from tens of solar radii and treated as an upper estimate.
+- by: author
+  statement: Mode identification and propagation direction in observational data not fully resolved.
+- by: extractor
+  statement: Generation of fast modes in the corona is not simulated; seeded at start.
+missing:
+- field: evidence uncertainty
+  reason: not_stated
+overflow: []

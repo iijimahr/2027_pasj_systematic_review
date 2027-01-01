@@ -1,0 +1,238 @@
+blind_id: Kb551358363
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@corona
+  - from: magnetic_energy@corona
+    arrow: flux_tube_interaction
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    - 3a
+    region: emerging flux region / active corona
+    parameters: flux sheet By=3360 G injected; interacting loops 1-8 Mm
+  quantitative: false
+  hedge: assert
+  statement: Emerging flux forms a network of loops that expand, press against each other and build strongly sheared, thin current layers at their interfaces.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: interface current layers, chromosphere to corona
+    parameters: flares 1-2 Mm, 30 s-3 min, 1e25-1e27 erg, heated to ~1-6 MK
+  quantitative: true
+  hedge: assert
+  statement: Tearing produces plasmoids whose ejection drives patchy reconnection and clusters of small flares of 1e25-1e27 erg, i.e. the nano-/micro-flare range, heating plasma to 1-6 MK.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: small flare site and post-flare loop
+    parameters: jet ~200 km/s, up to 2.5 MK; loop top ~2 MK; reconnection rate ~0.1; beta 0.01-0.1
+  quantitative: true
+  hedge: assert
+  statement: Fast Petschek-type reconnection converts magnetic energy mostly at slow-mode shocks into heat and bulk flows; energy is conducted along reconnected loops to heat transition-region and chromospheric footpoints.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: emerging flux regions and active X-ray corona
+    parameters: energy flux at least ~1e6 erg s^-1 cm^-2 over 4.3x4.7 Mm; >20 flares in 40 min
+  quantitative: true
+  hedge: suggest
+  statement: Frequent clustered nano/micro-flares from fragmented current layers can provide a non-negligible heating contribution in emerging flux regions and the active corona, explaining intermittent heating.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: emerging flux region with open ambient field
+    parameters: jets 200-400 km/s; Poynting flux 1-60 kW m^-2 over domain
+  quantitative: true
+  hedge: possible
+  statement: Plasmoid eruptions produce fast helical EUV/X-ray jets carrying 1-60 kW m^-2 Poynting flux into the corona, part of which could contribute to mass loading and driving of the solar wind.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: interface current layer
+    parameters: flares separated by short distances
+  quantitative: false
+  hedge: suggest
+  statement: Adjacent small flares trigger one another by reconfiguring topology (sympathetic flaring), blending into a larger composite flare and forming a tiny two-ribbon arcade.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 3D radiative resistive MHD run (24x24x17 Mm, convection zone to corona) with a flux sheet injected for 105 min forms bipoles and a multi-scale loop network with interface current sheets.
+  uncertainty: Resolution ~20-100 km vertical, ~48 km horizontal; resistivity via hyperdiffusion.
+- id: E2
+  kind: simulation
+  statement: Interface current layer becomes long and thin, tears into cool dense plasmoids; average inflow/Alfven speed ratio ~0.1 (fast reconnection); plasma beta 0.01-0.1.
+  uncertainty: Not stated.
+- id: E3
+  kind: simulation
+  statement: A single event shows a ~200 km/s jet up to ~2.5 MK, post-flare loop heated to ~2e6 K, slow-mode and fast termination shocks; lifetime <=100 s, energy 1e25-1e26 erg.
+  uncertainty: Not stated.
+- id: E4
+  kind: simulation
+  statement: Fragmented current filaments spatially coincide with sites of strong heating (T >= 5.5e5 K).
+  uncertainty: Qualitative visual comparison.
+- id: E5
+  kind: simulation
+  statement: Over ~40 min more than 20 flares occur with lifetimes 30 s-3 min, heating to 1-6 MK, temporally correlated with 200-400 km/s jets; some spikes reach 1e27 erg, many are superpositions of 1e25-1e26 erg flares.
+  uncertainty: Single interface integration volume shown.
+- id: E6
+  kind: analysis
+  statement: Average energy flux of coronal small flares in a 4.3x4.7 Mm area is at least ~1e6 erg s^-1 cm^-2; upward plasma carries Poynting flux of 1-60 kW m^-2 into the corona over the domain.
+  uncertainty: Given as lower bound / range; method not detailed.
+premises:
+- id: P1
+  statement: Microflares of ~1e27 erg are observed in numbers and are associated with X-ray brightening, so have been considered coronal heating sources depending on rate and energy.
+  source: external
+- id: P2
+  statement: The active corona may consist of numerous nanoflares (~1e24 erg), with microflares made of several nanoflares.
+  source: external
+- id: P3
+  statement: X-ray jets and H-alpha surges can be emitted from microflares by reconnection between emerging and pre-existing fields.
+  source: external
+- id: P4
+  statement: Standard flare models assume monolithic current sheets and cannot address nano/micro-flare onset and intermittent heating.
+  source: external
+- id: P5
+  statement: Slow-mode shocks attached to the diffusion region are characteristic of Petschek-type reconnection.
+  source: general
+assumptions:
+- id: A1
+  statement: Flux emergence modelled as a uniform flux sheet (By=3360 G) inserted at the bottom boundary into an initially weak oblique (45 deg, <0.1 G) ambient field.
+- id: A2
+  statement: Resistivity via hyperdiffusion operator focusing dissipation at steep gradients.
+- id: A3
+  statement: Radiation optically thick in photosphere, with scattering in lower chromosphere and optically thin above; field-aligned conduction included.
+reasoning:
+- from:
+  - E1
+  - A1
+  to: C1
+  note: Emergence produces interacting loops with interface currents.
+- from:
+  - E2
+  - E3
+  - E5
+  - A2
+  - P2
+  to: C2
+  note: Tearing/plasmoid ejection yields patchy reconnection and small flares whose energies fall in nano/micro-flare range.
+- from:
+  - E3
+  - P5
+  - A3
+  to: C3
+  note: Diagnosed shocks and conduction to footpoints show conversion route.
+- from:
+  - E4
+  - E5
+  - E6
+  - P1
+  - P4
+  to: C4
+  note: Energy flux lower bound and high occurrence rate imply non-negligible heating; fragmentation explains intermittency.
+- from:
+  - E5
+  - E6
+  - P3
+  to: C5
+  note: Correlated jets and Poynting flux estimate motivate possible wind mass loading.
+- from:
+  - E5
+  to: C6
+  note: Close spacing of flares and joint plasmoid eruption yield sympathetic flaring and composite events.
+predictions:
+- id: F1
+  statement: Multiple downflows above larger flare loops may be produced by a similar fragmented-current mechanism.
+  discriminates:
+  - plasmoid_formation
+  observable: multiple supra-arcade downflows
+- id: F2
+  statement: Arcades should consist of distinct cusp-like small eruptive flares forming tiny two-ribbon structures.
+  discriminates:
+  - plasmoid_formation
+  - magnetic_reconnection
+  observable: small-scale ribbons and cusp loops in emerging flux regions
+diagnostics:
+- id: D1
+  quantity: reconnection rate (inflow / Alfven speed)
+  result: ~0.1 (fast)
+  discriminates:
+  - magnetic_reconnection
+  - plasmoid_formation
+limitations:
+- by: extractor
+  statement: Single simulation of an emerging flux region; applicability to quiet Sun or global coronal heating not tested.
+- by: extractor
+  statement: Energy flux is a lower bound for one small area; occurrence rate not compared with observations.
+- by: extractor
+  statement: Solar wind contribution is not modelled; domain extends only to 17 Mm.
+missing:
+- field: limitations by author
+  reason: not_stated
+- field: uncertainty of energy estimates
+  reason: not_stated
+overflow: []

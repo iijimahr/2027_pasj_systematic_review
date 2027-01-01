@@ -1,0 +1,257 @@
+blind_id: K25ab3eb74a
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_cascade
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet-Sun north polar spicules off-limb (slit midpoint ~4500 km above photosphere), Si IV 1394 A
+    parameters: perpendicular spectral index ~ -1.43; kurtosis slope ~ -0.23
+  quantitative: true
+  hedge: suggest
+  statement: Polar spicules host multiscale Alfvenic fluctuations whose broadband spectra, spatial power law and non-Gaussian increment statistics indicate that most likely a cascade of Alfvenic turbulence is present, in addition to coherent Alfven waves.
+- id: C2
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_cascade
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: polar spicules
+    parameters: kurtosis increasing toward small scales
+  quantitative: true
+  hedge: possible
+  statement: Kurtosis increasing toward small scales implies that […], consistent with intermittency in Alfvenic turbulence.
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: wave_reflection
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: turbulent_cascade
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: polar spicules
+    parameters: spectral index -1.43 vs -5/3, -3/2
+  quantitative: true
+  hedge: possible
+  statement: The perpendicular spectral slope, shallower than homogeneous strong MHD turbulence predictions, lies within the range of reflection-driven turbulence simulations; reflection-driven processes may contribute, but the influence of coherent spicule or ~4 mHz wave structures is unclear.
+- id: C4
+  process:
+  - from: p_mode_oscillation@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  - from: alfven_wave@photosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: tall polar spicules at low coronal heights
+    parameters: power enhancement 3-7 mHz, peak 4-6 mHz
+  quantitative: true
+  hedge: suggest
+  statement: The broad power enhancement at 3-7 mHz overlaps the global 5-minute oscillation band, suggesting that oscillatory power originating in the lower atmosphere persists to coronal heights within spicules.
+- id: C5
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@transition_region
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: polar spicules
+    parameters: L_perp ~ 300-500 km
+  quantitative: true
+  hedge: suggest
+  statement: Transverse coherence lengths of ~300-500 km, comparable to spicule widths, may reflect coherent kink-like motions across individual spicules, so they should be read as coherence scales rather than uniquely as a turbulence outer scale.
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: spicules as conduits
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Spicules hosting multiscale Alfvenic fluctuations have a potential role in mediating energy transport into the corona.
+evidence:
+- id: E1
+  kind: observation
+  statement: Si IV Doppler velocities from a sit-and-stare slit parallel to the polar limb (~9.4 s cadence, 0.33 arcsec slit, ~200 min); single Gaussian fits; ~5% of profiles exceed reduced chi2 of 5; RMS Doppler amplitudes 2-8 km/s.
+  uncertainty: Line-of-sight integration reduces amplitudes; |v| < 20 km/s threshold with interpolation; pointing drift near radiation-belt passages; possible contribution from low-lying loops.
+- id: E2
+  kind: analysis
+  statement: Temporal power spectra in three regions are broadband power laws (index about -1.2 to -1.3) with a log-normal enhancement at 3-7 mHz, max near 4-6 mHz; spectra are nearly identical in shape across regions.
+  uncertainty: Fit parameters with standard errors (e.g., alpha = -1.27 +/- 0.39, -1.17 +/- 0.16, -1.3 +/- 0.14); noise floor included.
+- id: E3
+  kind: analysis
+  statement: Coherence between Doppler velocity and intensity is low (peak ~0.13) with phase differences near zero, indicating predominantly incompressible fluctuations.
+  uncertainty: Welch method with five segments per interval; other non-compressive processes could give similar signatures.
+- id: E4
+  kind: analysis
+  statement: Perpendicular correlation lengths from 4.5 mHz-filtered velocities are ~500, 505 and 410 km; from unfiltered data 330, 340 and 380 km.
+  uncertainty: Residual field-aligned component would bias toward larger values; modest changes with filter center.
+- id: E5
+  kind: analysis
+  statement: Spatial power spectra show a three-segment broken power law with average inertial-range slope -1.43; small-scale flattening not interpreted owing to possible noise.
+  uncertainty: Slopes per region range ~ -1.15 to -1.46; weak sensitivity to window choice.
+- id: E6
+  kind: analysis
+  statement: Velocity-increment PDFs are heavy-tailed at small lags and approach Gaussian at large lags; kurtosis decreases with increment following ~dx^-0.23 in all regions, with quasi-Gaussian transition at ~1940 km (R1) and ~3880 km (R2, R3).
+  uncertainty: Absolute kurtosis depends on velocity threshold; qualitative trend robust to threshold choice.
+premises:
+- id: P1
+  statement: Alfvenic waves along spicules can carry substantial Poynting flux; estimated flux is comparable to the ~200 W m-2 needed for the quiet corona and solar wind.
+  source: external
+- id: P2
+  statement: Wave energy may originate from double mode conversion of acoustic p-modes, or dominantly from frequency-dependent filtering of photospheric wave power, with p-mode conversion secondary.
+  source: external
+- id: P3
+  statement: Alfven-wave turbulence may be driven by nonlinear interaction of counter-propagating waves in a stratified atmosphere or by nonlinear deformation of wave packets in transversely structured plasma.
+  source: external
+- id: P4
+  statement: Homogeneous strong MHD turbulence predicts perpendicular spectral indices -5/3 or -3/2; reflection-driven coronal turbulence simulations give a range including shallower values.
+  source: external
+- id: P5
+  statement: 'Turbulence is associated with intermittency: increments are Gaussian at large scales and heavy-tailed at small scales; kurtosis of 3 for Gaussian.'
+  source: general
+- id: P6
+  statement: Compressive modes produce coupled velocity and density perturbations and correlated intensity variations.
+  source: general
+assumptions:
+- id: A1
+  statement: Spicule magnetic field is predominantly radial at slit height, so Doppler velocities trace transverse motions and along-slit structure is perpendicular to the field.
+- id: A2
+  statement: The temporal spectrum represents statistics of an evolving spicule ensemble, not coherent oscillations of single spicules.
+- id: A3
+  statement: The power-law component of the temporal spectrum is interpreted as a background Alfvenic turbulent cascade, with the enhancement as superposed coherent waves.
+- id: A4
+  statement: Spectral breakpoints are interpreted in a turbulence framework as injection, inertial and small-scale ranges.
+reasoning:
+- from:
+  - E2
+  - E3
+  - E5
+  - E6
+  - P4
+  - P5
+  - A1
+  - A3
+  - A4
+  to: C1
+  note: Incompressible transverse fluctuations plus power-law spectra and scale-dependent intermittency are combined as signatures of an Alfvenic cascade.
+- from:
+  - E6
+  - P5
+  to: C2
+  note: Kurtosis growth to small scales indicates bursty structures associated with dissipation in turbulence.
+- from:
+  - E5
+  - P4
+  - P3
+  to: C3
+  note: Comparison of measured slope with homogeneous and reflection-driven predictions.
+- from:
+  - E2
+  - P2
+  - A2
+  to: C4
+  note: Enhancement in 5-minute band at coronal heights implies lower-atmosphere oscillatory power persists.
+- from:
+  - E4
+  to: C5
+  note: Correlation length comparable to spicule widths; smaller than kurtosis/spectral break scales by ~10x.
+- from:
+  - P1
+  - C1
+  - C4
+  to: C6
+  note: Spicules carry multiscale Alfvenic power upward.
+predictions:
+- id: F1
+  statement: Separating the perpendicular turbulent cascade […] (reflection-driven vs coherent spicule/wave structure).
+  discriminates:
+  - wave_reflection
+  - turbulent_cascade
+  observable: perpendicular velocity spectrum slope in spicules
+diagnostics:
+- id: D1
+  quantity: Doppler velocity-intensity coherence and phase
+  result: 'low coherence (~0.13), phase near zero: predominantly incompressible'
+  discriminates:
+  - turbulent_cascade
+  - mode_conversion
+- id: D2
+  quantity: perpendicular spatial spectral index of Doppler velocity
+  result: ~ -1.43
+  discriminates:
+  - turbulent_cascade
+  - wave_reflection
+- id: D3
+  quantity: kurtosis of velocity increments vs scale
+  result: power law ~ dx^-0.23 in intermittent range
+  discriminates:
+  - turbulent_cascade
+  - turbulent_dissipation
+- id: D4
+  quantity: transverse correlation length of Doppler velocity
+  result: ~300-500 km, comparable to spicule widths
+  discriminates:
+  - turbulent_cascade
+- id: D5
+  quantity: temporal Doppler velocity power spectrum
+  result: power-law with enhancement at 3-7 mHz, peak 4-6 mHz
+  discriminates:
+  - wave_excitation
+  - upward_propagation
+limitations:
+- by: author
+  statement: Line-of-sight integration of optically thin emission reduces measured amplitudes and cannot fully exclude compressible contributions.
+- by: author
+  statement: Pointing drift near radiation-belt passages may change sampled plasma; considered not dominant given agreement among three regions.
+- by: author
+  statement: Small-scale spectral flattening may be instrumental noise and is not interpreted.
+- by: author
+  statement: Correlation length, spectral break and kurtosis transition scales differ by ~10x; finite data length and noise affect estimates.
+- by: author
+  statement: Unclear influence of coherent spicule or ~4 mHz wave structures on the measured spectrum.
+- by: extractor
+  statement: No energy flux or heating rate is derived; the link to coronal heating is not quantified.
+missing:
+- field: energy flux / heating rate
+  reason: not_stated
+overflow: []

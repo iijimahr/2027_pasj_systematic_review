@@ -1,0 +1,239 @@
+blind_id: K2f2091cc29
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@corona
+    arrow: braiding_thinning
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: pseudostreamer null line / Syrovatskii-type current sheet
+    parameters: boundary driving 20 km/s (MA ~ 0.03); guide field zeta = 0-1.0
+  quantitative: true
+  hedge: assert
+  statement: Driven separation of spine lines forms a current sheet; when flux processing exceeds Sweet-Parker capacity, plasmoid-unstable nonlinear reconnection develops, producing 3D magnetic island flux ropes.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: pseudostreamer current sheet
+    parameters: zeta = 0, 0.1, 0.5, 1.0
+  quantitative: true
+  hedge: assert
+  statement: Increasing guide field delays the onset of nonlinear plasmoid-unstable reconnection by smoothing field gradients (onset ~56, ~88, ~140 Alfven times).
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: plasmoid_formation
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: pseudostreamer current sheet
+    parameters: zeta = 0, 0.1, 0.5
+  quantitative: true
+  hedge: assert
+  statement: Longitudinal coherency of plasmoid density enhancements and flux ropes increases roughly linearly with guide field, while transverse coherency stays constant.
+- id: C4
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: pseudostreamer external spine/fan, Separatrix-Web arc
+    parameters: quasi-steady driven reconnection
+  quantitative: false
+  hedge: suggest
+  statement: Even gentle interchange reconnection generates structured plasmoid density fluctuations that can enter open field; this confirms a smooth interchange pseudostreamer outflow scenario and potentially explains pseudostreamer wind variability.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: newly reconnected open flux tubes of pseudostreamer
+    parameters: guide-field dependent
+  quantitative: false
+  hedge: possible
+  statement: Twist in reconnection-formed 3D islands propagates away as torsional Alfvenic waves, both down the flux tube and outward into the solar wind, possibly seen as Alfvenic field rotations in pseudostreamer wind.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: turbulent_cascade
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: current sheet plane
+    parameters: nonlinear phase, t = 109-120 Alfven times
+  quantitative: true
+  hedge: suggest
+  statement: Density fluctuation spectra show injection, continuation and inertial ranges; stronger guide field widens the inertial range and softens its slope, i.e. more turbulence-like cascade of fluctuations.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Four 3D ideal MHD adaptive-mesh simulations of a translationally symmetric pseudostreamer arcade with guide field ratio 0, 0.1, 0.5, 1.0, driven by uniform boundary flow far from the null line.
+  uncertainty: no explicit resistivity; numerical diffusion only; effective resolution 3072 x 2048 x 2048; periodic boundaries
+- id: E2
+  kind: simulation
+  statement: Kinetic energy, current sheet aspect ratio, numerical resistivity and Lundquist number time series show nonlinear onset at ~56-62, ~88-93, ~140-145 Alfven times for weak, moderate, strong guide fields.
+  uncertainty: fluctuations from current sheet length identification
+- id: E3
+  kind: analysis
+  statement: Numerical resistivity estimate ~2e11 cm2/s before onset, converging to ~1e12 cm2/s after; local Lundquist number ~1e4 after onset; aspect ratio settles ~1e-2.
+  uncertainty: simple estimate may overestimate by up to factor 4; improved estimate derived
+- id: E4
+  kind: analysis
+  statement: 'Wavelet and 2D autocorrelation coherency scales: xi_I = 0.160, 0.401, 0.815 and xi_A = 0.032, 0.056, 0.151 (L0 units) for zeta = 0, 0.1, 0.5; inertial exponent beta 6.16, 5.54, 4.58.'
+  uncertainty: '±1 sigma: xi_I ±0.07-0.31; beta ±0.17-0.99; continuation exponent alpha constant within errors'
+- id: E5
+  kind: simulation
+  statement: Density fluctuations ~400 km isotropic without guide field, elongated to ~600 km and ~1500 km for weak and moderate guide fields; axial ratios 1.0, 1.5, 3.8.
+  uncertainty: idealized; not propagated into the wind
+- id: E6
+  kind: simulation
+  statement: 3D field-line views confirm density enhancements are 3D magnetic islands, with longitudinal lengths ~0.01, ~0.5 and ~1-2 L0 for zeta = 0, 0.1, 0.5.
+  uncertainty: zeta = 0 coherency ~2-3 grid planes
+premises:
+- id: P1
+  statement: In situ slow wind properties and variability suggest a closed-field coronal source, implying reconnection in its origin.
+  source: external
+- id: P2
+  statement: Pseudostreamer slow wind forms along arcs of the separatrix web extending far from the helmet streamer belt, supported by in situ analyses.
+  source: external
+- id: P3
+  statement: Pseudostreamer topology (null and separatrix dome between closed and open flux) favors current sheet formation and reconnection under photospheric stressing.
+  source: external
+- id: P4
+  statement: Small flux rope transients in slow wind are consistent with reconnection-generated islands and plasmoid size distributions.
+  source: external
+- id: P5
+  statement: Interplanetary scintillation shows density fluctuation axial ratios of >~10 within ~5 Rsun decreasing to <~3 beyond.
+  source: external
+- id: P6
+  statement: Twist in reconnected open flux tubes propagates away as torsional Alfvenic waves (from earlier jet simulations).
+  source: external
+assumptions:
+- id: A1
+  statement: Ideal MHD with numerical resistivity only; reconnection occurs when gradients reach grid scale.
+- id: A2
+  statement: Uniform initial density and temperature (1.27 MK), beta 0.1, B0 = 3 G; no gravity, conduction or radiation in equations.
+- id: A3
+  statement: Boundary driving flow 20 km/s, larger than photospheric velocities but highly sub-Alfvenic.
+- id: A4
+  statement: Plasmoid density enhancements serve as a proxy for full 3D flux rope structures.
+- id: A5
+  statement: Spectral ranges interpreted in analogy to canonical turbulence although the system is not turbulent per se.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - A1
+  - P3
+  to: C1
+  note: Driven current sheet thins and goes plasmoid-unstable in all cases.
+- from:
+  - E2
+  - E3
+  - A1
+  to: C2
+  note: Onset times ordered by guide field strength; attributed to smoothed gradients reducing numerical diffusion.
+- from:
+  - E4
+  - E6
+  - A4
+  to: C3
+  note: Coherency scales from wavelet/autocorrelation grow with guide field.
+- from:
+  - E5
+  - P1
+  - P2
+  - P4
+  - P5
+  to: C4
+  note: Structured density outflows compared with pseudostreamer wind variability and scintillation axial ratios.
+- from:
+  - E6
+  - P6
+  to: C5
+  note: Twisted islands in untwisted open field imply torsional Alfvenic wave release, by analogy with earlier jet simulations.
+- from:
+  - E4
+  - A5
+  to: C6
+  note: Spectral slopes and widened inertial range interpreted as cascade.
+predictions:
+- id: F1
+  statement: Pseudostreamer wind should show intermittent, structured density fluctuations elongated along the field with axial ratio depending on guide field.
+  discriminates:
+  - interchange_reconnection
+  - plasmoid_formation
+  observable: density fluctuation axial ratio / striations near the Sun (scintillation, white light)
+- id: F2
+  statement: Depending on guide field strength, periods of structured magnetic fluctuations or Alfvenic field rotations should appear in pseudostreamer wind.
+  discriminates:
+  - interchange_reconnection
+  observable: in situ Alfvenic rotations and small flux ropes in pseudostreamer wind
+diagnostics:
+- id: D1
+  quantity: density fluctuation axial ratio
+  result: simulated 1.0, 1.5, 3.8 for zeta = 0, 0.1, 0.5; consistent with lower end of scintillation observations (>~10 near Sun, <~3 beyond 5 Rsun)
+  discriminates:
+  - interchange_reconnection
+  - plasmoid_formation
+- id: D2
+  quantity: density fluctuation power spectrum slopes
+  result: continuation exponent ~2-2.9 independent of guide field; inertial exponent decreases 6.2 -> 4.6 with guide field
+  discriminates:
+  - plasmoid_formation
+  - turbulent_cascade
+limitations:
+- by: author
+  statement: No physical resistivity; onset delay results from numerical resistivity dependence on gradients.
+- by: author
+  statement: Idealized simulations; propagation of signatures into the solar wind not yet investigated.
+- by: author
+  statement: Boundary driving faster than photospheric speeds.
+- by: extractor
+  statement: Equations exclude gravity, thermal conduction and radiation; no heating rate or wind acceleration is computed, so the link to solar wind is interpretive.
+- by: extractor
+  statement: Strong guide field case (zeta = 1.0) did not reach the nonlinear phase in the analysed window and is excluded from coherency analysis.
+missing: []
+overflow: []

@@ -1,0 +1,393 @@
+schema_version: '0.2'
+card_id: 1997A&A...324..587T
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: radiative_cooling
+    to: radiation@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: 1-D plane-parallel solar chromosphere (0-2220 km)
+    parameters: acoustic flux 1e8 erg cm^-2 s^-1; periods 15-30 s and Gaussian/stochastic spectra; H-, Mg II k, Ly-alpha cooling
+  quantitative: true
+  hedge: assert
+  statement: With radiative damping included, acoustic shock heating is balanced by radiative cooling and a stable, dynamically generated mean chromospheric temperature distribution is established in all non-adiabatic cases.
+  loc:
+    sec: Abstract; 3.4; 4 (item 2)
+    fig: 5, 9
+    eq: ''
+    page: 1, 6, 10
+  quote_sha256: 19efa620f6835eb8ff6e55cd2ad87e3fe16b558f28b52d6c10d37c846e597d17
+- id: C2
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: 1-D solar chromosphere
+    parameters: adiabatic monochromatic waves, P = 15, 30 s, 1e8 erg cm^-2 s^-1
+  quantitative: true
+  hedge: assert
+  statement: Without radiative damping, unbalanced shock heating produces continuously rising chromospheric temperature plateaus, which push shock merging higher until the low-frequency resonances die out.
+  loc:
+    sec: 3.2; 4 (item 1)
+    fig: 2, 3
+    eq: ''
+    page: 4, 10
+  quote_sha256: 56d635026f829f838bc64a8f9644e885587d125b81a63b885ecbf363e1a2feba
+- id: C3
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: 1-D solar chromosphere
+    parameters: non-adiabatic monochromatic waves; critical period ~25 s
+  quantitative: true
+  hedge: assert
+  statement: 'A critical frequency of about 1/25 Hz separates resonance behaviours: below it the resonance decays leaving the monochromatic signal, above it resonance oscillations persist, perpetuated by shock merging.'
+  loc:
+    sec: 3.4; 4 (item 3)
+    fig: 4, 6
+    eq: ''
+    page: 6, 10-11
+  quote_sha256: 70eb00a7c73558def7bcbbb6519fe549f8974136e927b9fe12421709ff6a2170
+- id: C4
+  process:
+  - from: acoustic_wave@photosphere
+    arrow: upward_propagation
+    to: acoustic_wave@chromosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: 1-D solar chromosphere, 1000-2000 km
+    parameters: Gaussian (10-50 mHz) and stochastic (5-55 mHz) input spectra, non-adiabatic
+  quantitative: true
+  hedge: assert
+  statement: Excitation by acoustic spectra shifts power with height towards the 6-8 mHz (3 min) band; at 2000 km nearly pure 3 min spectra result, maintained by persistent self-sustaining shock merging.
+  loc:
+    sec: 3.5; 3.6; 4 (items 4, 6)
+    fig: 7, 8, 10
+    eq: ''
+    page: 7-8, 11
+  quote_sha256: 2a2eedfc8aa79d04af16f7a4dfd5297e7fdf0b71e6fb8cedbc082e754fdb08e2
+- id: C5
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: acoustic_wave@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: solar photosphere/chromosphere
+    parameters: 3 min band origin
+  quantitative: false
+  hedge: suggest
+  statement: The 3 min component seen in a low-lying photospheric line, absent from convectively generated acoustic spectra, is surmised to be added later by the atmosphere's hydrodynamic response, contrary to the view that it is present from the start.
+  loc:
+    sec: 3.6; 4 (item 7)
+    fig: ''
+    eq: ''
+    page: 8-9, 11
+  quote_sha256: 386b0ca38977f106fb6885a41c0d0a26bb7552ae6e8012f7b955935b79d3b805
+- id: C6
+  process:
+  - from: convective_ke@subsurface
+    arrow: wave_excitation
+    to: acoustic_wave@photosphere
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: solar (and stellar) chromospheres
+    parameters: two input spectra of equal total flux
+  quantitative: true
+  hedge: assert
+  statement: The dynamically generated mean chromospheric temperature structure strongly depends on the assumed initial acoustic wave spectrum generated in the convection zone.
+  loc:
+    sec: 3.7; 4 (item 8)
+    fig: '9'
+    eq: ''
+    page: 9-11
+  quote_sha256: dd79361697bb6d4afeebf3b314aae33ad0c5d152ee2056ecc86928eb83888a39
+evidence:
+- id: E1
+  kind: simulation
+  statement: Adiabatic monochromatic waves (1e8 erg cm^-2 s^-1) form shocks near 400 km; the chromospheric plateau temperature rises from 5000 K to 10000 K (P = 15 s) and from 6000 K to 21000 K (P = 30 s) between t = 500 and 3500 s.
+  uncertainty: 1-D, adiabatic (no cooling); stated by authors as unrestricted heating
+  loc:
+    sec: '3.2'
+    fig: '2'
+    eq: ''
+    page: '4'
+  quote_sha256: 01e633cce648c7291c3924005c1606a3644d87565bd1e7b5478809242d481abf
+- id: E2
+  kind: simulation
+  statement: 'Adiabatic shock merging: only 4 events for P = 30 s (all before 700 s) versus 108 events for P = 15 s, occurring at increasing height with time.'
+  uncertainty: computational domain limited to 2220 km
+  loc:
+    sec: '3.2'
+    fig: '3'
+    eq: ''
+    page: '4'
+  quote_sha256: 72334c12f1977572047658c4fbe80c7eda0ef38d49099c7839715d795437d602
+- id: E3
+  kind: simulation
+  statement: Non-adiabatic monochromatic cases reach a dynamically stable mean temperature rise up to 1400 km after ~2000 s (shock heating balanced by H- and Mg II k cooling) and above that after ~5000 s (Ly-alpha cooling).
+  uncertainty: authors do not consider high-chromosphere profile fully realistic (incomplete coolants, no H ionization energy)
+  loc:
+    sec: '3.4'
+    fig: '5'
+    eq: ''
+    page: '6'
+  quote_sha256: bf56c407581d3d395038e228c8b8822839600958c893691664dadc3d1022aacc
+- id: E4
+  kind: simulation
+  statement: For P = 15 s the rate of shock merging above 1400 km does not decrease with time; for P = 30 s merging moves towards the upper boundary, so resonances are expected to vanish.
+  uncertainty: finite run time (~5000 s) and domain
+  loc:
+    sec: '3.4'
+    fig: '6'
+    eq: ''
+    page: '6'
+  quote_sha256: 95befccc4dc550dc27fb211b9d3033677b5d531cee513b45fd9871cd4d680e41
+- id: E5
+  kind: simulation
+  statement: Power spectra from Gaussian and stochastic input spectra (no 3 min power at input) become increasingly similar with height and nearly pure 3 min at 2000 km; spectra at a given height do not change between 500-2548 s and 2500-4548 s windows.
+  uncertainty: input spectra represented by 101 partial waves, Δν = 0.5 mHz; only two spectral shapes
+  loc:
+    sec: '3.5'
+    fig: 7, 8
+    eq: ''
+    page: 7-9
+  quote_sha256: 22c76bebff40fca699867791b1c2c46d2d6ce99d1e8a02bb95c0ec80f38b41f4
+- id: E6
+  kind: simulation
+  statement: Shock merging persists indefinitely at 1000-2220 km (Gaussian) and 600-2000 km (stochastic); for the stochastic spectrum shocks form between 300 and 1100 km rather than at a single height.
+  uncertainty: 1-D
+  loc:
+    sec: '3.5'
+    fig: 10, 11
+    eq: ''
+    page: '7'
+  quote_sha256: 871b41d24c5fe8f821c70bd81517b1f1aa5e063831ba1b659f881ce2170e94ca
+- id: E7
+  kind: simulation
+  statement: Mean temperature profiles at steady state differ between the Gaussian and stochastic input spectra (roughly up to ~11000-12000 K versus ~8000 K at the top in the figure), despite equal total flux.
+  uncertainty: values read from figure; only two spectra
+  loc:
+    sec: 3.5; 3.7
+    fig: '9'
+    eq: ''
+    page: 7, 10
+  quote_sha256: 63eab5d30b9fe7b6b089ce41a4cbe35d13e12d430eb92eaaeb9a768cf47c2862
+- id: E8
+  kind: simulation
+  statement: With an Eulerian code, no appreciable mass flows at the top boundary and no atmospheric expansion were found, unlike the earlier Lagrangian runs.
+  uncertainty: ''
+  loc:
+    sec: Abstract; 4 (item 9)
+    fig: ''
+    eq: ''
+    page: 1, 11
+  quote_sha256: 1acec2ec3c9ae3b69bf7038e40aa149565359321666574f5570a4f781ffb67f0
+premises:
+- id: P1
+  statement: The 3 min chromospheric oscillation […] (a local resonance).
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: ed1b7f85f56b2f1ded9f4f2215a08ab23e521e54853baea00b7d77a15f5f0405
+- id: P2
+  statement: Acoustic energy generation in late-type stars is tied to the Kolmogorov-type turbulent cascade of surface convection, with an extensive high-frequency tail and no prominent 3 min contribution.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 3.6
+    fig: ''
+    eq: ''
+    page: 2, 9
+  quote_sha256: d6a8d238da9ecca783326e0f5f364ec9670c63938c22f71d2b00edc9d06ce4d3
+- id: P3
+  statement: For adiabatic waves, shock merging transfers high-frequency power into low-frequency power, and the spectrum shifts to longer periods with height.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 582567ccee0e93b1a163c14e5a55b03c4ac768ab1021a8895dda2d98d9b2cb69
+- id: P4
+  statement: For monochromatic excitation a critical frequency exists separating dominance of the monochromatic wave from obliteration by resonances generated through shock merging.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 7cbe08bcd19a415799a8bb3e47aaf303520542036d4e472e17d770db60148353
+- id: P5
+  statement: Including time-dependent hydrogen ionization and further effects significantly changes temperature profiles in the upper chromosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: ad40596b0e13d6fa0ecfdf99476767a69f563b6a34c5f3954147e3d57b0cec29
+assumptions:
+- id: A1
+  statement: 1-D vertical propagation in a 2220 km slab, solved by the method of characteristics in Eulerian form with shocks as discontinuities allowed to grow and merge.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 2ca3ebcb4acdddbf80445df04070da77bdb92e9a1ca5eed5b3790d5ca14c5fd0
+- id: A2
+  statement: Waves are introduced by a piston at the bottom with an acoustic energy flux of 1e8 erg cm^-2 s^-1, regarded as realistic.
+  loc:
+    sec: 3; 4
+    fig: ''
+    eq: ''
+    page: 3, 10
+  quote_sha256: 6756e565618e9c2426a8378f5556a831ae98ef554bf1b95e9204ed71687b555b
+- id: A3
+  statement: Radiation damping by H- continua, Mg II k and Ly-alpha only, with Mg II k emission scaled to mimic total chromospheric losses; hydrogen ionization energy neglected and ionization follows temperature instantaneously.
+  loc:
+    sec: 2; 3.4
+    fig: ''
+    eq: ''
+    page: 3, 6
+  quote_sha256: 40074f61acea95ba2de75128d2b0a29eefe826fb19f1ab9d887e59a7af3f5a6f
+- id: A4
+  statement: Input spectra are Gaussian (peak period 35 s, 10-50 mHz) or stochastic (5-55 mHz), represented by 101 partial waves, without a 3 min signal.
+  loc:
+    sec: '3.5'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 84df51ffcbe9dce11be5373ec7e17b3b3bb1f8de30dfaf91448fcc8f016189e2
+reasoning:
+- from:
+  - A1
+  - A2
+  - A3
+  - E3
+  - E7
+  to: C1
+  note: With cooling included, simulations relax to steady mean temperature profiles where shock heating balances radiative losses.
+- from:
+  - A1
+  - A2
+  - E1
+  - E2
+  to: C2
+  note: Without cooling the plateau heats indefinitely, merging moves upward and resonances fade.
+- from:
+  - P4
+  - E4
+  - A1
+  to: C3
+  note: Persistent merging for P < 25 s versus fading merging for 30 s confirms the critical period.
+- from:
+  - P1
+  - P3
+  - A4
+  - E5
+  - E6
+  to: C4
+  note: Inputs lacking 3 min power develop 3 min band through persistent shock merging driven by stochastic superposition.
+- from:
+  - P2
+  - C4
+  - E5
+  to: C5
+  note: Since convective spectra lack 3 min power and simulations generate it, the observed photospheric 3 min band is inferred to be added by the atmosphere.
+- from:
+  - P2
+  - E7
+  - A4
+  to: C6
+  note: Different spectra of equal flux give different steady temperature profiles, so chromospheric structure depends on the convective spectrum.
+predictions:
+- id: F1
+  statement: Comparing simulated height-dependent acoustic spectra with observed spectra at various heights should allow empirical determination of the velocity fluctuations in the wave generation region, checking convection and sound generation simulations.
+  discriminates:
+  - wave_excitation
+  - shock_dissipation
+  observable: height-dependent velocity power spectra in the chromosphere
+- id: F2
+  statement: At great height a pure 3 min band should dominate the acoustic spectrum regardless of input spectrum shape.
+  discriminates:
+  - shock_dissipation
+  observable: power spectra at ~2000 km height
+diagnostics:
+- id: D1
+  quantity: velocity power spectrum versus height (3 min band dominance)
+  result: power shifts to 6-8 mHz with height; nearly pure 3 min at 2000 km
+  discriminates:
+  - shock_dissipation
+  - wave_excitation
+  loc:
+    sec: '3.5'
+    fig: 7, 8
+    eq: ''
+    page: '7'
+  quote_sha256: 17b9a26873af79998d5a4dfe5a9141dbba58216990bdb4ca0f7b4c8e4d6977cb
+limitations:
+- by: author
+  statement: 'The established high-chromosphere temperature profile is not considered fully realistic: arbitrary monochromatic wave, incomplete radiation losses with few coolants, neglected hydrogen ionization energy and non-consistent time-dependent ionization.'
+- by: author
+  statement: High-frequency acoustic power is inherently difficult to observe because line contribution functions span several scale heights.
+- by: author
+  statement: Only two of four excitation spectra were examined in this exploratory investigation.
+- by: extractor
+  statement: 1-D purely vertical propagation; no magnetic field, transition region or corona included; the paper addresses chromospheric heating and oscillations only.
+missing:
+- field: predictions (quantitative falsification thresholds)
+  reason: not_stated
+overflow: []

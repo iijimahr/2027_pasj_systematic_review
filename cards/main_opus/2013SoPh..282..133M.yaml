@@ -1,0 +1,297 @@
+schema_version: '0.2'
+card_id: 2013SoPh..282..133M
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: upward_propagation
+    to: ion_cyclotron_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal funnel in open coronal hole (z ~ 2.5-14 Mm)
+    parameters: cold three-fluid e-p-He2+ plasma, n_alpha = 0.1 n_p, initial k0 = 0.2 (k0 < 1)
+  quantitative: true
+  hedge: assert
+  statement: The second ion-cyclotron mode (introduced by alpha particles) is well guided along the funnel field lines regardless of initial propagation angle, so its energy can be carried to the outer corona along open field lines.
+  loc:
+    sec: '5'
+    fig: 4, 6
+    eq: ''
+    page: '13'
+  quote_sha256: 430eb655ad657a9c66589907f733a1f31f068e26d9c897582c850866b6d5255a
+- id: C2
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: upward_propagation
+    to: ion_cyclotron_wave@corona
+  - from: fast_wave@corona
+    arrow: upward_propagation
+    to: fast_wave@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: coronal funnel
+    parameters: same as C1
+  quantitative: true
+  hedge: assert
+  statement: The first ion-cyclotron mode and the fast mode are unguided, propagating nearly isotropically on straight ray paths, with group-velocity deviation from the field of up to about 40-70 degrees.
+  loc:
+    sec: 4.2, 5
+    fig: 4, 6
+    eq: ''
+    page: 13-14
+  quote_sha256: 9a7d6aada1e0f0b1660d876fa26b897b2502eeb932abbc3de2cbd62ace34ab42
+- id: C3
+  process:
+  - from: fast_wave@corona
+    arrow: mode_conversion
+    to: ion_cyclotron_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: funnel location x=7.5 Mm, z=2.5 Mm (field inclination ~79 deg)
+    parameters: three-fluid; crossover at omega/Omega_p ~ 0.612, k V_Ap/Omega_p ~ 0.5
+  quantitative: true
+  hedge: assert
+  statement: 'Adding alpha particles strongly modifies dispersion: a fast-mode cutoff appears near 0.583 proton cyclotron frequency, and the fast mode couples and converts with an ion-cyclotron mode at the crossover frequency near 0.612.'
+  loc:
+    sec: '4.1'
+    fig: 2, 3
+    eq: 18, 19
+    page: '8'
+  quote_sha256: c47f73c4f42a9b64f4136243f3e6e9b706a75d32e44867d2e1376f869420f632
+- id: C4
+  process:
+  - from: ion_cyclotron_wave@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal funnel / open corona
+    parameters: near resonances omega = Omega_p and Omega_alpha
+  quantitative: false
+  hedge: possible
+  statement: Wave property variation in the non-uniform funnel, and especially possible absorption and dissipation near minor heavy-ion resonance frequencies, might play a role in coronal heating.
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 6dabe52027d8648f9792c2dd83781f9dc215886d56b77784f134c8dc213519b3
+evidence:
+- id: E1
+  kind: theory
+  statement: 'Local dispersion relation: two-fluid model gives ion-cyclotron and fast modes; three-fluid model gives two ion-cyclotron modes and fast mode, with resonances at the proton and alpha cyclotron frequencies (Omega_alpha = Omega_p/2).'
+  uncertainty: Cold, linear, collisionless; single location in funnel.
+  loc:
+    sec: '4.1'
+    fig: '2'
+    eq: '11'
+    page: '8'
+  quote_sha256: a0610b39dcc7bfbe2d327729d6316b703a0eb6b8afb44dda606a206bb4c2b900
+- id: E2
+  kind: theory
+  statement: Fast-mode cutoff at omega/Omega_p ~ 0.583 and crossover at ~ 0.612 agree with known analytic relations.
+  uncertainty: Agreement with analytic formulas is the only check stated.
+  loc:
+    sec: '4.1'
+    fig: '2'
+    eq: 18, 19
+    page: '8'
+  quote_sha256: e8429a6da05928fbb2a88b7edade7d6d8f48d65b935e81b0561bcf9341a57aaf
+- id: E3
+  kind: theory
+  statement: 'Local properties at theta = 50 deg: IC2 group velocity nearly parallel to field (|psi| up to ~8 deg), partially electrostatic (0.23-0.33); IC1 oblique (|psi| ~20 deg at small k); fast mode 10-19 deg.'
+  uncertainty: Single propagation angle shown.
+  loc:
+    sec: '4.1'
+    fig: '3'
+    eq: 13, 14
+    page: '9'
+  quote_sha256: d84cec1e5c7ae5d82bbeff8027d712aeda13c1db1931cf2669a5863cf1e07883
+- id: E4
+  kind: simulation
+  statement: 'Ray tracing from z0 = 2.5 Mm with initial angles 20-80 deg: IC2 rays follow field lines with maximum deviation ~6.5 deg in 3-5 Mm and ~0 above; IC1 deviates -50 to 70 deg, fast mode -40 to 60 deg.'
+  uncertainty: Results shown for k0 = 0.2; stated valid for all k0 < 1.
+  loc:
+    sec: '4.2'
+    fig: 4, 5, 6
+    eq: 15-17
+    page: 9, 13
+  quote_sha256: 6aeebebbd5493939b9b65e48dbc987266e48a2e2295242bfaf8371c65d77d32a
+- id: E5
+  kind: simulation
+  statement: Phase and group velocity, polarization and electrostatic fraction vary significantly with height along ray paths, showing the importance of medium non-uniformity.
+  uncertainty: Qualitative statement of variation.
+  loc:
+    sec: 4.2, 5
+    fig: 5, 6
+    eq: ''
+    page: '14'
+  quote_sha256: ab528183b473f2b3689148d63cb587b0a75fa8df2f9a91b9779ec20cefa45b0b
+premises:
+- id: P1
+  statement: UV spectroscopy of coronal holes shows heavy ions hotter than protons by more than the mass ratio and strongly anisotropic, indicating ion-cyclotron resonant heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: c6ddc333d20796219a737a365925e32f831787fd1c6d357944d24846262fcf2d
+- id: P2
+  statement: Ion-cyclotron waves may be generated in the lower corona by small-scale reconnection, by plasma micro-instabilities, or by turbulent cascade of low-frequency MHD waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: f280b21cbc3d8ca8c51016cf96b98cd7530b0b16095bfc4da5e17498ce8935e9
+- id: P3
+  statement: Prior multi-ion linear mode analysis was limited to uniform background plasma.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: c8d90de3dfd0fe1fbe318307744338f9afab50b646aad6e0a1adb0abc56dfd59
+- id: P4
+  statement: Background density/temperature from standard chromospheric and lower-corona models; 2D potential-field funnel model for the magnetic field.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2'
+    fig: '1'
+    eq: '1'
+    page: 2-3
+  quote_sha256: e36e94d68e6e59f2e355c4686a365c03d1e92033c92d26afd9a6dae15078fd79
+- id: P5
+  statement: Ray tracing in WKB approximation uses Hamiltonian equations of motion for frequency, wave vector and position.
+  source: general
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: 15-17
+    page: '5'
+  quote_sha256: 2e2ff20763bafec31ecca23d6c177245c64bc6c5b39efac2eeabd7f7395114ad
+assumptions:
+- id: A1
+  statement: Cold, collisionless multi-fluid plasma with electrons, protons and alpha particles (n_alpha = 0.1 n_p), electron inertia neglected.
+  loc:
+    sec: 3, 4.1
+    fig: ''
+    eq: 2-4
+    page: 2, 5
+  quote_sha256: ba33a0fefbb0b2270fb1d3336030fcb01e3fb5c457b438720e235d6577975520
+- id: A2
+  statement: Linear small perturbations, no background flow, no ambient electric field, quasi-neutrality.
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: '5'
+    page: 3-4
+  quote_sha256: 0451c143879eff4eafca39d8df459cdb9f0cf46822e759c85b5dcddaf718a8d7
+- id: A3
+  statement: WKB approximation with Hermitian dielectric tensor (no damping in ray equations) and stationary background.
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: '15'
+    page: '5'
+  quote_sha256: b47c704b417b5ae8a7ebcb1d1c3aa70b6d007c95ae943bb8a958d2be3f05e2da
+- id: A4
+  statement: Waves launched at x=7.5 Mm, z=2.5 Mm, a boundary between open and closed field where small-scale reconnection could generate ion-cyclotron waves.
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: 151be44a6e57031f97c34c2d13cc17cc2dae8600bc9798d27013b7d182ae7fcb
+reasoning:
+- from:
+  - A1
+  - A2
+  - A4
+  - P4
+  - E3
+  - E4
+  to: C1
+  note: Group-velocity anisotropy and ray paths show IC2 energy flows along field lines; in open funnel this implies transport to outer corona.
+- from:
+  - E3
+  - E4
+  to: C2
+  note: Ray paths of IC1 and fast mode do not follow field; group velocity is nearly isotropic.
+- from:
+  - E1
+  - E2
+  - A1
+  to: C3
+  note: Three-fluid dispersion relation solved numerically; cutoff and crossover confirmed by analytic formulas.
+- from:
+  - P1
+  - P2
+  - E1
+  - E5
+  to: C4
+  note: Resonances at ion cyclotron frequencies plus non-uniformity suggest absorption could heat; not computed (cold, Hermitian model).
+predictions: []
+diagnostics:
+- id: D1
+  quantity: Ion temperature ratio and temperature anisotropy (Ti/Tp > mi/mp)
+  result: Cited observational motivation for ion-cyclotron resonant heating; not measured here
+  discriminates:
+  - ion_cyclotron_resonance
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 107111786923b525d9b08388a47f1678d16599a3f85dd63c14daf2b9a100a3e7
+- id: D2
+  quantity: Wave polarization (helicity) of IC and fast modes
+  result: IC2 elliptically polarized (0.1<|helicity|<0.4) and quasi-electrostatic during parallel propagation; IC1 right-handed, fast left-handed elliptical
+  discriminates:
+  - ion_cyclotron_resonance
+  - mode_conversion
+  loc:
+    sec: '4.2'
+    fig: '6'
+    eq: '14'
+    page: '13'
+  quote_sha256: 5dbd3e5fa98906f448dfe9d53c5a642f01083b370e5fe117486d78cfda60b78f
+limitations:
+- by: author
+  statement: Absorption and dissipation near resonances only described as possible; not computed.
+- by: extractor
+  statement: Cold, linear, Hermitian model cannot compute damping or heating rates; no wave energy flux or amplitude given.
+- by: extractor
+  statement: Ray tracing covers only up to ~14 Mm; transport to outer corona is extrapolated.
+- by: extractor
+  statement: Wave source (reconnection etc.) is assumed, not modeled.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

@@ -1,0 +1,319 @@
+schema_version: '0.2'
+card_id: 2017A&A...608A.117K
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active region near a pore, microflare footpoints
+    parameters: single microflare; RHESSI 6-12 keV peak; impulsive phase >=1.5 min
+  quantitative: true
+  hedge: suggest
+  statement: Observations favour a reconnection scenario with sudden energy release in a microflare that heated its three footpoints, by ~600 K in the chromosphere versus ~80 K in the upper photosphere; steeper chromospheric gradients argue for an origin in higher layers.
+  loc:
+    sec: 5.2.1; 6
+    fig: '5'
+    eq: ''
+    page: 10-11
+  quote_sha256: a5f52702ae6817342d474664d187bc1f15c167175139da3d1b16f0045b7c53cf
+- id: C2
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_free_energy@photosphere
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: mixed-polarity patch at one footpoint
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: A mixed-polarity patch that emerged a few minutes before the impulsive phase might have triggered the reconnection; the reconnection height (photosphere or higher) remains unclear.
+  loc:
+    sec: 5.2.1
+    fig: '4'
+    eq: ''
+    page: '10'
+  quote_sha256: 536d7ea01fb0ac095785d9b309c1212810302165a58e640798dba380cd0b22a2
+- id: C3
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: chromospheric_evaporation
+    to: bulk_flow_ke@photosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: microflare footpoints
+    parameters: upflows up to -0.75 km/s at upper photosphere; downflows persist in chromosphere
+  quantitative: true
+  hedge: possible
+  statement: The impulsive phase produced sudden upflows from the upper photosphere while chromospheric downflows persisted (bidirectional flows); evaporation and condensation is a possible explanation, but reconnection inflows/outflows cannot be ruled out.
+  loc:
+    sec: 5.2.1
+    fig: '6'
+    eq: ''
+    page: '11'
+  quote_sha256: a673fc1dfa112a68606f7d5ac1bb8dbba9dba5e874d575e4458e54eb24b69e09
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: mass_energy_advection
+    to: gravitational_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: dark filamentary structure co-spatial with flaring arch
+    parameters: upflow -1.32 to -2.18 km/s at upper photosphere
+  quantitative: true
+  hedge: speculate
+  statement: The microflare lifted plasma in the filamentary structure with moderate speeds; this excess mass, raised to at most chromospheric layers, slowly drained down along the arches toward the footpoints.
+  loc:
+    sec: 5.2.2; Abstract
+    fig: '6'
+    eq: ''
+    page: 11, 1
+  quote_sha256: f4dbb33ecb31b5eb1751fed840c3df070ed051e1e933576e6afe365b723d44f1
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: flaring arches connecting footpoints
+    parameters: arches ~20 arcsec, 3.0-3.5 min lifetime
+  quantitative: true
+  hedge: assert
+  statement: As a consequence of the microflare, double flaring arches appeared in all chromospheric and coronal EUV channels between the footpoints, reaching temperatures enough to ionize He II and Fe; the brightenings are not Ellerman or UV bombs.
+  loc:
+    sec: 5.1; 6
+    fig: 2, 4
+    eq: ''
+    page: 10-11
+  quote_sha256: 759f28f5506ada50093c8ef986fccbba94e1594d2aeb424d9efa54a97668911d
+evidence:
+- id: E1
+  kind: observation
+  statement: Three Ca II 8542 line-core brightenings up to 2x2 arcsec with lifetimes of at least 1.5 min appeared at the microflare onset, co-spatial with brief (<24 s) UV 1600 brightenings, rooted in opposite/mixed polarities.
+  uncertainty: 47 s spectral scan cadence; observations ended ~1.5 min after onset; no image restoration of narrow-band data.
+  loc:
+    sec: 4.1; 4.2; 4.3
+    fig: 2, 3, 4
+    eq: ''
+    page: 5-6
+  quote_sha256: 4c9004874794a50ab706506374e2d0670c9a808530faa39b873282bbc129012a
+- id: E2
+  kind: analysis
+  statement: NLTE inversions show footpoint temperatures rising by ~800-900 K between scans 16 and 20 (and ~600 K during the impulsive phase) in the chromosphere, versus 70-103 K in the upper photosphere.
+  uncertainty: Chromospheric standard deviations ~1000-1900 K (an order larger than photospheric ~55-120 K); pixels with chi2>0.008 excluded (<3.5%); magnetic field not included.
+  loc:
+    sec: 4.4; Table 1
+    fig: '5'
+    eq: ''
+    page: 7-8
+  quote_sha256: aef4fe301be4641585f48c659c231d4037eaa138feb3f4191bca4312139b4604
+- id: E3
+  kind: analysis
+  statement: Footpoint LOS velocities switched from redshift to blueshift (up to -0.75 km/s) in the upper photosphere during the impulsive phase while chromospheric downflows persisted.
+  uncertainty: Velocity standard deviations ~1-2.4 km/s; Lorentzian fits fail for complex profiles.
+  loc:
+    sec: 4.5; 5.2.1; Table 2
+    fig: '6'
+    eq: ''
+    page: 8-11
+  quote_sha256: c698556bf5c46276db49747b8770a320c178bc4176f0f7113f45e420692ccd68
+- id: E4
+  kind: analysis
+  statement: The dark filamentary structure under a flaring arch showed upflows (~-1.3 km/s) increasing to -2.18 km/s during the impulsive phase, with upper-photosphere temperature drop ~130 K and chromospheric rise ~80-140 K.
+  uncertainty: Small offset between arch contour and filament; standard deviations ~1.2-1.7 km/s.
+  loc:
+    sec: 4.4; 4.5; 5.2.2
+    fig: 5, 6
+    eq: ''
+    page: 7-8, 11
+  quote_sha256: b863b46da3cd4240f05007e7c720456a92dea0c7899601e93250c14389082e00
+- id: E5
+  kind: observation
+  statement: Double arch-shaped brightenings ~20 arcsec long lasting 3.0-3.5 min appeared in all EUV channels 12-24 s after the initial patch; hard X-ray 6-12 keV count rate peaked exactly at onset; no soft X-ray flux increase.
+  uncertainty: EUV cadence 12-24 s; magnetogram cadence 45 s insufficient for rapid evolution.
+  loc:
+    sec: 4.2; 5.1
+    fig: '2'
+    eq: ''
+    page: 6, 10
+  quote_sha256: 71c0a6ffae0f9435a09380aa2f97aeed3161ea406b5ba9508a3e89d96e8aa1fe
+- id: E6
+  kind: observation
+  statement: A negative-polarity intrusion into positive polarity appeared at 08:30, peaked at 08:37 and faded after 08:39, but no clear photospheric reconnection pattern is seen in magnetograms.
+  uncertainty: Direct relation of intrusion to brightenings cannot be established.
+  loc:
+    sec: 4.3; 5.2.1
+    fig: '4'
+    eq: ''
+    page: 6, 10-11
+  quote_sha256: 6d60c1c918d31469c72758a8656a2600eaaf68e72abcd6d8a4aa45143dbd7a86
+premises:
+- id: P1
+  statement: Impulsive brightenings are frequently hypothesized to result from magnetic reconnection, which would produce local heating.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 08d62ced2683a5299f9fdfc687898e23476a85729b51f1f0a3c664cef468d181
+- id: P2
+  statement: Ellerman bombs show enhanced line wings with unaffected core and no coronal signature; UV bombs show no coronal brightening.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1; 5.1
+    fig: ''
+    eq: ''
+    page: 1, 10
+  quote_sha256: 522b82d1f0173f07a3d2e5b3a96d785dd5ac47d3e361c1f7c006108ac59fcbc8
+- id: P3
+  statement: Microflares cause temperature increments of ~1000-2200 K in the lower chromosphere and bidirectional velocities in more energetic events.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: bc0ff020c77e392d8dc729aa0a01be4ba068edf7a78591b684bbccf72097bac3
+- id: P4
+  statement: The 6-12 keV X-ray band is used for flare detection and is dominated by thermal emission.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5.1'
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 202bf339c89b991ae38ca6ceb0b07c7cad71cd6c8c71bda33bf9769fa001fc12
+assumptions:
+- id: A1
+  statement: Optical-depth ranges log tau [-2.4,-3.3] and [-4.6,-5.5] are identified with upper photosphere and chromosphere based on response functions in a reference atmosphere.
+  loc:
+    sec: 3.3.1; 5.2
+    fig: ''
+    eq: ''
+    page: 5, 10
+  quote_sha256: e78e93f1ce2d075d6c949de36980a598a79812c55d7d341c3b9b458135fda7b0
+- id: A2
+  statement: Inversions use intensity only, ignore the magnetic field, start from a standard semi-empirical atmosphere and fit only the inner line.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: dc2e34646cdcd716de2f01e922e1e7eb1a727c259120f8f6a8933be41946586d
+- id: A3
+  statement: Co-spatial Ca II and UV brightenings are taken as the microflare footpoints in the upper photosphere.
+  loc:
+    sec: 5.2.1
+    fig: '4'
+    eq: ''
+    page: '10'
+  quote_sha256: 405c2785c9c896b89af5b54affcd7d851e07c4751617876ceacdec4fbdb522f9
+reasoning:
+- from:
+  - E1
+  - E5
+  - P2
+  - P4
+  to: C5
+  note: Line-core emission, coronal counterparts, short UV lifetimes and hard X-ray peak exclude Ellerman/UV bombs and identify a microflare with hot arches.
+- from:
+  - E2
+  - A1
+  - P1
+  - P3
+  to: C1
+  note: Larger chromospheric than photospheric heating at footpoints, in a reconnection-driven microflare, places the energy release higher.
+- from:
+  - E6
+  - E1
+  to: C2
+  note: Emergence of a mixed-polarity patch shortly before onset at one footpoint is conjectured as the trigger.
+- from:
+  - E3
+  - A1
+  - P3
+  to: C3
+  note: Opposite-signed velocities at two heights interpreted as bidirectional flows; cause left open.
+- from:
+  - E4
+  - E3
+  to: C4
+  note: Enhanced upflow in the filament during impulsive phase and later increased footpoint downflows interpreted as lift-off and draining.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: Ca II 8542 line-core emission vs wing enhancement
+  result: line-core emission with wing enhancement, unlike Ellerman bombs
+  discriminates:
+  - magnetic_reconnection
+  loc:
+    sec: '5.1'
+    fig: '3'
+    eq: ''
+    page: '10'
+  quote_sha256: f08531567ca306fcbd9b6a9da3ccb967b5999d024daf04386bb8f19147184b3c
+- id: D2
+  quantity: height-resolved Doppler shift (bidirectional flows)
+  result: upflow in upper photosphere, downflow in chromosphere during impulsive phase
+  discriminates:
+  - chromospheric_evaporation
+  - magnetic_reconnection
+  loc:
+    sec: 5.2.1
+    fig: '6'
+    eq: ''
+    page: '11'
+  quote_sha256: 52199dabc022856e0d72827ce4cd951a0814eaaee7eeef2370321ac237e11351
+limitations:
+- by: author
+  statement: Cadences of EUV (12-24 s), magnetograms (45 s) and spectral scans (47 s) are too slow for the rapid evolution; observations ended shortly after the impulsive phase.
+- by: author
+  statement: Whether reconnection occurs in the photosphere or higher remains unclear; no clear photospheric reconnection pattern in magnetograms.
+- by: author
+  statement: Origin of bidirectional flows is unclear.
+- by: author
+  statement: Lorentzian line-core fits are insufficient for fast events; narrow-band image restoration failed due to low signal-to-noise.
+- by: extractor
+  statement: Single small active-region event; no energy budget; relation to coronal heating in general not addressed.
+missing:
+- field: predictions
+  reason: not_stated
+overflow: []

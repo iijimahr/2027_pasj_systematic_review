@@ -1,0 +1,168 @@
+blind_id: K590062b483
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: alfven_wave@chromosphere
+  - from: alfven_wave@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: solar spicules (open structures), stratified atmosphere with transition region
+    parameters: standing Alfven waves, steady flow 25 km/s, sheared 2D force-free field, eta = 1e3 m^2/s
+  quantitative: true
+  hedge: assert
+  statement: Standing Alfven waves in a stratified spicule with transverse density inhomogeneity phase-mix and dissipate in time rather than in space; kinetic, magnetic and total wave energies decrease exponentially with time.
+- id: C2
+  process:
+  - from: alfven_wave@transition_region
+    arrow: phase_mixing
+    to: alfven_wave@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: spicule crossing chromosphere-corona transition region
+    parameters: TR at 2000 km, width 200 km, Tch = 15000 K, Tc = 3e6 K
+  quantitative: true
+  hedge: assert
+  statement: The density gradient of the transition region enhances phase mixing and accelerates damping of standing Alfven waves; total energy falls to 10% in 195 s with the transition region versus 325 s in a comparison case without it.
+- id: C3
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: solar spicules
+    parameters: spicule lifetime 5-15 min
+  quantitative: true
+  hedge: assert
+  statement: Damping times obtained from the calculation agree with spicule lifetimes, giving the fast dissipation needed for short-lived spicules.
+- id: C4
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: phase_mixing
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: spicules, open structures; solar corona
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Standing Alfven waves in open structures such as spicules may represent an efficient heating mechanism for the solar corona, delivering spicule energy to the corona.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Linearized 2D non-ideal MHD (finite difference, 4th-order Runge-Kutta, 256x256 grid) of standing Alfven wave packet; perturbed velocity and magnetic field at x = 1000 km and z = 1000, 4000, 7000 km show exponential damping, with damping already at the first stage of phase mixing.
+  uncertainty: Not stated; single parameter set; linear model.
+- id: E2
+  kind: simulation
+  statement: With height, the perturbed velocity amplitude increases while the perturbed magnetic field amplitude decreases; attributed to the density decrease with height.
+  uncertainty: Not stated.
+- id: E3
+  kind: simulation
+  statement: Normalized kinetic, magnetic and total energies decrease exponentially in time; total energy damped to 10% of initial in 195 s here versus 325 s in a comparison model without transition region.
+  uncertainty: Comparison is with a different prior calculation; no error estimate.
+- id: E4
+  kind: simulation
+  statement: 3D snapshots of perturbed velocity and magnetic field at t = 10, 50, 80 tau (tau = 13 s) show damping in time; velocity pattern damps more slowly than magnetic field pattern due to initial conditions.
+  uncertainty: Not stated.
+premises:
+- id: P1
+  statement: 'Phase mixing: when density gradient is perpendicular to the field, Alfven speed varies across field lines, neighboring perturbations go out of phase, building large transverse gradients that enable dissipation.'
+  source: external
+- id: P2
+  statement: Spicules show transverse oscillations, with a mix of upward, downward and standing Alfvenic waves; standing waves occur at about 20% rate.
+  source: external
+- id: P3
+  statement: Energy flux in spicule transverse oscillations is of order of coronal energy loss in quiet Sun / enough to heat quiet corona and accelerate fast wind.
+  source: external
+- id: P4
+  statement: Propagating Alfven waves in spicules dissipate by phase mixing in space, with damping times much longer than spicule lifetimes.
+  source: external
+- id: P5
+  statement: Shear flows/fields and density gradients enhance phase-mixing damping of Alfven waves.
+  source: external
+- id: P6
+  statement: 'Spicule properties: speeds 20-25 km/s, diameter 400-1500 km, length 5000-9000 km, lifetime 5-15 min, temperature 5000-8000 K.'
+  source: external
+assumptions:
+- id: A1
+  statement: Linearized MHD with perturbations independent of y; equilibrium sheared field 2D, divergence-free and force-free; pressure balanced by gravity.
+- id: A2
+  statement: Steady flow along spicule axis (25 km/s), spicules highly dynamic with speeds a significant fraction of Alfven speed.
+- id: A3
+  statement: Transition region modeled as smoothed tanh temperature step at 2000 km, width 200 km, from 15000 K to 3 MK; transverse density inhomogeneity via tanh profile.
+- id: A4
+  statement: Initial condition is a Gaussian standing-wave packet with wavenumber chosen to give a standing Alfven wave; line-tied boundaries vy = by = 0.
+- id: A5
+  statement: Constant resistivity (eta = 1e3 m^2/s) and viscosity coefficients.
+- id: A6
+  statement: Spicules treated as small-scale structures compared with coronal holes.
+reasoning:
+- from:
+  - P1
+  - A1
+  - A3
+  - A4
+  - A5
+  - E1
+  - E3
+  - E4
+  to: C1
+  note: Simulated standing waves in inhomogeneous stratified spicule damp exponentially in time.
+- from:
+  - P5
+  - E3
+  - A3
+  to: C2
+  note: Faster damping than a prior calculation without transition region attributed to TR density gradients.
+- from:
+  - E3
+  - P6
+  - P4
+  to: C3
+  note: Damping times (~hundreds of s) compared with spicule lifetimes 5-15 min, contrasting with slow damping of propagating waves.
+- from:
+  - P2
+  - P3
+  - C1
+  - C3
+  to: C4
+  note: Standing waves observed in spicules plus fast dissipation suggest an efficient coronal heating route.
+predictions: []
+diagnostics: []
+limitations:
+- by: extractor
+  statement: Heating is not computed; energy decrease of the wave is equated with dissipation, and heat deposited in chromosphere vs corona is not quantified.
+- by: extractor
+  statement: Linear, 2D, constant (enhanced) resistivity; the transition-region effect is inferred from comparison with a separate earlier calculation rather than a controlled run in the same setup.
+- by: extractor
+  statement: No link between dissipated energy and coronal energy requirement is computed.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

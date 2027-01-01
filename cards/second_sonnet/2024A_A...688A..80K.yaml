@@ -1,0 +1,442 @@
+schema_version: '0.2'
+card_id: 2024A&A...688A..80K
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: kink_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: wave_unspecified@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: single straight 200 Mm stratified loop, coronal part
+    parameters: broadband linearly polarised driver with power-law spectrum, RMS 0.94 or higher km/s
+  quantitative: false
+  hedge: assert
+  statement: Broadband footpoint drivers with power-law spectra excite standing transverse oscillations and a spatially extended Kelvin-Helmholtz instability that fully deforms the loop cross-section along the whole coronal part, even for a low-RMS driver.
+  loc:
+    sec: 3.2, 4
+    fig: Fig. 8
+    eq: ''
+    page: ''
+  quote_sha256: 20a7b18120e3a72ff29ccb0eed6ba464592699bd81a9f7f884fbce4fd7be610c
+- id: C2
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@chromosphere
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: driven footpoint in chromosphere, transition region at about 7 Mm
+    parameters: driver speed 0.94 km/s RMS (detrended), footpoint field 30 G
+  quantitative: true
+  hedge: assert
+  statement: Random footpoint motions drive transverse waves that propagate from the chromosphere to the corona and form standing oscillations with properties of decayless oscillations, plus propagating slow waves.
+  loc:
+    sec: 3.1, 4
+    fig: Fig. 4, 6, 7
+    eq: 11-12
+    page: ''
+  quote_sha256: 7602277bd5dd53568507955111fb4408f50603f8b27c45b0fc13260ae6d273a9
+- id: C3
+  process:
+  - from: kink_wave@chromosphere
+    arrow: upward_propagation
+    to: kink_wave@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: driven footpoint, z = 0 to 7 Mm
+    parameters: RMS Poynting flux 310 and 83 J s-1 m-2 at z = 0, 38 and 20 at z = 7 Mm
+  quantitative: true
+  hedge: assert
+  statement: Only a small part of the input Poynting flux reaches the base of the corona, below the quiet-Sun coronal radiative losses, owing to poor transmission across the transition region.
+  loc:
+    sec: 3.3, 4
+    fig: Fig. 11
+    eq: '17'
+    page: ''
+  quote_sha256: a60d073696f4f80b4cac833973799ad2a359336ef0f1cf5c8f5c316c1d2975a4
+- id: C4
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: above the driven footpoint, transition region
+    parameters: stronger for red noise driver
+  quantitative: false
+  hedge: suggest
+  statement: Slow waves launched from the driven footpoint dissipate and raise temperature near the driven footpoint and transition region; a significant part of wave energy dissipates in the lower atmosphere.
+  loc:
+    sec: '3.3'
+    fig: Fig. 4, 10
+    eq: ''
+    page: ''
+  quote_sha256: 81dcc36ce89f86bf5c6bd8d49e3663cbb2aa002cafba769643967ea52a21a7c0
+- id: C5
+  process:
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: along the loop from driven footpoint
+    parameters: difference relative to a non-driven loop
+  quantitative: false
+  hedge: suggest
+  statement: Both drivers input enough energy to drive enthalpy and mass flux fluctuations along the loop, tied to the temperature increase at the driven footpoint, with stronger fluxes for the driver with low-frequency power.
+  loc:
+    sec: '3.3'
+    fig: Fig. 10
+    eq: 15-16
+    page: ''
+  quote_sha256: 57867c54594c2fccf679e3f19af4602bd567d3b3804007caabcd55706e4df2ed
+- id: C6
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@chromosphere
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: driven footpoint
+    parameters: red noise driver with low-frequency component vs detrended driver
+  quantitative: true
+  hedge: suggest
+  statement: The low-frequency (DC-like) part of the driver raises the Poynting input about fourfold and the heating, so a driver with such a component gives an RMS input flux of the order of quiet-Sun radiative losses.
+  loc:
+    sec: 3.3, 4
+    fig: Fig. 11, 12
+    eq: ''
+    page: ''
+  quote_sha256: 0d7bbc2bc5c7e6a957befd974c58ccb7eb6f135b02bea8c28d309304c58c3f7f
+- id: C7
+  process:
+  - from: kink_wave@corona
+    arrow: turbulent_dissipation
+    to: thermal_energy@corona
+  stated: inferred
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: coronal part of loop
+    parameters: no radiation or background heating in model
+  quantitative: false
+  hedge: possible
+  statement: KH-driven turbulence transfers energy to small scales and may heat coronal plasma, giving promising prospects for decayless oscillations in coronal heating; the model itself shows coronal internal energy increases correlating with input but mixed with plasma mixing effects.
+  loc:
+    sec: 3.3, 4
+    fig: Fig. 12
+    eq: 19-20
+    page: ''
+  quote_sha256: f0ccac6dd3d6eb7fcff6f5ef5b50f30a900757ba11085dac943a9b9bb65bda74
+- id: C8
+  process:
+  - from: kink_wave@corona
+    arrow: kelvin_helmholtz_instability
+    to: wave_unspecified@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: loop apex to footpoints
+    parameters: driven kink oscillations, broadband drivers
+  quantitative: false
+  hedge: suggest
+  statement: Apparent propagation of density perturbations from KH onset occurs in driven kink oscillations, so it may not distinguish footpoint-driven from impulsive transverse loop oscillations.
+  loc:
+    sec: '4'
+    fig: Fig. 9
+    eq: ''
+    page: ''
+  quote_sha256: de6295fbe3e54c751a8701d5da6275bd6eae0dc8be3a93c04ade3ecebef47ded
+evidence:
+- id: E1
+  kind: simulation
+  statement: Two 3D MHD runs (red noise and detrended drivers) both show the KH instability across the full coronal part of the loop, appearing after about 1 to 1.5 wave periods, slightly stronger for the red noise driver.
+  uncertainty: Single loop geometry; numerical diffusivity of order 1e-5 to 1e-4; artificial transition region broadening.
+  loc:
+    sec: '3.2'
+    fig: Fig. 8, 9
+    eq: ''
+    page: ''
+  quote_sha256: b5fbb2c0a62269da72b1c98ab23cf6a1610db6ad8be88af110042b02adf5d3fc
+- id: E2
+  kind: simulation
+  statement: Loop centre-of-mass oscillation RMS velocities are about 2.5 (red noise) and 2.3 km/s (detrended) with fundamental kink mode and harmonics in the spectrum; driver RMS is 0.94 km/s detrended.
+  uncertainty: ''
+  loc:
+    sec: 2.2, 3.1
+    fig: Fig. 3, 6, 7
+    eq: ''
+    page: ''
+  quote_sha256: 7116b642d47c19041994472b3c033ab15dd7f8009455b3d18eb14d3183c0f65e
+- id: E3
+  kind: simulation
+  statement: 'Differences from a non-driven run in mean temperature, enthalpy flux and mass flux along the loop: perturbations from the driven footpoint follow slow-wave trajectories, with temperature rising at the driven footpoint transition region.'
+  uncertainty: Baseline run has density drop of about 13 percent from imperfect equilibrium.
+  loc:
+    sec: '3.3'
+    fig: Fig. 10
+    eq: 14-16
+    page: ''
+  quote_sha256: 04a77bea2b06f93f0396a5b2e53743ae5eabe5f49db201696b9ff51a53a40870
+- id: E4
+  kind: simulation
+  statement: 'RMS Poynting flux at the bottom boundary: about 310 J s-1 m-2 (red noise) versus 83 (detrended); at the coronal base: about 38 versus 20.'
+  uncertainty: Footpoint field is low so flux is lower than a realistic set-up; sensitive to transition-region resolution and cutoff.
+  loc:
+    sec: '4'
+    fig: Fig. 11
+    eq: ''
+    page: ''
+  quote_sha256: 362f4850f331ec3b76d4d36c598e9bef07ef57a31901cf692f07566b77c070cc
+- id: E5
+  kind: simulation
+  statement: Compensated internal energy of the coronal part rises more for the red noise driver, in correlation with the Poynting energy input, with a delayed response.
+  uncertainty: Apparent heating partly from KH mixing of cooler loop plasma with hotter surroundings.
+  loc:
+    sec: '3.3'
+    fig: Fig. 12
+    eq: 19-20
+    page: ''
+  quote_sha256: 5a58eed9fcebc04ea1a62e76469d01f9adb346da90f3dcd88c8145c2f4181b6b
+- id: E6
+  kind: simulation
+  statement: Time-distance density maps show density maxima from KH onset appearing with a delay under 1 minute near the anchored footpoint relative to the apex.
+  uncertainty: Apparent delays near the driven footpoint arise from saturation by compression.
+  loc:
+    sec: '3.2'
+    fig: Fig. 9
+    eq: ''
+    page: ''
+  quote_sha256: 4dd3039d276b026b5a4029fe0e1c77ad1ddf67bc3a811da0d7f12618c6bc4486
+premises:
+- id: P1
+  statement: Decayless low-amplitude transverse oscillations are ubiquitous in the corona and only continuous energy injection can sustain them.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 7dbe9e73e991e93784bd6a2822d23173fb1a06ed8b7962113d59b7c22c6687e2
+- id: P2
+  statement: Transverse oscillations lose energy by resonant absorption, phase mixing and KH-instability-induced damping.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 3d874aa4800f25eb10104044bcc8ecfca5b7f2241d86eae10700ede89ae7bef5
+- id: P3
+  statement: Only monochromatic resonant drivers were previously known to give fully deformed loop cross-sections, and broadband drivers gave limited KH development except linearly polarised resonant ones.
+  source: external
+  card_ref: null
+  loc:
+    sec: 1, 4
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: c0583897304ada5b7195963786446da0dc5505bb9a28db7cab92ff75fddf8457
+- id: P4
+  statement: Phase mixing of transverse waves from broadband footpoint drivers is unlikely to support coronal temperatures.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 553c4da6f75336be461fbed041e814630e4aebdb44fe0d6174c9acd50d40e671
+- id: P5
+  statement: Transverse waves below about 2 mHz are strongly attenuated at the transition region while higher frequencies are only weakly attenuated and reach the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: 3.1, 4
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: f89d36d91fb5932a0cab2fe959da20b6a025db4f8b3256d732a534a6a46be327
+- id: P6
+  statement: Observed horizontal motions of magnetic bright points have RMS velocity about 1.32 km/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: 2.2, 4
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 8d7ddfe3fa6d9260a7265d9881ab3a3325a893c9a2539f48c87ee22435012f4f
+assumptions:
+- id: A1
+  statement: Straight gravitationally stratified flux tube with chromospheric footpoints and an artificially broadened transition region created by a cutoff in thermal conduction.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: '5'
+    page: ''
+  quote_sha256: 504c82467889bea2f51bedcd92c1096dca8adba79a9cb6d4f0385eb3b56bb0e9
+- id: A2
+  statement: No radiative cooling, background heating or partial ionisation is included.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 63af8902d2d0201928a6c8991d7d1894723e17ad27cf88fd26878010db5b1b8a
+- id: A3
+  statement: Footpoint driver is a linearly polarised red-noise velocity with spectrum proportional to f to the minus 1.66, standing in for random footpoint motions.
+  loc:
+    sec: '2.2'
+    fig: Fig. 3
+    eq: 11-13
+    page: ''
+  quote_sha256: 558da7f13e7651592551fff363e4f83307ae9754b37d1e0e6605d9165986f2f0
+- id: A4
+  statement: The chromospheric part is only a quasi-isothermal mass reservoir and anchor for footpoints; analysis focuses on the corona.
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: fd17f1c85cd53b454180c2923fe9c006bb2ceb06433e41b15aacefce793a8d50
+- id: A5
+  statement: Footpoint field is 30 G, far below realistic values, so input Poynting flux is smaller than in a realistic set-up.
+  loc:
+    sec: 2.1, 4
+    fig: ''
+    eq: ''
+    page: ''
+  quote_sha256: 424861299234a65f635180e2d5069761c362aac3d5b424bc0c77ffd52e96f97c
+reasoning:
+- from:
+  - A3
+  - E1
+  - P3
+  to: C1
+  note: Both broadband drivers produce full KH deformation, extending prior monochromatic results.
+- from:
+  - A3
+  - E2
+  - P1
+  to: C2
+  note: Standing oscillations match fundamental and harmonics, resembling decayless oscillations.
+- from:
+  - E4
+  - P5
+  to: C3
+  note: Flux at coronal base is much lower than at the bottom boundary.
+- from:
+  - E3
+  to: C4
+  note: Temperature perturbations follow slow-wave trajectories from the footpoint.
+- from:
+  - E3
+  to: C5
+  note: Enthalpy and mass flux spikes track slow waves and temperature increase.
+- from:
+  - E4
+  - E5
+  to: C6
+  note: Red noise driver has more input and more internal energy increase.
+- from:
+  - E1
+  - E5
+  - A2
+  to: C7
+  note: KH turbulence suggests cascade to small scales; heating not directly resolved.
+- from:
+  - E6
+  to: C8
+  note: Propagation effects appear for driven oscillations.
+predictions:
+- id: F1
+  statement: Apparent propagation of density perturbations from onset of KH instability would also appear in footpoint-driven oscillations, so it cannot discriminate driver type in synthetic observations.
+  discriminates:
+  - kelvin_helmholtz_instability
+  observable: time-distance maps of density or emission along loops with high spatial and temporal resolution
+diagnostics:
+- id: D1
+  quantity: apparent propagation of density maxima from KH onset
+  result: delay under 1 min between apex and anchored footpoint in simulated maps
+  discriminates:
+  - kelvin_helmholtz_instability
+  loc:
+    sec: 3.2, 4
+    fig: Fig. 9
+    eq: ''
+    page: ''
+  quote_sha256: d3cd2840bb118fa5f03a324d5c1ce2ad2bd590afe70005b97443965accf98c26
+- id: D2
+  quantity: RMS input Poynting flux compared with quiet-Sun radiative losses
+  result: about 310 J s-1 m-2 for red noise driver at bottom boundary, comparable to losses; about 38 at coronal base, below needed
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '4'
+    fig: Fig. 11
+    eq: ''
+    page: ''
+  quote_sha256: c367b6c3604652c16ad4af37e04667ee1df0bcf060642b174b2d39233d071546
+- id: D3
+  quantity: amplitude and frequency of loop transverse oscillation
+  result: standing, non-decaying, fundamental kink mode and harmonics, RMS velocity about 2.3 to 2.5 km/s
+  discriminates:
+  - wave_excitation
+  loc:
+    sec: '3.1'
+    fig: Fig. 6, 7
+    eq: ''
+    page: ''
+  quote_sha256: ffdf93da67310861fb5fcd95d9292b21b4dd015b7a00cb4ffc2eab5eb859f198
+limitations:
+- by: author
+  statement: Radiation and partial ionisation effects are required to quantify the chromospheric response to heating.
+- by: author
+  statement: Quantitative results depend on grid resolution in the transition region and the cutoff-temperature correction for conduction.
+- by: author
+  statement: Footpoint magnetic field is much smaller than realistic, giving lower Poynting flux.
+- by: author
+  statement: Apparent heating includes effects from KH mixing of loop plasma with hotter surroundings and from imperfect initial equilibrium.
+- by: extractor
+  statement: Single straight loop, one realisation per driver; no direct evidence of coronal heating balance since radiation is absent.
+missing:
+- field: assumptions about uncertainty in evidence
+  reason: not_stated
+overflow: []

@@ -1,0 +1,356 @@
+schema_version: '0.2'
+card_id: 2018PhRvD..98j3527R
+variant: heavy
+paper_type:
+- theory
+- simulation
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: exotic_energy@transition_region
+    arrow: exotic_energy_release
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: local dark matter density 0.3 GeV/cm^3; six nugget mass distributions; total ~1e27 erg/s
+  quantitative: true
+  hedge: assert
+  statement: Annihilation of antimatter quark-nugget dark matter falling into the Sun injects ~1e27 erg/s, strongly peaked near 2000 km (transition region), accounting for a significant fraction if not all of the quiet-Sun EUV excess.
+  loc:
+    sec: V.B; VI
+    fig: 9; 10
+    eq: '21'
+    page: 12-15
+  quote_sha256: 7230b002925ec39e569d130209813548c8cbb047d5397c8964497d73d5c9862b
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: quiet Sun, B ~ 1 G, beta >> 1
+    parameters: beta ~ 1e3 estimated
+  quantitative: true
+  hedge: suggest
+  statement: In the quiet Sun, where magnetic pressure is estimated ~3 orders of magnitude below gas pressure, extrapolating flare reconnection to nanoflares is hard to justify; nanoflares are instead identified with nugget annihilation unrelated to the magnetic field.
+  loc:
+    sec: II.B; II.C
+    fig: ''
+    eq: 1; 2
+    page: 3-4
+  quote_sha256: 2ed7f2bad643c4a721b6d6df3d5438d8689fb9555ffda3fc61727c6b172c86a4
+- id: C3
+  process:
+  - from: exotic_energy@transition_region
+    arrow: exotic_energy_release
+    to: radiation@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: quiet Sun
+    parameters: T ~ 1e6 K at deposition height
+  quantitative: false
+  hedge: suggest
+  statement: Because the energy is deposited where T ~ 1e6 K, most of the emission is expected in EUV and soft X-rays; re-injection of photon energy into plasma requires MHD modelling left for future work.
+  loc:
+    sec: V.B; VI
+    fig: '9'
+    eq: ''
+    page: 14-15
+  quote_sha256: 8b42b23c8ed45593d6936c29ab7fa7ebcf471dcfd53fbf8fcf49fc292c22a74e
+- id: C4
+  process:
+  - from: exotic_energy@transition_region
+    arrow: exotic_energy_release
+    to: thermal_energy@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: all regions
+    parameters: ''
+  quantitative: false
+  hedge: speculate
+  statement: The fast, local energy deposition near 2000 km is speculated to be key to explaining the sharp transition-region temperature jump.
+  loc:
+    sec: V.B
+    fig: '9'
+    eq: ''
+    page: '13'
+  quote_sha256: c48e1240824a4c5e5b6612f36bb23d79c7badc985d19709f5250a7f441bc6009
+evidence:
+- id: E1
+  kind: simulation
+  statement: Monte Carlo sampling of 2e10 dark matter particles within 10 AU with a shifted Maxwellian (dispersion ~100 km/s); about 3.6e4 are captured by the Sun and followed.
+  uncertainty: Representative fraction only; rescaled to true density; impact counting window 0.25-1.25 months chosen for finite-volume effects.
+  loc:
+    sec: V.A.1; V.A.2
+    fig: '2'
+    eq: 17-21
+    page: 8-10
+  quote_sha256: adf67960455572b77dd6d3ade00c699c0456746bdbe537f8b33189cc669205bc
+- id: E2
+  kind: simulation
+  statement: Integrating drag and annihilation equations from 3000 km down, all nuggets start annihilating at 2000-2200 km and lose more than 97% of mass before the surface, on ~10 s timescales.
+  uncertainty: Results insensitive to initial mass, velocity or impact parameter across six distributions; effective cross-section uses phenomenological enhancement factors.
+  loc:
+    sec: V.B
+    fig: 4; 5; 6; 7
+    eq: 22-30
+    page: '12'
+  quote_sha256: d24facac67292050221887d5ecb83ff52490245fe66c8f8abd2890343bf33baf
+- id: E3
+  kind: simulation
+  statement: Extrapolated impact rate ranges ~1e3 to ~1e6 per s depending on mean baryon charge; total annihilation luminosity ~1e27 erg/s nearly independent of distribution.
+  uncertainty: Normalization set by local dark matter density; anti-nugget fraction 3/5 and annihilating portion 2/3 assumed.
+  loc:
+    sec: V.B
+    fig: 8; 10
+    eq: '21'
+    page: 10; 13-14
+  quote_sha256: 640d022c5c047c76dde22f6d45448a5262221c691ac983b90778d615f369ec1c
+- id: E4
+  kind: theory
+  statement: Analytical capture estimate gives total annihilation power ~4.8e27 erg/s, close to the observed EUV output.
+  uncertainty: Uses constant nugget velocity 1e-3 c.
+  loc:
+    sec: IV.A.1
+    fig: ''
+    eq: 5; 6
+    page: '6'
+  quote_sha256: 6e810468a0eb0c7ea98dcfedab91dc2087b6c38b398197d593d426bd328f705b
+- id: E5
+  kind: theory
+  statement: The nanoflare energy window (~4e20-1e26 erg) overlaps the nugget baryon-charge window (1e23-1e28) via W ~ 2 m_p c^2 B.
+  uncertainty: Order-of-magnitude correspondence.
+  loc:
+    sec: IV.A.2
+    fig: '3'
+    eq: 4; 7; 8
+    page: '6'
+  quote_sha256: 34f03ebc662057c9879a7c67281b7db378745c5452e55eaaaaed6da2d8ed0b6a
+- id: E6
+  kind: theory
+  statement: Quiet-corona plasma beta estimated ~1e3 for n ~ 1e10 cm^-3, T ~ 1e6 K, B ~ 1 G, with Alfven speed ~6 km/s.
+  uncertainty: Typical parameters only.
+  loc:
+    sec: II.B
+    fig: ''
+    eq: 1; 2
+    page: 3-4
+  quote_sha256: 03218271bc067e63b72137b4620fb9eda24c25d4a335d32214ab6653770a1cfc
+premises:
+- id: P1
+  statement: Corona radiates ~1e27 erg/s, mostly in EUV and soft X-rays, from both quiet and active regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: II.A
+    fig: '1'
+    eq: ''
+    page: '2'
+  quote_sha256: 4e93bc154069601c6a0f5407228829b910c1bd61801cecd0284109724d560f8b
+- id: P2
+  statement: Nanoflare models need power-law event distributions extending to sub-resolution energies, uniformly distributed in quiet regions.
+  source: external
+  card_ref: null
+  loc:
+    sec: II.A; IV.A.2
+    fig: ''
+    eq: '7'
+    page: 2; 6
+  quote_sha256: 9997d490468b114662d59518fd1bf3dbc03725296009ea2cd48d32976ace5a3b
+- id: P3
+  statement: Nanoflares and microflares occupy different temperature/emission-measure ranges and occurrence rates, suggesting different populations.
+  source: external
+  card_ref: null
+  loc:
+    sec: II.B
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: ec7c17e7547f83b72fa71b0c791393099fb82eacc5b823cd2603dd33a72efc3f
+- id: P4
+  statement: EUV irradiance varies by at most ~3 over the solar cycle, versus ~1e2 for flares and sunspots.
+  source: external
+  card_ref: null
+  loc:
+    sec: II.B
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 92946faa2ccf4c393897b58c546616bf35b72fb0d15e2c7d7ca5eee4d5ce5a76
+- id: P5
+  statement: Recent observations suggest Alfven waves cannot provide a sufficient heat source.
+  source: external
+  card_ref: null
+  loc:
+    sec: I
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: a942ae76c79d24bae00a937e7de4d16c5455eb58f66dad236765f1ab84af507f
+- id: P6
+  statement: The quark-nugget dark matter model, built for cosmology, has baryon charges 1e23-1e28 and does not contradict known dark matter constraints.
+  source: external
+  card_ref: null
+  loc:
+    sec: III
+    fig: ''
+    eq: 3; 4
+    page: 4-5
+  quote_sha256: 88628e932d9e458d83bfaa8240c21e08b49d326ebca99f9b2761e07590d339b4
+- id: P7
+  statement: Observed coronal line widths/Doppler velocities of order hundreds of km/s and nanoflare timescales 10-100 s.
+  source: external
+  card_ref: null
+  loc:
+    sec: IV.A.3
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 8eeeec718899e1450dbf2c03c7ad4d31cb0aaedd5324a077290c39bef6ef04b1
+assumptions:
+- id: A1
+  statement: Nanoflares are identified with annihilation events of anti-nuggets, so nanoflare energy distribution equals nugget mass distribution.
+  loc:
+    sec: V.A.2
+    fig: '3'
+    eq: '8'
+    page: '9'
+  quote_sha256: c8aa952f47fb9f3a8426bf85f1632a61cc4013e597e27f0f539abd7dbe526ed7
+- id: A2
+  statement: Local dark matter density 0.3 GeV/cm^3; 3/5 of mass in anti-nuggets, ~2/3 of that annihilates.
+  loc:
+    sec: V.A.2
+    fig: ''
+    eq: '19'
+    page: '9'
+  quote_sha256: 2b77f4ed97ed2afd82f7f3b0a6f3fcf1ad69837eb293014c413dd9136a0cb55f
+- id: A3
+  statement: Effective cross-section from ionization charge with phenomenological enhancement factors depending on Mach number and temperature.
+  loc:
+    sec: IV.B; V.A.3
+    fig: ''
+    eq: 12-16; 30
+    page: 7-8; 12
+  quote_sha256: 19648abcc22983a28e16025a89ecc799aa05f372699318049033cd2b23500a35
+- id: A4
+  statement: Energy lost by the nugget is radiated isotropically from its surface.
+  loc:
+    sec: V.A.3
+    fig: ''
+    eq: ''
+    page: '10'
+  quote_sha256: 28570e1ff89deeda0c2c2e8734ddd6fe42f0cc7d3fb74cfcac7c8779ab55ca5b
+- id: A5
+  statement: Spherical, non-rotating dark-matter halo with Maxwellian velocities.
+  loc:
+    sec: V.A.1
+    fig: ''
+    eq: '17'
+    page: '8'
+  quote_sha256: 3e5fe47c3e409092dc4f03f5244b7c14d33a060de7bb25b2e9f76dfdf50d1f5b
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - E4
+  - E5
+  - P1
+  - A1
+  - A2
+  - A3
+  to: C1
+  note: Simulated deposition height and total luminosity match observed TR height and EUV excess without solar tuning.
+- from:
+  - E6
+  - P3
+  - P4
+  - P2
+  to: C2
+  note: High beta, isotropic EUV and weak solar-cycle variation argue nanoflares are not small-scale reconnection.
+- from:
+  - E2
+  - A4
+  to: C3
+  note: Deposition at T ~ 1e6 K implies EUV/soft X-ray emission.
+- from:
+  - E2
+  - E3
+  to: C4
+  note: Sharp change of interaction rate at TR gives localized deposition.
+predictions:
+- id: F1
+  statement: Nanoflare sites should not be associated with local magnetic activity and should occur in quiet regions during solar minima.
+  discriminates:
+  - exotic_energy_release
+  - magnetic_reconnection
+  observable: correlation of small energy bursts with photospheric magnetic activity
+- id: F2
+  statement: Energy injection height should be the same (~2000 km, top of chromosphere) above quiet and active regions; chromospheric heating arises naturally.
+  discriminates:
+  - exotic_energy_release
+  observable: altitude of energy deposition
+- id: F3
+  statement: Events last ~10 s with ~1000 km extent; high-resolution imaging may reveal shock fronts and small jet-like events with nanoflare energies outside active regions.
+  discriminates:
+  - exotic_energy_release
+  - shock_dissipation
+  observable: high-resolution imaging of short-lived small jets/shocks
+- id: F4
+  statement: About 0.5e27 erg/s of relativistic axions (v ~ 0.5 c) should be emitted, detectable with upgraded helioscope-type instruments.
+  discriminates:
+  - exotic_energy_release
+  observable: solar axion flux and spectrum
+diagnostics:
+- id: D1
+  quantity: Solar-cycle variation of EUV irradiance vs flare rate
+  result: EUV varies by ~3, flares by ~1e2
+  discriminates:
+  - magnetic_reconnection
+  - exotic_energy_release
+  loc:
+    sec: II.B
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 1727ea877241bdb233d53d073959b4e201cd242d8f3ce14f64287f804d8425eb
+- id: D2
+  quantity: Nonthermal line width / Doppler velocity
+  result: observed ~140-310 km/s comparable to nugget entry speeds ~300 km/s
+  discriminates:
+  - exotic_energy_release
+  loc:
+    sec: IV.A.3
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 131f22644deb4f5b087bb278b7551624ca8b1f7719285264fd35b8bf8cc948be
+limitations:
+- by: author
+  statement: Corona is optically thin; re-injection of annihilation photon energy into plasma requires MHD simulations, left for future work.
+- by: author
+  statement: Internal nugget temperature and effective cross-section are estimated only roughly via phenomenological parameters.
+- by: author
+  statement: Addresses quiet Sun only.
+- by: extractor
+  statement: Uses a static 1D solar density/temperature profile; no feedback of deposited energy on the atmosphere.
+- by: extractor
+  statement: Refutation of reconnection rests on order-of-magnitude beta argument and cited statistics, not on new analysis.
+missing: []
+overflow: []

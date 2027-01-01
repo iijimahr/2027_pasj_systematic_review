@@ -1,0 +1,395 @@
+schema_version: '0.2'
+card_id: 2002ApJ...578..598S
+variant: heavy
+paper_type:
+- simulation
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: acoustic_wave@corona
+  - from: acoustic_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: mid- to low-latitude corona, streamer region, low-speed wind source
+    parameters: wave flux >= 2e5 erg cm-2 s-1, period >= 60 s
+  quantitative: true
+  hedge: suggest
+  statement: Acoustic waves excited in the corona by chromospheric reconnection steepen into N-waves and dissipate, heating the corona to peak temperature above 1e6 K in a flow-tube model.
+  loc:
+    sec: 4; abstract
+    fig: '3'
+    eq: '23'
+    page: '19'
+  quote_sha256: 7f2da2d2ee1afb217d05fb95f76e829af602688eb7ff681d4bcdead4f065ed4f
+- id: C2
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_pressure_acceleration
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - 3b
+    region: low-speed wind
+    parameters: fmax = 1-5, tau = 60-300 s
+  quantitative: true
+  hedge: assert
+  statement: Beyond about 1.5 solar radii the heat input is only by outward conduction and the flow is accelerated mostly by thermal pressure, giving about 300 km/s or less at 1 AU, slower than the observed low-speed wind.
+  loc:
+    sec: 3.1; 3.3.3
+    fig: '10'
+    eq: ''
+    page: 13, 20
+  quote_sha256: 1eaef30a2612c6409056102df09572956f4c05c9debbc56012cdf37437dd600b
+- id: C3
+  process:
+  - from: acoustic_wave@corona
+    arrow: wave_pressure
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: low-speed wind, streamer
+    parameters: N-wave damping within 1.5 solar radii
+  quantitative: false
+  hedge: assert
+  statement: Wave pressure of the N-waves cannot contribute to wind acceleration because the waves are damped within 1.5 solar radii.
+  loc:
+    sec: 3.3.3
+    fig: 1, 2, 10
+    eq: '9'
+    page: '20'
+  quote_sha256: c51083c27190bba8cc2ae44fe652693e894930eee449f532bb1af1a80d8242c6
+- id: C4
+  process:
+  - from: acoustic_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: outer corona beyond a few tenths of a solar radius above the surface
+    parameters: even tau = 300 s
+  quantitative: true
+  hedge: assert
+  statement: Because the dissipation length is short, the temperature peak lies below 1.2 solar radii against an observed 1.2-1.6, so acoustic waves alone cannot explain the observed temperature and speed profiles; other sources with longer dissipation length are needed.
+  loc:
+    sec: 3.3.2; 4
+    fig: '9'
+    eq: ''
+    page: 19-20
+  quote_sha256: 40346b321a6b01975a609a9c0031ebe08b63568d576b78db01e7f18fa2686491
+- id: C5
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@transition_region
+  - from: thermal_energy@transition_region
+    arrow: radiative_cooling
+    to: radiation@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: inner corona and transition region
+    parameters: tau = 120 s, fmax = 5, flux 3.2-10 e5
+  quantitative: true
+  hedge: assert
+  statement: Most input wave energy is lost by downward thermal conduction that ends as radiation; at most about 3 percent goes to the flow, and larger input flux beyond a threshold is wasted as radiative escape.
+  loc:
+    sec: 3.2.2
+    fig: 6, 7
+    eq: 25-28
+    page: 16-17
+  quote_sha256: 21a9f8830489aac37e7f0d0502b1a8570c0685e4638722c9ef6c31b72fecd4d1
+- id: C6
+  process:
+  - from: acoustic_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: streamer, inner corona
+    parameters: Fw,0 about 5-8 e5, tau about 300 s, fmax about 5
+  quantitative: true
+  hedge: suggest
+  statement: Model density profiles match observed streamer density in the inner corona for suitable parameters; wave rms velocity of 30-44 km/s is marginally consistent with observed nonthermal widths if the widths are entirely acoustic waves.
+  loc:
+    sec: 3.3.1; 3.2.3
+    fig: '8'
+    eq: ''
+    page: 17-19
+  quote_sha256: cc503c0b58edb81efa26bcf1fe6b23e7675257abfe5cbf3394f203c1f8599473
+- id: C7
+  process:
+  - from: thermal_energy@corona
+    arrow: thermal_conduction
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: inner corona and TR
+    parameters: 'ptr vs flux: power-law index 0.75-0.79'
+  quantitative: true
+  hedge: assert
+  statement: Larger input flux raises downward conduction and requires higher TR pressure; the resulting temperature-pressure scaling is analogous to the RTV law for closed loops.
+  loc:
+    sec: 3.2.1
+    fig: 3, 4
+    eq: 23, 24
+    page: 14-15
+  quote_sha256: 362e4b777689d1e6c3f4d2c198080d0eb70480eb439f678711785d719bb503d7
+- id: C8
+  process:
+  - from: thermal_energy@corona
+    arrow: ion_cyclotron_resonance
+    to: thermal_energy@solar_wind
+  stated: inferred
+  direction: refute
+  scope:
+    height:
+    - 3a
+    region: streamer, low-speed wind
+    parameters: ion perpendicular temperature anisotropy
+  quantitative: false
+  hedge: assert
+  statement: N-wave heating is completed where particles are thermally well coupled and therefore cannot produce the observed ion temperature anisotropy; other anisotropic heating must operate.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 20-21
+  quote_sha256: c6944494a4f1f1fcb2ef3907c1727df22c9906abe880f9ff81959cce3f02f0e1
+evidence:
+- id: E1
+  kind: simulation
+  statement: Steady one-fluid transonic flow-tube models from the upper chromosphere to 300 solar radii, with wave dissipation from weak-shock theory, conduction and radiative loss, for six parameter sets.
+  uncertainty: Weak-shock theory valid for amplitude below 1 (found about 0.5); no gravity; static-medium formulation.
+  loc:
+    sec: 2.2-2.4; 3.1
+    fig: 1, 2
+    eq: 6, 13
+    page: 6-12
+  quote_sha256: 559498667b039225aefb21d4223a670dd41450798b745d1522f34301bb008704
+- id: E2
+  kind: simulation
+  statement: Parameter dependences of peak temperature, TR pressure, proton flux at 1 AU and flow speed on wave flux, period and flow-tube expansion; proton flux matches observation only for no non-radial expansion.
+  uncertainty: Observed proton flux (3.8 +/- 1.5)e8 cm-2 s-1 as an empirical range.
+  loc:
+    sec: '3.2'
+    fig: 3, 4, 5
+    eq: 23, 24
+    page: 13-16
+  quote_sha256: 20b49661ae3d7ad1df92de520db95a271a11b5d7e0838ac1bbfaea579cff5445
+- id: E3
+  kind: analysis
+  statement: Comparison of model density, temperature and velocity with streamer observations; density agrees, temperature peak location and speed do not.
+  uncertainty: Observational data from several instruments, parameter set not optimized.
+  loc:
+    sec: '3.3'
+    fig: 8, 9, 10
+    eq: ''
+    page: 17-20
+  quote_sha256: c2639807e62793c070927ef6646d91ff4327ee07c3479c4493544939ebe05b71
+- id: E4
+  kind: theory
+  statement: Distance to shock formation is about one wavelength; weak-shock theory gives dissipation lengths that vary strongly with radius.
+  uncertainty: Isothermal plane-parallel estimate.
+  loc:
+    sec: 2.2.1; 3.1
+    fig: '1'
+    eq: 1-3
+    page: 5-6, 12
+  quote_sha256: d8dca58255b3b783883da78dfb6932b3eb0b3e62dfec743e400ea3719878ad5b
+premises:
+- id: P1
+  statement: Acoustic waves from the photosphere are strongly damped in the chromosphere, with only about 0.01 percent of the energy reaching the corona.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 378bcba244490750d9fc944e94777bfb4824b4823f0f4d8f3edf35867f6d8bca
+- id: P2
+  statement: Small-scale flare-like events with steep power-law energy distribution might supply the required coronal energy budget of about 10^5.5 erg cm-2 s-1.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 19982a34a3c11d89fe446203e5771311fbb329877cfcf84c38813333e8ad24f6
+- id: P3
+  statement: Chromospheric reconnection creates a new flux tube that oscillates vertically with period about 100 s and excites vertical acoustic waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 85b2e0aebdbe64929df0bd7143de72b1e9b358787dcdceb800dec3e1dddd5137
+- id: P4
+  statement: Torsional Alfven waves driven at the photosphere can nonlinearly generate longitudinal waves in the corona, as in spicule models.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: f12f143c44efa2f73c63570b0278612c66c2db4dbfa015f8b8fd9cce67922abe
+- id: P5
+  statement: Finite-amplitude acoustic waves inevitably steepen into shocks.
+  source: general
+  card_ref: null
+  loc:
+    sec: 2.2.1
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 6cd2a0122f60c3dacb83cbdb8ff655d7d2b005ddad547ccd5b7bb652c2486213
+assumptions:
+- id: A1
+  statement: Magnetic field effects on wave propagation are neglected; valid if the field is perpendicular above the wave-generating flux tube.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 4e2f7e39b2c05aac066bd73c3fc600db5b38152d1793dd2e03cd5c7aa4537436
+- id: A2
+  statement: The input acoustic energy flux and period at the base are free parameters, independent of the reconnection energy release.
+  loc:
+    sec: '2.1'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: 19133cfbf592e063badb833438694a90709e8f8761cbb14a60df5f350736523b
+- id: A3
+  statement: One-component steady-state wind in a flow tube with prescribed non-radial expansion, LTE ionization, one-fluid temperature.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: 8-14
+    page: 8-9
+  quote_sha256: d6669a3d9ecab266625f2a7ff0a1ec61f64d98db760202993d534ab9f7e59df8
+- id: A4
+  statement: Waves start dissipating at fixed height hd of 2e9 cm, the flux tube height plus shock formation distance.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: '13'
+    page: '8'
+  quote_sha256: 26b3fe5a995f7efb612689e672d2628c5eeebb0389f66978fb1532ac6ab635d1
+reasoning:
+- from:
+  - P2
+  - P3
+  - A2
+  - E1
+  - P5
+  to: C1
+  note: Weak-shock dissipation of coronally generated acoustic waves heats the corona in the model.
+- from:
+  - E1
+  - E2
+  to: C2
+  note: Beyond 1.5 solar radii only conduction heats; thermal pressure accelerates the wind.
+- from:
+  - E1
+  - E3
+  to: C3
+  note: Waves are damped within 1.5 solar radii so wave pressure is unavailable.
+- from:
+  - E3
+  - E4
+  to: C4
+  note: Short dissipation length puts the temperature peak too low.
+- from:
+  - E1
+  - E2
+  to: C5
+  note: Energy budget of conduction, radiation and flow.
+- from:
+  - E3
+  - A2
+  to: C6
+  note: Density and nonthermal velocity comparison.
+- from:
+  - E2
+  to: C7
+  note: Fitted power-law scalings.
+- from:
+  - E1
+  - E3
+  to: C8
+  note: Heating completed in thermally coupled region erases any anisotropy.
+predictions:
+- id: F1
+  statement: Fast shocks excited by the same events, with longer dissipation length, would shift the temperature peak outward and sustain acceleration in the outer corona.
+  discriminates:
+  - shock_dissipation
+  observable: temperature peak location at 1.2-1.6 solar radii and rapid wind acceleration at 3-5 solar radii in the streamer belt
+diagnostics:
+- id: D1
+  quantity: nonthermal velocity in inner coronal lines
+  result: model rms velocity 30-44 km/s vs observed 20-40 km/s, marginally consistent if all acoustic
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: 3.2.3
+    fig: ''
+    eq: ''
+    page: 17-18
+  quote_sha256: 46cc6b3d98ddda5ac1b2945073ee7a6e9468ee312fdcf2c650d76bea51c18f96
+- id: D2
+  quantity: O VI perpendicular kinetic temperature in streamer
+  result: high perpendicular temperature observed, which N-wave heating cannot produce
+  discriminates:
+  - ion_cyclotron_resonance
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: 20-21
+  quote_sha256: 16bdfb53bf1c9842ead9eed3a988da0e265932bff21a9e24bea6f35e561ef3ae
+limitations:
+- by: author
+  statement: Weak-shock theory ignores gravity and applies only to a static medium; magnetic field effects are neglected.
+- by: author
+  statement: Most wave energy is damped within a few tenths of a solar radius, so the model cannot reproduce the outer temperature profile or the low-speed wind velocity.
+- by: author
+  statement: Non-radial expansion cases fail to reproduce the observed proton flux.
+- by: extractor
+  statement: Comparison with observations is by eye with unoptimized parameters; no formal uncertainties are given.
+missing:
+- field: uncertainty_of_model_parameters
+  reason: not_stated
+overflow: []

@@ -1,0 +1,278 @@
+blind_id: Kda278c0fac
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: plasmoid_formation
+    to: magnetic_free_energy@chromosphere
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: current sheets from photosphere (400 km) to upper chromosphere (2000 km)
+    parameters: high beta (beta0 = 1.33), weak field, partially ionized H-He plasma
+  quantitative: true
+  hedge: assert
+  statement: The plasmoid instability is the key mechanism that makes reconnection fast at all layers from the photosphere to the upper chromosphere.
+- id: C2
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere and lower chromosphere (below middle chromosphere)
+    parameters: with strong radiative cooling and electron-neutral magnetic diffusion
+  quantitative: true
+  hedge: assert
+  statement: Strong radiative cooling and magnetic diffusion from electron-neutral collisions trigger the plasmoid instability earlier and significantly speed up reconnection below the middle chromosphere; both effects weaken with height.
+- id: C3
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: upper chromosphere (2000 km)
+    parameters: high beta, after plasmoid instability
+  quantitative: true
+  hedge: assert
+  statement: Ambipolar diffusion does not significantly accelerate reconnection in the low atmosphere; in the upper chromosphere it raises temperature and pressure at the X-point and slows reconnection; viscosity delays the plasmoid instability.
+- id: C4
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: plasmoid_formation
+    to: bulk_flow_ke@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: reconnection region at all simulated altitudes
+    parameters: unstable (plasmoid) reconnection stage
+  quantitative: true
+  hedge: assert
+  statement: Interaction and coalescence of plasmoids enhance local compression, and compression heating is the dominant heating mechanism in the unstable reconnection stage at all altitudes.
+- id: C5
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  - from: bulk_flow_ke@chromosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: middle and upper chromosphere
+    parameters: low density, large magnetic Prandtl number
+  quantitative: true
+  hedge: assert
+  statement: In the middle/upper chromosphere, viscous heating and ambipolar-diffusion heating are as important as compression heating; they are negligible in the photosphere and lower chromosphere.
+- id: C6
+  process:
+  - from: magnetic_free_energy@photosphere
+    arrow: ohmic_dissipation
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere and lower chromosphere
+    parameters: early quasi-steady (Sweet-Parker) stage
+  quantitative: true
+  hedge: assert
+  statement: Joule heating from electron-neutral collision diffusion dominates in the early quasi-steady reconnection stage below the middle chromosphere.
+- id: C7
+  process:
+  - from: bulk_flow_ke@photosphere
+    arrow: compressional_heating
+    to: thermal_energy@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere (400 km) and lower chromosphere (800 km)
+    parameters: with vs without radiative cooling
+  quantitative: true
+  hedge: assert
+  statement: Stronger radiative cooling leads to stronger compression heating and more thermal energy generated in the reconnection region of the low atmosphere.
+- id: C8
+  process:
+  - from: magnetic_free_energy@chromosphere
+    arrow: magnetic_reconnection
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '2'
+    region: upper vs lower chromosphere/photosphere
+    parameters: same plasma beta in all cases
+  quantitative: true
+  hedge: assert
+  statement: At equal plasma beta, reconnection heats plasma much more in the upper chromosphere (lower density, weaker radiative cooling) than lower down.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Reconnection rate and inflow speed rise sharply after the plasmoid instability; maximum rate ~0.04-0.07 with inflow 3-6 km/s in cases I-V, but ~0.03 and ~1 km/s at 2000 km.
+  uncertainty: Rate measured in a small box around the principal X-point; 2.5D.
+- id: E2
+  kind: simulation
+  statement: Maximum temperature reaches ~12,000 K and ~14,000 K at 1700 and 2000 km, but stays below 8000 K in the photosphere and lower chromosphere.
+  uncertainty: High-beta weak-field setup only.
+- id: E3
+  kind: simulation
+  statement: Maximum outflow velocities are comparable across cases, ~8-10 km/s, slightly higher above the middle chromosphere.
+  uncertainty: Case II terminated early.
+- id: E4
+  kind: simulation
+  statement: 'Heating-term power densities: electron-neutral Joule heating dominates early in cases I-III, then compression heating dominates; in the upper chromosphere ambipolar and viscous heating become comparable to compression heating.'
+  uncertainty: Averaged over the main reconnection region 0<=x<=L0, |y|<=0.05 L0.
+- id: E5
+  kind: simulation
+  statement: From photosphere to top of chromosphere, compression, Joule and radiative power densities drop by ~6 orders of magnitude, ambipolar heating changes by ~2 orders, viscous heating barely changes.
+  uncertainty: As stated.
+- id: E6
+  kind: simulation
+  statement: 'Diffusivities at the X-point: electron-neutral diffusivity dominates initially in the photosphere (~10x ambipolar); ambipolar diffusivity dominates initially in all chromospheric cases and is orders larger in the upper chromosphere; viscosity coefficient becomes large there (Prandtl number >> 1).'
+  uncertainty: All decrease with time as temperature rises.
+- id: E7
+  kind: simulation
+  statement: Switching off radiative cooling or electron-neutral diffusion at 400 km delays plasmoid instability and lowers reconnection rate; the effect weakens at 800 and 2000 km. Without ambipolar diffusion at 2000 km the rate is clearly larger; with ambipolar diffusion and viscosity, X-point temperature and pressure are higher.
+  uncertainty: Controlled comparison cases VII-XIII.
+- id: E8
+  kind: simulation
+  statement: Radiative cooling power in case I is ~10x smaller than case II before plasmoid instability, giving weaker compression heating; compression heating is weakest without radiative cooling, also at 800 km.
+  uncertainty: As stated.
+premises:
+- id: P1
+  statement: Sweet-Parker reconnection is too slow for observed events; current sheets fragment via plasmoid instability above a critical Lundquist number ~1e4, far below solar values.
+  source: external
+- id: P2
+  statement: Small-scale reconnection events in the low atmosphere (jets, Ellerman bombs, UV bursts, campfires) are ubiquitous and play roles in heating the chromosphere and corona.
+  source: external
+- id: P3
+  statement: Electron-neutral collisions enhance magnetic diffusion and accelerate reconnection in weakly ionized events.
+  source: external
+- id: P4
+  statement: Ambipolar diffusion can thin current sheets and increase reconnection rate, but even a small guide field hinders this.
+  source: external
+- id: P5
+  statement: Strong radiative losses cool the plasma, reduce pressure, shrink the current sheet and accelerate reconnection without guide field.
+  source: external
+- id: P6
+  statement: Two-fluid simulations show ion recombination accelerates reconnection in the low atmosphere.
+  source: external
+- id: P7
+  statement: Previous high-beta and low-beta simulations found plasmoid interaction/coalescence-driven compression heating dominant in the unstable stage.
+  source: external
+- id: P8
+  statement: Hall reconnection may be fast in the upper chromosphere but cannot dissipate magnetic energy to heat plasma.
+  source: external
+assumptions:
+- id: A1
+  statement: 2.5D single-fluid MHD with strongly coupled H, H+, He, He+ and electrons; ambipolar diffusion treated as a single-fluid term.
+- id: A2
+  statement: 'Horizontal current sheet: gravity ignored and initial density uniform in the domain.'
+- id: A3
+  statement: Ionization degrees of H and He are temperature-dependent functions taken from radiative-transfer test atmosphere results.
+- id: A4
+  statement: Force-free Harris sheet with guide field, domain size 200 km, same initial beta = 1.33 at all heights, small perturbation.
+- id: A5
+  statement: Initial temperature and density at each height from a standard semi-empirical atmosphere model.
+- id: A6
+  statement: 'Parameterized radiative cooling: two photospheric models and an escape-probability chromospheric model.'
+reasoning:
+- from:
+  - P1
+  - E1
+  - A1
+  - A4
+  to: C1
+  note: Rates and inflow jump after plasmoid instability in every case.
+- from:
+  - E7
+  - P3
+  - P5
+  to: C2
+  note: On/off comparisons of cooling and electron-neutral diffusion show earlier instability and higher rates low down.
+- from:
+  - E6
+  - E7
+  - P4
+  to: C3
+  note: Removing ambipolar diffusion raises rate; it raises X-point T and p, impeding compression.
+- from:
+  - E4
+  - P7
+  to: C4
+  note: Compression term dominates power budget after instability at all heights.
+- from:
+  - E4
+  - E5
+  - E6
+  to: C5
+  note: Ambipolar and viscous terms fall less with height and match compression term in upper chromosphere.
+- from:
+  - E4
+  - E6
+  to: C6
+  note: Electron-neutral Joule term dominant early where its diffusivity is largest.
+- from:
+  - E8
+  - E7
+  to: C7
+  note: Cooling increases diffusivities and compression heating.
+- from:
+  - E2
+  - E5
+  to: C8
+  note: Lower density and weaker cooling allow larger temperature rise.
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: Non-equilibrium ionization-recombination may matter at ion-neutral mean-free-path scales; multi-fluid studies needed.
+- by: author
+  statement: Hall effect possibly important for fast reconnection in the upper chromosphere was not included.
+- by: author
+  statement: Only high initial plasma beta studied; low-beta effects left to future work.
+- by: author
+  statement: Ion recombination effect may also give fast reconnection; which is more important at high beta needs two-fluid simulations with radiative cooling.
+- by: extractor
+  statement: Local 2.5D current-sheet study with no stratification or connection to coronal energy budget; no comparison with observations.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

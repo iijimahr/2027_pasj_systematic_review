@@ -1,0 +1,264 @@
+blind_id: Kf4be55e7c8
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: coronal arcade (potential arcade, B0 = 100 G, 20 Mm box)
+    parameters: random footpoint driver, tau = 300 s (DC) vs 15 s (AC), mean speed 1.2 km/s, Rm ~ 1e4
+  quantitative: true
+  hedge: assert
+  statement: Long-timescale (DC-like) footpoint driving produces larger Poynting flux and greater plasma heating than short-timescale (AC-like) driving, through Ohmic dissipation in the resistive case.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  - from: alfven_wave@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: coronal arcade; footpoints and separatrix surfaces
+    parameters: resistive vs viscous runs, Re ~ 1e3, Rm ~ 1e4
+  quantitative: false
+  hedge: assert
+  statement: Ohmic heating dominates over viscous heating and occurs preferentially near magnetic footpoints and at the base of separatrices; viscous heating occurs at separatrix surfaces but is small because kinetic energy is much less than perturbed magnetic energy.
+- id: C3
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@corona
+  - from: alfven_wave@corona
+    arrow: upward_propagation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal arcade
+    parameters: both drivers; standing mode period 116 s
+  quantitative: true
+  hedge: suggest
+  statement: Footpoint driving excites propagating Alfvenic waves in both models, and even under DC driving higher-frequency Doppler signals match the natural Alfven frequency (fundamental standing mode, ~116 s).
+- id: C4
+  process:
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: fast_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: coronal arcade apex slit
+    parameters: AC driver only
+  quantitative: false
+  hedge: assert
+  statement: Fast wave signatures, propagating at the local fast speed, are observable in intensity running differences in the AC-driven model.
+- id: C5
+  process:
+  - from: convective_ke@photosphere
+    arrow: footpoint_stressing
+    to: magnetic_free_energy@corona
+  - from: convective_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: coronal arcade, LOS along invariant direction
+    parameters: Fe IX, Fe XII, Fe XVI synthetic lines
+  quantitative: false
+  hedge: assert
+  statement: AC and DC driving are best distinguished by Doppler velocity frequencies (lower for DC); intensity alone may not reveal whether a heating event is AC or DC driven, since spatial distribution of energy release is similar.
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: ohmic_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    region: coronal arcade
+    parameters: Doppler-based kinetic energy estimate
+  quantitative: true
+  hedge: assert
+  statement: Doppler velocities significantly underestimate both total and line-of-sight kinetic energy because of multi-directional driving, LOS cancellation and plasma outside the line formation temperature.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Resistive DC run reaches higher temperatures; about 5% of its plasma exceeds 6.31 MK; median temperature ranges 1-1.5 MK while mean ranges 1-10 MK.
+  uncertainty: Unrealistically high temperatures due to absent conduction and radiation.
+- id: E2
+  kind: simulation
+  statement: Synthetic intensity, running difference and Doppler maps reveal the arcade structure; AC driving gives finer spatial scales; Fe XVI sees little in AC runs.
+  uncertainty: LOS chosen along invariant axis, favourable for seeing topology.
+- id: E3
+  kind: simulation
+  statement: Time-distance Doppler plots along vertical slits show upward propagating features matching computed Alfven travel times; intensity running difference in AC run shows Alfven- and fast-speed features.
+  uncertainty: Seismic temperature estimates from wave speeds give no better constraint than line formation range.
+- id: E4
+  kind: analysis
+  statement: In the DC run, the high-frequency residual Doppler signal at one point has a period close to the 116 s fundamental Alfven mode of that field line.
+  uncertainty: Single point analysed; period estimate uses initial conditions.
+- id: E5
+  kind: analysis
+  statement: FFT of Doppler velocity along slits and in the plane of sky shows lower frequencies for DC; in AC run the peak frequency decreases with altitude (loop length); DC shows no discernible spatial frequency pattern.
+  uncertainty: Ideal Fe XII only, stated to be representative.
+- id: E6
+  kind: simulation
+  statement: Sharp Doppler velocity contrast appears across separatrix surfaces (x ~ +-5 Mm), clearer in DC runs.
+  uncertainty: Specific to arcade topology and LOS.
+- id: E7
+  kind: simulation
+  statement: Resistive runs give line widths 1-3 km/s larger than ideal and viscous runs, largest in resistive DC, confirmed as thermal by estimated thermal widths.
+  uncertainty: Thermal width sometimes exceeds total width due to overestimated temperature.
+- id: E8
+  kind: simulation
+  statement: Estimated kinetic energy from Doppler shifts underestimates both LOS and total kinetic energy, more so for Fe XVI; AC total kinetic energy is just under an order of magnitude above DC.
+  uncertainty: LOS depth and density along LOS assumed known.
+premises:
+- id: P1
+  statement: Convective photospheric motions are thought to supply the energy for coronal heating; AC vs DC depends on driving timescale relative to Alfven travel time.
+  source: external
+- id: P2
+  statement: In the underlying simulations, kinetic energy is much smaller than perturbed magnetic energy, and DC-like driving gives larger mean Poynting flux.
+  source: external
+- id: P3
+  statement: Significant energy release requires generation of small scales in magnetic and/or velocity fields.
+  source: general
+- id: P4
+  statement: Impulsively heated (nanoflare) loops contain plasma above 5 MK.
+  source: external
+- id: P5
+  statement: Footpoint motions on neighbouring field lines across separatrices, where connectivity changes, generate strong currents and Ohmic heating.
+  source: external
+assumptions:
+- id: A1
+  statement: Gravity, thermal conduction and optically thin radiation are neglected; no coupling to lower atmosphere.
+- id: A2
+  statement: Driver at coronal base is a sum of random 2-D Gaussians in space and time, representative of photospheric motions; tau 15 s and 300 s represent AC and DC.
+- id: A3
+  statement: Initial field is a 2.5-D potential arcade invariant along y, which may inhibit mode coupling and resonant absorption early on.
+- id: A4
+  statement: Line of sight is aligned with the invariant direction; resistivity zero below 1 Mm.
+- id: A5
+  statement: Optically thin emission synthesized with an atomic database for Fe IX, Fe XII, Fe XVI.
+reasoning:
+- from:
+  - P1
+  - P2
+  - A2
+  - E1
+  - E7
+  to: C1
+  note: Resistive DC runs heat more and widen lines more; larger Poynting flux under DC driving.
+- from:
+  - P2
+  - P5
+  - E1
+  - E7
+  to: C2
+  note: Kinetic energy small relative to magnetic, so viscous heating weaker than Ohmic; locations from temperature maps.
+- from:
+  - E3
+  - E4
+  to: C3
+  note: Propagating features match Alfven travel time; high-frequency DC signal matches fundamental mode period.
+- from:
+  - E3
+  to: C4
+  note: Steeper-gradient features match local fast speed in intensity running difference.
+- from:
+  - E2
+  - E5
+  - E6
+  to: C5
+  note: Frequency content of Doppler velocities differs between drivers; spatial distribution of heating does not.
+- from:
+  - E8
+  - A4
+  to: C6
+  note: Comparison of true and Doppler-estimated kinetic energy.
+predictions:
+- id: F1
+  statement: Observed Doppler velocity frequencies along coronal structures should be lower for DC-like footpoint driving and higher (decreasing with loop length) for AC-like driving.
+  discriminates:
+  - footpoint_stressing
+  - wave_excitation
+  observable: FFT of coronal Doppler velocities along slits / in plane of sky
+- id: F2
+  statement: Doppler velocity contrasts across a structure indicate separatrix surfaces where coronal connectivity changes.
+  discriminates:
+  - ohmic_dissipation
+  observable: time-distance Doppler maps across arcades
+- id: F3
+  statement: Hot (>5 MK) plasma from DC heating may be observable in hotter emission lines than Fe XVI.
+  discriminates:
+  - ohmic_dissipation
+  observable: hot EUV/X-ray emission lines
+- id: F4
+  statement: Including thermal conduction and radiation would reduce peak temperatures but is not expected to affect Doppler flow analysis much.
+  discriminates: []
+  observable: model comparison
+diagnostics:
+- id: D1
+  quantity: Doppler velocity frequency spectrum
+  result: Low frequencies dominate under DC driving; higher frequencies decreasing with altitude under AC driving; natural Alfven frequency present in both.
+  discriminates:
+  - footpoint_stressing
+  - wave_excitation
+- id: D2
+  quantity: spectral line width (FWHM) and estimated thermal width
+  result: Line widths 1-3 km/s larger in resistive runs, largest for DC, attributed to thermal increase.
+  discriminates:
+  - ohmic_dissipation
+- id: D3
+  quantity: Doppler-derived kinetic energy
+  result: Significantly underestimates both total and LOS kinetic energy.
+  discriminates: []
+- id: D4
+  quantity: propagation speed in time-distance plots (Alfven vs fast speed)
+  result: Both Alfvenic and fast wave features identifiable; seismic temperature constraint not better than line formation range.
+  discriminates:
+  - wave_excitation
+limitations:
+- by: author
+  statement: No thermal conduction, optically thin radiation, gravity or coupling to the lower atmosphere; temperatures in resistive runs unrealistically high.
+- by: author
+  statement: Initially invariant arcade and favourable LOS along invariant direction; real less-ordered arcades will be harder to analyse.
+- by: author
+  statement: Distinguishing AC and DC heating from intensity alone may not be possible.
+- by: author
+  statement: Kinetic energy estimates from Doppler data are inaccurate; magnetic energy cannot be measured easily.
+- by: extractor
+  statement: Driver applied at coronal base, not photosphere; no chromosphere/transition region; only two driver timescales and moderate Reynolds numbers.
+missing:
+- field: observational comparison
+  reason: not_stated
+overflow: []

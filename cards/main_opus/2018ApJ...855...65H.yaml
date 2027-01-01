@@ -1,0 +1,327 @@
+schema_version: '0.2'
+card_id: 2018ApJ...855...65H
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@transition_region
+  - from: slow_wave@transition_region
+    arrow: shock_dissipation
+    to: bulk_flow_ke@transition_region
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: bright transition-region features floating above sunspot umbrae (two active regions)
+    parameters: period ~2.5-2.7 min; displacement ~1 arcsec; speeds ~10 km/s
+  quantitative: true
+  hedge: possible
+  statement: Persistent, undamped oscillations of bright features above sunspot umbrae are possibly driven by upward-propagating shocks of the 3-minute sunspot oscillation, acting as a periodic force on a forced harmonic oscillator.
+  loc:
+    sec: 6, 7
+    fig: '9'
+    eq: 1-4
+    page: 9-12
+  quote_sha256: 2ab19cde077872edd89cbde8b82e3e781106c180193f0a8b16d7e6cc861eaaa9
+- id: C2
+  process:
+  - from: slow_wave@transition_region
+    arrow: shock_dissipation
+    to: bulk_flow_ke@transition_region
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: coronal loops rooted in sunspot umbrae
+    parameters: period ~3 min; apparent speed 30-80 km/s
+  quantitative: true
+  hedge: possible
+  statement: Upward-propagating quasi-periodic coronal disturbances along sunspot loops could be recurrent plasma flows heated and driven by shocks in the lower atmosphere.
+  loc:
+    sec: 6, 7
+    fig: '9'
+    eq: ''
+    page: 11-12
+  quote_sha256: bc1cda27bdfc0f3de4ddf7246f37dfe1a7ded54fd002f7c1f0b0e6eea520f241
+- id: C3
+  process:
+  - from: slow_wave@transition_region
+    arrow: shock_dissipation
+    to: thermal_energy@transition_region
+  - from: slow_wave@transition_region
+    arrow: upward_propagation
+    to: slow_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: transition-region bases of sunspot coronal loops
+    parameters: coronal intensity amplitude 10-15%, sub-sonic apparent speeds
+  quantitative: true
+  hedge: possible
+  statement: Alternatively, the coronal disturbances are responses of shocks that heat plasma at the loop bases and degenerate into slow magnetoacoustic waves; this gives a path of energy transport from chromosphere to corona.
+  loc:
+    sec: 6, 7
+    fig: '9'
+    eq: ''
+    page: 11-12
+  quote_sha256: 51ce52667f27d2f4fd3744584f3e75a071b39367d2520605cecc17c53d0ab347
+evidence:
+- id: E1
+  kind: observation
+  statement: UV slit-jaw imaging of two sunspot regions shows bright features above umbrae oscillating as a whole with ~1 arcsec displacement and no clear damping; upward motions faster (10-15 km/s) than downward (4-8 km/s in one case).
+  uncertainty: apparent (projected) speeds from time-distance slopes; two events only
+  loc:
+    sec: 3.1, 4.1
+    fig: 3, 5
+    eq: ''
+    page: 4-7
+  quote_sha256: 8e520f53e876315a277b475fcf3babc712e75dc36a281d289deab91c524a6132
+- id: E2
+  kind: observation
+  statement: Intensity fluctuations of the oscillating features are 24-37% (case 1) and 45-53% (case 2) of the background, taken as a hint of nonlinearity.
+  uncertainty: background from 5-min running mean
+  loc:
+    sec: 3.1, 4.1
+    fig: 3d, 5d
+    eq: ''
+    page: 5, 7
+  quote_sha256: 255e77ccc5deec86a1b9632e250a2af5f9fa5ceaedb8cf0fae75a380b1c04d14
+- id: E3
+  kind: analysis
+  statement: 'FFT power of both the transition-region oscillation and the coronal disturbance peaks at the same frequency in each case: 6.2 mHz (2.7 min) and 6.8 mHz (2.5 min).'
+  uncertainty: single light curves per case; no significance level stated
+  loc:
+    sec: 3.1, 3.2, 4.1, 4.2
+    fig: 3e, 4, 5e, 6
+    eq: ''
+    page: 5-8
+  quote_sha256: 79170ebfc4e76db83e144a3a1f3550169b645b5efd7a09a019702f397d273d10
+- id: E4
+  kind: observation
+  statement: Coronal EUV disturbances propagate upward along loops at ~30 km/s (case 1) and 42-80 km/s (case 2), well below the coronal sound speed (~120 km/s), with intensity amplitudes ~10-15%.
+  uncertainty: apparent speeds, projection may increase them
+  loc:
+    sec: 3.2, 4.2
+    fig: 4, 6
+    eq: ''
+    page: 5, 8
+  quote_sha256: 098071383c2dc7b38986d24c3018154c20ba844be96b91d8f0f3cb39a568ffaf
+- id: E5
+  kind: analysis
+  statement: Cross-correlation time lags between transition-region and coronal light curves change linearly along the cut (-30 to 40 s; -40 to 60 s over ~2 arcsec), indicating the two propagate independently.
+  uncertainty: lag from maximum correlation; linear fit
+  loc:
+    sec: '5'
+    fig: 7, 8
+    eq: ''
+    page: 8-9
+  quote_sha256: f18ae974adbbf5ab19d95868492119abeca928d200452eda17bf6cf9011e1081
+- id: E6
+  kind: theory
+  statement: 'Forced damped oscillator analysis: absence of harmonics requires the natural period to exceed ~2 min, implying a field strength below ~12 G in the feature for density 1.5e10 cm^-3 and length 1.5e4 km, consistent with prominence fields.'
+  uncertainty: assumes damping time >= 2 natural periods and magnetic restoring force
+  loc:
+    sec: '6'
+    fig: ''
+    eq: 1-4
+    page: 10-11
+  quote_sha256: bd97177803cf779ceaef89504307952ca1db4fbef894f2b79d15b1395be54e8b
+- id: E7
+  kind: observation
+  statement: Photospheric vector magnetograms show strong transverse field around the features, possibly providing magnetic tension to support them.
+  uncertainty: qualitative
+  loc:
+    sec: 3, 4
+    fig: '2'
+    eq: ''
+    page: 4, 6
+  quote_sha256: 90c5ff2758acabfd2ae87d47ebde9a2942b8caa65d08695be4aa9a3ce96ab19d
+premises:
+- id: P1
+  statement: 3-minute oscillations dominate the chromosphere, transition region and corona above sunspot umbrae and are upward-propagating acoustic/slow waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: 1-2
+  quote_sha256: d1990546b222090a4e8b6493115a4f19aa28434d902a2105d81e53c9357934eb
+- id: P2
+  statement: Upward 3-minute waves become nonlinear and develop into shocks in the upper chromosphere and transition region.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '2'
+  quote_sha256: 9659852be16133b98a4a30c9a3ba8dcce3f3a4c84f3719179295e4f3dbd6382b
+- id: P3
+  statement: Large intensity amplitudes indicate nonlinearity.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 20302dd20358a69f8fd3e2806edc7e7289c8121fbc5f6246ee9e09abfe5b9c66
+- id: P4
+  statement: Propagating quasi-periodic coronal disturbances in coronal holes and fan loops have been interpreted either as slow magnetoacoustic waves or as recurring upflows.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 48ed27e6d3a695bf1cd630f09d9a72c5e1f2e08585cd4eb26d839df2cbae34b8
+- id: P5
+  statement: Shocks are among the most plausible sources of spicules.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 6549054f1a299b953f314e5356a8fe3e0dae23fcd03f3e6da46b680348998bba
+- id: P6
+  statement: For a magnetic restoring force, the natural period of a supported structure is its length over the Alfven speed.
+  source: external
+  card_ref: null
+  loc:
+    sec: '6'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: 0c3723f907054c6995f4079b9bb3a576bfc8b781d282d17afb9e117c98086197
+assumptions:
+- id: A1
+  statement: The bright feature is supported by dipped magnetic arches like a prominence and behaves as a forced damped harmonic oscillator.
+  loc:
+    sec: '6'
+    fig: '9'
+    eq: '1'
+    page: 9-10
+  quote_sha256: 9266fb4e8d9b488378ed3f3ec56f4060d862b51ee4121dfa47b9b86953b92ba0
+- id: A2
+  statement: The forcing by shocks has a half-cosine form with the driver period; damping time at least twice the natural period.
+  loc:
+    sec: '6'
+    fig: ''
+    eq: '2'
+    page: '10'
+  quote_sha256: de3a4156b3276a77803b5ec42a3cf8ae030e6d4c7d6be14c2aea435512c3d28f
+- id: A3
+  statement: Shocks remain coherent over a distance comparable to the umbra size so that they drive both the feature and the coronal loops.
+  loc:
+    sec: '6'
+    fig: '9'
+    eq: ''
+    page: '11'
+  quote_sha256: 844cbd7123b921fef9120571619932281277867315603f4211cca4b192f82fcb
+- id: A4
+  statement: Motion along the loop direction is taken as upward/downward propagation.
+  loc:
+    sec: '4.1'
+    fig: '5'
+    eq: ''
+    page: '7'
+  quote_sha256: 5ba81174f50889ff652a7342d3abce9cf60ed71b725ab513164211e482e8122e
+reasoning:
+- from:
+  - P1
+  - P2
+  - P3
+  - E1
+  - E2
+  - E3
+  - E6
+  - A1
+  - A2
+  to: C1
+  note: Undamped, nonlinear oscillations at the sunspot 3-min period, with faster upward than downward motion, imply continuous forcing by upward shocks; oscillator analysis shows the period is set by the driver.
+- from:
+  - P4
+  - E3
+  - E4
+  - A3
+  to: C2
+  note: Same 3-min period in coronal loops rooted at the site links coronal disturbances to the shocks; subsonic speeds allow a flow interpretation.
+- from:
+  - P4
+  - P5
+  - E3
+  - E4
+  - E5
+  - A3
+  to: C3
+  note: Low coronal amplitudes (linear) and independent propagation suggest shocks degenerate after heating loop bases and continue as slow waves.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: oscillation period
+  result: ~2.5-2.7 min in both transition-region features and coronal disturbances
+  discriminates:
+  - shock_dissipation
+  - upward_propagation
+  loc:
+    sec: '7'
+    fig: ''
+    eq: ''
+    page: '12'
+  quote_sha256: 45b336dd4f09dd30a6519e6996bcbc3d5c828fa847fd281d83ae9638de9c4a89
+- id: D2
+  quantity: relative intensity amplitude (nonlinearity)
+  result: 24-53% in transition region vs 10-15% in corona
+  discriminates:
+  - shock_dissipation
+  loc:
+    sec: '3.2'
+    fig: 4d
+    eq: ''
+    page: '6'
+  quote_sha256: 741c4d33e04478f1513d59bacd8afbeeb4b2d753c62fa5f931a38c90523e710b
+- id: D3
+  quantity: apparent propagation speed relative to sound speed
+  result: coronal disturbances 30-80 km/s, subsonic vs ~120 km/s
+  discriminates:
+  - mass_energy_advection
+  - upward_propagation
+  loc:
+    sec: 3.2, 4.2
+    fig: 4, 6
+    eq: ''
+    page: 5, 8
+  quote_sha256: 8a11144ddcc75e30297d1ad85349310e472650d5a3a179f37562dab037cd6816
+limitations:
+- by: author
+  statement: Although the interpretation appears most plausible, other mechanisms cannot be excluded.
+- by: author
+  statement: Spectral raster data were unsuitable for high-frequency study, so only slit-jaw imaging was used; speeds are apparent and affected by projection.
+- by: extractor
+  statement: Only two events; flow versus slow-wave interpretations of coronal disturbances are not discriminated; no energy flux estimated.
+missing:
+- field: predictions
+  reason: not_stated
+- field: energy flux / heating rate
+  reason: not_stated
+overflow: []

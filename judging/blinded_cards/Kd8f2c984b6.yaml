@@ -1,0 +1,124 @@
+blind_id: Kd8f2c984b6
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- theory
+origin_type:
+- new_idea
+claims:
+- id: C1
+  process:
+  - from: sausage_wave@photosphere
+    arrow: resonant_absorption
+    to: slow_wave@photosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    region: photospheric magnetic pores / sunspots modelled as straight cylinders with inhomogeneous boundary layer
+    parameters: vAe, vsi, vse = 1/4, 1/2, 3/4 vAi; kzR = 1-5; linear transition profiles
+  quantitative: true
+  hedge: suggest
+  statement: Resonant absorption of the slow surface sausage mode in the cusp continuum under photospheric conditions is quite inefficient (damping time over period at least about 300), so other processes such as resistive damping might be more efficient for these modes.
+- id: C2
+  process:
+  - from: sausage_wave@photosphere
+    arrow: resonant_absorption
+    to: slow_wave@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    region: photospheric flux tube with boundary layer of arbitrary width
+    parameters: kzR = 1, 3, 5; l/R up to about 0.25-0.75
+  quantitative: true
+  hedge: assert
+  statement: Damping by resonant absorption first increases then decreases with layer width, unlike the thin-boundary approximation, which agrees only for thin layers and overestimates damping as the layer widens.
+evidence:
+- id: E1
+  kind: theory
+  statement: A general dispersion relation for modes in a cylinder with an inhomogeneous layer of arbitrary width was derived via Frobenius series around the cusp and Alfven resonances plus analytic continuation; in the thin-boundary limit it recovers an earlier analytic result.
+  uncertainty: Overlapping continua for nonaxisymmetric modes not solved; accuracy lost with each expansion point.
+- id: E2
+  kind: analysis
+  statement: Real part of the slow sausage quasimode frequency approaches the internal cusp frequency as l/R increases; the imaginary part is non-monotonic in l/R; method fails above critical l/R (about 0.75, 0.40, 0.25 for increasing kzR).
+  uncertainty: Near the internal cusp frequency the quasimode cannot be distinguished from the pole and slow body modes.
+- id: E3
+  kind: analysis
+  statement: Damping time-to-period ratio has a minimum of about 300 (l/R = 0.05, kzR = 5), larger than about 100-200 found for the resistive slow surface sausage eigenmode at l/R = 0.1, with a similar convex shape.
+  uncertainty: Different transition profiles from the resistive comparison.
+- id: E4
+  kind: analysis
+  statement: 'Quasimode and continuum-mode perturbation profiles: longitudinal displacement dominates at the cusp resonance, azimuthal displacement at the Alfven resonance; the jump in total pressure at the resonance stays small; ideal continuum eigenfunctions match resistive ones fairly well except radial displacement.'
+  uncertainty: Kink continuum shape depends on an undetermined ratio of two constants.
+premises:
+- id: P1
+  statement: Propagating slow surface sausage modes observed in a photospheric pore were damped over a short enough length to heat the chromosphere.
+  source: external
+- id: P2
+  statement: MHD waves in coronal loops and filament threads contribute to coronal heating; wave energy can go to the plasma via phase mixing, resonant absorption, mode coupling and shear-flow-instability turbulence.
+  source: external
+- id: P3
+  statement: Resistive numerical studies found electrical resistivity overall about an order of magnitude more efficient than cusp resonant absorption for slow surface modes in photospheric conditions, with an exception for the kink mode at low resistivity.
+  source: external
+- id: P4
+  statement: The ideal MHD force operator is self-adjoint, so a resonantly absorbed discrete mode becomes a quasimode found on a neighbouring Riemann sheet via the Laplace transform.
+  source: general
+- id: P5
+  statement: Observed photospheric pore slow sausage modes have longitudinal wavenumber kzR in 1-5.
+  source: external
+assumptions:
+- id: A1
+  statement: Linearized ideal MHD, straight cylinder, axial uniform field, no background flow.
+- id: A2
+  statement: Linear transition profiles of squared cusp and squared sound speeds in the boundary layer (profiles arbitrary in reality).
+- id: A3
+  statement: Photospheric conditions with external Alfven, internal and external sound speeds of 1/4, 1/2, 3/4 of the internal Alfven speed.
+- id: A4
+  statement: Squared Alfven and cusp speeds strictly monotonic in r within the layer.
+reasoning:
+- from:
+  - E1
+  - E2
+  - E3
+  - P3
+  - P5
+  - A1
+  - A2
+  - A3
+  to: C1
+  note: Computed ideal damping is weaker than resistive damping for comparable parameters, confirming the earlier resistive conclusion.
+- from:
+  - E1
+  - E2
+  - E3
+  - A2
+  to: C2
+  note: Full dispersion relation compared with thin-boundary approximation across layer widths.
+predictions:
+- id: F1
+  statement: For photospheric slow surface sausage modes, cusp resonant absorption alone gives damping times of hundreds of periods; faster observed damping would require other mechanisms such as resistivity.
+  discriminates:
+  - resonant_absorption
+  - ohmic_dissipation
+  observable: damping length/time of slow sausage modes in pores
+diagnostics: []
+limitations:
+- by: author
+  statement: Nonaxisymmetric (kink, fluting) quasimodes with overlapping continua not resolved; physical relevance of multiple zeros unclear.
+- by: author
+  statement: Transition profiles are arbitrary; non-monotonic damping may depend on profile.
+- by: author
+  statement: Method cannot compute the quasimode above a critical layer width near the internal cusp frequency.
+- by: author
+  statement: Ratio of arbitrary constants in kink continuum modes undetermined.
+- by: extractor
+  statement: No heating rate or energy flux is computed; relevance to atmospheric heating is only via damping efficiency.
+missing:
+- field: diagnostics
+  reason: not_stated
+- field: observation
+  reason: not_stated
+overflow: []

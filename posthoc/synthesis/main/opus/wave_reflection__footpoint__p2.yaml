@@ -1,0 +1,92 @@
+arrow: wave_reflection
+band: footpoint
+part: "2/2"
+sub_questions:
+  - id: Q1
+    question: "existence: are waves reflected in the photosphere-chromosphere-transition region (at the transition region, cut-off layers, beta = 1 layers), in at least some structures?"
+  - id: Q2
+    question: "sufficiency / energetic role: does reflection substantially limit or redistribute the wave energy that reaches the corona (filtering, trapping, leakage), enough to matter for heating?"
+  - id: Q3
+    question: "variant: does reflection of Alfven waves at the transition region and above supply the counter-propagating waves that drive turbulent heating?"
+  - id: Q4
+    question: "variant: are internal gravity (and acoustic) waves reflected or suppressed by strong, vertical photospheric magnetic fields?"
+disagreements:
+  - claims: ["Ka32b7b1937:C3", "K84d08485f0:C1"]
+    relation: different_context
+    note: "~95% transmission of torsional Alfven waves in one simulation versus strong reflection only of low-frequency (<~1e-3 Hz) Alfven waves; the high-pass filter result itself gives substantial transmission at higher frequencies, so both can hold."
+  - claims: ["Kf841c34c5d:C2", "Ka32b7b1937:C3"]
+    relation: different_variant
+    note: "Near-total reflection of converted fast waves at the transition region versus mostly transmitted torsional Alfven waves; different wave modes."
+  - claims: ["K72a3ed7a3e:C2", "Kea681fa5f7:C2"]
+    relation: different_context
+    note: "Substantial downward leakage of coronal loop energy through the transition region versus strong transition-region reflection recycling inward waves in an open flux tube; different structures and frequency regimes, and both imply partial reflection/partial transmission (same line L2)."
+  - claims: ["Kcec40ff371:C6", "Kcec40ff371:C2"]
+    relation: different_context
+    note: "No magnetic signature in spatially averaged phase diagrams versus clear suppression/reflection in localized strong vertical-field pixels; averaging over weak-field area plausibly dilutes it."
+  - claims: ["Kcfd3826958:C5", "Kcfd3826958:C2"]
+    relation: existence_vs_sufficiency
+    note: "The refute claim is against a heating role of gravity waves, and it rests on reflection being present; it supports existence of reflection and argues that, as a consequence, gravity waves deliver little energy upward."
+conclusions:
+  - sub_question: Q1
+    verdict: supported
+    context_split: ""
+    evidence_certainty: moderate
+    certainty_reasons: "Rated up for several independent lines with different methods that agree: 1D simulation matched by an analytic transmission model (L2), 2.5D/3D MHD simulations (L8, L18), radiative MHD plus multi-dataset observations (L16), and umbral spectropolarimetric phase relations (L12). Rated down because most quantitative evidence is from models, observational identification of the reflected component is indirect (phase relations, filling-factor fluxes), and alternatives to reflection are not always excluded."
+    decisive_claims:
+      - {claim: "K84d08485f0:C1", why: "Simulated transmission coefficients across the transition region (0.75 down to 0.027 from 2e-2 to 1e-4 Hz) are reproduced by an independent analytic model and are amplitude-independent, directly quantifying partial reflection."}
+      - {claim: "Kcec40ff371:C2", why: "Observed phase suppression and downward-energy phase differences in strong vertical fields across multiple datasets, reproduced by a 3D radiative MHD simulation; observation and model agree (tested)."}
+      - {claim: "Kf5e4aa6658:C3", why: "A downward-reflected component near the transition region is seen directly in the simulated spatial profiles, independent line from L2."}
+      - {claim: "Kb8c436cd64:C1", why: "Three-quantity phase relations in an umbra indicate standing slow waves, an observational signature consistent with reflection below the acoustic cut-off, though the attribution to cut-off reflection is not tested by height diagnostics."}
+    outweighed_claims:
+      - {claim: "Ka32b7b1937:C3", why: "Reports only ~5% amplitude reflection, but this still means reflection exists; the two-point amplitude estimate is rough and applies to one driver frequency."}
+    would_change_if: "Direction-resolved (up/down decomposed) observations of chromospheric waves that show no downward component where models predict strong reflection, or simulations with realistic transition-region structure showing negligible reflection at low frequencies."
+    self_confidence: high
+    self_confidence_reason: "The claims consistently show partial reflection with no counter-claim on existence."
+  - sub_question: Q2
+    verdict: depends_on_context
+    context_split: "Strong limiting effect for low-frequency (minutes to hours) Alfven waves, for fast waves converted below the transition region, and for gravity waves in strong vertical fields; weak effect for higher-frequency or torsional Alfven waves (transmission ~0.75-0.95). In closed loops, downward leakage through the transition region substantially reduces coronal dissipation in models."
+    evidence_certainty: low
+    certainty_reasons: "Rated down because the energetic consequences come from models with prescribed atmospheres and drivers (untested), the observational flux estimates (Keccec0771a:C3) rest on weakly constrained filling factors and phase speeds, and the energy budgets beyond the domain (e.g. heating role of gravity waves) are extrapolations. Partly rated up because the frequency dependence is reproduced analytically and numerically."
+    decisive_claims:
+      - {claim: "K84d08485f0:C1", why: "Quantifies a strong frequency dependence of transmission, which directly sets which part of the driven spectrum reaches the corona."}
+      - {claim: "K72a3ed7a3e:C2", why: "A 27-run sweep comparing open and line-tied boundaries shows coronal dissipation is reduced by factors ~10 or more when transition-region leakage is allowed, an energetically significant effect in loop models."}
+      - {claim: "Kf841c34c5d:C2", why: "Decomposed fluxes show converted fast waves trapped below the transition region, so that energy channel does not reach the corona."}
+      - {claim: "Ka32b7b1937:C3", why: "Shows that for torsional Alfven waves the transition region is nearly transparent, delimiting the context where reflection is energetically minor."}
+    outweighed_claims:
+      - {claim: "Keccec0771a:C3", why: "Net downward flux at internetwork bright points is suggestive but rests on an adopted flux model with serious method and imprecision concerns, and does not identify the downward waves as reflected."}
+      - {claim: "Ke498bf909d:C2", why: "Elevated cut-offs around magnetic regions are measured, but the implied reduction in energy leakage is qualitative and model-dependent."}
+      - {claim: "Kd9f454f213:C6", why: "A possibility statement without calculation."}
+    would_change_if: "Observationally measured transmission/reflection coefficients for Alfvenic waves versus frequency across the transition region, or full-loop simulations with realistic chromospheres that quantify leakage versus dissipation."
+    self_confidence: medium
+    self_confidence_reason: "The claims address different modes and structures, so I chose depends_on_context, but the split is drawn mainly from model results."
+  - sub_question: Q3
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Rated down for reliance on two lines (L2 shell/reduced-MHD models and L9 global turbulence models), for tuned amplitudes and turbulence prescriptions, and because comparisons with data are partial (velocity profiles, EUV emission, bimodal wind). The mechanism is internally consistent across different model setups within those lines."
+    decisive_claims:
+      - {claim: "K7876871917:C3", why: "Shell-model runs over several geometries show reflection-generated counter-propagating waves cascade and give heating near 1e5 erg/cm2/s in coronal holes, though with a chosen amplitude."}
+      - {claim: "Kea681fa5f7:C1", why: "Correlation versus nonlinear times show the reflected component is in strong turbulence, directly linking reflection to the cascade within the model."}
+      - {claim: "Kfa7a4e8222:C1", why: "Independent line (L9): a 3D global model using reflection-driven turbulence produces bimodal fast and slow wind, though the turbulence is prescribed and tuned."}
+    outweighed_claims:
+      - {claim: "Ka2dfff92c8:C1", why: "Supports the picture, but heating location follows from the chosen turbulence term and the observational check suggests a different distribution near the transition region, so it adds little weight."}
+      - {claim: "Kb2d9e04118:C1", why: "A modelling premise with adjustable parameters and only qualitative EUV comparison; it does not test reflection independently."}
+    would_change_if: "Remote or in situ measurements of the inward (sunward) Alfven wave fraction near the Sun that are much lower than the reflection rates these models require."
+    self_confidence: medium
+    self_confidence_reason: "The claims agree, but nearly all of them are model premises and the reflection in them is mostly coronal rather than footpoint."
+  - sub_question: Q4
+    verdict: supported
+    context_split: ""
+    evidence_certainty: low
+    certainty_reasons: "Rated up because observations (phase maps in several datasets) and radiative MHD simulations agree on suppression/downward energy in strong vertical fields. Rated down because all gravity-wave claims come from one line (L16), the threshold field strength differs between simulations (~60 G) and data (>200 G), averaged diagrams show no magnetic signature, and the identity of the returning mode (reflection versus conversion) is uncertain."
+    decisive_claims:
+      - {claim: "Kcec40ff371:C2", why: "Observed spatial correlation of positive phases and suppression with strong vertical fields, reproduced by simulation; the only tested claim."}
+      - {claim: "Kcfd3826958:C2", why: "Phase reversal and downward mechanical flux above 0.4-0.5 Mm in the vertical-field run, two diagnostics agreeing, with field-free and horizontal-field controls."}
+      - {claim: "Ka9d476ed55:C3", why: "Field-strength scan (10-100 G) shows the reversal sets in with stronger fields near the beta = 1 layer, a dose-response pattern within the model."}
+    outweighed_claims:
+      - {claim: "Kcec40ff371:C6", why: "Absence of the signature in averaged diagrams is plausibly due to dilution by weak-field areas and does not contradict localized results."}
+      - {claim: "Ke498bf909d:C3", why: "Reflection of converted fast waves near active regions is consistent but rests on a tuned downward-wave fit; it supports the general picture only qualitatively."}
+    would_change_if: "An independent group's observations or simulations that find upward gravity-wave flux persisting in strong vertical-field regions, or a direction-resolved analysis showing the downward signal is converted rather than reflected gravity waves."
+    self_confidence: medium
+    self_confidence_reason: "The content is consistent but comes from one research line, which limits how much I trust its generality."
+overall_note: "Within this part, partial reflection in the lower atmosphere is well established in models and supported indirectly by observations; its energetic importance depends strongly on wave mode, frequency and magnetic geometry, and no claim pair shows a genuine same-context conflict."

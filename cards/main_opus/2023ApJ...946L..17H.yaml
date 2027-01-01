@@ -1,0 +1,341 @@
+schema_version: '0.2'
+card_id: 2023ApJ...946L..17H
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: kink_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: coronal holes and adjacent quiet Sun; PSP near perihelion
+    parameters: expected PSP encounter rate 0.12-0.73 per day vs SMFR ~1.3 per day
+  quantitative: true
+  hedge: suggest
+  statement: Small-scale ejections (standard and blowout jets) in coronal holes occur at a rate comparable to small-scale magnetic flux ropes detected in situ, so they are possible candidate sources of these solar wind transients.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: '8'
+    page: '8'
+  quote_sha256: 07ad44a60fc88635d752c026d83be1cf56402392b34626bb7d36acb0bc5a93d3
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: kink_wave@corona
+  - from: kink_wave@corona
+    arrow: upward_propagation
+    to: kink_wave@solar_wind
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: coronal holes; PSP encounters
+    parameters: SBs several hundred per day; SB patches several to 10 per day
+  quantitative: true
+  hedge: assert
+  statement: The identified coronal-hole ejections are far too infrequent to be the only source of switchbacks or switchback patches.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: '8'
+    page: 7-8
+  quote_sha256: 73c655230f95d48e29c1501ee959f8ccd3b5a3e1f920cbfb45251b3b007256c9
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: interchange_reconnection
+    to: kink_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - '4'
+    region: supergranule network lanes in coronal holes
+    parameters: SB patch period 13-18 h (1.3-1.8 per day)
+  quantitative: true
+  hedge: possible
+  statement: Ejections driven by interchange reconnection between network-rooted open field and coronal loops could deliver released energy to build switchback patches; their rate is comparable to the large-patch period.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 1491bf0a98b506342cac80ef89893824892ffd81e4a87f1eb787d91f1333cb84
+- id: C4
+  process:
+  - from: magnetic_free_energy@transition_region
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@transition_region
+  - from: bulk_flow_ke@transition_region
+    arrow: mass_energy_advection
+    to: kink_wave@solar_wind
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    - '4'
+    region: network lane edges, plume bases, coronal-hole boundaries
+    parameters: jetlet rate ~1.8e-9 km^-2 hr^-1, ~50x ejection rate
+  quantitative: true
+  hedge: suggest
+  statement: Smaller, shorter-lived jetlets missed by this study occur tens of times more often and might fill the gap to account for switchback patches.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: 7-8
+  quote_sha256: eed4a5440bcf88b72a9262712a574b12795dd01207d96b070aa5a5fd710aa2ff
+- id: C5
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: solar_wind_bulk_ke@solar_wind
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - 3a
+    - '4'
+    region: coronal holes
+    parameters: wind energy flux >1e5 erg cm^-2 s^-1
+  quantitative: true
+  hedge: assert
+  statement: Given the occurrence rate, coronal-hole ejections would need an average energy of 1e29-1e30 erg each to power the solar wind.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: cb3d8f7a8308285f00d1f5dc3ae98cd02e56fbf71800f24f3d9888d19b685f46
+evidence:
+- id: E1
+  kind: observation
+  statement: '27,832 ejections identified in coronal holes over 24 days during three PSP encounters: 8628 standard jets and 19,204 blowout jets; occurrence rate 3.7e-11 km^-2 hr^-1, about 4 times a previous estimate.'
+  uncertainty: 'Lower limit: low-visibility events excluded; visual validation; projection effects on polar vs equatorial distribution.'
+  loc:
+    sec: 3.1, 3.3
+    fig: '3'
+    eq: '3'
+    page: 5-6
+  quote_sha256: 3f96150113a778d715f1c3a3603db0476ee03c900a0d66fe5435be4bd3f6876b
+- id: E2
+  kind: observation
+  statement: Lifetimes range minutes to >1 h; blowout jets typically 15-20 min (double earlier values), standard jets 5-10 min.
+  uncertainty: Effective cadence 48 s; lifetime defined by EUV 193 visibility.
+  loc:
+    sec: '3.1'
+    fig: '4'
+    eq: ''
+    page: '5'
+  quote_sha256: 2bab76375a8fcb47f7ff31fbe3d53013a2c94ccccadf5b11a704dddb92395698
+- id: E3
+  kind: observation
+  statement: Base sizes peak near 5 arcsec (3.5 Mm), about twice granulation size; blowout bases extend to ~25 Mm (supergranule scale), standard bases mostly below ~8 Mm.
+  uncertainty: Blowout base measured as maximum spire width due to unclear bases.
+  loc:
+    sec: '3.2'
+    fig: '5'
+    eq: ''
+    page: '6'
+  quote_sha256: 89a93b3bc2872ac8e07a90de9e6422980f96097ebd7460fdff4b2783e98a189a
+- id: E4
+  kind: analysis
+  statement: 'Expected PSP encounter frequency with ejections computed from effective cross-section including footpoint motion and ejection passage time (~53 min): 0.12 per day (corotation) to 0.73 per day (perihelion).'
+  uncertainty: Assumes coronal-hole open flux fills heliosphere, Alfvenic twist-wave packet propagation, mean width 5e3 km, lifetime 20 min.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: 4-8
+    page: '7'
+  quote_sha256: 69b07a8314b37bc082d8e12293b19e871199d262f01744fd650887ad26007082
+- id: E5
+  kind: analysis
+  statement: 'Comparison with in-situ rates: SMFR ~1.3 per day (E1-E4); switchbacks dozens per hour; realistic SB patch rate ~10 per day.'
+  uncertainty: In-situ rates taken from other studies; SMFR definitions differ.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '8'
+  quote_sha256: a0cf624855c495d095d2b0c0a7de80d975f1e76413827708817207434364ed65
+premises:
+- id: P1
+  statement: Switchback patches are related to supergranulation scale at the connected footpoints, suggesting solar-atmosphere sources.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 9fca4c2d6bbe7cbb7d2bb30898c88ecf30c57984671ae582a59a122be7f4d383
+- id: P2
+  statement: Switchback origin models are remote (interchange reconnection forming folds or flux ropes, footpoint motion with KH shear) or local in-situ generation.
+  source: external
+  card_ref: null
+  loc:
+    sec: '1'
+    fig: ''
+    eq: ''
+    page: '1'
+  quote_sha256: 26ce51ab0b6a393b941ab0933bf9eed45bd8db50f729ce44bde4ee42b19c7c5c
+- id: P3
+  statement: Both standard and blowout jets may result from reconnection induced by erupting minifilaments and may launch Alfvenic pulses into the heliosphere.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.1'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: 2c2c3d967934152b251f361b528861543f49a006487593adaa9eb60f903d54b4
+- id: P4
+  statement: Solar wind energy flux is over 1e5 erg cm^-2 s^-1.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: cfadc803e0547d4a07a8c9f741081920d6a610de60609cb4da5d4e3d57005c7e
+- id: P5
+  statement: Jetlets have base width ~4000 km, lifetime ~3 min, and occur at ~1.8e-9 km^-2 hr^-1 in one high-resolution field.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '7'
+  quote_sha256: 761058bd0cfb0338e49bab10484bfb395b4c2f9436e9f2d4b6b7d946a6facbb9
+- id: P6
+  statement: Ejection propagation in the outer corona is treated as an Alfvenic twist-wave packet at ~1000 km/s.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: '5'
+    page: '7'
+  quote_sha256: e5d71cf93c641fdc3664b274291f9f29f2d986bf8391b79d73c781ee0560f240
+assumptions:
+- id: A1
+  statement: Open flux from coronal holes (~15% of surface) expands to fill the heliosphere, so PSP's path maps to coronal holes.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: '4'
+    page: '7'
+  quote_sha256: e50e4db79f72a1fe8afb6ab700236a95969b5f32d19894b3dfb7666159b79f8b
+- id: A2
+  statement: An ejection is detected only if within one base width of PSP's mapped track.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: '4'
+    page: '7'
+  quote_sha256: 6fd2291daf16a150e3c124682b249b1f2fdf4865c471794b36d3de110bb63c82
+- id: A3
+  statement: EUV brightenings without visible ejection cannot reach the heliosphere and are excluded.
+  loc:
+    sec: '2.2'
+    fig: ''
+    eq: ''
+    page: '4'
+  quote_sha256: ebdf85305cfca16118e4932ddce2588997659deda1e0c49ce750fe6e858918bf
+- id: A4
+  statement: Ejection passage time set by Alfven speed relative to wind plus spike speed (vsw ~280, vspike ~100 km/s).
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: '5'
+    page: '7'
+  quote_sha256: 75788cc35561d72b02d3fc77dafd5dca9019a44b9d087f07573bb5e05f371b9d
+reasoning:
+- from:
+  - E1
+  - E4
+  - E5
+  - A1
+  - A2
+  - A4
+  to: C1
+  note: Expected encounter rate 0.12-0.73/day comparable to SMFR ~1.3/day; occurrence is a lower limit.
+- from:
+  - E4
+  - E5
+  to: C2
+  note: Encounter rate orders of magnitude below switchback rate and below realistic patch rate ~10/day.
+- from:
+  - E4
+  - P1
+  - P2
+  to: C3
+  note: Rate comparable to 13-18 h patch period; interchange-driven ejections at network lanes could build patches.
+- from:
+  - P5
+  - E5
+  to: C4
+  note: Jetlet rate ~50 times higher, closing the gap; based on limited database.
+- from:
+  - E1
+  - P4
+  to: C5
+  note: 'Energy budget: wind energy flux divided by ejection rate.'
+predictions:
+- id: F1
+  statement: If jetlets supply switchback patches, higher-resolution and higher-cadence imaging should find occurrence rates tens of times higher than EUV ejections, matching patch rates.
+  discriminates:
+  - magnetic_reconnection
+  - interchange_reconnection
+  observable: jetlet occurrence rate in coronal holes vs SB patch rate
+diagnostics:
+- id: D1
+  quantity: occurrence rate of in-situ switchbacks, SB patches and SMFRs vs predicted ejection encounter rate
+  result: ejections ~0.12-0.73/day match SMFR (~1.3/day) but not SBs (hundreds/day) or patches (~10/day)
+  discriminates:
+  - eruption
+  - interchange_reconnection
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: '8'
+    page: '8'
+  quote_sha256: c2c13fd8489c851a5f1a53e4d99e6660dc136f599c046d88310df9c62fdc43a8
+limitations:
+- by: author
+  statement: Occurrence rate is a lower limit; low-visibility events and ejections with weak hot components are missed in 193 A images.
+- by: author
+  statement: Jetlets with lifetimes below 2.5 min or base width below 1.5 arcsec may not be detected.
+- by: author
+  statement: Polar vs equatorial distribution of jet types may be partly projection effect.
+- by: author
+  statement: Jetlet rate from a limited database may not be global.
+- by: extractor
+  statement: No direct linkage (connectivity tracing or timing) between specific ejections and in-situ events; argument rests on rate comparison only.
+- by: extractor
+  statement: Energy requirement 1e29-1e30 erg per ejection stated without comparison to measured ejection energies.
+missing: []
+overflow: []

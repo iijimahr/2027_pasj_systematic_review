@@ -1,0 +1,191 @@
+blind_id: K8285fc73fa
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: sausage_wave@photosphere
+  - from: sausage_wave@photosphere
+    arrow: upward_propagation
+    to: sausage_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: magnetic flux tube above a magnetic bright point in an intergranular lane
+    parameters: logarithmic spiral driver, Gaussian widths 0.15-0.35 Mm, period 90 s, equal total input energy; domain 0-1.6 Mm
+  quantitative: true
+  hedge: assert
+  statement: A photospheric vortex-type (spiral) velocity driver easily excites the fast sausage wave, which carries the majority of the transported wave energy flux in the lower atmosphere.
+- id: C2
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: magnetic flux tube above a magnetic bright point
+    parameters: spiral driver widths 0.15-0.35 Mm
+  quantitative: true
+  hedge: assert
+  statement: For this vortex-type driver, the Alfven (azimuthal) component does not carry a significant share of the wave energy flux (about 35% for the narrowest driver, under 10% for the widest).
+- id: C3
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: sausage_wave@photosphere
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: alfven_wave@photosphere
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: magnetic flux tube
+    parameters: driver width 0.15 to 0.35 Mm (1.67-3.89 flux-tube FWHM)
+  quantitative: true
+  hedge: assert
+  statement: The parallel (fast) flux fraction rises smoothly with driver width from about 55-65% to nearly 90%, while perpendicular and azimuthal fractions decrease at similar rates.
+- id: C4
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: kink_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: near the flux tube axis, lower half of the domain
+    parameters: plasma beta > 1 almost everywhere
+  quantitative: false
+  hedge: assert
+  statement: The driver also excites a slow kink wave confined near the flux tube axis in the lower domain, while the fast sausage wave dominates near the top.
+- id: C5
+  process:
+  - from: vortex_flow_ke@photosphere
+    arrow: wave_excitation
+    to: sausage_wave@chromosphere
+  - from: sausage_wave@chromosphere
+    arrow: upward_propagation
+    to: sausage_wave@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet Sun
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Photospheric spiral swirls provide a mechanism to excite fast sausage waves, which (per prior observation) may carry enough energy for chromospheric and low-coronal heating.
+evidence:
+- id: E1
+  kind: simulation
+  statement: Flux-surface displacement analysis shows kink-type (antisymmetric) displacement near the bottom and sausage-type (in-phase) displacement near the top of the domain, with both at mid heights (kink within ~230 km of the axis).
+  uncertainty: Torsional motions not analysed by this method due to technical limitations.
+- id: E2
+  kind: simulation
+  statement: 'Velocity magnitude shows two wavefronts: one near-isotropic reaching the domain top (fast), one confined along the tube axis travelling more slowly (slow).'
+  uncertainty: Qualitative identification from one snapshot.
+- id: E3
+  kind: simulation
+  statement: Along a field line at r=0.469, the narrowest driver gives azimuthal velocity ~30 m/s vs ~16 m/s parallel and perpendicular; the widest gives azimuthal ~16 m/s, parallel ~60 m/s, perpendicular ~30 m/s.
+  uncertainty: Single field line; approximate amplitudes read from time-distance diagrams.
+- id: E4
+  kind: simulation
+  statement: 'Time-averaged square wave-flux fractions over three flux surfaces: parallel ~50-90%, perpendicular ~20-10%, azimuthal ~35-10%; parallel reaches ~90% near the axis for the widest driver vs ~65% on the outermost surface.'
+  uncertainty: Fractions of squared flux components; averaged over 270 s run.
+premises:
+- id: P1
+  statement: Photospheric vortex flows are observed in intergranular lanes with sizes up to about 0.5 Mm and are formed by turbulent convection.
+  source: external
+- id: P2
+  statement: Previous 3D simulations of torsional drivers found fast, slow and Alfven waves, with the azimuthal component contributing most to the flux.
+  source: external
+- id: P3
+  statement: Fast sausage waves are ubiquitous in the quiet Sun and may carry enough energy for chromospheric and low-coronal heating.
+  source: external
+- id: P4
+  statement: Driver period has only a minor effect on such results (Alfven contribution varies by less than 20%).
+  source: external
+- id: P5
+  statement: MHD wave energy flux is computed from pressure perturbation and magnetic perturbation terms.
+  source: general
+assumptions:
+- id: A1
+  statement: Velocity components parallel, perpendicular to the flux surface and azimuthal correspond broadly to fast, slow and Alfven modes respectively (with plasma beta > 1 almost everywhere).
+- id: A2
+  statement: Background is a magnetohydrostatic self-similar flux tube (~90 km FWHM, 143.6 mT footpoint) in a semi-empirical quiet-Sun atmosphere without a transition region.
+- id: A3
+  statement: All drivers inject the same total kinetic energy; amplitude adjusted with width; period 90 s and spiral expansion parameter chosen largely arbitrarily.
+- id: A4
+  statement: Run of 270 s (three periods) matches vortex lifetimes, so the flux tube remains stable.
+reasoning:
+- from:
+  - E1
+  - E2
+  - A1
+  to: C4
+  note: Displacement symmetry plus wavefront speed/isotropy identify sausage as fast and kink as slow.
+- from:
+  - E1
+  - E2
+  - E4
+  - A1
+  - A3
+  to: C1
+  note: Parallel (fast) component dominates flux and fast mode is identified as sausage.
+- from:
+  - E3
+  - E4
+  - A1
+  - P2
+  to: C2
+  note: Azimuthal (Alfven) flux fraction small, especially for wider drivers, contrasting with prior results.
+- from:
+  - E3
+  - E4
+  - A3
+  to: C3
+  note: Comparison across five driver widths with equal energy input.
+- from:
+  - C1
+  - P3
+  to: C5
+  note: Combines simulated excitation with prior observational energy estimate.
+predictions: []
+diagnostics: []
+limitations:
+- by: author
+  statement: No transition region; reflection there would affect energy transmitted into the corona.
+- by: author
+  statement: Rapidly expanding flux tube; more gradual expansion would change plasma beta and wave speeds and may change energy transfer.
+- by: author
+  statement: Torsional motions could not be identified with the flux-surface displacement method due to technical limitations.
+- by: extractor
+  statement: Domain only reaches 1.6 Mm; no dissipation or heating computed; mode identification by velocity component is approximate in beta > 1 plasma.
+- by: extractor
+  statement: Short runs (270 s) and a single driver shape/period.
+missing:
+- field: predictions
+  reason: not_stated
+- field: diagnostics
+  reason: not_stated
+overflow: []

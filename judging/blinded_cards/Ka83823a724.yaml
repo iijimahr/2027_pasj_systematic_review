@@ -1,0 +1,229 @@
+blind_id: Ka83823a724
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: magnetic flux tubes (network), filling factors 0.1%-0.001%
+    parameters: initial LTW flux 2.8e8 erg/cm^2/s, B0 = 1700 G, monochromatic waves, time-dependent ionization
+  quantitative: true
+  hedge: suggest
+  statement: Longitudinal tube waves steepen into shocks and heat flux-tube chromospheres; with monochromatic waves time-averaged temperatures rise quasi-steadily with height and exceed those of the acoustically heated external atmosphere.
+- id: C2
+  process:
+  - from: slow_wave@chromosphere
+    arrow: upward_propagation
+    to: slow_wave@corona
+  - from: slow_wave@corona
+    arrow: shock_dissipation
+    to: thermal_energy@corona
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: solar transition region and corona
+    parameters: LTW energy flux at 2000 km of order 1e2-1e4 erg/cm^2/s
+  quantitative: true
+  hedge: assert
+  statement: Longitudinal flux tube waves are […].
+- id: C3
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: middle and high chromosphere in flux tubes
+    parameters: time-dependent vs instantaneous hydrogen ionization
+  quantitative: true
+  hedge: assert
+  statement: Time-dependent ionization effects are significant in all models, most pronounced behind strong shocks and in low-density middle/high chromosphere, raising post-shock temperatures but lowering mean temperatures and ionization degrees.
+- id: C4
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: flux tubes of different spreading
+    parameters: f = 0.1%, 0.01%, 0.001%
+  quantitative: true
+  hedge: assert
+  statement: Tube spreading dilutes the wave energy flux, lowering shock strengths and raising the height of shock formation and chromospheric temperature rise; dilution is smaller than geometric because narrow tubes lose more energy behind strong shocks.
+- id: C5
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: bulk_flow_ke@chromosphere
+  - from: thermal_energy@chromosphere
+    arrow: radiative_cooling
+    to: radiation@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: narrow flux tubes (f = 0.1%)
+    parameters: LTW frequency spectra with time-dependent ionization
+  quantitative: true
+  hedge: assert
+  statement: With frequency spectra, shock merging builds very strong shocks, causing amplified post-shock radiative losses, episodic subsonic outflows and quasi-adiabatic expansion cooling, so mean temperatures show essentially no rise with height, deemed unrealistic.
+- id: C6
+  process:
+  - from: convective_ke@subsurface
+    arrow: wave_excitation
+    to: slow_wave@photosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    region: top of convection zone / flux tubes
+    parameters: mixing length 1.8 scale heights
+  quantitative: true
+  hedge: assert
+  statement: Convective turbulence generates longitudinal tube wave energy flux 2 to 3.5 times larger than the acoustic flux, owing to enhanced turbulent velocity in the magnetic case.
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Generated wave energy fluxes for mixing length 1.8: acoustic 1.09e8 and LTW 2.80e8 erg/cm^2/s, with spectra peaking near 60 s period.'
+  uncertainty: Opacity choice reduces initial fluxes by about 30% relative to older tables; depends on mixing length (1.5-2.0)
+- id: E2
+  kind: simulation
+  statement: LTW energy flux at 2000 km height ranges from 2.67e2 to 4.34e4 erg/cm^2/s across models (monochromatic/spectral, with/without time-dependent ionization, f = 0.1% and 0.001%); spectral TDI values 5.10e3 and 1.93e3.
+  uncertainty: 1D models; single runs per configuration
+- id: E3
+  kind: simulation
+  statement: At […].5e-3, 2.9e-4, 1.9e-5 (monochromatic) and 1.8e-3, 3.9e-4, 9.2e-5 (spectral TDI) for f = 0.1%, 0.01%, 0.001%.
+  uncertainty: not stated
+- id: E4
+  kind: simulation
+  statement: 'Shock strengths: narrow tube main shock Ms = 6.62 vs 1.02 in widest tube at 1400 s; post-shock temperature spike reaches 16,170 K with time-dependent ionization; above 1200 km monochromatic Ms 1.85-2.77 (f=0.1%) vs 1.60 (f=0.001%).'
+  uncertainty: snapshots at selected times
+- id: E5
+  kind: simulation
+  statement: Shock formation heights 400, 550, 850 km for f = 0.1%, 0.01%, 0.001% and 600 km for acoustic; time-averaged temperatures similar below 800 km; difference in upper tubes a factor 3-26 rather than the geometric 100.
+  uncertainty: time averages over 20-50 wave periods
+- id: E6
+  kind: simulation
+  statement: Time-averaged hydrogen ionization stays below 40% with time-dependent ionization but 70-90% above 2000 km without it; magnesium mostly singly ionized; calcium ionization depends on tube spreading.
+  uncertainty: 3-level hydrogen atom
+- id: E7
+  kind: simulation
+  statement: At low chromospheric heights, heating and dissipation rates are almost independent of magnetic filling factor.
+  uncertainty: not stated
+premises:
+- id: P1
+  statement: Updated convection simulations give a mixing length of 1.8 pressure scale heights near the top of the convection zone, superseding 1.5 or 2.0.
+  source: external
+- id: P2
+  statement: Magnetic flux tubes carry longitudinal tube waves that produce considerable temperature increases with height in the chromosphere.
+  source: external
+- id: P3
+  statement: 'Earlier adiabatic studies found tube shape critical: wide tubes show little heating, constant cross-section tubes very large heating.'
+  source: external
+- id: P4
+  statement: Longitudinal tube waves can provide quasi-steady heating sufficient to explain bright network grains in Ca II H and K.
+  source: external
+- id: P5
+  statement: In 1D acoustic models with spectra, strong shocks cause quasi-adiabatic cooling to unrealistically low temperatures, absent in 3D non-magnetic models where a quasi-steady temperature rise is obtained.
+  source: external
+- id: P6
+  statement: Coronal energy requirements (from prior estimates) exceed what longitudinal tube waves supply.
+  source: external
+- id: P7
+  statement: Ambipolar diffusion may enhance chromospheric current dissipation by orders of magnitude, offering an alternative or supplementary chromospheric heating.
+  source: external
+assumptions:
+- id: A1
+  statement: 1D vertical wine-glass flux tubes with base radius 55 km, base field 1700 G, thin-tube horizontal pressure balance with external pressure fixed in time.
+- id: A2
+  statement: Wave energy injected by a piston at the bottom with transmitting top boundary; monochromatic waves of 60 s period or LTW frequency spectra.
+- id: A3
+  statement: Hydrogen treated as a 3-level atom; Ca II and Mg II emission losses computed in detail and scaled to total chromospheric losses.
+- id: A4
+  statement: Filling factors 0.1%, 0.01%, 0.001% represent environments of different magnetic flux density.
+reasoning:
+- from:
+  - P2
+  - P4
+  - A1
+  - A2
+  - E5
+  to: C1
+  note: Comparison of time-averaged temperatures of tube and acoustic models.
+- from:
+  - E2
+  - P6
+  to: C2
+  note: Wave flux remaining at 2000 km is small compared with coronal requirements.
+- from:
+  - A3
+  - E4
+  - E6
+  to: C3
+  note: Comparison of TDI and nTDI runs.
+- from:
+  - P3
+  - A4
+  - E3
+  - E4
+  - E5
+  to: C4
+  note: Comparison across filling factors.
+- from:
+  - P5
+  - E4
+  - E5
+  to: C5
+  note: Spectral runs show shock merging and expansion cooling, matching earlier 1D acoustic results.
+- from:
+  - P1
+  - E1
+  to: C6
+  note: Wave generation computed from turbulent convection with updated mixing length.
+predictions: []
+diagnostics:
+- id: D1
+  quantity: hydrogen / Ca II / Mg II ionization degree
+  result: H ionization < 40% with time-dependent ionization vs 70-90% without; Ca II fraction depends on tube spreading
+  discriminates:
+  - shock_dissipation
+limitations:
+- by: author
+  statement: 1D geometry; self-consistent 3D MHD with multi-level 3D radiative transfer and shock interaction is needed.
+- by: author
+  statement: Spectral-wave models give unrealistically low mean temperatures, a known artifact of 1D models; monochromatic TDI models are expected to be approximately realistic.
+- by: author
+  statement: Transverse and torsional tube waves not treated.
+- by: extractor
+  statement: No comparison with specific observed chromospheric emission is shown; coronal insufficiency is argued from flux at 2000 km against prior energy estimates, not computed coronal requirements.
+missing:
+- field: predictions
+  reason: not_stated
+- field: origin_type
+  reason: not_stated
+overflow: []

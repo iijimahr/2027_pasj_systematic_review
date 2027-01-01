@@ -1,0 +1,432 @@
+schema_version: '0.2'
+card_id: 2026FrASS..1354064S
+variant: heavy
+paper_type:
+- observation
+- analysis
+origin_type:
+- new_instrument
+claims:
+- id: C1
+  process:
+  - from: slow_wave@photosphere
+    arrow: upward_propagation
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: active-region plage, low to middle chromosphere
+    parameters: 2.5-5.5 mHz (3-7 min periods)
+  quantitative: true
+  hedge: assert
+  statement: Plage chromospheric oscillations are predominantly compressive and propagate upward between the two sampled layers with transonic, sub-Alfvenic phase speeds, characteristic of slow magnetoacoustic waves.
+  loc:
+    sec: '5'
+    fig: 4, 5
+    eq: ''
+    page: '20'
+  quote_sha256: 54d06eace28092ed627e9e31eb37c2b89f3601df41440208b920925fa851e90a
+- id: C2
+  process:
+  - from: slow_wave@chromosphere
+    arrow: wave_reflection
+    to: slow_wave@chromosphere
+  - from: fast_wave@chromosphere
+    arrow: mode_conversion
+    to: slow_wave@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: plage chromosphere over a few hundred km
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Magnetic phase relations change between heights (fast-sausage-like lower, standing slow-sausage-like higher), suggesting upward disturbances with partial reflection and/or mode coupling at greater heights.
+  loc:
+    sec: 5; 4
+    fig: '5'
+    eq: ''
+    page: 20-21
+  quote_sha256: f11aaa2dac51d47d38783cb14f6286af95a72f9214aa95087d2fb84dec337124
+- id: C3
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: active-region plage lower chromosphere
+    parameters: acoustic (kinetic) flux only, log tau -4 to -5
+  quantitative: true
+  hedge: assert
+  statement: Net dissipation of upward acoustic wave flux occurs between the layers, but deposited flux (~180 W/m2 in plage) is far below the chromospheric energy requirement (>=10 kW/m2), so the kinetic component alone cannot heat plage.
+  loc:
+    sec: 5; 3.6
+    fig: '7'
+    eq: '4'
+    page: 16-17, 21
+  quote_sha256: 2b7e0b25ce917c4e5580be206deb414627795c55d188670545d86e5254242de6
+- id: C4
+  process:
+  - from: slow_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: plage, Ca II formation height
+    parameters: ''
+  quantitative: false
+  hedge: suggest
+  statement: Shock-like spectral evolution appears intermittently at the higher (Ca II) layer, especially in plage, but not at the lower (Na I) layer.
+  loc:
+    sec: '3.5'
+    fig: '6'
+    eq: ''
+    page: 14-15
+  quote_sha256: 4e31d1375d5c3007dd2257fc2c3ccd146222b65ad6196932ed2e25930b84dc99
+- id: C5
+  process:
+  - from: slow_wave@chromosphere
+    arrow: ion_neutral_damping
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: plage chromosphere
+    parameters: ''
+  quantitative: false
+  hedge: possible
+  statement: Ion-neutral effects are a plausible contributor to the observed wave flux deposition, but cannot be isolated with these lines.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '20'
+  quote_sha256: 1fe6dfe2b0dc49cfc24f2584335e72d6218288f69e91b60b0aa2840cf74e7157
+- id: C6
+  process:
+  - from: alfven_wave@chromosphere
+    arrow: upward_propagation
+    to: alfven_wave@chromosphere
+  stated: explicit
+  direction: refute
+  scope:
+    height:
+    - '2'
+    region: plage chromosphere
+    parameters: oblique view mu=0.76
+  quantitative: true
+  hedge: possible
+  statement: Magnetic-to-kinetic energy density ratios (~80 lower, ~4 higher) are hard to reconcile with simple linear Alfven waves, though transverse waves are not ruled out; kink modes may be secondary.
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '19'
+  quote_sha256: a805c10d3d6f5de60a84891e6ee2fd1f66954974611bbe3b8c45c99c9e8f6f7d
+evidence:
+- id: E1
+  kind: observation
+  statement: High-cadence (19.6 s, 36 min) slit spectropolarimetry of plage at mu=0.76 in a neutral Na line and an ionized Ca infrared line; power enhanced at 2.5-5.5 mHz, peak 3-4 mHz, stronger in plage. RMS velocity ~0.2 km/s (lower) and ~1.3 km/s (higher) in plage.
+  uncertainty: Single region; three sparse slit positions; spatial rebinning by 4.
+  loc:
+    sec: 2.1; 3.1
+    fig: '2'
+    eq: ''
+    page: 3, 8
+  quote_sha256: 84c056e6caaae573b5825518b8882e6ca935c2b405c3558836c54ccd093f1c74
+- id: E2
+  kind: observation
+  statement: RMS LOS magnetic oscillation ~9 G (lower layer) and ~8 G (higher layer); noise contribution ~2 G and ~7 G, giving intrinsic ~4 G at the higher layer.
+  uncertainty: Monte Carlo statistical errors ~5 G / ~20 G in B_LOS; higher-layer signal comparable to noise; WFA systematics not included.
+  loc:
+    sec: '3.1'
+    fig: 2E, 2F
+    eq: ''
+    page: '9'
+  quote_sha256: 421e0b61140c982c9d2253decb8faef8882d13d21652deeac0a0e6bc65ab3224
+- id: E3
+  kind: analysis
+  statement: Upper-layer velocity lags lower layer (coherence ~0.42, above 95% null); travel time 49±17 s in plage (N=126); dominant phase speed ~7.5 km/s; ~98% of pixels below the lower-limit Alfven speed (~35 km/s lower, ~110 km/s upper).
+  uncertainty: Height separation 325±60 km from inversions (literature value ~2x would scale speeds); Alfven speeds are lower limits from B_LOS.
+  loc:
+    sec: '3.3'
+    fig: '4'
+    eq: ''
+    page: 11-12
+  quote_sha256: 5d0a8f81dcc7bf8e5e4ea81f7e06c40cd304071757453501187a8d2ddd0621a3
+- id: E4
+  kind: analysis
+  statement: Velocity-intensity phases cluster near -90 deg in both lines (compressive); higher-layer B-v and I-B phases match standing slow sausage-mode predictions, lower-layer magnetic phases overlap fast propagating surface sausage-mode predictions.
+  uncertainty: Weak-to-moderate coherence for B_LOS phases; slit geometry prevents eigenmode identification; shocks add scatter.
+  loc:
+    sec: '3.4'
+    fig: '5'
+    eq: ''
+    page: 13-14
+  quote_sha256: 45d3fca1afab20475a6d7b09eb81136b44248ae98534249af11a2539ed8b35d1
+- id: E5
+  kind: observation
+  statement: Wavelength-time diagrams show smooth lower-layer line-core motion but abrupt sawtooth-like red/blue transitions and asymmetries in the higher layer, more frequent in plage.
+  uncertainty: Representative examples; qualitative.
+  loc:
+    sec: '3.5'
+    fig: '6'
+    eq: ''
+    page: 14-15
+  quote_sha256: e4203a6125f2ae58d41063657eb2dd1ff548f00e51fb9610b60ec38ee6162230
+- id: E6
+  kind: analysis
+  statement: Acoustic kinetic wave flux between log tau -4 and -5 gives median deposited flux ~180 W/m2 in plage and ~450 W/m2 in non-plage; plage retains a larger flux fraction.
+  uncertainty: ~40% from mass density; transfer function set to 1; fixed cutoff 3.5 mHz; inversion velocities may underestimate power; projection may reduce flux ~42%.
+  loc:
+    sec: '3.6'
+    fig: '7'
+    eq: '4'
+    page: '16'
+  quote_sha256: e900a2ead0d93096e69baf0c98b330f90b37ea8feb74013fe2df6f0b8da6d295
+- id: E7
+  kind: analysis
+  statement: Non-LTE inversions give densities ~2.2e-7 (lower) and ~1.8e-8 kg/m3 (higher) and line-core separation 325±60 km; both lines form above the beta=1 layer.
+  uncertainty: Hydrostatic equilibrium assumed; magnetic forces neglected in scale height.
+  loc:
+    sec: '3.2'
+    fig: '3'
+    eq: ''
+    page: 9-10
+  quote_sha256: 0970ddcc4afb049a61d176a8bc49b2e0cc227659a50c020d15431299515f3edf
+premises:
+- id: P1
+  statement: Active-region chromospheric energy requirement is >=10 kW/m2 in the low chromosphere, possibly up to ~20 kW/m2 locally.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.6'
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: 653052aff50fd236c82dad9c18c1eb6c162fe6322a703c9eec170ee5a2dc99bf
+- id: P2
+  statement: Linear MHD wave theory for a uniform cylindrical flux tube predicts distinct I-v-B phase relations for slow/fast, standing/propagating sausage modes.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: d4314e8f6b8bb2e81cb0b94278d01d26d6f20e35de190d39d0009b92f7d271b0
+- id: P3
+  statement: Slow magnetoacoustic waves with 3-7 min periods propagate from photosphere to transition region in plage.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '17'
+  quote_sha256: 97f81461ad45f37033a2f3bbaab073284d9963f9f9b0ffc07c7628951cf8a76b
+- id: P4
+  statement: Simple linear Alfven waves have equipartition of magnetic and kinetic energy; equipartition need not hold in structured flux tubes.
+  source: general
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '19'
+  quote_sha256: 7d1b707c0c23698b37f3dac6e1539514f882ff671592423505701e5f45fa16e0
+- id: P5
+  statement: Ion-neutral collisions and ambipolar diffusion can modify magnetoacoustic propagation and dissipate wave energy, with or without shocks.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '20'
+  quote_sha256: 3d4af84f861c2182dea1f692070d5ae2388f5b22577b45cccda0cb9dfc91631b
+- id: P6
+  statement: Quasi-static treatment of each time step gives a reasonable description of the atmospheric response to waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '2.4'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 2259b155488b407e59c651e6d46dc21b064e39baf9043b609a92e0df59161bce
+assumptions:
+- id: A1
+  statement: Weak-field approximation for LOS field; values regarded as effective line-core fields.
+  loc:
+    sec: '2.3'
+    fig: ''
+    eq: ''
+    page: '5'
+  quote_sha256: ba4bd3d2e494da8f8cc457ba9f6d22960bebc67cf083d0c272d9d18ef0e09a46
+- id: A2
+  statement: 1.5D plane-parallel hydrostatic non-LTE inversions for density and formation height.
+  loc:
+    sec: 2.4; 3.2
+    fig: ''
+    eq: ''
+    page: 6, 9
+  quote_sha256: 1918438ae87c8a515e44dd73a91f2d44b9f8825ac03b6a8c38f70a8f2d196f00
+- id: A3
+  statement: Wave flux transfer function equal to unity and a common effective acoustic cutoff of 3.5 mHz.
+  loc:
+    sec: '3.6'
+    fig: ''
+    eq: '4'
+    page: '16'
+  quote_sha256: e181ecdfbe319ae4995fa201ac4ad07766b832fc304aac0b42d9612d7696a1c8
+- id: A4
+  statement: Phase speed from phase difference and inferred formation-height separation; Alfven speed from B_LOS as lower limit.
+  loc:
+    sec: '3.3'
+    fig: ''
+    eq: ''
+    page: '11'
+  quote_sha256: d894cba383ea1de49b3375cd24a88b8a47c7de5f4943e279bc64e927717a48f7
+- id: A5
+  statement: Uniform cylindrical flux tube model without stratification used as phase benchmark.
+  loc:
+    sec: '3.4'
+    fig: ''
+    eq: ''
+    page: '14'
+  quote_sha256: 309af64d41bb857771b381127e5cbc21261765f0e4eb150072ffc5279c7964f5
+reasoning:
+- from:
+  - E1
+  - E3
+  - E4
+  - E7
+  - P3
+  - A4
+  to: C1
+  note: Upward lag, -90 deg v-I phase and sub-Alfvenic transonic speeds -> upward slow waves.
+- from:
+  - E4
+  - P2
+  - A5
+  - E5
+  to: C2
+  note: Height change of magnetic phase relations interpreted via flux-tube mode predictions as reflection/coupling.
+- from:
+  - E6
+  - P1
+  - A3
+  to: C3
+  note: Deposited acoustic flux compared with chromospheric losses; shortfall by >order of magnitude.
+- from:
+  - E5
+  - E7
+  to: C4
+  note: Shock signatures where density is ~10x lower.
+- from:
+  - P5
+  to: C5
+  note: Literature-based plausibility; not measured.
+- from:
+  - E1
+  - E2
+  - P4
+  to: C6
+  note: Energy density imbalance vs. Alfven-wave equipartition.
+predictions:
+- id: F1
+  statement: Direct measurement of cross-sectional area oscillations of plage elements would be needed to confirm sausage eigenmodes.
+  discriminates:
+  - mode_conversion
+  - wave_reflection
+  observable: area and intensity-boundary oscillations of plage magnetic elements
+- id: F2
+  statement: Vector velocity and field measurements would quantify the Poynting flux that may add to the acoustic flux.
+  discriminates:
+  - upward_propagation
+  observable: vector B and v time series at multiple heights
+- id: F3
+  statement: High-cadence broadband imaging could test whether vortex flows enhance slow-mode shock dissipation.
+  discriminates:
+  - shock_dissipation
+  observable: vortex flows co-located with shock heating
+- id: F4
+  statement: Co-spatial neutral-ion line pairs plus multi-fluid calculations are needed to isolate ion-neutral decoupling.
+  discriminates:
+  - ion_neutral_damping
+  observable: phase/amplitude differences in co-forming neutral and ion lines
+diagnostics:
+- id: D1
+  quantity: velocity-intensity phase difference
+  result: clusters near -90 deg in both lines (compressive)
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '3.4'
+    fig: 5C, 5D
+    eq: ''
+    page: '14'
+  quote_sha256: d5e6e338236c7c7f2bc69dad24cc63297657c9d04c4c04f93799df4827011867
+- id: D2
+  quantity: inter-height phase speed vs. Alfven speed
+  result: ~7.5 km/s, 98% sub-Alfvenic
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '3.3'
+    fig: 4D
+    eq: ''
+    page: 11-12
+  quote_sha256: 2cedc8ad1d59945ed6b5c3b6daef2f9fcf93286d0ab45a4081dba1a1fc072ec4
+- id: D3
+  quantity: magnetic-to-kinetic energy density ratio
+  result: ~80 lower layer, ~4 higher layer
+  discriminates:
+  - upward_propagation
+  loc:
+    sec: '4'
+    fig: ''
+    eq: ''
+    page: '19'
+  quote_sha256: 9b54e1f879bcaa525f25ec57b432f7f77fb4e10246ae5c2346a27f6815a52d32
+- id: D4
+  quantity: B-v-I phase closure
+  result: 'higher layer: standing slow sausage-like; lower layer: fast propagating surface sausage-like'
+  discriminates:
+  - mode_conversion
+  - wave_reflection
+  loc:
+    sec: '3.4'
+    fig: '5'
+    eq: ''
+    page: '14'
+  quote_sha256: 52afe67558654c617b17bc26cda22e2ae9f519a5a8aeaa6b7de0a78bd6c01424
+limitations:
+- by: author
+  statement: Slit geometry prevents definitive identification of flux-tube eigenmodes; opacity variations and LOS projection may affect phases.
+- by: author
+  statement: Higher-layer magnetic oscillation comparable to noise.
+- by: author
+  statement: Only acoustic (kinetic) flux; Poynting flux unconstrained without vector measurements.
+- by: author
+  statement: 'Wave flux approximate: unit transfer function, fixed cutoff, inversion velocities may underestimate power; oblique view reduces flux.'
+- by: author
+  statement: Different formation heights of neutral and ion lines prevent direct measurement of ion-neutral decoupling.
+- by: extractor
+  statement: Single plage region and 36 min sequence.
+missing: []
+overflow: []

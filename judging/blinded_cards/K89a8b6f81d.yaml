@@ -1,0 +1,190 @@
+blind_id: K89a8b6f81d
+schema_version: '0.2'
+variant: heavy
+paper_type:
+- observation
+origin_type:
+- none
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  - from: magnetic_energy@photosphere
+    arrow: flux_cancellation
+    to: magnetic_free_energy@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet-Sun small bipolar region below a large filament
+    parameters: single event, 2013 June 02
+  quantitative: false
+  hedge: suggest
+  statement: The two-sided-loop jet was probably triggered by alternating flux emergence and cancellation in its source region.
+- id: C2
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: low corona above a mini-filament, below a large filament cavity
+    parameters: two reconnection stages; jet arms 80-136 km/s
+  quantitative: true
+  hedge: assert
+  statement: Two distinct reconnection processes between a rising loop/mini-filament confining field and the overlying filament field heated plasma and launched opposite-directed jet arms accelerated by tension of newly reconnected field lines.
+- id: C3
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: eruption
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: jet source region
+    parameters: mini-filament eruption; hot component precedes cool by ~3 min
+  quantitative: true
+  hedge: suggest
+  statement: The two-sided-loop jet involved the eruption of a mini-filament, which supplied the cool component appearing about 3 minutes after the hot one, contrary to the classical emerging-loop model.
+- id: C4
+  process:
+  - from: bulk_flow_ke@corona
+    arrow: mass_energy_advection
+    to: bulk_flow_ke@corona
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - 3a
+    region: large quiescent filament cavity
+    parameters: single event
+  quantitative: false
+  hedge: assert
+  statement: The jet arms flowed along the cavity field of the overlying large filament and injected mass into it, offering a route for filament mass formation.
+- id: C5
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: compare
+  scope:
+    height:
+    - 3a
+    region: corona
+    parameters: two-sided-loop vs collimated blowout jets
+  quantitative: false
+  hedge: suggest
+  statement: Because they are confined by overlying horizontal field and launch no CME, two-sided-loop jets should contribute more energy to coronal heating than collimated blowout jets.
+evidence:
+- id: E1
+  kind: observation
+  statement: EUV composite images show a linear bright structure (current sheet) between rising loop and overlying filament field in both stages, composed of multiple magnetic islands with projected widths 1300-3000 km.
+  uncertainty: Pixel size ~441 km, 12 s cadence; single event.
+- id: E2
+  kind: observation
+  statement: 'Plane-of-sky speeds of jet arms: north (south) 84 (136) km/s in the first stage and 80 (102) km/s in the second stage, from linear fits to time-distance plots.'
+  uncertainty: Projected speeds; no error given.
+- id: E3
+  kind: observation
+  statement: Source-region positive flux decreased to a minimum and negative flux increased to a peak at ~12:52 UT, then reversed; cancellation began a few minutes before jet onset.
+  uncertainty: Line-of-sight magnetograms, 45 s cadence; trends only.
+- id: E4
+  kind: observation
+  statement: In the second stage, dark cool filament material appeared at the lower edge of the rising bright loop and merged into both jet arms; two bright points (conjugate flare ribbons) appeared on both sides of the mini-filament; hot component preceded cool by about 3 minutes.
+  uncertainty: Single event.
+- id: E5
+  kind: observation
+  statement: Two-viewpoint EUV observations show the jet arms followed the cavity field lines hosting the large filament; 3D reconstruction gives an angle of about 26.7 degrees between the cavity field and filament axis.
+  uncertainty: Reconstruction from manually selected points; secondary-view pixel 1107 km and 5-10 min cadence.
+premises:
+- id: P1
+  statement: In the classical jet model, an emerging loop reconnects with pre-existing open or horizontal field, and jet plasma is accelerated by tension of newly reconnected field lines (slingshot).
+  source: external
+- id: P2
+  statement: Blowout jets are associated with mini-filament eruptions; their cool component is erupting filament material, and the model includes external and internal reconnection.
+  source: external
+- id: P3
+  statement: Jets' high occurrence and speed imply they may matter for coronal heating and fast-wind acceleration.
+  source: external
+- id: P4
+  statement: Direct measurements show quiescent filament field nearly horizontal and rotated 15-30 degrees from the filament axis.
+  source: external
+- id: P5
+  statement: Reconnection converts magnetic energy into plasma kinetic and internal energy.
+  source: general
+assumptions:
+- id: A1
+  statement: The linear bright structure is interpreted as a reconnection current sheet, and the two bright points as conjugate flare ribbons.
+- id: A2
+  statement: The jet trajectory traces the cavity magnetic field lines.
+- id: A3
+  statement: Flux emergence/cancellation is inferred from opposite trends of positive and negative flux in a box.
+reasoning:
+- from:
+  - E3
+  - A3
+  to: C1
+  note: Temporal and spatial association of flux changes with jet onset.
+- from:
+  - E1
+  - E2
+  - A1
+  - P1
+  - P5
+  to: C2
+  note: Current sheet with islands and opposite outflows match reconnection-driven slingshot model.
+- from:
+  - E4
+  - P2
+  to: C3
+  note: Cool filament material and flare ribbons in stage 2 indicate mini-filament eruption, analogous to blowout jets.
+- from:
+  - E5
+  - A2
+  to: C4
+  note: Jet arms follow cavity field and deliver material into the filament.
+- from:
+  - P3
+  - C2
+  - C3
+  to: C5
+  note: Confined geometry means energy is deposited locally instead of escaping as CMEs; qualitative argument only.
+predictions:
+- id: F1
+  statement: Collimated blowout jets should produce pairs of jet-like and bubble-like CMEs, whereas two-sided-loop jets should launch no CME.
+  discriminates:
+  - eruption
+  - magnetic_reconnection
+  observable: presence/absence of CMEs associated with jet types
+diagnostics:
+- id: D1
+  quantity: Relative timing of hot and cool jet components
+  result: hot component ~3 min before cool
+  discriminates:
+  - eruption
+limitations:
+- by: extractor
+  statement: Single-event case study; no energy estimates, so the claim about coronal-heating contribution is qualitative.
+- by: extractor
+  statement: Paper focuses on jet formation and filament mass/field diagnosis; coronal heating and wind relevance is only stated in passing.
+- by: author
+  statement: Direct measurement of filament magnetic field is hard; only a few works exist.
+missing:
+- field: energy flux estimates
+  reason: not_stated
+overflow: []

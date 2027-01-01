@@ -1,0 +1,371 @@
+schema_version: '0.2'
+card_id: 2008ApJ...679..871M
+variant: heavy
+paper_type:
+- simulation
+origin_type:
+- large_computation
+claims:
+- id: C1
+  process:
+  - from: magnetic_energy@subsurface
+    arrow: flux_emergence
+    to: magnetic_energy@photosphere
+  - from: magnetic_energy@photosphere
+    arrow: flux_emergence
+    to: magnetic_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: quiet-Sun-like box, weakly magnetized atmosphere
+    parameters: five runs, varying twist lambda and field strength B0; ~1 h solar time
+  quantitative: true
+  hedge: assert
+  statement: The amount of flux reaching the chromosphere grows with twist and injected field strength; most flux is retained at the photosphere, and the emerging flux rises at under 10 km/s until the transition region.
+  loc:
+    sec: 4.1; 4.3; 5
+    fig: 6, 10, 15
+    eq: 14-15
+    page: 12; 20; 24
+  quote_sha256: d2ba33ad59faefb04d6f648e5e2ab985c7d833a92e769a3fb229b67421a604a6
+- id: C2
+  process:
+  - from: magnetic_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '2'
+    region: above emerging flux tube
+    parameters: runs A4 and B1 (larger box); bubble persists ~2000 s
+  quantitative: true
+  hedge: assert
+  statement: The rising flux forms a buoyant low-beta bubble that lifts cool (~2000 K) chromospheric plasma to ~6 Mm, pushing the transition region and corona aside; the Lorentz-force-supported bubble is long lived.
+  loc:
+    sec: 4.4; 5
+    fig: 19, 20, 21
+    eq: ''
+    page: 22-24
+  quote_sha256: 0d20931712f90375bcc5b9cd1444fa9624ca1ede4a710e1030e0af4013e252db
+- id: C3
+  process:
+  - from: bulk_flow_ke@chromosphere
+    arrow: compressional_heating
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: edges of rising flux tube, intergranular lanes, heights up to ~500 km
+    parameters: bright points at 234 and 458 km
+  quantitative: true
+  hedge: assert
+  statement: Bright points above the photosphere near the flux-tube edges are heated mainly by compression from converging flows; the advection term exceeds Joule and viscous heating by an order of magnitude.
+  loc:
+    sec: '4.3'
+    fig: 8, 13, 14
+    eq: ''
+    page: 19-20
+  quote_sha256: 869b6f8224d6cde988b57db119a58631ada118ced4b196690537db5980f75035
+- id: C4
+  process:
+  - from: acoustic_wave@chromosphere
+    arrow: shock_dissipation
+    to: thermal_energy@chromosphere
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    region: inside emerging magnetic bubble, from ~800 km to transition region
+    parameters: all runs
+  quantitative: false
+  hedge: assert
+  statement: Acoustic shock oscillations that pervade the non-magnetic chromosphere are expelled from the low-beta bubble; modes later penetrating it are only weakly compressive, so the bubble stays cool without reheating.
+  loc:
+    sec: 4.4; 5
+    fig: '22'
+    eq: ''
+    page: 23; 25
+  quote_sha256: 0bf6d977fa34329ff73ffa0346f9dad9a39408e4ba7fc08097c895dee078c0f0
+- id: C5
+  process:
+  - from: thermal_energy@chromosphere
+    arrow: magnetic_force_acceleration
+    to: bulk_flow_ke@chromosphere
+  stated: inferred
+  direction: support
+  scope:
+    height:
+    - '1'
+    - '2'
+    region: photosphere to lower chromosphere above emerging tube
+    parameters: 234 and 458 km layers
+  quantitative: true
+  hedge: assert
+  statement: Expansion of granular and chromospheric cells above the rising tube produces cooling and successive dimming; at low heights cooling is adiabatic, at higher low-beta layers other processes also act.
+  loc:
+    sec: 4.2; 4.3; 5
+    fig: 8, 13, 17
+    eq: ''
+    page: 15; 19; 24-25
+  quote_sha256: b1a6778995db617e8a54aa54e741af6b2f143232d9a6247b9e162dbb1273fbd2
+- id: C6
+  process:
+  - from: magnetic_free_energy@corona
+    arrow: magnetic_reconnection
+    to: thermal_energy@corona
+  stated: explicit
+  direction: neutral
+  scope:
+    height:
+    - '2'
+    - 3a
+    region: interface of emerging bubble and pre-existing coronal field
+    parameters: run B1 only, 30-40 min after emergence
+  quantitative: false
+  hedge: possible
+  statement: Pre-existing coronal field and coronal emission change remarkably little during the runs; only initial signs of reconnection with the coronal field appear after 30-40 min, and its consequences are deferred.
+  loc:
+    sec: 4.4; 5
+    fig: ''
+    eq: ''
+    page: 22; 25
+  quote_sha256: fdd14c9cd539045a68b895ea0ecc5eae0ec5e7cf8aee2704d6bcaa1a009a10bf
+evidence:
+- id: E1
+  kind: simulation
+  statement: 'Mean horizontal flux in successive height bands vs time for four runs: greater twist gives more flux crossing photosphere; slope dphi/dt decreases with height as tube expands; ~5 min oscillation after crossing.'
+  uncertainty: Flux also lost through bottom boundary; box 8x4x16 Mm, 256x128x160 grid.
+  loc:
+    sec: 4.1; 4.2; 4.3
+    fig: 6, 10, 15
+    eq: 14-15
+    page: 12; 16; 20
+  quote_sha256: 01c1d94b89efee79e7221a5ae7c0f1033795b3a1a4d32bf5b06a90e1b110d9d2
+- id: E2
+  kind: simulation
+  statement: Granular cells expand ~400 s before the tube reaches the photosphere; expansion signal propagates at the sound speed (~8.5 km/s) rather than Alfven speed; photospheric minimum temperature drops to 5.6 kK by expansion.
+  uncertainty: Timing from layer comparison; single run A4 described.
+  loc:
+    sec: 4.1; 4.2
+    fig: 3, 8
+    eq: ''
+    page: 11; 15-16
+  quote_sha256: 928ef417a6515c0594cc72680781e52eecad660437e02522e7e064936ffabe58
+- id: E3
+  kind: simulation
+  statement: Bright point at 458 km has 6500 K vs 5100 K surroundings (5700 vs 5200 K at 234 km), co-located with strong vertical field, high vorticity and velocity convergence.
+  uncertainty: Individual bright point example.
+  loc:
+    sec: '4.3'
+    fig: 13, 14
+    eq: ''
+    page: '19'
+  quote_sha256: 01d3d6a04f08af8cf5dd5f662dbeea5b036952e52e207cdd5135290343c4fd3c
+- id: E4
+  kind: simulation
+  statement: Vertical temperature slices show transition region pushed from ~2 Mm to ~6 Mm; in larger-box run B1 the extended chromosphere is maintained ~2000 s at ~2000 K without reheating above 1 Mm.
+  uncertainty: Tube nearly fills smaller box; larger box run used to check.
+  loc:
+    sec: '4.4'
+    fig: 19, 20
+    eq: ''
+    page: '22'
+  quote_sha256: a0d56e35709ac180ab55a469bdf0a60b27f340525c4ce657f8e6725765e99484
+- id: E5
+  kind: simulation
+  statement: Time-distance plots at 1.1 Mm show the bubble region with very low temperature and pressure, with chromospheric oscillations excluded; late oscillations are at best weakly compressive.
+  uncertainty: Run B1 only shown.
+  loc:
+    sec: '4.4'
+    fig: '22'
+    eq: ''
+    page: '23'
+  quote_sha256: 869269586c9ed3448b340e5428bcfbedca45cd297d4e8fa23372bb402eff1dcb
+- id: E6
+  kind: simulation
+  statement: Bubble forms as a small low-beta region above the partly stalled tube, becomes buoyant, rises at roughly the sound speed, expands and cools until quasi-equilibrium.
+  uncertainty: Qualitative description of slices.
+  loc:
+    sec: '4.4'
+    fig: '21'
+    eq: ''
+    page: '22'
+  quote_sha256: dfa4640269954726b16e67cad32a17470f059af14a6d16150c9c9328f7dd962c
+- id: E7
+  kind: simulation
+  statement: At 906 km shock waves dominate the upper chromosphere before emergence; after emergence velocities are much smoother where field strength increased; large dim cold zones appear.
+  uncertainty: Temperature range changes only slightly ([2.2,7.2] to [2.0,7.0] kK).
+  loc:
+    sec: '4.4'
+    fig: 17, 18
+    eq: ''
+    page: 21-22
+  quote_sha256: 4bd9dda5ca64791383626617ae31ac951be4cfdcf3ea45c6de1be435d2216026
+premises:
+- id: P1
+  statement: Higher initial twist lets a larger fraction of flux pass above the photosphere because magnetic tension keeps the tube coherent.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: e8fcee3bc8bb03a2cb808d7e1c0e51dde176df0edda5c707057e774d1900791a
+- id: P2
+  statement: Magnetic buoyancy instability meets a barrier at the photosphere where the superadiabatic excess peaks; only parts with steep field gradient can rise further.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.1'
+    fig: ''
+    eq: ''
+    page: '13'
+  quote_sha256: cc47bf8fc57bc15335652ac1e498b78a87780ab8f58720a4193bb12166bd094d
+- id: P3
+  statement: Acoustic waves excited by convection steepen into shocks and deposit heat in the chromosphere; the semi-empirical temperature rise can be due to inhomogeneities from non-linear waves.
+  source: external
+  card_ref: null
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '16'
+  quote_sha256: 8fc131cd0e8e9d2c15f4c973357ce8684d0c721a5e4283e5883df00371e353d0
+- id: P4
+  statement: Photospheric magnetic bright points are bright because high magnetic pressure lowers density and opacity, revealing hotter deeper layers.
+  source: external
+  card_ref: null
+  loc:
+    sec: '5'
+    fig: ''
+    eq: ''
+    page: '25'
+  quote_sha256: f1b2fde222398ca84855c58334f495ad80d26d05f4cc02277984c0543dc16ac3
+- id: P5
+  statement: A corona can be maintained by stresses built up by photospheric motions in the field, as previously shown feasible.
+  source: external
+  card_ref: null
+  loc:
+    sec: '3'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 1826877dedac8f4c6c7be6c236ec05988b2a9f7b594975224a5c1035d5fe584b
+assumptions:
+- id: A1
+  statement: Full radiative MHD with non-grey radiative transfer in photosphere/low chromosphere, approximate non-LTE losses in the chromosphere, optically thin losses above, and field-aligned conduction.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: 1-8
+    page: 4-6
+  quote_sha256: 4efdc8240ae1d0ea65180a9f07606d1728d052f004bec7e908ca5e67acf8e6ca
+- id: A2
+  statement: An ad hoc heating term prevents upper chromospheric temperatures falling much below 2000 K.
+  loc:
+    sec: '2'
+    fig: ''
+    eq: ''
+    page: '6'
+  quote_sha256: 6b6b66d7ca0ab8c8585954eb77895ab7c4402391d70aaf423178f9243dc14c6f
+- id: A3
+  statement: Horizontal twisted flux tube with Gaussian longitudinal field is injected at the bottom boundary moving with mean inflow speed.
+  loc:
+    sec: '3.2'
+    fig: ''
+    eq: 11-13
+    page: 8-9
+  quote_sha256: 9d228278699dbc8651f555b329aca615916af6ced2e92c3e1722664798e7be3e
+- id: A4
+  statement: Zero conductive flux through top boundary; high-order artificial diffusion for viscosity and resistivity.
+  loc:
+    sec: 2; 3
+    fig: ''
+    eq: ''
+    page: 4; 6
+  quote_sha256: 1874b115a7e8cc45a5a2a816583d13b9e5de5c8cff291996da98fb6a89dd5385
+- id: A5
+  statement: Finite box effects on tube expansion are minor, based on limited larger-box runs.
+  loc:
+    sec: '4.3'
+    fig: ''
+    eq: ''
+    page: '18'
+  quote_sha256: dee5ac00e7aa2aa43a258e2b8e0e344b625f7eb5ce803e9e34ce491ea4babd94
+reasoning:
+- from:
+  - E1
+  - P1
+  - P2
+  - A3
+  to: C1
+  note: Flux budgets per height band vs twist/strength.
+- from:
+  - E4
+  - E6
+  - A5
+  to: C2
+  note: Slices show low-beta buoyant bubble raising chromospheric material.
+- from:
+  - E3
+  - P4
+  - A1
+  to: C3
+  note: Energy equation term comparison at bright points.
+- from:
+  - E5
+  - E7
+  - P3
+  to: C4
+  note: Oscillation maps show absence of compressive shocks inside bubble.
+- from:
+  - E2
+  - E6
+  to: C5
+  note: Velocity divergence correlates with cooling at low layers, less well higher up.
+- from:
+  - E4
+  to: C6
+  note: Late-time B1 shows fragmentation/reconnection onset only.
+predictions:
+- id: F1
+  statement: Successive dimming of emission from the central flux tube at all heights should be observable; further observations needed to confirm or find discrepancies.
+  discriminates:
+  - flux_emergence
+  observable: multi-height imaging (continua, Ca II H, EUV lines up to ~1.2 MK) during emergence
+- id: F2
+  statement: Granular cell expansion should precede flux appearance at the photosphere by ~400 s.
+  discriminates:
+  - flux_emergence
+  observable: photospheric granulation and magnetograms
+- id: F3
+  statement: Extended cool chromosphere up to ~6 Mm above emerging flux should appear in limb Ca II H images.
+  discriminates:
+  - magnetic_force_acceleration
+  observable: synthetic/real Ca II H limb images
+diagnostics: []
+limitations:
+- by: author
+  statement: Tube expands to nearly fill the box; transition-region and coronal effects postponed to larger-box simulations.
+- by: author
+  statement: Reconnection with pre-existing coronal field incomplete in all runs; Joule heating and coronal diagnostics not reported extensively.
+- by: author
+  statement: Synthetic 170 nm continuum differs from real line-dominated passbands.
+- by: extractor
+  statement: Ad hoc chromospheric heating term and artificial diffusion may influence the cool bubble temperatures and heating budget.
+- by: extractor
+  statement: Paper addresses flux emergence dynamics; no direct quantitative coronal heating rate or energy flux is given.
+missing:
+- field: diagnostics
+  reason: not_stated
+overflow: []
