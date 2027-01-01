@@ -22,8 +22,9 @@ This document clarifies the copyright, licensing, and usage boundaries of this r
 Re-identification outputs are unverified model predictions collected solely to evaluate the effectiveness of blinding.
 They may contain incorrect author names, affiliations, titles, and publication details and **must not be used as bibliographic records** (see `judging/README.md`).
 
-## 4. Academic appraisal disclaimer and corrections
+## 4. Academic appraisal disclaimer and feedback from original authors
 
 The classifications, argument cards, and appraisals in this repository represent model-generated assessments under a specified research protocol.
-They **do not constitute judgments about the competence, integrity, or scientific standing of individual researchers**.
-If you notice a misclassification, attribution issue, or any rights-related concern regarding a specific record, please open a GitHub Issue on https://github.com/iijimahr/2027_pasj_systematic_review so that it can be reviewed and corrected.
+They **do not constitute grades of individual papers or judgments about the competence, integrity, or scientific standing of individual researchers**, and they may contain misreadings or oversimplifications.
+We warmly welcome scrutiny of individual classifications and interpretations—particularly from the authors of the original studies—via GitHub Issues on https://github.com/iijimahr/2027_pasj_systematic_review or by direct email to the corresponding author (see the paper).
+Identifying cases in which AI agents misinterpret scientific literature is itself an important scientific objective of this work; verified feedback and corrections will be documented alongside the frozen protocol outputs.

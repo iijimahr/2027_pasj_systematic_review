@@ -845,8 +845,8 @@ They **must not be used as bibliographic records** or treated as factual metadat
 ## Scope of model appraisals
 
 The classifications and appraisals in `judgments_*` represent model-generated assessments under a specified protocol.
-They evaluate the strength of evidence presented for specific physical processes and **do not constitute judgments about the competence, integrity, or scientific standing of individual researchers**.
-To report misclassifications or request corrections, please open a GitHub Issue on this repository.
+They evaluate the strength of evidence presented for specific physical processes and **do not constitute grades of individual papers or judgments about the competence, integrity, or scientific standing of individual researchers**.
+We welcome scrutiny of individual classifications and interpretations—particularly from the authors of the original studies—via GitHub Issues or by direct email to the corresponding author (see the paper); verified feedback will be documented alongside the frozen protocol outputs.
 """)
 
 write('RIGHTS.md', """# Rights, Third-Party Content, and Disclaimers
@@ -873,14 +873,19 @@ This document clarifies the copyright, licensing, and usage boundaries of this r
 Re-identification outputs are unverified model predictions collected solely to evaluate the effectiveness of blinding.
 They may contain incorrect author names, affiliations, titles, and publication details and **must not be used as bibliographic records** (see `judging/README.md`).
 
-## 4. Academic appraisal disclaimer and corrections
+## 4. Academic appraisal disclaimer and feedback from original authors
 
 The classifications, argument cards, and appraisals in this repository represent model-generated assessments under a specified research protocol.
-They **do not constitute judgments about the competence, integrity, or scientific standing of individual researchers**.
-If you notice a misclassification, attribution issue, or any rights-related concern regarding a specific record, please open a GitHub Issue on https://github.com/iijimahr/2027_pasj_systematic_review so that it can be reviewed and corrected.
+They **do not constitute grades of individual papers or judgments about the competence, integrity, or scientific standing of individual researchers**, and they may contain misreadings or oversimplifications.
+We warmly welcome scrutiny of individual classifications and interpretations—particularly from the authors of the original studies—via GitHub Issues on https://github.com/iijimahr/2027_pasj_systematic_review or by direct email to the corresponding author (see the paper).
+Identifying cases in which AI agents misinterpret scientific literature is itself an important scientific objective of this work; verified feedback and corrections will be documented alongside the frozen protocol outputs.
 """)
 
 write('README.md', f"""# Data and code for "Mapping the evidence for coronal heating and solar wind acceleration: a personal perspective and an AI-agent systematic evidence synthesis" (PASJ, submitted)
+
+> **Note to authors of the analysed studies**
+>
+> This repository publishes experimental outputs of an AI-assisted systematic evidence synthesis protocol so that the behaviour and limitations of AI agents can be audited transparently. The structured summaries and appraisals are **not** grades of individual papers or researchers, and they may contain misreadings or oversimplifications. We warmly welcome scrutiny of individual classifications and interpretations—particularly from the authors of the original studies—via GitHub Issues or by direct email to the corresponding author (see the paper). Identifying cases in which AI agents misinterpret scientific literature is itself an important scientific objective of this work; verified feedback will be documented alongside the frozen protocol outputs.
 
 Repository: https://github.com/iijimahr/2027_pasj_systematic_review
 
@@ -893,7 +898,7 @@ For rights boundaries, third-party content notices, and disclaimers, see **[`RIG
 - **Main sample (393 papers, CC / arXiv only)**: Following a post-hoc switch from the originally registered 438-paper sample to papers with documented open-access or research-use terms (121 Creative Commons / public-domain papers [89 arXiv + 32 publisher; see `sample/license_tiers.tsv` for exact CC variants including CC BY, CC BY-NC-ND, CC BY-NC-SA, and CC0/PD] and 272 arXiv default-license papers accessed for research use under the arXiv API Terms of Use; 0 author copies), all full-text-derived artefacts in this release (`sample/fetch_ledger.tsv`, `cards/`, `judging/`, `aggregate/`, `posthoc/`) are strictly restricted to the **393 CC/arXiv main-sample papers**. Note that the arXiv default licence grants distribution rights to arXiv rather than broad third-party redistribution rights; this release does not redistribute source texts.
 - **Exclusion of tier 3–4 papers**: No PDF metadata, argument cards, blinded cards, judgments, re-judgments, re-identification outputs, paper-aim cards, discrimination verdicts, or synthesis outputs derived from the 98 excluded tier 3–4 papers (or any author copies) are included in this repository. Only bibcode-level audit trails of the pre-registered sample and the post-hoc switch (`sample/node_sample_registered_438.tsv`, `sample/license_excluded.tsv`, `sample/license_added.tsv`, `spec/`) are retained for transparency.
 - **Source-text minimization**: This release excludes source PDFs, retrieved abstracts, retrieved title metadata, and verbatim evidence quotations (`quote`). Each argument card retains only the location (`loc`) and the SHA-256 of the NFKC-normalised, whitespace-collapsed, lower-cased quote (`quote_sha256`). Automated overlap detection and masking (12+ consecutive words) were applied as an engineering safeguard to reduce residual textual overlap with source publications (`MASKING.md`). These measures do not constitute a legal determination of copyright status, non-infringement, or non-adaptation. Unverified model-guessed titles in `judging/judgments_*/reid_*` are model outputs from the blinding test, not retrieved metadata (see warning below).
-- **Academic appraisal disclaimer & corrections**: The classifications and appraisals in this repository represent model-generated assessments under a specified protocol. They do not constitute judgments about the competence, integrity, or scientific standing of individual researchers. To report misclassifications or rights-related concerns, please open a GitHub Issue.
+- **Academic appraisal disclaimer & feedback**: The classifications and appraisals in this repository represent model-generated assessments under a specified protocol. They do not constitute grades of individual papers or judgments about the competence, integrity, or scientific standing of individual researchers. Scrutiny and corrections—especially from authors of the analysed studies—are welcome via GitHub Issues or by direct email to the corresponding author (see the paper); verified feedback will be documented alongside the frozen protocol outputs.
 
 ## Directory overview
 
